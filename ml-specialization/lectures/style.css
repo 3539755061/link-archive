@@ -40,5 +40,6 @@ table.idx a{color:#0b5cad;text-decoration:none;border-bottom:1px solid rgba(11,9
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media (max-width:560px){
   table.idx{font-size:.82em}
-  table.idx th:nth-child(3),table.idx td:nth-child(3){display:none}
+  table.idx th:nth-child(4),table.idx td:nth-child(4),
+  table.idx th:nth-child(5),table.idx td:nth-child(5){display:none}
 }
