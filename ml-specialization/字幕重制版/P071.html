@@ -16,14 +16,14 @@ if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e
 <header class="top">
 <p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 高级学习算法</span><span class="sep">›</span><span>第 2 周</span></p>
 <h1>第 71 讲 更多层类型</h1>
-<p class="lead"><span>课程二 高级学习算法</span><span>第 2 周</span><span>9:12</span><span>分 P 71</span><span>59 段</span><span>7 图</span></p>
+<p class="lead"><span>课程二 高级学习算法</span><span>第 2 周</span><span>9:15</span><span>分 P 71</span><span>59 段</span><span>7 图</span></p>
 </header>
-<nav class="topnav"><a class="prev" href="P070.html">← 上一讲</a><span class="mid">第 71 / 72 讲</span><a class="next" href="P072.html">下一讲 →</a></nav>
+<nav class="topnav"><a class="prev" href="P070.html">← 上一讲</a><span class="mid">第 71 / 105 讲</span><a class="next" href="P072.html">下一讲 →</a></nav>
 <main>
 <p><span class="tx">到目前为止，我们使用的所有神经网络层都是全连接层类型，在这种层中，层内的每个神经元都接收来自前一层的所有激活值作为其输入。</span><span class="ts">00:03</span></p>
 <p><span class="tx">事实证明，仅使用全连接层类型，你实际上就能构建出一些相当强大的学习算法。而为了帮助你进一步建立关于神经网络能做什么的直觉，原来还存在一些具有其他特性的其他类型层。</span><span class="ts">00:16</span></p>
 <p><span class="tx">在本视频中，我想简要提及这一点，并给你一个不同类型的神经网络层的例子。</span><span class="ts">00:34</span></p>
-<p><span class="tx">回顾一下，在我们一直使用的全连接层中，比如说，第二个隐藏层中一个神经元的激活值，是前一层的每一个激活值 A 一的函数。n。</span><span class="ts">00:43</span></p>
+<p><span class="tx">回顾一下，在我们一直使用的全连接层中，比如说，第二个隐藏层中一个神经元的激活值，是前一层的每一个激活值 A 一的函数。</span><span class="ts">00:43</span></p>
 <figure class="shot"><img src="img/P071/kf001.jpg" alt="画面 00:44" loading="lazy"><figcaption>画面 00:44</figcaption></figure>
 <figure class="shot"><img src="img/P071/kf002.jpg" alt="画面 00:50" loading="lazy"><figcaption>画面 00:50</figcaption></figure>
 <p><span class="tx">但事实证明，对于某些应用，设计神经网络的人可能会选择使用不同类型的层。</span><span class="ts">01:00</span></p>
@@ -42,7 +42,7 @@ if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e
 <p><span class="tx">嗯，这样做的一些好处是：首先，它加快了计算速度。</span><span class="ts">02:28</span></p>
 <p><span class="tx">第二个优势是，使用这种称为卷积层的神经网络，可能需要的训练数据更少。</span><span class="ts">02:34</span></p>
 <p><span class="tx">或者，它也可以不那么容易过拟合。</span><span class="ts">02:43</span></p>
-<p><span class="tx">你在之前的课程中听过我谈过一些关于过拟合的问题，但这是我们下周在讨论使用学习算法的实用技巧时会更深入探讨的内容。N。</span><span class="ts">02:47</span></p>
+<p><span class="tx">你在之前的课程中听过我谈过一些关于过拟合的问题，但这是我们下周在讨论使用学习算法的实用技巧时会更深入探讨的内容。</span><span class="ts">02:47</span></p>
 <p><span class="tx">这种特定类型的层，即每个神经元只查看输入图像的一个区域，被称为卷积层。</span><span class="ts">03:01</span></p>
 <p><span class="tx">一位名叫的研究人员弄清楚了如何让卷积层有效工作的许多细节，并普及了它们的使用。</span><span class="ts">03:11</span></p>
 <p><span class="tx">让我更详细地说明一下卷积层。</span><span class="ts">03:21</span></p>
@@ -73,10 +73,10 @@ if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e
 <figure class="shot"><img src="img/P071/kf006.jpg" alt="画面 06:36" loading="lazy"><figcaption>画面 06:36</figcaption></figure>
 <p><span class="tx">然后我第二个隐藏层中的第二个单元可能只查看另外五个数值，比如说 A 三到 A 七。</span><span class="ts">06:41</span></p>
 <p><span class="tx">而这一层的第三个，也就是最后一个隐藏单元只会查看 A 五到 A 九。</span><span class="ts">06:50</span></p>
-<p><span class="tx">然后也许最终，这些激活值 A 二会被输入到一个 sigmoid 单元，该单元确实会查看 A 二的所有这三个值，以便对是否存在心脏病进行二分类。N。</span><span class="ts">06:57</span></p>
-<p><span class="tx">所以，这将是一个神经网络的例子，其第一个隐藏层是卷积层，第二个隐藏层也是卷积层，然后输出层是一个 sigmoid 层。n。</span><span class="ts">07:15</span></p>
+<p><span class="tx">然后也许最终，这些激活值 A 二会被输入到一个 sigmoid 单元，该单元确实会查看 A 二的所有这三个值，以便对是否存在心脏病进行二分类。</span><span class="ts">06:57</span></p>
+<p><span class="tx">所以，这将是一个神经网络的例子，其第一个隐藏层是卷积层，第二个隐藏层也是卷积层，然后输出层是一个 sigmoid 层。</span><span class="ts">07:15</span></p>
 <p><span class="tx">事实证明，对于卷积层，你有许多架构选择，比如单个神经元应该查看多大的输入窗口，以及每层应该有多少个神经元。</span><span class="ts">07:28</span></p>
-<p><span class="tx">通过有效地选择这些架构参数，你可以构建出新版本的神经网络，它们对于某些应用来说，甚至可能比全连接层更有效。N。</span><span class="ts">07:41</span></p>
+<p><span class="tx">通过有效地选择这些架构参数，你可以构建出新版本的神经网络，它们对于某些应用来说，甚至可能比全连接层更有效。</span><span class="ts">07:41</span></p>
 <figure class="shot"><img src="img/P071/kf007.jpg" alt="画面 07:41" loading="lazy"><figcaption>画面 07:41</figcaption></figure>
 <p><span class="tx">回顾一下，卷积层和卷积神经网络的内容就是这些。</span><span class="ts">07:54</span></p>
 <p><span class="tx">在这门课中，我不会更深入地讲解卷积网络，你也不需要了解任何关于它们的知识来完成作业并顺利学完这门课。</span><span class="ts">07:59</span></p>

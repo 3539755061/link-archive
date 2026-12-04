@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 75 讲 决定下一步尝试什么 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 高级学习算法</span><span class="sep">›</span><span>第 3 周</span></p>
+<h1>第 75 讲 决定下一步尝试什么</h1>
+<p class="lead"><span>课程二 高级学习算法</span><span>第 3 周</span><span>4:20</span><span>分 P 75</span><span>33 段</span><span>3 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P074.html">← 上一讲</a><span class="mid">第 75 / 105 讲</span><a class="next" href="P076.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">到现在为止，你已经见识了很多不同的学习算法，包括线性回归、逻辑回归，甚至深度学习或神经网络。</span><span class="ts">00:04</span></p>
+<p><span class="tx">下周，你还会看到决策树。</span><span class="ts">00:14</span></p>
+<p><span class="tx">所以你现在拥有了很多强大的机器学习工具。</span><span class="ts">00:18</span></p>
+<p><span class="tx">但你如何有效使用这些工具呢？</span><span class="ts">00:22</span></p>
+<p><span class="tx">我见过一些团队花费六个月时间构建一个机器学习系统，而我认为一个更有经验的团队可能只需几周就能完成。</span><span class="ts">00:24</span></p>
+<p><span class="tx">你能多快地让一个机器学习系统良好运行，其效率在很大程度上取决于你在机器学习项目过程中，能否反复就下一步做什么做出正确决策。</span><span class="ts">00:35</span></p>
+<p><span class="tx">所以在本周，我希望与你分享一些关于如何在机器学习项目中决定下一步做什么的技巧，我希望能为你最终节省大量时间。</span><span class="ts">00:49</span></p>
+<p><span class="tx">那么，我们来看看关于如何构建机器学习系统的一些建议。让我们从一个例子开始。</span><span class="ts">01:00</span></p>
+<figure class="shot"><img src="img/P075/kf001.jpg" alt="画面 01:06" loading="lazy"><figcaption>画面 01:06</figcaption></figure>
+<p><span class="tx">假设你已经实现了正则化线性回归来预测房价。</span><span class="ts">01:08</span></p>
+<p><span class="tx">因此，你拥有学习算法通常的代价函数，即平方误差加上这个正则化项。</span><span class="ts">01:12</span></p>
+<p><span class="tx">但如果训练完模型后，你发现它在预测中产生了不可接受的大误差，你接下来会尝试什么？</span><span class="ts">01:19</span></p>
+<p><span class="tx">当你构建一个机器学习算法时，通常有许多不同的方法可以尝试。</span><span class="ts">01:29</span></p>
+<figure class="shot"><img src="img/P075/kf002.jpg" alt="画面 01:34" loading="lazy"><figcaption>画面 01:34</figcaption></figure>
+<p><span class="tx">例如，你可能会决定获取更多的训练样本，因为似乎有更多数据就应该有帮助，对吧？</span><span class="ts">01:35</span></p>
+<p><span class="tx">或者，也许你认为我们可能拥有太多的特征。</span><span class="ts">01:43</span></p>
+<p><span class="tx">你可以尝试使用一个更小的特征集。</span><span class="ts">01:48</span></p>
+<p><span class="tx">再或者，你可能想获取额外的特征，比如寻找房屋的额外属性，扔进你的数据里。</span><span class="ts">01:52</span></p>
+<p><span class="tx">也许那将有助于它做得更好。</span><span class="ts">01:59</span></p>
+<p><span class="tx">或者你可能拿现有特征，x 一、x 二等等，尝试添加多项式特征，如 x 一的平方、x 二的平方、x 一乘 x 二。</span><span class="ts">02:03</span></p>
+<p><span class="tx">或者你可能怀疑 lambda 的值选得是否合适，你可能会说，嗯，也许它太大了，我想减小它。</span><span class="ts">02:16</span></p>
+<p><span class="tx">或者你可能会说，哦，也许它太小了。</span><span class="ts">02:25</span></p>
+<p><span class="tx">因此，在任何给定的机器学习应用中，往往情况是，其中一些尝试可能是富有成效的，而另一些则。</span><span class="ts">02:33</span></p>
+<p><span class="tx">有效构建机器学习算法的关键在于，你是否能找到一种方法，在决定将时间投入到何处时做出正确的选择。</span><span class="ts">02:43</span></p>
+<p><span class="tx">例如，我见过一些团队花费了几乎好几个月的时间去收集更多的训练样本，认为更多的训练数据肯定有帮助。</span><span class="ts">02:53</span></p>
+<p><span class="tx">但事实证明，有时它帮助很大，有时则没有。</span><span class="ts">03:04</span></p>
+<p><span class="tx">所以在本周，你将学习如何执行一套诊断方法。</span><span class="ts">03:09</span></p>
+<figure class="shot"><img src="img/P075/kf003.jpg" alt="画面 03:09" loading="lazy"><figcaption>画面 03:09</figcaption></figure>
+<p><span class="tx">我所说的诊断，是指你可以运行的一种测试，用以洞察学习算法中哪些部分有效或无效，进而为改进其性能提供指导。</span><span class="ts">03:15</span></p>
+<p><span class="tx">其中一些诊断将告诉你诸如：是否值得花几周甚至几个月时间去收集更多训练数据？</span><span class="ts">03:27</span></p>
+<p><span class="tx">因为如果值得，那么你就可以继续投入去获取更多数据，这有望带来性能提升。</span><span class="ts">03:35</span></p>
+<p><span class="tx">而如果不值得，那么运行这个诊断可能就为你省下了数月的时间。</span><span class="ts">03:44</span></p>
+<p><span class="tx">你在本周还会看到的一点是，诊断可能需要时间来实施，但运行它们可以是你时间利用上非常划算的一件事。</span><span class="ts">03:50</span></p>
+<p><span class="tx">因此，本周我们将花大量时间讨论你可以使用的不同诊断方法，为你如何改进学习算法的性能提供指导。</span><span class="ts">04:01</span></p>
+<p><span class="tx">但首先，我们来看看如何评估你的学习算法的性能。</span><span class="ts">04:10</span></p>
+<p><span class="tx">让我们在下一视频中去做这件事。</span><span class="ts">04:16</span></p>
+</main>
+<nav class="pager"><a href="P074.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P076.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1DLRbBTE6E 的字幕 OCR 重制版，共 33 个带时间戳的段落、3 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P074.html" title="上一讲">↑</a><a href="P076.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

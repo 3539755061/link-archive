@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 77 讲 模型选择与训练交叉验证测试集 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 高级学习算法</span><span class="sep">›</span><span>第 3 周</span></p>
+<h1>第 77 讲 模型选择与训练交叉验证测试集</h1>
+<p class="lead"><span>课程二 高级学习算法</span><span>第 3 周</span><span>14:41</span><span>分 P 77</span><span>90 段</span><span>12 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P076.html">← 上一讲</a><span class="mid">第 77 / 105 讲</span><a class="next" href="P078.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">在上一视频中，你看到了如何使用测试集来评估模型的性能。</span><span class="ts">00:02</span></p>
+<p><span class="tx">让我们在本视频中对这个想法做进一步改进，这将使你能够使用一种技术，自动为你的机器学习算法选择一个好的模型。</span><span class="ts">00:08</span></p>
+<p><span class="tx">我们之前看到的一点是，一旦模型的参数 w 和 b 已经拟合到训练集上，训练误差可能并不能很好地指示该算法在新样本（不在训练集中的样本）上的表现有多好，或者说泛化能力有多强。</span><span class="ts">00:19</span></p>
+<figure class="shot"><img src="img/P077/kf001.jpg" alt="画面 00:21" loading="lazy"><figcaption>画面 00:21</figcaption></figure>
+<figure class="shot"><img src="img/P077/kf002.jpg" alt="画面 00:24" loading="lazy"><figcaption>画面 00:24</figcaption></figure>
+<p><span class="tx">特别是，就这个例子而言，训练误差将几乎为零，而这很可能远低于实际的泛化误差。</span><span class="ts">00:38</span></p>
+<figure class="shot"><img src="img/P077/kf003.jpg" alt="画面 00:40" loading="lazy"><figcaption>画面 00:40</figcaption></figure>
+<p><span class="tx">我所说的泛化误差，是指算法在未包含于训练集的新样本上的平均误差。</span><span class="ts">00:48</span></p>
+<p><span class="tx">你在上一视频中看到的是，J 测试，即算法在未训练过的样本上的表现，将是衡量模型在新数据上可能表现如何的更好指标。</span><span class="ts">00:56</span></p>
+<p><span class="tx">我所指的新数据，是那些不在训练集中的其他数据。</span><span class="ts">01:09</span></p>
+<p><span class="tx">我们来看看这如何影响我们可能使用测试集为给定机器学习应用选择模型的方式。</span><span class="ts">01:14</span></p>
+<figure class="shot"><img src="img/P077/kf004.jpg" alt="画面 01:16" loading="lazy"><figcaption>画面 01:16</figcaption></figure>
+<p><span class="tx">因此，如果你正在拟合一个函数来预测房价或解决其他一些回归问题，你可能会考虑的一个模型是拟合一个像这样的线性模型。</span><span class="ts">01:23</span></p>
+<p><span class="tx">这是一个一阶多项式。</span><span class="ts">01:34</span></p>
+<p><span class="tx">我将在这张幻灯片上用 d 等于一来表示拟合一个一阶或一次多项式。</span><span class="ts">01:36</span></p>
+<p><span class="tx">如果你将一个像这样的模型拟合到你的训练集上，你会得到一些参数 w 和 b，然后你可以计算 J 测试来估计它在新的数据上泛化得有多好。</span><span class="ts">01:44</span></p>
+<p><span class="tx">在这张幻灯片上，我将使用 w 一 b 一的上标来表示，这些是你拟合一个一阶多项式或 d 等于一的多项式所得到的参数。</span><span class="ts">01:56</span></p>
+<p><span class="tx">现在，你可能还会考虑拟合一个二阶多项式或二次模型。</span><span class="ts">02:11</span></p>
+<p><span class="tx">如果你将其拟合到训练集上，你会得到一些参数 w 二 b 二。</span><span class="ts">02:19</span></p>
+<p><span class="tx">然后你可以类似地在你的测试集上评估这些参数，得到 J 测试(w 二，b 二)。</span><span class="ts">02:26</span></p>
+<p><span class="tx">这将让你对二阶多项式的表现有所了解。</span><span class="ts">02:36</span></p>
+<p><span class="tx">你还可以继续尝试 d 等于三。</span><span class="ts">02:40</span></p>
+<p><span class="tx">那是一个像这样的三阶或三次多项式，拟合参数并同样得到 J 测试。</span><span class="ts">02:43</span></p>
+<p><span class="tx">你可能会一直这样做，直到，比如，你尝试到十阶多项式，最终得到 J 测试(w 十，b 十)。</span><span class="ts">02:53</span></p>
+<p><span class="tx">这让你了解十阶多项式的表现如何。</span><span class="ts">03:03</span></p>
+<p><span class="tx">那么，一个你可以尝试的程序，这其实并不是最佳程序，但你可以尝试的一件事是，查看所有这些测试值，看看哪一个给了你最低的值。</span><span class="ts">03:07</span></p>
+<p><span class="tx">假设你发现五阶多项式的 J 测试，即对于 w 五 b 五的 J 测试值最低。</span><span class="ts">03:22</span></p>
+<p><span class="tx">如果是那样，你可能会决定五阶多项式，d 等于五，表现最好，并为你的应用选择那个模型。</span><span class="ts">03:32</span></p>
+<p><span class="tx">如果你想估计这个模型的表现如何，你可以做的一件事，但这其实是一个稍有缺陷的流程，就是报告测试集误差，J 测试（w 五，b 五）。</span><span class="ts">03:41</span></p>
+<p><span class="tx">这个流程有缺陷的原因是，J 测试(w 五，b 五)很可能是对泛化误差的乐观估计。</span><span class="ts">03:55</span></p>
+<p><span class="tx">换句话说，它很可能低于实际的泛化误差。</span><span class="ts">04:06</span></p>
+<p><span class="tx">原因是，在这张幻灯片我们讨论的流程中，我们基本上拟合了一个额外的参数，即 d，多项式的次数，并且我们使用测试集选择了这个参数。</span><span class="ts">04:12</span></p>
+<p><span class="tx">在上一张幻灯片中，我们看到，如果你将 w 和 b 拟合到训练数据上，那么训练数据将是泛化误差的过于乐观的估计。</span><span class="ts">04:26</span></p>
+<p><span class="tx">事实证明，如果你使用测试集选择了参数 d，那么测试集 J 测试现在就是一个过于乐观的估计，即低于泛化误差的实际估计。</span><span class="ts">04:39</span></p>
+<p><span class="tx">因此，这张幻灯片上的特定流程是有缺陷的，我不推荐使用它。</span><span class="ts">04:52</span></p>
+<p><span class="tx">相反，如果你想自动选择一个模型，比如决定使用多少次多项式，以下是你修改训练和测试流程以进行模型选择的方法。</span><span class="ts">04:58</span></p>
+<figure class="shot"><img src="img/P077/kf005.jpg" alt="画面 05:10" loading="lazy"><figcaption>画面 05:10</figcaption></figure>
+<p><span class="tx">我这里所说的模型选择，是指在不同的模型之间进行选择，比如你可能考虑用于你的机器学习应用的这十个不同的模型。</span><span class="ts">05:11</span></p>
+<figure class="shot"><img src="img/P077/kf006.jpg" alt="画面 05:23" loading="lazy"><figcaption>画面 05:23</figcaption></figure>
+<p><span class="tx">我们修改此流程的方式是，不是将你的数据仅仅分成两个子集，即训练集和测试集，而是要将你的数据分成三个不同的子集，我们将它们称为训练集、交叉验证集，以及测试集。</span><span class="ts">05:24</span></p>
+<p><span class="tx">因此，以我们之前那十个训练样本的例子来说，我们可能将其中的百分之六十放入训练集。</span><span class="ts">05:42</span></p>
+<figure class="shot"><img src="img/P077/kf007.jpg" alt="画面 05:44" loading="lazy"><figcaption>画面 05:44</figcaption></figure>
+<p><span class="tx">所以我们将用于训练集部分的符号将和以前一样，只不过现在 m 下标训练，即训练样本的数量，将变成六。</span><span class="ts">05:55</span></p>
+<p><span class="tx">我们可能将百分之二十的数据放入交叉验证集。</span><span class="ts">06:07</span></p>
+<p><span class="tx">我将使用 x 下标 CV 上标一，y 下标 CV 上标一来表示第一个交叉验证样本。</span><span class="ts">06:15</span></p>
+<p><span class="tx">所以 CV 代表交叉验证，N 一直到 x 下标 CV 上标(m 下标 CV)和 y 下标 CV 上标(m 下标 CV)。</span><span class="ts">06:25</span></p>
+<p><span class="tx">这里，此例中 m 下标 CV 等于二，是交叉验证样本的数量。</span><span class="ts">06:34</span></p>
+<p><span class="tx">最后，我们还有测试集，和之前一样。</span><span class="ts">06:42</span></p>
+<p><span class="tx">即 x 上标一到 x 上标（m 下标测试）以及 y 上标一到 y 上标（m 下标测试），这里 m 下标测试等于二。</span><span class="ts">06:46</span></p>
+<p><span class="tx">我们将在下一张幻灯片中看到如何使用交叉验证集。</span><span class="ts">07:02</span></p>
+<p><span class="tx">因此，我们修改流程的方式是，你已见过训练集和测试集，而我们将引入一个新的数据子集，称为交叉验证集。</span><span class="ts">07:07</span></p>
+<p><span class="tx">交叉验证这个名字指的是，这是一个额外的数据集，我们将用它来检查或交叉检查不同模型的有效性，或者准确说是准确性。</span><span class="ts">07:21</span></p>
+<p><span class="tx">我不认为这是个多好的名字，但这就是机器学习领域的人们对这个额外数据集的称呼。</span><span class="ts">07:34</span></p>
+<p><span class="tx">你可能也听到人们简称它为验证集。</span><span class="ts">07:42</span></p>
+<p><span class="tx">它只是比交叉验证少几个音节。</span><span class="ts">07:46</span></p>
+<p><span class="tx">或者在某些应用中，人们也称它为开发集，意思基本相同。</span><span class="ts">07:50</span></p>
+<p><span class="tx">或者简称，有时你听到人们称它为 dev 集。</span><span class="ts">07:56</span></p>
+<p><span class="tx">但所有这些术语的意思都和交叉验证集一样。</span><span class="ts">08:01</span></p>
+<p><span class="tx">我个人最常使用集这个词，因为它是说出来最短最快的方式。</span><span class="ts">08:06</span></p>
+<p><span class="tx">但机器学习从业者可能稍微更常用交叉验证这个词。</span><span class="ts">08:14</span></p>
+<figure class="shot"><img src="img/P077/kf008.jpg" alt="画面 08:18" loading="lazy"><figcaption>画面 08:18</figcaption></figure>
+<p><span class="tx">因此，有了这三个数据子集（训练集、交叉验证集和测试集），你就可以使用这三个公式来计算训练误差、交叉验证误差和测试误差。</span><span class="ts">08:20</span></p>
+<p><span class="tx">像往常一样，这些项都不包括训练目标中包含的正则化项。</span><span class="ts">08:33</span></p>
+<p><span class="tx">中间这个新的项，交叉验证误差，就是你的 m 下标 CV 个交叉验证样本在，比如说，平方误差上的平均。</span><span class="ts">08:40</span></p>
+<p><span class="tx">而这一项，除了被称为交叉验证误差，也常被简称为验证误差，甚至是开发集误差或验证误差。</span><span class="ts">08:51</span></p>
+<p><span class="tx">有了这三个衡量学习算法性能的指标，这就是你如何进行模型选择的方法。</span><span class="ts">09:03</span></p>
+<figure class="shot"><img src="img/P077/kf009.jpg" alt="画面 09:10" loading="lazy"><figcaption>画面 09:10</figcaption></figure>
+<p><span class="tx">用这十个模型，和之前幻灯片上一样，d 等于一，d 等于二，一直到十次或十阶多项式，你可以拟合参数 w 一，b 一。</span><span class="ts">09:14</span></p>
+<p><span class="tx">但不是在你的测试集上评估它，而是改为在交叉验证集上评估这些参数，并计算 J 下标 CV(w 一，b 一)。</span><span class="ts">09:30</span></p>
+<p><span class="tx">类似地，对于第二个模型，你得到 J 下标 CV(w 二，b 二)，一直到 J 下标 CV(w 十，b 十)。</span><span class="ts">09:42</span></p>
+<p><span class="tx">然后，为了选择一个模型，你会查看哪个模型具有最低的交叉验证误差。</span><span class="ts">09:53</span></p>
+<p><span class="tx">具体来说，假设 J 下标 CV(w 四，b 四)是最低的。</span><span class="ts">10:03</span></p>
+<p><span class="tx">那么，这意味着你将选择这个四次多项式作为你将用于此应用的模型。</span><span class="ts">10:10</span></p>
+<p><span class="tx">最后，如果你想报告对该模型在新数据上泛化能力如何的误差估计，你将使用数据的第三个子集，即测试集，来做到这一点，并报告出 J 下标测试(w 四，b 四)。</span><span class="ts">10:16</span></p>
+<p><span class="tx">你注意到，在整个流程中，你使用训练集拟合了这些参数。</span><span class="ts">10:34</span></p>
+<p><span class="tx">然后你使用交叉验证集选择了参数 d，或者说选择了多项式的次数。</span><span class="ts">10:42</span></p>
+<p><span class="tx">因此，至此，你还没有将任何参数（无论是 w、b 还是 d）拟合到测试集上。</span><span class="ts">10:49</span></p>
+<p><span class="tx">这就是为什么本例中的 J 测试将是对拥有参数 w 四 b 四的模型泛化误差的一个公平估计。</span><span class="ts">10:58</span></p>
+<p><span class="tx">因此，这提供了一种更好的模型选择过程，并且它使你能够自动做出决策，比如为你的线性回归模型选择一个合适的多项式阶数。</span><span class="ts">11:10</span></p>
+<p><span class="tx">这种模型选择过程也适用于在其他类型的模型中做出选择。</span><span class="ts">11:23</span></p>
+<figure class="shot"><img src="img/P077/kf010.jpg" alt="画面 11:24" loading="lazy"><figcaption>画面 11:24</figcaption></figure>
+<figure class="shot"><img src="img/P077/kf011.jpg" alt="画面 11:27" loading="lazy"><figcaption>画面 11:27</figcaption></figure>
+<p><span class="tx">例如，选择神经网络的架构。</span><span class="ts">11:29</span></p>
+<p><span class="tx">如果你正在拟合一个用于手写数字识别的模型，你可能会考虑像这样的三个模型，甚至可能是一组 p 比三个更大的模型，但这里是几个不同的神经网络：小的、稍大的、以及更大的。</span><span class="ts">11:32</span></p>
+<figure class="shot"><img src="img/P077/kf012.jpg" alt="画面 11:33" loading="lazy"><figcaption>画面 11:33</figcaption></figure>
+<p><span class="tx">为了帮助你决定你的神经网络应该有多少层以及每层应该有多少隐藏单元，你可以训练所有这三个模型，并最终得到参数 W 一、b 一。</span><span class="ts">11:50</span></p>
+<p><span class="tx">对于第一个模型，W 一、b 一；对于第二个模型，W 二、b 二；以及对于第三个模型，W 三、b 三。</span><span class="ts">12:05</span></p>
+<p><span class="tx">然后你可以使用你的交叉验证集，通过 J 下标 CV 来评估神经网络的性能。</span><span class="ts">12:14</span></p>
+<p><span class="tx">由于这是一个分类问题，J 下标 CV 最常用的选择是将其计算为该算法在交叉验证样本上错误分类的比例。</span><span class="ts">12:22</span></p>
+<p><span class="tx">你会用全部三个模型来计算它，然后挑选那个。</span><span class="ts">12:33</span></p>
+<p><span class="tx">具有最低交叉验证误差的模型。</span><span class="ts">12:40</span></p>
+<p><span class="tx">因此，如果在这个例子中，这个具有最低的交叉验证误差，你就会选择第二个神经网络，并使用在这个模型上训练的参数。</span><span class="ts">12:43</span></p>
+<p><span class="tx">最后，如果你想报告泛化误差的估计值，你将使用测试集来估计你刚刚选择的这个神经网络将表现得如何。</span><span class="ts">12:56</span></p>
+<p><span class="tx">因此，在机器学习中，被认为是最佳实践的是，如果你必须对你的模型做出决策，例如拟合参数或选择模型架构（如神经网络架构或多项式次数，如果你在拟合线性回归）.，要仅使用你的训练集来做所有这些决策。</span><span class="ts">13:07</span></p>
+<p><span class="tx">和你的交叉验证集，并且在仍然对你的学习算法做决策期间，完全不要看你的测试集。</span><span class="ts">13:28</span></p>
+<p><span class="tx">只有在你拿出一个最终的模型之后，才到那时再在测试集上评估它。</span><span class="ts">13:36</span></p>
+<p><span class="tx">因为你没有使用测试集做任何决策，这确保了你的测试集对你的模型在新数据上泛化得如何是一个公平的，而非过度乐观的估计。</span><span class="ts">13:44</span></p>
+<p><span class="tx">这实际上是一个非常广泛使用的流程。</span><span class="ts">14:00</span></p>
+<p><span class="tx">我一直用它来自动选择为给定的机器学习应用使用什么模型。</span><span class="ts">14:04</span></p>
+<p><span class="tx">现在，在本周早些时候，我提到了运行诊断程序来决定如何改进学习算法的性能。</span><span class="ts">14:10</span></p>
+<p><span class="tx">现在你有了评估学习算法，甚至自动选择模型的方法，让我们更深入地看一些诊断的示例。</span><span class="ts">14:18</span></p>
+<p><span class="tx">我所知的、并且我在很多机器学习应用中使用的最强大的诊断方法，叫做偏差和方差。</span><span class="ts">14:28</span></p>
+</main>
+<nav class="pager"><a href="P076.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P078.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1DLRbBTE6E 的字幕 OCR 重制版，共 90 个带时间戳的段落、12 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P076.html" title="上一讲">↑</a><a href="P078.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

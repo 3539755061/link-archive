@@ -16,9 +16,9 @@ if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e
 <header class="top">
 <p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 高级学习算法</span><span class="sep">›</span><span>第 2 周</span></p>
 <h1>第 67 讲 带 Softmax 输出的神经网络</h1>
-<p class="lead"><span>课程二 高级学习算法</span><span>第 2 周</span><span>7:49</span><span>分 P 67</span><span>54 段</span><span>9 图</span></p>
+<p class="lead"><span>课程二 高级学习算法</span><span>第 2 周</span><span>7:52</span><span>分 P 67</span><span>54 段</span><span>9 图</span></p>
 </header>
-<nav class="topnav"><a class="prev" href="P066.html">← 上一讲</a><span class="mid">第 67 / 72 讲</span><a class="next" href="P068.html">下一讲 →</a></nav>
+<nav class="topnav"><a class="prev" href="P066.html">← 上一讲</a><span class="mid">第 67 / 105 讲</span><a class="next" href="P068.html">下一讲 →</a></nav>
 <main>
 <p><span class="tx">为了构建一个能执行多类分类的神经网络，我们将采用 softmax 回归模型，并将其本质上放入神经网络的输出层。</span><span class="ts">00:02</span></p>
 <p><span class="tx">我们来看看具体如何操作。</span><span class="ts">00:15</span></p>
@@ -27,7 +27,7 @@ if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e
 <p><span class="tx">如果你现在想进行十个类别的手写数字分类，也就是从零到九的所有数字，那么我们将把这个神经网络改成有十个输出单元，就像这样。</span><span class="ts">00:28</span></p>
 <p><span class="tx">而这个新的输出层将是一个 softmax 输出层。</span><span class="ts">00:44</span></p>
 <p><span class="tx">所以有时我们会说这个神经网络有一个 softmax 输出，或者说这个输出层是一个 softmax 层。</span><span class="ts">00:48</span></p>
-<p><span class="tx">在这个神经网络中，前向传播的工作方式是，给定一个输入 x，a 一的计算方式与之前完全相同，然后第二个隐藏层的激活值 a 二也以完全相同的方式计算。H。</span><span class="ts">00:57</span></p>
+<p><span class="tx">在这个神经网络中，前向传播的工作方式是，给定一个输入 x，a 一的计算方式与之前完全相同，然后第二个隐藏层的激活值 a 二也以完全相同的方式计算。</span><span class="ts">00:57</span></p>
 <figure class="shot"><img src="img/P067/kf002.jpg" alt="画面 00:58" loading="lazy"><figcaption>画面 00:58</figcaption></figure>
 <figure class="shot"><img src="img/P067/kf003.jpg" alt="画面 01:14" loading="lazy"><figcaption>画面 01:14</figcaption></figure>
 <p><span class="tx">现在我们需要计算这个输出层的激活值，也就是 a 三。</span><span class="ts">01:14</span></p>
@@ -41,7 +41,7 @@ if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e
 <p><span class="tx">为了完整性，如果你想指明这些是与第三层相关的量，技术上我应该在这些地方加上上标三。</span><span class="ts">02:22</span></p>
 <p><span class="tx">这确实会让符号看起来更杂乱一些，但这明确指出了，例如，这是 z 下标三一的值，而这些是与该神经网络第三层的第一个单元相关的参数。</span><span class="ts">02:34</span></p>
 <p><span class="tx">有了这个，你的 softmax 输出层现在就能给出 y 为这十个可能输出标签中任何一个的概率估计。</span><span class="ts">02:52</span></p>
-<p><span class="tx">我想提一下，softmax 层，有时也称为 softmax 激活函数，与目前我们见过的其他激活函数，如 sigmoid、relu 和线性函数相比，它在一个方面有点不寻常，那就是当我们考虑 sigmoid、relu 或线性激活函数时，A 一是 Z 一的函数， n。</span><span class="ts">03:02</span></p>
+<p><span class="tx">我想提一下，softmax 层，有时也称为 softmax 激活函数，与目前我们见过的其他激活函数，如 sigmoid、relu 和线性函数相比，它在一个方面有点不寻常，那就是当我们考虑 sigmoid、relu 或线性激活函数时，A 一是 Z 一的函数。</span><span class="ts">03:02</span></p>
 <figure class="shot"><img src="img/P067/kf005.jpg" alt="画面 03:10" loading="lazy"><figcaption>画面 03:10</figcaption></figure>
 <p><span class="tx">A 二是 Z 二且仅是 Z 二的函数。</span><span class="ts">03:27</span></p>
 <figure class="shot"><img src="img/P067/kf006.jpg" alt="画面 03:27" loading="lazy"><figcaption>画面 03:27</figcaption></figure>

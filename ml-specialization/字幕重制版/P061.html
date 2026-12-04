@@ -16,30 +16,30 @@ if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e
 <header class="top">
 <p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 高级学习算法</span><span class="sep">›</span><span>第 2 周</span></p>
 <h1>第 61 讲 训练详解</h1>
-<p class="lead"><span>课程二 高级学习算法</span><span>第 2 周</span><span>14:09</span><span>分 P 61</span><span>90 段</span><span>10 图</span></p>
+<p class="lead"><span>课程二 高级学习算法</span><span>第 2 周</span><span>14:14</span><span>分 P 61</span><span>90 段</span><span>10 图</span></p>
 </header>
-<nav class="topnav"><a class="prev" href="P060.html">← 上一讲</a><span class="mid">第 61 / 72 讲</span><a class="next" href="P062.html">下一讲 →</a></nav>
+<nav class="topnav"><a class="prev" href="P060.html">← 上一讲</a><span class="mid">第 61 / 105 讲</span><a class="next" href="P062.html">下一讲 →</a></nav>
 <main>
 <p><span class="tx">让我们来看看，用 TensorFlow 代码训练神经网络的细节，它到底在做什么。</span><span class="ts">00:02</span></p>
 <p><span class="tx">我们来深入探讨一下。</span><span class="ts">00:10</span></p>
 <p><span class="tx">在了解训练神经网络的细节之前，我们先回顾一下，在上一个课程中是如何训练逻辑回归模型的。</span><span class="ts">00:13</span></p>
 <figure class="shot"><img src="img/P061/kf001.jpg" alt="画面 00:14" loading="lazy"><figcaption>画面 00:14</figcaption></figure>
 <p><span class="tx">构建逻辑回归模型的第一步，是给定输入特征 x 和参数 w、b，指定如何计算输出。</span><span class="ts">00:22</span></p>
-<p><span class="tx">所以在第一门课中，我们说逻辑回归函数预测 f(x)等于 g，也就是对 w 点乘 x 加 b 应用 sigmoid 函数，即对 w 点乘 x 加 b 应用 sigmoid 函数。n。</span><span class="ts">00:34</span></p>
+<p><span class="tx">所以在第一门课中，我们说逻辑回归函数预测 f(x)等于 g，也就是对 w 点乘 x 加 b 应用 sigmoid 函数，即对 w 点乘 x 加 b 应用 sigmoid 函数。</span><span class="ts">00:34</span></p>
 <p><span class="tx">所以如采2定 W 点乘 X 加 b，那么 f 就等于一除以一加 e 的负 z 次方。</span><span class="ts">00:50</span></p>
 <p><span class="tx">我们必须指定逻辑回归从输入到输出的函数是什么。</span><span class="ts">01:05</span></p>
 <p><span class="tx">这取决于输入 x 和模型的参数。</span><span class="ts">01:12</span></p>
 <p><span class="tx">第二步，训练逻辑回归模型需要指定损失函数，还有成本函数。</span><span class="ts">01:17</span></p>
-<p><span class="tx">你或许还记得，损失函数是指，如果逻辑回归输出 f(x)，而真实标签，也就是训练集中的实际标签是 y，那么该单个训练样本的损失，等于负 y 乘以 log(f(x))，再减去一减 y 乘以 log（一减 f（x))。</span><span class="ts">01:26</span></p>
+<p><span class="tx">你或许还记得，损失函数是指，如果逻辑回归输出 f(x)，而真实标签，也就是训练集中的实际标签是 y，那么该单个训练样本的损失，等于负 y 乘以 log(f(x))，再减去一减 y 乘以 log(一减 f(x))。</span><span class="ts">01:26</span></p>
 <p><span class="tx">也就是训练集中的实际标签是 y，那么该单个训练样本的损失，等于负 y 乘以 log(f(x))，再减去一减 y 乘以 log(一减 f(x))。</span><span class="ts">01:37</span></p>
 <p><span class="tx">这衡量了逻辑回归在单个训练样本(x,y)上的表现好坏。</span><span class="ts">01:50</span></p>
 <p><span class="tx">有了损失函数的定义，我们接着定义成本函数。</span><span class="ts">02:00</span></p>
 <p><span class="tx">而成本函数是参数 w 和 b 的函数。</span><span class="ts">02:07</span></p>
-<p><span class="tx">它就是对所有 m 个训练样本的损失函数求平均值，这些损失函数是在 m 个训练样本(x 一，Y 一)到(x，）上计算得出的。N。</span><span class="ts">02:11</span></p>
+<p><span class="tx">它就是对所有 m 个训练样本的损失函数求平均值，这些损失函数是在 m 个训练样本(x 一，Y 一)到(x，)上计算得出的。</span><span class="ts">02:11</span></p>
 <p><span class="tx">请记住，按照我们使用的惯例，损失函数是学习算法的输出和真实标签的函数，针对单个训练样本计算。</span><span class="ts">02:26</span></p>
 <p><span class="tx">而成本函数 J，则是在整个训练集上计算的损失函数的平均值。</span><span class="ts">02:39</span></p>
 <p><span class="tx">这就是我们构建逻辑回归时的第二步。</span><span class="ts">02:47</span></p>
-<p><span class="tx">然后，训练逻辑回归模型的第三步，也是最后一步，是使用一种算法，特别是梯度下降，来最小化那个成本函数 J(w,b)，将其作为参数 w 和 b 的函数来最小化。 N。</span><span class="ts">02:52</span></p>
+<p><span class="tx">然后，训练逻辑回归模型的第三步，也是最后一步，是使用一种算法，特别是梯度下降，来最小化那个成本函数 J(w,b)，将其作为参数 w 和 b 的函数来最小化。</span><span class="ts">02:52</span></p>
 <p><span class="tx">我们使用梯度下降来最小化成本 J，将其作为参数的函数，其中 w 更新为 w 减去学习率 alpha 乘以 J 对 w 的导数。</span><span class="ts">03:09</span></p>
 <p><span class="tx">类似地，b 更新为 b 减去学习率 alpha 乘以 J 对 b 的导数。</span><span class="ts">03:24</span></p>
 <p><span class="tx">通过这三步，第一步，指定给定输入 x 和参数时如何计算输出。</span><span class="ts">03:35</span></p>
@@ -59,7 +59,7 @@ if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e
 <p><span class="tx">第一步，给定输入 X 和参数 W、B，指定如何计算输出。</span><span class="ts">05:05</span></p>
 <figure class="shot"><img src="img/P061/kf003.jpg" alt="画面 05:05" loading="lazy"><figcaption>画面 05:05</figcaption></figure>
 <p><span class="tx">这段代码片段指定了神经网络的整个架构。</span><span class="ts">05:12</span></p>
-<p><span class="tx">它告诉你，第一个隐藏层有二十五个隐藏单元，接着下一层有十五个，然后有一个输出单元，并且我们使用的是 sigmoid 激活函数。n。</span><span class="ts">05:18</span></p>
+<p><span class="tx">它告诉你，第一个隐藏层有二十五个隐藏单元，接着下一层有十五个，然后有一个输出单元，并且我们使用的是 sigmoid 激活函数。</span><span class="ts">05:18</span></p>
 <p><span class="tx">因此，基于这段代码片段，我们也知道了参数有哪些：第一层的 w 一、b 一，第二层的参数，以及第三层的参数。</span><span class="ts">05:30</span></p>
 <p><span class="tx">所以这段代码片段指定了神经网络的整个架构，因此告诉 TensorFlow，为了计算输出 A 三或者 f，作为输入 X 和参数（这里我们记为 W、B）的函数，它需要的一切信息。</span><span class="ts">05:41</span></p>
 <figure class="shot"><img src="img/P061/kf004.jpg" alt="画面 06:04" loading="lazy"><figcaption>画面 06:04</figcaption></figure>
@@ -81,17 +81,17 @@ if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e
 <p><span class="tx">优化这个成本函数，将使神经网络拟合你的二元分类数据。</span><span class="ts">08:13</span></p>
 <p><span class="tx">如果你想解决回归问题而非分类问题，你也可以告诉 TensorFlow 使用不同的损失函数来编译你的模型。</span><span class="ts">08:21</span></p>
 <figure class="shot"><img src="img/P061/kf007.jpg" alt="画面 08:23" loading="lazy"><figcaption>画面 08:23</figcaption></figure>
-<p><span class="tx">例如，如果你有一个回归问题，并且如果你想最小化平方误差损失，这就是平方误差损失，如果你的学习算法输出 f(x)，目标或真实标签是 y，损失等于二分之一乘以平方误差，n。</span><span class="ts">08:34</span></p>
+<p><span class="tx">例如，如果你有一个回归问题，并且如果你想最小化平方误差损失，这就是平方误差损失，如果你的学习算法输出 f(x)，目标或真实标签是 y，损失等于二分之一乘以平方误差。</span><span class="ts">08:34</span></p>
 <p><span class="tx">这就是平方误差损失，如果你的学习算法输出 f(x)，目标或真实标签是 y，损失等于二分之一乘以平.方误差。</span><span class="ts">08:44</span></p>
 <p><span class="tx">那么你可以在 TensorFlow 中使用这个损失函数，也就是名字可能更直观的均方误差损失函数。</span><span class="ts">08:55</span></p>
 <p><span class="tx">在 TensorFlow 中，我们会尝试最小化均方误差。</span><span class="ts">09:05</span></p>
 <p><span class="tx">在这个表达式中，我用 J(W，B)来表示成本函数。</span><span class="ts">09:10</span></p>
 <p><span class="tx">成本函数是神经网络中所有参数的函数。</span><span class="ts">09:18</span></p>
-<p><span class="tx">所以你可以把大写 W 理解为包括 W 一、W 二、W 三，即整个神经网络中的所有 W 参数，而大写 B 则包括 B 一、B。</span><span class="ts">09:23</span></p>
+<p><span class="tx">所以你可以把大写 W 理解为包括 W 一、W 二、W 三，即整个神经网络中的所有 W 参数，而大写 B 则包括 B 一。</span><span class="ts">09:23</span></p>
 <figure class="shot"><img src="img/P061/kf008.jpg" alt="画面 09:25" loading="lazy"><figcaption>画面 09:25</figcaption></figure>
 <p><span class="tx">因此，如果你相对于 W 和 B 优化成本函数，你就是在尝试针对神经网络中的所有参数进行优化。</span><span class="ts">09:39</span></p>
 <p><span class="tx">在上面，我也是把 f(x)写为神经网络的输出。</span><span class="ts">09:50</span></p>
-<p><span class="tx">但如果你想，我们也可以写成 f(w,b)，如果我们想强调神经网络作为 x 函数的输出，取决于神经网络所有层中的所有参数。N。</span><span class="ts">09:56</span></p>
+<p><span class="tx">但如果你想，我们也可以写成 f(w,b)，如果我们想强调神经网络作为 x 函数的输出，取决于神经网络所有层中的所有参数。</span><span class="ts">09:56</span></p>
 <p><span class="tx">以上就是损失函数和成本函数。</span><span class="ts">10:09</span></p>
 <figure class="shot"><img src="img/P061/kf009.jpg" alt="画面 10:13" loading="lazy"><figcaption>画面 10:13</figcaption></figure>
 <p><span class="tx">最后，你会要求 TensorFlow 最小化成本函数。</span><span class="ts">10:14</span></p>
@@ -100,7 +100,7 @@ if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e
 <p><span class="tx">对于参数也是类似操作。</span><span class="ts">10:51</span></p>
 <p><span class="tx">在进行，比如说，一百次梯度下降迭代后，你有望得到较好的参数值。</span><span class="ts">10:56</span></p>
 <p><span class="tx">为了使用梯度下降，你需要计算的关键就是这些偏导数项。</span><span class="ts">11:05</span></p>
-<p><span class="tx">而 TensorFlow 所做的，事实上也是神经网络训练的标准做法，是使用一种称为反向传播的算法来计算这些偏导数项。TensorFlow 可以为你完成所有这些事。N。</span><span class="ts">11:12</span></p>
+<p><span class="tx">而 TensorFlow 所做的，事实上也是神经网络训练的标准做法，是使用一种称为反向传播的算法来计算这些偏导数项。TensorFlow 可以为你完成所有这些事。</span><span class="ts">11:12</span></p>
 <p><span class="tx">它在这个叫做 fit 的函数中实现了反向传播。</span><span class="ts">11:28</span></p>
 <p><span class="tx">所以你需要做的就是调用 model.fit(x,y)，也就是你的训练集，并告诉它进行一百次迭代或一百个 epoch。</span><span class="ts">11:33</span></p>
 <p><span class="tx">实际上，你之后会看到，TensorFlow 可以使用一种比梯度下降稍快一些的算法。</span><span class="ts">11:44</span></p>
@@ -111,7 +111,7 @@ if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e
 <p><span class="tx">曾经，很多很多年前，程序员必须从零开始实现自己的排序函数。</span><span class="ts">12:22</span></p>
 <p><span class="tx">但现在排序库已经非常成熟，你很可能会调用别人写的排序函数，而不是自己实现，除非你正在上计算机课，如。</span><span class="ts">12:30</span></p>
 <p><span class="tx">而今天，如果你想计算一个数的平方根，比如七的平方根是多少？</span><span class="ts">12:44</span></p>
-<p><span class="tx">曾经，程序员得自己写代码来计算这个，但现在几乎所有人都只是调用一个库来求平方根，或进行矩阵运算，比如将两个矩阵相乘。n。</span><span class="ts">12:50</span></p>
+<p><span class="tx">曾经，程序员得自己写代码来计算这个，但现在几乎所有人都只是调用一个库来求平方根，或进行矩阵运算，比如将两个矩阵相乘。</span><span class="ts">12:50</span></p>
 <p><span class="tx">所以当深度学习还比较年轻、不太成熟时，包括我在内的许多开发者都是用 Python、C 或其他库从零开始实现东西。</span><span class="ts">13:05</span></p>
 <p><span class="tx">但今天，深度学习库已经足够成熟，大多数开发者会使用这些库。</span><span class="ts">13:16</span></p>
 <p><span class="tx">事实上，如今大多数神经网络的商业实现都使用像 TensorFlow 或 PyTorch 这样的库。</span><span class="ts">13:23</span></p>

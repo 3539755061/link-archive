@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 76 讲 评估模型 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 高级学习算法</span><span class="sep">›</span><span>第 3 周</span></p>
+<h1>第 76 讲 评估模型</h1>
+<p class="lead"><span>课程二 高级学习算法</span><span>第 3 周</span><span>10:54</span><span>分 P 76</span><span>68 段</span><span>18 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P075.html">← 上一讲</a><span class="mid">第 76 / 105 讲</span><a class="next" href="P077.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">假设你已经训练了一个机器学习模型。</span><span class="ts">00:02</span></p>
+<p><span class="tx">你如何评估那个模型的性能呢？</span><span class="ts">00:05</span></p>
+<p><span class="tx">你会发现，拥有一个系统性的评估性能方法，也将有助于为你如何改进其性能描绘出更清晰的路径。</span><span class="ts">00:08</span></p>
+<p><span class="tx">因此，我们来看看如何评估一个模型。</span><span class="ts">00:19</span></p>
+<p><span class="tx">我们以学习预测房价作为房屋面积函数为例。</span><span class="ts">00:22</span></p>
+<figure class="shot"><img src="img/P076/kf001.jpg" alt="画面 00:24" loading="lazy"><figcaption>画面 00:24</figcaption></figure>
+<p><span class="tx">假设你已经训练了一个模型，以房屋面积 x 为函数来预测房价。</span><span class="ts">00:29</span></p>
+<p><span class="tx">对于这个模型，它是一个四次多项式，所以它包含了特征 x 、 x 的平方、 x 的立方和 x 的四次方。</span><span class="ts">00:36</span></p>
+<p><span class="tx">因为我们用五次数据点拟合了一个四次多项式到训练集，这非常好地拟合了训练数据。</span><span class="ts">00:46</span></p>
+<p><span class="tx">但我们不太喜欢这个模型，因为即使该模型很好地拟合了训练数据，我们认为它将无法泛化到不在训练集中的新样本上。</span><span class="ts">00:56</span></p>
+<p><span class="tx">所以当你在仅使用单一特征，即房屋面积来预测价格时，你可以像这样绘制模型，我们可以看到这条曲线非常曲折。</span><span class="ts">01:10</span></p>
+<p><span class="tx">因此我们知道这个模型不是一个好模型。</span><span class="ts">01:20</span></p>
+<p><span class="tx">但如果你使用甚至更多的特征来拟合这个模型，假设我们有 x 一，即房屋面积、卧室数量、房屋楼层数，还有房屋的房龄（以年为单位），那么绘制 f 就会变得困难得多，因为 f 现在是 x 一到 x 四 的函数。</span><span class="ts">01:25</span></p>
+<p><span class="tx">你如何绘制一个四维函数呢？</span><span class="ts">01:48</span></p>
+<p><span class="tx">因此，为了判断你的模型是否表现良好，特别是对于拥有多于一个或两个特征的应用，这使得绘制 f(x) 变得困难，我们需要一些更系统的方法来评估你的模型表现如何。</span><span class="ts">01:54</span></p>
+<figure class="shot"><img src="img/P076/kf002.jpg" alt="画面 01:55" loading="lazy"><figcaption>画面 01:55</figcaption></figure>
+<p><span class="tx">这里有一个你可以使用的技巧。</span><span class="ts">02:09</span></p>
+<figure class="shot"><img src="img/P076/kf003.jpg" alt="画面 02:11" loading="lazy"><figcaption>画面 02:11</figcaption></figure>
+<p><span class="tx">如果你有一个训练集，这是一个仅列有十个样本的小型训练集，与其用你所有的数据来训练模型的参数 w 和 b，你可以改为将训练集分成两个子集。</span><span class="ts">02:12</span></p>
+<figure class="shot"><img src="img/P076/kf004.jpg" alt="画面 02:14" loading="lazy"><figcaption>画面 02:14</figcaption></figure>
+<p><span class="tx">我将在这里画一条线，我们把百分之七十的数据放入第一部分，我将称之为训练集。</span><span class="ts">02:27</span></p>
+<figure class="shot"><img src="img/P076/kf005.jpg" alt="画面 02:28" loading="lazy"><figcaption>画面 02:28</figcaption></figure>
+<p><span class="tx">而数据的第二部分，比如说百分之三十的数据，我将放入测试集。</span><span class="ts">02:38</span></p>
+<p><span class="tx">我们要做的是，在训练集，也就是这大约前百分之七十的数据上训练模型参数，然后我们将在这个测试集上测试其性能。</span><span class="ts">02:46</span></p>
+<p><span class="tx">在符号表示上，我将使用 x 一、Y 一，与之前相同，来表示直到 x 上标 m 的训练样本。</span><span class="ts">02:59</span></p>
+<p><span class="tx">上标 m，只是现在要明确表示。</span><span class="ts">03:12</span></p>
+<p><span class="tx">那么，在这个小例子中，我们将有七个训练样本。</span><span class="ts">03:18</span></p>
+<p><span class="tx">为了引入一个新的符号，我将使用 m 下标训练。</span><span class="ts">03:22</span></p>
+<p><span class="tx">m 下标训练是训练样本的数量，在这个小数据集中是七。</span><span class="ts">03:29</span></p>
+<p><span class="tx">因此，下标“训练”仅仅强调我们正在查看数据中的训练集部分。</span><span class="ts">03:35</span></p>
+<p><span class="tx">对于测试集，我将使用符号 X 上标一下标测试，逗号 y 上标一下标测试来表示第一个测试样本。</span><span class="ts">03:42</span></p>
+<p><span class="tx">这一直到 x 上标(m 下标测试)下标测试，y 上标(m 下标测试)下标测试，而 m 下标测试是测试样本的数量，在这个例子中是三。</span><span class="ts">03:53</span></p>
+<p><span class="tx">按照大约七三开或八二开的比例划分数据集并不罕见，将大部分数据放入训练集，然后将较小的一部分放入测试集。</span><span class="ts">04:08</span></p>
+<p><span class="tx">因此，为了训练一个模型并评估它，如果你使用的是带有平方误差代价的线性回归，过程看起来会像这样。</span><span class="ts">04:22</span></p>
+<figure class="shot"><img src="img/P076/kf006.jpg" alt="画面 04:22" loading="lazy"><figcaption>画面 04:22</figcaption></figure>
+<p><span class="tx">首先通过最小化代价函数 J(w,b) 来拟合参数。</span><span class="ts">04:33</span></p>
+<p><span class="tx">所以，这是一个在 w,b 上最小化的常见代价函数，包含这个平方误差代价加上正则化项，即除以二 m 再乘以 w 下标 j 平方的和。</span><span class="ts">04:39</span></p>
+<p><span class="tx">然后，为了判断这个模型表现如何，你将计算 J 下标测试(w,b)，这等于测试集上的平均误差。</span><span class="ts">04:53</span></p>
+<figure class="shot"><img src="img/P076/kf007.jpg" alt="画面 04:58" loading="lazy"><figcaption>画面 04:58</figcaption></figure>
+<p><span class="tx">那正好等于一除以二乘以 m 下标测试。</span><span class="ts">05:05</span></p>
+<p><span class="tx">然后对从 i 等于一到测试样本数量的所有样本，计算每个测试样本上平方误差的总和，就像这样。</span><span class="ts">05:12</span></p>
+<p><span class="tx">所以，它是算法对第 1 个测试样本输入的预测值，减去该第 i 个测试样本的实际房价，的平方。</span><span class="ts">05:23</span></p>
+<p><span class="tx">请注意，测试误差公式 J 下标测试，它不包含那个正则化项。</span><span class="ts">05:36</span></p>
+<p><span class="tx">这将让你了解你的学习算法的表现如何。</span><span class="ts">05:44</span></p>
+<p><span class="tx">另一个通常也很有用的计算量是训练误差，它衡量的是你的学习算法在训练集上的表现。</span><span class="ts">05:48</span></p>
+<p><span class="tx">因此，让我定义 J 下标训练(w,b)等于训练集上的平均值，一除以二 m 或一除以二 m 下标训练，对训练集上的这个平方误差项求和。</span><span class="ts">05:59</span></p>
+<figure class="shot"><img src="img/P076/kf008.jpg" alt="画面 06:01" loading="lazy"><figcaption>画面 06:01</figcaption></figure>
+<p><span class="tx">再次强调，这不包含正则化项，这点不同于你为拟合参数而最小化的那个代价函数。</span><span class="ts">06:13</span></p>
+<figure class="shot"><img src="img/P076/kf009.jpg" alt="画面 06:14" loading="lazy"><figcaption>画面 06:14</figcaption></figure>
+<figure class="shot"><img src="img/P076/kf010.jpg" alt="画面 06:23" loading="lazy"><figcaption>画面 06:23</figcaption></figure>
+<p><span class="tx">所以，在像我们本视频早些时候看到的模型中，J 下标训练(w,b)会很低，因为你训练样本上的平均误差将是零或非常接近零。</span><span class="ts">06:23</span></p>
+<p><span class="tx">所以 J 下标训练将非常接近零。</span><span class="ts">06:38</span></p>
+<p><span class="tx">但是，如果你的测试集中有一些算法未曾训练过的额外样本，那么这些测试样本可能看起来像这样。</span><span class="ts">06:43</span></p>
+<figure class="shot"><img src="img/P076/kf011.jpg" alt="画面 06:44" loading="lazy"><figcaption>画面 06:44</figcaption></figure>
+<p><span class="tx">算法所预测的估计房价与那些房价的实际值之间存在巨大差距。</span><span class="ts">06:53</span></p>
+<figure class="shot"><img src="img/P076/kf012.jpg" alt="画面 06:54" loading="lazy"><figcaption>画面 06:54</figcaption></figure>
+<p><span class="tx">而 J 下标测试会很高。</span><span class="ts">07:02</span></p>
+<p><span class="tx">所以，看到这个模型上 J 下标测试很高，就让你有办法意识到，即使它在训练集上表现极佳，它实际上在泛化到新样本、到不在训练集中的新数据点方面并不那么好。</span><span class="ts">07:04</span></p>
+<figure class="shot"><img src="img/P076/kf013.jpg" alt="画面 07:06" loading="lazy"><figcaption>画面 07:06</figcaption></figure>
+<p><span class="tx">以上是回归问题中带平方误差代价的情况。</span><span class="ts">07:21</span></p>
+<figure class="shot"><img src="img/P076/kf014.jpg" alt="画面 07:21" loading="lazy"><figcaption>画面 07:21</figcaption></figure>
+<p><span class="tx">现在我们来看看如何将此流程应用于分类问题。</span><span class="ts">07:26</span></p>
+<figure class="shot"><img src="img/P076/kf015.jpg" alt="画面 07:26" loading="lazy"><figcaption>画面 07:26</figcaption></figure>
+<p><span class="tx">例如，如果你在对是零还是一的手写数字进行分类。</span><span class="ts">07:32</span></p>
+<p><span class="tx">那么和之前一样，你将通过最小化代价函数来拟合参数以找到参数 w 和 b。</span><span class="ts">07:38</span></p>
+<p><span class="tx">例如，如果你在训练逻辑回归，那么这将是代价函数 J(w,b)，其中这是惯用的逻辑损失函数，然后再加上正则化项。</span><span class="ts">07:46</span></p>
+<figure class="shot"><img src="img/P076/kf016.jpg" alt="画面 07:48" loading="lazy"><figcaption>画面 07:48</figcaption></figure>
+<p><span class="tx">为了计算测试误差，J 下标测试就是你的测试样本上的平均值，即你那没在训练集中的百分之三十数据，在测试集上的逻辑损失的平均值。</span><span class="ts">08:02</span></p>
+<p><span class="tx">你还可以使用这个公式计算训练误差。</span><span class="ts">08:18</span></p>
+<figure class="shot"><img src="img/P076/kf017.jpg" alt="画面 08:20" loading="lazy"><figcaption>画面 08:20</figcaption></figure>
+<p><span class="tx">它是你的训练数据上的平均逻辑损失，该算法正是使用这些数据来最小化代价函数 J(w,b)的。</span><span class="ts">08:23</span></p>
+<p><span class="tx">我在这里描述的，通过观察学习算法在测试误差方面的表现来判断其是否良好，是可行的。</span><span class="ts">08:32</span></p>
+<p><span class="tx">当将机器学习应用于分类问题时，实际上还有另一个对 J 下标测试和 J 下标训练的定义，甚至可能更常用。</span><span class="ts">08:42</span></p>
+<p><span class="tx">那就是，不用逻辑损失来计算测试误差和训练误差，而是衡量算法在测试集和训练集中分类错误的比例。</span><span class="ts">08:53</span></p>
+<figure class="shot"><img src="img/P076/kf018.jpg" alt="画面 08:57" loading="lazy"><figcaption>画面 08:57</figcaption></figure>
+<p><span class="tx">你可以让算法对每个测试样本做出一个零或一的预测。</span><span class="ts">09:12</span></p>
+<p><span class="tx">回想一下，如果 f(x)大于等于零点五，我们就预测为一，如果小于零点五则预测为零。</span><span class="ts">09:18</span></p>
+<p><span class="tx">然后你可以在测试集中数出那些不等于测试集中实际真实标签 y 的样本所占的比例。</span><span class="ts">09:29</span></p>
+<p><span class="tx">因此具体来说，如果你在进行手写数字分类，零或一的二分类任务，那么 J 下标测试将是测试集中零被错分为一，或一被错分为零的比例。</span><span class="ts">09:40</span></p>
+<p><span class="tx">类似地，J 下标训练是训练集中被错误分类的比例。</span><span class="ts">09:54</span></p>
+<p><span class="tx">取一个数据集并将其分为训练集和一个单独的测试集，这为你提供了一种系统地评估学习算法表现如何的方法。</span><span class="ts">10:00</span></p>
+<p><span class="tx">通过同时计算 J 下标测试和 J 下标训练，你现在可以衡量它在测试集和训练集上的表现。</span><span class="ts">10:11</span></p>
+<p><span class="tx">这个过程，是朝着你能够自动选择为给定机器学习应用使用哪个模型所迈出的一步。</span><span class="ts">10:20</span></p>
+<p><span class="tx">例如，如果你在试图预测房价，你是应该用一条直线拟合你的数据，还是拟合一个二阶多项式、三阶或四阶多项式？</span><span class="ts">10:28</span></p>
+<p><span class="tx">事实证明，通过对本视频中你所见到的思想做进一步改进，你将能够拥有一个算法来帮助你自动做出这类正确决策。</span><span class="ts">10:39</span></p>
+<p><span class="tx">让我们在下一视频中看看如何做到这一点。</span><span class="ts">10:50</span></p>
+</main>
+<nav class="pager"><a href="P075.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P077.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1DLRbBTE6E 的字幕 OCR 重制版，共 68 个带时间戳的段落、18 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P075.html" title="上一讲">↑</a><a href="P077.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 100 讲 使用多棵决策树 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 高级学习算法</span><span class="sep">›</span><span>第 4 周</span></p>
+<h1>第 100 讲 使用多棵决策树</h1>
+<p class="lead"><span>课程二 高级学习算法</span><span>第 4 周</span><span>4:14</span><span>分 P 100</span><span>27 段</span><span>23 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P099.html">← 上一讲</a><span class="mid">第 100 / 105 讲</span><a class="next" href="P101.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">使用单一决策树的一个缺点是，该决策树可能对数据中的微小变化高度敏感。</span><span class="ts">00:02</span></p>
+<p><span class="tx">让算法不那么敏感或更稳健的一个解决方案是，不是构建一棵决策树，而是构建很多棵决策树。</span><span class="ts">00:11</span></p>
+<p><span class="tx">在我们一直使用的例子中，根节点处的最佳划分特征结果是耳朵形状，由此得到这两个数据子集，然后在这两个数据子集上再构建更多的子树。</span><span class="ts">00:26</span></p>
+<figure class="shot"><img src="img/P100/kf001.jpg" alt="画面 00:27" loading="lazy"><figcaption>画面 00:27</figcaption></figure>
+<p><span class="tx">但事实证明，如果你只是拿十个样本中的一个，把它换成一只不同的猫，这样，这只新猫不再是尖耳朵、圆脸、无胡须，而是垂耳朵、圆脸、有胡须。</span><span class="ts">00:40</span></p>
+<figure class="shot"><img src="img/P100/kf002.jpg" alt="画面 00:42" loading="lazy"><figcaption>画面 00:42</figcaption></figure>
+<figure class="shot"><img src="img/P100/kf003.jpg" alt="画面 00:52" loading="lazy"><figcaption>画面 00:52</figcaption></figure>
+<p><span class="tx">仅仅改变一个训练样本，信息增益最高的划分特征就变成了胡须特征，而不是耳朵形状特征。</span><span class="ts">00:56</span></p>
+<figure class="shot"><img src="img/P100/kf004.jpg" alt="画面 00:58" loading="lazy"><figcaption>画面 00:58</figcaption></figure>
+<figure class="shot"><img src="img/P100/kf005.jpg" alt="画面 01:05" loading="lazy"><figcaption>画面 01:05</figcaption></figure>
+<figure class="shot"><img src="img/P100/kf006.jpg" alt="画面 01:07" loading="lazy"><figcaption>画面 01:07</figcaption></figure>
+<p><span class="tx">这样一来，你在左右子树中得到的数据子集就完全不同了。</span><span class="ts">01:08</span></p>
+<figure class="shot"><img src="img/P100/kf007.jpg" alt="画面 01:10" loading="lazy"><figcaption>画面 01:10</figcaption></figure>
+<figure class="shot"><img src="img/P100/kf008.jpg" alt="画面 01:15" loading="lazy"><figcaption>画面 01:15</figcaption></figure>
+<p><span class="tx">而当你继续递归地运行决策树学习算法时，你会在左右两边构建出完全不同的子树。</span><span class="ts">01:16</span></p>
+<figure class="shot"><img src="img/P100/kf009.jpg" alt="画面 01:18" loading="lazy"><figcaption>画面 01:18</figcaption></figure>
+<p><span class="tx">所以，仅仅改变一个训练样本，就导致算法在根节点做出不同的划分，从而生成一棵完全不同的树，这个事实使得这个算法不够稳健。</span><span class="ts">01:24</span></p>
+<figure class="shot"><img src="img/P100/kf010.jpg" alt="画面 01:26" loading="lazy"><figcaption>画面 01:26</figcaption></figure>
+<figure class="shot"><img src="img/P100/kf011.jpg" alt="画面 01:39" loading="lazy"><figcaption>画面 01:39</figcaption></figure>
+<p><span class="tx">这就是为什么当你使用决策树时，往往能通过训练不止一棵决策树，而是训练一大堆不同的决策树，来获得好得多的结果。</span><span class="ts">01:40</span></p>
+<figure class="shot"><img src="img/P100/kf012.jpg" alt="画面 01:42" loading="lazy"><figcaption>画面 01:42</figcaption></figure>
+<p><span class="tx">也就是说，你能得到更准确的预测。</span><span class="ts">01:53</span></p>
+<figure class="shot"><img src="img/P100/kf013.jpg" alt="画面 01:54" loading="lazy"><figcaption>画面 01:54</figcaption></figure>
+<p><span class="tx">而这就是我们所说的树集成，意思就是多棵树的集合。</span><span class="ts">02:01</span></p>
+<figure class="shot"><img src="img/P100/kf014.jpg" alt="画面 02:02" loading="lazy"><figcaption>画面 02:02</figcaption></figure>
+<p><span class="tx">我们将在接下来的几个视频中看到如何构建这种树的集成。</span><span class="ts">02:08</span></p>
+<p><span class="tx">但如果你有了这个由三棵树组成的集成，每一棵都可能是对猫和非猫进行分类的一种合理方式。</span><span class="ts">02:13</span></p>
+<figure class="shot"><img src="img/P100/kf015.jpg" alt="画面 02:15" loading="lazy"><figcaption>画面 02:15</figcaption></figure>
+<p><span class="tx">如果你有一个新的测试样本想要分类，那么你要做的就是对你这个新样本运行全部这三棵树，让它们投票决定最终的预测结果。</span><span class="ts">02:23</span></p>
+<figure class="shot"><img src="img/P100/kf016.jpg" alt="画面 02:25" loading="lazy"><figcaption>画面 02:25</figcaption></figure>
+<p><span class="tx">这个测试样本有尖耳朵、非圆脸，并且有胡须。</span><span class="ts">02:37</span></p>
+<figure class="shot"><img src="img/P100/kf017.jpg" alt="画面 02:38" loading="lazy"><figcaption>画面 02:38</figcaption></figure>
+<p><span class="tx">所以第一棵树会像这样进行推理，并预测它是猫。</span><span class="ts">02:43</span></p>
+<figure class="shot"><img src="img/P100/kf018.jpg" alt="画面 02:44" loading="lazy"><figcaption>画面 02:44</figcaption></figure>
+<p><span class="tx">第二棵树的推理会沿着树中这条路径走，因此预测它不是猫。</span><span class="ts">02:49</span></p>
+<figure class="shot"><img src="img/P100/kf019.jpg" alt="画面 02:51" loading="lazy"><figcaption>画面 02:51</figcaption></figure>
+<figure class="shot"><img src="img/P100/kf020.jpg" alt="画面 02:58" loading="lazy"><figcaption>画面 02:58</figcaption></figure>
+<p><span class="tx">而第三棵树会沿着这条路径走，因此预测它是猫。</span><span class="ts">02:58</span></p>
+<figure class="shot"><img src="img/P100/kf021.jpg" alt="画面 03:00" loading="lazy"><figcaption>画面 03:00</figcaption></figure>
+<p><span class="tx">这三棵树做出了不同的预测。</span><span class="ts">03:05</span></p>
+<figure class="shot"><img src="img/P100/kf022.jpg" alt="画面 03:05" loading="lazy"><figcaption>画面 03:05</figcaption></figure>
+<p><span class="tx">所以我们要做的是实际上是让它们投票。</span><span class="ts">03:08</span></p>
+<p><span class="tx">而这三棵树预测结果的多数票是猫。</span><span class="ts">03:12</span></p>
+<p><span class="tx">所以这个树集成的最终预测是，这是一只猫，这恰好是正确的预测。</span><span class="ts">03:17</span></p>
+<figure class="shot"><img src="img/P100/kf023.jpg" alt="画面 03:18" loading="lazy"><figcaption>画面 03:18</figcaption></figure>
+<p><span class="tx">所以我们使用树集成的原因是，通过拥有很多决策树并让它们投票，这会让你的整体算法不那么受任何单棵树行为的影响，因为每棵树只占三票中的一票，或者许多许多不同投票中的一票，这使你整体算法更加稳健。</span><span class="ts">03:24</span></p>
+<p><span class="tx">但你如何想出所有这些不同但合理、且可能略有差异的决策树，以便让它们投票呢？</span><span class="ts">03:46</span></p>
+<p><span class="tx">在下一个视频中，我们将讨论一种来自统计学的技术，称为有放回抽样。</span><span class="ts">03:54</span></p>
+<p><span class="tx">这将成为我们在随后的视频中，用来构建这种树集成的一项关键技术。</span><span class="ts">04:01</span></p>
+<p><span class="tx">因此，让我们进入下一个视频，来讨论有放回抽样。</span><span class="ts">04:09</span></p>
+</main>
+<nav class="pager"><a href="P099.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P101.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1DLRbBTE6E 的字幕 OCR 重制版，共 27 个带时间戳的段落、23 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P099.html" title="上一讲">↑</a><a href="P101.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

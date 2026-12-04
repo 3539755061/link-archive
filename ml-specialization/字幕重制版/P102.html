@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 102 讲 随机森林算法 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 高级学习算法</span><span class="sep">›</span><span>第 4 周</span></p>
+<h1>第 102 讲 随机森林算法</h1>
+<p class="lead"><span>课程二 高级学习算法</span><span>第 4 周</span><span>6:47</span><span>分 P 102</span><span>43 段</span><span>5 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P101.html">← 上一讲</a><span class="mid">第 102 / 105 讲</span><a class="next" href="P103.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">现在我们有了利用有放回抽样，来创建与原始训练集有些相似、但又大不相同的新训练集的方法，就可以着手构建我们的第一个树集成算法了。</span><span class="ts">00:03</span></p>
+<p><span class="tx">具体来说，在本视频中，我们将讨论随机森林算法，这是一种强大的树集成算法，效果比使用单棵决策树要好得多。</span><span class="ts">00:16</span></p>
+<p><span class="tx">下面介绍我们如何生成一个树集成。</span><span class="ts">00:28</span></p>
+<figure class="shot"><img src="img/P102/kf001.jpg" alt="画面 00:29" loading="lazy"><figcaption>画面 00:29</figcaption></figure>
+<p><span class="tx">如果给你一个大小为 m 的训练集，那么对于 b 从一到大写 B，也就是我们重复做大写 B 次，你可以用有放回抽样来创建一个大小为 m 的新训练集。</span><span class="ts">00:31</span></p>
+<figure class="shot"><img src="img/P102/kf002.jpg" alt="画面 00:44" loading="lazy"><figcaption>画面 00:44</figcaption></figure>
+<p><span class="tx">所以，如果你有十个训练样本，你会把这十个训练样本放入那个虚拟袋子中，有放回地抽取十次，生成一个同样包含十个样本的新训练集。</span><span class="ts">00:48</span></p>
+<p><span class="tx">然后，你将在这个数据集上训练一棵决策树。</span><span class="ts">01:01</span></p>
+<p><span class="tx">这里就是我用有放回抽样生成的数据集。</span><span class="ts">01:05</span></p>
+<p><span class="tx">如果你仔细观察，可能会注意到有些训练样本是重复的，但这没关系。</span><span class="ts">01:10</span></p>
+<p><span class="tx">如果你在这个数据集上训练决策树算法，最终会得到这棵决策树。</span><span class="ts">01:18</span></p>
+<p><span class="tx">做完一次之后，我们会接着重复第二次。</span><span class="ts">01:24</span></p>
+<p><span class="tx">用有放回抽样生成另一个包含 m 个，也就是十个训练样本的训练集。</span><span class="ts">01:29</span></p>
+<p><span class="tx">这看起来又有点像原始训练集，但也有点不同。</span><span class="ts">01:36</span></p>
+<p><span class="tx">然后你在这个新的数据集上训练一棵决策树，会得到一棵有些不同的决策树，以此类推。</span><span class="ts">01:42</span></p>
+<p><span class="tx">你总共可以做大写 B 次。</span><span class="ts">01:53</span></p>
+<p><span class="tx">大写 B 的典型取值，即你所构建的这种树的数量，可能在一百左右。</span><span class="ts">01:57</span></p>
+<p><span class="tx">大家推荐的值范围，例如从六十四到一百二十八。</span><span class="ts">02:04</span></p>
+<p><span class="tx">构建好一个由比如一百棵不同树组成的集成模型后，当你需要进行预测时，就让所有这些树对正确的最终预测进行投票。</span><span class="ts">02:10</span></p>
+<p><span class="tx">事实证明，将大写 B 设得更大些绝不会损害性能，但超过某个点之后，收益就会递减，当 B 远大于比如一百左右时，性能其实不会再有太大提升。</span><span class="ts">02:21</span></p>
+<p><span class="tx">这就是我从来不用比如一千棵树的原因。</span><span class="ts">02:37</span></p>
+<p><span class="tx">那样只会显著拖慢计算速度，而不会实质性地提升整个算法的性能。</span><span class="ts">02:40</span></p>
+<p><span class="tx">给这个特定算法起个名字，这种树集成的特定实现有时也被称作袋装决策树。</span><span class="ts">02:48</span></p>
+<p><span class="tx">这指的是把你的训练样本放进那个虚拟袋子里的操作。</span><span class="ts">02:58</span></p>
+<p><span class="tx">这也是我们在这里用小写 b 和大写 B 的原因，因为它们代表袋子。</span><span class="ts">03:04</span></p>
+<p><span class="tx">对这个算法有一处修改，能让它效果更好，这一改动将袋装决策树算法，变成了随机森林算法。</span><span class="ts">03:11</span></p>
+<p><span class="tx">关键思路在于，即使采用了有放回抽样过程，有时你最终总会在根节点使用相同的划分，并在根节点附近使用非常相似的划分。</span><span class="ts">03:22</span></p>
+<p><span class="tx">这在这个特定例子中没有发生，训练集的微小变化导致了根节点不同的划分。</span><span class="ts">03:35</span></p>
+<p><span class="tx">但对于其他训练集，很多甚至所有大写 B 个训练集，最终都在根节点和几个靠近根节点的节点上，选择了相同的特征，这并不罕见。</span><span class="ts">03:43</span></p>
+<p><span class="tx">因此，对算法做一个修改，进一步尝试随机化每个节点的特征选择，这能让你学到的一组树彼此之间更加不同。</span><span class="ts">03:57</span></p>
+<figure class="shot"><img src="img/P102/kf003.jpg" alt="画面 03:57" loading="lazy"><figcaption>画面 03:57</figcaption></figure>
+<p><span class="tx">这样当你对它们进行投票时，最终会得到更准确的预测。</span><span class="ts">04:10</span></p>
+<p><span class="tx">通常的做法是，在每个节点，当选择用于划分的特征时，如果有 n 个可用特征，在我们的例子中，有三个可用特征，我们不是从所有 n 个特征中选，而是随机挑选一个 k 个特征的子集，k 小于 n。</span><span class="ts">04:17</span></p>
+<p><span class="tx">并允许算法只从这个 k 个特征的子集中选择。</span><span class="ts">04:39</span></p>
+<p><span class="tx">换句话说，你会选出 k 个特征作为允许使用的特征，然后从这 k 个特征中，选出信息增益最高的那个，作为用于划分的特征选择。</span><span class="ts">04:45</span></p>
+<p><span class="tx">当 n 很大时，比如 n 是几十、上百甚至更多，k 的典型选择是取 n 的平方根。</span><span class="ts">04:58</span></p>
+<p><span class="tx">在我们的例子中，只有三个特征，而这项技术更多用于特征数量更多的大型问题。</span><span class="ts">05:10</span></p>
+<p><span class="tx">经过这个对算法的进一步修改，你就得到了随机森林算法，它通常效果会好得多，并且比单棵决策树要稳健得多。</span><span class="ts">05:18</span></p>
+<figure class="shot"><img src="img/P102/kf004.jpg" alt="画面 05:29" loading="lazy"><figcaption>画面 05:29</figcaption></figure>
+<p><span class="tx">可以这样理解为什么它比单棵决策树更稳健，有放回抽样过程使得算法本就探索了大量数据上的微小变化，</span><span class="ts">05:30</span></p>
+<p><span class="tx">它训练不同的决策树，并对有放回抽样过程所引起的所有数据变化取平均。</span><span class="ts">05:43</span></p>
+<p><span class="tx">这意味着，训练集上任何进一步的小变动，都不太可能对整体随机森林算法的最终输出产生巨大影响，因为它已经探索并平均了训练集上大量的微小变化。</span><span class="ts">05:52</span></p>
+<figure class="shot"><img src="img/P102/kf005.jpg" alt="画面 05:53" loading="lazy"><figcaption>画面 05:53</figcaption></figure>
+<p><span class="tx">在结束本视频之前，我还想分享最后一个想法，你知道机器学习工程师去哪里露营吗？</span><span class="ts">06:08</span></p>
+<p><span class="tx">好了，去把这个笑话讲给你的朋友听吧。</span><span class="ts">06:19</span></p>
+<p><span class="tx">随机森林是一个有效的算法，我真心希望你能在工作中使用它。</span><span class="ts">06:25</span></p>
+<p><span class="tx">除了随机森林，事实证明还有另一种算法效果更好，那就是提升决策树。</span><span class="ts">06:30</span></p>
+<p><span class="tx">在下一个视频中，我们来讨论一种叫做 XGBoost 的提升决策树算法。</span><span class="ts">06:39</span></p>
+</main>
+<nav class="pager"><a href="P101.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P103.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1DLRbBTE6E 的字幕 OCR 重制版，共 43 个带时间戳的段落、5 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P101.html" title="上一讲">↑</a><a href="P103.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 103 讲 XGBoost 算法 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 高级学习算法</span><span class="sep">›</span><span>第 4 周</span></p>
+<h1>第 103 讲 XGBoost 算法</h1>
+<p class="lead"><span>课程二 高级学习算法</span><span>第 4 周</span><span>7:22</span><span>分 P 103</span><span>44 段</span><span>9 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P102.html">← 上一讲</a><span class="mid">第 103 / 105 讲</span><a class="next" href="P104.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">多年来，机器学习研究者们想出了许多不同的方法来构建决策树和决策树集成。</span><span class="ts">00:02</span></p>
+<p><span class="tx">如今，到目前为止，最常用的决策树集成或决策树的实现方式，是一种叫做 XGBoost 的算法。</span><span class="ts">00:10</span></p>
+<p><span class="tx">它运行速度快，开源实现也很易用。</span><span class="ts">00:20</span></p>
+<p><span class="tx">它还非常成功地赢得了许多机器学习竞赛，并在很多商业应用中得到使用。</span><span class="ts">00:24</span></p>
+<p><span class="tx">我们来看看 XGBoost 是如何工作的。</span><span class="ts">00:30</span></p>
+<p><span class="tx">对上节视频中我们看到的决策树算法，有一个改进可以让它表现得更好。</span><span class="ts">00:35</span></p>
+<figure class="shot"><img src="img/P103/kf001.jpg" alt="画面 00:36" loading="lazy"><figcaption>画面 00:36</figcaption></figure>
+<p><span class="tx">这里再次给出我们之前写下的算法。</span><span class="ts">00:42</span></p>
+<p><span class="tx">给定一个大小为 M 的训练集，你重复大写 B 次，使用有放回抽样生成一个大小为 M 的新训练集，然后在这个新数据集上训练决策树。</span><span class="ts">00:46</span></p>
+<p><span class="tx">所以，第一次执行这个循环时，我们可能会生成这样一个训练集，并像这样训练决策树。</span><span class="ts">01:00</span></p>
+<p><span class="tx">但这里，我们要对算法做个改动，那就是每次循环时，除了第一次，也就是第二次、第三次等等，在抽样时，我们不再是等概率地从所有 M 个样本中抽取，也就是概率都为 M 分之一，而是让我们更有可能抽到那些先前训练的树表现不佳的误分类样本。</span><span class="ts">01:08</span></p>
+<p><span class="tx">在培训和教育领域，有一个概念叫刻意练习。</span><span class="ts">01:36</span></p>
+<p><span class="tx">举个例子，如果你正在学习弹钢琴，并试图掌握一首钢琴曲，与其一遍又一遍地练习整首，比如五分钟的曲子，那样相当耗时，不如你先演奏一遍，然后把注意力只集中在那些你还弹得不好的部分，反复地练习那些较小的片段，这样反而能让你更高效地学好弹钢琴。</span><span class="ts">01:40</span></p>
+<p><span class="tx">而提升法的思想与此类似。</span><span class="ts">02:06</span></p>
+<p><span class="tx">我们会审视迄今为止训练出的决策树，看看还有哪些地方我们做得还不够好。</span><span class="ts">02:09</span></p>
+<p><span class="tx">然后，在构建下一棵决策树时，我们会把更多注意力放在那些我们还做得不够好的样本上。</span><span class="ts">02:16</span></p>
+<p><span class="tx">所以，我们不会关注所有训练样本，而是把更多注意力放在那些做得还不够好的子集样本上，并让集成中新构建的下一棵决策树，尝试在这些样本上做好。</span><span class="ts">02:25</span></p>
+<p><span class="tx">这就是提升法背后的思想，且事实证明，这有助于学习算法更快地学得更好。</span><span class="ts">02:38</span></p>
+<p><span class="tx">具体来说，我们会看看这棵刚构建好的树，然后回到原始训练集。</span><span class="ts">02:47</span></p>
+<figure class="shot"><img src="img/P103/kf002.jpg" alt="画面 02:48" loading="lazy"><figcaption>画面 02:48</figcaption></figure>
+<p><span class="tx">注意，这是原始训练集，不是通过有放回抽样生成的那个。</span><span class="ts">02:56</span></p>
+<p><span class="tx">我们会遍历所有十个样本，观察这棵学到的决策树对全部十个样本的预测结果。</span><span class="ts">03:02</span></p>
+<p><span class="tx">所以，这倒数第二列就是预测值。</span><span class="ts">03:10</span></p>
+<p><span class="tx">我在每个样本旁边打了对勾或叉号，取决于这棵树的分类是正确还是错误。</span><span class="ts">03:14</span></p>
+<p><span class="tx">那么，在第二次循环中我们要做的，就是再次利用有放回抽样生成另一个包含十个样本的训练集。</span><span class="ts">03:24</span></p>
+<p><span class="tx">但每当我们从这十个样本中抽取时，我们会给这三个仍被误分类的样本更高的被选中机会。</span><span class="ts">03:35</span></p>
+<p><span class="tx">这样一来，就像刻意练习的过程一样，第二棵决策树的注意力就集中在了算法仍做得不够好的那些样本上。</span><span class="ts">03:46</span></p>
+<p><span class="tx">提升法这个过程会总共进行大写 B 次，每次迭代时，你都要看看由第一棵树、第二棵树直到第 B 减一棵树组成的集成，在哪些地方还做得不够好。</span><span class="ts">03:57</span></p>
+<p><span class="tx">当你构建第 B 棵树时，你会有更高的概率去抽取那些先前构建的树的集成仍做得不够好的样本。</span><span class="ts">04:18</span></p>
+<p><span class="tx">至于具体增加多少概率来选取这个样本而非那个样本，其中的数学细节相当复杂，但使用提升树实现时你不必担心这些。</span><span class="ts">04:30</span></p>
+<p><span class="tx">在实现提升法的不同方式中，如今使用最广泛的是 XGBoost，它代表极端梯度提升，是一种非常快速高效的开源提升树实现。</span><span class="ts">04:44</span></p>
+<figure class="shot"><img src="img/P103/kf003.jpg" alt="画面 04:50" loading="lazy"><figcaption>画面 04:50</figcaption></figure>
+<figure class="shot"><img src="img/P103/kf004.jpg" alt="画面 04:55" loading="lazy"><figcaption>画面 04:55</figcaption></figure>
+<figure class="shot"><img src="img/P103/kf005.jpg" alt="画面 04:58" loading="lazy"><figcaption>画面 04:58</figcaption></figure>
+<p><span class="tx">XGBoost 还对默认的划分标准以及何时停止划分的条件做了很好的选择。</span><span class="ts">05:00</span></p>
+<figure class="shot"><img src="img/P103/kf006.jpg" alt="画面 05:00" loading="lazy"><figcaption>画面 05:00</figcaption></figure>
+<p><span class="tx">XGBoost 的一项创新在于，它还内置了正则化以防止过拟合。</span><span class="ts">05:08</span></p>
+<p><span class="tx">而在机器学习竞赛中，比如在一个叫 Kaggle 的广泛使用的竞赛网站上，XGBoost 通常是极具竞争力的算法。</span><span class="ts">05:15</span></p>
+<figure class="shot"><img src="img/P103/kf007.jpg" alt="画面 05:16" loading="lazy"><figcaption>画面 05:16</figcaption></figure>
+<p><span class="tx">事实上，XGBoost 和深度学习算法似乎是赢得大量此类竞赛的两种算法类型。</span><span class="ts">05:25</span></p>
+<p><span class="tx">哦，有一个技术性提示，XGBoost 实际上并非进行有放回抽样，而是给不同的训练样本赋予不同的权重。</span><span class="ts">05:34</span></p>
+<p><span class="tx">所以它实际上不需要生成很多随机选择的训练集。</span><span class="ts">05:45</span></p>
+<p><span class="tx">这比使用有放回抽样的过程更加高效一点。</span><span class="ts">05:51</span></p>
+<p><span class="tx">但是，就 XGBoost 选择重点关注的样本的方式而言，你从上张幻灯片中看到的直观理解仍然是正确的。</span><span class="ts">05:56</span></p>
+<p><span class="tx">XGBoost 的具体实现细节相当复杂，这就是为什么很多从业者会使用实现 XGBoost 的开源库。</span><span class="ts">06:06</span></p>
+<figure class="shot"><img src="img/P103/kf008.jpg" alt="画面 06:06" loading="lazy"><figcaption>画面 06:06</figcaption></figure>
+<p><span class="tx">要使用 XGBoost，你只需要做这些。</span><span class="ts">06:19</span></p>
+<p><span class="tx">你会像下面这样导入 XGBoost 库，将模型初始化为 XGBoost 分类器，拟合模型，最后，这就能让你用这种提升决策树算法来做预测了。</span><span class="ts">06:23</span></p>
+<p><span class="tx">我希望你会发现这个算法在将来你可能会构建的许多应用中都有用。</span><span class="ts">06:40</span></p>
+<p><span class="tx">或者，如果你想用 XGBoost 做回归而不是分类，那么这里的这一行代码只需改为回归器，其余代码用法类似。</span><span class="ts">06:46</span></p>
+<figure class="shot"><img src="img/P103/kf009.jpg" alt="画面 06:46" loading="lazy"><figcaption>画面 06:46</figcaption></figure>
+<p><span class="tx">这就是 XGBoost 算法的全部内容了。</span><span class="ts">07:00</span></p>
+<p><span class="tx">我们本周以及这门课只剩下最后一个视频了，我们将在其中做个总结，并讨论一下你什么时候应该用决策树，什么时候可能用神经网络。好，让我们进入本周的最后一个，也是最终视频吧。</span><span class="ts">07:04</span></p>
+</main>
+<nav class="pager"><a href="P102.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P104.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1DLRbBTE6E 的字幕 OCR 重制版，共 44 个带时间戳的段落、9 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P102.html" title="上一讲">↑</a><a href="P104.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 87 讲 迁移学习：跨任务数据利用 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 高级学习算法</span><span class="sep">›</span><span>第 3 周</span></p>
+<h1>第 87 讲 迁移学习：跨任务数据利用</h1>
+<p class="lead"><span>课程二 高级学习算法</span><span>第 3 周</span><span>13:17</span><span>分 P 87</span><span>71 段</span><span>26 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P086.html">← 上一讲</a><span class="mid">第 87 / 105 讲</span><a class="next" href="P088.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">对于你没有那么多数据的应用，迁移学习是一项绝妙的技术，它能让你利用来自不同任务的数据来帮助你的应用。</span><span class="ts">00:03</span></p>
+<p><span class="tx">这是那些我非常频繁使用的技术之一。</span><span class="ts">00:14</span></p>
+<p><span class="tx">我们来看看迁移学习是如何工作的。</span><span class="ts">00:18</span></p>
+<p><span class="tx">那么，迁移学习是这样工作的。</span><span class="ts">00:22</span></p>
+<figure class="shot"><img src="img/P087/kf001.jpg" alt="画面 00:23" loading="lazy"><figcaption>画面 00:23</figcaption></figure>
+<p><span class="tx">假设你想要识别从零到九的手写数字，但你没有那么多这些手写数字的标签数据。</span><span class="ts">00:25</span></p>
+<p><span class="tx">你可以这样做：假设你找到了一个非常大的数据集，包含一百万张图片，有猫、狗、汽车、人物等等，总共一千个类别。</span><span class="ts">00:35</span></p>
+<p><span class="tx">然后你可以开始，先在这个包含一百万张图片和一千个不同类别的大数据集上训练一个神经网络，训练算法以图像 X 作为输入，并学习识别这一千个不同类别中的任何一个。</span><span class="ts">00:48</span></p>
+<p><span class="tx">在这个过程中，你最终会学到神经网络第一层的参数 W1B1，第二层的 W2B2，以此类推，直到输出层的 W3B3、W4B4 和 W5B5。</span><span class="ts">01:07</span></p>
+<p><span class="tx">为了应用迁移学习，你要做的是，复制这个神经网络，保留其中的参数 W1B1、W2B2、W3B3 和 W4B4。</span><span class="ts">01:24</span></p>
+<p><span class="tx">但是对于最后一层，你会移除输出层，并替换成一个更小的输出层，只有十个而不是一千个输出单元。</span><span class="ts">01:39</span></p>
+<figure class="shot"><img src="img/P087/kf002.jpg" alt="画面 01:41" loading="lazy"><figcaption>画面 01:41</figcaption></figure>
+<p><span class="tx">而这十个输出单元将对应你希望神经网络识别的类别零、一，直到九。</span><span class="ts">01:53</span></p>
+<p><span class="tx">请注意，参数 W5B5 不能被复制过来，因为这一层的维度已经改变了。</span><span class="ts">02:00</span></p>
+<p><span class="tx">所以你需要提出新的参数 W5B5，你需要从头开始训练它，而不是仅仅从之前的神经网络复制。</span><span class="ts">02:08</span></p>
+<p><span class="tx">你能做的是使用前四层的参数，实际上是除最终输出层之外所有层的参数，作为参数的起点，然后运行一个优化算法，例如梯度下降或 ADM 优化算法，并用上面这个神经网络的值来初始化参数。</span><span class="ts">02:23</span></p>
+<p><span class="tx">具体来说，关于如何训练这个神经网络的参数，有两种选择。</span><span class="ts">02:46</span></p>
+<p><span class="tx">选择一，是你只训练输出层的参数。</span><span class="ts">02:52</span></p>
+<p><span class="tx">那么你就可以把参数 W1B1、W2B2 直到 W4B4 取作上面训练好的值，并让它们保持固定，甚至不用费心去改变它们。</span><span class="ts">02:56</span></p>
+<figure class="shot"><img src="img/P087/kf003.jpg" alt="画面 02:57" loading="lazy"><figcaption>画面 02:57</figcaption></figure>
+<p><span class="tx">然后使用像随机梯度下降或 Adam 优化算法这样的算法，仅更新 W5B5 来降低代价函数，也就是你用来从零到九这些数字的一个小训练集中学习识别它们时使用的惯常代价函数。</span><span class="ts">03:10</span></p>
+<figure class="shot"><img src="img/P087/kf004.jpg" alt="画面 03:11" loading="lazy"><figcaption>画面 03:11</figcaption></figure>
+<figure class="shot"><img src="img/P087/kf005.jpg" alt="画面 03:29" loading="lazy"><figcaption>画面 03:29</figcaption></figure>
+<p><span class="tx">选择二是训练网络中的所有参数，包括 W1B1、W2B2，一直到最后 W5B5。</span><span class="ts">03:30</span></p>
+<p><span class="tx">但是前四层的参数将使用你在上层训练好的值来进行初始化。</span><span class="ts">03:40</span></p>
+<p><span class="tx">如果你的训练集非常非常小，那么选择一可能会效果稍好一些。</span><span class="ts">03:47</span></p>
+<p><span class="tx">但如果你的训练集稍微大一点，那么选择二可能会效果稍好一些。</span><span class="ts">03:55</span></p>
+<p><span class="tx">这个算法被称为迁移学习，因为其直觉是，通过学习识别猫、狗、汽车、人物等等，它有望为处理图像输入的较浅层学到一些合理的参数集。</span><span class="ts">04:01</span></p>
+<figure class="shot"><img src="img/P087/kf006.jpg" alt="画面 04:02" loading="lazy"><figcaption>画面 04:02</figcaption></figure>
+<figure class="shot"><img src="img/P087/kf007.jpg" alt="画面 04:18" loading="lazy"><figcaption>画面 04:18</figcaption></figure>
+<p><span class="tx">然后通过将这些参数迁移到新的神经网络，新的神经网络从一开始就处于一个参数好得多的起点。</span><span class="ts">04:18</span></p>
+<p><span class="tx">这样，只需再进行一点点额外的学习，就有望最终得到一个相当好的模型。</span><span class="ts">04:28</span></p>
+<p><span class="tx">这两个步骤，先在大数据集上训练，然后在较小的数据集上进一步调整参数，上面这一步叫做监督预训练。</span><span class="ts">04:35</span></p>
+<p><span class="tx">那是你在一个非常大的数据集上训练神经网络的步骤，比如说有一百万张图片，但任务是并非完全相关的。</span><span class="ts">04:48</span></p>
+<figure class="shot"><img src="img/P087/kf008.jpg" alt="画面 04:49" loading="lazy"><figcaption>画面 04:49</figcaption></figure>
+<figure class="shot"><img src="img/P087/kf009.jpg" alt="画面 04:59" loading="lazy"><figcaption>画面 04:59</figcaption></figure>
+<p><span class="tx">在这一步，你取回那些你从监督预训练中初始化或得到的参数，然后进一步运行梯度下降，以微调权重来适应你手头手写数字识别的特定应用。</span><span class="ts">05:01</span></p>
+<p><span class="tx">这样一来，即使你只有一个小数据集，哪怕只有几十、几百、几千或者仅仅几万张手写数字的图像，能够从这个并非完全相关任务的一百万张图像中学习，实际上也能极大地帮助你的学习算法性能。</span><span class="ts">05:17</span></p>
+<figure class="shot"><img src="img/P087/kf010.jpg" alt="画面 05:19" loading="lazy"><figcaption>画面 05:19</figcaption></figure>
+<p><span class="tx">迁移学习的另一个好处是，也许你不需要亲自去进行监督预训练。</span><span class="ts">05:38</span></p>
+<figure class="shot"><img src="img/P087/kf011.jpg" alt="画面 05:39" loading="lazy"><figcaption>画面 05:39</figcaption></figure>
+<p><span class="tx">对于很多神经网络，将已经有研究者在一个大型图像集上训练好了神经网络，并把它们训练好的神经网络发布在互联网上，免费授权给任何人下载和使用。</span><span class="ts">05:46</span></p>
+<figure class="shot"><img src="img/P087/kf012.jpg" alt="画面 05:48" loading="lazy"><figcaption>画面 05:48</figcaption></figure>
+<figure class="shot"><img src="img/P087/kf013.jpg" alt="画面 06:02" loading="lazy"><figcaption>画面 06:02</figcaption></figure>
+<p><span class="tx">这意味着，你自己无需执行第一步，你就可以直接下载一个别人可能花了数周时间训练的神经网络，然后用你自己的输出层替换掉其输出层，并执行选择一或选择二，来微调那个别人已经完成监督预训练的神经网络，仅需一点点微调，就能快速得到一个在你的任务上表现良好的神经网络。</span><span class="ts">06:02</span></p>
+<p><span class="tx">下载一个由别人训练好并免费提供的预训练模型，是那种通过借助机器学习社区中彼此的工作，借助那些已经进行了预训练并将其神经网络发布到网上的其他研究者的慷慨，我们都能获得更好结果的技术之一。</span><span class="ts">06:33</span></p>
+<figure class="shot"><img src="img/P087/kf014.jpg" alt="画面 06:35" loading="lazy"><figcaption>画面 06:35</figcaption></figure>
+<p><span class="tx">但为什么迁移学习能够工作呢？</span><span class="ts">06:54</span></p>
+<figure class="shot"><img src="img/P087/kf015.jpg" alt="画面 06:56" loading="lazy"><figcaption>画面 06:56</figcaption></figure>
+<p><span class="tx">你如何能将通过识别猫、狗、汽车和人物获得的参数，用来帮助你识别像手写数字这样截然不同的东西。</span><span class="ts">06:58</span></p>
+<figure class="shot"><img src="img/P087/kf016.jpg" alt="画面 07:09" loading="lazy"><figcaption>画面 07:09</figcaption></figure>
+<p><span class="tx">如果你正在训练一个神经网络来检测，比如说，图像中的不同物体，那么神经网络的第一层可能会学习检测图像中的边缘。</span><span class="ts">07:13</span></p>
+<p><span class="tx">我们将这些视为图像中某种低层级的特征，即检测边缘。</span><span class="ts">07:26</span></p>
+<p><span class="tx">这里的每个小方块都是一个单一神经元所学到的检测内容的可视化，它学会了将像素组合在一起以找到图像中的边缘。</span><span class="ts">07:32</span></p>
+<p><span class="tx">神经网络的下一层则学习将边缘组合在一起以检测角点。</span><span class="ts">07:44</span></p>
+<p><span class="tx">那么这里的每一个都是单个神经元可能学到的检测内容的可视化，它学会了识别像这样的角点形状这类的简单形状。</span><span class="ts">07:50</span></p>
+<p><span class="tx">而神经网络的再下一层可能学到了检测稍微更复杂但仍然通用的形状，比如基本曲线或者像这样的小形状。</span><span class="ts">08:00</span></p>
+<figure class="shot"><img src="img/P087/kf017.jpg" alt="画面 08:02" loading="lazy"><figcaption>画面 08:02</figcaption></figure>
+<p><span class="tx">这就是为什么，通过学习检测大量不同的图像，你正在教会神经网络检测边缘、角点和基本形状。</span><span class="ts">08:11</span></p>
+<p><span class="tx">这也是为什么通过训练神经网络检测像猫、狗、汽车和人物这样多种多样的东西，你正在帮助它学习检测这些相当通用的图像特征。</span><span class="ts">08:22</span></p>
+<figure class="shot"><img src="img/P087/kf018.jpg" alt="画面 08:23" loading="lazy"><figcaption>画面 08:23</figcaption></figure>
+<p><span class="tx">而寻找边缘、角点、曲线、基本形状，这对于许多其他计算机视觉任务，比如识别手写数字，也是很有用的。</span><span class="ts">08:34</span></p>
+<p><span class="tx">然而，预训练的一个限制是，对于预训练步骤和微调步骤，图像类型 X 必须是相同的。</span><span class="ts">08:45</span></p>
+<p><span class="tx">因此，如果你要解决的最终任务是一个计算机视觉任务，那么预训练步骤也必须是一个在相同类型输入上训练的神经网络，即所需尺寸的图像。</span><span class="ts">08:55</span></p>
+<p><span class="tx">反之，如果你的目标是构建一个处理音频的语音识别系统，那么一个在图像上预训练的神经网络很可能对音频不会有太大帮助。</span><span class="ts">09:08</span></p>
+<figure class="shot"><img src="img/P087/kf019.jpg" alt="画面 09:08" loading="lazy"><figcaption>画面 09:08</figcaption></figure>
+<p><span class="tx">相反，你会想要一个在音频数据上预训练的神经网络，然后再在你自己的音频数据集上进行微调。</span><span class="ts">09:20</span></p>
+<p><span class="tx">对于其他类型的应用也是如此。</span><span class="ts">09:30</span></p>
+<p><span class="tx">你可以在文本数据上预训练一个神经网络，而如果你的应用具有相同的文本数据特征输入 X，那么你就可以在你自己的数据上微调那个神经网络。</span><span class="ts">09:34</span></p>
+<figure class="shot"><img src="img/P087/kf020.jpg" alt="画面 09:48" loading="lazy"><figcaption>画面 09:48</figcaption></figure>
+<p><span class="tx">总结一下，迁移学习就是这两个步骤。</span><span class="ts">09:49</span></p>
+<p><span class="tx">第一步，下载一个已在大型数据集上预训练好参数的神经网络，该数据集的输入类型需与你的应用相同。</span><span class="ts">09:53</span></p>
+<figure class="shot"><img src="img/P087/kf021.jpg" alt="画面 09:55" loading="lazy"><figcaption>画面 09:55</figcaption></figure>
+<p><span class="tx">那个输入类型可以是图像、音频、文本或其他任何类型。</span><span class="ts">10:04</span></p>
+<p><span class="tx">或者，如果你不想下载神经网络，也许你可以训练自己的。</span><span class="ts">10:10</span></p>
+<p><span class="tx">但在实践中，如果你使用的是图像，比如，更常见的做法是下载别人预训练好的神经网络。</span><span class="ts">10:16</span></p>
+<p><span class="tx">然后，在你自己的数据上进一步训练或微调该网络。</span><span class="ts">10:25</span></p>
+<figure class="shot"><img src="img/P087/kf022.jpg" alt="画面 10:25" loading="lazy"><figcaption>画面 10:25</figcaption></figure>
+<p><span class="tx">我发现，如果你能找到一个在大型数据集上预训练好的神经网络，比如说一百万张图像，那么有时你可以使用一个小得多的数据集，也许一千张图像，甚至可能更少，来在你自己的数据上微调神经网络，并获得非常好的结果。</span><span class="ts">10:31</span></p>
+<figure class="shot"><img src="img/P087/kf023.jpg" alt="画面 10:33" loading="lazy"><figcaption>画面 10:33</figcaption></figure>
+<p><span class="tx">采用这种技术，我有时仅用五十张图像训练的神经网络就工作得非常好，因为它已经在一个大得多的数据集上预先训练过了。</span><span class="ts">10:53</span></p>
+<figure class="shot"><img src="img/P087/kf024.jpg" alt="画面 10:54" loading="lazy"><figcaption>画面 10:54</figcaption></figure>
+<p><span class="tx">你不可能让每个应用都只靠五十张图像就工作，但当你为自己的应用所拥有的数据集没那么大时，它确实能帮上大忙。</span><span class="ts">11:07</span></p>
+<p><span class="tx">顺便提一下，如果你在新闻中听说过像 GPT-3 或 BERT 这样的先进技术，或是在 ImageNet 上预训练的神经网络，那些实际上就是一些由别人在一个非常大的图像数据集或文本数据集上预训练，然后可以在其他应用上进行微调的神经网络的例子。</span><span class="ts">11:18</span></p>
+<p><span class="tx">如果你没听说过 GPT-3、BERT 或 ImageNet，不用担心。</span><span class="ts">11:40</span></p>
+<p><span class="tx">但如果你听说过，那它们在机器学习文献中一直是迁移学习的成功应用。</span><span class="ts">11:47</span></p>
+<p><span class="tx">我喜欢迁移学习的一点是，它一直是机器学习社区分享思想、代码甚至参数的方式之一。</span><span class="ts">11:54</span></p>
+<p><span class="tx">因为，感谢那些预训练了大型神经网络，并将参数免费发布到互联网上供其他任何人下载和使用的研究者，这使得任何人都能够获取他们预训练的模型，潜在地在一个小得多的数据集上进行微调。</span><span class="ts">12:04</span></p>
+<figure class="shot"><img src="img/P087/kf025.jpg" alt="画面 12:06" loading="lazy"><figcaption>画面 12:06</figcaption></figure>
+<p><span class="tx">在机器学习中，我们所有人最终常常建立在彼此工作的基础之上。</span><span class="ts">12:25</span></p>
+<figure class="shot"><img src="img/P087/kf026.jpg" alt="画面 12:26" loading="lazy"><figcaption>画面 12:26</figcaption></figure>
+<p><span class="tx">而这种关于想法、代码、训练好的参数的开放共享，是机器学习社区，我们所有人作为一个集体，能够取得比任何单个人独自工作都要好得多的成果的方式之一。</span><span class="ts">12:31</span></p>
+<p><span class="tx">所以我希望，加入机器学习社区的你，或许有一天也能找到一种方法来回馈这个社区。</span><span class="ts">12:47</span></p>
+<p><span class="tx">那么，预训练的内容就是这些了。</span><span class="ts">12:55</span></p>
+<p><span class="tx">我希望你觉得这项技术有用。</span><span class="ts">12:57</span></p>
+<p><span class="tx">在下一个视频中，我想和你分享一些关于机器学习项目完整周期的思考。</span><span class="ts">13:00</span></p>
+<p><span class="tx">那么，当构建一个机器学习系统时，所有哪些步骤是值得思考的？</span><span class="ts">13:08</span></p>
+</main>
+<nav class="pager"><a href="P086.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P088.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1DLRbBTE6E 的字幕 OCR 重制版，共 71 个带时间戳的段落、26 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P086.html" title="上一讲">↑</a><a href="P088.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

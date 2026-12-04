@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 78 讲 诊断偏差与方差 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 高级学习算法</span><span class="sep">›</span><span>第 3 周</span></p>
+<h1>第 78 讲 诊断偏差与方差</h1>
+<p class="lead"><span>课程二 高级学习算法</span><span>第 3 周</span><span>12:01</span><span>分 P 78</span><span>80 段</span><span>12 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P077.html">← 上一讲</a><span class="mid">第 78 / 105 讲</span><a class="next" href="P079.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">开发机器学习系统的典型工作流程是，你有一个想法，然后训练一个模型，但你几乎总会发现，它初次的表现并不如你所愿。</span><span class="ts">00:03</span></p>
+<p><span class="tx">当我训练一个机器学习模型时，第一次几乎从来都不会运行得那么好。</span><span class="ts">00:14</span></p>
+<p><span class="tx">因此，构建机器学习系统过程的关键在于，如何决定下一步做什么以改进其性能。</span><span class="ts">00:21</span></p>
+<p><span class="tx">我在许多不同的应用中发现，观察学习算法的偏差和方差，能为接下来尝试什么提供非常好的指导。</span><span class="ts">00:28</span></p>
+<p><span class="tx">你可能还记得线性回归第一课中的这个例子，给定这个数据集，如果你试图用一条直线去拟合它，表现并不好。</span><span class="ts">00:40</span></p>
+<figure class="shot"><img src="img/P078/kf001.jpg" alt="画面 00:41" loading="lazy"><figcaption>画面 00:41</figcaption></figure>
+<p><span class="tx">我们曾说这个算法具有高偏差，或者说它欠拟合了这个数据集。</span><span class="ts">00:52</span></p>
+<figure class="shot"><img src="img/P078/kf002.jpg" alt="画面 00:52" loading="lazy"><figcaption>画面 00:52</figcaption></figure>
+<p><span class="tx">或者，如果你拟合一个四次多项式，那么它就具有高方差，或者说它过拟合了。</span><span class="ts">00:59</span></p>
+<p><span class="tx">而在中间，如果你拟合一个二次多项式，那么它看起来就相当不错，恰如其分。</span><span class="ts">01:07</span></p>
+<p><span class="tx">因为这是一个只有单一特征 x 的问题，我们可以画出函数 f 并像这样观察它。</span><span class="ts">01:16</span></p>
+<p><span class="tx">但如果你有更多特征，你就不能简单地画出 f 并直观地判断它表现如何了。</span><span class="ts">01:23</span></p>
+<p><span class="tx">因此，与其尝试看这种图，一种更系统性的诊断或判断你的算法是具有高偏差还是高方差的方法，是观察你的算法在训练集和交叉验证集上的表现。</span><span class="ts">01:31</span></p>
+<figure class="shot"><img src="img/P078/kf003.jpg" alt="画面 01:32" loading="lazy"><figcaption>画面 01:32</figcaption></figure>
+<figure class="shot"><img src="img/P078/kf004.jpg" alt="画面 01:46" loading="lazy"><figcaption>画面 01:46</figcaption></figure>
+<p><span class="tx">具体来说，我们看看左边的例子。</span><span class="ts">01:48</span></p>
+<p><span class="tx">如果你计算 J 下标训练，即算法在训练集上的表现如何？</span><span class="ts">01:51</span></p>
+<p><span class="tx">所以我会说这里的 J 下标训练会很高，因为样本和模型的实际预测之间实际上存在相当大的误差。</span><span class="ts">01:59</span></p>
+<p><span class="tx">J 下标 CV 将是，如果你有一些新样本，也许是像这样的样本，是算法之前未见过的。</span><span class="ts">02:11</span></p>
+<p><span class="tx">在这里，算法在这些之前未见过的样本上也表现得并不好。</span><span class="ts">02:22</span></p>
+<p><span class="tx">所以 J 下标 CV 也会很高。</span><span class="ts">02:28</span></p>
+<p><span class="tx">具有高偏差、处于欠拟合状态的算法的一个特征就是，它甚至在训练集上都表现不佳。</span><span class="ts">02:32</span></p>
+<p><span class="tx">因此，当 J 下标训练高时，这给你一个强烈的指示：该算法存在高偏差。</span><span class="ts">02:40</span></p>
+<p><span class="tx">如果你计算 J 下标训练，这个模型在训练集上表现如何呢？</span><span class="ts">02:50</span></p>
+<p><span class="tx">嗯，它实际上在训练集上表现极好。</span><span class="ts">02:56</span></p>
+<p><span class="tx">它非常好地拟合了训练数据。</span><span class="ts">03:00</span></p>
+<p><span class="tx">所以这里的 J 下标训练会很低，但如果你在不在训练集中的其他房屋上评估这个模型，你会发现 J 下标 CV，即交叉验证误差，将相当高。</span><span class="ts">03:03</span></p>
+<p><span class="tx">因此，你的算法具有高方差的一个特征或特性是，J 下标 CV 远高于 J 下标训练。</span><span class="ts">03:18</span></p>
+<p><span class="tx">换句话说，它在已见过的数据上比在未见过的数据上表现好得多。</span><span class="ts">03:29</span></p>
+<p><span class="tx">这被证明是算法具有高方差的一个强烈指示。</span><span class="ts">03:36</span></p>
+<p><span class="tx">再次强调，我们此做法的关键在于，通过计算 J 下标训练和 J 下标 CV，并观察 J 下标训练是否很高，或者 J 下标 CV 是否远高于 J 下标训练。</span><span class="ts">03:41</span></p>
+<p><span class="tx">即使你无法绘制函数 f 的图像，你也能感知到你的算法是具有高偏差还是高方差。</span><span class="ts">03:54</span></p>
+<p><span class="tx">如果你观察 J 下标训练，它相当低，因为它在训练集上表现得相当好。</span><span class="ts">04:06</span></p>
+<p><span class="tx">而如果你观察一些新样本，比如来自你的交叉验证集的样本，你会发现 J 下标 CV 也相当低。</span><span class="ts">04:13</span></p>
+<p><span class="tx">因此，J 下标训练不算太高，表明它没有高偏差问题。</span><span class="ts">04:24</span></p>
+<p><span class="tx">而 J 下标 CV 不比 J 下标训练差很多，这表明它也没有高方差问题，这就是为什么这个模型，即二次模型，看起来对于此应用是一个相当好的模型。</span><span class="ts">04:31</span></p>
+<p><span class="tx">总结一下，当 d 等于一，即线性多项式时，J 下标训练高，且 J 下标 CV 也高。</span><span class="ts">04:46</span></p>
+<p><span class="tx">当 d 等于四时，J 下标训练低，但 J 下标 CV 高。</span><span class="ts">04:56</span></p>
+<p><span class="tx">而当 d 等于二时，两者都相当低。</span><span class="ts">05:01</span></p>
+<p><span class="tx">让我们现在从另一个角度来看偏差和方差。</span><span class="ts">05:05</span></p>
+<p><span class="tx">特别是，在下一张幻灯片上，我想向你们展示，随着你拟合的多项式次数的变化，J 下标训练和 J 下标 CV 是如何变化的。</span><span class="ts">05:10</span></p>
+<figure class="shot"><img src="img/P078/kf005.jpg" alt="画面 05:22" loading="lazy"><figcaption>画面 05:22</figcaption></figure>
+<p><span class="tx">让我画一个图，这个图的横轴将是我们拟合数据的多项式次数。</span><span class="ts">05:22</span></p>
+<p><span class="tx">最左边将对应较小的 d 值，比如 d 等于一，对应拟合一条直线。</span><span class="ts">05:31</span></p>
+<p><span class="tx">而最右边将对应，比如 d 等于四，或者甚至更高的 d 值，在那里我们拟合这个高阶多项式。</span><span class="ts">05:38</span></p>
+<p><span class="tx">因此，如果你绘制 J 下标训练(w,b)作为多项式次数的函数，你会发现，当你拟合越来越高次的多项式时，这里我假设我们没有使用正则化，但当你拟合越来越高阶的多项式时，训练误差往往会下降，因为当你有一个非常简单的线性函数时，它并不能很好地拟合训练数据。</span><span class="ts">05:48</span></p>
+<figure class="shot"><img src="img/P078/kf006.jpg" alt="画面 06:05" loading="lazy"><figcaption>画面 06:05</figcaption></figure>
+<p><span class="tx">当你拟合一个二次函数、三次多项式或四次多项式时，它拟合训练数据会越来越好。</span><span class="ts">06:19</span></p>
+<figure class="shot"><img src="img/P078/kf007.jpg" alt="画面 06:20" loading="lazy"><figcaption>画面 06:20</figcaption></figure>
+<p><span class="tx">因此，随着多项式次数的增加，J 下标训练通常会下降。</span><span class="ts">06:28</span></p>
+<p><span class="tx">接下来，我们看看 J 下标 CV，这衡量的是它在未被用于拟合的数据上表现如何。</span><span class="ts">06:35</span></p>
+<p><span class="tx">我们之前看到的是，当 d 等于，即多项式次数非常低时，J 下标 CV 非常高，因为它欠拟合，所以它在交叉验证集上表现不佳。</span><span class="ts">06:46</span></p>
+<p><span class="tx">而在右边，当多项式次数非常大时，比如四，它在交叉验证集上表现也不好，所以同样很高。</span><span class="ts">06:59</span></p>
+<p><span class="tx">但如果 d 在中间，比如二次多项式，那么它实际上表现得好得多。</span><span class="ts">07:11</span></p>
+<p><span class="tx">因此，如果你改变多项式的次数，你实际上会得到一条像这样的曲线，先下降然后再回升，即如果多项式次数太低，它欠拟合，因此在交叉验证集上表现不佳。</span><span class="ts">07:17</span></p>
+<figure class="shot"><img src="img/P078/kf008.jpg" alt="画面 07:18" loading="lazy"><figcaption>画面 07:18</figcaption></figure>
+<p><span class="tx">如果它太高，它过拟合，在交叉验证集上表现也不好。</span><span class="ts">07:34</span></p>
+<figure class="shot"><img src="img/P078/kf009.jpg" alt="画面 07:34" loading="lazy"><figcaption>画面 07:34</figcaption></figure>
+<p><span class="tx">只有当它恰好处于中间的某个位置时才是合适的，这就是为什么我们例子中的二次多项式最终得到较低的交叉验证误差，既没有高偏差也没有高方差。</span><span class="ts">07:39</span></p>
+<figure class="shot"><img src="img/P078/kf010.jpg" alt="画面 07:52" loading="lazy"><figcaption>画面 07:52</figcaption></figure>
+<p><span class="tx">那么总结一下，你如何诊断你的学习算法中的偏差和方差？</span><span class="ts">07:54</span></p>
+<p><span class="tx">如果你的学习算法具有高偏差，或者它欠拟合了数据，关键的指示将是 J 下标训练很高。</span><span class="ts">08:00</span></p>
+<p><span class="tx">这对应于曲线最左边的部分，那里 J 下标训练很高。</span><span class="ts">08:10</span></p>
+<p><span class="tx">通常，你的 J 下标训练和 J 下标 CV 会比较接近。</span><span class="ts">08:16</span></p>
+<p><span class="tx">那如何诊断你是否具有高方差？</span><span class="ts">08:21</span></p>
+<p><span class="tx">高方差的关键指示是，如果 J 下标 CV 远大于 J 下标训练。</span><span class="ts">08:24</span></p>
+<p><span class="tx">这个双重大于号在数学中表示“远大于”。</span><span class="ts">08:31</span></p>
+<p><span class="tx">所以这个是“大于”，而这个意味着“远大于”。</span><span class="ts">08:36</span></p>
+<p><span class="tx">图中最右边的部分就是 J 下标 CV 远大于 J 下标训练的情况。</span><span class="ts">08:41</span></p>
+<p><span class="tx">通常 J 下标训练会相当低，但关键的指示是 J 下标 CV 是否远大于 J 下标训练。</span><span class="ts">08:49</span></p>
+<p><span class="tx">这就是当我们用一个非常高次的多项式拟合这个小数据集时所发生的情况。</span><span class="ts">08:59</span></p>
+<p><span class="tx">尽管我们刚刚看到了偏差和方差，但事实证明，在某些情况下，有可能同时具有高偏差和高方差。</span><span class="ts">09:07</span></p>
+<p><span class="tx">对于线性回归，你不会经常看到这种情况，但事实证明，如果你在训练一个神经网络，有些应用中，不幸的是你会同时面临高偏差和高方差问题。</span><span class="ts">09:18</span></p>
+<p><span class="tx">识别这种情况的一种方式是，如果 J 下标训练很高，意味着你在训练集上表现不佳，但更糟的是，交叉验证误差又甚至比训练集上的误差大得多。</span><span class="ts">09:32</span></p>
+<p><span class="tx">高偏差和高方差这一概念，对于应用于一维数据的线性模型并不真的发生，但为了建立直觉，看看它看起来像什么，就好像对于部分输入，你有一个非常复杂的模型导致了过拟合。</span><span class="ts">09:47</span></p>
+<figure class="shot"><img src="img/P078/kf011.jpg" alt="画面 09:49" loading="lazy"><figcaption>画面 09:49</figcaption></figure>
+<figure class="shot"><img src="img/P078/kf012.jpg" alt="画面 10:05" loading="lazy"><figcaption>画面 10:05</figcaption></figure>
+<p><span class="tx">所以它对这部分输入过拟合了，但出于某种原因，对于输入的其他部分，它甚至不能很好地拟合训练数据。</span><span class="ts">10:05</span></p>
+<p><span class="tx">所以它对这部分输入欠拟合。</span><span class="ts">10:14</span></p>
+<p><span class="tx">在这个看起来有点人为造作的例子中，因为它是一个单特征输入，我们非常好地拟合了训练集，并且在部分输入上过拟合了。</span><span class="ts">10:18</span></p>
+<p><span class="tx">同时我们甚至不能很好地拟合训练数据，在部分输入上又欠拟合。</span><span class="ts">10:29</span></p>
+<p><span class="tx">这就是在一些应用中，你如何不幸地同时以高偏差和高方差告终。</span><span class="ts">10:36</span></p>
+<p><span class="tx">而这方面的指示就是，该算法在训练集上表现很差，而且在交叉验证集上表现更糟。</span><span class="ts">10:43</span></p>
+<p><span class="tx">对于大多数学习应用，你的主要问题可能是高偏差或高方差，而不是两者同时存在。</span><span class="ts">10:52</span></p>
+<p><span class="tx">但有时也有可能两者同时出现。</span><span class="ts">11:01</span></p>
+<p><span class="tx">我知道有很多信息需要消化。</span><span class="ts">11:05</span></p>
+<p><span class="tx">但关键要点是：高偏差意味着它甚至在训练集上都表现不佳。</span><span class="ts">11:10</span></p>
+<p><span class="tx">而高方差意味着它在交叉验证集上的表现比在训练集上差得多。</span><span class="ts">11:17</span></p>
+<p><span class="tx">每当我在训练一个机器学习算法时，我几乎总会试图弄清楚该算法在多大程度上存在高偏差（欠拟合）问题，还是高方差（过拟合）问题。</span><span class="ts">11:24</span></p>
+<p><span class="tx">这将为我们稍后在本周看到的如何改进算法性能提供很好的指导。</span><span class="ts">11:39</span></p>
+<p><span class="tx">但首先，我们来看看正则化如何影响学习算法的偏差和方差，因为这将帮助你更好地理解何时应该使用正则化。</span><span class="ts">11:45</span></p>
+<p><span class="tx">让我们在下一视频中看看这个问题。</span><span class="ts">11:57</span></p>
+</main>
+<nav class="pager"><a href="P077.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P079.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1DLRbBTE6E 的字幕 OCR 重制版，共 80 个带时间戳的段落、12 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P077.html" title="上一讲">↑</a><a href="P079.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

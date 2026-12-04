@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 96 讲 整合集成 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 高级学习算法</span><span class="sep">›</span><span>第 4 周</span></p>
+<h1>第 96 讲 整合集成</h1>
+<p class="lead"><span>课程二 高级学习算法</span><span>第 4 周</span><span>9:32</span><span>分 P 96</span><span>64 段</span><span>17 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P095.html">← 上一讲</a><span class="mid">第 96 / 105 讲</span><a class="next" href="P097.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">信息增益准则让你能够决定如何在一个节点上选择一个特征进行划分。</span><span class="ts">00:02</span></p>
+<p><span class="tx">我们把这个方法用在决策树的多个位置，从而弄清楚如何构建一个拥有多个节点的大型决策树。</span><span class="ts">00:09</span></p>
+<p><span class="tx">以下是构建决策树的整体流程。</span><span class="ts">00:19</span></p>
+<figure class="shot"><img src="img/P096/kf001.jpg" alt="画面 00:20" loading="lazy"><figcaption>画面 00:20</figcaption></figure>
+<p><span class="tx">从树根节点的所有训练样本开始，计算所有可能特征的信息增益，并选出能带来最高信息增益的特征进行划分。</span><span class="ts">00:22</span></p>
+<figure class="shot"><img src="img/P096/kf002.jpg" alt="画面 00:24" loading="lazy"><figcaption>画面 00:24</figcaption></figure>
+<figure class="shot"><img src="img/P096/kf003.jpg" alt="画面 00:29" loading="lazy"><figcaption>画面 00:29</figcaption></figure>
+<p><span class="tx">选定这个特征后，你就会根据所选特征将数据集分成两个子集。</span><span class="ts">00:36</span></p>
+<figure class="shot"><img src="img/P096/kf004.jpg" alt="画面 00:40" loading="lazy"><figcaption>画面 00:40</figcaption></figure>
+<p><span class="tx">并为这棵树创建左右两个分支。</span><span class="ts">00:43</span></p>
+<p><span class="tx">根据每个样本在该特征上的取值，将训练样本送到左边或右边的分支。</span><span class="ts">00:47</span></p>
+<p><span class="tx">这样你就在根节点完成了一次划分。</span><span class="ts">00:57</span></p>
+<p><span class="tx">你就会在树的左分支上、树的右分支上，不断重复这个划分过程，并持续这样做，直到满足停止条件，这里的停止条件可以是：当一个节点百分之百属于单一类别时，也就是当它的熵值达到零时，或者进一步划分节点会导致树超过你设定的最大深度，或者额外划分带来的信息增益小于某个阈值，又或者节点中的样本数量低于某个值。</span><span class="ts">01:03</span></p>
+<figure class="shot"><img src="img/P096/kf005.jpg" alt="画面 01:05" loading="lazy"><figcaption>画面 01:05</figcaption></figure>
+<figure class="shot"><img src="img/P096/kf006.jpg" alt="画面 01:23" loading="lazy"><figcaption>画面 01:23</figcaption></figure>
+<figure class="shot"><img src="img/P096/kf007.jpg" alt="画面 01:42" loading="lazy"><figcaption>画面 01:42</figcaption></figure>
+<p><span class="tx">所以你会一直重复这个划分过程，直到满足你选择的停止条件，这些条件可以是一个或多个。</span><span class="ts">01:43</span></p>
+<p><span class="tx">我们来看一下这个流程是如何运作的示意图。</span><span class="ts">01:54</span></p>
+<figure class="shot"><img src="img/P096/kf008.jpg" alt="画面 01:58" loading="lazy"><figcaption>画面 01:58</figcaption></figure>
+<p><span class="tx">我们从根节点的所有样本开始，基于对全部三个特征计算信息增益，判断出耳朵形状是最佳划分特征。</span><span class="ts">01:59</span></p>
+<p><span class="tx">基于此，我们创建左右子分支，并将具有尖耳朵和垂耳朵的数据子集分别送入左右子分支。</span><span class="ts">02:11</span></p>
+<figure class="shot"><img src="img/P096/kf009.jpg" alt="画面 02:19" loading="lazy"><figcaption>画面 02:19</figcaption></figure>
+<p><span class="tx">现在让我遮住根节点和右子分支，只关注拥有这五个样本的左子分支。</span><span class="ts">02:22</span></p>
+<figure class="shot"><img src="img/P096/kf010.jpg" alt="画面 02:24" loading="lazy"><figcaption>画面 02:24</figcaption></figure>
+<p><span class="tx">假设我们的划分标准是不断划分，直到节点内的所有样本都属于单一类别，也就是要么全是猫，要么全是狗。</span><span class="ts">02:30</span></p>
+<p><span class="tx">我们会检查这个节点，看它是否满足划分停止条件，结果是不满足，因为这里猫和狗混在一起。</span><span class="ts">02:42</span></p>
+<p><span class="tx">所以下一步就是再选一个特征进行划分。</span><span class="ts">02:51</span></p>
+<p><span class="tx">于是我们逐一考察各个特征，并计算每个特征的信息增益，就好像这个节点是一个新的决策树根节点。</span><span class="ts">02:56</span></p>
+<p><span class="tx">并且仅用这里展示的五个训练样本来训练。</span><span class="ts">03:09</span></p>
+<p><span class="tx">所以我们会计算按胡须特征划分的信息增益，以及按面部形状特征划分的信息增益。</span><span class="ts">03:15</span></p>
+<p><span class="tx">结果发现，按耳朵形状划分的信息增益将为零，因为这些样本全都是相同的尖耳朵形状。</span><span class="ts">03:23</span></p>
+<p><span class="tx">而在胡须和面部形状之间，面部形状最终拥有最高的信息增益。</span><span class="ts">03:33</span></p>
+<p><span class="tx">所以我们接下来按面部形状进行划分。</span><span class="ts">03:40</span></p>
+<p><span class="tx">这让我们可以构建如下的左右子分支。</span><span class="ts">03:44</span></p>
+<p><span class="tx">对于左子分支，我们会检查是否应该停止划分的条件。</span><span class="ts">03:49</span></p>
+<figure class="shot"><img src="img/P096/kf011.jpg" alt="画面 03:49" loading="lazy"><figcaption>画面 03:49</figcaption></figure>
+<p><span class="tx">所以停止条件满足，于是我们创建一个预测为猫的叶节点。</span><span class="ts">03:57</span></p>
+<p><span class="tx">对于右子分支，我们发现它全是狗。</span><span class="ts">04:03</span></p>
+<figure class="shot"><img src="img/P096/kf012.jpg" alt="画面 04:05" loading="lazy"><figcaption>画面 04:05</figcaption></figure>
+<p><span class="tx">所以我们也会因为满足划分停止条件而停止划分，并在那里放置一个预测非猫的叶节点。</span><span class="ts">04:07</span></p>
+<p><span class="tx">这样构建完左子树后，我们现在可以把注意力转向构建右子树了。</span><span class="ts">04:16</span></p>
+<figure class="shot"><img src="img/P096/kf013.jpg" alt="画面 04:18" loading="lazy"><figcaption>画面 04:18</figcaption></figure>
+<p><span class="tx">现在让我再次遮住根节点和整个左子树。</span><span class="ts">04:23</span></p>
+<figure class="shot"><img src="img/P096/kf014.jpg" alt="画面 04:25" loading="lazy"><figcaption>画面 04:25</figcaption></figure>
+<p><span class="tx">要构建右子树，我们这里有这五个样本。</span><span class="ts">04:28</span></p>
+<figure class="shot"><img src="img/P096/kf015.jpg" alt="画面 04:30" loading="lazy"><figcaption>画面 04:30</figcaption></figure>
+<p><span class="tx">同样，我们做的第一件事是检查是否满足停止划分的条件。</span><span class="ts">04:33</span></p>
+<p><span class="tx">条件是所有样本是否属于单一类别，我们尚未满足条件。</span><span class="ts">04:39</span></p>
+<p><span class="tx">所以我们决定在这个右子分支中也继续划分。</span><span class="ts">04:44</span></p>
+<p><span class="tx">事实上，构建右子分支的过程，很像你从头开始训练一个决策树学习算法，而你所拥有的数据集仅由这五个训练样本组成。</span><span class="ts">04:51</span></p>
+<p><span class="tx">同样，计算所有可能划分特征的信息增益，你发现胡须特征给出了最高的信息增益。</span><span class="ts">05:06</span></p>
+<p><span class="tx">根据胡须的有无，划分这五个样本的集合。</span><span class="ts">05:16</span></p>
+<figure class="shot"><img src="img/P096/kf016.jpg" alt="画面 05:16" loading="lazy"><figcaption>画面 05:16</figcaption></figure>
+<p><span class="tx">检查这里的左右子分支是否满足停止划分的条件，并判定它们满足。</span><span class="ts">05:21</span></p>
+<p><span class="tx">于是你最终得到了预测猫和非猫的叶节点。</span><span class="ts">05:29</span></p>
+<figure class="shot"><img src="img/P096/kf017.jpg" alt="画面 05:33" loading="lazy"><figcaption>画面 05:33</figcaption></figure>
+<p><span class="tx">这就是构建决策树的整体过程。</span><span class="ts">05:34</span></p>
+<p><span class="tx">注意我们所做的工作有一个有趣的方面，那就是在我们决定了根节点的划分特征之后，构建左子树的方法是在一个五个样本的子集上构建一棵决策树。</span><span class="ts">05:40</span></p>
+<p><span class="tx">而构建右子树的方法，同样是在一个五个样本的子集上构建一棵决策树。</span><span class="ts">05:58</span></p>
+<p><span class="tx">在计算机科学中，这就是递归算法的一个例子。</span><span class="ts">06:06</span></p>
+<p><span class="tx">这不过是说，你构建整体决策树，在根节点的方式，就是通过在左右子分支中构建更小的决策树来实现的。</span><span class="ts">06:11</span></p>
+<p><span class="tx">所以计算机科学中的递归，指的是编写调用自身的代码。</span><span class="ts">06:24</span></p>
+<p><span class="tx">而这在构建决策树中的体现就是，你通过构建更小的子决策树，然后把它们组合在一起，来构建完整的决策树。</span><span class="ts">06:30</span></p>
+<p><span class="tx">这就是为什么如果你查看决策树的软件实现，有时会看到递归算法的引用。</span><span class="ts">06:42</span></p>
+<p><span class="tx">但如果你感觉自己没有完全理解递归算法的概念，也不用担心。</span><span class="ts">06:50</span></p>
+<p><span class="tx">你仍然能够完整地完成本周的作业，以及使用库来让决策树为你工作。</span><span class="ts">06:57</span></p>
+<p><span class="tx">但如果你是从头开始实现一个决策树算法，那么递归算法将是你必须实现的步骤之一。</span><span class="ts">07:05</span></p>
+<p><span class="tx">顺便提一下，你可能想知道如何选择最大深度这个参数。</span><span class="ts">07:16</span></p>
+<p><span class="tx">有很多不同的可能选择，但一些开源库会有良好的默认选择，你可以直接使用。</span><span class="ts">07:21</span></p>
+<p><span class="tx">一种直觉是，最大深度越大，你愿意构建的决策树就越大。</span><span class="ts">07:29</span></p>
+<p><span class="tx">这有点像拟合一个更高次的多项式，训练一个更大的神经网络。</span><span class="ts">07:36</span></p>
+<p><span class="tx">它让决策树能学习更复杂的模型，但如果它在你的数据上拟合一个非常复杂的函数，也会增加过拟合的风险。</span><span class="ts">07:42</span></p>
+<p><span class="tx">理论上，你可以使用交叉验证来选择像最大深度这样的参数，你可以尝试不同的最大深度值，然后选择在交叉验证集上表现最好的那个。</span><span class="ts">07:52</span></p>
+<p><span class="tx">尽管在实践中，开源库甚至有更好的方法来为你选择这个参数。</span><span class="ts">08:05</span></p>
+<p><span class="tx">或者，你可以用来决定何时停止划分的另一个判据是，额外划分带来的信息增益是否低于某个特定阈值。</span><span class="ts">08:11</span></p>
+<p><span class="tx">所以，如果你划分的任何特征只带来了很小的熵减，或者很小的信息增益，那么你可能也会决定不再费事划分了。</span><span class="ts">08:23</span></p>
+<p><span class="tx">最后，你也可以决定在节点中的样本数量低于某个阈值时停止划分。</span><span class="ts">08:33</span></p>
+<p><span class="tx">现在你已经了解决策树了，如果你想进行预测，就可以遵循你在这周第一个视频中看到的步骤，你拿一个新样本，比如一个测试样本，从根节点开始，不断向下遵循决策，直到到达一个叶节点，然后该节点就会给出预测。</span><span class="ts">08:44</span></p>
+<p><span class="tx">现在你已经了解了基本的决策树学习算法，在接下来的几个视频里，我想深入探讨这个算法的一些进一步改进。</span><span class="ts">09:06</span></p>
+<p><span class="tx">到目前为止，我们只使用了取两种可能值的特征，但有时你会有取分类值或离散值的特征，其取值可能多于两种。</span><span class="ts">09:16</span></p>
+<p><span class="tx">我们在下个视频来看看如何处理那种情况。</span><span class="ts">09:28</span></p>
+</main>
+<nav class="pager"><a href="P095.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P097.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1DLRbBTE6E 的字幕 OCR 重制版，共 64 个带时间戳的段落、17 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P095.html" title="上一讲">↑</a><a href="P097.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

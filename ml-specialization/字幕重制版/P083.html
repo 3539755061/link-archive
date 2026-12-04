@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 83 讲 偏差、方差与神经网络 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 高级学习算法</span><span class="sep">›</span><span>第 3 周</span></p>
+<h1>第 83 讲 偏差、方差与神经网络</h1>
+<p class="lead"><span>课程二 高级学习算法</span><span>第 3 周</span><span>11:51</span><span>分 P 83</span><span>68 段</span><span>20 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P082.html">← 上一讲</a><span class="mid">第 83 / 105 讲</span><a class="next" href="P084.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">我们已经看到，高偏差或高方差都不好，因为它们会损害算法的性能。</span><span class="ts">00:02</span></p>
+<p><span class="tx">神经网络如此成功的原因之一，在于神经网络连同大数据，或者说希望拥有大数据集的思想，为我们提供了一种同时应对高偏差和高方差的新方法。</span><span class="ts">00:09</span></p>
+<p><span class="tx">你看到，如果你用不同阶的多项式去拟合一个数据集，那么如果你像左边这样拟合一个线性模型，你得到了一个相当简单的模型，它可能会有高偏差。</span><span class="ts">00:27</span></p>
+<figure class="shot"><img src="img/P083/kf001.jpg" alt="画面 00:27" loading="lazy"><figcaption>画面 00:27</figcaption></figure>
+<p><span class="tx">而如果你拟合一个复杂的模型，那么你可能会遭受高方差之苦。</span><span class="ts">00:42</span></p>
+<figure class="shot"><img src="img/P083/kf002.jpg" alt="画面 00:43" loading="lazy"><figcaption>画面 00:43</figcaption></figure>
+<p><span class="tx">偏差和方差之间存在这种权衡。</span><span class="ts">00:47</span></p>
+<p><span class="tx">在我们的例子中，正是选择二阶多项式帮助你做出权衡，并挑选了一个具有最低可能交叉验证误差的模型。</span><span class="ts">00:52</span></p>
+<p><span class="tx">所以在神经网络时代来临之前，机器学习工程师大量讨论这种偏差方差权衡，你必须在其中平衡复杂度，也就是多项式的次数或正则化参数 lambda，以使偏差和方差都不至于太高。</span><span class="ts">01:04</span></p>
+<figure class="shot"><img src="img/P083/kf003.jpg" alt="画面 01:09" loading="lazy"><figcaption>画面 01:09</figcaption></figure>
+<figure class="shot"><img src="img/P083/kf004.jpg" alt="画面 01:24" loading="lazy"><figcaption>画面 01:24</figcaption></figure>
+<p><span class="tx">如果你听到机器学习工程师谈论偏差方差权衡，这就是他们所指的是：如果你的模型太简单，你就会有高偏差；模型太复杂，就会有高方差，而你必须在两个糟糕的情况之间找到一个权衡，以求得，你知道，希望中最好的可能结果。</span><span class="ts">01:25</span></p>
+<figure class="shot"><img src="img/P083/kf005.jpg" alt="画面 01:27" loading="lazy"><figcaption>画面 01:27</figcaption></figure>
+<p><span class="tx">但事实证明，神经网络为我们提供了一条走出这种必须在偏差和方差之间权衡（在某些限制条件下）的困境的途径。</span><span class="ts">01:50</span></p>
+<figure class="shot"><img src="img/P083/kf006.jpg" alt="画面 01:52" loading="lazy"><figcaption>画面 01:52</figcaption></figure>
+<p><span class="tx">事实证明，大型神经网络在小型到中等规模数据集上训练时，是低偏差机器。</span><span class="ts">02:02</span></p>
+<figure class="shot"><img src="img/P083/kf007.jpg" alt="画面 02:03" loading="lazy"><figcaption>画面 02:03</figcaption></figure>
+<p><span class="tx">我这么说的意思是，如果你把神经网络做得足够大，你几乎总是能很好地拟合训练集，只要你的训练集不是特别巨大。</span><span class="ts">02:12</span></p>
+<p><span class="tx">这意味着，这给了我们一种新的方法，可以根据需要尝试降低偏差或降低方差，而无需真正在这两者之间进行权衡。</span><span class="ts">02:25</span></p>
+<p><span class="tx">那么，让我与你分享一个简单的配方，它并非总是适用，但如果适用，它可以非常强大，用以获得一个使用神经网络的精确模型。</span><span class="ts">02:36</span></p>
+<p><span class="tx">即：首先在你的训练集上训练算法，然后问：它在训练集上表现得好吗？</span><span class="ts">02:48</span></p>
+<figure class="shot"><img src="img/P083/kf008.jpg" alt="画面 02:51" loading="lazy"><figcaption>画面 02:51</figcaption></figure>
+<p><span class="tx">所以，衡量 J 下标训练并看看它是否很高。</span><span class="ts">02:56</span></p>
+<p><span class="tx">我所谓很高，是指例如，相对于人类水平表现或某个基线水平表现而言的。</span><span class="ts">03:01</span></p>
+<p><span class="tx">而如果它表现不好，那么你就有一个高偏差问题，降低偏差的一种方法就是直接使用一个更大的神经网络。</span><span class="ts">03:09</span></p>
+<p><span class="tx">所谓更大的神经网络，我指的是要么更多的隐藏层，要么每层更多的隐藏单元。</span><span class="ts">03:22</span></p>
+<p><span class="tx">然后你可以持续地遍历这个循环，把你的神经网络做得越来越大，直到它在训练集上表现良好，意味着它在你的训练集上达到的误差水平，大致与你希望达到的目标误差水平相当。</span><span class="ts">03:30</span></p>
+<figure class="shot"><img src="img/P083/kf009.jpg" alt="画面 03:32" loading="lazy"><figcaption>画面 03:32</figcaption></figure>
+<p><span class="tx">这个目标水平可以是人类水平表现。</span><span class="ts">03:48</span></p>
+<figure class="shot"><img src="img/P083/kf010.jpg" alt="画面 03:49" loading="lazy"><figcaption>画面 03:49</figcaption></figure>
+<p><span class="tx">在它在训练集上表现良好之后，所以那个问题的答案是肯定的，你接下来会问：它在交叉验证集上表现得好吗？</span><span class="ts">03:52</span></p>
+<p><span class="tx">换句话说，它存在高方差吗？</span><span class="ts">04:03</span></p>
+<p><span class="tx">如果答案是否定的，那么你可以得出结论，该算法存在高方差，因为它在训练集上表现良好，在交叉验证集上表现不佳。</span><span class="ts">04:07</span></p>
+<p><span class="tx">所以，J 下标训练和 J 下标 CV 之间的巨大差距表明你可能存在高方差问题。</span><span class="ts">04:19</span></p>
+<p><span class="tx">而如果你有一个高方差问题，那么尝试修复它的一种方法是获取更多数据。</span><span class="ts">04:26</span></p>
+<p><span class="tx">所以你获取更多数据，然后再回去重新训练模型，并双重验证它在训练集上表现良好。</span><span class="ts">04:32</span></p>
+<p><span class="tx">如果不好，就弄个更大的网络，或者如果它确实表现良好，再检查它在交叉验证集上是否表现良好。</span><span class="ts">04:41</span></p>
+<p><span class="tx">如果不好，就获取更多数据。</span><span class="ts">04:52</span></p>
+<p><span class="tx">如果你能不断地循环重复这个过程，直到它最终在交叉验证集上表现良好，那么你可能就大功告成了，因为现在你有了一个在交叉验证集上表现良好的模型，并有望同样能够泛化到新的样本。</span><span class="ts">04:55</span></p>
+<figure class="shot"><img src="img/P083/kf011.jpg" alt="画面 04:56" loading="lazy"><figcaption>画面 04:56</figcaption></figure>
+<p><span class="tx">当然，这个配方的应用是有局限性的。</span><span class="ts">05:16</span></p>
+<figure class="shot"><img src="img/P083/kf012.jpg" alt="画面 05:17" loading="lazy"><figcaption>画面 05:17</figcaption></figure>
+<p><span class="tx">训练更大的神经网络确实能降低偏差，但到了某个节点，它确实会在计算上变得昂贵。</span><span class="ts">05:20</span></p>
+<p><span class="tx">这就是为什么神经网络的兴起确实得益于非常快的计算机的兴起，尤其包括 GPU 或图形处理器。</span><span class="ts">05:27</span></p>
+<p><span class="tx">这种硬件传统上用于加速计算机图形处理，但事实证明，它对加速神经网络也非常有用。</span><span class="ts">05:39</span></p>
+<p><span class="tx">但即使有硬件加速器，超出一定限度后，神经网络会变得如此庞大，训练耗时如此之长，以至于变得不可行。</span><span class="ts">05:48</span></p>
+<p><span class="tx">然后，当然，另一个限制是更多数据。</span><span class="ts">05:59</span></p>
+<figure class="shot"><img src="img/P083/kf013.jpg" alt="画面 06:01" loading="lazy"><figcaption>画面 06:01</figcaption></figure>
+<p><span class="tx">有时你只能获取那么多数据，超过某个限度，就很难获得更多数据了。</span><span class="ts">06:04</span></p>
+<p><span class="tx">但我认为这个配方解释了深度学习在过去几年中兴起的大部分原因，那就是对于你确实能接触到大量数据的应用而言。</span><span class="ts">06:11</span></p>
+<p><span class="tx">能够训练大型神经网络，使得你最终能够在很多应用上获得相当好的性能。</span><span class="ts">06:22</span></p>
+<figure class="shot"><img src="img/P083/kf014.jpg" alt="画面 06:24" loading="lazy"><figcaption>画面 06:24</figcaption></figure>
+<p><span class="tx">这张幻灯片里隐含了一点可能不太明显的事情，那就是随着你开发一个学习算法，有时你会发现自己有高偏差，这种情况下你会做一些像增大神经网络这样的事。</span><span class="ts">06:31</span></p>
+<figure class="shot"><img src="img/P083/kf015.jpg" alt="画面 06:32" loading="lazy"><figcaption>画面 06:32</figcaption></figure>
+<p><span class="tx">但是在你增大了神经网络之后，你可能会发现你有了高方差，这种情况下你又可能做其他事，比如收集更多数据。</span><span class="ts">06:47</span></p>
+<figure class="shot"><img src="img/P083/kf016.jpg" alt="画面 06:49" loading="lazy"><figcaption>画面 06:49</figcaption></figure>
+<p><span class="tx">在开发机器学习算法的几个小时、几天或几周里，在不同的时间点你可能会有高偏差或高方差，并且它会变化。</span><span class="ts">06:58</span></p>
+<p><span class="tx">但这取决于你的算法在那个时候是具有高偏差还是高方差，这可以为你接下来应该尝试什么提供指导。</span><span class="ts">07:09</span></p>
+<p><span class="tx">当你训练一个神经网络时，人们以前问过我的一件事是：嘿，Andrew，如果我的神经网络太大怎么办。</span><span class="ts">07:19</span></p>
+<figure class="shot"><img src="img/P083/kf017.jpg" alt="画面 07:32" loading="lazy"><figcaption>画面 07:32</figcaption></figure>
+<p><span class="tx">事实证明，一个大型神经网络，只要正则化选择得当，通常会做得和一个较小的神经网络一样好，甚至更好。</span><span class="ts">07:32</span></p>
+<p><span class="tx">因此，举例来说，如果你有一个像这样的较小的神经网络，而你切换到一个像这样大得多的神经网络，你可能会觉得过拟合的风险显著增加了。</span><span class="ts">07:43</span></p>
+<p><span class="tx">但事实证明，如果你对这个更大的神经网络进行适当的正则化，那么这个更大的神经网络通常会做得至少和较小的那个一样好，甚至更好，只要正则化选择得当。</span><span class="ts">07:58</span></p>
+<figure class="shot"><img src="img/P083/kf018.jpg" alt="画面 08:00" loading="lazy"><figcaption>画面 08:00</figcaption></figure>
+<p><span class="tx">所以，换句话说，只要你适当正则化，转向一个更大的神经网络几乎从不带来坏处。</span><span class="ts">08:14</span></p>
+<figure class="shot"><img src="img/P083/kf019.jpg" alt="画面 08:16" loading="lazy"><figcaption>画面 08:16</figcaption></figure>
+<p><span class="tx">带有一个限制条件，那就是当你训练一个更大的神经网络时，它确实在计算上变得更加昂贵。</span><span class="ts">08:23</span></p>
+<p><span class="tx">所以主要的坏处是它会拖慢你的训练和推理过程。</span><span class="ts">08:31</span></p>
+<p><span class="tx">非常简要地讲，为了正则化一个神经网络，这是你要做的事。</span><span class="ts">08:36</span></p>
+<figure class="shot"><img src="img/P083/kf020.jpg" alt="画面 08:37" loading="lazy"><figcaption>画面 08:37</figcaption></figure>
+<p><span class="tx">如果你神经网络的代价函数是平均损失，那么这里的损失可以是平方误差或逻辑损失，那么神经网络的正则化项看起来和你能想到的非常相似：lambda 除以 2m 乘以 w 平方的总和，其中这是对神经网络中所有权重的求和。</span><span class="ts">08:43</span></p>
+<p><span class="tx">与线性回归和逻辑回归的正则化类似，我们通常不正则化神经网络中的参数 b，尽管在实践中，你做或不这样做差别非常小。</span><span class="ts">09:07</span></p>
+<p><span class="tx">而你在 TensorFlow 中实现正则化的方式是：回忆一下，这是实现未正则化的手写数字分类模型的。</span><span class="ts">09:20</span></p>
+<p><span class="tx">我们像这样创建三层，指定隐藏单元数量、激活函数，然后创建一个包含这三层的序列模型。</span><span class="ts">09:32</span></p>
+<p><span class="tx">如果你想添加正则化，那么你只需要添加这个额外的项，等于 L2 然后 0.01，那里就是 lambda 的值。</span><span class="ts">09:43</span></p>
+<p><span class="tx">TensorFlow 实际上允许你为不同的层选择不同的 lambda 值，不过为简单起见，你可以为所有不同层中的所有权重选择相同的 lambda 值，如下所示。</span><span class="ts">09:56</span></p>
+<p><span class="tx">然后，这将允许你在你的神经网络中实现正则化。</span><span class="ts">10:09</span></p>
+<p><span class="tx">所以总结一下，我希望你从这个视频中得到的两个要点是：一是，只要你适当正则化，拥有一个更大的神经网络几乎从不带来坏处。</span><span class="ts">10:15</span></p>
+<p><span class="tx">一个限制条件是，拥有一个更大的神经网络会拖慢你的算法。</span><span class="ts">10:26</span></p>
+<p><span class="tx">所以，也许这是一种坏处，但在很大程度上不应损害你算法的性能。</span><span class="ts">10:33</span></p>
+<p><span class="tx">事实上，它甚至还可能显著提升性能。</span><span class="ts">10:39</span></p>
+<p><span class="tx">第二，只要你的训练集不是太大，那么神经网络，尤其大型神经网络，通常就是低偏差机器。</span><span class="ts">10:43</span></p>
+<p><span class="tx">它只是非常善于拟合非常复杂的函数。</span><span class="ts">10:53</span></p>
+<p><span class="tx">这就是为什么当我训练神经网络时，我发现自己常常是在对抗方差问题，而不是偏差问题，至少如果神经网络足够大的话是这样。</span><span class="ts">10:56</span></p>
+<p><span class="tx">因此，深度学习的兴起确实改变了机器学习从业者思考偏差和方差的方式。</span><span class="ts">11:08</span></p>
+<p><span class="tx">尽管如此，即使在你训练神经网络的时候，衡量偏差和方差，并利用它来指导你接下来的步骤，往往也是一件非常有希望做好的事情。</span><span class="ts">11:15</span></p>
+<p><span class="tx">那么，偏差和方差的内容就是这些了。</span><span class="ts">11:28</span></p>
+<p><span class="tx">让我们进入下一个视频，在那里我们将综合所有学过的思想，看看它们如何融入机器学习系统的开发过程。我希望那会将这诸多片段串联起来，为你提供实用的建议，让你知道如何快速推进你机器学习系统的开发。</span><span class="ts">11:30</span></p>
+</main>
+<nav class="pager"><a href="P082.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P084.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1DLRbBTE6E 的字幕 OCR 重制版，共 68 个带时间戳的段落、20 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P082.html" title="上一讲">↑</a><a href="P084.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

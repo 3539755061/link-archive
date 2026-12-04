@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 105 讲 Andrew Ng and Chris Manning on Natural Language Processing · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 高级学习算法</span><span class="sep">›</span><span>第 4 周</span></p>
+<h1>第 105 讲 Andrew Ng and Chris Manning on Natural Language Processing</h1>
+<p class="lead"><span>课程二 高级学习算法</span><span>第 4 周</span><span>54:00</span><span>分 P 105</span><span>234 段</span><span>93 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P104.html">← 上一讲</a><span class="mid">第 105 / 105 讲</span><span class="next"></span></nav>
+<main>
+<p><span class="tx">嗨，很高兴能和我多年的老友兼合作伙伴 Chris Manning 教授在这里相聚。</span><span class="ts">00:08</span></p>
+<figure class="shot"><img src="img/P105/kf001.jpg" alt="画面 00:05" loading="lazy"><figcaption>画面 00:05</figcaption></figure>
+<p><span class="tx">Chris 的履历很长，也很亮眼，不过简单来说，他是斯坦福大学计算机科学系的教授，同时也是斯坦福人工智能实验室的主任。</span><span class="ts">00:15</span></p>
+<p><span class="tx">而且他还有一个很突出的成就，就是成为了自然语言处理领域被引用次数最多的研究者。</span><span class="ts">00:26</span></p>
+<p><span class="tx">很高兴能在这里和你对话，Chris。</span><span class="ts">00:34</span></p>
+<figure class="shot"><img src="img/P105/kf002.jpg" alt="画面 00:34" loading="lazy"><figcaption>画面 00:34</figcaption></figure>
+<p><span class="tx">哦，很高兴有机会聊一聊，Andrew。</span><span class="ts">00:39</span></p>
+<figure class="shot"><img src="img/P105/kf003.jpg" alt="画面 00:42" loading="lazy"><figcaption>画面 00:42</figcaption></figure>
+<p><span class="tx">你知道，我们俩认识，合作了那么多年。</span><span class="ts">00:43</span></p>
+<figure class="shot"><img src="img/P105/kf004.jpg" alt="画面 00:45" loading="lazy"><figcaption>画面 00:45</figcaption></figure>
+<figure class="shot"><img src="img/P105/kf005.jpg" alt="画面 00:47" loading="lazy"><figcaption>画面 00:47</figcaption></figure>
+<p><span class="tx">我一直觉得，你背景中有个很有趣的地方是，虽然你如今是机器学习和自然语言处理领域的杰出研究者，但你其实是从一个非常不同的领域起步的。</span><span class="ts">00:48</span></p>
+<p><span class="tx">如果我没记错的话，你的博士学位是语言学，而且你当时研究的是语言的句法。</span><span class="ts">01:02</span></p>
+<p><span class="tx">那么，你是如何从研究句法，转变成一名自然语言处理研究者的呢？</span><span class="ts">01:10</span></p>
+<p><span class="tx">我当然可以跟你聊聊这个，不过我也应该指出，我现在实际上依然还是语言学的教授。</span><span class="ts">01:16</span></p>
+<p><span class="tx">而且，虽然极其罕见，不太经常发生，但我确实还在教一些真正的语言学课程，以及计算机相关的自然语言处理课程。</span><span class="ts">01:26</span></p>
+<p><span class="tx">刚开始的时候，我对人类语言非常感兴趣，想了解它们是如何运作的，人们如何理解它们，以及它们是如何被习得的。</span><span class="ts">01:40</span></p>
+<figure class="shot"><img src="img/P105/kf006.jpg" alt="画面 01:44" loading="lazy"><figcaption>画面 01:44</figcaption></figure>
+<figure class="shot"><img src="img/P105/kf007.jpg" alt="画面 01:47" loading="lazy"><figcaption>画面 01:47</figcaption></figure>
+<p><span class="tx">所以我对这个方面有种特别的兴趣。</span><span class="ts">01:52</span></p>
+<p><span class="tx">我看到了人类语言中这种引人入胜之处。</span><span class="ts">01:55</span></p>
+<p><span class="tx">但同样地，这也引导我去思考那些我们现在普遍认为是机器学习或计算性的想法。</span><span class="ts">02:00</span></p>
+<p><span class="tx">人类语言的两个核心问题是，小孩子是如何习得人类语言的？</span><span class="ts">02:11</span></p>
+<p><span class="tx">而对于成年人来说，我们现在就在互相交谈，而且基本能理解对方。</span><span class="ts">02:20</span></p>
+<p><span class="tx">你知道，我们能设法做到这一点，其实是一件很了不起的事。</span><span class="ts">02:26</span></p>
+<p><span class="tx">那么，是什么样的处理过程使其成为了可能？</span><span class="ts">02:32</span></p>
+<p><span class="tx">因此，我很早就开始对研究机器学习产生了兴趣。</span><span class="ts">02:36</span></p>
+<p><span class="tx">事实上，甚至在我读研究生之前，就已经基于那些兴趣开始迈出学习机器学习的婴儿步了。</span><span class="ts">02:40</span></p>
+<p><span class="tx">是的，而且实际上，所有的人类语言都是学来的。</span><span class="ts">02:48</span></p>
+<p><span class="tx">我们都是在生命中的某个时刻学会了说英语。</span><span class="ts">02:54</span></p>
+<p><span class="tx">如果我们是在不同的地方长大，我们就会学会一种完全不同的语言。</span><span class="ts">02:59</span></p>
+<p><span class="tx">所以，想想人类是如何做到这一点的，真是令人惊叹，而现在机器或许也能学习语言了。</span><span class="ts">03:05</span></p>
+<p><span class="tx">不过，还是多跟我们讲讲你的这段经历吧。</span><span class="ts">03:15</span></p>
+<figure class="shot"><img src="img/P105/kf008.jpg" alt="画面 03:17" loading="lazy"><figcaption>画面 03:17</figcaption></figure>
+<p><span class="tx">你拿了个语言学博士，然后是怎么进入这个领域的？</span><span class="ts">03:20</span></p>
+<figure class="shot"><img src="img/P105/kf009.jpg" alt="画面 03:22" loading="lazy"><figcaption>画面 03:22</figcaption></figure>
+<p><span class="tx">嗯，在那之前也还有一些事。</span><span class="ts">03:24</span></p>
+<p><span class="tx">我的意思是，你知道，我上大学的时候，嗯，正式来说我其实修了三个专业。</span><span class="ts">03:29</span></p>
+<figure class="shot"><img src="img/P105/kf010.jpg" alt="画面 03:30" loading="lazy"><figcaption>画面 03:30</figcaption></figure>
+<figure class="shot"><img src="img/P105/kf011.jpg" alt="画面 03:32" loading="lazy"><figcaption>画面 03:32</figcaption></figure>
+<figure class="shot"><img src="img/P105/kf012.jpg" alt="画面 03:34" loading="lazy"><figcaption>画面 03:34</figcaption></figure>
+<p><span class="tx">那是在澳大利亚，一个是数学，一个是计算机科学，还有一个是语言学。</span><span class="ts">03:37</span></p>
+<figure class="shot"><img src="img/P105/kf013.jpg" alt="画面 03:37" loading="lazy"><figcaption>画面 03:37</figcaption></figure>
+<figure class="shot"><img src="img/P105/kf014.jpg" alt="画面 03:42" loading="lazy"><figcaption>画面 03:42</figcaption></figure>
+<p><span class="tx">现在，人们可能会觉得</span><span class="ts">03:44</span></p>
+<p><span class="tx">如果你在美国的背景下理解这件事，会稍微有点夸张，因为你知道，我想在斯坦福本科阶段完成三个专业是不可能的。</span><span class="ts">03:46</span></p>
+<figure class="shot"><img src="img/P105/kf015.jpg" alt="画面 03:49" loading="lazy"><figcaption>画面 03:49</figcaption></figure>
+<p><span class="tx">但你知道，实际上，我读本科的情况是，我读的是文科学位，所以我可以想学什么就学什么，比如语言学。</span><span class="ts">03:56</span></p>
+<p><span class="tx">你当时必须完成两个专业才能拿到文科学位。</span><span class="ts">04:07</span></p>
+<p><span class="tx">所以，用美国的标准来看，这有点更像是修了双专业。你可能不知道我这个事，但我在卡内基梅隆大学其实也是三专业。</span><span class="ts">04:11</span></p>
+<p><span class="tx">数学、计算机科学，同时还有统计和经济学。</span><span class="ts">04:22</span></p>
+<p><span class="tx">我们俩都是三专业的同道中人。</span><span class="ts">04:31</span></p>
+<p><span class="tx">对，总之，我确实有计算机科学相关的背景和兴趣。</span><span class="ts">04:34</span></p>
+<p><span class="tx">而我实际上，你知道，在申请研究生院的时候，我申请的一个地方就是卡内基梅隆大学，因为他们在计算语言学方面很强。</span><span class="ts">04:45</span></p>
+<figure class="shot"><img src="img/P105/kf016.jpg" alt="画面 04:53" loading="lazy"><figcaption>画面 04:53</figcaption></figure>
+<p><span class="tx">你知道，如果我去了那里，我就会以计算机科学学生的身份入学了。</span><span class="ts">04:56</span></p>
+<p><span class="tx">但我最后来到了斯坦福，成了一名语言学学生，因为当时这里的计算机科学系还没有自然语言处理。</span><span class="ts">05:02</span></p>
+<p><span class="tx">不过，你知道，我仍然对探索自然语言处理方面的想法很感兴趣。</span><span class="ts">05:13</span></p>
+<p><span class="tx">但在那个时间点，也就是九十年代初期，情况才刚刚开始发生变化。</span><span class="ts">05:20</span></p>
+<p><span class="tx">但当时大部分的自然语言处理都是基于规则的、逻辑的、声明式的系统。但也正是在那九十年代初的十几年里，首次开始出现了大量以数字形式存在的人类语言材料，包括文本和语音。</span><span class="ts">05:28</span></p>
+<p><span class="tx">所以这实际上正好是在万维网大爆发之前。</span><span class="ts">05:47</span></p>
+<p><span class="tx">但那时候已经开始有像法律文书、报纸文章和议会辩论记录这类东西了，你终于可以拿到数百万词的人类语言材料。</span><span class="ts">05:51</span></p>
+<p><span class="tx">当时看来就很明确，通过从大量人类语言中进行经验性研究，一定能做出一些令人兴奋的事情。</span><span class="ts">06:04</span></p>
+<p><span class="tx">而正是这一点，真正让我投入到一种新型的自然语言处理研究中，并由此引出了我后来的职业生涯。</span><span class="ts">06:14</span></p>
+<p><span class="tx">听起来你的职业生涯最初更偏向语言学。</span><span class="ts">06:25</span></p>
+<p><span class="tx">随着数据和机器学习还有经验主义方法的兴起，它转向了自然语言处理，也就是机器学习和自然语电。</span><span class="ts">06:29</span></p>
+<p><span class="tx">是的，我的意思是，它肯定毫无疑问地转向了，我也肯定更多地转向了同时做自然语言处理和机器学习模型的工作。</span><span class="ts">06:39</span></p>
+<p><span class="tx">但是，你知道，在某种程度上，这个侧重点有过变化，但我以此为中心已经有段时间了。</span><span class="ts">06:49</span></p>
+<figure class="shot"><img src="img/P105/kf017.jpg" alt="画面 06:54" loading="lazy"><figcaption>画面 06:54</figcaption></figure>
+<p><span class="tx">你知道，实际上，在我本科的时候，我的本科荣誉学位论文，算是关于学习词汇的各种形式，也就是你如何去。</span><span class="ts">06:58</span></p>
+<p><span class="tx">这后来成了早期联结主义文献中一个著名的问题，即如何学习英语动词的过去式，算是学习动词各种形式的范式，我当时是用 C 四点五决策树学习算法来学习不同形式的规则，如果你还记得那个算法的话。</span><span class="ts">07:10</span></p>
+<p><span class="tx">是啊，而且从一般现在时变到过去时，从“跑变到“跑了”，还有其他各种古怪的特例，这个事情可以变得多么反直觉，想想也挺奇妙的。</span><span class="ts">07:36</span></p>
+<p><span class="tx">嘿，我们聊了不少关于 NLP，也就是自然语言处理的话题。</span><span class="ts">07:52</span></p>
+<p><span class="tx">那么，对于那些第一次接触机器学习的学习者，你能说说什么是 NLP 吗？</span><span class="ts">07:59</span></p>
+<p><span class="tx">是的，NLP 是自然语言处理的缩写。</span><span class="ts">08:09</span></p>
+<figure class="shot"><img src="img/P105/kf018.jpg" alt="画面 08:09" loading="lazy"><figcaption>画面 08:09</figcaption></figure>
+<p><span class="tx">另一个有时候会用到的术语是计算语言学。</span><span class="ts">08:12</span></p>
+<p><span class="tx">我的意思是，自然语言处理其实是个挺奇怪的术语，对吧？</span><span class="ts">08:19</span></p>
+<p><span class="tx">它意味着我们在处理的是人类语言。</span><span class="ts">08:25</span></p>
+<p><span class="tx">所以你要有一个概念，就是你必须是个足够资深的计算机科学家，以至于一提到“语言”这个词，你脑子里想的就是编程语言，因此你才需要说“自然语言”来表示你谈论的是人类使用的语言。</span><span class="ts">08:29</span></p>
+<p><span class="tx">总而言之，自然语言处理就是用人类语言做任何智能的事情。</span><span class="ts">08:47</span></p>
+<p><span class="tx">所以从某种意义上说，它可以分解为理解人类语言、生成人类语言、习得人类语言，尽管人们也常常从不同应用的角度去思考它。</span><span class="ts">08:53</span></p>
+<p><span class="tx">这样一来，你可能会想到机器翻译、或者做问答、或者生成广告文案、或者摘要这些事情。</span><span class="ts">09:07</span></p>
+<p><span class="tx">人们带着特定目标去研究的任务非常多，本质上都是在用人类语言做事情。</span><span class="ts">09:19</span></p>
+<figure class="shot"><img src="img/P105/kf019.jpg" alt="画面 09:23" loading="lazy"><figcaption>画面 09:23</figcaption></figure>
+<p><span class="tx">自然语言处理的应用之所以这么多，是因为我们这个人类世界有太多的运作，都是通过人类语言材料来处理和传播的。</span><span class="ts">09:27</span></p>
+<figure class="shot"><img src="img/P105/kf020.jpg" alt="画面 09:31" loading="lazy"><figcaption>画面 09:31</figcaption></figure>
+<figure class="shot"><img src="img/P105/kf021.jpg" alt="画面 09:36" loading="lazy"><figcaption>画面 09:36</figcaption></figure>
+<figure class="shot"><img src="img/P105/kf022.jpg" alt="画面 09:38" loading="lazy"><figcaption>画面 09:38</figcaption></figure>
+<p><span class="tx">正因为有这些多应用，甚至是网络搜索，我们大多数人都在很多很多次地使用自然语言处理。</span><span class="ts">09:40</span></p>
+<figure class="shot"><img src="img/P105/kf023.jpg" alt="画面 09:43" loading="lazy"><figcaption>画面 09:43</figcaption></figure>
+<p><span class="tx">从某种意义上说，自然语言最大的应用是网络搜索，对吧？</span><span class="ts">09:50</span></p>
+<figure class="shot"><img src="img/P105/kf024.jpg" alt="画面 09:50" loading="lazy"><figcaption>画面 09:50</figcaption></figure>
+<p><span class="tx">那真的是极其重要的一步。</span><span class="ts">09:57</span></p>
+<p><span class="tx">我的意思是，传统上它曾经是一种比较简单的应用，对吧？</span><span class="ts">09:59</span></p>
+<p><span class="tx">在过去美好的日子里，你知道，会用上各种权重因子等等，但主要就是匹配关键词，再匹配你的搜索词，然后加上一些关于页面质量的因子。</span><span class="ts">10:05</span></p>
+<p><span class="tx">那时候感觉不太像是语言理解，但这几年来情况确实一直在变化。</span><span class="ts">10:20</span></p>
+<p><span class="tx">所以如今，如果你问搜索引擎一个问题，它经常会给你，你知道的，一个答案框，里面提取了一段文本，并把它认为的答案用粗体或彩色等方式标出来，这其实就是问答这项任务了。</span><span class="ts">10:27</span></p>
+<figure class="shot"><img src="img/P105/kf025.jpg" alt="画面 10:44" loading="lazy"><figcaption>画面 10:44</figcaption></figure>
+<p><span class="tx">然后它就真的成了一个自然语言理解任务。</span><span class="ts">10:45</span></p>
+<p><span class="tx">而且我觉得除了网络搜索，也许另一个大的应用是，即使我们去一个在线购物网站或一个电影网站，输入我们想要的东西，在一个比大型搜索引擎小得多的网站里进行站内搜索，那些也越来越用到复杂精密的自然语言处理算法，这同样创造了相当多价值。</span><span class="ts">10:51</span></p>
+<p><span class="tx">也许对你来说这不算是真正的自然语言处理，但它似乎仍然非常有价值。</span><span class="ts">11:16</span></p>
+<p><span class="tx">我同意，它非常有价值。</span><span class="ts">11:23</span></p>
+<p><span class="tx">在任何电商网站的搜索里，都有很多有趣的问题。</span><span class="ts">11:25</span></p>
+<p><span class="tx">事实上，当人们描述他们想要的商品类型，而你需要尝试将其与现有的产品匹配时，会碰到非常困难的问题。</span><span class="ts">11:31</span></p>
+<p><span class="tx">事实证明，那一点儿都不简单。</span><span class="ts">11:41</span></p>
+<figure class="shot"><img src="img/P105/kf026.jpg" alt="画面 11:44" loading="lazy"><figcaption>画面 11:44</figcaption></figure>
+<p><span class="tx">在过去的几十年里，自然语言处理经历了一次重大的转变，从你刚才提到的更多基于规则的技术，转向了如今真正无处不在的机器学习。</span><span class="ts">11:48</span></p>
+<figure class="shot"><img src="img/P105/kf027.jpg" alt="画面 11:50" loading="lazy"><figcaption>画面 11:50</figcaption></figure>
+<figure class="shot"><img src="img/P105/kf028.jpg" alt="画面 11:55" loading="lazy"><figcaption>画面 11:55</figcaption></figure>
+<p><span class="tx">而你是引领那场冲锋，并见证了这一路的每一步，甚至亲手创造了其中一些步骤的人之一。</span><span class="ts">12:02</span></p>
+<p><span class="tx">你能稍微讲讲这个过程以及你的所见吗？</span><span class="ts">12:12</span></p>
+<p><span class="tx">对，当我刚开始作为本科生和研究生的时候，实际上，绝大多数自然语言处理都是通过手工构建的系统完成的，这些系统使用不同的规则和推理过程，尝试为一段文本建立起含义路径以求理解。</span><span class="ts">12:20</span></p>
+<p><span class="tx">一个规则或推理系统的例子是什么？</span><span class="ts">12:42</span></p>
+<p><span class="tx">比如说，一个规则可以是关于人类语言结构的一部分。</span><span class="ts">12:45</span></p>
+<figure class="shot"><img src="img/P105/kf029.jpg" alt="画面 12:46" loading="lazy"><figcaption>画面 12:46</figcaption></figure>
+<p><span class="tx">就像一句英语句子通常由一个主语名词短语，后接一个动词和一个宾语名词短语构成，这就给你理解句子的含义提供了一些思路。</span><span class="ts">12:51</span></p>
+<p><span class="tx">但它也可能是在说明如何解释一个词。</span><span class="ts">13:04</span></p>
+<p><span class="tx">英语里有很多词都是非常多义的。</span><span class="ts">13:09</span></p>
+<p><span class="tx">但如果你有一个词，比如“星”，而它出现在电影的语境里，那它很可能指的是一个人而不是那个实体。</span><span class="ts">13:14</span></p>
+<p><span class="tx">在那些年里，人们就是试图用那样的规则来处理这类事情。</span><span class="ts">13:25</span></p>
+<p><span class="tx">这种方式在我们今天看来不太可能奏效，但在过去，那曾是非常标准的做法。</span><span class="ts">13:32</span></p>
+<p><span class="tx">所以，只有当大量的数字文本和语音开始变得可用的时候，才真正似乎出现了另一条路，那就是我们可以转而开始对人类语言材料进行统计计算，并构建机器学习模型了。</span><span class="ts">13:41</span></p>
+<figure class="shot"><img src="img/P105/kf030.jpg" alt="画面 13:42" loading="lazy"><figcaption>画面 13:42</figcaption></figure>
+<figure class="shot"><img src="img/P105/kf031.jpg" alt="画面 13:44" loading="lazy"><figcaption>画面 13:44</figcaption></figure>
+<figure class="shot"><img src="img/P105/kf032.jpg" alt="画面 13:47" loading="lazy"><figcaption>画面 13:47</figcaption></figure>
+<p><span class="tx">而这正是我最初投入的领域。</span><span class="ts">13:59</span></p>
+<p><span class="tx">大概是在九十年代中后期。</span><span class="ts">14:04</span></p>
+<p><span class="tx">所以我最初开始大量做研究、发表论文并为人所知的领域，就是构建我们早期常说的统计自然语言处理。</span><span class="ts">14:10</span></p>
+<p><span class="tx">但它后来融入了更广泛的人工智能和机器学习的概率论方法中。</span><span class="ts">14:23</span></p>
+<p><span class="tx">这大概一直带领我们走到了差不多二零一零年，这么说吧。</span><span class="ts">14:29</span></p>
+<p><span class="tx">差不多就在那时，对使用大规模人工神经网络的深度学习的兴趣开始了新一波腾飞。</span><span class="ts">14:36</span></p>
+<p><span class="tx">而我对这方面的兴趣，真要归功于你，Andrew，因为在那个阶段，Andrew 还在斯坦福全职工作，他办公室就在我隔壁，而且他对深度学习领域正在发生的新事物感到无比兴奋。</span><span class="ts">14:46</span></p>
+<p><span class="tx">我猜，任何走进他办公室的人，他都会跟他们说，哦，现在神经网络领域发生的事情太令人激动了，你最好开始关注它。</span><span class="ts">15:03</span></p>
+<p><span class="tx">所以，你知道，那确实是促使我很早就参与并开始研究神经网络相关事情的主要动力。</span><span class="ts">15:16</span></p>
+<p><span class="tx">当我在这里读研究生的时候，实际上，David Rumelhart 当时在斯坦福心理系，我修过他的神经网络课程。</span><span class="ts">15:30</span></p>
+<p><span class="tx">所以，你知道，我见过其中的一些东西，但它并没有成为我当时自己研究的真正重心。</span><span class="ts">15:39</span></p>
+<p><span class="tx">我原来还不知道这个，谢谢。</span><span class="ts">15:50</span></p>
+<p><span class="tx">然后我们最终，你知道，一起指导了一些学生。</span><span class="ts">15:54</span></p>
+<p><span class="tx">但我很想听听深度学习在自然语言处理领域的崛起。</span><span class="ts">16:01</span></p>
+<p><span class="tx">因为从大约二零一零年开始，我的学生们开始写一些最早定位于自然语言处理会议的深度学习论文。</span><span class="ts">16:09</span></p>
+<p><span class="tx">你知道，当你尝试做一些新事情的时候，总是很困难。</span><span class="ts">16:22</span></p>
+<figure class="shot"><img src="img/P105/kf033.jpg" alt="画面 16:27" loading="lazy"><figcaption>画面 16:27</figcaption></figure>
+<p><span class="tx">我们的经历和那些大概十五年前开始尝试做统计自然语言处理的人完全一样，当存在一种既定的做事方法时，想推出新想法真的很难。</span><span class="ts">16:28</span></p>
+<figure class="shot"><img src="img/P105/kf034.jpg" alt="画面 16:32" loading="lazy"><figcaption>画面 16:32</figcaption></figure>
+<figure class="shot"><img src="img/P105/kf035.jpg" alt="画面 16:39" loading="lazy"><figcaption>画面 16:39</figcaption></figure>
+<p><span class="tx">所以我们最初的一些论文确实被会议拒了，转而出现在了机器学习会议或者深度学习研讨会上。</span><span class="ts">16:41</span></p>
+<figure class="shot"><img src="img/P105/kf036.jpg" alt="画面 16:44" loading="lazy"><figcaption>画面 16:44</figcaption></figure>
+<p><span class="tx">但是很快情况就开始转变，人们对神经网络的想法产生了极大的兴趣。</span><span class="ts">16:51</span></p>
+<p><span class="tx">但我有点觉得，这个神经网络时代，大致从二零一零年实际开始的时期，本身又可以分为两个阶段。</span><span class="ts">17:00</span></p>
+<p><span class="tx">因为在第一个阶段，我们基本上可以说到二零一八年为止，我们展示了在为各种任务构建神经网络方面取得的巨大成功。</span><span class="ts">17:08</span></p>
+<p><span class="tx">我们为句法分析和情感分析构建了网络。</span><span class="ts">17:22</span></p>
+<p><span class="tx">还有什么来着，伙计？</span><span class="ts">17:26</span></p>
+<figure class="shot"><img src="img/P105/kf037.jpg" alt="画面 17:26" loading="lazy"><figcaption>画面 17:26</figcaption></figure>
+<p><span class="tx">但这有点像是，我们在做以前用其他类型机器学习模型做过的同样的事，只不过我们现在有了一个，更好的机器学习模型。</span><span class="ts">17:31</span></p>
+<p><span class="tx">我们以前是训练一个逻辑回归或者支持向量机，我们现在还是做同一种情感分析任务，只是改用神经网络来做了。</span><span class="ts">17:43</span></p>
+<figure class="shot"><img src="img/P105/kf038.jpg" alt="画面 17:53" loading="lazy"><figcaption>画面 17:53</figcaption></figure>
+<p><span class="tx">所以我认为，现在回想起来，从某种意义上说，更大的变化是发生在二零一八年左右，因为那时出现了这样的想法：我们干脆直接从一个海量的人类语言材料出发，去构建大型的自监督模型。</span><span class="ts">17:54</span></p>
+<figure class="shot"><img src="img/P105/kf039.jpg" alt="画面 17:56" loading="lazy"><figcaption>画面 17:56</figcaption></figure>
+<figure class="shot"><img src="img/P105/kf040.jpg" alt="画面 18:07" loading="lazy"><figcaption>画面 18:07</figcaption></figure>
+<p><span class="tx">所以那就是像 BERT 和 GPT 以及它们之后的后续模型。</span><span class="ts">18:15</span></p>
+<figure class="shot"><img src="img/P105/kf041.jpg" alt="画面 18:15" loading="lazy"><figcaption>画面 18:15</figcaption></figure>
+<p><span class="tx">它们能够仅仅通过在巨量文本上进行词语预测，就习得了对人类语言惊人丰富的知识。</span><span class="ts">18:22</span></p>
+<figure class="shot"><img src="img/P105/kf042.jpg" alt="画面 18:22" loading="lazy"><figcaption>画面 18:22</figcaption></figure>
+<figure class="shot"><img src="img/P105/kf043.jpg" alt="画面 18:26" loading="lazy"><figcaption>画面 18:26</figcaption></figure>
+<p><span class="tx">我想，在回顾时，这一点很可能真的会被看作是更大的那个分界点，自那之后，做事情的方式真正。</span><span class="ts">18:32</span></p>
+<p><span class="tx">我想确实有这么一个趋势，就是大型语言模型，从海量数据中学习。</span><span class="ts">18:45</span></p>
+<figure class="shot"><img src="img/P105/kf044.jpg" alt="画面 18:46" loading="lazy"><figcaption>画面 18:46</figcaption></figure>
+<p><span class="tx">我觉得甚至在那之前的酝酿阶段，就有一篇你们的研究论文，真的让我有点大开眼界，就是那篇论文。</span><span class="ts">18:52</span></p>
+<p><span class="tx">因为词嵌入这东西，就是你用一个神经网络学出一个数字向量来代表一个词。</span><span class="ts">19:02</span></p>
+<p><span class="tx">那对我来说就够震撼了。</span><span class="ts">19:14</span></p>
+<p><span class="tx">然后你们做的 GloVe 工作真的把数学部分理清了，让它变得那么简洁。</span><span class="ts">19:15</span></p>
+<p><span class="tx">我记得我当时的感觉就是，哦，原来就是这样的。</span><span class="ts">19:21</span></p>
+<p><span class="tx">然后你就能用计算机学到这些非常惊人的精细表征，学到词语含义中真正的细微差别。</span><span class="ts">19:26</span></p>
+<p><span class="tx">是的，我得把功劳稍微分给其他人一些。</span><span class="ts">19:37</span></p>
+<figure class="shot"><img src="img/P105/kf045.jpg" alt="画面 19:38" loading="lazy"><figcaption>画面 19:38</figcaption></figure>
+<p><span class="tx">还有一些人也研究了类似的想法，包括 Renan Colbert 和 Jason Weston 还有 Thomas Mikolov 以及他们在 Google 的同事。</span><span class="ts">19:41</span></p>
+<figure class="shot"><img src="img/P105/kf046.jpg" alt="画面 19:44" loading="lazy"><figcaption>画面 19:44</figcaption></figure>
+<figure class="shot"><img src="img/P105/kf047.jpg" alt="画面 19:48" loading="lazy"><figcaption>画面 19:48</figcaption></figure>
+<p><span class="tx">但 GloVe 词向量是最为突出的词向量系统之一。</span><span class="ts">19:52</span></p>
+<figure class="shot"><img src="img/P105/kf048.jpg" alt="画面 19:56" loading="lazy"><figcaption>画面 19:56</figcaption></figure>
+<p><span class="tx">所以这些词向量确实，是啊，你说得对，已经展示了这种使用自监督学习的想法，我们只是拿来了海量文本，然后就能构建出这些模型，它们对词语的含义拥有了极其丰富的知识。</span><span class="ts">19:57</span></p>
+<figure class="shot"><img src="img/P105/kf049.jpg" alt="画面 20:12" loading="lazy"><figcaption>画面 20:12</figcaption></figure>
+<p><span class="tx">我的意思是，我至今每年都会在我的自然语言处理课的第一堂课上向学生们展示这一点，因为，你知道，这东西很简单，但它实际效果就是好得如此惊人。</span><span class="ts">20:16</span></p>
+<p><span class="tx">你可以做这种简单的建模，尝试根据上下文中的词来预测一个词，并且仅仅通过运行学习如何做好这些预测的数学计算，你就学会了所有这些。</span><span class="ts">20:32</span></p>
+<p><span class="tx">关于词义的东西，并且你可以做出这些非常棒的模式，比如相似的词义或者类比，就像“铅笔”对“画画”，如同“画笔”对什么，它就会说“绘画”，对吧？</span><span class="ts">20:47</span></p>
+<p><span class="tx">这已经初步显示了非常成功的学习成果。</span><span class="ts">21:06</span></p>
+<figure class="shot"><img src="img/P105/kf050.jpg" alt="画面 21:09" loading="lazy"><figcaption>画面 21:09</figcaption></figure>
+<p><span class="tx">所以，那是后来发展到下一阶段，也就是像 BERT 和 GPT 这样的模型出现的前身，那时不再仅仅是个别词的含义了，而是整个文本片段和上下文的含义。</span><span class="ts">21:11</span></p>
+<figure class="shot"><img src="img/P105/kf051.jpg" alt="画面 21:13" loading="lazy"><figcaption>画面 21:13</figcaption></figure>
+<figure class="shot"><img src="img/P105/kf052.jpg" alt="画面 21:17" loading="lazy"><figcaption>画面 21:17</figcaption></figure>
+<p><span class="tx">是啊，我发现这很神奇，你可以，你知道，拿一个小型神经网络或者其他模型，然后给它大量的英语句子或者其他什么语言，接着隐藏一个词，让它去预测我刚刚隐藏的是什么词，这就能让它学会这些类比，这些类比以及这些非常深层的，那些你认为是词语含义背后真正深层的东西。</span><span class="ts">21:27</span></p>
+<figure class="shot"><img src="img/P105/kf053.jpg" alt="画面 21:29" loading="lazy"><figcaption>画面 21:29</figcaption></figure>
+<figure class="shot"><img src="img/P105/kf054.jpg" alt="画面 21:34" loading="lazy"><figcaption>画面 21:34</figcaption></figure>
+<p><span class="tx">然后在二零一八年，也许这是另一个转折点，在那之后发生了什么？</span><span class="ts">21:59</span></p>
+<p><span class="tx">是的，我的意思是，在二零一八年，那是一个节点，嗯，实际上发生了两件事。</span><span class="ts">22:06</span></p>
+<p><span class="tx">一件事是，人们，或者说其实是在二零一七年，开发出了一种新的神经架构，它能够在现代并行 GPU 上具有更强的可扩展性。</span><span class="ts">22:16</span></p>
+<p><span class="tx">这就是架构。</span><span class="ts">22:29</span></p>
+<p><span class="tx">但第二部分，也许是人们重新发现了，因为我当时用的技巧和 GloVe 模型是相同的，即如果你把预测一个词的任务设定为根据上下文给出答案，无论是该词两侧的上下文还是其前面的几个词，这个任务本身就是一项非常惊人的学习任务。</span><span class="ts">22:33</span></p>
+<p><span class="tx">很多时候你会看到一些讨论，人们会带着贬低的口吻说，你知道的，这没什么有趣的。</span><span class="ts">23:00</span></p>
+<p><span class="tx">它所做的不过是统计来预测前文之后最可能跟哪个词。</span><span class="ts">23:08</span></p>
+<figure class="shot"><img src="img/P105/kf055.jpg" alt="画面 23:13" loading="lazy"><figcaption>画面 23:13</figcaption></figure>
+<p><span class="tx">而我觉得真正有意思的是，这种说法是对的，但又不对。</span><span class="ts">23:15</span></p>
+<p><span class="tx">我的意思是，因为，没错，这个任务就是根据前面的词预测下一个词。</span><span class="ts">23:22</span></p>
+<figure class="shot"><img src="img/P105/kf056.jpg" alt="画面 23:24" loading="lazy"><figcaption>画面 23:24</figcaption></figure>
+<p><span class="tx">但真正有趣的地方在于，如果你想尽可能出色地完成这个任务，那么它实际上会帮助你去理解整个句子的其余部分，去弄清楚句子里面谁在对谁做了什么。</span><span class="ts">23:30</span></p>
+<p><span class="tx">但还不止于此，它还有助于理解这个世界。</span><span class="ts">23:47</span></p>
+<p><span class="tx">因为如果你的文本差不多是这样说的，你知道，斐济使用的货币是，你看，你需要有一些世界知识才能知道正确答案是什么。</span><span class="ts">23:52</span></p>
+<figure class="shot"><img src="img/P105/kf057.jpg" alt="画面 24:05" loading="lazy"><figcaption>画面 24:05</figcaption></figure>
+<figure class="shot"><img src="img/P105/kf058.jpg" alt="画面 24:07" loading="lazy"><figcaption>画面 24:07</figcaption></figure>
+<figure class="shot"><img src="img/P105/kf059.jpg" alt="画面 24:10" loading="lazy"><figcaption>画面 24:10</figcaption></figure>
+<p><span class="tx">所以，在这方面表现优秀的模型会同时学会遵循句子的结构和其含义，并了解关于这个世界的事实，这一切都是为了能够做出预测。</span><span class="ts">24:10</span></p>
+<figure class="shot"><img src="img/P105/kf060.jpg" alt="画面 24:12" loading="lazy"><figcaption>画面 24:12</figcaption></figure>
+<figure class="shot"><img src="img/P105/kf061.jpg" alt="画面 24:15" loading="lazy"><figcaption>画面 24:15</figcaption></figure>
+<figure class="shot"><img src="img/P105/kf062.jpg" alt="画面 24:22" loading="lazy"><figcaption>画面 24:22</figcaption></figure>
+<p><span class="tx">因此，这个任务就变成了有时被称为“AI 完全”的任务，对吧？</span><span class="ts">24:24</span></p>
+<figure class="shot"><img src="img/P105/kf063.jpg" alt="画面 24:25" loading="lazy"><figcaption>画面 24:25</figcaption></figure>
+<figure class="shot"><img src="img/P105/kf064.jpg" alt="画面 24:27" loading="lazy"><figcaption>画面 24:27</figcaption></figure>
+<p><span class="tx">也就是说，你真的需要，任何东西都可能对于回答“下一个词是什么”这个问题是有用的，对吧？</span><span class="ts">24:30</span></p>
+<p><span class="tx">你知道，你可能在看世界杯半决赛，场上队伍是，你必须对足球有所了解才能给出正确答案。</span><span class="ts">24:40</span></p>
+<p><span class="tx">“AI 完全”是个有趣的概念，对吧？</span><span class="ts">24:50</span></p>
+<p><span class="tx">这个想法是，如果你能解决这一个问题，你就能解决人工智能中的所有问题，对吧？</span><span class="ts">24:53</span></p>
+<p><span class="tx">这差不多是借鉴了计算理论中“NP 完全”问题的一个类比。</span><span class="ts">25:02</span></p>
+<p><span class="tx">你认为预测下一个词是“AI 完全”的吗？</span><span class="ts">25:09</span></p>
+<p><span class="tx">我自己对此心情非常复杂。</span><span class="ts">25:14</span></p>
+<p><span class="tx">事实上，我不能说我认为这不是真的，但我很好奇你的想法。</span><span class="ts">25:18</span></p>
+<p><span class="tx">我觉得这不完全对，因为我认为还有很多其他类型的事情是只有人类能够设法解决的。</span><span class="ts">25:25</span></p>
+<figure class="shot"><img src="img/P105/kf065.jpg" alt="画面 25:35" loading="lazy"><figcaption>画面 25:35</figcaption></figure>
+<p><span class="tx">你知道，有些人类在数学上会有聪明的洞见，或者有些人面对的是一个更偏三维真实世界的谜题，想方设法如何完成某个机械操作之类的事。</span><span class="ts">25:36</span></p>
+<figure class="shot"><img src="img/P105/kf066.jpg" alt="画面 25:37" loading="lazy"><figcaption>画面 25:37</figcaption></figure>
+<figure class="shot"><img src="img/P105/kf067.jpg" alt="画面 25:41" loading="lazy"><figcaption>画面 25:41</figcaption></figure>
+<p><span class="tx">而那根本就不是一个语言问题。</span><span class="ts">25:55</span></p>
+<p><span class="tx">我的意思是，我认为语言比一些人想象的更接近普遍性，因为，你看，我们生活在这个三维世界，并用我们的身体、情感以及周围的生物和人造物品在其中活动。</span><span class="ts">26:03</span></p>
+<figure class="shot"><img src="img/P105/kf068.jpg" alt="画面 26:05" loading="lazy"><figcaption>画面 26:05</figcaption></figure>
+<p><span class="tx">你可能会想，这些东西大多在语言中根本不存在。</span><span class="ts">26:24</span></p>
+<p><span class="tx">但实际上，几乎所有我们能想到的东西，我们都在谈论它，我们在用语言书写它。</span><span class="ts">26:30</span></p>
+<p><span class="tx">我们能用语言描述物体彼此之间的位置。</span><span class="ts">26:38</span></p>
+<p><span class="tx">所以，世界其他部分有相当惊人的数量，是在语言中得到了反映。</span><span class="ts">26:43</span></p>
+<p><span class="tx">因此，当你学习语言使用时，你也在学习关于它们所有的一切。</span><span class="ts">26:48</span></p>
+<p><span class="tx">是的，你学到的是许多事物的一个方面。</span><span class="ts">26:54</span></p>
+<p><span class="tx">即使是像，怎么骑自行车这种事，恐怕就不能真正学到。</span><span class="ts">26:58</span></p>
+<p><span class="tx">所以你并没有真正学会如何骑自行车，但你学到了相关的一些方面，比如需要保持平衡，必须把脚放在踏板上并踩踏它们，以及诸如此类的所有事情。</span><span class="ts">27:04</span></p>
+<p><span class="tx">那么在自然语言处理的这个趋势下，大型语言模型在过去的几年里一直非常激动人心。</span><span class="ts">27:20</span></p>
+<p><span class="tx">对于这一切将走向何方，你是怎么看的呢？</span><span class="ts">27:27</span></p>
+<p><span class="tx">嗯，我是说，是的，它已经是如此地成功和令人兴奋了，对吧？</span><span class="ts">27:34</span></p>
+<p><span class="tx">我们还没有真正解释所有细节，对吧？</span><span class="ts">27:41</span></p>
+<p><span class="tx">这里有学习这些大型语言模型的第一阶段，任务仅仅是预测下一个词，而你在一份非常庞大的文本上做了数十亿次这样的操作。</span><span class="ts">27:44</span></p>
+<p><span class="tx">你看，你就得到了这个大型神经网络，它简直就是一个对各种自然语言处理任务来说都非常有用的成品。</span><span class="ts">27:58</span></p>
+<p><span class="tx">但接下来，如果你想完成某个特定的任务，你仍然需要真的用它做点什么，不管那是问答、摘要，还是检测社交媒体上的有毒内容之类的事。</span><span class="ts">28:09</span></p>
+<p><span class="tx">到了这一步，你就有多种方式可以用它。</span><span class="ts">28:21</span></p>
+<p><span class="tx">传统的做法是，你有一个特定的任务，比如说是检测社交媒体中的有毒评论，你会拿一些这个任务的有监督数据，然后对语言模型进行微调来应对这个分类任务。</span><span class="ts">28:26</span></p>
+<p><span class="tx">但是有了这个大型自监督模型作为基础，你就会得到巨大的帮助，因为这意味着模型已经拥有了极其丰富的语言知识，并且能够非常快速地进行泛化。</span><span class="ts">28:42</span></p>
+<figure class="shot"><img src="img/P105/kf069.jpg" alt="画面 28:46" loading="lazy"><figcaption>画面 28:46</figcaption></figure>
+<p><span class="tx">所以不像是有监督学习的那些标准旧时光，那时差不多是，好吧，如果你给我一万个标记样本，我也许能给你造出一个还过得去的模型。</span><span class="ts">28:56</span></p>
+<p><span class="tx">但如果你给我五万个标记样本，效果就会好得多。</span><span class="ts">29:11</span></p>
+<p><span class="tx">现在差不多转变成了这样一个世界：嗯，如果你给我一百个标记样本，让我微调一个大语言模型，我就能做得很棒，比我在旧时代用那五万个样本能达到的效果还要好。</span><span class="ts">29:16</span></p>
+<p><span class="tx">最近一些更激动人心的工作甚至超越了这一点。</span><span class="ts">29:34</span></p>
+<p><span class="tx">现在是，也许你完全不需要微调模型。</span><span class="ts">29:38</span></p>
+<p><span class="tx">所以人们用了很多被称为提示或指令的方法，你可以简单地用自然语言，也许配上示例，也许配上明确的指令，直接告诉模型你想要它做什么，它就能做到。</span><span class="ts">29:43</span></p>
+<p><span class="tx">这个嘛，你知道，即使是作为一个在自然语言处理领域工作了三十年的人，我是说，这效果之好真的让我无比震惊。</span><span class="ts">30:00</span></p>
+<p><span class="tx">我想在十年以前，我肯定不会料到，现在我们竟然能直接告诉模型，我想让你总结一下这段文本，然后它就会去总结。</span><span class="ts">30:11</span></p>
+<figure class="shot"><img src="img/P105/kf070.jpg" alt="画面 30:11" loading="lazy"><figcaption>画面 30:11</figcaption></figure>
+<figure class="shot"><img src="img/P105/kf071.jpg" alt="画面 30:14" loading="lazy"><figcaption>画面 30:14</figcaption></figure>
+<p><span class="tx">我觉得这太不可思议了。</span><span class="ts">30:29</span></p>
+<figure class="shot"><img src="img/P105/kf072.jpg" alt="画面 30:30" loading="lazy"><figcaption>画面 30:30</figcaption></figure>
+<p><span class="tx">是啊，所以我们正处在这个非常激动人心的时代，大量新的自然语言处理能力正在不断涌现。</span><span class="ts">30:31</span></p>
+<p><span class="tx">我认为毫无疑问，在未来的几年里，随着人们摸索出不同的事情和不同的处理方式，并开始将近期技术发展所释放出的各项能力应用到不同的应用领域，前景将是非常光明的。</span><span class="ts">30:39</span></p>
+<p><span class="tx">要知道，在技术领域总会有这样一个问题，即曲线是会持续陡峭攀升，还是说会有一些新的东西需要我们去摸索发现怎么做。</span><span class="ts">31:02</span></p>
+<p><span class="tx">是啊，它已经向上走了好一阵了。</span><span class="ts">31:15</span></p>
+<p><span class="tx">所以希望，你知道，外推虽然总是危险的，但我们拭目以待吧。</span><span class="ts">31:19</span></p>
+<p><span class="tx">我只是很好奇，你知道，你提到了写提示词。</span><span class="ts">31:26</span></p>
+<p><span class="tx">直接告诉你的自然语言处理系统，那个大语言模型，你想要什么，它似乎就能神奇地做到。</span><span class="ts">31:31</span></p>
+<p><span class="tx">我很好奇，你认为提示工程会是未来的发展方向吗？</span><span class="ts">31:40</span></p>
+<figure class="shot"><img src="img/P105/kf073.jpg" alt="画面 31:44" loading="lazy"><figcaption>画面 31:44</figcaption></figure>
+<p><span class="tx">当我写这些提示词时，我有时发现它效果神奇，有时又很让人沮丧。</span><span class="ts">31:46</span></p>
+<p><span class="tx">你知道，需要不断重新措辞我的指令，调整用词，直到恰到好处，才能生成我想要的结果。</span><span class="ts">31:53</span></p>
+<figure class="shot"><img src="img/P105/kf074.jpg" alt="画面 31:55" loading="lazy"><figcaption>画面 31:55</figcaption></figure>
+<p><span class="tx">所以你认为提示工程是未来的道路呢，还是说，你认为在有人发明出更好的方法来控制这些系统的输出之前，它只是一个过渡性的技巧？</span><span class="ts">32:02</span></p>
+<figure class="shot"><img src="img/P105/kf075.jpg" alt="画面 32:06" loading="lazy"><figcaption>画面 32:06</figcaption></figure>
+<figure class="shot"><img src="img/P105/kf076.jpg" alt="画面 32:08" loading="lazy"><figcaption>画面 32:08</figcaption></figure>
+<p><span class="tx">我觉得它会是未来的道路，但我也认为目前人们在进行大量的摸索和重新措辞，如果运气好的话，再发展几年，这种情况就会开始消失。</span><span class="ts">32:17</span></p>
+<figure class="shot"><img src="img/P105/kf077.jpg" alt="画面 32:20" loading="lazy"><figcaption>画面 32:20</figcaption></figure>
+<figure class="shot"><img src="img/P105/kf078.jpg" alt="画面 32:24" loading="lazy"><figcaption>画面 32:24</figcaption></figure>
+<p><span class="tx">我的意思是，思考这种差异的一种方式是，将其与手机和像 Amazon Alexa 这样的音箱设备上现有的语音助手或虚拟助手作比较，对吧？</span><span class="ts">32:39</span></p>
+<p><span class="tx">我想我们都有过这样的体验：目前这些设备并不总是很棒，但若你知道正确的措辞方式，它就会做。</span><span class="ts">32:56</span></p>
+<p><span class="tx">但如果你用错了措辞，它就不会。</span><span class="ts">33:07</span></p>
+<p><span class="tx">而人类的不同之处很大程度上在于，你不需要去想这些。</span><span class="ts">33:11</span></p>
+<p><span class="tx">你可以想怎么说就怎么说，选择什么词语都没关系。</span><span class="ts">33:16</span></p>
+<p><span class="tx">另一个人类，假设他是个懂同一门语言的人，等等，总会理解你并做你想要的。</span><span class="ts">33:21</span></p>
+<p><span class="tx">而我认为，并且也希望，我们将开始在这些模型上看到同样的进步。</span><span class="ts">33:29</span></p>
+<p><span class="tx">目前的情况是，摆弄你使用的特定措辞可能会对它的工作效果产生非常大的影响。</span><span class="ts">33:36</span></p>
+<p><span class="tx">但希望几年以后，这种情况就不再成立了。</span><span class="ts">33:44</span></p>
+<p><span class="tx">你能够使用不同的措辞，它依然能行得通。</span><span class="ts">33:48</span></p>
+<p><span class="tx">但是那个基本理念，即我们正在进入一个新时代，人类语言将能够真正被当作一种指令语言，去告诉你的计算机该做什么。</span><span class="ts">33:52</span></p>
+<p><span class="tx">所以，不是必须去用那些菜单和单选按钮之类的东西，或者写 Python 代码，不是非得做其中任何一样，而是你能说出你想要什么，然后计算机就会帮你做到。</span><span class="ts">34:05</span></p>
+<p><span class="tx">我觉得这样一个时代正在我们面前拉开帷幕，它会继续发展，并且会带来巨大的变革。</span><span class="ts">34:21</span></p>
+<p><span class="tx">是啊，感觉我们已经走过了很长一段路，但还有更多的路要走，更多的事要做。</span><span class="ts">34:30</span></p>
+<p><span class="tx">在自然语言处理技术的发展过程中，有一件事我想问问你，而且我猜想你我在这个问题上也许会有不同的视角，那就是在过去的几十年里，趋势是越来越少地依赖基于规则的工程，而更多地依赖从数据，有时是海量数据中进行机器学习。</span><span class="ts">34:40</span></p>
+<figure class="shot"><img src="img/P105/kf079.jpg" alt="画面 34:54" loading="lazy"><figcaption>画面 34:54</figcaption></figure>
+<figure class="shot"><img src="img/P105/kf080.jpg" alt="画面 34:58" loading="lazy"><figcaption>画面 34:58</figcaption></figure>
+<p><span class="tx">展望未来，你认为手工编码的约束或其他约束、显式约束，与“让我们弄个神经网络然后扔给它大量数据”这种模式，两者的比例会发展成什么样呢？</span><span class="ts">35:05</span></p>
+<figure class="shot"><img src="img/P105/kf081.jpg" alt="画面 35:08" loading="lazy"><figcaption>画面 35:08</figcaption></figure>
+<p><span class="tx">我认为毫无疑问，利用从数据中学习是未来的方向，也是我们将继续做的事情。</span><span class="ts">35:21</span></p>
+<p><span class="tx">但我认为，对于那些具有更多结构、更多归纳偏置，并且拥有某种能够利用语言本质特性的基础的模型，依然留有其存在的空间。</span><span class="ts">35:31</span></p>
+<figure class="shot"><img src="img/P105/kf082.jpg" alt="画面 35:33" loading="lazy"><figcaption>画面 35:33</figcaption></figure>
+<p><span class="tx">所以近年来，极其成功的模型是 Transformer 神经网络。</span><span class="ts">35:46</span></p>
+<figure class="shot"><img src="img/P105/kf083.jpg" alt="画面 35:47" loading="lazy"><figcaption>画面 35:47</figcaption></figure>
+<figure class="shot"><img src="img/P105/kf084.jpg" alt="画面 35:50" loading="lazy"><figcaption>画面 35:50</figcaption></figure>
+<p><span class="tx">而神经网络本质上就是个巨大的关联机器。</span><span class="ts">35:53</span></p>
+<figure class="shot"><img src="img/P105/kf085.jpg" alt="画面 35:56" loading="lazy"><figcaption>画面 35:56</figcaption></figure>
+<p><span class="tx">所以它会从任何地方吸取关联。</span><span class="ts">35:58</span></p>
+<p><span class="tx">审视两个词，并为所有词找出哪个词和哪个词相关联。</span><span class="ts">36:03</span></p>
+<p><span class="tx">是的，你用一切去预测一切，并且一遍又一遍地这样做，你就能得到你想要的一切。</span><span class="ts">36:09</span></p>
+<p><span class="tx">这种方式取得了极其、极其巨大的成功。</span><span class="ts">36:18</span></p>
+<p><span class="tx">但它的巨大成功是在你拥有海量、海量数据的那个领域，对吧？</span><span class="ts">36:24</span></p>
+<p><span class="tx">所以，这些用于大型语言模型的 Transformer 模型，现在都是在数百亿词的文本上进行训练。</span><span class="ts">36:33</span></p>
+<figure class="shot"><img src="img/P105/kf086.jpg" alt="画面 36:34" loading="lazy"><figcaption>画面 36:34</figcaption></figure>
+<figure class="shot"><img src="img/P105/kf087.jpg" alt="画面 36:36" loading="lazy"><figcaption>画面 36:36</figcaption></figure>
+<figure class="shot"><img src="img/P105/kf088.jpg" alt="画面 36:38" loading="lazy"><figcaption>画面 36:38</figcaption></figure>
+<p><span class="tx">当我开始做统计自然语言处理的时候，有些传统语言学家常常抱怨，说我竟然从三千万词的新闻专线里收集统计数据来构建一个预测模型，并认为那根本不是语言学该有的样子，我当时觉得我的回答完全没问题，那就是，一个人类小孩在学习语言的过程中，他接触到的数据量实际上远超三千万词。</span><span class="ts">36:42</span></p>
+<figure class="shot"><img src="img/P105/kf089.jpg" alt="画面 36:42" loading="lazy"><figcaption>画面 36:42</figcaption></figure>
+<figure class="shot"><img src="img/P105/kf090.jpg" alt="画面 36:44" loading="lazy"><figcaption>画面 36:44</figcaption></figure>
+<figure class="shot"><img src="img/P105/kf091.jpg" alt="画面 36:51" loading="lazy"><figcaption>画面 36:51</figcaption></figure>
+<figure class="shot"><img src="img/P105/kf092.jpg" alt="画面 36:56" loading="lazy"><figcaption>画面 36:56</figcaption></figure>
+<p><span class="tx">但你知道，那种量级的数据，所以你明白，我们当时所用的那种量级的数据，是非常合理的数据量，并不是为了精确模拟人类语言习得。</span><span class="ts">37:16</span></p>
+<figure class="shot"><img src="img/P105/kf093.jpg" alt="画面 37:30" loading="lazy"><figcaption>画面 37:30</figcaption></figure>
+<p><span class="tx">而是要考虑我们如何能从大量数据中学习语言。</span><span class="ts">37:31</span></p>
+</main>
+<nav class="pager"><a href="P104.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><span></span></nav>
+<footer>
+<p>本页为 B 站 BV1DLRbBTE6E 的字幕 OCR 重制版，共 234 个带时间戳的段落、93 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P104.html" title="上一讲">↑</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

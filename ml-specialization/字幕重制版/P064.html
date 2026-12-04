@@ -16,9 +16,9 @@ if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e
 <header class="top">
 <p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 高级学习算法</span><span class="sep">›</span><span>第 2 周</span></p>
 <h1>第 64 讲 为什么需要激活函数</h1>
-<p class="lead"><span>课程二 高级学习算法</span><span>第 2 周</span><span>5:42</span><span>分 P 64</span><span>34 段</span><span>3 图</span></p>
+<p class="lead"><span>课程二 高级学习算法</span><span>第 2 周</span><span>5:44</span><span>分 P 64</span><span>34 段</span><span>3 图</span></p>
 </header>
-<nav class="topnav"><a class="prev" href="P063.html">← 上一讲</a><span class="mid">第 64 / 72 讲</span><a class="next" href="P065.html">下一讲 →</a></nav>
+<nav class="topnav"><a class="prev" href="P063.html">← 上一讲</a><span class="mid">第 64 / 105 讲</span><a class="next" href="P065.html">下一讲 →</a></nav>
 <main>
 <p><span class="tx">我们来看看为什么神经网络需要激活函数，以及如果在神经网络的每个神经元中都使用线性激活函数，它为什么就行不通。</span><span class="ts">00:03</span></p>
 <p><span class="tx">回顾一下这个需求预测的例子。</span><span class="ts">00:16</span></p>
@@ -30,11 +30,11 @@ if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e
 <p><span class="tx">来看这个神经网络的例子，输入 x 只是一个数字，我们有一个隐藏单元，参数为 w 一和 b 一。</span><span class="ts">00:51</span></p>
 <figure class="shot"><img src="img/P064/kf002.jpg" alt="画面 00:52" loading="lazy"><figcaption>画面 00:52</figcaption></figure>
 <p><span class="tx">它输出 a 一，这里也只是一个数字。</span><span class="ts">01:04</span></p>
-<p><span class="tx">然后第二层是输出层，它也只有一个输出单元，参数为 w 二和 b 二，并输出 a 二，这同样只是一个数字，N 个标量，也就是神经网络的输出 f（x)。</span><span class="ts">01:08</span></p>
-<p><span class="tx">我们来看看，如果所有地方都使用线性激活函数，即 g(z）等于 z，这个神经网络会怎样。</span><span class="ts">01:26</span></p>
-<p><span class="tx">那么，为了计算 a-关于的函数，神经网络会使用 a 一等于 g（w 一乘 x 加 b 一)。</span><span class="ts">01:37</span></p>
+<p><span class="tx">然后第二层是输出层，它也只有一个输出单元，参数为 w 二和 b 二，并输出 a 二，这同样只是一个数字，N 个标量，也就是神经网络的输出 f(x)。</span><span class="ts">01:08</span></p>
+<p><span class="tx">我们来看看，如果所有地方都使用线性激活函数，即 g(z)等于 z，这个神经网络会怎样。</span><span class="ts">01:26</span></p>
+<p><span class="tx">那么，为了计算 a-关于的函数，神经网络会使用 a 一等于 g(w 一乘 x 加 b 一)。</span><span class="ts">01:37</span></p>
 <p><span class="tx">但 g(z)等于 z，所以这就是 w 一乘 x 加 b 一。</span><span class="ts">01:49</span></p>
-<p><span class="tx">然后 a 二等于 w 二乘 a 一加 b 二，因为 g (z) 等于 z。</span><span class="ts">01:57</span></p>
+<p><span class="tx">然后 a 二等于 w 二乘 a 一加 b 二，因为 g(z) 等于 z。</span><span class="ts">01:57</span></p>
 <p><span class="tx">我把这个 a 一的表达式代入进去。</span><span class="ts">02:06</span></p>
 <p><span class="tx">就变成了 w 二乘(w 一 x 加 b 一) 加 b 二。</span><span class="ts">02:11</span></p>
 <p><span class="tx">简化后，得到 w 二 w 一乘 x 加 w 二 b 一加 b 二。</span><span class="ts">02:22</span></p>

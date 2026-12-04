@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 90 讲 偏斜数据集的评估指标 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 高级学习算法</span><span class="sep">›</span><span>第 3 周</span></p>
+<h1>第 90 讲 偏斜数据集的评估指标</h1>
+<p class="lead"><span>课程二 高级学习算法</span><span>第 3 周</span><span>12:05</span><span>分 P 90</span><span>67 段</span><span>6 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P089.html">← 上一讲</a><span class="mid">第 90 / 105 讲</span><a class="next" href="P091.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">如果你正在开发一个机器学习应用，其中正例和负例的比例非常不均衡，远非五五开，那么事实证明，像准确率这样的常用误差指标效果并不好。</span><span class="ts">00:02</span></p>
+<p><span class="tx">假设你正在训练一个二分类器，基于实验室检测或患者的其他数据来检测一种罕见病。</span><span class="ts">00:19</span></p>
+<figure class="shot"><img src="img/P090/kf001.jpg" alt="画面 00:20" loading="lazy"><figcaption>画面 00:20</figcaption></figure>
+<p><span class="tx">因此，如果疾病存在，y 等于 1，否则 y 等于 0。</span><span class="ts">00:30</span></p>
+<p><span class="tx">假设你发现在测试集上取得了百分之一的错误率。</span><span class="ts">00:39</span></p>
+<p><span class="tx">那么你的诊断正确率是百分之九十九。</span><span class="ts">00:43</span></p>
+<p><span class="tx">这看起来是个很棒的结果，对吧？</span><span class="ts">00:46</span></p>
+<p><span class="tx">但事实证明，如果这是一种罕见病，也就是说等于 1 的情况非常罕见，那么这个结果可能并没有听起来那么了不起。</span><span class="ts">00:50</span></p>
+<p><span class="tx">具体来说，如果这是一种罕见病，并且你的人群中只有百分之零点五的患者患有该疾病，那么，如果你改为编写一个程序，只是输出等于 0，它始终预测等于 0。</span><span class="ts">01:01</span></p>
+<p><span class="tx">这种非常简单，甚至非学习的算法，因为它始终输出等于 0，实际上会达到百分之九十九点五的准确率，或百分之零点五的错误率。</span><span class="ts">01:18</span></p>
+<p><span class="tx">所以，这个相当愚蠢的算法，在错误率为百分之一的情况下，表现优于你的学习算法，比百分之零点五的错误率差得多。</span><span class="ts">01:31</span></p>
+<figure class="shot"><img src="img/P090/kf002.jpg" alt="画面 01:33" loading="lazy"><figcaption>画面 01:33</figcaption></figure>
+<p><span class="tx">但我认为，一个只是输出等于 0 的软件并不是一个非常有用的诊断工具。</span><span class="ts">01:41</span></p>
+<p><span class="tx">这真正意味着，你无法判断得到百分之一的错误率究竟是好的结果还是坏的结果。</span><span class="ts">01:49</span></p>
+<p><span class="tx">如果你有一个算法达到百分之九十九点五的准确率，另一个达到百分之九十九点二，再一个达到百分之九十九点六，很难知道哪一个实际上是更好的算法。</span><span class="ts">01:59</span></p>
+<p><span class="tx">因为，如果你有一个达到百分之零点五错误率的算法，另一个达到百分之一的错误率，另一个达到百分之一点二的错误率，很难知道哪一个是最好的算法。</span><span class="ts">02:18</span></p>
+<p><span class="tx">因为错误率最低的那个算法可能像这个一样，并不是一个特别有用的预测，它总是预测 y 等于 0，从不将任何患者诊断为患有此疾病。</span><span class="ts">02:33</span></p>
+<p><span class="tx">很有可能，一个有百分之一错误率，但至少能将某些患者诊断为患有该疾病的算法，比那种总是输出 y 等于 O 的算法更有用。</span><span class="ts">02:45</span></p>
+<p><span class="tx">在处理数据分布不均衡的问题时，我们通常使用不同的误差指标，而不是仅仅使用分类错误率来判断学习算法的表现如何。</span><span class="ts">02:58</span></p>
+<p><span class="tx">特别是，一对常用的误差指标是精确率和召回率，我们将在这张幻灯片上定义它们。</span><span class="ts">03:11</span></p>
+<figure class="shot"><img src="img/P090/kf003.jpg" alt="画面 03:11" loading="lazy"><figcaption>画面 03:11</figcaption></figure>
+<p><span class="tx">在这个例子中，等于 1 将是稀有类别，例如我们可能想要检测的罕见病。</span><span class="ts">03:21</span></p>
+<p><span class="tx">特别是，为了评估学习算法在具有一个稀有类别时的性能，构建一个所谓的混淆矩阵会很有用，它是一个两行两列的矩阵，或者说一个像这样的两行两列表格。</span><span class="ts">03:29</span></p>
+<p><span class="tx">在顶部的轴上，我将写下实际类别，它可以是 1 或 0。</span><span class="ts">03:45</span></p>
+<p><span class="tx">在纵轴上，我将写下预测类别，也就是你的学习算法对给定示例预测的结果，1 还是 0。</span><span class="ts">03:52</span></p>
+<p><span class="tx">为了评估你的算法在交叉验证集或测试集上的表现，比如说，我们将统计出有多少示例的实际类别是 1 且预测类别也是 1。</span><span class="ts">04:02</span></p>
+<p><span class="tx">假设你有一百个交叉验证样本，在其中十五个上，学习算法预测为 1，而在这里，你将统计，比如说在你的交叉验证集中，实际类别为 0 而你的算法预测为 1 的示例数量。</span><span class="ts">04:14</span></p>
+<p><span class="tx">那么，也许你在这里有五个这样的示例。</span><span class="ts">04:36</span></p>
+<p><span class="tx">而在这里，预测类别为 0，实际类别为 1。</span><span class="ts">04:39</span></p>
+<p><span class="tx">所以你有十个这样的示例，并且假设有七十个示例的预测类别为 0 且实际类别为 0。</span><span class="ts">04:44</span></p>
+<p><span class="tx">数据分布的不均衡程度没有我在上一张幻灯片里展示的那么极端，因为在你交叉验证集的这一百个示例中，我们有总共二十五个示例的实际类别为 1。</span><span class="ts">04:54</span></p>
+<p><span class="tx">以及七十五个示例的实际类别为 0，这是通过纵向将这些数字相加得来的。</span><span class="ts">05:10</span></p>
+<p><span class="tx">你还注意到，我在用不同的颜色标示表格中的这四个单元格。</span><span class="ts">05:18</span></p>
+<p><span class="tx">实际上我将给这四个单元格命名。</span><span class="ts">05:24</span></p>
+<p><span class="tx">当实际类别是 1 且预测类别是 1，我们将称之为真阳性，因为你预测为阳性，并且这是正确的。</span><span class="ts">05:28</span></p>
+<p><span class="tx">在右下角的这个单元格，实际类别是 0 且预测类别是 0，我将称之为真阴性，因为你预测为阴性，并且这是正确的。</span><span class="ts">05:42</span></p>
+<p><span class="tx">右上角这个单元格被称为假阳性，因为算法预测为阳性，但这是错误的。</span><span class="ts">05:56</span></p>
+<p><span class="tx">这个单元格被称为假阴性数量，因为。</span><span class="ts">06:11</span></p>
+<p><span class="tx">算法预测为 0，但这是错误的。</span><span class="ts">06:17</span></p>
+<p><span class="tx">实际标签，也就是实际类别，是 1。</span><span class="ts">06:22</span></p>
+<p><span class="tx">将分类结果划分到这四个单元格中后，你可能会计算的两个常用指标就是精确率和召回率。</span><span class="ts">06:27</span></p>
+<p><span class="tx">它们含义如下：学习算法的精确率计算的是，在所有我们预测等于 1 的患者中，有多大比例真正患有那种罕见病？</span><span class="ts">06:37</span></p>
+<figure class="shot"><img src="img/P090/kf004.jpg" alt="画面 06:39" loading="lazy"><figcaption>画面 06:39</figcaption></figure>
+<p><span class="tx">换句话说，精确率定义为真阳性的数量除以被归类为阳性的数量。</span><span class="ts">06:49</span></p>
+<p><span class="tx">也就是说，在你预测为阳性的所有示例中，有多大比例是你真正预测对的？</span><span class="ts">07:01</span></p>
+<p><span class="tx">房一种写这个公式的方式是真阳性除以真阳性加上假阳性，因为正是将这个单元格和这个单元格相加，你才得到被预测为阳性的总数。</span><span class="ts">07:09</span></p>
+<p><span class="tx">在这个例子中，真阳性这个分子将是十五，除以十五加五，所以是十五除以二十，也就是四分之三或零点七五。</span><span class="ts">07:32</span></p>
+<p><span class="tx">所以我们说这个算法的精确率是百分之七十五。</span><span class="ts">07:46</span></p>
+<p><span class="tx">因为如果所有事物都被预测为阳性，那么在它认为患有这种罕见病的所有患者中，它有百分之七十五的概率是正确的。</span><span class="ts">07:51</span></p>
+<p><span class="tx">第二个有用的计算指标是召回率。</span><span class="ts">08:01</span></p>
+<p><span class="tx">召回率要问的是：在所有真正患有该罕见病的患者中，我们正确检测出的比例是多少？</span><span class="ts">08:07</span></p>
+<p><span class="tx">所以召回率定义为真阳性的数量除以实际阳性的数量。</span><span class="ts">08:15</span></p>
+<p><span class="tx">或者，我们也可以把它写成真阳性的数量除以实际阳性的数量，嗯，是这个单元格加上这个单元格。</span><span class="ts">08:25</span></p>
+<p><span class="tx">所以它实际上是真阳性的数量加上假阴性的数量。</span><span class="ts">08:36</span></p>
+<p><span class="tx">因为正是通过将左上角这个单元格和左下角这个单元格相加，你才得到了实际正例的总数。</span><span class="ts">08:41</span></p>
+<p><span class="tx">那么在我们的例子中，这将是十五除以十五加十，即十五除以二十五，结果是零点六或者百分之六十。</span><span class="ts">08:50</span></p>
+<p><span class="tx">所以这个学习算法具有零点七五的精确率和零点六零的召回率。</span><span class="ts">09:04</span></p>
+<p><span class="tx">你会注意到，这将有助于你检测一个学习算法是否只是始终输出 y 等于 0。</span><span class="ts">09:10</span></p>
+<p><span class="tx">因为如果它总是预测为 0，那么这两个指标的分母分子都将为零。</span><span class="ts">09:20</span></p>
+<p><span class="tx">而召回率这个指标尤其能帮助你检测学习算法是否一直在预测零。</span><span class="ts">09:32</span></p>
+<p><span class="tx">因为如果你的学习算法只是输出等于 0，那么真阳性的数量将为零，因为它从不预测阳性。</span><span class="ts">09:40</span></p>
+<p><span class="tx">因此召回率将等于零除以实际阳性的数量，结果等于零。</span><span class="ts">09:53</span></p>
+<p><span class="tx">总的来说，一个精确率为零或召回率为零的学习算法并不是一个有用的算法。</span><span class="ts">10:01</span></p>
+<p><span class="tx">但顺便提一句，如果算法实际上一直预测零，精确率实际上会变得未定义，因为它实际上是零除以零。</span><span class="ts">10:09</span></p>
+<p><span class="tx">但在实践中，如果算法连一个正例都没有预测出来，我们就会直接说精确率也等于零。</span><span class="ts">10:20</span></p>
+<p><span class="tx">但计算精确率和召回率让你更容易发现一个学习算法。</span><span class="ts">10:27</span></p>
+<p><span class="tx">但我们发现，同时计算精确率和召回率，更容易让我们发现一个算法是否同时具备合理的准确性，即当它说一位患者患病时，该患者确实患病的概率很大，比如在这个例子中是零点七五的概率，同时还能确保在所有实际患病的患者中，希望能诊断出其中合理的比例，例如这里找到了其中的百分之六十。</span><span class="ts">10:34</span></p>
+<figure class="shot"><img src="img/P090/kf005.jpg" alt="画面 10:36" loading="lazy"><figcaption>画面 10:36</figcaption></figure>
+<p><span class="tx">因此，当你面对稀有类别时，关注精确率和召回率，并确保这两个数字都相当高，这有望帮助你确信你的学习算法确实是有用的。</span><span class="ts">11:05</span></p>
+<p><span class="tx">而“召回率”这个术语的由来，是基于这样一个观察：如果你有一组患者或患者群体，那么召回率衡量的是，在所有患病的患者中，有多少是你准确诊断出来的。</span><span class="ts">11:19</span></p>
+<figure class="shot"><img src="img/P090/kf006.jpg" alt="画面 11:20" loading="lazy"><figcaption>画面 11:20</figcaption></figure>
+<p><span class="tx">因此，当你的类别不均衡，或者有一个你想要检测的稀有类别时，精确率和召回率能帮助你判断你的学习算法是否在做出好的预测，或者说有用的预测。</span><span class="ts">11:36</span></p>
+<p><span class="tx">既然我们有了这些衡量学习算法表现好坏的指标，在下一个视频中，让我们看看如何在精确率和召回率之间进行权衡，以尝试优化你的学习算法的性能。</span><span class="ts">11:50</span></p>
+</main>
+<nav class="pager"><a href="P089.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P091.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1DLRbBTE6E 的字幕 OCR 重制版，共 67 个带时间戳的段落、6 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P089.html" title="上一讲">↑</a><a href="P091.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

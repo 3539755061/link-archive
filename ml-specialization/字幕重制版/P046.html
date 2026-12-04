@@ -16,14 +16,14 @@ if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e
 <header class="top">
 <p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 高级学习算法</span><span class="sep">›</span><span>第 1 周</span></p>
 <h1>第 46 讲 示例：图像识别</h1>
-<p class="lead"><span>课程二 高级学习算法</span><span>第 1 周</span><span>6:55</span><span>分 P 46</span><span>43 段</span><span>6 图</span></p>
+<p class="lead"><span>课程二 高级学习算法</span><span>第 1 周</span><span>6:58</span><span>分 P 46</span><span>43 段</span><span>6 图</span></p>
 </header>
-<nav class="topnav"><a class="prev" href="P045.html">← 上一讲</a><span class="mid">第 46 / 72 讲</span><a class="next" href="P047.html">下一讲 →</a></nav>
+<nav class="topnav"><a class="prev" href="P045.html">← 上一讲</a><span class="mid">第 46 / 105 讲</span><a class="next" href="P047.html">下一讲 →</a></nav>
 <main>
 <p><span class="tx">上个视频中，你看到了神经网络在需求预测示例中是如何工作的。</span><span class="ts">00:02</span></p>
 <p><span class="tx">我们来看看如何将类似的想法应用到计算机视觉应用中。</span><span class="ts">00:08</span></p>
 <p><span class="tx">如果你想构建一个人脸识别应用，你可能想训练一个神经网络，它的输入是这样一张图片，并输出图片中人物的身份。</span><span class="ts">00:16</span></p>
-<p><span class="tx">这张图片是一千乘一千像素的，所以它在计算机中的表示实际上是一个一千乘一千的网格，或者也叫作一千乘一千的像素强度值矩阵。n。</span><span class="ts">00:28</span></p>
+<p><span class="tx">这张图片是一千乘一千像素的，所以它在计算机中的表示实际上是一个一千乘一千的网格，或者也叫作一千乘一千的像素强度值矩阵。</span><span class="ts">00:28</span></p>
 <p><span class="tx">在这个例子中，我的像素强度值或像素亮度值范围从零到二百五十五，所以这里的一百九十七是图像最左上角那个像素的亮度。</span><span class="ts">00:45</span></p>
 <p><span class="tx">一百八十五是旁边一个像素的亮度，以此类推，一直到二百一十四将是这张图片右下角的亮度。</span><span class="ts">00:59</span></p>
 <p><span class="tx">如果你把这些像素强度值取出来，展开成一个向量，你最终会得到一个包含一百万个像素强度值的列表或向量。</span><span class="ts">01:10</span></p>
@@ -41,7 +41,7 @@ if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e
 <p><span class="tx">第二个神经元在寻找像那样一条定向的线或定向的边缘。</span><span class="ts">02:54</span></p>
 <p><span class="tx">第三个神经元在寻找那个方向的线条，依此类推。</span><span class="ts">03:00</span></p>
 <p><span class="tx">所以，在神经网络的最初几层，你可能会发现这些神经元在寻找图像中非常短的线条或非常短的边。</span><span class="ts">03:06</span></p>
-<p><span class="tx">如果你观察下一个隐藏层，你会发现这些神经元可能学会了将许多短线条或短边缘片段组合在一起，以寻找面部的各个部分。n。</span><span class="ts">03:16</span></p>
+<p><span class="tx">如果你观察下一个隐藏层，你会发现这些神经元可能学会了将许多短线条或短边缘片段组合在一起，以寻找面部的各个部分。</span><span class="ts">03:16</span></p>
 <p><span class="tx">比如，这里每一个小方框都是该神经元试图检测内容的可视化展示。</span><span class="ts">03:31</span></p>
 <p><span class="tx">那么，这第一个神经元看起来像是在试图检测，在图像的某个位置是否存在一只眼睛。</span><span class="ts">03:38</span></p>
 <p><span class="tx">第二个神经元看起来像是在试图检测鼻子的边角。</span><span class="ts">03:47</span></p>
@@ -49,7 +49,7 @@ if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e
 <p><span class="tx">然后，随着你看到下一个隐藏层，在这个例子中，神经网络正在聚合面部的不同部分，然后试图检测是否存在更大、更粗略的脸部形状。</span><span class="ts">03:58</span></p>
 <p><span class="tx">最后，通过检测面部与不同脸型的吻合程度，创建出一组丰富的特征，进而帮助输出层确定图片中人物的身份。</span><span class="ts">04:12</span></p>
 <p><span class="tx">神经网络的一个非凡之处在于，它能够完全自行学会这些位于不同隐藏层的特征检测器。</span><span class="ts">04:27</span></p>
-<p><span class="tx">在这个例子中，从来没有人告诉它要在第一层寻找短小的边缘，在第二层寻找眼睛、鼻子和面部部件，然后在第三隐藏层寻找更完整的面部形状。N。</span><span class="ts">04:35</span></p>
+<p><span class="tx">在这个例子中，从来没有人告诉它要在第一层寻找短小的边缘，在第二层寻找眼睛、鼻子和面部部件，然后在第三隐藏层寻找更完整的面部形状。</span><span class="ts">04:35</span></p>
 <figure class="shot"><img src="img/P046/kf001.jpg" alt="画面 04:39" loading="lazy"><figcaption>画面 04:39</figcaption></figure>
 <p><span class="tx">神经网络能够完全自行从数据中弄清楚这些事情。</span><span class="ts">04:50</span></p>
 <p><span class="tx">只需注意一点：在这个可视化中，第一个隐藏层中的神经元被展示为查看相对较小的窗口来寻找这些边缘。</span><span class="ts">04:54</span></p>

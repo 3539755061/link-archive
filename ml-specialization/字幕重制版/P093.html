@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 93 讲 学习过程 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 高级学习算法</span><span class="sep">›</span><span>第 4 周</span></p>
+<h1>第 93 讲 学习过程</h1>
+<p class="lead"><span>课程二 高级学习算法</span><span>第 4 周</span><span>12:00</span><span>分 P 93</span><span>69 段</span><span>62 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P092.html">← 上一讲</a><span class="mid">第 93 / 105 讲</span><a class="next" href="P094.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">根据训练集构建决策树的过程包含几个步骤。</span><span class="ts">00:02</span></p>
+<p><span class="tx">在本视频中，我们来看看构建决策树需要做的整体流程。</span><span class="ts">00:07</span></p>
+<p><span class="tx">给定一个包含十个猫狗示例的训练集，就像你在上一个视频中看到的那样，决策树学习的第一步是，我们必须决定在根节点使用哪个特征，也就是决策树最顶端的第一个节点。</span><span class="ts">00:13</span></p>
+<figure class="shot"><img src="img/P093/kf001.jpg" alt="画面 00:15" loading="lazy"><figcaption>画面 00:15</figcaption></figure>
+<figure class="shot"><img src="img/P093/kf002.jpg" alt="画面 00:22" loading="lazy"><figcaption>画面 00:22</figcaption></figure>
+<figure class="shot"><img src="img/P093/kf003.jpg" alt="画面 00:32" loading="lazy"><figcaption>画面 00:32</figcaption></figure>
+<p><span class="tx">通过一个我们将在接下来几个视频中讨论的算法，假设我们决定选择耳朵形状作为根节点的特征。</span><span class="ts">00:33</span></p>
+<figure class="shot"><img src="img/P093/kf004.jpg" alt="画面 00:35" loading="lazy"><figcaption>画面 00:35</figcaption></figure>
+<p><span class="tx">这意味着，我们将查看所有的训练示例，即这里展示的全部十个训练示例，并根据耳朵形状这个特征的值来划分它们。</span><span class="ts">00:43</span></p>
+<figure class="shot"><img src="img/P093/kf005.jpg" alt="画面 00:45" loading="lazy"><figcaption>画面 00:45</figcaption></figure>
+<p><span class="tx">具体来说，我们把五个尖耳朵的示例挑出来，移到左边。</span><span class="ts">00:55</span></p>
+<figure class="shot"><img src="img/P093/kf006.jpg" alt="画面 00:57" loading="lazy"><figcaption>画面 00:57</figcaption></figure>
+<figure class="shot"><img src="img/P093/kf007.jpg" alt="画面 01:02" loading="lazy"><figcaption>画面 01:02</figcaption></figure>
+<p><span class="tx">再把五个软塌耳朵的示例挑出来，移到右边。</span><span class="ts">01:04</span></p>
+<figure class="shot"><img src="img/P093/kf008.jpg" alt="画面 01:06" loading="lazy"><figcaption>画面 01:06</figcaption></figure>
+<p><span class="tx">第二步是只关注左边部分，或有时称为决策树的左分支，来决定在那里放什么节点。</span><span class="ts">01:10</span></p>
+<figure class="shot"><img src="img/P093/kf009.jpg" alt="画面 01:12" loading="lazy"><figcaption>画面 01:12</figcaption></figure>
+<figure class="shot"><img src="img/P093/kf010.jpg" alt="画面 01:21" loading="lazy"><figcaption>画面 01:21</figcaption></figure>
+<p><span class="tx">具体来说，我们要决定依据什么特征进行分割，或者说，接下来我们要用哪个特征。</span><span class="ts">01:22</span></p>
+<figure class="shot"><img src="img/P093/kf011.jpg" alt="画面 01:23" loading="lazy"><figcaption>画面 01:23</figcaption></figure>
+<p><span class="tx">再次通过一个我们本周晚些时候会讨论的算法，我们现在要做的就是把这五个示例拿出来，根据它们的脸型值分割成两个子集。</span><span class="ts">01:30</span></p>
+<figure class="shot"><img src="img/P093/kf012.jpg" alt="画面 01:31" loading="lazy"><figcaption>画面 01:31</figcaption></figure>
+<figure class="shot"><img src="img/P093/kf013.jpg" alt="画面 01:40" loading="lazy"><figcaption>画面 01:40</figcaption></figure>
+<figure class="shot"><img src="img/P093/kf014.jpg" alt="画面 01:47" loading="lazy"><figcaption>画面 01:47</figcaption></figure>
+<p><span class="tx">所以我们将这四个、实际上是这五个里圆脸的示例移到左边，把那个非圆脸的示例移到右边。</span><span class="ts">01:48</span></p>
+<figure class="shot"><img src="img/P093/kf015.jpg" alt="画面 01:49" loading="lazy"><figcaption>画面 01:49</figcaption></figure>
+<figure class="shot"><img src="img/P093/kf016.jpg" alt="画面 01:58" loading="lazy"><figcaption>画面 01:58</figcaption></figure>
+<p><span class="tx">最后，我们注意到这四个示例全是猫。</span><span class="ts">02:01</span></p>
+<p><span class="tx">所以，与其进一步分割，我们创建一个叶节点，预测到达该节点的结果是猫。</span><span class="ts">02:09</span></p>
+<figure class="shot"><img src="img/P093/kf017.jpg" alt="画面 02:10" loading="lazy"><figcaption>画面 02:10</figcaption></figure>
+<figure class="shot"><img src="img/P093/kf018.jpg" alt="画面 02:17" loading="lazy"><figcaption>画面 02:17</figcaption></figure>
+<p><span class="tx">而在这边，我们注意到没有一个示例，即这个单一示例里零个，是猫。</span><span class="ts">02:18</span></p>
+<figure class="shot"><img src="img/P093/kf019.jpg" alt="画面 02:19" loading="lazy"><figcaption>画面 02:19</figcaption></figure>
+<p><span class="tx">或者换种说法，这里百分之百的示例都是狗。</span><span class="ts">02:25</span></p>
+<p><span class="tx">因此我们可以在这里创建一个叶节点，做出非猫的预测。</span><span class="ts">02:29</span></p>
+<p><span class="tx">在决策树的左边部分或左分支完成这些操作后，我们现在对决策树的右边部分或右分支重复类似的过程，并把注意力集中在这五个示例上，其中包含一只猫和四只狗。</span><span class="ts">02:35</span></p>
+<figure class="shot"><img src="img/P093/kf020.jpg" alt="画面 02:37" loading="lazy"><figcaption>画面 02:37</figcaption></figure>
+<figure class="shot"><img src="img/P093/kf021.jpg" alt="画面 02:46" loading="lazy"><figcaption>画面 02:46</figcaption></figure>
+<p><span class="tx">我们将不得不在这里选择某个特征来进一步分割这五个示例。</span><span class="ts">02:52</span></p>
+<figure class="shot"><img src="img/P093/kf022.jpg" alt="画面 02:53" loading="lazy"><figcaption>画面 02:53</figcaption></figure>
+<p><span class="tx">如果我们最终选择了胡须特征，我们就会分割这五个示例。</span><span class="ts">02:58</span></p>
+<figure class="shot"><img src="img/P093/kf023.jpg" alt="画面 03:00" loading="lazy"><figcaption>画面 03:00</figcaption></figure>
+<p><span class="tx">根据胡须是有是无，像这样。</span><span class="ts">03:05</span></p>
+<figure class="shot"><img src="img/P093/kf024.jpg" alt="画面 03:05" loading="lazy"><figcaption>画面 03:05</figcaption></figure>
+<p><span class="tx">你注意到左边的示例中，一个示例里一只是猫，而右边四个示例中零只猫。</span><span class="ts">03:11</span></p>
+<figure class="shot"><img src="img/P093/kf025.jpg" alt="画面 03:13" loading="lazy"><figcaption>画面 03:13</figcaption></figure>
+<p><span class="tx">所以这些节点中的每一个都是完全纯粹的，意味着它全是猫或全不是猫，不再有猫狗的混合。</span><span class="ts">03:20</span></p>
+<p><span class="tx">这样我们就可以创建这些叶节点，在左边做出猫的预测，在右边做出非猫的预测。</span><span class="ts">03:30</span></p>
+<figure class="shot"><img src="img/P093/kf026.jpg" alt="画面 03:33" loading="lazy"><figcaption>画面 03:33</figcaption></figure>
+<figure class="shot"><img src="img/P093/kf027.jpg" alt="画面 03:40" loading="lazy"><figcaption>画面 03:40</figcaption></figure>
+<p><span class="tx">通过这个过程，我们在算法的不同步骤中有几个关键决策需要做出。</span><span class="ts">03:42</span></p>
+<figure class="shot"><img src="img/P093/kf028.jpg" alt="画面 03:44" loading="lazy"><figcaption>画面 03:44</figcaption></figure>
+<figure class="shot"><img src="img/P093/kf029.jpg" alt="画面 03:50" loading="lazy"><figcaption>画面 03:50</figcaption></figure>
+<p><span class="tx">我们来谈谈这些关键决策是什么，并在接下来的几个视频中继续充实如何做出这些决策的细节。</span><span class="ts">03:50</span></p>
+<figure class="shot"><img src="img/P093/kf030.jpg" alt="画面 03:52" loading="lazy"><figcaption>画面 03:52</figcaption></figure>
+<p><span class="tx">第一个关键决策是：在每个节点上，你如何选择用哪个特征来分割？</span><span class="ts">04:00</span></p>
+<figure class="shot"><img src="img/P093/kf031.jpg" alt="画面 04:00" loading="lazy"><figcaption>画面 04:00</figcaption></figure>
+<p><span class="tx">所以在根节点，以及决策树的左分支和右分支上，我们必须决定，如果该节点有一些包含猫狗混合的示例，你是想根据耳朵形状、脸型还是胡须特征来分割？</span><span class="ts">04:07</span></p>
+<figure class="shot"><img src="img/P093/kf032.jpg" alt="画面 04:09" loading="lazy"><figcaption>画面 04:09</figcaption></figure>
+<figure class="shot"><img src="img/P093/kf033.jpg" alt="画面 04:24" loading="lazy"><figcaption>画面 04:24</figcaption></figure>
+<p><span class="tx">我们将在下个视频中看到，决策树会选择能最大化纯度的特征来进行分割。</span><span class="ts">04:26</span></p>
+<figure class="shot"><img src="img/P093/kf034.jpg" alt="画面 04:28" loading="lazy"><figcaption>画面 04:28</figcaption></figure>
+<p><span class="tx">我说的纯度，是指你想要得到尽可能接近全猫或全狗的子集。</span><span class="ts">04:35</span></p>
+<figure class="shot"><img src="img/P093/kf035.jpg" alt="画面 04:36" loading="lazy"><figcaption>画面 04:36</figcaption></figure>
+<p><span class="tx">例如，如果我们有一个特征，询问这只动物是否具有猫的 DNA，我们实际上没有这个特征，但如果有，我们本可以在根节点依据这个特征分割，这会导致左分支五只里有五只猫，而右分支五只里有零只猫。</span><span class="ts">04:42</span></p>
+<figure class="shot"><img src="img/P093/kf036.jpg" alt="画面 04:44" loading="lazy"><figcaption>画面 04:44</figcaption></figure>
+<figure class="shot"><img src="img/P093/kf037.jpg" alt="画面 04:50" loading="lazy"><figcaption>画面 04:50</figcaption></figure>
+<p><span class="tx">而这些数据的左右子集都是完全纯粹的，意味着只有一个类别，要么只有猫，要么只有非猫，无论是在左子分支还是右子分支，这就是为什么猫 DNA 特征，如果我们有这个特征，会是一个极好的特征。</span><span class="ts">05:02</span></p>
+<figure class="shot"><img src="img/P093/kf038.jpg" alt="画面 05:04" loading="lazy"><figcaption>画面 05:04</figcaption></figure>
+<figure class="shot"><img src="img/P093/kf039.jpg" alt="画面 05:15" loading="lazy"><figcaption>画面 05:15</figcaption></figure>
+<p><span class="tx">但就我们实际拥有的特征而言，我们必须决定是按耳朵形状分割，这使得左边五个示例中有四只是猫，右边五个示例中有一只是猫；还是按脸型分割，这使得左边七个示例中有四只猫，右边三个示例中有一只猫；或者按胡须分割，这使得左边四个示例中有三只猫，右边六个示例中有两只是非猫。</span><span class="ts">05:24</span></p>
+<figure class="shot"><img src="img/P093/kf040.jpg" alt="画面 05:26" loading="lazy"><figcaption>画面 05:26</figcaption></figure>
+<p><span class="tx">因此，决策树学习算法必须在耳朵形状、脸型和胡须中选择，看哪个特征能让左右子分支的标签纯度最高。</span><span class="ts">05:56</span></p>
+<p><span class="tx">因为如果你能得到一个纯度很高的示例子集，那么你就可以预测猫或非猫，并且大部分预测正确。</span><span class="ts">06:14</span></p>
+<p><span class="tx">所以下个关于熵的视频将讨论如何估计不纯度以及如何最小化不纯度。</span><span class="ts">06:27</span></p>
+<p><span class="tx">所以，我们在学习决策树时必须做的第一个决定是，如何选择在每个节点用哪个特征分割。</span><span class="ts">06:36</span></p>
+<p><span class="tx">构建决策树时需要做的第二个关键决策是，决定何时停止分割。</span><span class="ts">06:44</span></p>
+<figure class="shot"><img src="img/P093/kf041.jpg" alt="画面 06:46" loading="lazy"><figcaption>画面 06:46</figcaption></figure>
+<p><span class="tx">我们刚才使用的标准是，直到一个节点变成百分之百全猫或百分之百全狗，或者说全非猫。</span><span class="ts">06:52</span></p>
+<figure class="shot"><img src="img/P093/kf042.jpg" alt="画面 06:54" loading="lazy"><figcaption>画面 06:54</figcaption></figure>
+<p><span class="tx">因为在那个节点，自然地就可以创建一个仅做分类预测的叶节点。</span><span class="ts">07:02</span></p>
+<p><span class="tx">或者，你也可能决定在进一步分割节点会导致树超过最大深度时停止分割，其中你允许树生长的最大深度是一个你可以决定的参数。</span><span class="ts">07:09</span></p>
+<figure class="shot"><img src="img/P093/kf043.jpg" alt="画面 07:11" loading="lazy"><figcaption>画面 07:11</figcaption></figure>
+<p><span class="tx">在决策树中，节点的深度定义为从根节点，即最顶端的节点，到达该特定节点所需的跳数。</span><span class="ts">07:25</span></p>
+<figure class="shot"><img src="img/P093/kf044.jpg" alt="画面 07:26" loading="lazy"><figcaption>画面 07:26</figcaption></figure>
+<figure class="shot"><img src="img/P093/kf045.jpg" alt="画面 07:36" loading="lazy"><figcaption>画面 07:36</figcaption></figure>
+<p><span class="tx">所以，根节点到自己需要零跳，深度为零。</span><span class="ts">07:38</span></p>
+<p><span class="tx">它下面的节点深度为一，再下面的节点深度为二。</span><span class="ts">07:43</span></p>
+<figure class="shot"><img src="img/P093/kf046.jpg" alt="画面 07:45" loading="lazy"><figcaption>画面 07:45</figcaption></figure>
+<figure class="shot"><img src="img/P093/kf047.jpg" alt="画面 07:49" loading="lazy"><figcaption>画面 07:49</figcaption></figure>
+<p><span class="tx">以此类推，如果你决定了决策树的最大深度是，比方说，二，那么你就会决定不再分割这个层级以下的任何节点，这样树的深度永远不会达到三。</span><span class="ts">07:50</span></p>
+<figure class="shot"><img src="img/P093/kf048.jpg" alt="画面 07:52" loading="lazy"><figcaption>画面 07:52</figcaption></figure>
+<figure class="shot"><img src="img/P093/kf049.jpg" alt="画面 08:06" loading="lazy"><figcaption>画面 08:06</figcaption></figure>
+<p><span class="tx">你可能想限制决策树深度的原因之一是，首先确保树不会变得太大和难以处理。</span><span class="ts">08:08</span></p>
+<figure class="shot"><img src="img/P093/kf050.jpg" alt="画面 08:10" loading="lazy"><figcaption>画面 08:10</figcaption></figure>
+<p><span class="tx">其次，通过保持树的小规模，使其不那么容易过拟合。</span><span class="ts">08:17</span></p>
+<figure class="shot"><img src="img/P093/kf051.jpg" alt="画面 08:19" loading="lazy"><figcaption>画面 08:19</figcaption></figure>
+<p><span class="tx">你可能使用的另一个停止分割的标准是，如果纯度得分的改善低于某个阈值，这个你会在后面的视频中看到。</span><span class="ts">08:23</span></p>
+<figure class="shot"><img src="img/P093/kf052.jpg" alt="画面 08:25" loading="lazy"><figcaption>画面 08:25</figcaption></figure>
+<p><span class="tx">所以，如果分割一个节点带来的纯度提升微乎其微，或者你后面会看到，实际上是不纯度的降低，但如果收益太小，那么你可能就不会费心去分了。</span><span class="ts">08:34</span></p>
+<figure class="shot"><img src="img/P093/kf053.jpg" alt="画面 08:35" loading="lazy"><figcaption>画面 08:35</figcaption></figure>
+<figure class="shot"><img src="img/P093/kf054.jpg" alt="画面 08:43" loading="lazy"><figcaption>画面 08:43</figcaption></figure>
+<figure class="shot"><img src="img/P093/kf055.jpg" alt="画面 08:46" loading="lazy"><figcaption>画面 08:46</figcaption></figure>
+<p><span class="tx">这同样是为了保持树更小并降低过拟合的风险。</span><span class="ts">08:49</span></p>
+<p><span class="tx">最后，如果一个节点中的示例数量低于某个阈值，那么你也可能决定停止分割。</span><span class="ts">08:54</span></p>
+<figure class="shot"><img src="img/P093/kf056.jpg" alt="画面 08:56" loading="lazy"><figcaption>画面 08:56</figcaption></figure>
+<figure class="shot"><img src="img/P093/kf057.jpg" alt="画面 09:04" loading="lazy"><figcaption>画面 09:04</figcaption></figure>
+<p><span class="tx">例如，如果在根节点我们按照脸型特征分割，那么右分支将只有三个训练示例，包括一只猫和两只狗。</span><span class="ts">09:04</span></p>
+<figure class="shot"><img src="img/P093/kf058.jpg" alt="画面 09:06" loading="lazy"><figcaption>画面 09:06</figcaption></figure>
+<figure class="shot"><img src="img/P093/kf059.jpg" alt="画面 09:16" loading="lazy"><figcaption>画面 09:16</figcaption></figure>
+<p><span class="tx">与其再把这个分割成更小的子集，如果你决定不再进一步分割只有三个或更少示例的集合，那么你就会直接创建一个决策节点。</span><span class="ts">09:18</span></p>
+<figure class="shot"><img src="img/P093/kf060.jpg" alt="画面 09:19" loading="lazy"><figcaption>画面 09:19</figcaption></figure>
+<p><span class="tx">并且因为这里主要是狗，三个中有两只是狗，这会是一个做出非猫预测的节点。</span><span class="ts">09:31</span></p>
+<figure class="shot"><img src="img/P093/kf061.jpg" alt="画面 09:33" loading="lazy"><figcaption>画面 09:33</figcaption></figure>
+<p><span class="tx">同样，你决定不值得继续分割的一个原因，也是为了保持树更小并避免过拟合。</span><span class="ts">09:40</span></p>
+<figure class="shot"><img src="img/P093/kf062.jpg" alt="画面 09:42" loading="lazy"><figcaption>画面 09:42</figcaption></figure>
+<p><span class="tx">当我审视决策树学习算法时，有时我觉得，天哪，这个算法里有好多不同的部分，好多不同的事情。</span><span class="ts">09:48</span></p>
+<p><span class="tx">之所以可能有这种感觉，部分原因是在决策树的演变过程中，有一位研究者提出了决策树的基本版。</span><span class="ts">09:59</span></p>
+<p><span class="tx">然后另一位研究者说，哦，我们可以这样修改这个东西，比如这里有一个新的分割标准。</span><span class="ts">10:08</span></p>
+<p><span class="tx">然后又一位研究者提出了不同的想法，比如，哦，也许我们应该在达到某个最大深度时停止分割。</span><span class="ts">10:18</span></p>
+<p><span class="tx">多年来，不同的研究者对该算法提出了不同的改进。</span><span class="ts">10:27</span></p>
+<p><span class="tx">结果是，它确实工作得非常好。</span><span class="ts">10:32</span></p>
+<p><span class="tx">但当你审视实现决策树的所有细节时，会感觉有很多不同的部分，比如为什么有这么多不同的方法来决定何时停止分割。</span><span class="ts">10:36</span></p>
+<p><span class="tx">所以如果你觉得这像是一个有点复杂、凌乱的算法，我也有同感。</span><span class="ts">10:47</span></p>
+<p><span class="tx">但这些不同的部分确实组合成了一个非常有效的学习算法。</span><span class="ts">10:54</span></p>
+<p><span class="tx">而你在这门课上学到的，是让它良好运作的最关键、最重要的思想。</span><span class="ts">10:58</span></p>
+<p><span class="tx">然后在本周末，我还会分享一些指导、一些建议，关于如何使用开源软件包，这样你就不必用一个过于复杂的流程来做所有这些决定，比如我该如何决定停止分割？</span><span class="ts">11:06</span></p>
+<p><span class="tx">这样你就能真正让这些算法为你自己很好地工作。</span><span class="ts">11:22</span></p>
+<p><span class="tx">但我想让你放心，如果你觉得这个算法显得复杂和凌乱，坦白说，我也这么认为，但它确实很有效。</span><span class="ts">11:28</span></p>
+<p><span class="tx">现在，我想更深入探讨的下一个关键决策是，你如何决定在一个节点上怎样分割？</span><span class="ts">11:38</span></p>
+<p><span class="tx">所以在下个视频中，我们来看看熵的定义，这将是我们衡量纯度，或者更准确地说，衡量节点不纯度的一种方式。</span><span class="ts">11:46</span></p>
+</main>
+<nav class="pager"><a href="P092.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P094.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1DLRbBTE6E 的字幕 OCR 重制版，共 69 个带时间戳的段落、62 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P092.html" title="上一讲">↑</a><a href="P094.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

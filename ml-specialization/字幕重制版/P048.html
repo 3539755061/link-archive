@@ -16,9 +16,9 @@ if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e
 <header class="top">
 <p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 高级学习算法</span><span class="sep">›</span><span>第 1 周</span></p>
 <h1>第 48 讲 更复杂的神经网络</h1>
-<p class="lead"><span>课程二 高级学习算法</span><span>第 1 周</span><span>8:24</span><span>分 P 48</span><span>52 段</span><span>5 图</span></p>
+<p class="lead"><span>课程二 高级学习算法</span><span>第 1 周</span><span>8:28</span><span>分 P 48</span><span>52 段</span><span>5 图</span></p>
 </header>
-<nav class="topnav"><a class="prev" href="P047.html">← 上一讲</a><span class="mid">第 48 / 72 讲</span><a class="next" href="P049.html">下一讲 →</a></nav>
+<nav class="topnav"><a class="prev" href="P047.html">← 上一讲</a><span class="mid">第 48 / 105 讲</span><a class="next" href="P049.html">下一讲 →</a></nav>
 <main>
 <p><span class="tx">在上一个视频中，你学习了神经网络层，以及它如何输入一个数字向量，并相应地输出另一个数字向量。</span><span class="ts">00:02</span></p>
 <p><span class="tx">在这个视频中，我们就用那样的层来构建一个更复杂的神经网络。</span><span class="ts">00:13</span></p>
@@ -59,7 +59,7 @@ if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e
 <p><span class="tx">对于任意层 L 和任意单元 J，该等式更一般的形式如下。</span><span class="ts">05:28</span></p>
 <p><span class="tx">A，即第 L 层第 J 单元的激活输出，比如 A 三二，将是对这一项应用 S 型函数的结果，这一项是第 L 层，比如第三层，第 J 单元对应的权重向量。</span><span class="ts">05:36</span></p>
 <p><span class="tx">所以上面的例子再次对应下标二。</span><span class="ts">05:54</span></p>
-<p><span class="tx">因此，它与上一层的激活值进行点积，注意这里不是 L，是 L 减一，就像上面的二一样，因为你是和前一层的输出做点积。N。</span><span class="ts">05:58</span></p>
+<p><span class="tx">因此，它与上一层的激活值进行点积，注意这里不是 L，是 L 减一，就像上面的二一样，因为你是和前一层的输出做点积。</span><span class="ts">05:58</span></p>
 <p><span class="tx">然后加上该层该单元 j 的参数 b。</span><span class="ts">06:09</span></p>
 <p><span class="tx">这就得到了第 L 层第 J 单元的激活值，其中上标方括号 L 表示第 L 层，下标 J 表示第 J 单元。</span><span class="ts">06:19</span></p>
 <p><span class="tx">在构建神经网络时，第 J 单元指的就是第 J 个神经元。</span><span class="ts">06:32</span></p>
@@ -71,7 +71,7 @@ if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e
 <p><span class="tx">不过总之，激活函数就是指那个输出这些激活值的函数。</span><span class="ts">07:16</span></p>
 <p><span class="tx">还有最后一项标记法的说明。</span><span class="ts">07:23</span></p>
 <p><span class="tx">为了让所有标记保持一致，我还要给输入向量 x 起另一个名字，那就是 A 零。</span><span class="ts">07:26</span></p>
-<p><span class="tx">这样，这个相同的等式也适用于第一层，当 L 等于一时，第一层的激活值，也就是 A 一，将是 S 型函数乘以权重与 A 零的点积，n。</span><span class="ts">07:37</span></p>
+<p><span class="tx">这样，这个相同的等式也适用于第一层，当 L 等于一时，第一层的激活值，也就是 A 一，将是 S 型函数乘以权重与 A 零的点积。</span><span class="ts">07:37</span></p>
 <p><span class="tx">而这不过就是输入特征向量 x。</span><span class="ts">07:52</span></p>
 <p><span class="tx">有了这套标记法，你现在知道如何计算神经网络中任意层的激活值了，它们是参数和前一层激活值的函数。</span><span class="ts">07:56</span></p>
 <p><span class="tx">所以你现在知道，给定前一层的激活值，如何计算任意层的激活值了。</span><span class="ts">08:08</span></p>

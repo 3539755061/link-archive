@@ -16,9 +16,9 @@ if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e
 <header class="top">
 <p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 高级学习算法</span><span class="sep">›</span><span>第 1 周</span></p>
 <h1>第 45 讲 需求预测</h1>
-<p class="lead"><span>课程二 高级学习算法</span><span>第 1 周</span><span>17:14</span><span>分 P 45</span><span>107 段</span><span>17 图</span></p>
+<p class="lead"><span>课程二 高级学习算法</span><span>第 1 周</span><span>17:20</span><span>分 P 45</span><span>107 段</span><span>17 图</span></p>
 </header>
-<nav class="topnav"><a class="prev" href="P044.html">← 上一讲</a><span class="mid">第 45 / 72 讲</span><a class="next" href="P046.html">下一讲 →</a></nav>
+<nav class="topnav"><a class="prev" href="P044.html">← 上一讲</a><span class="mid">第 45 / 105 讲</span><a class="next" href="P046.html">下一讲 →</a></nav>
 <main>
 <p><span class="tx">为了说明神经网络如何工作，我们从一个例子开始讲起。</span><span class="ts">00:02</span></p>
 <p><span class="tx">我们将用一个需求预测的例子，你关注一款产品并试图预测：这款产品会不会成为畅销品？</span><span class="ts">00:07</span></p>
@@ -28,11 +28,11 @@ if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e
 <p><span class="tx">如今，零售商就使用这类应用来更好地规划库存水平和营销活动。</span><span class="ts">00:36</span></p>
 <p><span class="tx">如果你知道什么可能成为畅销品，你就会提前规划，比如，提前多采购一些库存。</span><span class="ts">00:45</span></p>
 <p><span class="tx">那么，在这个例子中，输入特征 x 是 T 恤的价格，这也是输入给学习算法的数据。</span><span class="ts">00:52</span></p>
-<p><span class="tx">如果你应用逻辑回归，对数据拟合一个 S 型函数，可能看起来像那样，那么你的预测输出可能像这样：一除以一加 e 的负 wx 加 b 次方。r。</span><span class="ts">01:02</span></p>
+<p><span class="tx">如果你应用逻辑回归，对数据拟合一个 S 型函数，可能看起来像那样，那么你的预测输出可能像这样：一除以一加 e 的负 wx 加 b 次方。</span><span class="ts">01:02</span></p>
 <p><span class="tx">之前，我们曾将其写作 f(x)，作为学习算法的输出。</span><span class="ts">01:16</span></p>
 <p><span class="tx">为了接下来构建神经网络，我要稍微改一下术语，用字母 A 来表示这个逻辑回归算法的输出。</span><span class="ts">01:23</span></p>
 <p><span class="tx">术语 A 代表激活，实际上这是一个来自神经科学的术语，指的是一个神经元向其下游的其他神经元发送高输出或电脉冲的程度。</span><span class="ts">01:34</span></p>
-<p><span class="tx">事实证明，这个逻辑回归单元，或者说这个小小的逻辑回归算法，可以被看作是对大脑中单个神经元的一个高度简化的模型。N。</span><span class="ts">01:48</span></p>
+<p><span class="tx">事实证明，这个逻辑回归单元，或者说这个小小的逻辑回归算法，可以被看作是对大脑中单个神经元的一个高度简化的模型。</span><span class="ts">01:48</span></p>
 <p><span class="tx">在这个模型中，神经元所做的是接收它的输入一一价格 x，然后计算上面的这个公式，并输出通过这个公式算出的数字 a，它输出的是这款 T 恤成为畅销品的概率。</span><span class="ts">02:00</span></p>
 <figure class="shot"><img src="img/P045/kf002.jpg" alt="画面 02:01" loading="lazy"><figcaption>画面 02:01</figcaption></figure>
 <figure class="shot"><img src="img/P045/kf003.jpg" alt="画面 02:18" loading="lazy"><figcaption>画面 02:18</figcaption></figure>

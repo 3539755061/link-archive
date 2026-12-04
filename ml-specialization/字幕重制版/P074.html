@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 74 讲 大型神经网络示例（选修） · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 高级学习算法</span><span class="sep">›</span><span>第 2 周</span></p>
+<h1>第 74 讲 大型神经网络示例（选修）</h1>
+<p class="lead"><span>课程二 高级学习算法</span><span>第 2 周</span><span>10:20</span><span>分 P 74</span><span>64 段</span><span>7 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P073.html">← 上一讲</a><span class="mid">第 74 / 105 讲</span><a class="next" href="P075.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">这里是我们将使用的网络，它有一个单隐藏层，其中含有一个输出 A 一的隐藏单元，该输出会输入到输出层，产生最终预测 A 二。</span><span class="ts">00:12</span></p>
+<figure class="shot"><img src="img/P074/kf001.jpg" alt="画面 00:13" loading="lazy"><figcaption>画面 00:13</figcaption></figure>
+<p><span class="tx">为了让数学更易处理，我将继续只用一个训练样本，其输入 x 等于一，y 等于五，而这些将是网络的参数。</span><span class="ts">00:26</span></p>
+<p><span class="tx">自始至终，我们都将使用 ReLU 激活函数，因此 g(z)等于零和 z 中的最大值。</span><span class="ts">00:39</span></p>
+<p><span class="tx">那么，像往常一样，神经网络中的前向传播看起来是这样的。</span><span class="ts">00:48</span></p>
+<p><span class="tx">A 一 等于 g(w 一 乘以 x 加上 b 一)。</span><span class="ts">00:53</span></p>
+<p><span class="tx">结果 w 一 x 加 b 会是正数。</span><span class="ts">00:59</span></p>
+<p><span class="tx">所以我们处于这个激活函数中 max(零, z) 等于 z 的部分。</span><span class="ts">01:06</span></p>
+<p><span class="tx">所以它就等于这个，也就是二乘一。</span><span class="ts">01:12</span></p>
+<p><span class="tx">那是 w 一 为二乘 x 为一加零。</span><span class="ts">01:17</span></p>
+<p><span class="tx">然后类似地，A 二 等于这个，g(w 二 乘以 A 一 加 b 二)，即 w 二 乘 A 一 加 b。</span><span class="ts">01:24</span></p>
+<p><span class="tx">同样，因为我们处于 ReLU 激活函数的正数部分，即三乘二加一，等于七。</span><span class="ts">01:36</span></p>
+<p><span class="tx">最后，我们将使用平方误差代价函数，所以 j(w, b) 是二分之一乘以 A 二 减 y 的平方，即二分之一 七减五 的平方，也就是二分之一 二的平方，结果正好等于二。</span><span class="ts">01:45</span></p>
+<p><span class="tx">因此，让我们把刚做的计算以计算图的形式写下来。</span><span class="ts">02:02</span></p>
+<p><span class="tx">为了逐步进行计算，我们首先需要做的是取 W 一并将其乘以 x。</span><span class="ts">02:09</span></p>
+<p><span class="tx">所以我们会有 W 一，它输入到一个计算节点以计算 W 一乘以 x。</span><span class="ts">02:17</span></p>
+<p><span class="tx">我将把这个临时变量称为 t。</span><span class="ts">02:24</span></p>
+<p><span class="tx">接下来，我们计算 z 一，也就是这里的这个项，即 t 一 加 b 一，所以我们这里也有这个输入 b 一。</span><span class="ts">02:28</span></p>
+<p><span class="tx">最后，A 一 等于 g(z 一)。</span><span class="ts">02:39</span></p>
+<p><span class="tx">所以我们再次得到这里的这个值，二。</span><span class="ts">02:46</span></p>
+<p><span class="tx">然后接下来，我们必须计算 t 二，即 w 二乘以 A 一。</span><span class="ts">02:50</span></p>
+<p><span class="tx">所以用 w 二，我们得到这个值，六。</span><span class="ts">02:57</span></p>
+<p><span class="tx">然后是 z 二，这个量，我们加上 b，得到七。</span><span class="ts">03:02</span></p>
+<p><span class="tx">最后，应用激活函数 g，我们仍然得到七。</span><span class="ts">03:10</span></p>
+<p><span class="tx">最后，j 是二分之一 A 二 减 y 的平方，得到二，这就是这里的代价函数。</span><span class="ts">03:14</span></p>
+<p><span class="tx">所以这就是你如何将一个更大神经网络的逐步计算写成计算图。</span><span class="ts">03:24</span></p>
+<p><span class="tx">你已经在上一视频中看到了执行反向传播的机制。</span><span class="ts">03:32</span></p>
+<p><span class="tx">我不会在这里逐步演算，但如果你要执行反向传播，你做的第一件事是问，代价函数关于 A 二的导数是多少？</span><span class="ts">03:37</span></p>
+<p><span class="tx">结果是，如果你算一下，它等于二。</span><span class="ts">03:50</span></p>
+<p><span class="tx">下一步会是问，代价 j 关于 z 二的导数是多少？</span><span class="ts">03:56</span></p>
+<p><span class="tx">利用我们之前算出的这个导数，你可以算出它等于二。</span><span class="ts">04:03</span></p>
+<p><span class="tx">因为如果 z 增加 epsilon，你可以证明，在当前所有参数设定下，A 二 会增加 epsilon，因此 j 会增加二乘以 epsilon。</span><span class="ts">04:10</span></p>
+<p><span class="tx">所以这个导数等于二。</span><span class="ts">04:24</span></p>
+<p><span class="tx">然后我们可以发现，关于 b 二的导数也等于二。</span><span class="ts">04:29</span></p>
+<p><span class="tx">关于 b 二的导数等于一。</span><span class="ts">04:35</span></p>
+<p><span class="tx">如此等等，直到最终你计算出 j 关于所有参数 w 一、b 一、w 二和 b 二的导数。</span><span class="ts">04:39</span></p>
+<p><span class="tx">再说一次，我没有把反向传播每一步的机械步骤都走一遍，但它基本上就是你在上一视频中看到的。</span><span class="ts">04:53</span></p>
+<p><span class="tx">让我再来验证这些例子中的一个。</span><span class="ts">05:03</span></p>
+<figure class="shot"><img src="img/P074/kf002.jpg" alt="画面 05:04" loading="lazy"><figcaption>画面 05:04</figcaption></figure>
+<p><span class="tx">我们在这里看到 j 关于 w 一的导数等于六。</span><span class="ts">05:07</span></p>
+<p><span class="tx">这预测的是，如果 W 一增加 epsilon，j 应该大约增加六乘以 epsilon。</span><span class="ts">05:13</span></p>
+<p><span class="tx">让我们逐步演算一下，看其是否真实。</span><span class="ts">05:24</span></p>
+<figure class="shot"><img src="img/P074/kf003.jpg" alt="画面 05:28" loading="lazy"><figcaption>画面 05:28</figcaption></figure>
+<p><span class="tx">所以如果 w，其值为二，变成二点零零一，增加 epsilon，那么 A 一变为，我们来看看，不再是二，这也成了二点零零一。</span><span class="ts">05:32</span></p>
+<p><span class="tx">所以 A 一不再是二，现在是二点零零一。</span><span class="ts">05:47</span></p>
+<p><span class="tx">所以三乘以二点零零一加一，这给了我们七点零零三。</span><span class="ts">05:52</span></p>
+<p><span class="tx">而如果 A 二是七点零零三，那么这就变成七点零零三减五的平方。</span><span class="ts">05:59</span></p>
+<p><span class="tx">所以这就变成了二点零零三的平方除以二，结果等于二点零零六零零五。</span><span class="ts">06:08</span></p>
+<p><span class="tx">多余的数字，你从这个小小的计算中看到，如果 w 一 增加零点零零一，j(w) 已从二大约增加到了二点零零六。</span><span class="ts">06:21</span></p>
+<p><span class="tx">因此关于 w 一的导数确实等于六。</span><span class="ts">06:36</span></p>
+<p><span class="tx">所以反向传播程序为你提供了一种非常高效的方法来计算所有这些导数，然后你可以将其输入梯度下降算法或 ADAM 优化算法，以训练神经网络的参数。</span><span class="ts">06:44</span></p>
+<figure class="shot"><img src="img/P074/kf004.jpg" alt="画面 06:45" loading="lazy"><figcaption>画面 06:45</figcaption></figure>
+<p><span class="tx">再说一次，我们使用反向传播的原因是，它是一种非常高效的方式，可以同时计算出 j 关于 W 一、关于 b 一、j 关于 w 二和 j 关于 b 二的所有导数。</span><span class="ts">06:58</span></p>
+<figure class="shot"><img src="img/P074/kf005.jpg" alt="画面 06:59" loading="lazy"><figcaption>画面 06:59</figcaption></figure>
+<p><span class="tx">我刚才确实演示了我们可以将 W 一稍微增加一点点，然后看 j 变化多少，但那是一个从左到右的算法。</span><span class="ts">07:14</span></p>
+<p><span class="tx">而如果我们不得不对每个参数，一次一个参数地执行这个过程，如果我们不得不将 W 增加零点零零一来看看 j 如何变化，将 B 一稍微增加一点看看 j 如何变化，并将每个参数一次一个地稍微增加一点看看 j 如何变化，那么这将变成一个非常低效的计算。</span><span class="ts">07:25</span></p>
+<figure class="shot"><img src="img/P074/kf006.jpg" alt="画面 07:32" loading="lazy"><figcaption>画面 07:32</figcaption></figure>
+<p><span class="tx">如果你的计算图中有 n 个节点，p 个参数，这个过程最终将花费 n 乘以 p 步，这是非常低效的，而我们是用 n 加 p 步而不是 n 乘以 p 步获得了所有这四个导数。</span><span class="ts">07:48</span></p>
+<p><span class="tx">这在节点数和参数数量可能非常大的实际神经网络中，会有天壤之别。</span><span class="ts">08:05</span></p>
+<figure class="shot"><img src="img/P074/kf007.jpg" alt="画面 08:06" loading="lazy"><figcaption>画面 08:06</figcaption></figure>
+<p><span class="tx">那么这就是本周视频的结尾了。</span><span class="ts">08:13</span></p>
+<p><span class="tx">其后到底发生了什么，以及它是如何利用计算图为你高效计算导数的。</span><span class="ts">08:28</span></p>
+<p><span class="tx">而在现代编程框架中，你可以指定前向传播，并让它为你处理反向传播。</span><span class="ts">08:51</span></p>
+<p><span class="tx">多亏了计算图和这些自动执行导数计算的技术，它有时被称为自动微分，或 autodiff。</span><span class="ts">09:14</span></p>
+<p><span class="tx">研究人员手动使用微积分来求导数的这个过程，现在已不太需要做了。</span><span class="ts">09:25</span></p>
+<p><span class="tx">至少由于自动微分，我自己已经很多年不用这样做了。</span><span class="ts">09:32</span></p>
+<p><span class="tx">所以在很多年前，要想使用神经网络，你需要掌握的微积分知识门槛曾经更高。</span><span class="ts">09:38</span></p>
+<p><span class="tx">所以也许随着神经网络的成熟，让这些算法运行起来所需的微积分知识量实际上已经下降了。</span><span class="ts">09:58</span></p>
+<p><span class="tx">这对很多人来说一直很鼓舞人心。</span><span class="ts">10:05</span></p>
+<p><span class="tx">那么这就是本周的所有视频了。</span><span class="ts">10:10</span></p>
+<p><span class="tx">我希望你喜欢这些实验，我也期待着下周见到你。</span><span class="ts">10:14</span></p>
+</main>
+<nav class="pager"><a href="P073.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P075.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1DLRbBTE6E 的字幕 OCR 重制版，共 64 个带时间戳的段落、7 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P073.html" title="上一讲">↑</a><a href="P075.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

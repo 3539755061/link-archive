@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 82 讲 再谈如何决定下一步尝试 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 高级学习算法</span><span class="sep">›</span><span>第 3 周</span></p>
+<h1>第 82 讲 再谈如何决定下一步尝试</h1>
+<p class="lead"><span>课程二 高级学习算法</span><span>第 3 周</span><span>9:38</span><span>分 P 82</span><span>65 段</span><span>2 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P081.html">← 上一讲</a><span class="mid">第 82 / 105 讲</span><a class="next" href="P083.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">你已经看到，通过观察 J 下标训练和 J 下标 CV，也就是训练误差和交叉验证误差，或者甚至绘制一条学习曲线，你可以尝试了解你的学习算法是具有高偏差还是高方差。</span><span class="ts">00:03</span></p>
+<p><span class="tx">这是我在训练学习算法时例行执行的一个步骤。</span><span class="ts">00:20</span></p>
+<p><span class="tx">我通常会查看训练误差和交叉验证误差，以尝试判断我的算法是具有高偏差还是高方差。</span><span class="ts">00:24</span></p>
+<p><span class="tx">事实证明，这将帮助你更好地决定下一步该尝试什么，以提高你的学习算法的性能。</span><span class="ts">00:34</span></p>
+<p><span class="tx">这其实是你之前见过的例子。</span><span class="ts">00:45</span></p>
+<figure class="shot"><img src="img/P082/kf001.jpg" alt="画面 00:46" loading="lazy"><figcaption>画面 00:46</figcaption></figure>
+<p><span class="tx">如果你在预测房价时实现了正则化线性回归，但你的算法在其预测中产生了不可接受的大误差，你接下来尝试什么？</span><span class="ts">00:49</span></p>
+<p><span class="tx">而这些就是我们之前浏览这张幻灯片时想到的六个想法。</span><span class="ts">01:00</span></p>
+<figure class="shot"><img src="img/P082/kf002.jpg" alt="画面 01:02" loading="lazy"><figcaption>画面 01:02</figcaption></figure>
+<p><span class="tx">获取更多训练样本，尝试更小的特征集，增加特征，等等。</span><span class="ts">01:07</span></p>
+<p><span class="tx">事实证明，这六个选项中的每一个，要么有助于解决高方差问题，要么有助于解决高偏差问题。</span><span class="ts">01:14</span></p>
+<p><span class="tx">具体而言，如果你的学习算法具有高偏差，那么这些技巧中的三种将有用。</span><span class="ts">01:23</span></p>
+<p><span class="tx">让我们看看能否分清哪一个对应哪一种情况。</span><span class="ts">01:38</span></p>
+<p><span class="tx">首先，第一个是获取更多训练样本。</span><span class="ts">01:43</span></p>
+<p><span class="tx">我们在上一个视频中看到，如果你的算法具有高偏差，那么如果我们唯一做的就是获取更多训练数据，这本身可能并不会有太大帮助。</span><span class="ts">01:47</span></p>
+<p><span class="tx">但相比之下，如果你的算法具有高方差，也就是说它对一个非常小的训练集过拟合了，那么获取更多训练样本将大有帮助。</span><span class="ts">01:59</span></p>
+<p><span class="tx">所以，这第一个选项，获取更多训练样本，有助于解决高方差问题。</span><span class="ts">02:11</span></p>
+<p><span class="tx">你认为你能找出其余五个选项中哪些解决高偏差问题，哪些解决高方差问题吗？</span><span class="ts">02:20</span></p>
+<p><span class="tx">我将在本视频中很快逐一讲解其余的，但如果你想的话，请随时暂停视频，看看你自己能否想通这另外五件事。</span><span class="ts">02:27</span></p>
+<p><span class="tx">所以，请随便暂停视频。</span><span class="ts">02:39</span></p>
+<p><span class="tx">开玩笑的，那是我暂停了，不是你的视频暂停了。</span><span class="ts">02:43</span></p>
+<p><span class="tx">但说真的，如果你想，尽管暂停视频并思考一下，无论你想或不想。</span><span class="ts">02:48</span></p>
+<p><span class="tx">我们马上会和你一起过一遍。</span><span class="ts">02:55</span></p>
+<p><span class="tx">尝试更小的特征集怎么样？</span><span class="ts">02:59</span></p>
+<p><span class="tx">有时，如果你的学习算法有太多特征，这会给算法过多的灵活性去拟合非常复杂的模型。</span><span class="ts">03:03</span></p>
+<p><span class="tx">这有点像如果你有 x， x 平方， x 立方， x 四次方， x 五次方，等等。</span><span class="ts">03:13</span></p>
+<p><span class="tx">只要你消除其中几个，你的模型就不会那么复杂，那么它就不会有这么高的方差。</span><span class="ts">03:24</span></p>
+<p><span class="tx">因此，如果你怀疑你的算法有很多实际上与预测房价无关或没有帮助的特征，或者如果你怀疑你甚至有一些冗余的特征，那么消除或减少特征的数量，将有助于降低你的算法过拟合数据的灵活性。</span><span class="ts">03:33</span></p>
+<p><span class="tx">所以，这是一项有助于你解决高方差问题的策略。</span><span class="ts">03:55</span></p>
+<p><span class="tx">相反，获取额外的特征，那仅仅是增加额外的特征。</span><span class="ts">03:59</span></p>
+<p><span class="tx">这有点像走向更小特征集的相反面。</span><span class="ts">04:06</span></p>
+<p><span class="tx">这将有助于你解决高偏差问题。</span><span class="ts">04:10</span></p>
+<p><span class="tx">举一个具体的例子，如果你试图仅根据面积来预测房子的价格，但事实证明，房子的价格也非常依赖于卧室的数量、楼层的数量以及房子的年龄，那么除非你添加那些额外的特征，否则算法永远不会有好的表现。</span><span class="ts">04:14</span></p>
+<p><span class="tx">所以，这是一个高偏差问题，因为当只知道面积时，你无法在训练集上做得那么好。</span><span class="ts">04:35</span></p>
+<p><span class="tx">只有当你告诉算法有多少间卧室、多少层楼、房子的年龄时，它才终于有了足够的信息，甚至能在训练集上做得更好。</span><span class="ts">04:43</span></p>
+<p><span class="tx">因此，添加额外特征是解决高偏差问题的一种方法。</span><span class="ts">04:55</span></p>
+<p><span class="tx">添加多项式特征有点像添加额外的特征。</span><span class="ts">05:01</span></p>
+<p><span class="tx">所以，如果你的线性函数直线不能很好地拟合训练集，那么添加额外的多项式特征可以帮助你在训练集上做得更好。</span><span class="ts">05:06</span></p>
+<p><span class="tx">而帮助你在训练集上做得更好，是解决高偏差问题的一种方法。</span><span class="ts">05:15</span></p>
+<p><span class="tx">然后，减小 Lambda 意味着为那个正则化参数使用一个更小的值。</span><span class="ts">05:22</span></p>
+<p><span class="tx">这意味着我们将减少对这个项的注意，而更多地关注这个项，以试图在训练集上做得更好。</span><span class="ts">05:29</span></p>
+<p><span class="tx">并且，这再次有助于你解决高偏差问题。</span><span class="ts">05:38</span></p>
+<p><span class="tx">最后，增大 Lambda，嗯，这和前面那个正好相反，但那是在你对数据过拟合时应做的。</span><span class="ts">05:43</span></p>
+<p><span class="tx">因此，如果它对训练集过拟合了，即过于注重拟合训练集，却以牺牲对新样本的泛化能力为代价，那么增大 Lambda 将是有道理的。</span><span class="ts">05:53</span></p>
+<p><span class="tx">因此，增大 Lambda 将迫使算法拟合一个更平滑的函数，也许是一个更少摆动的函数，并用这个来解决高方差问题。</span><span class="ts">06:05</span></p>
+<p><span class="tx">所以我意识到这张幻灯片上有好多内容。</span><span class="ts">06:16</span></p>
+<p><span class="tx">但我希望你掌握的要点是：如果你发现你的算法具有高方差，那么解决它的两个主要方法是，要么获取更多训练数据，要么简化你的模型。</span><span class="ts">06:20</span></p>
+<p><span class="tx">而所谓的简化模型，我指的是要么获取一个更小的特征集，要么增大正则化参数 Lambda。</span><span class="ts">06:34</span></p>
+<p><span class="tx">这样你的算法就有较少的灵活性去拟合非常复杂、非常摆动的曲线。</span><span class="ts">06:43</span></p>
+<p><span class="tx">相反，如果你的算法具有高偏差，那么这意味着即使在训练集上它也表现不佳。</span><span class="ts">06:49</span></p>
+<p><span class="tx">如果是这种情况，主要的解决办法是让你的模型更强大，赋予它更多灵活性去拟合更复杂或更摆动的函数。</span><span class="ts">06:56</span></p>
+<p><span class="tx">所以，一些实现方式是给它额外的特征，或者添加这些多项式特征，或减小正则化参数 Lambda。</span><span class="ts">07:07</span></p>
+<p><span class="tx">顺便说一下，如果你正想知道是否应该通过减小训练集大小来解决高偏差问题，那实际上并没有帮助。</span><span class="ts">07:17</span></p>
+<p><span class="tx">如果你减小训练集大小，你会更好地拟合训练集，但这往往会恶化你的交叉验证误差和学习算法的性能。</span><span class="ts">07:27</span></p>
+<p><span class="tx">所以，不要仅仅为了试图解决高偏差问题而随意丢弃训练样本。</span><span class="ts">07:36</span></p>
+<p><span class="tx">我的一位斯坦福博士生，在从斯坦福毕业多年以后，曾对我说，当他在斯坦福学习时，他学习了偏差和方差，感觉自己理解了，他确实理解了。</span><span class="ts">07:42</span></p>
+<p><span class="tx">但随后，经过在几家不同公司多年的工作经验，他意识到偏差与方差是那种花短时间就能学会，却需要一辈子去掌握的概念。</span><span class="ts">07:56</span></p>
+<p><span class="tx">我认为偏差与方差，正是那些非常强大的思想之一。</span><span class="ts">08:11</span></p>
+<p><span class="tx">当我在训练学习算法时，我几乎总是试图弄清楚它是高偏差还是高方差。</span><span class="ts">08:17</span></p>
+<p><span class="tx">但是，你系统性地处理它的方式，我认为是你将通过反复练习不断精进的。</span><span class="ts">08:24</span></p>
+<p><span class="tx">但我认为，你会发现理解这些思想，将帮助你更有效地决定在开发学习算法时下一步该尝试什么。</span><span class="ts">08:34</span></p>
+<p><span class="tx">现在，我知道我们在这个视频中确实讲了很多东西。</span><span class="ts">08:45</span></p>
+<p><span class="tx">如果你觉得，天啊，这里有好多内容，没关系的，不用担心。</span><span class="ts">08:49</span></p>
+<p><span class="tx">本周晚些时候，在练习实验和练习测验中，我们也将有额外的机会来复习这些概念，以便你能获得更多关于思考不同学习算法的偏差和方差的练习。所以，如果当下感觉内容很多，没关系的。</span><span class="ts">08:54</span></p>
+<p><span class="tx">你会在本周晚些时候练习这些思想，并希望在那时加深对它们的理解。</span><span class="ts">09:14</span></p>
+<p><span class="tx">在继续之前，偏差和方差在思考如何训练神经网络时也非常有用。</span><span class="ts">09:21</span></p>
+<p><span class="tx">所以，在下一个视频中，让我们看看这些概念如何应用于神经网络训练。</span><span class="ts">09:29</span></p>
+</main>
+<nav class="pager"><a href="P081.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P083.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1DLRbBTE6E 的字幕 OCR 重制版，共 65 个带时间戳的段落、2 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P081.html" title="上一讲">↑</a><a href="P083.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 104 讲 何时使用决策树 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 高级学习算法</span><span class="sep">›</span><span>第 4 周</span></p>
+<h1>第 104 讲 何时使用决策树</h1>
+<p class="lead"><span>课程二 高级学习算法</span><span>第 4 周</span><span>6:43</span><span>分 P 104</span><span>42 段</span><span>10 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P103.html">← 上一讲</a><span class="mid">第 104 / 105 讲</span><a class="next" href="P105.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">决策树，包括树集成，以及神经网络，都是非常强大、非常有效的学习算法。你该在什么时候选择其中一种呢？</span><span class="ts">00:03</span></p>
+<p><span class="tx">我们来看看它们各自的优缺点。</span><span class="ts">00:13</span></p>
+<p><span class="tx">决策树和树集成，通常在表格数据，也称为结构化数据上表现良好。</span><span class="ts">00:16</span></p>
+<figure class="shot"><img src="img/P104/kf001.jpg" alt="画面 00:18" loading="lazy"><figcaption>画面 00:18</figcaption></figure>
+<p><span class="tx">这意味着，如果你的数据集看起来像一个巨大的电子表格，那么决策树值得你考虑。</span><span class="ts">00:23</span></p>
+<p><span class="tx">举个例子，在房价预测应用中，我们有一个数据集，其特征包括房屋面积、卧室数量、楼层数和房龄。</span><span class="ts">00:31</span></p>
+<p><span class="tx">这类数据存储在电子表格中，特征要么是类别型的，要么是连续值。</span><span class="ts">00:44</span></p>
+<p><span class="tx">无论是分类任务还是回归任务，我们要么预测一个离散类别，要么预测一个数字。</span><span class="ts">00:51</span></p>
+<p><span class="tx">所有这些问题，决策树都能做得很好。</span><span class="ts">00:59</span></p>
+<p><span class="tx">相比之下，我不推荐在非结构化数据上使用决策树和树集成。</span><span class="ts">01:05</span></p>
+<figure class="shot"><img src="img/P104/kf002.jpg" alt="画面 01:05" loading="lazy"><figcaption>画面 01:05</figcaption></figure>
+<p><span class="tx">非结构化数据就是如图像、视频、音频和文本这类，你不太可能用电子表格格式存储的数据。</span><span class="ts">01:12</span></p>
+<p><span class="tx">而神经网络，我们稍后就会看到，通常在非结构化数据任务中表现更好。</span><span class="ts">01:22</span></p>
+<p><span class="tx">决策树和树集成的一大优势是，它们训练起来可以非常快。</span><span class="ts">01:29</span></p>
+<p><span class="tx">你可能还记得前一周的这张图，我们讨论了机器学习开发的迭代循环。</span><span class="ts">01:36</span></p>
+<p><span class="tx">如果你的模型训练需要很多小时，那就会限制你通过这个循环来改进算法性能的速度。</span><span class="ts">01:45</span></p>
+<p><span class="tx">但因为决策树，包括树集成，通常训练得相当快，这让你能更快地走完这个循环，也许能更高效地提升学习算法的表现。</span><span class="ts">01:54</span></p>
+<p><span class="tx">最后一点，小型决策树可能是人类可解释的。</span><span class="ts">02:07</span></p>
+<figure class="shot"><img src="img/P104/kf003.jpg" alt="画面 02:09" loading="lazy"><figcaption>画面 02:09</figcaption></figure>
+<p><span class="tx">如果你只训练单棵决策树，而且这棵树只有，比如，几十个节点，你也许可以把它打印出来，确切地理解它是如何做决策的。</span><span class="ts">02:13</span></p>
+<p><span class="tx">我认为，决策树的可解释性有时有点被夸大了。</span><span class="ts">02:26</span></p>
+<p><span class="tx">因为当你构建一个包含一百棵树的集成时，如果每棵树都有数百个节点，那么审视这个集成来弄懂它在做什么，确实会变得困难，并且可能需要一些单独的可视化技术。</span><span class="ts">02:31</span></p>
+<p><span class="tx">但如果你有一棵小决策树，你确实能看着它，然后明白，哦，它是通过以特定方式查看特定特征，来判断某个东西是不是猫的。</span><span class="ts">02:47</span></p>
+<p><span class="tx">如果你决定使用决策树或树集成，对于我要做的大多数应用，我很可能会选 XGBoost。</span><span class="ts">03:01</span></p>
+<p><span class="tx">树集成的一个小缺点是，它比单棵决策树要昂贵一点。</span><span class="ts">03:11</span></p>
+<p><span class="tx">所以，如果你的计算预算非常非常有限，你也许会用单棵决策树。</span><span class="ts">03:18</span></p>
+<p><span class="tx">但除此情况之外，我几乎总是会用树集成，尤其是 XGBoost。</span><span class="ts">03:24</span></p>
+<p><span class="tx">与决策树和树集成相比，神经网络在各种类型的数据上都表现良好，包括表格或结构化数据，也包括非结构化数据，还包括同时包含结构化和非结构化成分的混合数据。</span><span class="ts">03:33</span></p>
+<figure class="shot"><img src="img/P104/kf004.jpg" alt="画面 03:34" loading="lazy"><figcaption>画面 03:34</figcaption></figure>
+<figure class="shot"><img src="img/P104/kf005.jpg" alt="画面 03:37" loading="lazy"><figcaption>画面 03:37</figcaption></figure>
+<p><span class="tx">虽然在表格这种结构化数据上，神经网络和决策树往往不相上下。</span><span class="ts">03:51</span></p>
+<figure class="shot"><img src="img/P104/kf006.jpg" alt="画面 03:53" loading="lazy"><figcaption>画面 03:53</figcaption></figure>
+<p><span class="tx">但在非结构化数据上，如图像、视频、音频和文本，神经网络才是真正首选的算法，而不是决策树或树集成。</span><span class="ts">03:58</span></p>
+<p><span class="tx">不过，缺点在于，神经网络可能比决策树慢。</span><span class="ts">04:10</span></p>
+<p><span class="tx">一个大型的神经网络，训练起来可能就要花很长时间。</span><span class="ts">04:16</span></p>
+<p><span class="tx">神经网络的其他优点包括，它适用于迁移学习。</span><span class="ts">04:21</span></p>
+<p><span class="tx">这点非常重要，因为对于许多你只有小型数据集的应用来说，能够使用迁移学习，在更大的数据集上进行预训练，是获得有竞争力表现的关键。</span><span class="ts">04:27</span></p>
+<figure class="shot"><img src="img/P104/kf007.jpg" alt="画面 04:28" loading="lazy"><figcaption>画面 04:28</figcaption></figure>
+<p><span class="tx">最后，如果你要构建一个由多个机器学习模型协同工作的系统，将多个神经网络串联起来一起训练，可能会比串联多个决策树更容易。</span><span class="ts">04:43</span></p>
+<figure class="shot"><img src="img/P104/kf008.jpg" alt="画面 04:44" loading="lazy"><figcaption>画面 04:44</figcaption></figure>
+<p><span class="tx">这背后的原因相当技术性，对这门课来说你不需要担心，但这涉及到一个事实：即使你把多个神经网络串联起来，你也可以用梯度下降法一起训练它们。</span><span class="ts">04:55</span></p>
+<figure class="shot"><img src="img/P104/kf009.jpg" alt="画面 04:57" loading="lazy"><figcaption>画面 04:57</figcaption></figure>
+<p><span class="tx">而对于决策树，你一次只能训练一棵决策树。</span><span class="ts">05:10</span></p>
+<figure class="shot"><img src="img/P104/kf010.jpg" alt="画面 05:11" loading="lazy"><figcaption>画面 05:11</figcaption></figure>
+<p><span class="tx">你已经学完了这门高级学习算法课程的所有视频。感谢你一路以来的坚持，祝贺你学完了高级学习算法课程的全部视频。</span><span class="ts">05:17</span></p>
+<p><span class="tx">你现在已经学会了如何构建和使用神经网络以及决策树，也听到了许多技巧和实用建议，关于如何让这些算法为你很好地工作。</span><span class="ts">05:28</span></p>
+<p><span class="tx">但即使你已经了解了这么多关于监督学习的知识，那也只是学习算法能做的事情中的一部分。</span><span class="ts">05:41</span></p>
+<p><span class="tx">监督学习需要带标签的数据集，你的训练集上要有标签 Y。</span><span class="ts">05:50</span></p>
+<p><span class="tx">还有另一类非常强大的算法，称为无监督学习算法，对于这类算法，你甚至不需要标签 y，算法就能找出非常有趣的模式，并对你拥有的数据进行处理。</span><span class="ts">05:56</span></p>
+<p><span class="tx">所以，我期待着在这个专项课程的第三门，也是最后一门课程中见到你，那门课将关于无监督学习。</span><span class="ts">06:11</span></p>
+<p><span class="tx">现在，在你完成这门课之前，我希望你也能在练习测验和练习实验中，享受实践决策树思想的过程。</span><span class="ts">06:21</span></p>
+<p><span class="tx">或者，对于你们当中可能是星球大战粉丝的人，请允许我说，愿森林与你同在。</span><span class="ts">06:34</span></p>
+</main>
+<nav class="pager"><a href="P103.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P105.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1DLRbBTE6E 的字幕 OCR 重制版，共 42 个带时间戳的段落、10 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P103.html" title="上一讲">↑</a><a href="P105.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

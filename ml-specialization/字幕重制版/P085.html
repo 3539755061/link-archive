@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 85 讲 错误分析 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 高级学习算法</span><span class="sep">›</span><span>第 3 周</span></p>
+<h1>第 85 讲 错误分析</h1>
+<p class="lead"><span>课程二 高级学习算法</span><span>第 3 周</span><span>8:53</span><span>分 P 85</span><span>51 段</span><span>13 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P084.html">← 上一讲</a><span class="mid">第 85 / 105 讲</span><a class="next" href="P086.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">就帮助你运行诊断程序，以选择下一步要尝试什么来提高学习算法性能的最重要方法而言，我会说偏差和方差可能是最重要的思想，而误差分析可能会在我列表上排第二。</span><span class="ts">00:03</span></p>
+<p><span class="tx">那么，我们来看看这是什么意思。</span><span class="ts">00:20</span></p>
+<p><span class="tx">具体来说，假设你有一个包含五百个交叉验证样本的集合，而你的算法错误分类了这五百个交叉验证样本中的一百个。</span><span class="ts">00:22</span></p>
+<figure class="shot"><img src="img/P085/kf001.jpg" alt="画面 00:24" loading="lazy"><figcaption>画面 00:24</figcaption></figure>
+<p><span class="tx">误差分析过程，指的就是手动浏览这一百个样本，并尝试深入了解算法在哪里出错了。</span><span class="ts">00:36</span></p>
+<p><span class="tx">具体来说，我通常做的是，找出一组算法从交叉验证集中错误分类的样本，并尝试将它们归入共同的类别、共同的属性或共同的特征。</span><span class="ts">00:48</span></p>
+<p><span class="tx">例如，如果你注意到相当多被错误分类的垃圾邮件是药品推销邮件，试图销售药品或药物，那么我就会仔细检查这些样本，并手动数一数有多少封被错误分类的邮件是药品垃圾邮件。</span><span class="ts">01:06</span></p>
+<p><span class="tx">假设有二十一封邮件是药品垃圾邮件。</span><span class="ts">01:25</span></p>
+<p><span class="tx">或者，如果你怀疑故意的拼写错误可能让你的垃圾邮件分类器出错，那么我也会仔细检查，并数一数这些被错误分类的样本中有多少存在故意的拼写错误。</span><span class="ts">01:29</span></p>
+<p><span class="tx">假设我发现一百个中有三个。</span><span class="ts">01:44</span></p>
+<p><span class="tx">或者，查看邮件路由信息，我发现七个有不寻常的邮件路由，十八个是试图窃取密码的邮件，即网络钓鱼邮件。</span><span class="ts">01:48</span></p>
+<p><span class="tx">垃圾邮件发送者有时也不在邮件正文中写垃圾信息，而是创建一张图片，然后把垃圾信息写在那张出现在邮件中的图片里。</span><span class="ts">02:01</span></p>
+<p><span class="tx">这让学习算法更难弄清楚究竟发生了什么。</span><span class="ts">02:15</span></p>
+<figure class="shot"><img src="img/P085/kf002.jpg" alt="画面 02:15" loading="lazy"><figcaption>画面 02:15</figcaption></figure>
+<p><span class="tx">因此，也许其中一些邮件是这类嵌入式图片垃圾邮件。</span><span class="ts">02:20</span></p>
+<p><span class="tx">如果你最终得到了这些计数，那么这就告诉你，药品垃圾邮件和试图窃取密码的邮件或网络钓鱼邮件似乎是巨大的问题，而故意拼写错误呢，它确实是个问题。</span><span class="ts">02:25</span></p>
+<p><span class="tx">特别是，这项分析告诉你的是，即使你去构建非常复杂的算法来发现故意拼写错误，它也只能解决你那一百个错误分类样本中的三个。</span><span class="ts">02:46</span></p>
+<p><span class="tx">所以其净影响似乎可能不会那么大。</span><span class="ts">03:01</span></p>
+<p><span class="tx">这是否意味着它不值得去做呢？</span><span class="ts">03:05</span></p>
+<p><span class="tx">但当你在确定优先处理事项时，你因此可能会决定不把这个事项的优先级排得那么高。</span><span class="ts">03:08</span></p>
+<p><span class="tx">顺便说一句，我讲这个故事是因为我曾确实花了大量时间构建算法来寻找垃圾邮件中的故意拼写错误，直到很后来才意识到其净影响其实相当小。</span><span class="ts">03:16</span></p>
+<p><span class="tx">所以，这是一个例子，我当时真希望自己在花费大量时间试图找出这些故意拼写错误之前，做了一次更仔细的误差分析。</span><span class="ts">03:31</span></p>
+<p><span class="tx">关于这个过程有几点说明。</span><span class="ts">03:42</span></p>
+<p><span class="tx">这些类别可以重叠，换句话说，它们不是互斥的。</span><span class="ts">03:45</span></p>
+<p><span class="tx">例如，可能存在一封药品垃圾邮件，它同时也有不寻常的路由，或者一封试图窃取密码的邮件既有故意拼写错误，又试图实施网络钓鱼攻击。</span><span class="ts">03:52</span></p>
+<p><span class="tx">所以，同一封邮件可以计入多个类别。</span><span class="ts">04:06</span></p>
+<p><span class="tx">在这个例子中，我曾说过算法错误分类了一百个样本，并手动查看所有这一百个样本。</span><span class="ts">04:10</span></p>
+<p><span class="tx">如果你有一个更大的交叉验证集，比如说你有五千个交叉验证样本，而如果算法错误分类了，比如，其中的一千个，那么，根据团队规模和你在这个项目上工作的时间多少，你可能没有时间手动查看算法错误分类的全部一千个样本。</span><span class="ts">04:19</span></p>
+<figure class="shot"><img src="img/P085/kf003.jpg" alt="画面 04:42" loading="lazy"><figcaption>画面 04:42</figcaption></figure>
+<p><span class="tx">在这种情况下，我通常会随机抽样一个子集，通常大约一百个，或者几百个样本，因为这个数量是你可以在合理时间内查看完毕的。</span><span class="ts">04:44</span></p>
+<p><span class="tx">并且希望，通过查看大约一百个样本，能给你足够的统计数据，了解最常见的错误类型是什么，从而知道在哪里集中精力可能最有成效。</span><span class="ts">04:56</span></p>
+<figure class="shot"><img src="img/P085/kf004.jpg" alt="画面 04:57" loading="lazy"><figcaption>画面 04:57</figcaption></figure>
+<p><span class="tx">那么，经过这次分析之后，如果你发现大量错误是药品垃圾邮件，那么这可能会给你带来一些接下来尝试新事物的想法或灵感。</span><span class="ts">05:09</span></p>
+<p><span class="tx">例如，你可能会决定收集更多数据，但不是收集所有类型的数据，而是仅仅试图找到更多药品垃圾邮件的数据，以便让学习算法能更好地识别这些药品垃圾邮件。</span><span class="ts">05:22</span></p>
+<figure class="shot"><img src="img/P085/kf005.jpg" alt="画面 05:24" loading="lazy"><figcaption>画面 05:24</figcaption></figure>
+<p><span class="tx">或者，你可能会决定构思一些新的特征，这些特征与垃圾邮件发送者试图销售的药物的特定名称或药品的特定名称等相关，以帮助你的学习算法更好地识别这类药品垃圾邮件。</span><span class="ts">05:39</span></p>
+<figure class="shot"><img src="img/P085/kf006.jpg" alt="画面 05:41" loading="lazy"><figcaption>画面 05:41</figcaption></figure>
+<p><span class="tx">此外，这也可能启发你对算法做出与检测网络钓鱼邮件相关的特定修改。</span><span class="ts">05:57</span></p>
+<figure class="shot"><img src="img/P085/kf007.jpg" alt="画面 05:57" loading="lazy"><figcaption>画面 05:57</figcaption></figure>
+<p><span class="tx">例如，你可能会检查邮件中的 URL，并编写特殊代码来构建额外的特征，看它是否链接到可疑的 URL。</span><span class="ts">06:04</span></p>
+<p><span class="tx">或者，你也可能决定专门获取更多网络钓鱼邮件的数据，以帮助你的学习算法更好地识别它们。</span><span class="ts">06:14</span></p>
+<p><span class="tx">所以，这项误差分析的要点在于，通过手动检查一组你的算法正在错误分类或错误标记的样本，这往往会为你接下来尝试什么可能有用创造灵感。</span><span class="ts">06:23</span></p>
+<figure class="shot"><img src="img/P085/kf008.jpg" alt="画面 06:25" loading="lazy"><figcaption>画面 06:25</figcaption></figure>
+<p><span class="tx">有时，它也能告诉你某些类型的错误足够罕见，以至于不值得你花那么多时间去尝试修复。</span><span class="ts">06:40</span></p>
+<p><span class="tx">那么，回到这个列表，偏差和方差分析应该能告诉你收集更多数据是否有帮助。</span><span class="ts">06:50</span></p>
+<figure class="shot"><img src="img/P085/kf009.jpg" alt="画面 06:50" loading="lazy"><figcaption>画面 06:50</figcaption></figure>
+<p><span class="tx">根据我们刚刚经历的例子中的误差分析，看起来更复杂的电子邮件特征可能会有所帮助，但帮助有限，而用于检测药品垃圾邮件或网络钓鱼邮件的更复杂特征则可能会大有帮助。</span><span class="ts">06:58</span></p>
+<figure class="shot"><img src="img/P085/kf010.jpg" alt="画面 07:00" loading="lazy"><figcaption>画面 07:00</figcaption></figure>
+<p><span class="tx">而检测拼写错误则几乎不会有那么多帮助。</span><span class="ts">07:15</span></p>
+<figure class="shot"><img src="img/P085/kf011.jpg" alt="画面 07:17" loading="lazy"><figcaption>画面 07:17</figcaption></figure>
+<p><span class="tx">因此，总的来说，我发现偏差与方差诊断，以及执行这种形式的误差分析，对于筛选或决定哪些模型更改更有希望接下来尝试，确实非常有帮助。</span><span class="ts">07:20</span></p>
+<figure class="shot"><img src="img/P085/kf012.jpg" alt="画面 07:20" loading="lazy"><figcaption>画面 07:20</figcaption></figure>
+<p><span class="tx">现在，误差分析的一个局限性是，它对于人类擅长的问题要容易执行得多。</span><span class="ts">07:34</span></p>
+<figure class="shot"><img src="img/P085/kf013.jpg" alt="画面 07:35" loading="lazy"><figcaption>画面 07:35</figcaption></figure>
+<p><span class="tx">你可以查看一封邮件，并说你觉得它是一封垃圾邮件，为什么算法会判断错误呢？</span><span class="ts">07:41</span></p>
+<p><span class="tx">对于那些甚至人类也不擅长的任务，误差分析可能会更困难一些。</span><span class="ts">07:48</span></p>
+<p><span class="tx">例如，如果你试图预测某人在网站上会点击什么广告，嗯，我无法预测某人会点击什么。</span><span class="ts">07:54</span></p>
+<p><span class="tx">所以，那里的误差分析实际上往往更困难。</span><span class="ts">08:03</span></p>
+<p><span class="tx">但是，当你将误差分析应用于你能应用的问题时，它对于将你的注意力集中在更有希望尝试的事情上，可能会有极大的帮助。</span><span class="ts">08:07</span></p>
+<p><span class="tx">而这反过来，可以轻易地节省你数月原本可能徒劳无功的工作。</span><span class="ts">08:18</span></p>
+<p><span class="tx">在下一个视频中，我想更深入地探讨添加数据的问题。</span><span class="ts">08:25</span></p>
+<p><span class="tx">当你训练一个学习算法时，有时你会认定它存在高方差，并想为其获取更多数据。</span><span class="ts">08:31</span></p>
+<p><span class="tx">而有一些技术可以让你添加数据的方式高效得多。</span><span class="ts">08:40</span></p>
+<p><span class="tx">那么，让我们来看看这些，希望你能因此掌握一些好方法，为你的学习应用获取更多数据。</span><span class="ts">08:44</span></p>
+</main>
+<nav class="pager"><a href="P084.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P086.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1DLRbBTE6E 的字幕 OCR 重制版，共 51 个带时间戳的段落、13 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P084.html" title="上一讲">↑</a><a href="P086.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

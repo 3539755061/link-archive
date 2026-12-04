@@ -10,7 +10,7 @@
 | 阅读版（推荐） | 16 条链接合成一页，固定行距 1.9、每行 ≤38 字 | [archive.html](https://3539755061.github.io/link-archive/archive.html) |
 | PDF 版 | 同一份内容，约 56 页，排版不跑版 | [archive.pdf](https://3539755061.github.io/link-archive/archive.pdf) |
 | 吴恩达《机器学习专项课程》音轨转写版 | 105 讲，按课程、周、讲编排，每段带时间戳 | [ml-specialization/lectures/index.html](https://3539755061.github.io/link-archive/ml-specialization/lectures/index.html) |
-| 吴恩达《机器学习专项课程》字幕重制版 | 72 讲，画面硬字幕 OCR + 关键帧截图 | [ml-specialization/字幕重制版/index.html](https://3539755061.github.io/link-archive/ml-specialization/%E5%AD%97%E5%B9%95%E9%87%8D%E5%88%B6%E7%89%88/index.html) |
+| 吴恩达《机器学习专项课程》字幕重制版 | 105 讲全，画面硬字幕 OCR + 关键帧截图 | [ml-specialization/字幕重制版/index.html](https://3539755061.github.io/link-archive/ml-specialization/%E5%AD%97%E5%B9%95%E9%87%8D%E5%88%B6%E7%89%88/index.html) |
 | 课程字幕合集 | 25 门课、2423 讲，中英双语字幕 | [course-subtitles/index.html](https://3539755061.github.io/link-archive/course-subtitles/index.html) |
 
 线上访问：<https://3539755061.github.io/link-archive/>
@@ -41,14 +41,14 @@
 
 分讲索引：[`ml-specialization/lectures/README.md`](<ml-specialization/lectures/README.md>)；整篇合订本：[`ml-specialization/full.md`](ml-specialization/full.md)。
 
-## 课程字幕重制版（画面硬字幕，72 讲）
+## 课程字幕重制版（画面硬字幕，105 讲全）
 
 [ml-specialization/字幕重制版/](https://3539755061.github.io/link-archive/ml-specialization/%E5%AD%97%E5%B9%95%E9%87%8D%E5%88%B6%E7%89%88/index.html) 是另一套稿件：取同一课程 B 站 1080P 画面的底部黄色硬字幕，逐帧 OCR 后按句合并，再配画面稳定段的关键帧截图。与上面的音轨转写版同名讲次内容不同，互不替代。
 
-- 72 讲、4174 个带时间戳的段落、1206 张关键帧，约 10.5 小时。
+- 105 讲、6407 个带时间戳的段落、1844 张关键帧，约 16.4 小时。
 - 五种阅读风格：纸感、夜间、讲义、终端、双栏，选择记在浏览器本地。
 - 每页顶部有翻页条与阅读进度，手机上吸顶常驻；时间戳排在正文右栏作旁注。
-- 目前只做到课程一与课程二的 72 个分 P，P73–P105 尚未处理。
+- 课程一、课程二与课程三（P105 访谈）均已出稿，逐讲画面核对后定稿。
 
 ## 课程字幕合集
 

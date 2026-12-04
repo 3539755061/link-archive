@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 79 讲 正则化与偏差、方差 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 高级学习算法</span><span class="sep">›</span><span>第 3 周</span></p>
+<h1>第 79 讲 正则化与偏差、方差</h1>
+<p class="lead"><span>课程二 高级学习算法</span><span>第 3 周</span><span>11:09</span><span>分 P 79</span><span>80 段</span><span>7 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P078.html">← 上一讲</a><span class="mid">第 79 / 105 讲</span><a class="next" href="P080.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">在上一视频中，你看到了多项式次数 d 的不同选择如何影响你的学习算法的偏差和方差，进而影响其整体性能。</span><span class="ts">00:03</span></p>
+<p><span class="tx">在本视频中，我们来看看正则化，特别是正则化参数 lambda 的选择，如何影响偏差和方差，以及因此影响算法的整体性能。</span><span class="ts">00:14</span></p>
+<p><span class="tx">事实证明，当你想要为你的算法选择一个好的正则化参数 lambda 值时，这将很有帮助。</span><span class="ts">00:26</span></p>
+<p><span class="tx">在这个例子中，我将使用一个四次多项式，但我们将使用正则化来拟合这个模型，其中 lambda 的值是正则化参数，它控制着你在保持参数较小与很好地拟合训练数据之间的权衡程度。</span><span class="ts">00:35</span></p>
+<figure class="shot"><img src="img/P079/kf001.jpg" alt="画面 00:36" loading="lazy"><figcaption>画面 00:36</figcaption></figure>
+<p><span class="tx">让我们从将 lambda 设为一个非常大值的例子开始。</span><span class="ts">00:58</span></p>
+<p><span class="tx">假设 lambda 等于一万。</span><span class="ts">01:04</span></p>
+<p><span class="tx">如果你这样做，你最终会拟合出一个看起来大致像这样的模型。</span><span class="ts">01:08</span></p>
+<p><span class="tx">因为如果 lambda 非常非常大，那么算法就会被高度激励去保持这些参数 w 非常小。</span><span class="ts">01:16</span></p>
+<p><span class="tx">所以你最终会得到 W 一、W 二，实际上所有这些参数都会非常接近零。</span><span class="ts">01:24</span></p>
+<p><span class="tx">因此，模型最终变为 f(x)近似等于 b，一个常数值，这就是为什么你最终得到像这样的模型。</span><span class="ts">01:31</span></p>
+<p><span class="tx">这个模型显然具有高偏差，并且它欠拟合训练数据，因为它甚至在训练集上都表现不好。</span><span class="ts">01:41</span></p>
+<p><span class="tx">而且 J 下标训练很大。</span><span class="ts">01:51</span></p>
+<p><span class="tx">让我们看看另一个极端。</span><span class="ts">01:54</span></p>
+<p><span class="tx">假设你将 lambda 设为一个非常小的值。</span><span class="ts">01:58</span></p>
+<p><span class="tx">对于很小的 lambda 值，实际上，让我们走到极端，设 lambda 等于零。</span><span class="ts">02:03</span></p>
+<p><span class="tx">选择这个 lambda 值，就没有正则化。</span><span class="ts">02:11</span></p>
+<p><span class="tx">所以我们只是在没有正则化的情况下拟合一个四次多项式。</span><span class="ts">02:14</span></p>
+<p><span class="tx">你最终会得到那条先前见过的、过拟合数据的曲线。</span><span class="ts">02:20</span></p>
+<p><span class="tx">我们之前看到的是，当你有这样一个模型时，J 下标训练很小，但 J 下标 CV 远大于 J 下标训练。</span><span class="ts">02:27</span></p>
+<p><span class="tx">或者说 J 下标 CV 很大。</span><span class="ts">02:36</span></p>
+<p><span class="tx">这表明它具有高方差，并且它过拟合了这些数据。</span><span class="ts">02:40</span></p>
+<p><span class="tx">而如果你取某个中间水平的 lambda 值，不太大到像一万，也不太小到像零，那么你有望得到一个像这样的模型，恰好合适，很好地拟合数据，且 J 下标训练小，J 下标 CV 也小。</span><span class="ts">02:45</span></p>
+<figure class="shot"><img src="img/P079/kf002.jpg" alt="画面 02:47" loading="lazy"><figcaption>画面 02:47</figcaption></figure>
+<p><span class="tx">因此，如果你试图决定一个正则化参数 lambda 的好取值是多少，交叉验证也为你提供了一种方法。</span><span class="ts">03:04</span></p>
+<figure class="shot"><img src="img/P079/kf003.jpg" alt="画面 03:04" loading="lazy"><figcaption>画面 03:04</figcaption></figure>
+<p><span class="tx">我们来看看可以怎么做。</span><span class="ts">03:16</span></p>
+<p><span class="tx">提醒一下，我们正在解决的问题是，如果你在拟合一个四次多项式，也就是模型是这个，并且你正在使用正则化，你如何能选择一个好的 lambda 值？</span><span class="ts">03:19</span></p>
+<p><span class="tx">这将是一个与你之前看到使用交叉验证选择多项式次数 d 类似的流程。</span><span class="ts">03:34</span></p>
+<figure class="shot"><img src="img/P079/kf004.jpg" alt="画面 03:34" loading="lazy"><figcaption>画面 03:34</figcaption></figure>
+<p><span class="tx">具体来说，假设我们尝试用 lambda 等于零来拟合一个模型。</span><span class="ts">03:42</span></p>
+<p><span class="tx">于是我们会用 lambda 等于零来最小化代价函数，并最终得到一些参数 w 一 b 一。</span><span class="ts">03:49</span></p>
+<p><span class="tx">然后你可以计算交叉验证误差，J 下标 CV(w 一，b 一)。</span><span class="ts">03:59</span></p>
+<p><span class="tx">现在让我们尝试一个不同的 lambda 值。</span><span class="ts">04:07</span></p>
+<p><span class="tx">假设你尝试 lambda 等于零点零一。</span><span class="ts">04:11</span></p>
+<p><span class="tx">然后，再次最小化代价函数，得到第二组参数，w 二、b 二。</span><span class="ts">04:15</span></p>
+<p><span class="tx">你也可以看看它在交叉验证集上表现如何，以此类推。</span><span class="ts">04:22</span></p>
+<p><span class="tx">让我们继续尝试其他的 lambda 值。</span><span class="ts">04:28</span></p>
+<p><span class="tx">在这个例子中，我将把它加倍到 lambda 等于零点零二。</span><span class="ts">04:32</span></p>
+<p><span class="tx">那会给你 J 下标 CV(w 三,b 三)，等等。</span><span class="ts">04:37</span></p>
+<p><span class="tx">然后再次加倍，再次加倍。</span><span class="ts">04:42</span></p>
+<p><span class="tx">在加倍若干次之后，你最终会得到 lambda 约等于十。</span><span class="ts">04:46</span></p>
+<p><span class="tx">那会给你参数 w 十二、b 十二 以及 J 下标 CV(w 十二,b 十二)。</span><span class="ts">04:52</span></p>
+<p><span class="tx">通过尝试大范围的 lambda 可能值，使用这些不同的正则化参数拟合参数，然后在交叉验证集上评估性能，你就可以尝试选出正则化参数的最佳值。</span><span class="ts">05:01</span></p>
+<figure class="shot"><img src="img/P079/kf005.jpg" alt="画面 05:02" loading="lazy"><figcaption>画面 05:02</figcaption></figure>
+<p><span class="tx">具体来说，如果在这个例子中，你发现 J 下标 CV(w 五,b 五)在所有不同交叉验证误差中具有最低的误差。</span><span class="ts">05:17</span></p>
+<figure class="shot"><img src="img/P079/kf006.jpg" alt="画面 05:17" loading="lazy"><figcaption>画面 05:17</figcaption></figure>
+<p><span class="tx">你接下来可能决定选择这个 lambda 值，并使用 w 五、b 五作为选定的参数。</span><span class="ts">05:29</span></p>
+<p><span class="tx">最后，如果你想报告泛化误差的估计值，你就会报告测试集误差，J 下标测试(w 五，b 五)。</span><span class="ts">05:39</span></p>
+<figure class="shot"><img src="img/P079/kf007.jpg" alt="画面 05:50" loading="lazy"><figcaption>画面 05:50</figcaption></figure>
+<p><span class="tx">为了进一步建立关于这个算法在做什么的直觉，我们来看看训练误差和交叉验证误差如何作为参数的函数而变化。</span><span class="ts">05:50</span></p>
+<p><span class="tx">在这幅图中，我再次改变了 x 轴。</span><span class="ts">06:02</span></p>
+<p><span class="tx">请注意，这里的 x 轴标记的是正则化参数 lambda 的值。</span><span class="ts">06:06</span></p>
+<p><span class="tx">如果我们看左边 lambda 等于零这个极端，那对应不使用任何正则化。</span><span class="ts">06:15</span></p>
+<p><span class="tx">所以那正是我们得到那条非常曲折的曲线的地方，如果 lambda 很小或者甚至为零。</span><span class="ts">06:25</span></p>
+<p><span class="tx">在那种情况下，我们有一个高方差模型。</span><span class="ts">06:33</span></p>
+<p><span class="tx">因此 J 下标训练会很小，而 J 下标 CV 会很大，因为它在训练数据上表现极好，但在交叉验证数据上表现差得多。</span><span class="ts">06:38</span></p>
+<p><span class="tx">在右边这个极端，有着非常大的 lambda 值，比如 lambda 等于一万，最终拟合出一个像那样的模型。</span><span class="ts">06:49</span></p>
+<p><span class="tx">所以这具有高偏差，它欠拟合数据，并且结果是 J 下标训练会很高，J 下标 CV 也会很高。</span><span class="ts">06:59</span></p>
+<p><span class="tx">事实上，如果你观察 J 下标训练如何作为 lambda 的函数而变化，你会发现 J 下标训练会像这样。</span><span class="ts">07:10</span></p>
+<p><span class="tx">因为在优化代价函数中，lambda 越大，算法就越试图保持 w 的平方小。</span><span class="ts">07:20</span></p>
+<p><span class="tx">也就是说，赋予这个正则化项的权重越大。</span><span class="ts">07:28</span></p>
+<p><span class="tx">因此，它对在训练集上真正表现良好的关注就越少。</span><span class="ts">07:32</span></p>
+<p><span class="tx">请记住，左边这项是 J 下标训练。</span><span class="ts">07:37</span></p>
+<p><span class="tx">所以它越试图保持参数小，它在最小化训练误差上就做得越差。</span><span class="ts">07:41</span></p>
+<p><span class="tx">这就是为什么随着 lambda 增加，训练误差 J 下标训练会倾向于像这样增加。</span><span class="ts">07:48</span></p>
+<p><span class="tx">现在，交叉验证误差如何呢？</span><span class="ts">07:56</span></p>
+<p><span class="tx">结果是交叉验证误差会看起来像这样。</span><span class="ts">07:58</span></p>
+<p><span class="tx">因为我们已经看到，如果 lambda 太小或太大，它在交叉验证集上都表现不佳。</span><span class="ts">08:03</span></p>
+<p><span class="tx">它或者在左边这里过拟合，或者在右边这里欠拟合。</span><span class="ts">08:10</span></p>
+<p><span class="tx">而将会是某个中间的 lambda 值使得算法表现最佳。</span><span class="ts">08:17</span></p>
+<p><span class="tx">交叉验证所做的就是尝试许多不同的 lambda 值。</span><span class="ts">08:23</span></p>
+<p><span class="tx">这就是我们在上一张幻灯片上看到的。尝试 lambda 等于零，lambda 等于零点零一，lambda 等于零点零二。</span><span class="ts">08:30</span></p>
+<p><span class="tx">尝试许多不同的 lambda 值，并在这些不同的点上评估交叉验证误差。</span><span class="ts">08:40</span></p>
+<p><span class="tx">然后有望选出一个具有低交叉验证误差的值。</span><span class="ts">08:48</span></p>
+<p><span class="tx">这有望对应你应用的一个好模型。</span><span class="ts">08:54</span></p>
+<p><span class="tx">如果你将这个图与我们在上一视频中的那个图进行比较，那个图的横轴是多项式次数，这两个图看起来，不是从数学上也不是任何形式上，但它们看起来有点像彼此的镜像。</span><span class="ts">08:59</span></p>
+<p><span class="tx">这是因为当你拟合多项式次数时，曲线的左边部分对应于欠拟合和高偏差，而右边部分对应于过拟合和高方差，而在这个图中，高方差在左边，高偏差在右边。</span><span class="ts">09:18</span></p>
+<p><span class="tx">但这就是为什么这两幅图有点像彼此的镜像。</span><span class="ts">09:37</span></p>
+<p><span class="tx">但在这两种情况下，交叉验证，通过评估不同的值，都能帮助你选择一个好的 d 值或一个好的 lambda 值。</span><span class="ts">09:42</span></p>
+<p><span class="tx">那么这就是正则化参数 lambda 的选择如何影响算法的偏差和方差以及整体性能。</span><span class="ts">09:52</span></p>
+<p><span class="tx">你也看到了如何使用交叉验证来为正则化参数 lambda 做出好的选择。</span><span class="ts">10:01</span></p>
+<p><span class="tx">现在，到目前为止，我们已经讨论了拥有高训练集误差，即高 J 下标训练，如何指示高偏差，以及拥有高交叉验证误差 J 下标 CV，特别是如果它远高于 J 下标训练，如何指示方差问题。</span><span class="ts">10:09</span></p>
+<p><span class="tx">但这些词“高”或“远高于”到底是什么意思？</span><span class="ts">10:28</span></p>
+<p><span class="tx">让我们在下一视频中看看这个问题，届时我们将看看你可以如何观察数字 J 下标训练和 J 下标 CV，并判断它们是高还是低。</span><span class="ts">10:34</span></p>
+<p><span class="tx">事实证明，对这些思想的一个进一步改进，即为你的学习算法建立一个基线性能水平，将使你更容易观察这些数字，J 下标训练、J 下标 CV，并判断它们是高还是低。</span><span class="ts">10:46</span></p>
+<p><span class="tx">让我们在下一视频中看看这一切意味着什么。</span><span class="ts">11:04</span></p>
+</main>
+<nav class="pager"><a href="P078.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P080.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1DLRbBTE6E 的字幕 OCR 重制版，共 80 个带时间戳的段落、7 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P078.html" title="上一讲">↑</a><a href="P080.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>
