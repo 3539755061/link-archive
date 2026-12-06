@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 8 讲 2.1 二元分类 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程一 神经网络和深度学习</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 8 讲 2.1 二元分类</h1>
+<p class="lead"><span>课程一 神经网络和深度学习</span><span>第二周</span><span>8:24</span><span>分 P 8</span><span>112 段</span><span>45 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P007.html">← 上一讲</a><span class="mid">第 8 / 184 讲</span><a class="next" href="P009.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">欢迎回来。</span><span class="ts">00:01</span></p>
+<p><span class="tx">本周我们将会重温神经网络编程的基础知识。</span><span class="ts">00:03</span></p>
+<p><span class="tx">我们发现当你执行神经网络的时候。</span><span class="ts">00:09</span></p>
+<p><span class="tx">一些技巧是非常重要的。</span><span class="ts">00:12</span></p>
+<p><span class="tx">比如如果你有一个含有 m 个训练样本的训练集。</span><span class="ts">00:17</span></p>
+<p><span class="tx">你可能习惯于用一个 for 循环。</span><span class="ts">00:22</span></p>
+<p><span class="tx">来处理这 m 个训练样本。</span><span class="ts">00:26</span></p>
+<p><span class="tx">但当你执行神经网络的时候。</span><span class="ts">00:29</span></p>
+<p><span class="tx">你一般想训练整个训练集。</span><span class="ts">00:32</span></p>
+<p><span class="tx">但不显式使用 for 循环来遍历整个训练集。</span><span class="ts">00:35</span></p>
+<p><span class="tx">那么，你将在本周的资料中看到如何实现这一点。</span><span class="ts">00:40</span></p>
+<p><span class="tx">另外，当你在你的网络中组织计算的时候。</span><span class="ts">00:43</span></p>
+<p><span class="tx">经常使用所谓的前向传播。</span><span class="ts">00:48</span></p>
+<p><span class="tx">以及所谓的反向传播。</span><span class="ts">00:52</span></p>
+<p><span class="tx">所以在本周的资料中你还将了解到为什么在训练神经网络时。</span><span class="ts">00:57</span></p>
+<p><span class="tx">计算可以被正向转播组织为一次前向传播过程。</span><span class="ts">01:00</span></p>
+<p><span class="tx">以及一次反向传播过程。</span><span class="ts">01:05</span></p>
+<p><span class="tx">在本周的材料中我想使用逻辑回归算法作为例子。</span><span class="ts">01:10</span></p>
+<p><span class="tx">以使其更容易理解。</span><span class="ts">01:13</span></p>
+<p><span class="tx">即使你之前已经了解过逻辑回归算法我想在这周的材料中。</span><span class="ts">01:17</span></p>
+<p><span class="tx">你仍然会收获一些新的有趣的想法。</span><span class="ts">01:20</span></p>
+<p><span class="tx">所以让我们开始吧。</span><span class="ts">01:24</span></p>
+<p><span class="tx">逻辑回归是一个二元分类算法。</span><span class="ts">01:26</span></p>
+<figure class="shot"><img src="img/P008/kf001.jpg" alt="画面 01:26" loading="lazy"><figcaption>画面 01:26</figcaption></figure>
+<p><span class="tx">所以让我们从这样一个问题开始。</span><span class="ts">01:31</span></p>
+<p><span class="tx">这里有一个二元分类问题的例子。</span><span class="ts">01:34</span></p>
+<p><span class="tx">你也许有一张输入图片像这样。</span><span class="ts">01:37</span></p>
+<p><span class="tx">你希望算法输出一个0或1标签指明图上是不是猫。</span><span class="ts">01:42</span></p>
+<figure class="shot"><img src="img/P008/kf002.jpg" alt="画面 01:44" loading="lazy"><figcaption>画面 01:44</figcaption></figure>
+<p><span class="tx">输出1说明是猫，输出0说明不是猫。</span><span class="ts">01:48</span></p>
+<figure class="shot"><img src="img/P008/kf003.jpg" alt="画面 01:50" loading="lazy"><figcaption>画面 01:50</figcaption></figure>
+<p><span class="tx">在这里，我们用符号 y 来表示输出标签。</span><span class="ts">01:53</span></p>
+<p><span class="tx">让我们先来看一看图像在计算机里是怎么表示的。</span><span class="ts">01:58</span></p>
+<figure class="shot"><img src="img/P008/kf004.jpg" alt="画面 02:00" loading="lazy"><figcaption>画面 02:00</figcaption></figure>
+<p><span class="tx">为了在计算机里保存一幅（彩色）图像计算机要存储3个独立的矩阵。</span><span class="ts">02:02</span></p>
+<figure class="shot"><img src="img/P008/kf005.jpg" alt="画面 02:04" loading="lazy"><figcaption>画面 02:04</figcaption></figure>
+<p><span class="tx">分别对应着图像的红、绿、蓝3个颜色通道。</span><span class="ts">02:06</span></p>
+<figure class="shot"><img src="img/P008/kf006.jpg" alt="画面 02:08" loading="lazy"><figcaption>画面 02:08</figcaption></figure>
+<p><span class="tx">所以，如果你的图像大小是64x64。</span><span class="ts">02:11</span></p>
+<figure class="shot"><img src="img/P008/kf007.jpg" alt="画面 02:13" loading="lazy"><figcaption>画面 02:13</figcaption></figure>
+<p><span class="tx">那么你会有3个64x64大小的实数矩阵。</span><span class="ts">02:16</span></p>
+<figure class="shot"><img src="img/P008/kf008.jpg" alt="画面 02:18" loading="lazy"><figcaption>画面 02:18</figcaption></figure>
+<p><span class="tx">分别代表图像的红、绿、蓝3个颜色通道。</span><span class="ts">02:22</span></p>
+<figure class="shot"><img src="img/P008/kf009.jpg" alt="画面 02:24" loading="lazy"><figcaption>画面 02:24</figcaption></figure>
+<p><span class="tx">尽管我在幻灯片上画的矩阵比实际小的多。</span><span class="ts">02:28</span></p>
+<figure class="shot"><img src="img/P008/kf010.jpg" alt="画面 02:30" loading="lazy"><figcaption>画面 02:30</figcaption></figure>
+<p><span class="tx">大小只是5x4，而不是64x64。</span><span class="ts">02:32</span></p>
+<figure class="shot"><img src="img/P008/kf011.jpg" alt="画面 02:34" loading="lazy"><figcaption>画面 02:34</figcaption></figure>
+<p><span class="tx">所以，为了用向量表示这些像素矩阵。</span><span class="ts">02:36</span></p>
+<p><span class="tx">我们将把这些矩阵中的像素值展开为一个向量×作为算法的输入。</span><span class="ts">02:42</span></p>
+<p><span class="tx">为了将这些像素值展开成一个向量。</span><span class="ts">02:48</span></p>
+<figure class="shot"><img src="img/P008/kf012.jpg" alt="画面 02:50" loading="lazy"><figcaption>画面 02:50</figcaption></figure>
+<p><span class="tx">我们所做的就是按下面方法定义一个与该图像相对应的向量。</span><span class="ts">02:54</span></p>
+<figure class="shot"><img src="img/P008/kf013.jpg" alt="画面 02:56" loading="lazy"><figcaption>画面 02:56</figcaption></figure>
+<p><span class="tx">我们直接将255、231..等这些像素值取出放入向量 x 中。</span><span class="ts">03:00</span></p>
+<figure class="shot"><img src="img/P008/kf014.jpg" alt="画面 03:02" loading="lazy"><figcaption>画面 03:02</figcaption></figure>
+<p><span class="tx">直到红色通道的像素值全部取出放入到向量 x 中。</span><span class="ts">03:04</span></p>
+<p><span class="tx">255.等代表绿色通道的像素值最后是红色蓝色通道的像素值。</span><span class="ts">03:11</span></p>
+<figure class="shot"><img src="img/P008/kf015.jpg" alt="画面 03:13" loading="lazy"><figcaption>画面 03:13</figcaption></figure>
+<p><span class="tx">最终，我们会得到一个非常长的向量。</span><span class="ts">03:16</span></p>
+<p><span class="tx">向量中列出了图像中红、绿、蓝三个通道的像素值。</span><span class="ts">03:21</span></p>
+<figure class="shot"><img src="img/P008/kf016.jpg" alt="画面 03:23" loading="lazy"><figcaption>画面 03:23</figcaption></figure>
+<p><span class="tx">如果图像的大小是64x64。</span><span class="ts">03:26</span></p>
+<p><span class="tx">那么该向量的维度将会是64x64x3。</span><span class="ts">03:32</span></p>
+<p><span class="tx">因为这就是图像的矩阵包含的元素总数。</span><span class="ts">03:37</span></p>
+<p><span class="tx">在这个例子中，向量的总长度为12288。</span><span class="ts">03:42</span></p>
+<figure class="shot"><img src="img/P008/kf017.jpg" alt="画面 03:44" loading="lazy"><figcaption>画面 03:44</figcaption></figure>
+<p><span class="tx">也就是64x64x3的乘积。</span><span class="ts">03:45</span></p>
+<figure class="shot"><img src="img/P008/kf018.jpg" alt="画面 03:47" loading="lazy"><figcaption>画面 03:47</figcaption></figure>
+<p><span class="tx">并且，我们将用 n（x）=12288。</span><span class="ts">03:48</span></p>
+<p><span class="tx">来表示输入特征向量 x 的维度。</span><span class="ts">03:52</span></p>
+<p><span class="tx">并且，有时候为了简化，我也会直接用小写 n。</span><span class="ts">03:56</span></p>
+<figure class="shot"><img src="img/P008/kf019.jpg" alt="画面 03:58" loading="lazy"><figcaption>画面 03:58</figcaption></figure>
+<p><span class="tx">来表示输入特征向量的维度。</span><span class="ts">04:00</span></p>
+<figure class="shot"><img src="img/P008/kf020.jpg" alt="画面 04:02" loading="lazy"><figcaption>画面 04:02</figcaption></figure>
+<p><span class="tx">所以，在二元分类问题中我们的目标是学习到这样的一个分类器。</span><span class="ts">04:03</span></p>
+<figure class="shot"><img src="img/P008/kf021.jpg" alt="画面 04:05" loading="lazy"><figcaption>画面 04:05</figcaption></figure>
+<p><span class="tx">我们输入一幅以特征向量 x 表示的图像。</span><span class="ts">04:08</span></p>
+<figure class="shot"><img src="img/P008/kf022.jpg" alt="画面 04:10" loading="lazy"><figcaption>画面 04:10</figcaption></figure>
+<p><span class="tx">然后预测对应的输出 y 是1还是0。</span><span class="ts">04:11</span></p>
+<figure class="shot"><img src="img/P008/kf023.jpg" alt="画面 04:13" loading="lazy"><figcaption>画面 04:13</figcaption></figure>
+<p><span class="tx">即，这幅图上是猫还是不是猫。</span><span class="ts">04:16</span></p>
+<p><span class="tx">先让我们来罗列出一些符号。</span><span class="ts">04:19</span></p>
+<p><span class="tx">这些符号将会在余下课程中陆续用到。</span><span class="ts">04:22</span></p>
+<p><span class="tx">单个样本由一对（x.y）表示。</span><span class="ts">04:24</span></p>
+<figure class="shot"><img src="img/P008/kf024.jpg" alt="画面 04:26" loading="lazy"><figcaption>画面 04:26</figcaption></figure>
+<p><span class="tx">其中，x 是一个 n（x）维的特征向量。</span><span class="ts">04:30</span></p>
+<p><span class="tx">y 是标签，取值为0或1。</span><span class="ts">04:35</span></p>
+<p><span class="tx">训练集包含 m 个训练样本。</span><span class="ts">04:40</span></p>
+<p><span class="tx">所以训 l 练集将被写成（x（1）.y（1。</span><span class="ts">04:45</span></p>
+<figure class="shot"><img src="img/P008/kf025.jpg" alt="画面 04:47" loading="lazy"><figcaption>画面 04:47</figcaption></figure>
+<p><span class="tx">表示第一个样本的输入和输出。</span><span class="ts">04:51</span></p>
+<figure class="shot"><img src="img/P008/kf026.jpg" alt="画面 04:53" loading="lazy"><figcaption>画面 04:53</figcaption></figure>
+<p><span class="tx">（x（2）y（2））代表第二个样本的输入和输出。</span><span class="ts">04:56</span></p>
+<figure class="shot"><img src="img/P008/kf027.jpg" alt="画面 04:58" loading="lazy"><figcaption>画面 04:58</figcaption></figure>
+<p><span class="tx">直到（x（m）.y（m）），表示最后一个样本输入和输出。</span><span class="ts">05:02</span></p>
+<figure class="shot"><img src="img/P008/kf028.jpg" alt="画面 05:04" loading="lazy"><figcaption>画面 05:04</figcaption></figure>
+<p><span class="tx">因此，我将使用小写 m 代表训练集的样本总数。</span><span class="ts">05:06</span></p>
+<figure class="shot"><img src="img/P008/kf029.jpg" alt="画面 05:08" loading="lazy"><figcaption>画面 05:08</figcaption></figure>
+<p><span class="tx">并且，有时为了强调是表示训练集的样本总数。</span><span class="ts">05:11</span></p>
+<figure class="shot"><img src="img/P008/kf030.jpg" alt="画面 05:13" loading="lazy"><figcaption>画面 05:13</figcaption></figure>
+<p><span class="tx">当是测试集时。</span><span class="ts">05:17</span></p>
+<figure class="shot"><img src="img/P008/kf031.jpg" alt="画面 05:17" loading="lazy"><figcaption>画面 05:17</figcaption></figure>
+<p><span class="tx">我有时会用 m（test）来表示测试集的样本总数。</span><span class="ts">05:19</span></p>
+<figure class="shot"><img src="img/P008/kf032.jpg" alt="画面 05:21" loading="lazy"><figcaption>画面 05:21</figcaption></figure>
+<p><span class="tx">因此，m（test）等于测试集的样本总数。</span><span class="ts">05:25</span></p>
+<figure class="shot"><img src="img/P008/kf033.jpg" alt="画面 05:27" loading="lazy"><figcaption>画面 05:27</figcaption></figure>
+<p><span class="tx">最后，为了将所有的训练样本写成更加紧凑的形式。</span><span class="ts">05:28</span></p>
+<figure class="shot"><img src="img/P008/kf034.jpg" alt="画面 05:30" loading="lazy"><figcaption>画面 05:30</figcaption></figure>
+<p><span class="tx">我们将定义一个矩阵，用大写 X 表示。</span><span class="ts">05:34</span></p>
+<figure class="shot"><img src="img/P008/kf035.jpg" alt="画面 05:36" loading="lazy"><figcaption>画面 05:36</figcaption></figure>
+<p><span class="tx">X 定义如下：将训练集中的输入 x（1）、x（2)...x（m）取出。</span><span class="ts">05:37</span></p>
+<figure class="shot"><img src="img/P008/kf036.jpg" alt="画面 05:39" loading="lazy"><figcaption>画面 05:39</figcaption></figure>
+<p><span class="tx">按列排列到矩阵 X 中。</span><span class="ts">05:42</span></p>
+<figure class="shot"><img src="img/P008/kf037.jpg" alt="画面 05:44" loading="lazy"><figcaption>画面 05:44</figcaption></figure>
+<p><span class="tx">因此，我们将 x（1）放在矩阵的第一列中。</span><span class="ts">05:45</span></p>
+<figure class="shot"><img src="img/P008/kf038.jpg" alt="画面 05:47" loading="lazy"><figcaption>画面 05:47</figcaption></figure>
+<p><span class="tx">x（2）放在矩阵的第二列中，直到 x（m。</span><span class="ts">05:50</span></p>
+<figure class="shot"><img src="img/P008/kf039.jpg" alt="画面 05:52" loading="lazy"><figcaption>画面 05:52</figcaption></figure>
+<p><span class="tx">这样，便得到了矩阵 X。</span><span class="ts">05:55</span></p>
+<figure class="shot"><img src="img/P008/kf040.jpg" alt="画面 05:57" loading="lazy"><figcaption>画面 05:57</figcaption></figure>
+<p><span class="tx">因此，矩阵 M 将有 m 列，m 即训 l 练样本的总数。</span><span class="ts">05:58</span></p>
+<figure class="shot"><img src="img/P008/kf041.jpg" alt="画面 06:00" loading="lazy"><figcaption>画面 06:00</figcaption></figure>
+<p><span class="tx">同时矩阵 X 有 n（x）行。</span><span class="ts">06:03</span></p>
+<figure class="shot"><img src="img/P008/kf042.jpg" alt="画面 06:05" loading="lazy"><figcaption>画面 06:05</figcaption></figure>
+<p><span class="tx">请注意，在一些其他课程中，你可能会看到。</span><span class="ts">06:09</span></p>
+<figure class="shot"><img src="img/P008/kf043.jpg" alt="画面 06:11" loading="lazy"><figcaption>画面 06:11</figcaption></figure>
+<p><span class="tx">矩阵 X 的定义是将训练样本的输入按行排列的像这样。</span><span class="ts">06:15</span></p>
+<figure class="shot"><img src="img/P008/kf044.jpg" alt="画面 06:17" loading="lazy"><figcaption>画面 06:17</figcaption></figure>
+<p><span class="tx">x1的转置到 x（m）的转置。</span><span class="ts">06:20</span></p>
+<figure class="shot"><img src="img/P008/kf045.jpg" alt="画面 06:22" loading="lazy"><figcaption>画面 06:22</figcaption></figure>
+<p><span class="tx">事实证明，在神经网络中。</span><span class="ts">06:24</span></p>
+<p><span class="tx">使用左边的表示方法，运用时会相对简单。</span><span class="ts">06:28</span></p>
+<p><span class="tx">概括一下，X 是一个 n（x）乘 m 维的矩阵。</span><span class="ts">06:33</span></p>
+<p><span class="tx">你会看到 X.shape 命令这是 Python 里。</span><span class="ts">06:41</span></p>
+<p><span class="tx">得到矩阵形状的命令的输出是 n（x），m。</span><span class="ts">06:46</span></p>
+<p><span class="tx">这表示 X 是一个 n（x）乘 m 维的矩阵。</span><span class="ts">06:51</span></p>
+<p><span class="tx">以上就是你如何组织训练样本的输入×到矩阵 X。</span><span class="ts">06:54</span></p>
+<p><span class="tx">那么如何组织输出标签 Y 呢。</span><span class="ts">06:59</span></p>
+<p><span class="tx">事实证明要使你应用神经网络时更简单。</span><span class="ts">07:02</span></p>
+<p><span class="tx">你同样应该讲 y 按列排列。</span><span class="ts">07:05</span></p>
+<p><span class="tx">Y 是一个1xm 大小的矩阵。</span><span class="ts">07:19</span></p>
+<p><span class="tx">个1xm 大小的矩阵表示 Y 是。</span><span class="ts">07:31</span></p>
+<p><span class="tx">在本课程之后，当你实现你自己的神经网络时。</span><span class="ts">07:35</span></p>
+<p><span class="tx">你会发现一个非常有用的惯例：混合不同的训练样本数据。</span><span class="ts">07:40</span></p>
+<p><span class="tx">在这里数据是指单个 x 或 y，或者之后其他的数目数据。</span><span class="ts">07:44</span></p>
+<p><span class="tx">混合不同训练样本的数据。</span><span class="ts">07:49</span></p>
+<p><span class="tx">并将它们按列排列。</span><span class="ts">07:50</span></p>
+<p><span class="tx">像我们之前对 x 和 y 做的那样。</span><span class="ts">07:53</span></p>
+<p><span class="tx">以上就是我们之后会在回归算法。</span><span class="ts">07:59</span></p>
+<p><span class="tx">和神经网络算中使用到的一些符号。</span><span class="ts">08:02</span></p>
+<p><span class="tx">如果你忘记了某个符号的意义比如 M 代表什么。</span><span class="ts">08:05</span></p>
+<p><span class="tx">N 代表什么。</span><span class="ts">08:08</span></p>
+<p><span class="tx">或者其他什么的我们已经在课程网站贴出了符号指南。</span><span class="ts">08:09</span></p>
+<p><span class="tx">你可以用它快速的查找特定符号的意义。</span><span class="ts">08:13</span></p>
+<p><span class="tx">就这样，让我们开始进入下一节课。</span><span class="ts">08:18</span></p>
+<p><span class="tx">着手实现逻辑回归算法。</span><span class="ts">08:21</span></p>
+</main>
+<nav class="pager"><a href="P007.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P009.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 112 个带时间戳的段落、45 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P007.html" title="上一讲">↑</a><a href="P009.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

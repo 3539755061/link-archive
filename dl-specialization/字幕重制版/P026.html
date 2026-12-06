@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 26 讲 3.1 神经网络概览 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程一 神经网络和深度学习</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 26 讲 3.1 神经网络概览</h1>
+<p class="lead"><span>课程一 神经网络和深度学习</span><span>第三周</span><span>4:26</span><span>分 P 26</span><span>60 段</span><span>35 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P025.html">← 上一讲</a><span class="mid">第 26 / 184 讲</span><a class="next" href="P027.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">欢迎大家回来这周。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P026/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">你将会学习如何执行神经网络。</span><span class="ts">00:03</span></p>
+<p><span class="tx">在我们深入了解技术细节之前。</span><span class="ts">00:05</span></p>
+<p><span class="tx">我想在这个视频中带您快速了解一下。</span><span class="ts">00:07</span></p>
+<p><span class="tx">您将在本周课程中学到哪些内容。</span><span class="ts">00:09</span></p>
+<p><span class="tx">如果你没有跟上视频中的内容。</span><span class="ts">00:12</span></p>
+<p><span class="tx">不要担心，我们将在接下来的视频中深入研究技术细节。</span><span class="ts">00:15</span></p>
+<p><span class="tx">但现在，让我们快速了解如何实现你的神经网络。</span><span class="ts">00:19</span></p>
+<p><span class="tx">在上周的课程中，我们讨论了逻辑回归。</span><span class="ts">00:24</span></p>
+<figure class="shot"><img src="img/P026/kf002.jpg" alt="画面 00:26" loading="lazy"><figcaption>画面 00:26</figcaption></figure>
+<p><span class="tx">并且了解了这个模型和下面的流程图的关系。</span><span class="ts">00:27</span></p>
+<figure class="shot"><img src="img/P026/kf003.jpg" alt="画面 00:29" loading="lazy"><figcaption>画面 00:29</figcaption></figure>
+<p><span class="tx">在这里你需要输入特征 x，参数 w 和 b。</span><span class="ts">00:32</span></p>
+<figure class="shot"><img src="img/P026/kf004.jpg" alt="画面 00:34" loading="lazy"><figcaption>画面 00:34</figcaption></figure>
+<p><span class="tx">用来计算 z，然后用 z 计算出 a。</span><span class="ts">00:36</span></p>
+<figure class="shot"><img src="img/P026/kf005.jpg" alt="画面 00:38" loading="lazy"><figcaption>画面 00:38</figcaption></figure>
+<p><span class="tx">我们用 a 同时表示输出 y 帽。</span><span class="ts">00:41</span></p>
+<figure class="shot"><img src="img/P026/kf006.jpg" alt="画面 00:43" loading="lazy"><figcaption>画面 00:43</figcaption></figure>
+<p><span class="tx">之后你可以计算损失函数 L。</span><span class="ts">00:44</span></p>
+<figure class="shot"><img src="img/P026/kf007.jpg" alt="画面 00:46" loading="lazy"><figcaption>画面 00:46</figcaption></figure>
+<p><span class="tx">神经网络看起来是这样。</span><span class="ts">00:49</span></p>
+<p><span class="tx">我之前已经提到过。</span><span class="ts">00:52</span></p>
+<p><span class="tx">你可以将许多 sigmoid 单元堆叠起来构成一个神经网络。</span><span class="ts">00:54</span></p>
+<figure class="shot"><img src="img/P026/kf008.jpg" alt="画面 00:56" loading="lazy"><figcaption>画面 00:56</figcaption></figure>
+<p><span class="tx">而之前，这个节点对应两个计算步骤。</span><span class="ts">00:59</span></p>
+<figure class="shot"><img src="img/P026/kf009.jpg" alt="画面 01:01" loading="lazy"><figcaption>画面 01:01</figcaption></figure>
+<p><span class="tx">首先计算出 z 值。</span><span class="ts">01:04</span></p>
+<p><span class="tx">然后计算 a 值。</span><span class="ts">01:06</span></p>
+<figure class="shot"><img src="img/P026/kf010.jpg" alt="画面 01:06" loading="lazy"><figcaption>画面 01:06</figcaption></figure>
+<p><span class="tx">这些节点将会对应一个类似 z 的计算。</span><span class="ts">01:11</span></p>
+<figure class="shot"><img src="img/P026/kf011.jpg" alt="画面 01:13" loading="lazy"><figcaption>画面 01:13</figcaption></figure>
+<p><span class="tx">同时对应一个类似 a 的计算。</span><span class="ts">01:17</span></p>
+<figure class="shot"><img src="img/P026/kf012.jpg" alt="画面 01:19" loading="lazy"><figcaption>画面 01:19</figcaption></figure>
+<p><span class="tx">然后这个节点会对应另一个类似 z 和 a 的计算。</span><span class="ts">01:21</span></p>
+<figure class="shot"><img src="img/P026/kf013.jpg" alt="画面 01:23" loading="lazy"><figcaption>画面 01:23</figcaption></figure>
+<p><span class="tx">因此我们稍后会使用下面这些记号。</span><span class="ts">01:27</span></p>
+<figure class="shot"><img src="img/P026/kf014.jpg" alt="画面 01:29" loading="lazy"><figcaption>画面 01:29</figcaption></figure>
+<p><span class="tx">首先我们用 x 表示输入特征。</span><span class="ts">01:31</span></p>
+<figure class="shot"><img src="img/P026/kf015.jpg" alt="画面 01:33" loading="lazy"><figcaption>画面 01:33</figcaption></figure>
+<p><span class="tx">以及参数 w 和 b。</span><span class="ts">01:34</span></p>
+<p><span class="tx">这样你就可以计算出 z1。</span><span class="ts">01:37</span></p>
+<p><span class="tx">所以，我们引入这些新记号。</span><span class="ts">01:40</span></p>
+<figure class="shot"><img src="img/P026/kf016.jpg" alt="画面 01:42" loading="lazy"><figcaption>画面 01:42</figcaption></figure>
+<p><span class="tx">z1=W 我们使用上标[1]来表示与这些节点相关的量。</span><span class="ts">01:44</span></p>
+<figure class="shot"><img src="img/P026/kf017.jpg" alt="画面 01:46" loading="lazy"><figcaption>画面 01:46</figcaption></figure>
+<p><span class="tx">我们使用上标11来表示与这些节点相关的量也就是所谓的层。</span><span class="ts">01:48</span></p>
+<figure class="shot"><img src="img/P026/kf018.jpg" alt="画面 01:50" loading="lazy"><figcaption>画面 01:50</figcaption></figure>
+<p><span class="tx">z=之后我们使用上标[2]来表示与这个节点有关的量。</span><span class="ts">01:52</span></p>
+<figure class="shot"><img src="img/P026/kf019.jpg" alt="画面 01:54" loading="lazy"><figcaption>画面 01:54</figcaption></figure>
+<p><span class="tx">这是神经网络的另一层。</span><span class="ts">01:59</span></p>
+<figure class="shot"><img src="img/P026/kf020.jpg" alt="画面 02:01" loading="lazy"><figcaption>画面 02:01</figcaption></figure>
+<p><span class="tx">我们使用方括号。</span><span class="ts">02:02</span></p>
+<p><span class="tx">就像这样。</span><span class="ts">02:04</span></p>
+<p><span class="tx">是为了不和圆括号混淆。</span><span class="ts">02:06</span></p>
+<p><span class="tx">z1=Wl1x+我们用圆括号来表示单独的训练样本。</span><span class="ts">02:07</span></p>
+<figure class="shot"><img src="img/P026/kf021.jpg" alt="画面 02:09" loading="lazy"><figcaption>画面 02:09</figcaption></figure>
+<p><span class="tx">z1=Wl1lx+b 所以，上标（i）表示第 i 个训练样本。</span><span class="ts">02:13</span></p>
+<figure class="shot"><img src="img/P026/kf022.jpg" alt="画面 02:15" loading="lazy"><figcaption>画面 02:15</figcaption></figure>
+<p><span class="tx">z1]=Wl1x+b 上标[1]和[2]表示这些不同的层。</span><span class="ts">02:18</span></p>
+<figure class="shot"><img src="img/P026/kf023.jpg" alt="画面 02:20" loading="lazy"><figcaption>画面 02:20</figcaption></figure>
+<p><span class="tx">z1=Wllx+这是神经网络的第一层，这是第二层。</span><span class="ts">02:24</span></p>
+<figure class="shot"><img src="img/P026/kf024.jpg" alt="画面 02:26" loading="lazy"><figcaption>画面 02:26</figcaption></figure>
+<p><span class="tx">z1=Wlx+然后使用类似逻辑回归去计算 z^[1]。</span><span class="ts">02:28</span></p>
+<figure class="shot"><img src="img/P026/kf025.jpg" alt="画面 02:30" loading="lazy"><figcaption>画面 02:30</figcaption></figure>
+<figure class="shot"><img src="img/P026/kf026.jpg" alt="画面 02:36" loading="lazy"><figcaption>画面 02:36</figcaption></figure>
+<p><span class="tx">之后你会用另一个线性方程计算 z 个[2]然后计算 a 个[2]。</span><span class="ts">02:41</span></p>
+<figure class="shot"><img src="img/P026/kf027.jpg" alt="画面 02:43" loading="lazy"><figcaption>画面 02:43</figcaption></figure>
+<figure class="shot"><img src="img/P026/kf028.jpg" alt="画面 02:54" loading="lazy"><figcaption>画面 02:54</figcaption></figure>
+<p><span class="tx">同时我也会用 y 帽表示神经网络的输出。</span><span class="ts">02:56</span></p>
+<figure class="shot"><img src="img/P026/kf029.jpg" alt="画面 02:58" loading="lazy"><figcaption>画面 02:58</figcaption></figure>
+<p><span class="tx">尽管我知道这里有很多细节但关键是你要学到这种直觉。</span><span class="ts">03:00</span></p>
+<figure class="shot"><img src="img/P026/kf030.jpg" alt="画面 03:02" loading="lazy"><figcaption>画面 03:02</figcaption></figure>
+<p><span class="tx">人一个逻辑回归中。</span><span class="ts">03:03</span></p>
+<figure class="shot"><img src="img/P026/kf031.jpg" alt="画面 03:05" loading="lazy"><figcaption>画面 03:05</figcaption></figure>
+<p><span class="tx">我们先得到 z，后计算 a。</span><span class="ts">03:06</span></p>
+<p><span class="tx">在这个神经网络中。</span><span class="ts">03:10</span></p>
+<p><span class="tx">我们要做多次计算。</span><span class="ts">03:11</span></p>
+<p><span class="tx">最后计算损失函数。</span><span class="ts">03:18</span></p>
+<p><span class="tx">你应该还记得在逻辑回归中。</span><span class="ts">03:22</span></p>
+<p><span class="tx">会有这种反向计算。</span><span class="ts">03:25</span></p>
+<figure class="shot"><img src="img/P026/kf032.jpg" alt="画面 03:27" loading="lazy"><figcaption>画面 03:27</figcaption></figure>
+<p><span class="tx">a 来计算导数 dadz。</span><span class="ts">03:28</span></p>
+<figure class="shot"><img src="img/P026/kf033.jpg" alt="画面 03:37" loading="lazy"><figcaption>画面 03:37</figcaption></figure>
+<figure class="shot"><img src="img/P026/kf034.jpg" alt="画面 03:41" loading="lazy"><figcaption>画面 03:41</figcaption></figure>
+<p><span class="tx">以及 db[2]，等等。</span><span class="ts">03:52</span></p>
+<p><span class="tx">z=Wx+就像红色箭头这样从右向左反向计算。</span><span class="ts">03:57</span></p>
+<figure class="shot"><img src="img/P026/kf035.jpg" alt="画面 03:59" loading="lazy"><figcaption>画面 03:59</figcaption></figure>
+<p><span class="tx">刚才带你大概了解了一下神经网络长什么样子。</span><span class="ts">04:05</span></p>
+<p><span class="tx">基本上，我们将逻辑回归重复了两次。</span><span class="ts">04:09</span></p>
+<p><span class="tx">视频中有许多新的符号和细节。</span><span class="ts">04:13</span></p>
+<p><span class="tx">如果你没有理解，不用担心以 t。</span><span class="ts">04:15</span></p>
+<p><span class="tx">在接下来的视频中，我们会慢慢讲解这些细节。</span><span class="ts">04:17</span></p>
+<p><span class="tx">继续看下一个视频吧。</span><span class="ts">04:22</span></p>
+<p><span class="tx">我们将会讨论神经网络的表示以 t。</span><span class="ts">04:24</span></p>
+</main>
+<nav class="pager"><a href="P025.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P027.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 60 个带时间戳的段落、35 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P025.html" title="上一讲">↑</a><a href="P027.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

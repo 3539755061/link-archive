@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 90 讲 1.13 （选修）Andrej Karpathy 访谈 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程三 结构化机器学习项目</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 90 讲 1.13 （选修）Andrej Karpathy 访谈</h1>
+<p class="lead"><span>课程三 结构化机器学习项目</span><span>第一周</span><span>15:11</span><span>分 P 90</span><span>292 段</span><span>1 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P089.html">← 上一讲</a><span class="mid">第 90 / 184 讲</span><a class="next" href="P091.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">欢迎你 Andrej 非常荣幸今天能邀请到你。</span><span class="ts">00:03</span></p>
+<figure class="shot"><img src="img/P090/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">谢谢你的邀请。</span><span class="ts">00:07</span></p>
+<p><span class="tx">很多人都知道你在深度学习方面的工作。</span><span class="ts">00:09</span></p>
+<p><span class="tx">但并不是每个人都了解你的个人经历。</span><span class="ts">00:13</span></p>
+<p><span class="tx">那么你能先讲讲。</span><span class="ts">00:15</span></p>
+<p><span class="tx">你是如何走上深度学习的研究道路吗。</span><span class="ts">00:18</span></p>
+<p><span class="tx">当然可以。</span><span class="ts">00:21</span></p>
+<p><span class="tx">我记得我第一次接触深度学习是在多伦多大学。</span><span class="ts">00:22</span></p>
+<p><span class="tx">读本科的时候。</span><span class="ts">00:26</span></p>
+<p><span class="tx">当时 GeoffHinton 在那儿开设了一门深度学习课程。</span><span class="ts">00:27</span></p>
+<p><span class="tx">我很喜欢 Geoff 所说的训练网络的方式。</span><span class="ts">00:33</span></p>
+<p><span class="tx">他当时用的术语是网络的心智。</span><span class="ts">00:36</span></p>
+<p><span class="tx">我当时觉得在使用这些数据进行训练时。</span><span class="ts">00:39</span></p>
+<p><span class="tx">会发生某些神奇的事情。</span><span class="ts">00:43</span></p>
+<p><span class="tx">这就是我第一次接触深度学习时的情况。</span><span class="ts">00:47</span></p>
+<p><span class="tx">尽管当时我没有了解很多细节。</span><span class="ts">00:51</span></p>
+<p><span class="tx">后来当我在英属哥伦比亚大学攻读硕士学位时。</span><span class="ts">00:53</span></p>
+<p><span class="tx">我再次修了一门机器学习课程。</span><span class="ts">00:57</span></p>
+<p><span class="tx">那时我第一次对这些网络有了更深入的了解。</span><span class="ts">01:00</span></p>
+<p><span class="tx">有意思的是当时我对人工智能非常感兴趣。</span><span class="ts">01:04</span></p>
+<p><span class="tx">所以我修了不少人工智能的课程。</span><span class="ts">01:08</span></p>
+<p><span class="tx">不过我当时看到的很多东西都不够令人满意。</span><span class="ts">01:11</span></p>
+<p><span class="tx">有大量的深度优先搜索广度优先搜索 Alpha-Beta 剪枝。</span><span class="ts">01:13</span></p>
+<p><span class="tx">等等这些东西。</span><span class="ts">01:17</span></p>
+<p><span class="tx">我当时并不满意。</span><span class="ts">01:18</span></p>
+<p><span class="tx">当我第一次碰到机器学习中的神经网络时。</span><span class="ts">01:21</span></p>
+<p><span class="tx">我觉得这是个更偏技术的术语。</span><span class="ts">01:24</span></p>
+<p><span class="tx">并不像大家都谈论的人工智能那样出名。</span><span class="ts">01:26</span></p>
+<p><span class="tx">我几乎可以这样说机器学习在当时更像是一个技术术语。</span><span class="ts">01:30</span></p>
+<p><span class="tx">我对人工智能并不满意。</span><span class="ts">01:33</span></p>
+<p><span class="tx">当我看到机器学习时感觉就像。</span><span class="ts">01:35</span></p>
+<p><span class="tx">这就是我想花时间研究的人工智能这是真正有趣的东西。</span><span class="ts">01:37</span></p>
+<p><span class="tx">于是我就走上了这个方向。</span><span class="ts">01:42</span></p>
+<p><span class="tx">我觉得这几乎一个新的计算范式。</span><span class="ts">01:46</span></p>
+<p><span class="tx">因为通常情况下由人来编写代码。</span><span class="ts">01:49</span></p>
+<p><span class="tx">但是在这种情况下由优化程序编写代码。</span><span class="ts">01:51</span></p>
+<p><span class="tx">你只是创建输入输出规范。</span><span class="ts">01:55</span></p>
+<p><span class="tx">准备很多很多的样本然后优化程序编写代码。</span><span class="ts">01:57</span></p>
+<p><span class="tx">有时候它写的代码比你还要好。</span><span class="ts">02:00</span></p>
+<p><span class="tx">所以我觉得这是一种非常新的编程思想。</span><span class="ts">02:02</span></p>
+<p><span class="tx">这让我着迷。</span><span class="ts">02:07</span></p>
+<p><span class="tx">在你的工作成果中最令人称道的一件事。</span><span class="ts">02:09</span></p>
+<p><span class="tx">是你现在成为了 ImageNet 图像分类大赛的人类基准。</span><span class="ts">02:12</span></p>
+<p><span class="tx">这是怎么一回事呢。</span><span class="ts">02:18</span></p>
+<p><span class="tx">大体来说人们常把 ImageNet 比赛看做。</span><span class="ts">02:20</span></p>
+<p><span class="tx">计算机视觉领域的世界杯。</span><span class="ts">02:24</span></p>
+<p><span class="tx">所以无论人们是否关注这个基准和数字。</span><span class="ts">02:25</span></p>
+<p><span class="tx">我们的错误率都会随时间越来越低。</span><span class="ts">02:28</span></p>
+<p><span class="tx">在我看来人类在这个评分标准上能达到什么程度并不明显。</span><span class="ts">02:30</span></p>
+<p><span class="tx">我曾使用 CIFAR-10数据集进行了类似的较小规模的实验。</span><span class="ts">02:34</span></p>
+<p><span class="tx">当时使用 CIFAR-10数据集时我只是看着这些32乘32的图像。</span><span class="ts">02:38</span></p>
+<p><span class="tx">然后自己尝试进行归类。</span><span class="ts">02:41</span></p>
+<p><span class="tx">那时候只有十个分类。</span><span class="ts">02:43</span></p>
+<p><span class="tx">所以很容易为它创建一个界面。</span><span class="ts">02:44</span></p>
+<p><span class="tx">我觉得当时我的错误率大约是6%。</span><span class="ts">02:46</span></p>
+<p><span class="tx">基于我了解的情况以及任务本身的难度。</span><span class="ts">02:49</span></p>
+<p><span class="tx">我预测了我们可以达到的最低错误率是。</span><span class="ts">02:53</span></p>
+<p><span class="tx">好吧我记不起来确切的数字了。</span><span class="ts">02:57</span></p>
+<p><span class="tx">我猜是10%现在我们达到了3%或2%甚至更了不起的水平。</span><span class="ts">02:59</span></p>
+<p><span class="tx">这就是我第一次开展人类基准实验的情况。</span><span class="ts">03:04</span></p>
+<p><span class="tx">而且我觉得这是非常重要。</span><span class="ts">03:10</span></p>
+<p><span class="tx">你在课上也指出了这一点。</span><span class="ts">03:12</span></p>
+<p><span class="tx">我的意思是这个数字对于了解人类的所能达到的水平非常重要。</span><span class="ts">03:14</span></p>
+<p><span class="tx">然后我们就可以拿机器学习算法和它进行比较。</span><span class="ts">03:19</span></p>
+<p><span class="tx">对于 ImageNet 来说在这个基准的重要性。</span><span class="ts">03:21</span></p>
+<p><span class="tx">与应该花多大精力来降低错误率之间似乎存在一些分歧。</span><span class="ts">03:25</span></p>
+<p><span class="tx">我们甚至都不知道人类在这个基准上的表现如何。</span><span class="ts">03:28</span></p>
+<p><span class="tx">所以我编写了这个 JavaScript 界面然后我自己看图片。</span><span class="ts">03:32</span></p>
+<p><span class="tx">ImageNet 的问题在于不只有10个分类。</span><span class="ts">03:36</span></p>
+<p><span class="tx">比如有1000个分类。</span><span class="ts">03:39</span></p>
+<p><span class="tx">这几乎成了用户界面上的挑战。</span><span class="ts">03:40</span></p>
+<p><span class="tx">很明显我记不住这1000个分类都是什么那么我怎么做才能。</span><span class="ts">03:42</span></p>
+<p><span class="tx">保证公平呢。</span><span class="ts">03:45</span></p>
+<p><span class="tx">于是我把所有的分类都列了出来让自己看了一些样本。</span><span class="ts">03:46</span></p>
+<p><span class="tx">对于每张图片我向下滚动浏览过1000个分类。</span><span class="ts">03:49</span></p>
+<p><span class="tx">尝试根据我看到的每个分类里的样本。</span><span class="ts">03:53</span></p>
+<p><span class="tx">来判断这张图片的分类可能是什么。</span><span class="ts">03:57</span></p>
+<p><span class="tx">我觉得这个练习非常有启发。</span><span class="ts">03:58</span></p>
+<p><span class="tx">我的意思是我之前并不知道 ImageNet 有三分之一是狗和狗的品种。</span><span class="ts">04:02</span></p>
+<p><span class="tx">当我看到网络花了大量的时间来处理狗。</span><span class="ts">04:07</span></p>
+<p><span class="tx">我觉得很有意思。</span><span class="ts">04:11</span></p>
+<p><span class="tx">它三分之一的性能来源于狗。</span><span class="ts">04:13</span></p>
+<p><span class="tx">这些工作可能花了我一到两周的时间。</span><span class="ts">04:15</span></p>
+<p><span class="tx">我放下了其他的事物。</span><span class="ts">04:21</span></p>
+<p><span class="tx">我觉得这是个非常有意思的练习。</span><span class="ts">04:22</span></p>
+<p><span class="tx">最终我得到了一个数字然后我觉得一个人不够。</span><span class="ts">04:25</span></p>
+<p><span class="tx">我需要更多的人。</span><span class="ts">04:27</span></p>
+<p><span class="tx">所以我想办法在实验室内部组织其他人也参与进来。</span><span class="ts">04:29</span></p>
+<p><span class="tx">我觉得人们并不那么愿意奉献一两周。</span><span class="ts">04:33</span></p>
+<p><span class="tx">来做这么辛苦的工作坐上五个小时。</span><span class="ts">04:37</span></p>
+<p><span class="tx">想办法确定一条狗的品种是什么。</span><span class="ts">04:42</span></p>
+<p><span class="tx">所以在这方面我没法得到足够的数据。</span><span class="ts">04:45</span></p>
+<p><span class="tx">但至少对人类的表现得到了一些近似的估计我觉得这很有趣。</span><span class="ts">04:48</span></p>
+<p><span class="tx">然后大家知道了这件事但我当时并没有察觉。</span><span class="ts">04:54</span></p>
+<p><span class="tx">我只是想知道这个数字然后就成了这样。</span><span class="ts">04:58</span></p>
+<p><span class="tx">大家都很高兴有人做了这件事。</span><span class="ts">05:00</span></p>
+<p><span class="tx">还开玩笑地把我称为参考人类。</span><span class="ts">05:04</span></p>
+<p><span class="tx">当然我也觉得很有趣。</span><span class="ts">05:07</span></p>
+<p><span class="tx">当软件也就是深度网络。</span><span class="ts">05:11</span></p>
+<p><span class="tx">最后超过你的表现时你吃惊吗？</span><span class="ts">05:16</span></p>
+<p><span class="tx">当然。</span><span class="ts">05:19</span></p>
+<p><span class="tx">当然非常吃惊。</span><span class="ts">05:20</span></p>
+<p><span class="tx">我的意思是有时候真的很难看出一张图片到底是什么。</span><span class="ts">05:22</span></p>
+<p><span class="tx">有的图片就像一团黑点。</span><span class="ts">05:27</span></p>
+<p><span class="tx">我也看不出来是什么。</span><span class="ts">05:31</span></p>
+<p><span class="tx">我只能猜测它大概属于20个分类中的某一个但网络直接就找出来了。</span><span class="ts">05:32</span></p>
+<p><span class="tx">我不明白这是怎么回事。</span><span class="ts">05:35</span></p>
+<p><span class="tx">有点超出人类的范畴。</span><span class="ts">05:38</span></p>
+<p><span class="tx">此外我觉得网络非常擅长识别诸如地砖图案和纹理。</span><span class="ts">05:40</span></p>
+<p><span class="tx">的统计规律。</span><span class="ts">05:45</span></p>
+<p><span class="tx">我觉得在那方面网络可以更好地。</span><span class="ts">05:47</span></p>
+<p><span class="tx">提取大量图片中的精细的统计信息这点我并不吃惊。</span><span class="ts">05:50</span></p>
+<p><span class="tx">在很多情况下我觉得惊讶的是有些图片需要你读取文字。</span><span class="ts">05:54</span></p>
+<p><span class="tx">图片中只是一个瓶子光看你不知道它是什么。</span><span class="ts">05:58</span></p>
+<p><span class="tx">但它上面有文字告诉你它是什么。</span><span class="ts">06:00</span></p>
+<p><span class="tx">作为人类我能读懂这没什么问题但对网络来说。</span><span class="ts">06:01</span></p>
+<p><span class="tx">它必须学习阅读才能识别这个物体因为从外形看并不明显。</span><span class="ts">06:05</span></p>
+<p><span class="tx">让你出名的一件事。</span><span class="ts">06:08</span></p>
+<p><span class="tx">也是让深度学习社区感谢你的一件事是。</span><span class="ts">06:11</span></p>
+<p><span class="tx">你开展教学并把它放到了网上。</span><span class="ts">06:14</span></p>
+<p><span class="tx">能讲讲这件事的经过吗。</span><span class="ts">06:18</span></p>
+<p><span class="tx">我有一种强烈的感觉总的来说。</span><span class="ts">06:21</span></p>
+<p><span class="tx">这种技术是一种变革很多人想用它。</span><span class="ts">06:27</span></p>
+<p><span class="tx">它就像一个锤子。</span><span class="ts">06:30</span></p>
+<p><span class="tx">我想做的事情是。</span><span class="ts">06:31</span></p>
+<p><span class="tx">能够把这个锤子随机地交给很多人。</span><span class="ts">06:32</span></p>
+<p><span class="tx">我只是觉得这非常急迫。</span><span class="ts">06:37</span></p>
+<p><span class="tx">从博士研究生的角度来说这不一定可取。</span><span class="ts">06:38</span></p>
+<p><span class="tx">因为你放下了你的研究。</span><span class="ts">06:41</span></p>
+<p><span class="tx">我的意思这占用了我120%的时间。</span><span class="ts">06:43</span></p>
+<p><span class="tx">我必须放下所有的研究。</span><span class="ts">06:45</span></p>
+<p><span class="tx">我的意思是这门课我教了两次每次大概都要花四个月时间。</span><span class="ts">06:47</span></p>
+<p><span class="tx">那段时间基本都花在上课上。</span><span class="ts">06:51</span></p>
+<p><span class="tx">所以从这个角度来看并不太建议但是总体来说这是我博士阶段的亮点。</span><span class="ts">06:53</span></p>
+<p><span class="tx">它甚至与研究无关。</span><span class="ts">06:57</span></p>
+<p><span class="tx">我认为教课绝对是我博士阶段的亮点。</span><span class="ts">06:58</span></p>
+<p><span class="tx">只要看到那些学生。</span><span class="ts">07:02</span></p>
+<p><span class="tx">就能感觉到他们有多兴奋这门课与众不同。</span><span class="ts">07:03</span></p>
+<p><span class="tx">通常课程讲的是19世纪左右。</span><span class="ts">07:07</span></p>
+<p><span class="tx">发现的东西。</span><span class="ts">07:09</span></p>
+<p><span class="tx">但是我们可以在课堂跟大家说看这是一周之前发表的论文。</span><span class="ts">07:10</span></p>
+<p><span class="tx">甚至昨天发表的论文。</span><span class="ts">07:13</span></p>
+<p><span class="tx">有新的结论我觉得本科生和。</span><span class="ts">07:14</span></p>
+<p><span class="tx">其他的学生真的很喜欢课堂的这一面。</span><span class="ts">07:17</span></p>
+<p><span class="tx">而且他们真的能理解这些内容。</span><span class="ts">07:19</span></p>
+<p><span class="tx">这不是核子物理或火箭科学。</span><span class="ts">07:21</span></p>
+<p><span class="tx">你只需了解微积分代数。</span><span class="ts">07:26</span></p>
+<p><span class="tx">你就能够理解背后的所有原理。</span><span class="ts">07:29</span></p>
+<p><span class="tx">我认为这个领域非常强大日新月异。</span><span class="ts">07:32</span></p>
+<p><span class="tx">人们觉得自己站在浪潮前沿这感觉很棒。</span><span class="ts">07:37</span></p>
+<p><span class="tx">我觉得这是人们真正喜欢这门课的原因。</span><span class="ts">07:40</span></p>
+<p><span class="tx">而且你确实帮了很多人递出去了很多锤子。</span><span class="ts">07:43</span></p>
+<p><span class="tx">一没错。</span><span class="ts">07:48</span></p>
+<p><span class="tx">作为一个对深度学习有着长期研究的人。</span><span class="ts">07:49</span></p>
+<p><span class="tx">这个领域还在迅速发展。</span><span class="ts">07:53</span></p>
+<p><span class="tx">我很想知道你自己是怎样想的。</span><span class="ts">07:57</span></p>
+<p><span class="tx">这些年来你对深度学习的理解有什么变化。</span><span class="ts">08:00</span></p>
+<p><span class="tx">大体来讲当我第一次见到受限玻尔兹曼机。</span><span class="ts">08:03</span></p>
+<p><span class="tx">处理数字时。</span><span class="ts">08:07</span></p>
+<p><span class="tx">对我来说这种技术的应用前景并不明朗。</span><span class="ts">08:09</span></p>
+<p><span class="tx">也不知道它将来有多重要。</span><span class="ts">08:12</span></p>
+<p><span class="tx">当我开始研究计算机视觉卷积网络的时候。</span><span class="ts">08:13</span></p>
+<p><span class="tx">这些概念也已经存在了但很多计算机视觉领域的人。</span><span class="ts">08:16</span></p>
+<p><span class="tx">觉得短时间内用不上。</span><span class="ts">08:19</span></p>
+<p><span class="tx">我觉得大家当时的观点是在少量的场景下有用。</span><span class="ts">08:22</span></p>
+<p><span class="tx">但无法扩展到处理更大的图像。</span><span class="ts">08:26</span></p>
+<p><span class="tx">这种观点完全错误。</span><span class="ts">08:28</span></p>
+<p><span class="tx">所以总体来说我对这个技术的通用程度感到惊讶。</span><span class="ts">08:29</span></p>
+<p><span class="tx">也没想到能取得这么好的结果。</span><span class="ts">08:35</span></p>
+<p><span class="tx">这是最大的惊喜而且不仅如此。</span><span class="ts">08:37</span></p>
+<p><span class="tx">一方面它的表现非常好比如说 ImageNet。</span><span class="ts">08:40</span></p>
+<p><span class="tx">另一方面我觉得出乎所有人预料的是。</span><span class="ts">08:43</span></p>
+<p><span class="tx">至少出乎我的意料的是你可以对训练好的网络。</span><span class="ts">08:46</span></p>
+<p><span class="tx">进行迁移。</span><span class="ts">08:49</span></p>
+<p><span class="tx">你可以在任意的其他任务中对网络进行微调。</span><span class="ts">08:50</span></p>
+<p><span class="tx">因为现在你不仅解决了需要数百万样本的。</span><span class="ts">08:52</span></p>
+<p><span class="tx">这个网络还成为了非常通用的特征提取器。</span><span class="ts">08:54</span></p>
+<p><span class="tx">我觉得很少有人能预料到这第二个方面。</span><span class="ts">08:57</span></p>
+<p><span class="tx">这方面的论文是有的它们被锁在这儿。</span><span class="ts">09:01</span></p>
+<p><span class="tx">人们一直在研究计算机视觉。</span><span class="ts">09:05</span></p>
+<p><span class="tx">场景分类动作识别对象识别。</span><span class="ts">09:07</span></p>
+<p><span class="tx">基本属性等等。</span><span class="ts">09:11</span></p>
+<p><span class="tx">人们只是通过微调网络就解决了每个任务。</span><span class="ts">09:14</span></p>
+<p><span class="tx">这让我觉得非常惊讶。</span><span class="ts">09:17</span></p>
+<p><span class="tx">是的我觉得监督学习占据了大部分的版面。</span><span class="ts">09:22</span></p>
+<p><span class="tx">虽然微调训练好的模型或是迁移学习的效果很好。</span><span class="ts">09:26</span></p>
+<p><span class="tx">但由于某些原因人们谈论的比较少。</span><span class="ts">09:31</span></p>
+<p><span class="tx">是的正是如此。</span><span class="ts">09:35</span></p>
+<p><span class="tx">是的我觉得有些方面的研究不多大家对无监督学习抱有很高的期望。</span><span class="ts">09:37</span></p>
+<p><span class="tx">这才是吸引1很多研究人员在2007年左右。</span><span class="ts">09:40</span></p>
+<p><span class="tx">投身这一领域的原因。</span><span class="ts">09:45</span></p>
+<p><span class="tx">我觉得这方面的前景还没有实现。</span><span class="ts">09:49</span></p>
+<p><span class="tx">让我意外的是监督学习的效果那么好。</span><span class="ts">09:53</span></p>
+<p><span class="tx">而无监督学习仍然处于。</span><span class="ts">09:57</span></p>
+<p><span class="tx">不明朗的状态它的运作原理和应用前景尚不明确。</span><span class="ts">10:00</span></p>
+<p><span class="tx">虽然这个领域仍然有很多忠实信徒。</span><span class="ts">10:04</span></p>
+<p><span class="tx">我想用这个词语来描述&gt;&gt;我知道你属于。</span><span class="ts">10:06</span></p>
+<p><span class="tx">一直思考人工智能长远发展的那种人。</span><span class="ts">10:11</span></p>
+<p><span class="tx">你能跟我们分享下这方面的想法吗。</span><span class="ts">10:15</span></p>
+<p><span class="tx">我在 OpenAI 用了大约一年半的时间。</span><span class="ts">10:17</span></p>
+<p><span class="tx">思考这些问题。</span><span class="ts">10:19</span></p>
+<p><span class="tx">在我看来这个领域会分成两条道路。</span><span class="ts">10:24</span></p>
+<p><span class="tx">一条是应用人工智能就是创建和训练神经网络。</span><span class="ts">10:30</span></p>
+<p><span class="tx">主要使用监督学习也可能用无监督学习。</span><span class="ts">10:34</span></p>
+<p><span class="tx">然后逐步提升性能比如图像识别器或类似的东西。</span><span class="ts">10:38</span></p>
+<p><span class="tx">我觉得另一个方向是人工通用智能。</span><span class="ts">10:41</span></p>
+<p><span class="tx">也就是怎么让神经网络成为一个完全动态的系统。</span><span class="ts">10:46</span></p>
+<p><span class="tx">它能思考说话可以做人能做的任何事情在这些方面具有智能。</span><span class="ts">10:51</span></p>
+<p><span class="tx">我一直以来都觉得有趣的是比如在计算机视觉中。</span><span class="ts">10:55</span></p>
+<p><span class="tx">我认为我们一开始使用的方法是错误的。</span><span class="ts">10:59</span></p>
+<p><span class="tx">我们想把它分解成不同的部分。</span><span class="ts">11:00</span></p>
+<p><span class="tx">就像是人类可以认出人人类可以认出场景。</span><span class="ts">11:03</span></p>
+<p><span class="tx">人类可以认出物体。</span><span class="ts">11:06</span></p>
+<p><span class="tx">所以我们只是关注人类能做的各种事。</span><span class="ts">11:07</span></p>
+<p><span class="tx">一旦完成了这些独立的目标就分成了不同的领域。</span><span class="ts">11:10</span></p>
+<p><span class="tx">有了这些独立的成果。</span><span class="ts">11:13</span></p>
+<p><span class="tx">我们再考虑如何把它们拼在一起。</span><span class="ts">11:14</span></p>
+<p><span class="tx">我觉得这个方法不对。</span><span class="ts">11:17</span></p>
+<p><span class="tx">我们已经见证了历史给出的结果。</span><span class="ts">11:18</span></p>
+<p><span class="tx">所以我觉得在更高级的人工智能领域。</span><span class="ts">11:22</span></p>
+<p><span class="tx">人类会问问题会做计划。</span><span class="ts">11:25</span></p>
+<p><span class="tx">会通过实验来了解世界的运行原理人类需要互相交谈所以发明了语言。</span><span class="ts">11:29</span></p>
+<p><span class="tx">人们试图把人类的能力分解成各种功能然后逐一实现。</span><span class="ts">11:33</span></p>
+<p><span class="tx">再把它们一起放进某种大脑。</span><span class="ts">11:36</span></p>
+<p><span class="tx">我觉得这种方法不对。</span><span class="ts">11:38</span></p>
+<p><span class="tx">所以我更倾向于不按照那样分解。</span><span class="ts">11:41</span></p>
+<p><span class="tx">而是使用一种完全动态的神经网络。</span><span class="ts">11:46</span></p>
+<p><span class="tx">这样你总是与完全的代理人程序打交道。</span><span class="ts">11:51</span></p>
+<p><span class="tx">然后的问题是。</span><span class="ts">11:54</span></p>
+<p><span class="tx">应该如何构建目标使得当你在优化。</span><span class="ts">11:55</span></p>
+<p><span class="tx">大脑的权重时能得到智能的行为。</span><span class="ts">11:59</span></p>
+<p><span class="tx">这是我在 OpenAI 里一直深入思考的东西。</span><span class="ts">12:03</span></p>
+<p><span class="tx">我认为人们已经想出了很多不同的方法。</span><span class="ts">12:06</span></p>
+<p><span class="tx">来处理这个问题。</span><span class="ts">12:09</span></p>
+<p><span class="tx">比如。</span><span class="ts">12:12</span></p>
+<p><span class="tx">在监督学习方向我在网上发过一篇文章。</span><span class="ts">12:13</span></p>
+<p><span class="tx">不算是论文只是我写的一个小故事。</span><span class="ts">12:16</span></p>
+<p><span class="tx">这个小故事试图设想出一个假想的世界。</span><span class="ts">12:18</span></p>
+<p><span class="tx">我们只通过扩大监督学习的规模的方式来发展人工通用智能。</span><span class="ts">12:21</span></p>
+<p><span class="tx">我们知道这是可行的 i。</span><span class="ts">12:26</span></p>
+<p><span class="tx">然后就会得到像亚马逊土耳其机器人这样的东西。</span><span class="ts">12:28</span></p>
+<p><span class="tx">人们让数量众多的机器人执行任务。</span><span class="ts">12:33</span></p>
+<p><span class="tx">然后以此为监督学习的数据集进行训练来模仿人类。</span><span class="ts">12:36</span></p>
+<p><span class="tx">这样的东西会是什么样的等等。</span><span class="ts">12:39</span></p>
+<p><span class="tx">还有其他的方向/ail。</span><span class="ts">12:40</span></p>
+<p><span class="tx">还有其他的方向。</span><span class="ts">12:41</span></p>
+<p><span class="tx">比如源于算法信息论的无监督学习像 AIXI 那样。</span><span class="ts">12:42</span></p>
+<p><span class="tx">或者源于人工生命这更像是人工进化。</span><span class="ts">12:47</span></p>
+<p><span class="tx">这就是我花了很多时间所思考的东西。</span><span class="ts">12:51</span></p>
+<p><span class="tx">我觉得我找到了正确的答案但是我不想在这儿说。</span><span class="ts">12:55</span></p>
+<p><span class="tx">至少我可以通过读你的博客。</span><span class="ts">12:58</span></p>
+<p><span class="tx">学到更多的东西。</span><span class="ts">13:02</span></p>
+<p><span class="tx">你已经给了很多建议。</span><span class="ts">13:04</span></p>
+<p><span class="tx">现在仍有很多人想进入人工智能和深度学习领域。</span><span class="ts">13:09</span></p>
+<p><span class="tx">你能给这些人一些建议吗。</span><span class="ts">13:14</span></p>
+<p><span class="tx">一没问题。</span><span class="ts">13:18</span></p>
+<p><span class="tx">我觉得当人们和我谈起 CS231n 课程以及他们认为。</span><span class="ts">13:19</span></p>
+<p><span class="tx">这门课程非常有用的原因时我反复听到的是。</span><span class="ts">13:23</span></p>
+<p><span class="tx">人们喜欢我们一直深入底层细节。</span><span class="ts">13:26</span></p>
+<p><span class="tx">他们不是在用什么库而是看到了真正的代码。</span><span class="ts">13:30</span></p>
+<p><span class="tx">他们看到了一切是如何实现的。</span><span class="ts">13:32</span></p>
+<p><span class="tx">自己也实现了其中的大部分。</span><span class="ts">13:35</span></p>
+<p><span class="tx">要一直深入底层理解背后的所有原理。</span><span class="ts">13:37</span></p>
+<p><span class="tx">不把事物过于抽象简化也很重要。</span><span class="ts">13:43</span></p>
+<p><span class="tx">你需要充分了解全栈。</span><span class="ts">13:44</span></p>
+<p><span class="tx">当我学习这些知识的时候这也是我自己学到最多的地方。</span><span class="ts">13:47</span></p>
+<p><span class="tx">我只是从头开始把它实现了这是很重要的。</span><span class="ts">13:50</span></p>
+<p><span class="tx">从理解知识的角度来看这样做。</span><span class="ts">13:53</span></p>
+<p><span class="tx">性价比最高。</span><span class="ts">13:58</span></p>
+<p><span class="tx">我写了自己的库。</span><span class="ts">14:00</span></p>
+<p><span class="tx">它是用 JavaScript 写的实现了卷积神经网络。</span><span class="ts">14:02</span></p>
+<p><span class="tx">那就是我学习应用的方法。</span><span class="ts">14:04</span></p>
+<p><span class="tx">所以我一直建议人们不要一开始就使用。</span><span class="ts">14:07</span></p>
+<p><span class="tx">当你能自己编写最底层的代码后再去使用。</span><span class="ts">14:13</span></p>
+<p><span class="tx">你知道了底层的所有原理后。</span><span class="ts">14:16</span></p>
+<p><span class="tx">再使用这些框架框架为你抽象掉了一些细节。</span><span class="ts">14:20</span></p>
+<p><span class="tx">但你必须知道背后的原理。</span><span class="ts">14:22</span></p>
+<p><span class="tx">所以这点对我帮助最大。</span><span class="ts">14:24</span></p>
+<p><span class="tx">这是人们上 CS231n 课程时最喜欢的一点。</span><span class="ts">14:27</span></p>
+<p><span class="tx">这也是我给大家的建议。</span><span class="ts">14:30</span></p>
+<p><span class="tx">所以不是去运行神经网络然后它会顺其自然。</span><span class="ts">14:31</span></p>
+<p><span class="tx">对在某些层的序列中我知道当我加一些。</span><span class="ts">14:36</span></p>
+<p><span class="tx">Dropout 层效果会更好但那并不是你想要的。</span><span class="ts">14:39</span></p>
+<p><span class="tx">在这种情况下你就无法进行有效的调试。</span><span class="ts">14:42</span></p>
+<p><span class="tx">也无法有效地改进模型。</span><span class="ts">14:46</span></p>
+<p><span class="tx">是的听你这么说我很高兴在 deeplearning.ai 的课程中。</span><span class="ts">14:49</span></p>
+<p><span class="tx">开课的时候首先讲了很多个星期的 Python 编程。</span><span class="ts">14:53</span></p>
+<p><span class="tx">是的很好。</span><span class="ts">14:57</span></p>
+<p><span class="tx">非常感谢你分享这些见解和建议。</span><span class="ts">14:58</span></p>
+<p><span class="tx">在深度学习的世界里你已经是许多人心目中的英雄。</span><span class="ts">15:01</span></p>
+<p><span class="tx">我很高兴也很感谢你今天能在这里与我们分享。</span><span class="ts">15:05</span></p>
+<p><span class="tx">谢谢你的邀请。</span><span class="ts">15:08</span></p>
+</main>
+<nav class="pager"><a href="P089.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P091.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 292 个带时间戳的段落、1 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P089.html" title="上一讲">↑</a><a href="P091.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

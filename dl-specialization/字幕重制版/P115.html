@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 115 讲 2.5 网络中的网络及1x1卷积 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程四 卷积神经网络</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 115 讲 2.5 网络中的网络及1x1卷积</h1>
+<p class="lead"><span>课程四 卷积神经网络</span><span>第二周</span><span>6:40</span><span>分 P 115</span><span>98 段</span><span>65 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P114.html">← 上一讲</a><span class="mid">第 115 / 184 讲</span><a class="next" href="P116.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">在设计卷积网络的架构时。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P115/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">其中一种很有用的想法是用1*1的卷积。</span><span class="ts">00:04</span></p>
+<p><span class="tx">现在你可能在想。</span><span class="ts">00:10</span></p>
+<p><span class="tx">1*1的卷积能做些什么呢？</span><span class="ts">00:11</span></p>
+<p><span class="tx">难道不就是数的相乘吗？</span><span class="ts">00:13</span></p>
+<p><span class="tx">这看起来是一件很滑稽的事。</span><span class="ts">00:16</span></p>
+<p><span class="tx">事实并非完全如此。</span><span class="ts">00:18</span></p>
+<figure class="shot"><img src="img/P115/kf002.jpg" alt="画面 00:19" loading="lazy"><figcaption>画面 00:19</figcaption></figure>
+<p><span class="tx">让我们来看看。</span><span class="ts">00:19</span></p>
+<p><span class="tx">这是一个1*1的过滤器。</span><span class="ts">00:21</span></p>
+<figure class="shot"><img src="img/P115/kf003.jpg" alt="画面 00:22" loading="lazy"><figcaption>画面 00:22</figcaption></figure>
+<p><span class="tx">我们会把数字2放进去。</span><span class="ts">00:23</span></p>
+<p><span class="tx">如果你把这个6*6的图像。</span><span class="ts">00:25</span></p>
+<p><span class="tx">这个6*6*1的图像去和这个1*1*1的滤波器做卷积。</span><span class="ts">00:28</span></p>
+<figure class="shot"><img src="img/P115/kf004.jpg" alt="画面 00:30" loading="lazy"><figcaption>画面 00:30</figcaption></figure>
+<p><span class="tx">你最终只是把这个图像乘以2。</span><span class="ts">00:32</span></p>
+<p><span class="tx">所以123最终变成246。</span><span class="ts">00:34</span></p>
+<figure class="shot"><img src="img/P115/kf005.jpg" alt="画面 00:34" loading="lazy"><figcaption>画面 00:34</figcaption></figure>
+<p><span class="tx">如此类推。</span><span class="ts">00:38</span></p>
+<p><span class="tx">所以通过一个1*1的过滤器做卷积。</span><span class="ts">00:41</span></p>
+<p><span class="tx">似乎不是特别有用。</span><span class="ts">00:44</span></p>
+<p><span class="tx">你只是把它乘以某个数字。</span><span class="ts">00:46</span></p>
+<p><span class="tx">但这是一个6*6*1一个通道图像的例子。</span><span class="ts">00:48</span></p>
+<figure class="shot"><img src="img/P115/kf006.jpg" alt="画面 00:50" loading="lazy"><figcaption>画面 00:50</figcaption></figure>
+<p><span class="tx">如果你有一个6*6*32而不是6*6*1（的图像。</span><span class="ts">00:54</span></p>
+<figure class="shot"><img src="img/P115/kf007.jpg" alt="画面 00:57" loading="lazy"><figcaption>画面 00:57</figcaption></figure>
+<p><span class="tx">那么和一个1*1的过滤器做卷积会更有意义。</span><span class="ts">00:59</span></p>
+<figure class="shot"><img src="img/P115/kf008.jpg" alt="画面 01:01" loading="lazy"><figcaption>画面 01:01</figcaption></figure>
+<p><span class="tx">一个1*1的卷积将会特别是。</span><span class="ts">01:05</span></p>
+<figure class="shot"><img src="img/P115/kf009.jpg" alt="画面 01:07" loading="lazy"><figcaption>画面 01:07</figcaption></figure>
+<p><span class="tx">逐一扫过这里的36个不同的位置。</span><span class="ts">01:09</span></p>
+<figure class="shot"><img src="img/P115/kf010.jpg" alt="画面 01:11" loading="lazy"><figcaption>画面 01:11</figcaption></figure>
+<p><span class="tx">然后进行对应元素间的乘法。</span><span class="ts">01:14</span></p>
+<figure class="shot"><img src="img/P115/kf011.jpg" alt="画面 01:16" loading="lazy"><figcaption>画面 01:16</figcaption></figure>
+<p><span class="tx">将左边的32个数和过滤器中的32个数相乘（做内积。</span><span class="ts">01:17</span></p>
+<figure class="shot"><img src="img/P115/kf012.jpg" alt="画面 01:19" loading="lazy"><figcaption>画面 01:19</figcaption></figure>
+<p><span class="tx">然后将一个非线性映射 ReLU（线性整流函数）作用于它。</span><span class="ts">01:22</span></p>
+<figure class="shot"><img src="img/P115/kf013.jpg" alt="画面 01:24" loading="lazy"><figcaption>画面 01:24</figcaption></figure>
+<p><span class="tx">以这36个位置中的一个为例。</span><span class="ts">01:27</span></p>
+<figure class="shot"><img src="img/P115/kf014.jpg" alt="画面 01:29" loading="lazy"><figcaption>画面 01:29</figcaption></figure>
+<p><span class="tx">比如这个立方体中的这一面。</span><span class="ts">01:30</span></p>
+<figure class="shot"><img src="img/P115/kf015.jpg" alt="画面 01:32" loading="lazy"><figcaption>画面 01:32</figcaption></figure>
+<p><span class="tx">你将这36个数乘以这整面中的这一条。</span><span class="ts">01:33</span></p>
+<figure class="shot"><img src="img/P115/kf016.jpg" alt="画面 01:35" loading="lazy"><figcaption>画面 01:35</figcaption></figure>
+<p><span class="tx">最后你会得到。</span><span class="ts">01:42</span></p>
+<p><span class="tx">一个实数，就像这里所画的，是其中一个输出值。</span><span class="ts">01:44</span></p>
+<figure class="shot"><img src="img/P115/kf017.jpg" alt="画面 01:46" loading="lazy"><figcaption>画面 01:46</figcaption></figure>
+<p><span class="tx">事实上你可以这样理解。</span><span class="ts">01:50</span></p>
+<figure class="shot"><img src="img/P115/kf018.jpg" alt="画面 01:52" loading="lazy"><figcaption>画面 01:52</figcaption></figure>
+<p><span class="tx">这个1*1*32的过滤器中的32个数。</span><span class="ts">01:53</span></p>
+<p><span class="tx">它类似于你有一个神经元。</span><span class="ts">01:57</span></p>
+<p><span class="tx">接收一个32个数的输入向量。</span><span class="ts">02:01</span></p>
+<p><span class="tx">将这一条位于相同位置，即相同高度和宽度，但位于32个不同通道的数。</span><span class="ts">02:07</span></p>
+<figure class="shot"><img src="img/P115/kf019.jpg" alt="画面 02:09" loading="lazy"><figcaption>画面 02:09</figcaption></figure>
+<p><span class="tx">和32个权重相乘。</span><span class="ts">02:13</span></p>
+<figure class="shot"><img src="img/P115/kf020.jpg" alt="画面 02:15" loading="lazy"><figcaption>画面 02:15</figcaption></figure>
+<p><span class="tx">然后将线性整流函数（ReLU）作用于它，再把对应的结果输出到这里。</span><span class="ts">02:16</span></p>
+<figure class="shot"><img src="img/P115/kf021.jpg" alt="画面 02:18" loading="lazy"><figcaption>画面 02:18</figcaption></figure>
+<p><span class="tx">更通常地。</span><span class="ts">02:23</span></p>
+<figure class="shot"><img src="img/P115/kf022.jpg" alt="画面 02:25" loading="lazy"><figcaption>画面 02:25</figcaption></figure>
+<p><span class="tx">而有多个过滤器。</span><span class="ts">02:29</span></p>
+<p><span class="tx">那么这类似于，你有不止一个单元，而有多个单元。</span><span class="ts">02:31</span></p>
+<figure class="shot"><img src="img/P115/kf023.jpg" alt="画面 02:33" loading="lazy"><figcaption>画面 02:33</figcaption></figure>
+<p><span class="tx">心接受用一面中的所有数为输入。</span><span class="ts">02:37</span></p>
+<figure class="shot"><img src="img/P115/kf024.jpg" alt="画面 02:39" loading="lazy"><figcaption>画面 02:39</figcaption></figure>
+<p><span class="tx">然后将它们生成为一个6*6*滤波器数的输出量。</span><span class="ts">02:41</span></p>
+<figure class="shot"><img src="img/P115/kf025.jpg" alt="画面 02:43" loading="lazy"><figcaption>画面 02:43</figcaption></figure>
+<p><span class="tx">所以对1*1卷积的一种理解是。</span><span class="ts">02:50</span></p>
+<figure class="shot"><img src="img/P115/kf026.jpg" alt="画面 02:52" loading="lazy"><figcaption>画面 02:52</figcaption></figure>
+<p><span class="tx">它本质上是一个完全连接的神经网络。</span><span class="ts">02:54</span></p>
+<figure class="shot"><img src="img/P115/kf027.jpg" alt="画面 02:56" loading="lazy"><figcaption>画面 02:56</figcaption></figure>
+<p><span class="tx">逐一作用于这36个不同的位置。</span><span class="ts">03:00</span></p>
+<figure class="shot"><img src="img/P115/kf028.jpg" alt="画面 03:02" loading="lazy"><figcaption>画面 03:02</figcaption></figure>
+<p><span class="tx">这个完全连接的神经网络所做的是。</span><span class="ts">03:04</span></p>
+<p><span class="tx">它接收32个数的输入，然后输出过滤器数个输出值。</span><span class="ts">03:06</span></p>
+<figure class="shot"><img src="img/P115/kf029.jpg" alt="画面 03:08" loading="lazy"><figcaption>画面 03:08</figcaption></figure>
+<p><span class="tx">所以要标记的话。</span><span class="ts">03:14</span></p>
+<p><span class="tx">它其实是 nc 上标 l+1（即 l+1层的通道数。</span><span class="ts">03:15</span></p>
+<p><span class="tx">如果这是往后一层的话。</span><span class="ts">03:16</span></p>
+<figure class="shot"><img src="img/P115/kf030.jpg" alt="画面 03:17" loading="lazy"><figcaption>画面 03:17</figcaption></figure>
+<p><span class="tx">然后对这36个位置的中每一个都进行相同的操作。</span><span class="ts">03:20</span></p>
+<figure class="shot"><img src="img/P115/kf031.jpg" alt="画面 03:22" loading="lazy"><figcaption>画面 03:22</figcaption></figure>
+<p><span class="tx">也就是对这6乘6个位置中的每一个（都进行相同的操作。</span><span class="ts">03:23</span></p>
+<p><span class="tx">你最终得到的输出是6*6*过滤器数。</span><span class="ts">03:25</span></p>
+<figure class="shot"><img src="img/P115/kf032.jpg" alt="画面 03:27" loading="lazy"><figcaption>画面 03:27</figcaption></figure>
+<p><span class="tx">这对你的输入量所进行的是一个非常不平凡的计算。</span><span class="ts">03:30</span></p>
+<figure class="shot"><img src="img/P115/kf033.jpg" alt="画面 03:32" loading="lazy"><figcaption>画面 03:32</figcaption></figure>
+<p><span class="tx">这个想法经常被称为1*1卷积。</span><span class="ts">03:36</span></p>
+<figure class="shot"><img src="img/P115/kf034.jpg" alt="画面 03:38" loading="lazy"><figcaption>画面 03:38</figcaption></figure>
+<figure class="shot"><img src="img/P115/kf035.jpg" alt="画面 03:43" loading="lazy"><figcaption>画面 03:43</figcaption></figure>
+<p><span class="tx">它源于这篇由。</span><span class="ts">03:47</span></p>
+<figure class="shot"><img src="img/P115/kf036.jpg" alt="画面 03:49" loading="lazy"><figcaption>画面 03:49</figcaption></figure>
+<figure class="shot"><img src="img/P115/kf037.jpg" alt="画面 03:52" loading="lazy"><figcaption>画面 03:52</figcaption></figure>
+<p><span class="tx">虽然这篇论文中的结构细节没有被广泛地使用。</span><span class="ts">03:54</span></p>
+<figure class="shot"><img src="img/P115/kf038.jpg" alt="画面 03:56" loading="lazy"><figcaption>画面 03:56</figcaption></figure>
+<p><span class="tx">这个1*1卷积的想法。</span><span class="ts">03:59</span></p>
+<figure class="shot"><img src="img/P115/kf039.jpg" alt="画面 04:01" loading="lazy"><figcaption>画面 04:01</figcaption></figure>
+<p><span class="tx">有时也被称为网中网的想法，有很大的影响力。</span><span class="ts">04:02</span></p>
+<figure class="shot"><img src="img/P115/kf040.jpg" alt="画面 04:04" loading="lazy"><figcaption>画面 04:04</figcaption></figure>
+<p><span class="tx">影响了许多其他的神经网络架构。</span><span class="ts">04:06</span></p>
+<figure class="shot"><img src="img/P115/kf041.jpg" alt="画面 04:08" loading="lazy"><figcaption>画面 04:08</figcaption></figure>
+<p><span class="tx">包括我们在下一个视频中会看到的 inceptionnetwork。</span><span class="ts">04:09</span></p>
+<figure class="shot"><img src="img/P115/kf042.jpg" alt="画面 04:11" loading="lazy"><figcaption>画面 04:11</figcaption></figure>
+<p><span class="tx">不过举一个1*1卷积有应用价值的例子。</span><span class="ts">04:12</span></p>
+<figure class="shot"><img src="img/P115/kf043.jpg" alt="画面 04:14" loading="lazy"><figcaption>画面 04:14</figcaption></figure>
+<p><span class="tx">这是一个你会用到它的时候。</span><span class="ts">04:17</span></p>
+<p><span class="tx">假设你有一个28*28*192的立方体。</span><span class="ts">04:19</span></p>
+<figure class="shot"><img src="img/P115/kf044.jpg" alt="画面 04:19" loading="lazy"><figcaption>画面 04:19</figcaption></figure>
+<p><span class="tx">如果你想缩小它的高度和宽度。</span><span class="ts">04:24</span></p>
+<p><span class="tx">你可以使用一层池化层。</span><span class="ts">04:26</span></p>
+<p><span class="tx">我们知道怎样做。</span><span class="ts">04:28</span></p>
+<p><span class="tx">但如果通道数过大，我们就想缩小它。</span><span class="ts">04:29</span></p>
+<figure class="shot"><img src="img/P115/kf045.jpg" alt="画面 04:31" loading="lazy"><figcaption>画面 04:31</figcaption></figure>
+<p><span class="tx">你会如何将它缩小到28*28*32的大小呢？</span><span class="ts">04:35</span></p>
+<figure class="shot"><img src="img/P115/kf046.jpg" alt="画面 04:37" loading="lazy"><figcaption>画面 04:37</figcaption></figure>
+<p><span class="tx">那么你可以使用32个1*1的过滤器。</span><span class="ts">04:41</span></p>
+<figure class="shot"><img src="img/P115/kf047.jpg" alt="画面 04:43" loading="lazy"><figcaption>画面 04:43</figcaption></figure>
+<p><span class="tx">从技术上说，每一个滤波器将会是1*1*192大小的。</span><span class="ts">04:49</span></p>
+<figure class="shot"><img src="img/P115/kf048.jpg" alt="画面 04:51" loading="lazy"><figcaption>画面 04:51</figcaption></figure>
+<p><span class="tx">因为过滤器的通道数。</span><span class="ts">04:53</span></p>
+<figure class="shot"><img src="img/P115/kf049.jpg" alt="画面 04:55" loading="lazy"><figcaption>画面 04:55</figcaption></figure>
+<p><span class="tx">需要和输入量的通道数一致。</span><span class="ts">04:56</span></p>
+<p><span class="tx">但由于你使用了32个滤波器，这个过程的输出将会是28*28*32大小的立方体。</span><span class="ts">04:59</span></p>
+<figure class="shot"><img src="img/P115/kf050.jpg" alt="画面 05:01" loading="lazy"><figcaption>画面 05:01</figcaption></figure>
+<p><span class="tx">这是一种让你缩小 nc 的方式。</span><span class="ts">05:08</span></p>
+<figure class="shot"><img src="img/P115/kf051.jpg" alt="画面 05:10" loading="lazy"><figcaption>画面 05:10</figcaption></figure>
+<p><span class="tx">而池化层我只可以用它来缩小 nh 和 nw。</span><span class="ts">05:13</span></p>
+<figure class="shot"><img src="img/P115/kf052.jpg" alt="画面 05:15" loading="lazy"><figcaption>画面 05:15</figcaption></figure>
+<p><span class="tx">即这个立方体的高度和宽度。</span><span class="ts">05:18</span></p>
+<figure class="shot"><img src="img/P115/kf053.jpg" alt="画面 05:20" loading="lazy"><figcaption>画面 05:20</figcaption></figure>
+<p><span class="tx">我们会在之后看到。</span><span class="ts">05:21</span></p>
+<p><span class="tx">这个1*1卷积的想法是如何缩小通道数。</span><span class="ts">05:24</span></p>
+<figure class="shot"><img src="img/P115/kf054.jpg" alt="画面 05:26" loading="lazy"><figcaption>画面 05:26</figcaption></figure>
+<p><span class="tx">从而达到在某些网络中减少计算量的目的的。</span><span class="ts">05:29</span></p>
+<figure class="shot"><img src="img/P115/kf055.jpg" alt="画面 05:31" loading="lazy"><figcaption>画面 05:31</figcaption></figure>
+<p><span class="tx">当然如果你想要保持192个通道数，这也是可行的。</span><span class="ts">05:32</span></p>
+<figure class="shot"><img src="img/P115/kf056.jpg" alt="画面 05:34" loading="lazy"><figcaption>画面 05:34</figcaption></figure>
+<p><span class="tx">这时1*1卷积的效果是增加非线性性。</span><span class="ts">05:38</span></p>
+<figure class="shot"><img src="img/P115/kf057.jpg" alt="画面 05:40" loading="lazy"><figcaption>画面 05:40</figcaption></figure>
+<p><span class="tx">它通过添加一层输入28*28*192再输出28*28*192（的操作。</span><span class="ts">05:42</span></p>
+<figure class="shot"><img src="img/P115/kf058.jpg" alt="画面 05:44" loading="lazy"><figcaption>画面 05:44</figcaption></figure>
+<p><span class="tx">使得你的网络可以学习到更复杂函数形式。</span><span class="ts">05:46</span></p>
+<figure class="shot"><img src="img/P115/kf059.jpg" alt="画面 05:48" loading="lazy"><figcaption>画面 05:48</figcaption></figure>
+<p><span class="tx">因此这就是一个1*1的卷积层。</span><span class="ts">05:53</span></p>
+<p><span class="tx">如何可以做一些不平凡的操作。</span><span class="ts">05:55</span></p>
+<figure class="shot"><img src="img/P115/kf060.jpg" alt="画面 05:57" loading="lazy"><figcaption>画面 05:57</figcaption></figure>
+<p><span class="tx">以及在神经网络中增加非线性性。</span><span class="ts">05:59</span></p>
+<figure class="shot"><img src="img/P115/kf061.jpg" alt="画面 06:01" loading="lazy"><figcaption>画面 06:01</figcaption></figure>
+<p><span class="tx">以及允许你减少，或不改变或如果你愿意的话。</span><span class="ts">06:02</span></p>
+<figure class="shot"><img src="img/P115/kf062.jpg" alt="画面 06:04" loading="lazy"><figcaption>画面 06:04</figcaption></figure>
+<p><span class="tx">增加输入的通道数。</span><span class="ts">06:05</span></p>
+<figure class="shot"><img src="img/P115/kf063.jpg" alt="画面 06:07" loading="lazy"><figcaption>画面 06:07</figcaption></figure>
+<p><span class="tx">接下来你会看到这在构建 inceptionnetwork 中是十分有用。</span><span class="ts">06:09</span></p>
+<figure class="shot"><img src="img/P115/kf064.jpg" alt="画面 06:11" loading="lazy"><figcaption>画面 06:11</figcaption></figure>
+<p><span class="tx">让我们在下一个视频中继续。</span><span class="ts">06:14</span></p>
+<figure class="shot"><img src="img/P115/kf065.jpg" alt="画面 06:16" loading="lazy"><figcaption>画面 06:16</figcaption></figure>
+<p><span class="tx">因此你现在看到了一个1*1的卷积操作。</span><span class="ts">06:17</span></p>
+<p><span class="tx">实际上是一个非常不平凡的操作，它使得你可以缩小。</span><span class="ts">06:23</span></p>
+<p><span class="tx">输入体积的通道数。</span><span class="ts">06:27</span></p>
+<p><span class="tx">或不改变它，或如果你想的话，甚至增加它。</span><span class="ts">06:29</span></p>
+<p><span class="tx">在下一视频中。</span><span class="ts">06:32</span></p>
+<p><span class="tx">你会看到它可以被用来构建。</span><span class="ts">06:34</span></p>
+</main>
+<nav class="pager"><a href="P114.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P116.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 98 个带时间戳的段落、65 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P114.html" title="上一讲">↑</a><a href="P116.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

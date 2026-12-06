@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 84 讲 1.7 什么时候该改变开发_测试集和指标 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程三 结构化机器学习项目</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 84 讲 1.7 什么时候该改变开发_测试集和指标</h1>
+<p class="lead"><span>课程三 结构化机器学习项目</span><span>第一周</span><span>11:08</span><span>分 P 84</span><span>166 段</span><span>111 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P083.html">← 上一讲</a><span class="mid">第 84 / 184 讲</span><a class="next" href="P085.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">我们已经学习了如何设置开发集和评估指标。</span><span class="ts">00:00</span></p>
+<p><span class="tx">这就好比确定你的团队要瞄准的靶子。</span><span class="ts">00:04</span></p>
+<p><span class="tx">可有时候项目进行到一半你可能会发现。</span><span class="ts">00:08</span></p>
+<p><span class="tx">靶子放错了位置。</span><span class="ts">00:10</span></p>
+<p><span class="tx">这时候就应该移动你的靶子。</span><span class="ts">00:13</span></p>
+<p><span class="tx">让我们看一个例子。</span><span class="ts">00:15</span></p>
+<p><span class="tx">假设你决定构建一个猫分类器。</span><span class="ts">00:17</span></p>
+<figure class="shot"><img src="img/P084/kf001.jpg" alt="画面 00:19" loading="lazy"><figcaption>画面 00:19</figcaption></figure>
+<p><span class="tx">用于寻找猫的图像并展现给爱猫的用户，你决定使用分类误差作为评估指标。</span><span class="ts">00:22</span></p>
+<figure class="shot"><img src="img/P084/kf002.jpg" alt="画面 00:24" loading="lazy"><figcaption>画面 00:24</figcaption></figure>
+<p><span class="tx">算法 A 和算法 B 分别有。</span><span class="ts">00:27</span></p>
+<figure class="shot"><img src="img/P084/kf003.jpg" alt="画面 00:29" loading="lazy"><figcaption>画面 00:29</figcaption></figure>
+<p><span class="tx">3%和5%的误差。</span><span class="ts">00:30</span></p>
+<p><span class="tx">看起来算法 A 表现得更好。</span><span class="ts">00:32</span></p>
+<p><span class="tx">可是当你实际测试和检查这些算法时。</span><span class="ts">00:35</span></p>
+<figure class="shot"><img src="img/P084/kf004.jpg" alt="画面 00:37" loading="lazy"><figcaption>画面 00:37</figcaption></figure>
+<p><span class="tx">发现算法 A 由于某些原因会将很多色情图片也分类为猫。</span><span class="ts">00:39</span></p>
+<figure class="shot"><img src="img/P084/kf005.jpg" alt="画面 00:41" loading="lazy"><figcaption>画面 00:41</figcaption></figure>
+<p><span class="tx">假如你将算法 A 投入使用用户们的确。</span><span class="ts">00:44</span></p>
+<figure class="shot"><img src="img/P084/kf006.jpg" alt="画面 00:46" loading="lazy"><figcaption>画面 00:46</figcaption></figure>
+<p><span class="tx">可以看到更多猫的图片毕竟它只有3%的误差。</span><span class="ts">00:47</span></p>
+<figure class="shot"><img src="img/P084/kf007.jpg" alt="画面 00:49" loading="lazy"><figcaption>画面 00:49</figcaption></figure>
+<p><span class="tx">可是与此同时该算法也会向用户。</span><span class="ts">00:52</span></p>
+<p><span class="tx">展示一些色情图片不论是对你的公司还是客户来说。</span><span class="ts">00:54</span></p>
+<figure class="shot"><img src="img/P084/kf008.jpg" alt="画面 00:56" loading="lazy"><figcaption>画面 00:56</figcaption></figure>
+<p><span class="tx">这都是无法容忍的。</span><span class="ts">00:58</span></p>
+<p><span class="tx">相比之下算法 B 有5%的误差。</span><span class="ts">01:00</span></p>
+<figure class="shot"><img src="img/P084/kf009.jpg" alt="画面 01:00" loading="lazy"><figcaption>画面 01:00</figcaption></figure>
+<p><span class="tx">虽然能得到的猫的图片较少但是不会有色情图片。</span><span class="ts">01:04</span></p>
+<figure class="shot"><img src="img/P084/kf010.jpg" alt="画面 01:06" loading="lazy"><figcaption>画面 01:06</figcaption></figure>
+<p><span class="tx">所以无论是从你的公司的角度。</span><span class="ts">01:09</span></p>
+<p><span class="tx">还是从用户的角度来看。</span><span class="ts">01:11</span></p>
+<figure class="shot"><img src="img/P084/kf011.jpg" alt="画面 01:11" loading="lazy"><figcaption>画面 01:11</figcaption></figure>
+<p><span class="tx">算法 B 实际上是一个更好的算法。</span><span class="ts">01:14</span></p>
+<p><span class="tx">因为它不会让色情图像通过。</span><span class="ts">01:16</span></p>
+<figure class="shot"><img src="img/P084/kf012.jpg" alt="画面 01:18" loading="lazy"><figcaption>画面 01:18</figcaption></figure>
+<p><span class="tx">在这个例子中。</span><span class="ts">01:20</span></p>
+<figure class="shot"><img src="img/P084/kf013.jpg" alt="画面 01:22" loading="lazy"><figcaption>画面 01:22</figcaption></figure>
+<p><span class="tx">尽管算法 A 在评估指标上表现得更好。</span><span class="ts">01:23</span></p>
+<figure class="shot"><img src="img/P084/kf014.jpg" alt="画面 01:25" loading="lazy"><figcaption>画面 01:25</figcaption></figure>
+<p><span class="tx">只有3%的误差可实际上这个算法很糟糕。</span><span class="ts">01:26</span></p>
+<figure class="shot"><img src="img/P084/kf015.jpg" alt="画面 01:28" loading="lazy"><figcaption>画面 01:28</figcaption></figure>
+<p><span class="tx">在这个例子中评估指标和开发集。</span><span class="ts">01:30</span></p>
+<figure class="shot"><img src="img/P084/kf016.jpg" alt="画面 01:32" loading="lazy"><figcaption>画面 01:32</figcaption></figure>
+<p><span class="tx">都倾向于选择算法 A 因为根据评估指标。</span><span class="ts">01:34</span></p>
+<figure class="shot"><img src="img/P084/kf017.jpg" alt="画面 01:36" loading="lazy"><figcaption>画面 01:36</figcaption></figure>
+<p><span class="tx">算法 A 的误差更低效果更好然而你和你的用户。</span><span class="ts">01:39</span></p>
+<figure class="shot"><img src="img/P084/kf018.jpg" alt="画面 01:41" loading="lazy"><figcaption>画面 01:41</figcaption></figure>
+<p><span class="tx">3因为它不会让色情图片通过更倾向于选择算法 B。</span><span class="ts">01:44</span></p>
+<figure class="shot"><img src="img/P084/kf019.jpg" alt="画面 01:46" loading="lazy"><figcaption>画面 01:46</figcaption></figure>
+<p><span class="tx">在这种情况下。</span><span class="ts">01:51</span></p>
+<p><span class="tx">当你的评估指标。</span><span class="ts">01:53</span></p>
+<figure class="shot"><img src="img/P084/kf020.jpg" alt="画面 01:53" loading="lazy"><figcaption>画面 01:53</figcaption></figure>
+<p><span class="tx">无法正确地对算法的优劣进行排序时。</span><span class="ts">01:56</span></p>
+<figure class="shot"><img src="img/P084/kf021.jpg" alt="画面 01:58" loading="lazy"><figcaption>画面 01:58</figcaption></figure>
+<p><span class="tx">就像此例中错误地判断算法 A 更优秀。</span><span class="ts">02:00</span></p>
+<figure class="shot"><img src="img/P084/kf022.jpg" alt="画面 02:02" loading="lazy"><figcaption>画面 02:02</figcaption></figure>
+<p><span class="tx">这时你就应该。</span><span class="ts">02:04</span></p>
+<p><span class="tx">修改评估指标可能也要修改开发集或测试集。</span><span class="ts">02:06</span></p>
+<figure class="shot"><img src="img/P084/kf023.jpg" alt="画面 02:08" loading="lazy"><figcaption>画面 02:08</figcaption></figure>
+<p><span class="tx">在这个例子中所使用的分类误差指标。</span><span class="ts">02:14</span></p>
+<figure class="shot"><img src="img/P084/kf024.jpg" alt="画面 02:16" loading="lazy"><figcaption>画面 02:16</figcaption></figure>
+<p><span class="tx">可以写为如下的形式1除以 mdev。</span><span class="ts">02:17</span></p>
+<figure class="shot"><img src="img/P084/kf025.jpg" alt="画面 02:19" loading="lazy"><figcaption>画面 02:19</figcaption></figure>
+<p><span class="tx">mdev 是开发集中的样例数量。</span><span class="ts">02:21</span></p>
+<figure class="shot"><img src="img/P084/kf026.jpg" alt="画面 02:23" loading="lazy"><figcaption>画面 02:23</figcaption></figure>
+<p><span class="tx">对开发集中第 i 个样例的预测。</span><span class="ts">02:31</span></p>
+<figure class="shot"><img src="img/P084/kf027.jpg" alt="画面 02:33" loading="lazy"><figcaption>画面 02:33</figcaption></figure>
+<p><span class="tx">是否不等于实际标签进行求和。</span><span class="ts">02:38</span></p>
+<figure class="shot"><img src="img/P084/kf028.jpg" alt="画面 02:40" loading="lazy"><figcaption>画面 02:40</figcaption></figure>
+<p><span class="tx">y.pred 这个符号表示预测值。</span><span class="ts">02:45</span></p>
+<figure class="shot"><img src="img/P084/kf029.jpg" alt="画面 02:47" loading="lazy"><figcaption>画面 02:47</figcaption></figure>
+<p><span class="tx">取值为0或1。</span><span class="ts">02:51</span></p>
+<p><span class="tx">这个符号表示一个函数。</span><span class="ts">02:52</span></p>
+<figure class="shot"><img src="img/P084/kf030.jpg" alt="画面 02:53" loading="lazy"><figcaption>画面 02:53</figcaption></figure>
+<p><span class="tx">用来统计使括号里的式子为真的样例的数量。</span><span class="ts">02:55</span></p>
+<figure class="shot"><img src="img/P084/kf031.jpg" alt="画面 02:57" loading="lazy"><figcaption>画面 02:57</figcaption></figure>
+<p><span class="tx">这个公式统计了分类错误的样例的数量。</span><span class="ts">03:01</span></p>
+<figure class="shot"><img src="img/P084/kf032.jpg" alt="画面 03:03" loading="lazy"><figcaption>画面 03:03</figcaption></figure>
+<p><span class="tx">这个评价指标的问题在于。</span><span class="ts">03:07</span></p>
+<figure class="shot"><img src="img/P084/kf033.jpg" alt="画面 03:09" loading="lazy"><figcaption>画面 03:09</figcaption></figure>
+<p><span class="tx">它对色情图片和非色情图片一视同仁。</span><span class="ts">03:10</span></p>
+<figure class="shot"><img src="img/P084/kf034.jpg" alt="画面 03:12" loading="lazy"><figcaption>画面 03:12</figcaption></figure>
+<p><span class="tx">然而实际上你不希望分类器错误地标记色情图片。</span><span class="ts">03:14</span></p>
+<figure class="shot"><img src="img/P084/kf035.jpg" alt="画面 03:16" loading="lazy"><figcaption>画面 03:16</figcaption></figure>
+<p><span class="tx">例如将一张色情图片分类为猫。</span><span class="ts">03:19</span></p>
+<figure class="shot"><img src="img/P084/kf036.jpg" alt="画面 03:21" loading="lazy"><figcaption>画面 03:21</figcaption></figure>
+<p><span class="tx">然后展现给毫无防备的用户。</span><span class="ts">03:22</span></p>
+<figure class="shot"><img src="img/P084/kf037.jpg" alt="画面 03:24" loading="lazy"><figcaption>画面 03:24</figcaption></figure>
+<p><span class="tx">用户看到这样的图片一定会非常不满。</span><span class="ts">03:25</span></p>
+<figure class="shot"><img src="img/P084/kf038.jpg" alt="画面 03:27" loading="lazy"><figcaption>画面 03:27</figcaption></figure>
+<p><span class="tx">改良这个评估指标的一种方法是在这里加入一个权重项。</span><span class="ts">03:32</span></p>
+<figure class="shot"><img src="img/P084/kf039.jpg" alt="画面 03:34" loading="lazy"><figcaption>画面 03:34</figcaption></figure>
+<p><span class="tx">称为 w 个（1）当 x^（i）不是色情图片时令 w^（1）=1。</span><span class="ts">03:39</span></p>
+<figure class="shot"><img src="img/P084/kf040.jpg" alt="画面 03:41" loading="lazy"><figcaption>画面 03:41</figcaption></figure>
+<p><span class="tx">当图片是色情图片时。</span><span class="ts">03:49</span></p>
+<figure class="shot"><img src="img/P084/kf041.jpg" alt="画面 03:51" loading="lazy"><figcaption>画面 03:51</figcaption></figure>
+<p><span class="tx">令 w^（）=10或者更大比如100。</span><span class="ts">03:54</span></p>
+<p><span class="tx">这样你对色情图片的样例~。</span><span class="ts">04:01</span></p>
+<figure class="shot"><img src="img/P084/kf042.jpg" alt="画面 04:03" loading="lazy"><figcaption>画面 04:03</figcaption></figure>
+<p><span class="tx">赋予了更大的权重当算法错误地将。</span><span class="ts">04:06</span></p>
+<figure class="shot"><img src="img/P084/kf043.jpg" alt="画面 04:08" loading="lazy"><figcaption>画面 04:08</figcaption></figure>
+<p><span class="tx">色情图像分类为猫时。</span><span class="ts">04:10</span></p>
+<figure class="shot"><img src="img/P084/kf044.jpg" alt="画面 04:12" loading="lazy"><figcaption>画面 04:12</figcaption></figure>
+<p><span class="tx">将产生更大的误差值。</span><span class="ts">04:13</span></p>
+<p><span class="tx">在这个例子中。</span><span class="ts">04:17</span></p>
+<p><span class="tx">我们为色情图像的分类加上了10倍的权重。</span><span class="ts">04:20</span></p>
+<figure class="shot"><img src="img/P084/kf045.jpg" alt="画面 04:22" loading="lazy"><figcaption>画面 04:22</figcaption></figure>
+<p><span class="tx">如果需要归一化常数。</span><span class="ts">04:26</span></p>
+<p><span class="tx">这一项会变成对 w（i）求和。</span><span class="ts">04:28</span></p>
+<figure class="shot"><img src="img/P084/kf046.jpg" alt="画面 04:28" loading="lazy"><figcaption>画面 04:28</figcaption></figure>
+<p><span class="tx">从而令误差值仍在0和1之间。</span><span class="ts">04:31</span></p>
+<p><span class="tx">这里权重的细节并不重要?实际上要实现这个权重。</span><span class="ts">04:36</span></p>
+<figure class="shot"><img src="img/P084/kf047.jpg" alt="画面 04:38" loading="lazy"><figcaption>画面 04:38</figcaption></figure>
+<p><span class="tx">你需要检查一遍开发集和测试集。</span><span class="ts">04:41</span></p>
+<figure class="shot"><img src="img/P084/kf048.jpg" alt="画面 04:43" loading="lazy"><figcaption>画面 04:43</figcaption></figure>
+<p><span class="tx">将其中的色情图片标记出来。</span><span class="ts">04:44</span></p>
+<figure class="shot"><img src="img/P084/kf049.jpg" alt="画面 04:46" loading="lazy"><figcaption>画面 04:46</figcaption></figure>
+<p><span class="tx">这样才能实现这个权重函数。</span><span class="ts">04:48</span></p>
+<p><span class="tx">需要记住的是。</span><span class="ts">04:51</span></p>
+<p><span class="tx">当你发现评估指标。</span><span class="ts">04:54</span></p>
+<p><span class="tx">无法对算法的优劣给出正确的排序时。</span><span class="ts">04:57</span></p>
+<figure class="shot"><img src="img/P084/kf050.jpg" alt="画面 04:59" loading="lazy"><figcaption>画面 04:59</figcaption></figure>
+<p><span class="tx">那么就需要考虑定义一个新的评估指标。</span><span class="ts">05:02</span></p>
+<figure class="shot"><img src="img/P084/kf051.jpg" alt="画面 05:04" loading="lazy"><figcaption>画面 05:04</figcaption></figure>
+<p><span class="tx">这里的例子只是定义评估指标的一种方法。</span><span class="ts">05:07</span></p>
+<figure class="shot"><img src="img/P084/kf052.jpg" alt="画面 05:09" loading="lazy"><figcaption>画面 05:09</figcaption></figure>
+<p><span class="tx">评价指标的目的是为了能够准确地告诉你。</span><span class="ts">05:13</span></p>
+<figure class="shot"><img src="img/P084/kf053.jpg" alt="画面 05:15" loading="lazy"><figcaption>画面 05:15</figcaption></figure>
+<p><span class="tx">给出两个分类器哪一个更适合你的应用。</span><span class="ts">05:16</span></p>
+<figure class="shot"><img src="img/P084/kf054.jpg" alt="画面 05:18" loading="lazy"><figcaption>画面 05:18</figcaption></figure>
+<p><span class="tx">就本次视频的目标而言。</span><span class="ts">05:21</span></p>
+<p><span class="tx">大家不需要太关心如何定义新的误差指标。</span><span class="ts">05:22</span></p>
+<figure class="shot"><img src="img/P084/kf055.jpg" alt="画面 05:24" loading="lazy"><figcaption>画面 05:24</figcaption></figure>
+<p><span class="tx">重点是如果你对原有的误差指标不满意。</span><span class="ts">05:26</span></p>
+<figure class="shot"><img src="img/P084/kf056.jpg" alt="画面 05:28" loading="lazy"><figcaption>画面 05:28</figcaption></figure>
+<p><span class="tx">那就不要将就着使用这个你不满意的指标。</span><span class="ts">05:30</span></p>
+<figure class="shot"><img src="img/P084/kf057.jpg" alt="画面 05:32" loading="lazy"><figcaption>画面 05:32</figcaption></figure>
+<p><span class="tx">而是定义一个新的指标亻使其能够更好地。</span><span class="ts">05:34</span></p>
+<figure class="shot"><img src="img/P084/kf058.jpg" alt="画面 05:36" loading="lazy"><figcaption>画面 05:36</figcaption></figure>
+<p><span class="tx">反应你的偏好以符合你对更好的算法的定义。</span><span class="ts">05:37</span></p>
+<figure class="shot"><img src="img/P084/kf059.jpg" alt="画面 05:39" loading="lazy"><figcaption>画面 05:39</figcaption></figure>
+<p><span class="tx">也许你已经注意到了目前为止我们只讨论了。</span><span class="ts">05:40</span></p>
+<figure class="shot"><img src="img/P084/kf060.jpg" alt="画面 05:42" loading="lazy"><figcaption>画面 05:42</figcaption></figure>
+<p><span class="tx">如何定义一个指标来评估分类器。</span><span class="ts">05:43</span></p>
+<figure class="shot"><img src="img/P084/kf061.jpg" alt="画面 05:45" loading="lazy"><figcaption>画面 05:45</figcaption></figure>
+<p><span class="tx">我们定义了一个评估指标来帮助我们。</span><span class="ts">05:47</span></p>
+<figure class="shot"><img src="img/P084/kf062.jpg" alt="画面 05:49" loading="lazy"><figcaption>画面 05:49</figcaption></figure>
+<p><span class="tx">更好地对分类器进行排序。</span><span class="ts">05:51</span></p>
+<figure class="shot"><img src="img/P084/kf063.jpg" alt="画面 05:53" loading="lazy"><figcaption>画面 05:53</figcaption></figure>
+<p><span class="tx">以区别它们在区分色情图片上的不同水平。</span><span class="ts">05:54</span></p>
+<figure class="shot"><img src="img/P084/kf064.jpg" alt="画面 05:56" loading="lazy"><figcaption>画面 05:56</figcaption></figure>
+<p><span class="tx">这其实就是正交化思想的一个例子。</span><span class="ts">05:58</span></p>
+<figure class="shot"><img src="img/P084/kf065.jpg" alt="画面 06:00" loading="lazy"><figcaption>画面 06:00</figcaption></figure>
+<p><span class="tx">我认为应该将机器学习问题分解成独立的步骤。</span><span class="ts">06:02</span></p>
+<figure class="shot"><img src="img/P084/kf066.jpg" alt="画面 06:04" loading="lazy"><figcaption>画面 06:04</figcaption></figure>
+<p><span class="tx">第一步是确定一个指标以衡量分类器在你的目标上的性能。</span><span class="ts">06:06</span></p>
+<figure class="shot"><img src="img/P084/kf067.jpg" alt="画面 06:08" loading="lazy"><figcaption>画面 06:08</figcaption></figure>
+<p><span class="tx">然后我再单独地考虎如何在这个指标上得到很好的性能。</span><span class="ts">06:15</span></p>
+<figure class="shot"><img src="img/P084/kf068.jpg" alt="画面 06:17" loading="lazy"><figcaption>画面 06:17</figcaption></figure>
+<p><span class="tx">所以可以把机械学习任务看成是两个独立的步骤。</span><span class="ts">06:22</span></p>
+<figure class="shot"><img src="img/P084/kf069.jpg" alt="画面 06:24" loading="lazy"><figcaption>画面 06:24</figcaption></figure>
+<p><span class="tx">用靶子来比喻。</span><span class="ts">06:27</span></p>
+<p><span class="tx">第一步是摆放靶子。</span><span class="ts">06:29</span></p>
+<figure class="shot"><img src="img/P084/kf070.jpg" alt="画面 06:29" loading="lazy"><figcaption>画面 06:29</figcaption></figure>
+<p><span class="tx">确定你要瞄准的地方这是一个完全独立的步骤。</span><span class="ts">06:33</span></p>
+<figure class="shot"><img src="img/P084/kf071.jpg" alt="画面 06:35" loading="lazy"><figcaption>画面 06:35</figcaption></figure>
+<p><span class="tx">这就像是一个你可以调节的旋钮。</span><span class="ts">06:38</span></p>
+<figure class="shot"><img src="img/P084/kf072.jpg" alt="画面 06:40" loading="lazy"><figcaption>画面 06:40</figcaption></figure>
+<p><span class="tx">用于独立地调整靶子摆放的位置。</span><span class="ts">06:41</span></p>
+<p><span class="tx">至于如何准确地瞄准和射中这个靶子。</span><span class="ts">06:44</span></p>
+<figure class="shot"><img src="img/P084/kf073.jpg" alt="画面 06:46" loading="lazy"><figcaption>画面 06:46</figcaption></figure>
+<p><span class="tx">则由另一个独立的旋钮进行调节。</span><span class="ts">06:49</span></p>
+<figure class="shot"><img src="img/P084/kf074.jpg" alt="画面 06:51" loading="lazy"><figcaption>画面 06:51</figcaption></figure>
+<p><span class="tx">第一步先定义评估指标第二步再做别的事情。</span><span class="ts">06:59</span></p>
+<figure class="shot"><img src="img/P084/kf075.jpg" alt="画面 07:01" loading="lazy"><figcaption>画面 07:01</figcaption></figure>
+<p><span class="tx">就像射靶。</span><span class="ts">07:07</span></p>
+<p><span class="tx">也许你的学习算法在优化这样一个代价函数。</span><span class="ts">07:09</span></p>
+<figure class="shot"><img src="img/P084/kf076.jpg" alt="画面 07:11" loading="lazy"><figcaption>画面 07:11</figcaption></figure>
+<p><span class="tx">在训练集上对损失之和进行最小化。</span><span class="ts">07:12</span></p>
+<figure class="shot"><img src="img/P084/kf077.jpg" alt="画面 07:14" loading="lazy"><figcaption>画面 07:14</figcaption></figure>
+<p><span class="tx">你也可以修改这个代价函数。</span><span class="ts">07:22</span></p>
+<figure class="shot"><img src="img/P084/kf078.jpg" alt="画面 07:24" loading="lazy"><figcaption>画面 07:24</figcaption></figure>
+<p><span class="tx">来引入这些权重。</span><span class="ts">07:26</span></p>
+<p><span class="tx">可能最后还要修改这个归一化常数。</span><span class="ts">07:29</span></p>
+<p><span class="tx">修改为1除以对 w 个（0）求和。</span><span class="ts">07:32</span></p>
+<figure class="shot"><img src="img/P084/kf079.jpg" alt="画面 07:34" loading="lazy"><figcaption>画面 07:34</figcaption></figure>
+<p><span class="tx">再次强调如何定义代价函数并不是重点。</span><span class="ts">07:35</span></p>
+<p><span class="tx">重点是这种正交化的思想放置靶子是第一步。</span><span class="ts">07:37</span></p>
+<figure class="shot"><img src="img/P084/kf080.jpg" alt="画面 07:39" loading="lazy"><figcaption>画面 07:39</figcaption></figure>
+<p><span class="tx">瞄准和射击靶子是另一个独立的步骤单独地进行。</span><span class="ts">07:43</span></p>
+<figure class="shot"><img src="img/P084/kf081.jpg" alt="画面 07:45" loading="lazy"><figcaption>画面 07:45</figcaption></figure>
+<p><span class="tx">换句话说我建议大家。</span><span class="ts">07:49</span></p>
+<p><span class="tx">将定义指标看成是一步在定义了指标之后。</span><span class="ts">07:50</span></p>
+<figure class="shot"><img src="img/P084/kf082.jpg" alt="画面 07:52" loading="lazy"><figcaption>画面 07:52</figcaption></figure>
+<p><span class="tx">再考虎如何在这个指标上做好。</span><span class="ts">07:56</span></p>
+<p><span class="tx">有时可能需要修改神经网络所优化的代价函数。</span><span class="ts">07:58</span></p>
+<figure class="shot"><img src="img/P084/kf083.jpg" alt="画面 08:00" loading="lazy"><figcaption>画面 08:00</figcaption></figure>
+<p><span class="tx">在进入下一个章节前让我们再看一个例子。</span><span class="ts">08:01</span></p>
+<figure class="shot"><img src="img/P084/kf084.jpg" alt="画面 08:03" loading="lazy"><figcaption>画面 08:03</figcaption></figure>
+<p><span class="tx">假设我们有两个猫分类器 A 和 B。</span><span class="ts">08:04</span></p>
+<figure class="shot"><img src="img/P084/kf085.jpg" alt="画面 08:06" loading="lazy"><figcaption>画面 08:06</figcaption></figure>
+<p><span class="tx">它们在开发集上的误差分别为3%和5%。</span><span class="ts">08:09</span></p>
+<figure class="shot"><img src="img/P084/kf086.jpg" alt="画面 08:12" loading="lazy"><figcaption>画面 08:12</figcaption></figure>
+<p><span class="tx">或者是在测试集上的误差其中的图片是从网上下载的。</span><span class="ts">08:14</span></p>
+<figure class="shot"><img src="img/P084/kf087.jpg" alt="画面 08:16" loading="lazy"><figcaption>画面 08:16</figcaption></figure>
+<p><span class="tx">高质量取景很好的图片。</span><span class="ts">08:18</span></p>
+<p><span class="tx">可是当你实际部署算法产品的时候。</span><span class="ts">08:20</span></p>
+<p><span class="tx">你却发现实际上算法 B 的表现更好。</span><span class="ts">08:22</span></p>
+<figure class="shot"><img src="img/P084/kf088.jpg" alt="画面 08:24" loading="lazy"><figcaption>画面 08:24</figcaption></figure>
+<p><span class="tx">尽管它在开发集上的表现不佳。</span><span class="ts">08:25</span></p>
+<figure class="shot"><img src="img/P084/kf089.jpg" alt="画面 08:27" loading="lazy"><figcaption>画面 08:27</figcaption></figure>
+<p><span class="tx">你发现训练使用的图片。</span><span class="ts">08:28</span></p>
+<figure class="shot"><img src="img/P084/kf090.jpg" alt="画面 08:30" loading="lazy"><figcaption>画面 08:30</figcaption></figure>
+<p><span class="tx">是从网上下载的高质量图片。</span><span class="ts">08:31</span></p>
+<p><span class="tx">而当你部署到手机应用上时。</span><span class="ts">08:34</span></p>
+<p><span class="tx">用户会上传各种各样的图片例如取景很不好。</span><span class="ts">08:37</span></p>
+<figure class="shot"><img src="img/P084/kf091.jpg" alt="画面 08:39" loading="lazy"><figcaption>画面 08:39</figcaption></figure>
+<p><span class="tx">猫没被照全或者猫的表情很奇怪。</span><span class="ts">08:40</span></p>
+<figure class="shot"><img src="img/P084/kf092.jpg" alt="画面 08:42" loading="lazy"><figcaption>画面 08:42</figcaption></figure>
+<p><span class="tx">或者图像很模糊。</span><span class="ts">08:43</span></p>
+<p><span class="tx">当你对算法进行实际测试时发现其实算法 B 的表现更好。</span><span class="ts">08:45</span></p>
+<figure class="shot"><img src="img/P084/kf093.jpg" alt="画面 08:47" loading="lazy"><figcaption>画面 08:47</figcaption></figure>
+<p><span class="tx">这是另一个评价指标和开发/测试集出了问题的例子。</span><span class="ts">08:52</span></p>
+<figure class="shot"><img src="img/P084/kf094.jpg" alt="画面 08:54" loading="lazy"><figcaption>画面 08:54</figcaption></figure>
+<p><span class="tx">问题在于评估时使用的。</span><span class="ts">08:59</span></p>
+<figure class="shot"><img src="img/P084/kf095.jpg" alt="画面 09:01" loading="lazy"><figcaption>画面 09:01</figcaption></figure>
+<p><span class="tx">开发集和测试集中都是非常精美高分辨率。</span><span class="ts">09:02</span></p>
+<figure class="shot"><img src="img/P084/kf096.jpg" alt="画面 09:04" loading="lazy"><figcaption>画面 09:04</figcaption></figure>
+<p><span class="tx">取景很好的图片而你的用户。</span><span class="ts">09:05</span></p>
+<p><span class="tx">真正关心的是能否正确识别他们上传的图片。</span><span class="ts">09:07</span></p>
+<figure class="shot"><img src="img/P084/kf097.jpg" alt="画面 09:09" loading="lazy"><figcaption>画面 09:09</figcaption></figure>
+<p><span class="tx">这些图片往往拍得不那么专业比较模糊取景不好。</span><span class="ts">09:10</span></p>
+<figure class="shot"><img src="img/P084/kf098.jpg" alt="画面 09:12" loading="lazy"><figcaption>画面 09:12</figcaption></figure>
+<p><span class="tx">我给你的参考是。</span><span class="ts">09:16</span></p>
+<p><span class="tx">如果在你的指标上。</span><span class="ts">09:18</span></p>
+<figure class="shot"><img src="img/P084/kf099.jpg" alt="画面 09:19" loading="lazy"><figcaption>画面 09:19</figcaption></figure>
+<p><span class="tx">以及在当前开发集和测试集的分布上表现得很好。</span><span class="ts">09:20</span></p>
+<figure class="shot"><img src="img/P084/kf100.jpg" alt="画面 09:22" loading="lazy"><figcaption>画面 09:22</figcaption></figure>
+<p><span class="tx">不能对应于在你真正关心的应用场景上也表现得很好。</span><span class="ts">09:24</span></p>
+<figure class="shot"><img src="img/P084/kf101.jpg" alt="画面 09:26" loading="lazy"><figcaption>画面 09:26</figcaption></figure>
+<p><span class="tx">这时就需要修改指标和你的开发集和测试集。</span><span class="ts">09:28</span></p>
+<figure class="shot"><img src="img/P084/kf102.jpg" alt="画面 09:30" loading="lazy"><figcaption>画面 09:30</figcaption></figure>
+<p><span class="tx">换句话说当我们发现在具有非常高质量图片的。</span><span class="ts">09:33</span></p>
+<figure class="shot"><img src="img/P084/kf103.jpg" alt="画面 09:35" loading="lazy"><figcaption>画面 09:35</figcaption></figure>
+<p><span class="tx">开发集和测试集上进行评估。</span><span class="ts">09:39</span></p>
+<figure class="shot"><img src="img/P084/kf104.jpg" alt="画面 09:41" loading="lazy"><figcaption>画面 09:41</figcaption></figure>
+<p><span class="tx">无法正确预测你的应用的实际表现情况。</span><span class="ts">09:42</span></p>
+<figure class="shot"><img src="img/P084/kf105.jpg" alt="画面 09:44" loading="lazy"><figcaption>画面 09:44</figcaption></figure>
+<p><span class="tx">因为你的应用实际需要处理的是。</span><span class="ts">09:46</span></p>
+<p><span class="tx">低质量的图片那么就应该修改你的开发集和测试集。</span><span class="ts">09:48</span></p>
+<figure class="shot"><img src="img/P084/kf106.jpg" alt="画面 09:50" loading="lazy"><figcaption>画面 09:50</figcaption></figure>
+<p><span class="tx">让你的数据能够更好地反应实际中你真正关心的数据的情况。</span><span class="ts">09:52</span></p>
+<figure class="shot"><img src="img/P084/kf107.jpg" alt="画面 09:54" loading="lazy"><figcaption>画面 09:54</figcaption></figure>
+<p><span class="tx">整体的方针是如果在你当前使用的指标和数据上。</span><span class="ts">09:57</span></p>
+<figure class="shot"><img src="img/P084/kf108.jpg" alt="画面 09:59" loading="lazy"><figcaption>画面 09:59</figcaption></figure>
+<p><span class="tx">获得很好的性能并不对应于做好你真正关心的事情。</span><span class="ts">10:01</span></p>
+<figure class="shot"><img src="img/P084/kf109.jpg" alt="画面 10:03" loading="lazy"><figcaption>画面 10:03</figcaption></figure>
+<p><span class="tx">那就需要修改你的指标和你的开发集和测试集。</span><span class="ts">10:05</span></p>
+<figure class="shot"><img src="img/P084/kf110.jpg" alt="画面 10:07" loading="lazy"><figcaption>画面 10:07</figcaption></figure>
+<p><span class="tx">让它们能更好地反应你真正需要算法做好的事情。</span><span class="ts">10:08</span></p>
+<figure class="shot"><img src="img/P084/kf111.jpg" alt="画面 10:10" loading="lazy"><figcaption>画面 10:10</figcaption></figure>
+<p><span class="tx">通过评估指标和开发集你可以。</span><span class="ts">10:12</span></p>
+<p><span class="tx">更快地对算法 A 还是算法 B 更好做出决定。</span><span class="ts">10:15</span></p>
+<p><span class="tx">可以很好地提高你和你的团队进行送代的速度。</span><span class="ts">10:19</span></p>
+<p><span class="tx">所以我的建议是。</span><span class="ts">10:23</span></p>
+<p><span class="tx">即便你无法定义一个完美的评估指标和开发集。</span><span class="ts">10:25</span></p>
+<p><span class="tx">你也应该尽快将它们确定下来以此来驱动你们团队的选代速度。</span><span class="ts">10:29</span></p>
+<p><span class="tx">如果之后发现选的不好。</span><span class="ts">10:33</span></p>
+<p><span class="tx">你有了更好的想法你完全可以再进行修改。</span><span class="ts">10:37</span></p>
+<p><span class="tx">对于大多数团队我不建议。</span><span class="ts">10:40</span></p>
+<p><span class="tx">在没有任何评估指标和开发集的情况下。</span><span class="ts">10:43</span></p>
+<p><span class="tx">进行长时间的开发因为这实际上会。</span><span class="ts">10:46</span></p>
+<p><span class="tx">降低你们团队进行送代和改善算法的效率。</span><span class="ts">10:49</span></p>
+<p><span class="tx">以上我们讲了什么时候需要修改你的评估指标和/或开发集和测试集。</span><span class="ts">10:53</span></p>
+<p><span class="tx">我希望这些指导方针能够帮助你为你的整个团队。</span><span class="ts">10:59</span></p>
+<p><span class="tx">设立一个明确的目标从而能更有效率地朝着改善性能的方向进行送代。</span><span class="ts">11:03</span></p>
+</main>
+<nav class="pager"><a href="P083.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P085.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 166 个带时间戳的段落、111 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P083.html" title="上一讲">↑</a><a href="P085.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 123 讲 2.14 计算机视觉的现状 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程四 卷积神经网络</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 123 讲 2.14 计算机视觉的现状</h1>
+<p class="lead"><span>课程四 卷积神经网络</span><span>第二周</span><span>12:38</span><span>分 P 123</span><span>200 段</span><span>145 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P122.html">← 上一讲</a><span class="mid">第 123 / 184 讲</span><a class="next" href="P124.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">深度学习已被成功地应用于。</span><span class="ts">00:00</span></p>
+<p><span class="tx">计算机视觉自然语言处理。</span><span class="ts">00:02</span></p>
+<p><span class="tx">语音识别在线广告。</span><span class="ts">00:04</span></p>
+<p><span class="tx">物流等许多许多问题。</span><span class="ts">00:06</span></p>
+<p><span class="tx">对于深度学习在计算机视觉中的。</span><span class="ts">00:09</span></p>
+<p><span class="tx">应用及现状。</span><span class="ts">00:11</span></p>
+<p><span class="tx">有几个独特的方面。</span><span class="ts">00:13</span></p>
+<p><span class="tx">在这个视频中我将与大家分享我对深度学习。</span><span class="ts">00:16</span></p>
+<p><span class="tx">在计算机视觉中的一些观察希望可以对你做相关阅读时有所帮助。</span><span class="ts">00:21</span></p>
+<p><span class="tx">帮助你了解其中的设计理念。</span><span class="ts">00:26</span></p>
+<p><span class="tx">以及你如何搭建用于计算机视觉的系统。</span><span class="ts">00:28</span></p>
+<p><span class="tx">你可以认为大多数机器学习问题是。</span><span class="ts">00:32</span></p>
+<figure class="shot"><img src="img/P123/kf001.jpg" alt="画面 00:35" loading="lazy"><figcaption>画面 00:35</figcaption></figure>
+<p><span class="tx">从拥有相对较少数据。</span><span class="ts">00:39</span></p>
+<p><span class="tx">到拥有大量数据之间的问题。</span><span class="ts">00:41</span></p>
+<figure class="shot"><img src="img/P123/kf002.jpg" alt="画面 00:43" loading="lazy"><figcaption>画面 00:43</figcaption></figure>
+<p><span class="tx">例如我认为现在我们已有相当大量的。</span><span class="ts">00:46</span></p>
+<figure class="shot"><img src="img/P123/kf003.jpg" alt="画面 00:48" loading="lazy"><figcaption>画面 00:48</figcaption></figure>
+<p><span class="tx">用于语音识别的数据相对于问题的复杂程度来说。</span><span class="ts">00:51</span></p>
+<figure class="shot"><img src="img/P123/kf004.jpg" alt="画面 00:53" loading="lazy"><figcaption>画面 00:53</figcaption></figure>
+<p><span class="tx">即便如今有相当数量的数据。</span><span class="ts">00:58</span></p>
+<p><span class="tx">可用于图像识别或图像分类。</span><span class="ts">01:00</span></p>
+<figure class="shot"><img src="img/P123/kf005.jpg" alt="画面 01:02" loading="lazy"><figcaption>画面 01:02</figcaption></figure>
+<p><span class="tx">由于图像识别是一个复杂的问题。</span><span class="ts">01:06</span></p>
+<p><span class="tx">需要处理所有像素然后弄清楚它是什么。</span><span class="ts">01:08</span></p>
+<figure class="shot"><img src="img/P123/kf006.jpg" alt="画面 01:10" loading="lazy"><figcaption>画面 01:10</figcaption></figure>
+<p><span class="tx">即使在线数据集已然相当大了有上百万图像。</span><span class="ts">01:12</span></p>
+<figure class="shot"><img src="img/P123/kf007.jpg" alt="画面 01:14" loading="lazy"><figcaption>画面 01:14</figcaption></figure>
+<p><span class="tx">感觉上我们还希望有更多的数据。</span><span class="ts">01:17</span></p>
+<figure class="shot"><img src="img/P123/kf008.jpg" alt="画面 01:19" loading="lazy"><figcaption>画面 01:19</figcaption></figure>
+<p><span class="tx">还有一些问题比如目标检测我们只有更少的数据。</span><span class="ts">01:21</span></p>
+<figure class="shot"><img src="img/P123/kf009.jpg" alt="画面 01:23" loading="lazy"><figcaption>画面 01:23</figcaption></figure>
+<p><span class="tx">给大家一个小提示图像识别的问题就是。</span><span class="ts">01:28</span></p>
+<figure class="shot"><img src="img/P123/kf010.jpg" alt="画面 01:30" loading="lazy"><figcaption>画面 01:30</figcaption></figure>
+<p><span class="tx">给定一幅画回答图中是不是一只猫的问题。</span><span class="ts">01:32</span></p>
+<figure class="shot"><img src="img/P123/kf011.jpg" alt="画面 01:34" loading="lazy"><figcaption>画面 01:34</figcaption></figure>
+<p><span class="tx">目标检测是看图片然后是用。</span><span class="ts">01:35</span></p>
+<figure class="shot"><img src="img/P123/kf012.jpg" alt="画面 01:38" loading="lazy"><figcaption>画面 01:38</figcaption></figure>
+<p><span class="tx">些矩形框（称作边界框）告诉你。</span><span class="ts">01:40</span></p>
+<p><span class="tx">目标（例如汽车）在图片中的什么位置。</span><span class="ts">01:42</span></p>
+<figure class="shot"><img src="img/P123/kf013.jpg" alt="画面 01:44" loading="lazy"><figcaption>画面 01:44</figcaption></figure>
+<p><span class="tx">因此由于获得这些边框的成本。</span><span class="ts">01:45</span></p>
+<p><span class="tx">比标注目标和画出边界框的成本更高。</span><span class="ts">01:47</span></p>
+<figure class="shot"><img src="img/P123/kf014.jpg" alt="画面 01:49" loading="lazy"><figcaption>画面 01:49</figcaption></figure>
+<p><span class="tx">相比于图像识别我们往往用更少的数据做目标检测。</span><span class="ts">01:53</span></p>
+<figure class="shot"><img src="img/P123/kf015.jpg" alt="画面 01:55" loading="lazy"><figcaption>画面 01:55</figcaption></figure>
+<p><span class="tx">我们会在下周讨论目标检测。</span><span class="ts">01:58</span></p>
+<figure class="shot"><img src="img/P123/kf016.jpg" alt="画面 02:00" loading="lazy"><figcaption>画面 02:00</figcaption></figure>
+<p><span class="tx">如果纵观机器学习问题的谱系。</span><span class="ts">02:03</span></p>
+<figure class="shot"><img src="img/P123/kf017.jpg" alt="画面 02:05" loading="lazy"><figcaption>画面 02:05</figcaption></figure>
+<p><span class="tx">你会看到一般情况下当你有很多数据时候你往往会发现人们。</span><span class="ts">02:07</span></p>
+<figure class="shot"><img src="img/P123/kf018.jpg" alt="画面 02:09" loading="lazy"><figcaption>画面 02:09</figcaption></figure>
+<p><span class="tx">差不多使用比较简单的算法以及更少的人工设计也就可以了。</span><span class="ts">02:13</span></p>
+<figure class="shot"><img src="img/P123/kf019.jpg" alt="画面 02:15" loading="lazy"><figcaption>画面 02:15</figcaption></figure>
+<p><span class="tx">所以不太需要针对问题来仔细地设计特征。</span><span class="ts">02:19</span></p>
+<figure class="shot"><img src="img/P123/kf020.jpg" alt="画面 02:21" loading="lazy"><figcaption>画面 02:21</figcaption></figure>
+<p><span class="tx">取而代之当你有大量数据的时候你可以用一个巨大的神经网络。</span><span class="ts">02:24</span></p>
+<p><span class="tx">甚至更为简单的结构就让一个神经网络。</span><span class="ts">02:26</span></p>
+<figure class="shot"><img src="img/P123/kf021.jpg" alt="画面 02:28" loading="lazy"><figcaption>画面 02:28</figcaption></figure>
+<p><span class="tx">学习我们想要学习的。</span><span class="ts">02:29</span></p>
+<figure class="shot"><img src="img/P123/kf022.jpg" alt="画面 02:31" loading="lazy"><figcaption>画面 02:31</figcaption></figure>
+<p><span class="tx">相比之下当你没有那么多数据时。</span><span class="ts">02:33</span></p>
+<figure class="shot"><img src="img/P123/kf023.jpg" alt="画面 02:35" loading="lazy"><figcaption>画面 02:35</figcaption></figure>
+<p><span class="tx">通常会看到人们做更多的人工设计。</span><span class="ts">02:37</span></p>
+<figure class="shot"><img src="img/P123/kf024.jpg" alt="画面 02:39" loading="lazy"><figcaption>画面 02:39</figcaption></figure>
+<p><span class="tx">说得更通俗一点就是做更多的手工处理。</span><span class="ts">02:42</span></p>
+<figure class="shot"><img src="img/P123/kf025.jpg" alt="画面 02:44" loading="lazy"><figcaption>画面 02:44</figcaption></figure>
+<p><span class="tx">但我认为当你没有多少数据时。</span><span class="ts">02:47</span></p>
+<figure class="shot"><img src="img/P123/kf026.jpg" alt="画面 02:49" loading="lazy"><figcaption>画面 02:49</figcaption></figure>
+<p><span class="tx">人工设计实际上是获得良好效果的最好方法。</span><span class="ts">02:50</span></p>
+<figure class="shot"><img src="img/P123/kf027.jpg" alt="画面 02:52" loading="lazy"><figcaption>画面 02:52</figcaption></figure>
+<p><span class="tx">所以当我看机器学习的应用时。</span><span class="ts">02:55</span></p>
+<figure class="shot"><img src="img/P123/kf028.jpg" alt="画面 02:57" loading="lazy"><figcaption>画面 02:57</figcaption></figure>
+<p><span class="tx">我想通常学习算法有两个知识来源。</span><span class="ts">03:00</span></p>
+<figure class="shot"><img src="img/P123/kf029.jpg" alt="画面 03:02" loading="lazy"><figcaption>画面 03:02</figcaption></figure>
+<p><span class="tx">一个知识来源是标记的数据。</span><span class="ts">03:05</span></p>
+<figure class="shot"><img src="img/P123/kf030.jpg" alt="画面 03:07" loading="lazy"><figcaption>画面 03:07</figcaption></figure>
+<p><span class="tx">实际上就是用于监督学习的（x，y）。</span><span class="ts">03:08</span></p>
+<p><span class="tx">第二个知识来源是人工设计。</span><span class="ts">03:12</span></p>
+<figure class="shot"><img src="img/P123/kf031.jpg" alt="画面 03:14" loading="lazy"><figcaption>画面 03:14</figcaption></figure>
+<p><span class="tx">而且有很多方法可以用来手工设计一个系统。</span><span class="ts">03:15</span></p>
+<figure class="shot"><img src="img/P123/kf032.jpg" alt="画面 03:17" loading="lazy"><figcaption>画面 03:17</figcaption></figure>
+<p><span class="tx">它可以从精心设计特性。</span><span class="ts">03:18</span></p>
+<figure class="shot"><img src="img/P123/kf033.jpg" alt="画面 03:20" loading="lazy"><figcaption>画面 03:20</figcaption></figure>
+<p><span class="tx">到精心设计网络结构。</span><span class="ts">03:21</span></p>
+<p><span class="tx">亦或系统的其他组件。</span><span class="ts">03:23</span></p>
+<p><span class="tx">所以当你没有太多的标记好的数据时。</span><span class="ts">03:27</span></p>
+<p><span class="tx">一就需要在人工设计上多下功夫。</span><span class="ts">03:29</span></p>
+<figure class="shot"><img src="img/P123/kf034.jpg" alt="画面 03:31" loading="lazy"><figcaption>画面 03:31</figcaption></figure>
+<p><span class="tx">我认为计算机视觉正试图学习个非常复杂的函数。</span><span class="ts">03:33</span></p>
+<figure class="shot"><img src="img/P123/kf035.jpg" alt="画面 03:35" loading="lazy"><figcaption>画面 03:35</figcaption></figure>
+<p><span class="tx">我们经常觉得没有足够的用于计算机视觉的数据。</span><span class="ts">03:39</span></p>
+<figure class="shot"><img src="img/P123/kf036.jpg" alt="画面 03:41" loading="lazy"><figcaption>画面 03:41</figcaption></figure>
+<p><span class="tx">尽管数据集正在变得越来越大。</span><span class="ts">03:43</span></p>
+<figure class="shot"><img src="img/P123/kf037.jpg" alt="画面 03:45" loading="lazy"><figcaption>画面 03:45</figcaption></figure>
+<p><span class="tx">通常我们还是没有满足需要的那么多的数据。</span><span class="ts">03:46</span></p>
+<figure class="shot"><img src="img/P123/kf038.jpg" alt="画面 03:48" loading="lazy"><figcaption>画面 03:48</figcaption></figure>
+<p><span class="tx">这就是为什么数据计算机视觉一直以来。</span><span class="ts">03:49</span></p>
+<figure class="shot"><img src="img/P123/kf039.jpg" alt="画面 03:51" loading="lazy"><figcaption>画面 03:51</figcaption></figure>
+<p><span class="tx">都更为依赖于人工设计。</span><span class="ts">03:53</span></p>
+<figure class="shot"><img src="img/P123/kf040.jpg" alt="画面 03:55" loading="lazy"><figcaption>画面 03:55</figcaption></figure>
+<p><span class="tx">我认为这也是为什么在计算机视觉领域。</span><span class="ts">03:58</span></p>
+<figure class="shot"><img src="img/P123/kf041.jpg" alt="画面 04:00" loading="lazy"><figcaption>画面 04:00</figcaption></figure>
+<p><span class="tx">一要么是开发了相当复杂的网络结构。</span><span class="ts">04:01</span></p>
+<figure class="shot"><img src="img/P123/kf042.jpg" alt="画面 04:03" loading="lazy"><figcaption>画面 04:03</figcaption></figure>
+<p><span class="tx">一因为在缺乏更多的数据的情况下。</span><span class="ts">04:06</span></p>
+<figure class="shot"><img src="img/P123/kf043.jpg" alt="画面 04:08" loading="lazy"><figcaption>画面 04:08</figcaption></figure>
+<p><span class="tx">获得良好性能的途径就是花更多时间去精心设计。</span><span class="ts">04:09</span></p>
+<figure class="shot"><img src="img/P123/kf044.jpg" alt="画面 04:11" loading="lazy"><figcaption>画面 04:11</figcaption></figure>
+<p><span class="tx">或者是胡乱摆弄网络结构。</span><span class="ts">04:14</span></p>
+<figure class="shot"><img src="img/P123/kf045.jpg" alt="画面 04:16" loading="lazy"><figcaption>画面 04:16</figcaption></figure>
+<p><span class="tx">一千万不要以为我是在贬损人工设计。</span><span class="ts">04:18</span></p>
+<p><span class="tx">那完全不是我的意图。</span><span class="ts">04:20</span></p>
+<figure class="shot"><img src="img/P123/kf046.jpg" alt="画面 04:22" loading="lazy"><figcaption>画面 04:22</figcaption></figure>
+<p><span class="tx">当你没有足够的数据时人工设计是一项非常难的。</span><span class="ts">04:24</span></p>
+<figure class="shot"><img src="img/P123/kf047.jpg" alt="画面 04:26" loading="lazy"><figcaption>画面 04:26</figcaption></figure>
+<p><span class="tx">一且非常需要技巧的工作它需要很深入的洞察力。</span><span class="ts">04:28</span></p>
+<figure class="shot"><img src="img/P123/kf048.jpg" alt="画面 04:30" loading="lazy"><figcaption>画面 04:30</figcaption></figure>
+<p><span class="tx">那些有对人工设计有深刻见解的人会获得更好的效果。</span><span class="ts">04:33</span></p>
+<figure class="shot"><img src="img/P123/kf049.jpg" alt="画面 04:35" loading="lazy"><figcaption>画面 04:35</figcaption></figure>
+<p><span class="tx">并且在没有足够数据的情况下。</span><span class="ts">04:37</span></p>
+<figure class="shot"><img src="img/P123/kf050.jpg" alt="画面 04:39" loading="lazy"><figcaption>画面 04:39</figcaption></figure>
+<p><span class="tx">对项目而言这也是一个巨大的贡献。</span><span class="ts">04:40</span></p>
+<figure class="shot"><img src="img/P123/kf051.jpg" alt="画面 04:42" loading="lazy"><figcaption>画面 04:42</figcaption></figure>
+<p><span class="tx">当有很多的数据时我便不会在人工设计上花时间。</span><span class="ts">04:44</span></p>
+<figure class="shot"><img src="img/P123/kf052.jpg" alt="画面 04:46" loading="lazy"><figcaption>画面 04:46</figcaption></figure>
+<p><span class="tx">一而是会把花时间花在建立学习系统上。</span><span class="ts">04:48</span></p>
+<figure class="shot"><img src="img/P123/kf053.jpg" alt="画面 04:50" loading="lazy"><figcaption>画面 04:50</figcaption></figure>
+<p><span class="tx">但从历史的角度看我认为对于计算机视觉使用非常小的数据集的担忧。</span><span class="ts">04:53</span></p>
+<figure class="shot"><img src="img/P123/kf054.jpg" alt="画面 04:55" loading="lazy"><figcaption>画面 04:55</figcaption></figure>
+<p><span class="tx">以及对一直以来计算机视觉文献。</span><span class="ts">04:58</span></p>
+<p><span class="tx">一依赖于大量的人工设计的担忧。</span><span class="ts">05:00</span></p>
+<figure class="shot"><img src="img/P123/kf055.jpg" alt="画面 05:02" loading="lazy"><figcaption>画面 05:02</figcaption></figure>
+<p><span class="tx">即使最近几年数据的量级。</span><span class="ts">05:03</span></p>
+<figure class="shot"><img src="img/P123/kf056.jpg" alt="画面 05:05" loading="lazy"><figcaption>画面 05:05</figcaption></figure>
+<p><span class="tx">伴随着正确的计算机视觉任务的有了显著的增加。</span><span class="ts">05:07</span></p>
+<figure class="shot"><img src="img/P123/kf057.jpg" alt="画面 05:09" loading="lazy"><figcaption>画面 05:09</figcaption></figure>
+<p><span class="tx">我认为这已经导致。</span><span class="ts">05:11</span></p>
+<p><span class="tx">一直以来在做的人工设计的数量有了明显减少。</span><span class="ts">05:13</span></p>
+<figure class="shot"><img src="img/P123/kf058.jpg" alt="画面 05:15" loading="lazy"><figcaption>画面 05:15</figcaption></figure>
+<p><span class="tx">但仍然有很多网络结构和计算机视觉方面的人工设计。</span><span class="ts">05:18</span></p>
+<figure class="shot"><img src="img/P123/kf059.jpg" alt="画面 05:20" loading="lazy"><figcaption>画面 05:20</figcaption></figure>
+<p><span class="tx">这就是为什么仍能在计算机视觉领域看到非常复杂的超级疯狂的选择。</span><span class="ts">05:22</span></p>
+<figure class="shot"><img src="img/P123/kf060.jpg" alt="画面 05:24" loading="lazy"><figcaption>画面 05:24</figcaption></figure>
+<p><span class="tx">比在很多其它学科所做的更为复杂。</span><span class="ts">05:27</span></p>
+<figure class="shot"><img src="img/P123/kf061.jpg" alt="画面 05:29" loading="lazy"><figcaption>画面 05:29</figcaption></figure>
+<p><span class="tx">实际上因为你通常有。</span><span class="ts">05:32</span></p>
+<p><span class="tx">比图像识别数据集更小的目标检测数据集。</span><span class="ts">05:34</span></p>
+<figure class="shot"><img src="img/P123/kf062.jpg" alt="画面 05:36" loading="lazy"><figcaption>画面 05:36</figcaption></figure>
+<p><span class="tx">当谈及目标检测时即下个星期的任务。</span><span class="ts">05:39</span></p>
+<figure class="shot"><img src="img/P123/kf063.jpg" alt="画面 05:41" loading="lazy"><figcaption>画面 05:41</figcaption></figure>
+<p><span class="tx">你会看到算法。</span><span class="ts">05:44</span></p>
+<figure class="shot"><img src="img/P123/kf064.jpg" alt="画面 05:46" loading="lazy"><figcaption>画面 05:46</figcaption></figure>
+<p><span class="tx">变得更为复杂并具有更为特定化的组件。</span><span class="ts">05:49</span></p>
+<figure class="shot"><img src="img/P123/kf065.jpg" alt="画面 05:51" loading="lazy"><figcaption>画面 05:51</figcaption></figure>
+<p><span class="tx">所幸的是当只有很少量数据时有一个能提供很大帮助的东西就是迁移学习。</span><span class="ts">05:55</span></p>
+<figure class="shot"><img src="img/P123/kf066.jpg" alt="画面 05:57" loading="lazy"><figcaption>画面 05:57</figcaption></figure>
+<p><span class="tx">一我想说之前演讲稿中关于 tigger。</span><span class="ts">06:01</span></p>
+<figure class="shot"><img src="img/P123/kf067.jpg" alt="画面 06:03" loading="lazy"><figcaption>画面 06:03</figcaption></figure>
+<p><span class="tx">misty 的例子这些都不是检测问题。</span><span class="ts">06:11</span></p>
+<figure class="shot"><img src="img/P123/kf068.jpg" alt="画面 06:13" loading="lazy"><figcaption>画面 06:13</figcaption></figure>
+<p><span class="tx">一你只有非常少的数据迁移学习会有很大帮助。</span><span class="ts">06:14</span></p>
+<figure class="shot"><img src="img/P123/kf069.jpg" alt="画面 06:16" loading="lazy"><figcaption>画面 06:16</figcaption></figure>
+<p><span class="tx">一那是另一套技术。</span><span class="ts">06:19</span></p>
+<figure class="shot"><img src="img/P123/kf070.jpg" alt="画面 06:21" loading="lazy"><figcaption>画面 06:21</figcaption></figure>
+<p><span class="tx">一被大量使用于只有相对很少数据的情况。</span><span class="ts">06:22</span></p>
+<figure class="shot"><img src="img/P123/kf071.jpg" alt="画面 06:24" loading="lazy"><figcaption>画面 06:24</figcaption></figure>
+<p><span class="tx">一如果你看一下计算机视觉文献。</span><span class="ts">06:25</span></p>
+<figure class="shot"><img src="img/P123/kf072.jpg" alt="画面 06:27" loading="lazy"><figcaption>画面 06:27</figcaption></figure>
+<p><span class="tx">一下那里都有什么思路或者点子看。</span><span class="ts">06:28</span></p>
+<p><span class="tx">有也会发现人们真的是充满激情。</span><span class="ts">06:30</span></p>
+<figure class="shot"><img src="img/P123/kf073.jpg" alt="画面 06:32" loading="lazy"><figcaption>画面 06:32</figcaption></figure>
+<p><span class="tx">他们相当投入并且在标准化的基准数据集。</span><span class="ts">06:33</span></p>
+<p><span class="tx">以及赢得比赛方面确实做得很好。</span><span class="ts">06:35</span></p>
+<figure class="shot"><img src="img/P123/kf074.jpg" alt="画面 06:37" loading="lazy"><figcaption>画面 06:37</figcaption></figure>
+<p><span class="tx">对于计算机视觉的研究者来说如果你在基准数据上做得很好。</span><span class="ts">06:39</span></p>
+<figure class="shot"><img src="img/P123/kf075.jpg" alt="画面 06:41" loading="lazy"><figcaption>画面 06:41</figcaption></figure>
+<p><span class="tx">就很容易发表文章。</span><span class="ts">06:42</span></p>
+<figure class="shot"><img src="img/P123/kf076.jpg" alt="画面 06:44" loading="lazy"><figcaption>画面 06:44</figcaption></figure>
+<p><span class="tx">所以很多人关注于在那些基准数据上得到好的结果。</span><span class="ts">06:46</span></p>
+<figure class="shot"><img src="img/P123/kf077.jpg" alt="画面 06:48" loading="lazy"><figcaption>画面 06:48</figcaption></figure>
+<p><span class="tx">这样做的好处是。</span><span class="ts">06:50</span></p>
+<p><span class="tx">它帮助整个学科领域搞清楚那些是最有效的算法。</span><span class="ts">06:52</span></p>
+<figure class="shot"><img src="img/P123/kf078.jpg" alt="画面 06:54" loading="lazy"><figcaption>画面 06:54</figcaption></figure>
+<p><span class="tx">但你也看到在文章中人们做一些工作是为了让你在基准数据上获得好结果。</span><span class="ts">06:57</span></p>
+<figure class="shot"><img src="img/P123/kf079.jpg" alt="画面 06:59" loading="lazy"><figcaption>画面 06:59</figcaption></figure>
+<p><span class="tx">但你不会真的把这些算法用于。</span><span class="ts">07:03</span></p>
+<p><span class="tx">你现实中要发布的产品或者系统上。</span><span class="ts">07:05</span></p>
+<figure class="shot"><img src="img/P123/kf080.jpg" alt="画面 07:07" loading="lazy"><figcaption>画面 07:07</figcaption></figure>
+<p><span class="tx">因此这儿我有一些对在基准数据上做的好的小建议。</span><span class="ts">07:09</span></p>
+<figure class="shot"><img src="img/P123/kf081.jpg" alt="画面 07:11" loading="lazy"><figcaption>画面 07:11</figcaption></figure>
+<p><span class="tx">如果我要将一个系统放到实际服务客户的产品中。</span><span class="ts">07:12</span></p>
+<figure class="shot"><img src="img/P123/kf082.jpg" alt="画面 07:14" loading="lazy"><figcaption>画面 07:14</figcaption></figure>
+<p><span class="tx">这些东西我自己基本上是不曾也不会用的。</span><span class="ts">07:16</span></p>
+<figure class="shot"><img src="img/P123/kf083.jpg" alt="画面 07:18" loading="lazy"><figcaption>画面 07:18</figcaption></figure>
+<p><span class="tx">但也有例外一个是集成。</span><span class="ts">07:21</span></p>
+<figure class="shot"><img src="img/P123/kf084.jpg" alt="画面 07:23" loading="lazy"><figcaption>画面 07:23</figcaption></figure>
+<p><span class="tx">它的意思是。</span><span class="ts">07:24</span></p>
+<p><span class="tx">在弄清楚了你要什么神经网络。</span><span class="ts">07:25</span></p>
+<p><span class="tx">独立地训练多个神经网络然后对它们的输出求平均作为结果。</span><span class="ts">07:28</span></p>
+<figure class="shot"><img src="img/P123/kf085.jpg" alt="画面 07:30" loading="lazy"><figcaption>画面 07:30</figcaption></figure>
+<p><span class="tx">随机初始化3个5个或者。</span><span class="ts">07:34</span></p>
+<p><span class="tx">7个神经网络然后训练所有这些神经网络。</span><span class="ts">07:36</span></p>
+<figure class="shot"><img src="img/P123/kf086.jpg" alt="画面 07:38" loading="lazy"><figcaption>画面 07:38</figcaption></figure>
+<p><span class="tx">然后对它们的输出求平均。</span><span class="ts">07:41</span></p>
+<figure class="shot"><img src="img/P123/kf087.jpg" alt="画面 07:44" loading="lazy"><figcaption>画面 07:44</figcaption></figure>
+<p><span class="tx">不要对它们的权重求平均那样是行不通的。</span><span class="ts">07:45</span></p>
+<figure class="shot"><img src="img/P123/kf088.jpg" alt="画面 07:47" loading="lazy"><figcaption>画面 07:47</figcaption></figure>
+<p><span class="tx">比方你会说7个神经网络。</span><span class="ts">07:48</span></p>
+<figure class="shot"><img src="img/P123/kf089.jpg" alt="画面 07:50" loading="lazy"><figcaption>画面 07:50</figcaption></figure>
+<p><span class="tx">给出7个不同的预测，然后对它们求平均。</span><span class="ts">07:51</span></p>
+<figure class="shot"><img src="img/P123/kf090.jpg" alt="画面 07:53" loading="lazy"><figcaption>画面 07:53</figcaption></figure>
+<p><span class="tx">这个将你的结果提升可能%1或2%。</span><span class="ts">07:54</span></p>
+<figure class="shot"><img src="img/P123/kf091.jpg" alt="画面 07:56" loading="lazy"><figcaption>画面 07:56</figcaption></figure>
+<p><span class="tx">在某些基准数据测试上有些许更好的结果。</span><span class="ts">07:58</span></p>
+<figure class="shot"><img src="img/P123/kf092.jpg" alt="画面 08:00" loading="lazy"><figcaption>画面 08:00</figcaption></figure>
+<p><span class="tx">这会让你做得稍微好一点儿。</span><span class="ts">08:02</span></p>
+<figure class="shot"><img src="img/P123/kf093.jpg" alt="画面 08:04" loading="lazy"><figcaption>画面 08:04</figcaption></figure>
+<p><span class="tx">有时候或许就是%1或2%的提高就确实能帮助你赢得一个比赛。</span><span class="ts">08:05</span></p>
+<figure class="shot"><img src="img/P123/kf094.jpg" alt="画面 08:07" loading="lazy"><figcaption>画面 08:07</figcaption></figure>
+<p><span class="tx">但是因为集成意味着要在每幅图像上进行测试。</span><span class="ts">08:12</span></p>
+<figure class="shot"><img src="img/P123/kf095.jpg" alt="画面 08:14" loading="lazy"><figcaption>画面 08:14</figcaption></figure>
+<p><span class="tx">有或许需要将一幅图像输入到。</span><span class="ts">08:16</span></p>
+<p><span class="tx">3到15个不同的神经网络这很非常典型的情况。</span><span class="ts">08:18</span></p>
+<figure class="shot"><img src="img/P123/kf096.jpg" alt="画面 08:20" loading="lazy"><figcaption>画面 08:20</figcaption></figure>
+<p><span class="tx">这样会把运行速度降低3到15倍。</span><span class="ts">08:22</span></p>
+<figure class="shot"><img src="img/P123/kf097.jpg" alt="画面 08:24" loading="lazy"><figcaption>画面 08:24</figcaption></figure>
+<p><span class="tx">有时候降低得甚至更多。</span><span class="ts">08:26</span></p>
+<p><span class="tx">所以集成是人们在基准数据测试上获得好成绩。</span><span class="ts">08:27</span></p>
+<figure class="shot"><img src="img/P123/kf098.jpg" alt="画面 08:29" loading="lazy"><figcaption>画面 08:29</figcaption></figure>
+<p><span class="tx">以及赢得比赛的小帖士之一。</span><span class="ts">08:30</span></p>
+<figure class="shot"><img src="img/P123/kf099.jpg" alt="画面 08:32" loading="lazy"><figcaption>画面 08:32</figcaption></figure>
+<p><span class="tx">但是我认为它从来没有被用到服务真正客户的产品中。</span><span class="ts">08:34</span></p>
+<figure class="shot"><img src="img/P123/kf100.jpg" alt="画面 08:36" loading="lazy"><figcaption>画面 08:36</figcaption></figure>
+<p><span class="tx">我猜测除非是有巨大的计算资源并且不在乎。</span><span class="ts">08:39</span></p>
+<figure class="shot"><img src="img/P123/kf101.jpg" alt="画面 08:41" loading="lazy"><figcaption>画面 08:41</figcaption></figure>
+<p><span class="tx">为每一幅客户的图像烧掉更多的钱。</span><span class="ts">08:42</span></p>
+<figure class="shot"><img src="img/P123/kf102.jpg" alt="画面 08:44" loading="lazy"><figcaption>画面 08:44</figcaption></figure>
+<p><span class="tx">另外一个你在文章中看到真正有助于基准数据测试的东西。</span><span class="ts">08:45</span></p>
+<figure class="shot"><img src="img/P123/kf103.jpg" alt="画面 08:47" loading="lazy"><figcaption>画面 08:47</figcaption></figure>
+<p><span class="tx">是测试时使用多重剪切（multi-crop）。</span><span class="ts">08:51</span></p>
+<p><span class="tx">我所说的多重剪切是你已经看到过的如何做数据增强。</span><span class="ts">08:53</span></p>
+<figure class="shot"><img src="img/P123/kf104.jpg" alt="画面 08:55" loading="lazy"><figcaption>画面 08:55</figcaption></figure>
+<p><span class="tx">多重剪切也就是在你的测试图像上应用数据增强的一种形式。</span><span class="ts">08:59</span></p>
+<figure class="shot"><img src="img/P123/kf105.jpg" alt="画面 09:01" loading="lazy"><figcaption>画面 09:01</figcaption></figure>
+<p><span class="tx">让我们以一个猫的图像为例。</span><span class="ts">09:05</span></p>
+<p><span class="tx">简单地将其拷贝四次包括附加的两个版本。</span><span class="ts">09:08</span></p>
+<figure class="shot"><img src="img/P123/kf106.jpg" alt="画面 09:10" loading="lazy"><figcaption>画面 09:10</figcaption></figure>
+<p><span class="tx">有一个技术被称为10次剪切。</span><span class="ts">09:13</span></p>
+<p><span class="tx">基本上来说假设取这个中心区域进行裁剪。</span><span class="ts">09:15</span></p>
+<figure class="shot"><img src="img/P123/kf107.jpg" alt="画面 09:17" loading="lazy"><figcaption>画面 09:17</figcaption></figure>
+<p><span class="tx">然后让它在你的网络中运行。</span><span class="ts">09:20</span></p>
+<figure class="shot"><img src="img/P123/kf108.jpg" alt="画面 09:22" loading="lazy"><figcaption>画面 09:22</figcaption></figure>
+<p><span class="tx">然后把那个裁剪移到左上角。</span><span class="ts">09:23</span></p>
+<p><span class="tx">显示为绿色的右上角。</span><span class="ts">09:25</span></p>
+<figure class="shot"><img src="img/P123/kf109.jpg" alt="画面 09:27" loading="lazy"><figcaption>画面 09:27</figcaption></figure>
+<p><span class="tx">显示为换色的左下角。</span><span class="ts">09:28</span></p>
+<p><span class="tx">显示为桔色的右下角。</span><span class="ts">09:31</span></p>
+<p><span class="tx">并且把它也在你的网络中运行一下。</span><span class="ts">09:34</span></p>
+<p><span class="tx">然后在镜像的图像上做同样的事情。</span><span class="ts">09:35</span></p>
+<figure class="shot"><img src="img/P123/kf110.jpg" alt="画面 09:37" loading="lazy"><figcaption>画面 09:37</figcaption></figure>
+<p><span class="tx">就想这样我会取这个中心部分剪切。</span><span class="ts">09:38</span></p>
+<p><span class="tx">然后去四个角的剪切。</span><span class="ts">09:39</span></p>
+<figure class="shot"><img src="img/P123/kf111.jpg" alt="画面 09:41" loading="lazy"><figcaption>画面 09:41</figcaption></figure>
+<p><span class="tx">于是这里和这里有一个中心部分剪切。</span><span class="ts">09:42</span></p>
+<figure class="shot"><img src="img/P123/kf112.jpg" alt="画面 09:44" loading="lazy"><figcaption>画面 09:44</figcaption></figure>
+<p><span class="tx">这里和这里有四个角的剪切。</span><span class="ts">09:45</span></p>
+<p><span class="tx">把它们累加起来上面提到的有10个不同的剪切。</span><span class="ts">09:47</span></p>
+<figure class="shot"><img src="img/P123/kf113.jpg" alt="画面 09:49" loading="lazy"><figcaption>画面 09:49</figcaption></figure>
+<p><span class="tx">因此这就是10次剪切名字的来由。</span><span class="ts">09:50</span></p>
+<p><span class="tx">所以你要做的是把这十幅图像都放入。</span><span class="ts">09:52</span></p>
+<figure class="shot"><img src="img/P123/kf114.jpg" alt="画面 09:54" loading="lazy"><figcaption>画面 09:54</figcaption></figure>
+<p><span class="tx">你的网络中运行然后对他们的结果求平均。</span><span class="ts">09:55</span></p>
+<figure class="shot"><img src="img/P123/kf115.jpg" alt="画面 09:57" loading="lazy"><figcaption>画面 09:57</figcaption></figure>
+<p><span class="tx">因此如果你有计算资源就可以这么做。</span><span class="ts">10:00</span></p>
+<figure class="shot"><img src="img/P123/kf116.jpg" alt="画面 10:02" loading="lazy"><figcaption>画面 10:02</figcaption></figure>
+<p><span class="tx">或许你并不需要10次剪切那么多。</span><span class="ts">10:03</span></p>
+<p><span class="tx">那么你可以使用若干次剪切。</span><span class="ts">10:05</span></p>
+<p><span class="tx">这也许能为一个产品化的系统带来些许性能提升。</span><span class="ts">10:06</span></p>
+<figure class="shot"><img src="img/P123/kf117.jpg" alt="画面 10:08" loading="lazy"><figcaption>画面 10:08</figcaption></figure>
+<p><span class="tx">产品化的系统，我是说你发布给实际用户的系统。</span><span class="ts">10:11</span></p>
+<figure class="shot"><img src="img/P123/kf118.jpg" alt="画面 10:13" loading="lazy"><figcaption>画面 10:13</figcaption></figure>
+<p><span class="tx">但是这个另一个绝大多数情况下用来。</span><span class="ts">10:17</span></p>
+<figure class="shot"><img src="img/P123/kf119.jpg" alt="画面 10:19" loading="lazy"><figcaption>画面 10:19</figcaption></figure>
+<p><span class="tx">在基准数据上获得良好表现的技术而不是用于实际的产品化系统中。</span><span class="ts">10:20</span></p>
+<figure class="shot"><img src="img/P123/kf120.jpg" alt="画面 10:22" loading="lazy"><figcaption>画面 10:22</figcaption></figure>
+<p><span class="tx">集成学习的重大问题之一是。</span><span class="ts">10:25</span></p>
+<figure class="shot"><img src="img/P123/kf121.jpg" alt="画面 10:27" loading="lazy"><figcaption>画面 10:27</figcaption></figure>
+<p><span class="tx">你需要保留所有那些不同的网络随时可用。</span><span class="ts">10:28</span></p>
+<figure class="shot"><img src="img/P123/kf122.jpg" alt="画面 10:30" loading="lazy"><figcaption>画面 10:30</figcaption></figure>
+<p><span class="tx">那样会额外占用很多内存。</span><span class="ts">10:31</span></p>
+<figure class="shot"><img src="img/P123/kf123.jpg" alt="画面 10:33" loading="lazy"><figcaption>画面 10:33</figcaption></figure>
+<p><span class="tx">对于多重剪切你只需要保存一个网络。</span><span class="ts">10:34</span></p>
+<figure class="shot"><img src="img/P123/kf124.jpg" alt="画面 10:36" loading="lazy"><figcaption>画面 10:36</figcaption></figure>
+<p><span class="tx">所以它不会吞噬太多内存。</span><span class="ts">10:38</span></p>
+<figure class="shot"><img src="img/P123/kf125.jpg" alt="画面 10:40" loading="lazy"><figcaption>画面 10:40</figcaption></figure>
+<p><span class="tx">但它仍然会很大程度上降低运行速度。</span><span class="ts">10:42</span></p>
+<p><span class="tx">这些建议你也会在科研论文会中看到。</span><span class="ts">10:47</span></p>
+<figure class="shot"><img src="img/P123/kf126.jpg" alt="画面 10:49" loading="lazy"><figcaption>画面 10:49</figcaption></figure>
+<p><span class="tx">但是在构建产品化的系统时。</span><span class="ts">10:53</span></p>
+<figure class="shot"><img src="img/P123/kf127.jpg" alt="画面 10:55" loading="lazy"><figcaption>画面 10:55</figcaption></figure>
+<p><span class="tx">我个人不倾向于使用这些方法尽管对于在基准数据。</span><span class="ts">10:57</span></p>
+<figure class="shot"><img src="img/P123/kf128.jpg" alt="画面 10:59" loading="lazy"><figcaption>画面 10:59</figcaption></figure>
+<p><span class="tx">以及赢得比赛上有更好的效果它们的结果非常棒。</span><span class="ts">11:00</span></p>
+<figure class="shot"><img src="img/P123/kf129.jpg" alt="画面 11:02" loading="lazy"><figcaption>画面 11:02</figcaption></figure>
+<p><span class="tx">因为很多计算机视觉问题是在拥有少量数据的范畴。</span><span class="ts">11:04</span></p>
+<figure class="shot"><img src="img/P123/kf130.jpg" alt="画面 11:06" loading="lazy"><figcaption>画面 11:06</figcaption></figure>
+<p><span class="tx">前人已经对网络结构做了大量的人工处理。</span><span class="ts">11:09</span></p>
+<figure class="shot"><img src="img/P123/kf131.jpg" alt="画面 11:11" loading="lazy"><figcaption>画面 11:11</figcaption></figure>
+<p><span class="tx">一个神经网络在某个视觉问题上效果很好的网络通常惊人的是。</span><span class="ts">11:13</span></p>
+<figure class="shot"><img src="img/P123/kf132.jpg" alt="画面 11:15" loading="lazy"><figcaption>画面 11:15</figcaption></figure>
+<p><span class="tx">它们大多在另外的视觉问题上也能用。</span><span class="ts">11:18</span></p>
+<figure class="shot"><img src="img/P123/kf133.jpg" alt="画面 11:20" loading="lazy"><figcaption>画面 11:20</figcaption></figure>
+<p><span class="tx">因此要搭建一个是用的系统你一般所要做的是。</span><span class="ts">11:21</span></p>
+<figure class="shot"><img src="img/P123/kf134.jpg" alt="画面 11:23" loading="lazy"><figcaption>画面 11:23</figcaption></figure>
+<p><span class="tx">从别人的神经网络架构作为开始。</span><span class="ts">11:26</span></p>
+<figure class="shot"><img src="img/P123/kf135.jpg" alt="画面 11:28" loading="lazy"><figcaption>画面 11:28</figcaption></figure>
+<p><span class="tx">而且如果可能你可以用开源实现。</span><span class="ts">11:30</span></p>
+<figure class="shot"><img src="img/P123/kf136.jpg" alt="画面 11:32" loading="lazy"><figcaption>画面 11:32</figcaption></figure>
+<p><span class="tx">因为那个开源实现或许已经搞清楚了。</span><span class="ts">11:33</span></p>
+<figure class="shot"><img src="img/P123/kf137.jpg" alt="画面 11:35" loading="lazy"><figcaption>画面 11:35</figcaption></figure>
+<p><span class="tx">所有繁复细致的细节比如学习率。</span><span class="ts">11:36</span></p>
+<figure class="shot"><img src="img/P123/kf138.jpg" alt="画面 11:38" loading="lazy"><figcaption>画面 11:38</figcaption></figure>
+<p><span class="tx">调度以及其它超参数。</span><span class="ts">11:40</span></p>
+<p><span class="tx">最后其他人或许花了好几个星期训练一个模型。</span><span class="ts">11:43</span></p>
+<figure class="shot"><img src="img/P123/kf139.jpg" alt="画面 11:45" loading="lazy"><figcaption>画面 11:45</figcaption></figure>
+<p><span class="tx">用了半打 GPU 以及上百万的图像。</span><span class="ts">11:47</span></p>
+<figure class="shot"><img src="img/P123/kf140.jpg" alt="画面 11:49" loading="lazy"><figcaption>画面 11:49</figcaption></figure>
+<p><span class="tx">所以使用别人预先训练的模型然后在你的数据集上进行微调。</span><span class="ts">11:52</span></p>
+<figure class="shot"><img src="img/P123/kf141.jpg" alt="画面 11:54" loading="lazy"><figcaption>画面 11:54</figcaption></figure>
+<p><span class="tx">你通常可以在你的应用上取得非常快的进展。</span><span class="ts">11:57</span></p>
+<figure class="shot"><img src="img/P123/kf142.jpg" alt="画面 11:59" loading="lazy"><figcaption>画面 11:59</figcaption></figure>
+<p><span class="tx">当然如果你有计算资源并且有意愿去做。</span><span class="ts">12:01</span></p>
+<figure class="shot"><img src="img/P123/kf143.jpg" alt="画面 12:03" loading="lazy"><figcaption>画面 12:03</figcaption></figure>
+<p><span class="tx">大可不必因我所言而不去从头开始训练你自己的网络。</span><span class="ts">12:06</span></p>
+<figure class="shot"><img src="img/P123/kf144.jpg" alt="画面 12:08" loading="lazy"><figcaption>画面 12:08</figcaption></figure>
+<p><span class="tx">实际上如果你想要打造自己的计算机视觉算法。</span><span class="ts">12:10</span></p>
+<figure class="shot"><img src="img/P123/kf145.jpg" alt="画面 12:12" loading="lazy"><figcaption>画面 12:12</figcaption></figure>
+<p><span class="tx">从头训练你自己的网络或许是不得不去做的事。</span><span class="ts">12:15</span></p>
+<p><span class="tx">这就是这周的全部内容。</span><span class="ts">12:17</span></p>
+<p><span class="tx">我希望通过了解一定数量的。</span><span class="ts">12:19</span></p>
+<p><span class="tx">计算机视觉架构能够有助于你对什么网络能奏效的感觉。</span><span class="ts">12:21</span></p>
+<p><span class="tx">在这周的程序设计练习当中。</span><span class="ts">12:25</span></p>
+<p><span class="tx">你会学到用来实现共振的另一个程序设计框架。</span><span class="ts">12:29</span></p>
+<p><span class="tx">那么我希望你能够喜欢那个程序设计练习我期待在下周看到你。</span><span class="ts">12:33</span></p>
+</main>
+<nav class="pager"><a href="P122.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P124.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 200 个带时间戳的段落、145 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P122.html" title="上一讲">↑</a><a href="P124.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

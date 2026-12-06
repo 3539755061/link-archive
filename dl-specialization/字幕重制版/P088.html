@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 88 讲 1.11 超越人类水平表现 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程三 结构化机器学习项目</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 88 讲 1.11 超越人类水平表现</h1>
+<p class="lead"><span>课程三 结构化机器学习项目</span><span>第一周</span><span>6:22</span><span>分 P 88</span><span>102 段</span><span>59 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P087.html">← 上一讲</a><span class="mid">第 88 / 184 讲</span><a class="next" href="P089.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">很多团队经常会为在某些识别分类的任务上。</span><span class="ts">00:00</span></p>
+<p><span class="tx">获得了超出人类水平的性能而兴奋不已。</span><span class="ts">00:04</span></p>
+<p><span class="tx">我们接下来要讨论的是当你想要达到这样的性能目标时将会遇到的情况。</span><span class="ts">00:08</span></p>
+<p><span class="tx">我们之前已经讨论过当性能接近。</span><span class="ts">00:13</span></p>
+<figure class="shot"><img src="img/P088/kf001.jpg" alt="画面 00:15" loading="lazy"><figcaption>画面 00:15</figcaption></figure>
+<figure class="shot"><img src="img/P088/kf002.jpg" alt="画面 00:18" loading="lazy"><figcaption>画面 00:18</figcaption></figure>
+<p><span class="tx">我们再通过一个例子来看看为什么会这样。</span><span class="ts">00:20</span></p>
+<figure class="shot"><img src="img/P088/kf003.jpg" alt="画面 00:22" loading="lazy"><figcaption>画面 00:22</figcaption></figure>
+<p><span class="tx">假设你有一个问题由人类团队通过深入讨论和辩论。</span><span class="ts">00:24</span></p>
+<figure class="shot"><img src="img/P088/kf004.jpg" alt="画面 00:26" loading="lazy"><figcaption>画面 00:26</figcaption></figure>
+<p><span class="tx">可以达到0.5%的误差。</span><span class="ts">00:27</span></p>
+<figure class="shot"><img src="img/P088/kf005.jpg" alt="画面 00:29" loading="lazy"><figcaption>画面 00:29</figcaption></figure>
+<p><span class="tx">单个人类的误差为1%。</span><span class="ts">00:31</span></p>
+<p><span class="tx">你的算法的训练集误差为0.6%开发集误差为0.8%。</span><span class="ts">00:33</span></p>
+<figure class="shot"><img src="img/P088/kf006.jpg" alt="画面 00:35" loading="lazy"><figcaption>画面 00:35</figcaption></figure>
+<p><span class="tx">在这种情况下。</span><span class="ts">00:39</span></p>
+<figure class="shot"><img src="img/P088/kf007.jpg" alt="画面 00:41" loading="lazy"><figcaption>画面 00:41</figcaption></figure>
+<p><span class="tx">可避免的偏差有多少呢。</span><span class="ts">00:42</span></p>
+<p><span class="tx">这个问题比较容易回答。</span><span class="ts">00:47</span></p>
+<p><span class="tx">对贝叶斯误差的估计是0.5%。</span><span class="ts">00:51</span></p>
+<p><span class="tx">那么计算可避免的偏差时。</span><span class="ts">00:54</span></p>
+<p><span class="tx">你不会使用这个1%的值当作参考。</span><span class="ts">00:55</span></p>
+<figure class="shot"><img src="img/P088/kf008.jpg" alt="画面 00:57" loading="lazy"><figcaption>画面 00:57</figcaption></figure>
+<p><span class="tx">而是这两个值的差。</span><span class="ts">00:58</span></p>
+<p><span class="tx">由此你可以估计可避免偏差至少是0.1%方差为0.2%。</span><span class="ts">00:59</span></p>
+<figure class="shot"><img src="img/P088/kf009.jpg" alt="画面 01:01" loading="lazy"><figcaption>画面 01:01</figcaption></figure>
+<p><span class="tx">所以减少方差可能比减少偏差有更大的提升空间。</span><span class="ts">01:07</span></p>
+<figure class="shot"><img src="img/P088/kf010.jpg" alt="画面 01:09" loading="lazy"><figcaption>画面 01:09</figcaption></figure>
+<p><span class="tx">现在来看一个难度大些的例子。</span><span class="ts">01:14</span></p>
+<figure class="shot"><img src="img/P088/kf011.jpg" alt="画面 01:16" loading="lazy"><figcaption>画面 01:16</figcaption></figure>
+<p><span class="tx">假设人类团队和单个人类的表现和上例一样。</span><span class="ts">01:17</span></p>
+<figure class="shot"><img src="img/P088/kf012.jpg" alt="画面 01:19" loading="lazy"><figcaption>画面 01:19</figcaption></figure>
+<p><span class="tx">而你的算法在训练集上的误差为0.3%。</span><span class="ts">01:21</span></p>
+<figure class="shot"><img src="img/P088/kf013.jpg" alt="画面 01:23" loading="lazy"><figcaption>画面 01:23</figcaption></figure>
+<p><span class="tx">在开发集上的误差为0.4%。</span><span class="ts">01:25</span></p>
+<figure class="shot"><img src="img/P088/kf014.jpg" alt="画面 01:27" loading="lazy"><figcaption>画面 01:27</figcaption></figure>
+<p><span class="tx">现在可避免偏差是多少呢。</span><span class="ts">01:29</span></p>
+<p><span class="tx">这个问题就比较难回答了。</span><span class="ts">01:32</span></p>
+<p><span class="tx">实际上你的训练误差为0.3%。</span><span class="ts">01:35</span></p>
+<p><span class="tx">是不是意味着有0.2%的过拟合？</span><span class="ts">01:37</span></p>
+<figure class="shot"><img src="img/P088/kf015.jpg" alt="画面 01:39" loading="lazy"><figcaption>画面 01:39</figcaption></figure>
+<p><span class="tx">还是说贝叶斯误差实际上是0.1%。</span><span class="ts">01:42</span></p>
+<p><span class="tx">或者贝叶斯误差是0.2%。</span><span class="ts">01:45</span></p>
+<p><span class="tx">你并不知道。</span><span class="ts">01:50</span></p>
+<p><span class="tx">但基于这个例子给出的信息。</span><span class="ts">01:52</span></p>
+<p><span class="tx">实际上你并没有足够的信息。</span><span class="ts">01:57</span></p>
+<p><span class="tx">八 S 来判断应该专注于减少算法的偏差还是方差。</span><span class="ts">02:02</span></p>
+<figure class="shot"><img src="img/P088/kf016.jpg" alt="画面 02:04" loading="lazy"><figcaption>画面 02:04</figcaption></figure>
+<p><span class="tx">所以你取得进展的效率就降低了。</span><span class="ts">02:06</span></p>
+<figure class="shot"><img src="img/P088/kf017.jpg" alt="画面 02:08" loading="lazy"><figcaption>画面 02:08</figcaption></figure>
+<p><span class="tx">此外如果你的误差已经比。</span><span class="ts">02:11</span></p>
+<figure class="shot"><img src="img/P088/kf018.jpg" alt="画面 02:13" loading="lazy"><figcaption>画面 02:13</figcaption></figure>
+<figure class="shot"><img src="img/P088/kf019.jpg" alt="画面 02:17" loading="lazy"><figcaption>画面 02:17</figcaption></figure>
+<p><span class="tx">那么你就更难以依靠人类的直觉。</span><span class="ts">02:20</span></p>
+<figure class="shot"><img src="img/P088/kf020.jpg" alt="画面 02:22" loading="lazy"><figcaption>画面 02:22</figcaption></figure>
+<p><span class="tx">来判断还能从哪些方面来优化。</span><span class="ts">02:26</span></p>
+<p><span class="tx">算法的性能了。</span><span class="ts">02:28</span></p>
+<figure class="shot"><img src="img/P088/kf021.jpg" alt="画面 02:28" loading="lazy"><figcaption>画面 02:28</figcaption></figure>
+<p><span class="tx">一旦超过了这个0.5%的闯值。</span><span class="ts">02:33</span></p>
+<p><span class="tx">对这个机器学习问题进行优化的。</span><span class="ts">02:36</span></p>
+<p><span class="tx">方法和方向就变得不明确了。</span><span class="ts">02:39</span></p>
+<p><span class="tx">这并不意味着你无法取得任何进展。</span><span class="ts">02:44</span></p>
+<p><span class="tx">你仍然可能取得重大进展。</span><span class="ts">02:46</span></p>
+<figure class="shot"><img src="img/P088/kf022.jpg" alt="画面 02:48" loading="lazy"><figcaption>画面 02:48</figcaption></figure>
+<p><span class="tx">只是用于指明方向的。</span><span class="ts">02:49</span></p>
+<p><span class="tx">工具不那么好用了。</span><span class="ts">02:52</span></p>
+<p><span class="tx">现在机器学习在很多问题上。</span><span class="ts">02:56</span></p>
+<p><span class="tx">已经取得了大大超过人类水平的性能。</span><span class="ts">02:59</span></p>
+<figure class="shot"><img src="img/P088/kf023.jpg" alt="画面 03:01" loading="lazy"><figcaption>画面 03:01</figcaption></figure>
+<p><span class="tx">例如我认为。</span><span class="ts">03:03</span></p>
+<p><span class="tx">对于在线广告估计用户点击某个广告的概率。</span><span class="ts">03:04</span></p>
+<figure class="shot"><img src="img/P088/kf024.jpg" alt="画面 03:06" loading="lazy"><figcaption>画面 03:06</figcaption></figure>
+<p><span class="tx">学习算法的性能可能已经远超任何人类了。</span><span class="ts">03:09</span></p>
+<figure class="shot"><img src="img/P088/kf025.jpg" alt="画面 03:11" loading="lazy"><figcaption>画面 03:11</figcaption></figure>
+<p><span class="tx">还有产品推荐。</span><span class="ts">03:13</span></p>
+<p><span class="tx">为用户推荐电影或者书什么的。</span><span class="ts">03:15</span></p>
+<figure class="shot"><img src="img/P088/kf026.jpg" alt="画面 03:15" loading="lazy"><figcaption>画面 03:15</figcaption></figure>
+<p><span class="tx">我认为当今的网站可以做得。</span><span class="ts">03:18</span></p>
+<figure class="shot"><img src="img/P088/kf027.jpg" alt="画面 03:20" loading="lazy"><figcaption>画面 03:20</figcaption></figure>
+<p><span class="tx">比你最亲密的朋友还要好。</span><span class="ts">03:21</span></p>
+<p><span class="tx">或者物流预测你从 A 地到 B 地开车需要的时间。</span><span class="ts">03:24</span></p>
+<figure class="shot"><img src="img/P088/kf028.jpg" alt="画面 03:26" loading="lazy"><figcaption>画面 03:26</figcaption></figure>
+<p><span class="tx">或者预测快递车辆从 A 地到 B 地需要的时间。</span><span class="ts">03:27</span></p>
+<figure class="shot"><img src="img/P088/kf029.jpg" alt="画面 03:29" loading="lazy"><figcaption>画面 03:29</figcaption></figure>
+<p><span class="tx">或预测某人是否会还贷。</span><span class="ts">03:31</span></p>
+<figure class="shot"><img src="img/P088/kf030.jpg" alt="画面 03:33" loading="lazy"><figcaption>画面 03:33</figcaption></figure>
+<p><span class="tx">据此判断是否应该批准贷款申请。</span><span class="ts">03:35</span></p>
+<figure class="shot"><img src="img/P088/kf031.jpg" alt="画面 03:37" loading="lazy"><figcaption>画面 03:37</figcaption></figure>
+<p><span class="tx">我认为对于以上这些问题。</span><span class="ts">03:40</span></p>
+<figure class="shot"><img src="img/P088/kf032.jpg" alt="画面 03:42" loading="lazy"><figcaption>画面 03:42</figcaption></figure>
+<p><span class="tx">如今机器学习的表现都已经大大超过了人类。</span><span class="ts">03:43</span></p>
+<figure class="shot"><img src="img/P088/kf033.jpg" alt="画面 03:45" loading="lazy"><figcaption>画面 03:45</figcaption></figure>
+<p><span class="tx">值得注意的是以上四个例子。</span><span class="ts">03:47</span></p>
+<figure class="shot"><img src="img/P088/kf034.jpg" alt="画面 03:49" loading="lazy"><figcaption>画面 03:49</figcaption></figure>
+<p><span class="tx">都是从结构化的数据中进行学习。</span><span class="ts">03:50</span></p>
+<figure class="shot"><img src="img/P088/kf035.jpg" alt="画面 03:52" loading="lazy"><figcaption>画面 03:52</figcaption></figure>
+<p><span class="tx">比如有用户点击过的广告的数据库。</span><span class="ts">03:54</span></p>
+<figure class="shot"><img src="img/P088/kf036.jpg" alt="画面 03:56" loading="lazy"><figcaption>画面 03:56</figcaption></figure>
+<p><span class="tx">你所购商品的数据库。</span><span class="ts">03:59</span></p>
+<p><span class="tx">从 A 地到 B 地所花时间的数据库。</span><span class="ts">04:01</span></p>
+<figure class="shot"><img src="img/P088/kf037.jpg" alt="画面 04:01" loading="lazy"><figcaption>画面 04:01</figcaption></figure>
+<p><span class="tx">以前的贷款申请及结果的数据库。</span><span class="ts">04:03</span></p>
+<figure class="shot"><img src="img/P088/kf038.jpg" alt="画面 04:05" loading="lazy"><figcaption>画面 04:05</figcaption></figure>
+<figure class="shot"><img src="img/P088/kf039.jpg" alt="画面 04:10" loading="lazy"><figcaption>画面 04:10</figcaption></figure>
+<p><span class="tx">不是计算机视觉。</span><span class="ts">04:12</span></p>
+<figure class="shot"><img src="img/P088/kf040.jpg" alt="画面 04:14" loading="lazy"><figcaption>画面 04:14</figcaption></figure>
+<p><span class="tx">或者语音识别或自然语言处理的任务。</span><span class="ts">04:15</span></p>
+<figure class="shot"><img src="img/P088/kf041.jpg" alt="画面 04:17" loading="lazy"><figcaption>画面 04:17</figcaption></figure>
+<p><span class="tx">人类非常擅长自然感知的任务。</span><span class="ts">04:19</span></p>
+<figure class="shot"><img src="img/P088/kf042.jpg" alt="画面 04:21" loading="lazy"><figcaption>画面 04:21</figcaption></figure>
+<p><span class="tx">这使得计算机。</span><span class="ts">04:24</span></p>
+<p><span class="tx">在自然感知领域超过人类水平。</span><span class="ts">04:26</span></p>
+<p><span class="tx">虽然是可能的但是难度更大一点。</span><span class="ts">04:28</span></p>
+<figure class="shot"><img src="img/P088/kf043.jpg" alt="画面 04:30" loading="lazy"><figcaption>画面 04:30</figcaption></figure>
+<p><span class="tx">最后在上述所有问题中。</span><span class="ts">04:32</span></p>
+<figure class="shot"><img src="img/P088/kf044.jpg" alt="画面 04:34" loading="lazy"><figcaption>画面 04:34</figcaption></figure>
+<p><span class="tx">团队都要能获取到海量的数据。</span><span class="ts">04:35</span></p>
+<figure class="shot"><img src="img/P088/kf045.jpg" alt="画面 04:37" loading="lazy"><figcaption>画面 04:37</figcaption></figure>
+<p><span class="tx">例如上述四种应用中最好的系统。</span><span class="ts">04:39</span></p>
+<figure class="shot"><img src="img/P088/kf046.jpg" alt="画面 04:41" loading="lazy"><figcaption>画面 04:41</figcaption></figure>
+<p><span class="tx">看过的数据可能比任何一个人类所能看的都多。</span><span class="ts">04:44</span></p>
+<figure class="shot"><img src="img/P088/kf047.jpg" alt="画面 04:46" loading="lazy"><figcaption>画面 04:46</figcaption></figure>
+<p><span class="tx">这使得它相对容易取得。</span><span class="ts">04:50</span></p>
+<p><span class="tx">超过人类水平的性能。</span><span class="ts">04:52</span></p>
+<figure class="shot"><img src="img/P088/kf048.jpg" alt="画面 04:52" loading="lazy"><figcaption>画面 04:52</figcaption></figure>
+<p><span class="tx">事实上由于计算机可以检索海量的数据。</span><span class="ts">04:57</span></p>
+<figure class="shot"><img src="img/P088/kf049.jpg" alt="画面 04:59" loading="lazy"><figcaption>画面 04:59</figcaption></figure>
+<p><span class="tx">所以它比人类更擅长挖掘数据中的统计规律。</span><span class="ts">05:00</span></p>
+<figure class="shot"><img src="img/P088/kf050.jpg" alt="画面 05:02" loading="lazy"><figcaption>画面 05:02</figcaption></figure>
+<p><span class="tx">除了这些问题。</span><span class="ts">05:05</span></p>
+<p><span class="tx">现在也有一些语音识别系统的性能超过了人类水平。</span><span class="ts">05:07</span></p>
+<figure class="shot"><img src="img/P088/kf051.jpg" alt="画面 05:09" loading="lazy"><figcaption>画面 05:09</figcaption></figure>
+<p><span class="tx">在一些计算机视觉。</span><span class="ts">05:13</span></p>
+<figure class="shot"><img src="img/P088/kf052.jpg" alt="画面 05:15" loading="lazy"><figcaption>画面 05:15</figcaption></figure>
+<p><span class="tx">和一些图像识别任务上。</span><span class="ts">05:16</span></p>
+<p><span class="tx">计算机也超过了人类水平。</span><span class="ts">05:18</span></p>
+<p><span class="tx">但是因为人类很擅长于这些自然感知任务。</span><span class="ts">05:22</span></p>
+<figure class="shot"><img src="img/P088/kf053.jpg" alt="画面 05:24" loading="lazy"><figcaption>画面 05:24</figcaption></figure>
+<p><span class="tx">我认为计算机要达到这种水平要更难一些。</span><span class="ts">05:26</span></p>
+<figure class="shot"><img src="img/P088/kf054.jpg" alt="画面 05:28" loading="lazy"><figcaption>画面 05:28</figcaption></figure>
+<p><span class="tx">还有一些医学相关的任务。</span><span class="ts">05:29</span></p>
+<p><span class="tx">例如阅读心电图或诊断皮肤癌。</span><span class="ts">05:31</span></p>
+<figure class="shot"><img src="img/P088/kf055.jpg" alt="画面 05:31" loading="lazy"><figcaption>画面 05:31</figcaption></figure>
+<p><span class="tx">或者一些特定的窄波放射科的任务。</span><span class="ts">05:35</span></p>
+<figure class="shot"><img src="img/P088/kf056.jpg" alt="画面 05:37" loading="lazy"><figcaption>画面 05:37</figcaption></figure>
+<p><span class="tx">现在计算机已经很擅长这种任务了。</span><span class="ts">05:38</span></p>
+<p><span class="tx">甚至可能已经超过了单个人类的水平。</span><span class="ts">05:41</span></p>
+<figure class="shot"><img src="img/P088/kf057.jpg" alt="画面 05:43" loading="lazy"><figcaption>画面 05:43</figcaption></figure>
+<p><span class="tx">我认为在深度学习的最近进展中。</span><span class="ts">05:45</span></p>
+<p><span class="tx">件令人兴奋的事就是甚至在自然感知领域。</span><span class="ts">05:47</span></p>
+<p><span class="tx">在某些情况下我们也能取得超过人类水平的性能。</span><span class="ts">05:49</span></p>
+<figure class="shot"><img src="img/P088/kf058.jpg" alt="画面 05:51" loading="lazy"><figcaption>画面 05:51</figcaption></figure>
+<p><span class="tx">不过这会更难。</span><span class="ts">05:54</span></p>
+<figure class="shot"><img src="img/P088/kf059.jpg" alt="画面 05:56" loading="lazy"><figcaption>画面 05:56</figcaption></figure>
+<p><span class="tx">因为人类很擅长这种自然感知的任务。</span><span class="ts">05:57</span></p>
+<p><span class="tx">所以取得超过人类水平的性能通常都不容易。</span><span class="ts">06:01</span></p>
+<p><span class="tx">但是基于足量的数据居已经有很多深度学习系统。</span><span class="ts">06:05</span></p>
+<p><span class="tx">在单个监督学习问题上已经超过了人类的水平。</span><span class="ts">06:09</span></p>
+<p><span class="tx">这也适用于你所开发的应用。</span><span class="ts">06:13</span></p>
+<p><span class="tx">希望有一天你的深度学习系统。</span><span class="ts">06:16</span></p>
+<p><span class="tx">也能取得超过人类水平的性能。</span><span class="ts">06:18</span></p>
+</main>
+<nav class="pager"><a href="P087.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P089.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 102 个带时间戳的段落、59 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P087.html" title="上一讲">↑</a><a href="P089.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

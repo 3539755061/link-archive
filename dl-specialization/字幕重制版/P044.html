@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 44 讲 1.1 训练、开发、测试集 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 改善深层神经网络</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 44 讲 1.1 训练、开发、测试集</h1>
+<p class="lead"><span>课程二 改善深层神经网络</span><span>第一周</span><span>12:05</span><span>分 P 44</span><span>174 段</span><span>142 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P043.html">← 上一讲</a><span class="mid">第 44 / 184 讲</span><a class="next" href="P045.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">欢迎来到这门课程这门课程将从实际应用的角度介绍深度学习。</span><span class="ts">00:01</span></p>
+<figure class="shot"><img src="img/P044/kf001.jpg" alt="画面 00:03" loading="lazy"><figcaption>画面 00:03</figcaption></figure>
+<p><span class="tx">也许你现在已经学会了如何实现一个神经网络。</span><span class="ts">00:05</span></p>
+<p><span class="tx">本周我们将学习。</span><span class="ts">00:08</span></p>
+<p><span class="tx">在实际应用中如何使你的神经网络高效工作。</span><span class="ts">00:11</span></p>
+<p><span class="tx">这些方法包括超参数调整，数据准备。</span><span class="ts">00:13</span></p>
+<p><span class="tx">再到如何确保你的优化算法运行得足够快。</span><span class="ts">00:17</span></p>
+<p><span class="tx">以使得你的学习算法能在合理的时间内完成学习任务。</span><span class="ts">00:21</span></p>
+<p><span class="tx">在第一周我们首先要介绍一些机器学习问题。</span><span class="ts">00:25</span></p>
+<p><span class="tx">然后我们将讨论正则化。</span><span class="ts">00:28</span></p>
+<p><span class="tx">我们也会介绍一些小技巧。</span><span class="ts">00:30</span></p>
+<p><span class="tx">这些技巧能够确保你能正确地实现你的神经网络。</span><span class="ts">00:31</span></p>
+<p><span class="tx">那我们开始吧。</span><span class="ts">00:35</span></p>
+<p><span class="tx">在你考虑如何设置你的训练集/开发集/测试集时。</span><span class="ts">00:37</span></p>
+<figure class="shot"><img src="img/P044/kf002.jpg" alt="画面 00:39" loading="lazy"><figcaption>画面 00:39</figcaption></figure>
+<p><span class="tx">如果能够做出一个好的选择将会帮助你快速地。</span><span class="ts">00:40</span></p>
+<figure class="shot"><img src="img/P044/kf003.jpg" alt="画面 00:42" loading="lazy"><figcaption>画面 00:42</figcaption></figure>
+<p><span class="tx">建立一个高性能的神经网络。</span><span class="ts">00:44</span></p>
+<p><span class="tx">在训练一个神经网络时你必须做出许多决定。</span><span class="ts">00:47</span></p>
+<figure class="shot"><img src="img/P044/kf004.jpg" alt="画面 00:49" loading="lazy"><figcaption>画面 00:49</figcaption></figure>
+<p><span class="tx">例如你的神经网络将会有多少层啊。</span><span class="ts">00:50</span></p>
+<figure class="shot"><img src="img/P044/kf005.jpg" alt="画面 00:52" loading="lazy"><figcaption>画面 00:52</figcaption></figure>
+<p><span class="tx">并且每一层中包含多少个隐藏神经元啊。</span><span class="ts">00:53</span></p>
+<figure class="shot"><img src="img/P044/kf006.jpg" alt="画面 00:55" loading="lazy"><figcaption>画面 00:55</figcaption></figure>
+<p><span class="tx">学习速率是多少啊。</span><span class="ts">00:56</span></p>
+<p><span class="tx">还有每一层你想用什么激活函数啊。</span><span class="ts">00:58</span></p>
+<figure class="shot"><img src="img/P044/kf007.jpg" alt="画面 01:00" loading="lazy"><figcaption>画面 01:00</figcaption></figure>
+<p><span class="tx">当你开始一个新的应用时。</span><span class="ts">01:02</span></p>
+<p><span class="tx">你几乎不可能一次性就正确地猜到上面提及的。</span><span class="ts">01:04</span></p>
+<figure class="shot"><img src="img/P044/kf008.jpg" alt="画面 01:06" loading="lazy"><figcaption>画面 01:06</figcaption></figure>
+<p><span class="tx">以及未提及的超参数的准确数值。</span><span class="ts">01:08</span></p>
+<figure class="shot"><img src="img/P044/kf009.jpg" alt="画面 01:10" loading="lazy"><figcaption>画面 01:10</figcaption></figure>
+<p><span class="tx">因此在实际应用中机器学习是一个高度送代的过程。</span><span class="ts">01:13</span></p>
+<figure class="shot"><img src="img/P044/kf010.jpg" alt="画面 01:15" loading="lazy"><figcaption>画面 01:15</figcaption></figure>
+<p><span class="tx">在这个过程中你经常以一个想法为起点。</span><span class="ts">01:17</span></p>
+<p><span class="tx">例如你想建立一个具有一定层数。</span><span class="ts">01:19</span></p>
+<figure class="shot"><img src="img/P044/kf011.jpg" alt="画面 01:21" loading="lazy"><figcaption>画面 01:21</figcaption></figure>
+<p><span class="tx">一定数量的隐藏神经元或许是基于某个特定数据集的或者满足其他的需求神经网络。</span><span class="ts">01:22</span></p>
+<figure class="shot"><img src="img/P044/kf012.jpg" alt="画面 01:24" loading="lazy"><figcaption>画面 01:24</figcaption></figure>
+<p><span class="tx">然后你只要将你的想法转换为代码并运行你的代码来尝试实现它。</span><span class="ts">01:26</span></p>
+<figure class="shot"><img src="img/P044/kf013.jpg" alt="画面 01:28" loading="lazy"><figcaption>画面 01:28</figcaption></figure>
+<p><span class="tx">在你运行并且实验之后你会得到一个结果。</span><span class="ts">01:30</span></p>
+<figure class="shot"><img src="img/P044/kf014.jpg" alt="画面 01:32" loading="lazy"><figcaption>画面 01:32</figcaption></figure>
+<p><span class="tx">这个结果会告诉你这个特定的网络或者说这个特定的配置执行得好不好。</span><span class="ts">01:34</span></p>
+<figure class="shot"><img src="img/P044/kf015.jpg" alt="画面 01:36" loading="lazy"><figcaption>画面 01:36</figcaption></figure>
+<p><span class="tx">然后根据这个结果。</span><span class="ts">01:38</span></p>
+<p><span class="tx">你可能会改进你的想法并改变你的选择。</span><span class="ts">01:40</span></p>
+<figure class="shot"><img src="img/P044/kf016.jpg" alt="画面 01:42" loading="lazy"><figcaption>画面 01:42</figcaption></figure>
+<p><span class="tx">而且你也许会为了尝试找出一个越来越好的神经网络而不断送代。</span><span class="ts">01:45</span></p>
+<figure class="shot"><img src="img/P044/kf017.jpg" alt="画面 01:47" loading="lazy"><figcaption>画面 01:47</figcaption></figure>
+<p><span class="tx">如今深度学习在许多领域获得成功。</span><span class="ts">01:51</span></p>
+<figure class="shot"><img src="img/P044/kf018.jpg" alt="画面 01:53" loading="lazy"><figcaption>画面 01:53</figcaption></figure>
+<p><span class="tx">从自然语言处理到计算机视觉到。</span><span class="ts">01:55</span></p>
+<figure class="shot"><img src="img/P044/kf019.jpg" alt="画面 01:57" loading="lazy"><figcaption>画面 01:57</figcaption></figure>
+<p><span class="tx">语音识别再到许多基于结构化数据的应用。</span><span class="ts">02:00</span></p>
+<figure class="shot"><img src="img/P044/kf020.jpg" alt="画面 02:02" loading="lazy"><figcaption>画面 02:02</figcaption></figure>
+<p><span class="tx">结构化数据包括很多东西包括广告网页搜索。</span><span class="ts">02:05</span></p>
+<figure class="shot"><img src="img/P044/kf021.jpg" alt="画面 02:07" loading="lazy"><figcaption>画面 02:07</figcaption></figure>
+<p><span class="tx">而网页搜索不只包括搜索引擎还包括例如购物网站等。</span><span class="ts">02:10</span></p>
+<figure class="shot"><img src="img/P044/kf022.jpg" alt="画面 02:12" loading="lazy"><figcaption>画面 02:12</figcaption></figure>
+<p><span class="tx">所有的那些想要在你于搜索栏中输入关键词后。</span><span class="ts">02:17</span></p>
+<figure class="shot"><img src="img/P044/kf023.jpg" alt="画面 02:19" loading="lazy"><figcaption>画面 02:19</figcaption></figure>
+<p><span class="tx">返回高质量搜索结果的网站。</span><span class="ts">02:20</span></p>
+<figure class="shot"><img src="img/P044/kf024.jpg" alt="画面 02:22" loading="lazy"><figcaption>画面 02:22</figcaption></figure>
+<p><span class="tx">再到计算机安全后勤物流比如计算出应该让司机。</span><span class="ts">02:24</span></p>
+<figure class="shot"><img src="img/P044/kf025.jpg" alt="画面 02:26" loading="lazy"><figcaption>画面 02:26</figcaption></figure>
+<p><span class="tx">在何处装卸货物再到其他许多方面。</span><span class="ts">02:30</span></p>
+<figure class="shot"><img src="img/P044/kf026.jpg" alt="画面 02:32" loading="lazy"><figcaption>画面 02:32</figcaption></figure>
+<p><span class="tx">所以我现在能看到一个经验丰富的自然语言处理研究员。</span><span class="ts">02:35</span></p>
+<figure class="shot"><img src="img/P044/kf027.jpg" alt="画面 02:37" loading="lazy"><figcaption>画面 02:37</figcaption></figure>
+<p><span class="tx">尝试去做一些计算机视觉相关的研究。</span><span class="ts">02:40</span></p>
+<figure class="shot"><img src="img/P044/kf028.jpg" alt="画面 02:42" loading="lazy"><figcaption>画面 02:42</figcaption></figure>
+<p><span class="tx">或者是一个在语音识别方面经验丰富的研究员可能会。</span><span class="ts">02:44</span></p>
+<figure class="shot"><img src="img/P044/kf029.jpg" alt="画面 02:46" loading="lazy"><figcaption>画面 02:46</figcaption></figure>
+<p><span class="tx">开始尝试去做一些与广告相关的研究。</span><span class="ts">02:49</span></p>
+<p><span class="tx">亦或是具有安全背景的人去尝试做物流相关的研究。</span><span class="ts">02:51</span></p>
+<figure class="shot"><img src="img/P044/kf030.jpg" alt="画面 02:53" loading="lazy"><figcaption>画面 02:53</figcaption></figure>
+<p><span class="tx">我能看到从一个研究领域或应用领域中的直觉。</span><span class="ts">02:55</span></p>
+<figure class="shot"><img src="img/P044/kf031.jpg" alt="画面 02:57" loading="lazy"><figcaption>画面 02:57</figcaption></figure>
+<p><span class="tx">通常是并不能直接套用到其它的领域的。</span><span class="ts">02:58</span></p>
+<figure class="shot"><img src="img/P044/kf032.jpg" alt="画面 03:00" loading="lazy"><figcaption>画面 03:00</figcaption></figure>
+<p><span class="tx">最好的选择可能取决于你所拥有的数据量。</span><span class="ts">03:03</span></p>
+<figure class="shot"><img src="img/P044/kf033.jpg" alt="画面 03:05" loading="lazy"><figcaption>画面 03:05</figcaption></figure>
+<p><span class="tx">输入数据的特征个数也取决于你的计算机配置。</span><span class="ts">03:07</span></p>
+<figure class="shot"><img src="img/P044/kf034.jpg" alt="画面 03:09" loading="lazy"><figcaption>画面 03:09</figcaption></figure>
+<p><span class="tx">比如你是在 GPU 上训练还是在 CPU 上训练。</span><span class="ts">03:11</span></p>
+<figure class="shot"><img src="img/P044/kf035.jpg" alt="画面 03:13" loading="lazy"><figcaption>画面 03:13</figcaption></figure>
+<p><span class="tx">以及 GPU 和 CPU 和具体配置是怎样的还有很多其它因素。</span><span class="ts">03:14</span></p>
+<figure class="shot"><img src="img/P044/kf036.jpg" alt="画面 03:16" loading="lazy"><figcaption>画面 03:16</figcaption></figure>
+<p><span class="tx">所以我认为对很多应用来说想猜准超参数是几乎不可能的。</span><span class="ts">03:19</span></p>
+<figure class="shot"><img src="img/P044/kf037.jpg" alt="画面 03:21" loading="lazy"><figcaption>画面 03:21</figcaption></figure>
+<p><span class="tx">即使是经验非常丰富的深度学习从业者都发现。</span><span class="ts">03:22</span></p>
+<figure class="shot"><img src="img/P044/kf038.jpg" alt="画面 03:24" loading="lazy"><figcaption>画面 03:24</figcaption></figure>
+<p><span class="tx">想一次就猜中最优的超参数是几乎不可能的。</span><span class="ts">03:27</span></p>
+<figure class="shot"><img src="img/P044/kf039.jpg" alt="画面 03:29" loading="lazy"><figcaption>画面 03:29</figcaption></figure>
+<p><span class="tx">所以自前机器学习的应用是一个反复的送代的过程。</span><span class="ts">03:31</span></p>
+<figure class="shot"><img src="img/P044/kf040.jpg" alt="画面 03:33" loading="lazy"><figcaption>画面 03:33</figcaption></figure>
+<p><span class="tx">你只需要将这个循环进行许多次。</span><span class="ts">03:35</span></p>
+<figure class="shot"><img src="img/P044/kf041.jpg" alt="画面 03:37" loading="lazy"><figcaption>画面 03:37</figcaption></figure>
+<p><span class="tx">就有希望能为你的应用中的网络找出好的参数。</span><span class="ts">03:40</span></p>
+<figure class="shot"><img src="img/P044/kf042.jpg" alt="画面 03:42" loading="lazy"><figcaption>画面 03:42</figcaption></figure>
+<p><span class="tx">所以有一件事能决定你能多快地取得进展。</span><span class="ts">03:44</span></p>
+<figure class="shot"><img src="img/P044/kf043.jpg" alt="画面 03:46" loading="lazy"><figcaption>画面 03:46</figcaption></figure>
+<p><span class="tx">那就是你进行送代过程时的效率。</span><span class="ts">03:49</span></p>
+<figure class="shot"><img src="img/P044/kf044.jpg" alt="画面 03:51" loading="lazy"><figcaption>画面 03:51</figcaption></figure>
+<p><span class="tx">而恰当地将你的数据集分为训练集开发集和测试集。</span><span class="ts">03:52</span></p>
+<figure class="shot"><img src="img/P044/kf045.jpg" alt="画面 03:54" loading="lazy"><figcaption>画面 03:54</figcaption></figure>
+<p><span class="tx">就能让你的迭代效率更高。</span><span class="ts">03:56</span></p>
+<figure class="shot"><img src="img/P044/kf046.jpg" alt="画面 03:58" loading="lazy"><figcaption>画面 03:58</figcaption></figure>
+<p><span class="tx">假设这是你的训练数据我们把它画成一个大矩形。</span><span class="ts">03:59</span></p>
+<figure class="shot"><img src="img/P044/kf047.jpg" alt="画面 04:01" loading="lazy"><figcaption>画面 04:01</figcaption></figure>
+<p><span class="tx">那么传统的做法是你可能会从所有数据中。</span><span class="ts">04:07</span></p>
+<figure class="shot"><img src="img/P044/kf048.jpg" alt="画面 04:09" loading="lazy"><figcaption>画面 04:09</figcaption></figure>
+<p><span class="tx">取出一部分用作训练集。</span><span class="ts">04:12</span></p>
+<figure class="shot"><img src="img/P044/kf049.jpg" alt="画面 04:14" loading="lazy"><figcaption>画面 04:14</figcaption></figure>
+<p><span class="tx">然后再留出一部分作为留出法交叉验证集。</span><span class="ts">04:16</span></p>
+<figure class="shot"><img src="img/P044/kf050.jpg" alt="画面 04:18" loading="lazy"><figcaption>画面 04:18</figcaption></figure>
+<p><span class="tx">这个数据集有时也称为开发集。</span><span class="ts">04:24</span></p>
+<figure class="shot"><img src="img/P044/kf051.jpg" alt="画面 04:26" loading="lazy"><figcaption>画面 04:26</figcaption></figure>
+<p><span class="tx">为了简洁我就把它称为“devset”，不过。</span><span class="ts">04:31</span></p>
+<figure class="shot"><img src="img/P044/kf052.jpg" alt="画面 04:33" loading="lazy"><figcaption>画面 04:33</figcaption></figure>
+<p><span class="tx">这些不同的术语大致指代的是同一个东西。</span><span class="ts">04:34</span></p>
+<figure class="shot"><img src="img/P044/kf053.jpg" alt="画面 04:36" loading="lazy"><figcaption>画面 04:36</figcaption></figure>
+<p><span class="tx">再接下来你可能会从最后取出一部分用作测试集。</span><span class="ts">04:37</span></p>
+<figure class="shot"><img src="img/P044/kf054.jpg" alt="画面 04:39" loading="lazy"><figcaption>画面 04:39</figcaption></figure>
+<p><span class="tx">整个工作流程是首先你不停地用训练集来训练你的算法。</span><span class="ts">04:42</span></p>
+<figure class="shot"><img src="img/P044/kf055.jpg" alt="画面 04:44" loading="lazy"><figcaption>画面 04:44</figcaption></figure>
+<p><span class="tx">然后用你的开发集或说留出法交叉验证集来测试。</span><span class="ts">04:47</span></p>
+<figure class="shot"><img src="img/P044/kf056.jpg" alt="画面 04:49" loading="lazy"><figcaption>画面 04:49</figcaption></figure>
+<p><span class="tx">许多不同的模型里哪一个在开发集上效果最好。</span><span class="ts">04:52</span></p>
+<figure class="shot"><img src="img/P044/kf057.jpg" alt="画面 04:54" loading="lazy"><figcaption>画面 04:54</figcaption></figure>
+<p><span class="tx">当这个过程进行的时间够长之后。</span><span class="ts">04:55</span></p>
+<p><span class="tx">你可能想评估一下你最终的训练结果。</span><span class="ts">04:57</span></p>
+<figure class="shot"><img src="img/P044/kf058.jpg" alt="画面 04:57" loading="lazy"><figcaption>画面 04:57</figcaption></figure>
+<p><span class="tx">你可以用测试集对结果中最好的模型进行评估。</span><span class="ts">05:00</span></p>
+<figure class="shot"><img src="img/P044/kf059.jpg" alt="画面 05:02" loading="lazy"><figcaption>画面 05:02</figcaption></figure>
+<p><span class="tx">这样以使得评估算法性能时不引1入偏差。</span><span class="ts">05:04</span></p>
+<figure class="shot"><img src="img/P044/kf060.jpg" alt="画面 05:06" loading="lazy"><figcaption>画面 05:06</figcaption></figure>
+<p><span class="tx">在上一个时代的机器学习中通常的分割法是。</span><span class="ts">05:09</span></p>
+<figure class="shot"><img src="img/P044/kf061.jpg" alt="画面 05:11" loading="lazy"><figcaption>画面 05:11</figcaption></figure>
+<p><span class="tx">训练集和测试集分别占整体数据70%和30%。</span><span class="ts">05:14</span></p>
+<figure class="shot"><img src="img/P044/kf062.jpg" alt="画面 05:16" loading="lazy"><figcaption>画面 05:16</figcaption></figure>
+<p><span class="tx">也就是人们说的70/30训练测试分割。</span><span class="ts">05:19</span></p>
+<figure class="shot"><img src="img/P044/kf063.jpg" alt="画面 05:21" loading="lazy"><figcaption>画面 05:21</figcaption></figure>
+<p><span class="tx">如果你明确地设定了开发集那比例可能是60/20/20%。</span><span class="ts">05:24</span></p>
+<figure class="shot"><img src="img/P044/kf064.jpg" alt="画面 05:26" loading="lazy"><figcaption>画面 05:26</figcaption></figure>
+<p><span class="tx">也就是训练集占60%开发集20%测试集20%。</span><span class="ts">05:29</span></p>
+<figure class="shot"><img src="img/P044/kf065.jpg" alt="画面 05:31" loading="lazy"><figcaption>画面 05:31</figcaption></figure>
+<p><span class="tx">数年以前这个比例被广泛认为是。</span><span class="ts">05:34</span></p>
+<figure class="shot"><img src="img/P044/kf066.jpg" alt="画面 05:36" loading="lazy"><figcaption>画面 05:36</figcaption></figure>
+<p><span class="tx">机器学习中的最佳方法。</span><span class="ts">05:38</span></p>
+<p><span class="tx">如果你一共只有100个样本。</span><span class="ts">05:39</span></p>
+<p><span class="tx">也许1000个样本甚至到1万个样本时。</span><span class="ts">05:42</span></p>
+<figure class="shot"><img src="img/P044/kf067.jpg" alt="画面 05:44" loading="lazy"><figcaption>画面 05:44</figcaption></figure>
+<p><span class="tx">这些比例作为最佳选择都是合理的。</span><span class="ts">05:47</span></p>
+<figure class="shot"><img src="img/P044/kf068.jpg" alt="画面 05:49" loading="lazy"><figcaption>画面 05:49</figcaption></figure>
+<p><span class="tx">但是在这个大数据的时代趋势可能会变化。</span><span class="ts">05:51</span></p>
+<figure class="shot"><img src="img/P044/kf069.jpg" alt="画面 05:53" loading="lazy"><figcaption>画面 05:53</figcaption></figure>
+<p><span class="tx">你可能有多达100万个训练样本而开发集。</span><span class="ts">05:56</span></p>
+<figure class="shot"><img src="img/P044/kf070.jpg" alt="画面 05:58" loading="lazy"><figcaption>画面 05:58</figcaption></figure>
+<p><span class="tx">和测试集在总体数据中所占的比例就变小了。</span><span class="ts">06:04</span></p>
+<figure class="shot"><img src="img/P044/kf071.jpg" alt="画面 06:06" loading="lazy"><figcaption>画面 06:06</figcaption></figure>
+<p><span class="tx">这是因为回想开发集存在的意义是用来。</span><span class="ts">06:10</span></p>
+<figure class="shot"><img src="img/P044/kf072.jpg" alt="画面 06:12" loading="lazy"><figcaption>画面 06:12</figcaption></figure>
+<p><span class="tx">测试不同的算法并确定哪种最好。</span><span class="ts">06:14</span></p>
+<figure class="shot"><img src="img/P044/kf073.jpg" alt="画面 06:16" loading="lazy"><figcaption>画面 06:16</figcaption></figure>
+<p><span class="tx">所以开发集只要足够大到。</span><span class="ts">06:18</span></p>
+<p><span class="tx">能够用来在评估两种不同的算法。</span><span class="ts">06:20</span></p>
+<figure class="shot"><img src="img/P044/kf074.jpg" alt="画面 06:22" loading="lazy"><figcaption>画面 06:22</figcaption></figure>
+<p><span class="tx">或是十种不同的算法时快速选出较好的一种。</span><span class="ts">06:24</span></p>
+<figure class="shot"><img src="img/P044/kf075.jpg" alt="画面 06:26" loading="lazy"><figcaption>画面 06:26</figcaption></figure>
+<p><span class="tx">达成这个目标可能不需要多达20%的数据。</span><span class="ts">06:27</span></p>
+<figure class="shot"><img src="img/P044/kf076.jpg" alt="画面 06:29" loading="lazy"><figcaption>画面 06:29</figcaption></figure>
+<p><span class="tx">所以如果你有100万个训练样本。</span><span class="ts">06:31</span></p>
+<figure class="shot"><img src="img/P044/kf077.jpg" alt="画面 06:33" loading="lazy"><figcaption>画面 06:33</figcaption></figure>
+<p><span class="tx">可能开发集只要1万个样本就足够了。</span><span class="ts">06:35</span></p>
+<figure class="shot"><img src="img/P044/kf078.jpg" alt="画面 06:37" loading="lazy"><figcaption>画面 06:37</figcaption></figure>
+<p><span class="tx">足够用来评估两种算法中哪一种更好。</span><span class="ts">06:40</span></p>
+<figure class="shot"><img src="img/P044/kf079.jpg" alt="画面 06:42" loading="lazy"><figcaption>画面 06:42</figcaption></figure>
+<p><span class="tx">与开发集相似测试集的主要功能是。</span><span class="ts">06:44</span></p>
+<figure class="shot"><img src="img/P044/kf080.jpg" alt="画面 06:46" loading="lazy"><figcaption>画面 06:46</figcaption></figure>
+<p><span class="tx">对训练好的分类器的性能给出可信度较高的评估。</span><span class="ts">06:48</span></p>
+<figure class="shot"><img src="img/P044/kf081.jpg" alt="画面 06:50" loading="lazy"><figcaption>画面 06:50</figcaption></figure>
+<p><span class="tx">同样如果你可能有100万个样本但是只要1万个。</span><span class="ts">06:52</span></p>
+<figure class="shot"><img src="img/P044/kf082.jpg" alt="画面 06:54" loading="lazy"><figcaption>画面 06:54</figcaption></figure>
+<p><span class="tx">就足够评估单个分类器的性能。</span><span class="ts">06:57</span></p>
+<figure class="shot"><img src="img/P044/kf083.jpg" alt="画面 06:59" loading="lazy"><figcaption>画面 06:59</figcaption></figure>
+<p><span class="tx">能够对其性能给出比较准确的估计了。</span><span class="ts">07:01</span></p>
+<figure class="shot"><img src="img/P044/kf084.jpg" alt="画面 07:03" loading="lazy"><figcaption>画面 07:03</figcaption></figure>
+<p><span class="tx">以此为例如果你有100万个样本。</span><span class="ts">07:04</span></p>
+<figure class="shot"><img src="img/P044/kf085.jpg" alt="画面 07:06" loading="lazy"><figcaption>画面 07:06</figcaption></figure>
+<p><span class="tx">而只需要1万个用作开发集1万个用作测试集。</span><span class="ts">07:08</span></p>
+<figure class="shot"><img src="img/P044/kf086.jpg" alt="画面 07:10" loading="lazy"><figcaption>画面 07:10</figcaption></figure>
+<p><span class="tx">那么1万个只是100万个的百分之一。</span><span class="ts">07:12</span></p>
+<figure class="shot"><img src="img/P044/kf087.jpg" alt="画面 07:14" loading="lazy"><figcaption>画面 07:14</figcaption></figure>
+<p><span class="tx">所以你的比例就是98/1/1%。</span><span class="ts">07:18</span></p>
+<p><span class="tx">些应用我还看见过。</span><span class="ts">07:24</span></p>
+<p><span class="tx">这些应用中样本可能多于100万个。</span><span class="ts">07:26</span></p>
+<figure class="shot"><img src="img/P044/kf088.jpg" alt="画面 07:32" loading="lazy"><figcaption>画面 07:32</figcaption></figure>
+<p><span class="tx">或者开发集占0.4%测试集占0.1%。</span><span class="ts">07:36</span></p>
+<figure class="shot"><img src="img/P044/kf089.jpg" alt="画面 07:38" loading="lazy"><figcaption>画面 07:38</figcaption></figure>
+<p><span class="tx">所以总结起来当设定机器学习问题时。</span><span class="ts">07:43</span></p>
+<figure class="shot"><img src="img/P044/kf090.jpg" alt="画面 07:45" loading="lazy"><figcaption>画面 07:45</figcaption></figure>
+<p><span class="tx">我通常将数据分为训练集开发集和测试集。</span><span class="ts">07:46</span></p>
+<figure class="shot"><img src="img/P044/kf091.jpg" alt="画面 07:48" loading="lazy"><figcaption>画面 07:48</figcaption></figure>
+<p><span class="tx">如果数据集比较小也许就可以采用传统的分割比率。</span><span class="ts">07:51</span></p>
+<figure class="shot"><img src="img/P044/kf092.jpg" alt="画面 07:53" loading="lazy"><figcaption>画面 07:53</figcaption></figure>
+<p><span class="tx">但如果数据集大了很多那也可以使开发集。</span><span class="ts">07:56</span></p>
+<figure class="shot"><img src="img/P044/kf093.jpg" alt="画面 07:58" loading="lazy"><figcaption>画面 07:58</figcaption></figure>
+<p><span class="tx">和测试集远小于总数据20%甚至远少于10%。</span><span class="ts">08:00</span></p>
+<figure class="shot"><img src="img/P044/kf094.jpg" alt="画面 08:02" loading="lazy"><figcaption>画面 08:02</figcaption></figure>
+<p><span class="tx">更具体的确定开发集和测试集大小的准则。</span><span class="ts">08:06</span></p>
+<figure class="shot"><img src="img/P044/kf095.jpg" alt="画面 08:08" loading="lazy"><figcaption>画面 08:08</figcaption></figure>
+<p><span class="tx">我们将在这门专项课程后面的时间中讲解一。</span><span class="ts">08:09</span></p>
+<p><span class="tx">当前的深度学习中还有一个趋势是。</span><span class="ts">08:12</span></p>
+<figure class="shot"><img src="img/P044/kf096.jpg" alt="画面 08:14" loading="lazy"><figcaption>画面 08:14</figcaption></figure>
+<p><span class="tx">有越来越多的人的训练集与测试集的数据分布不匹配。</span><span class="ts">08:17</span></p>
+<figure class="shot"><img src="img/P044/kf097.jpg" alt="画面 08:19" loading="lazy"><figcaption>画面 08:19</figcaption></figure>
+<p><span class="tx">假设说你在构建一个应用允许用户上传大量图片。</span><span class="ts">08:21</span></p>
+<figure class="shot"><img src="img/P044/kf098.jpg" alt="画面 08:23" loading="lazy"><figcaption>画面 08:23</figcaption></figure>
+<p><span class="tx">你的目标是找出猫的图片再展示给用户。</span><span class="ts">08:26</span></p>
+<figure class="shot"><img src="img/P044/kf099.jpg" alt="画面 08:28" loading="lazy"><figcaption>画面 08:28</figcaption></figure>
+<p><span class="tx">也许因为你的用户都是爱猫之人。</span><span class="ts">08:30</span></p>
+<p><span class="tx">你的训练集可能来自网上下载的猫的图片。</span><span class="ts">08:32</span></p>
+<figure class="shot"><img src="img/P044/kf100.jpg" alt="画面 08:34" loading="lazy"><figcaption>画面 08:34</figcaption></figure>
+<p><span class="tx">而开发集和测试集则包含用户用应用上传的图片。</span><span class="ts">08:38</span></p>
+<figure class="shot"><img src="img/P044/kf101.jpg" alt="画面 08:40" loading="lazy"><figcaption>画面 08:40</figcaption></figure>
+<p><span class="tx">所以一边是你的训练集可能有很多从网上爬取的图片。</span><span class="ts">08:43</span></p>
+<figure class="shot"><img src="img/P044/kf102.jpg" alt="画面 08:45" loading="lazy"><figcaption>画面 08:45</figcaption></figure>
+<p><span class="tx">另一边是开发集和测试集中有许多用户上传的图片。</span><span class="ts">08:47</span></p>
+<figure class="shot"><img src="img/P044/kf103.jpg" alt="画面 08:49" loading="lazy"><figcaption>画面 08:49</figcaption></figure>
+<p><span class="tx">你会发现许多网页上的图片都是高分辨率。</span><span class="ts">08:50</span></p>
+<figure class="shot"><img src="img/P044/kf104.jpg" alt="画面 08:52" loading="lazy"><figcaption>画面 08:52</figcaption></figure>
+<p><span class="tx">专业制作过构图也很漂亮的猫的图片。</span><span class="ts">08:54</span></p>
+<p><span class="tx">而用户上传的图则相对比较模糊。</span><span class="ts">08:56</span></p>
+<figure class="shot"><img src="img/P044/kf105.jpg" alt="画面 08:58" loading="lazy"><figcaption>画面 08:58</figcaption></figure>
+<p><span class="tx">分辨率低用手机在更加随意的情况下拍摄的。</span><span class="ts">08:59</span></p>
+<figure class="shot"><img src="img/P044/kf106.jpg" alt="画面 09:01" loading="lazy"><figcaption>画面 09:01</figcaption></figure>
+<p><span class="tx">所以这可能就造成两种不同的分布。</span><span class="ts">09:04</span></p>
+<figure class="shot"><img src="img/P044/kf107.jpg" alt="画面 09:06" loading="lazy"><figcaption>画面 09:06</figcaption></figure>
+<p><span class="tx">在这种情况下我建议的经验法则是。</span><span class="ts">09:08</span></p>
+<figure class="shot"><img src="img/P044/kf108.jpg" alt="画面 09:10" loading="lazy"><figcaption>画面 09:10</figcaption></figure>
+<p><span class="tx">确保开发集和测试集中的数据分布相同。</span><span class="ts">09:14</span></p>
+<figure class="shot"><img src="img/P044/kf109.jpg" alt="画面 09:16" loading="lazy"><figcaption>画面 09:16</figcaption></figure>
+<figure class="shot"><img src="img/P044/kf110.jpg" alt="画面 09:21" loading="lazy"><figcaption>画面 09:21</figcaption></figure>
+<p><span class="tx">我们也会详细讲解这个准则原因是。</span><span class="ts">09:24</span></p>
+<figure class="shot"><img src="img/P044/kf111.jpg" alt="画面 09:26" loading="lazy"><figcaption>画面 09:26</figcaption></figure>
+<p><span class="tx">你需要用开发集对许多不同的模型进行评估。</span><span class="ts">09:27</span></p>
+<figure class="shot"><img src="img/P044/kf112.jpg" alt="画面 09:29" loading="lazy"><figcaption>画面 09:29</figcaption></figure>
+<p><span class="tx">费尽全力改善模型在开发集上的性能。</span><span class="ts">09:31</span></p>
+<figure class="shot"><img src="img/P044/kf113.jpg" alt="画面 09:33" loading="lazy"><figcaption>画面 09:33</figcaption></figure>
+<p><span class="tx">如果开发集和测试集的数据分布相同就很方便。</span><span class="ts">09:34</span></p>
+<figure class="shot"><img src="img/P044/kf114.jpg" alt="画面 09:36" loading="lazy"><figcaption>画面 09:36</figcaption></figure>
+<p><span class="tx">但是因为深度学习算法对训练数据量需求巨大。</span><span class="ts">09:39</span></p>
+<figure class="shot"><img src="img/P044/kf115.jpg" alt="画面 09:41" loading="lazy"><figcaption>画面 09:41</figcaption></figure>
+<p><span class="tx">我能看到一种趋势是用各种有创意的办法。</span><span class="ts">09:44</span></p>
+<figure class="shot"><img src="img/P044/kf116.jpg" alt="画面 09:46" loading="lazy"><figcaption>画面 09:46</figcaption></figure>
+<p><span class="tx">比如爬取网页。</span><span class="ts">09:48</span></p>
+<p><span class="tx">来获得比其它途径大得多的训练集。</span><span class="ts">09:50</span></p>
+<figure class="shot"><img src="img/P044/kf117.jpg" alt="画面 09:52" loading="lazy"><figcaption>画面 09:52</figcaption></figure>
+<p><span class="tx">即使这会带来一些代价也就是训练集的数据分布。</span><span class="ts">09:54</span></p>
+<figure class="shot"><img src="img/P044/kf118.jpg" alt="画面 09:56" loading="lazy"><figcaption>画面 09:56</figcaption></figure>
+<p><span class="tx">与开发集和测试集的数据分布不同。</span><span class="ts">09:58</span></p>
+<figure class="shot"><img src="img/P044/kf119.jpg" alt="画面 10:00" loading="lazy"><figcaption>画面 10:00</figcaption></figure>
+<p><span class="tx">但你只需要遵守这个经验法则。</span><span class="ts">10:01</span></p>
+<figure class="shot"><img src="img/P044/kf120.jpg" alt="画面 10:03" loading="lazy"><figcaption>画面 10:03</figcaption></figure>
+<p><span class="tx">你的算法进步速度就会更快。</span><span class="ts">10:04</span></p>
+<figure class="shot"><img src="img/P044/kf121.jpg" alt="画面 10:06" loading="lazy"><figcaption>画面 10:06</figcaption></figure>
+<p><span class="tx">在这门专项课程稍后的时间内。</span><span class="ts">10:09</span></p>
+<p><span class="tx">我也会对这条经验法则进行更详细的解释。</span><span class="ts">10:11</span></p>
+<figure class="shot"><img src="img/P044/kf122.jpg" alt="画面 10:13" loading="lazy"><figcaption>画面 10:13</figcaption></figure>
+<p><span class="tx">最后即使没有测试集也许也是可以的。</span><span class="ts">10:14</span></p>
+<figure class="shot"><img src="img/P044/kf123.jpg" alt="画面 10:16" loading="lazy"><figcaption>画面 10:16</figcaption></figure>
+<p><span class="tx">界宪偏估 yset.)。</span><span class="ts">10:19</span></p>
+<figure class="shot"><img src="img/P044/kf124.jpg" alt="画面 10:21" loading="lazy"><figcaption>画面 10:21</figcaption></figure>
+<p><span class="tx">来评价你最垫航选最的网络的性能。</span><span class="ts">10:23</span></p>
+<figure class="shot"><img src="img/P044/kf125.jpg" alt="画面 10:25" loading="lazy"><figcaption>画面 10:25</figcaption></figure>
+<p><span class="tx">Nothavingatestse 恒如桌你不需要无偏的估计的话。</span><span class="ts">10:27</span></p>
+<figure class="shot"><img src="img/P044/kf126.jpg" alt="画面 10:29" loading="lazy"><figcaption>画面 10:29</figcaption></figure>
+<p><span class="tx">没有测试集色许施疫有问 lydevset.)。</span><span class="ts">10:30</span></p>
+<figure class="shot"><img src="img/P044/kf127.jpg" alt="画面 10:32" loading="lazy"><figcaption>画面 10:32</figcaption></figure>
+<p><span class="tx">所以当你只有开发集而没有测试集的时候。</span><span class="ts">10:33</span></p>
+<p><span class="tx">Nothavingate 陈所做的就是用训练集尝试不同的模型结构。</span><span class="ts">10:35</span></p>
+<figure class="shot"><img src="img/P044/kf128.jpg" alt="画面 10:37" loading="lazy"><figcaption>画面 10:37</figcaption></figure>
+<p><span class="tx">Nothavingat 然后用开发集去评储管们粮据结果进一步选代。</span><span class="ts">10:41</span></p>
+<figure class="shot"><img src="img/P044/kf129.jpg" alt="画面 10:43" loading="lazy"><figcaption>画面 10:43</figcaption></figure>
+<p><span class="tx">因为你的模型拟合了开发集中的数据。</span><span class="ts">10:47</span></p>
+<figure class="shot"><img src="img/P044/kf130.jpg" alt="画面 10:47" loading="lazy"><figcaption>画面 10:47</figcaption></figure>
+<figure class="shot"><img src="img/P044/kf131.jpg" alt="画面 10:50" loading="lazy"><figcaption>画面 10:50</figcaption></figure>
+<figure class="shot"><img src="img/P044/kf132.jpg" alt="画面 10:53" loading="lazy"><figcaption>画面 10:53</figcaption></figure>
+<p><span class="tx">在机器学习的世界中如果你只有训练集。</span><span class="ts">10:54</span></p>
+<figure class="shot"><img src="img/P044/kf133.jpg" alt="画面 10:58" loading="lazy"><figcaption>画面 10:58</figcaption></figure>
+<p><span class="tx">Nothavingatests 实多数尿会将训练集就称为训练集。</span><span class="ts">10:59</span></p>
+<p><span class="tx">而把开发集称为测试集。</span><span class="ts">11:02</span></p>
+<p><span class="tx">但是管们实原上做的事情是 y。</span><span class="ts">11:05</span></p>
+<figure class="shot"><img src="img/P044/kf134.jpg" alt="画面 11:07" loading="lazy"><figcaption>画面 11:07</figcaption></figure>
+<p><span class="tx">Nothavingates 神嘉法对米吉的使用尚能并不完全准确。</span><span class="ts">11:10</span></p>
+<figure class="shot"><img src="img/P044/kf135.jpg" alt="画面 11:12" loading="lazy"><figcaption>画面 11:12</figcaption></figure>
+<figure class="shot"><img src="img/P044/kf136.jpg" alt="画面 11:16" loading="lazy"><figcaption>画面 11:16</figcaption></figure>
+<p><span class="tx">Nothavingat 喻以如巢一个菌队苦滤你说只有训练集和测试集。</span><span class="ts">11:18</span></p>
+<figure class="shot"><img src="img/P044/kf137.jpg" alt="画面 11:20" loading="lazy"><figcaption>画面 11:20</figcaption></figure>
+<p><span class="tx">我会细心地惠考他市是香其实只有抓练集和开发集 t)。</span><span class="ts">11:22</span></p>
+<figure class="shot"><img src="img/P044/kf138.jpg" alt="画面 11:24" loading="lazy"><figcaption>画面 11:24</figcaption></figure>
+<p><span class="tx">Nothavingate 航文化南度着捷敏菱团队的用可能比雄 yset.)。</span><span class="ts">11:29</span></p>
+<figure class="shot"><img src="img/P044/kf139.jpg" alt="画面 11:31" loading="lazy"><figcaption>画面 11:31</figcaption></figure>
+<p><span class="tx">不能址所有人都把机练和测试集称为练和开发集 et)。</span><span class="ts">11:34</span></p>
+<figure class="shot"><img src="img/P044/kf140.jpg" alt="画面 11:36" loading="lazy"><figcaption>画面 11:36</figcaption></figure>
+<p><span class="tx">即使从我的角度认为把它们称为训练集。</span><span class="ts">11:39</span></p>
+<p><span class="tx">和开发集在用语上是更准确的 y。</span><span class="ts">11:41</span></p>
+<figure class="shot"><img src="img/P044/kf141.jpg" alt="画面 11:43" loading="lazy"><figcaption>画面 11:43</figcaption></figure>
+<p><span class="tx">这样的做法也是尚以接受的 y。</span><span class="ts">11:46</span></p>
+<figure class="shot"><img src="img/P044/kf142.jpg" alt="画面 11:48" loading="lazy"><figcaption>画面 11:48</figcaption></figure>
+<p><span class="tx">所以建立好训练开发测试集你会送代得更快。</span><span class="ts">11:49</span></p>
+<p><span class="tx">而且你还能更高效地测量算法存在的偏差和方差。</span><span class="ts">11:54</span></p>
+<p><span class="tx">然后就能更高效的选用适当的方法来改进算法。</span><span class="ts">11:58</span></p>
+<p><span class="tx">我们将在下一个视频中讨论这个话题。</span><span class="ts">12:03</span></p>
+</main>
+<nav class="pager"><a href="P043.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P045.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 174 个带时间戳的段落、142 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P043.html" title="上一讲">↑</a><a href="P045.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 89 讲 1.12 改善你的模型表现 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程三 结构化机器学习项目</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 89 讲 1.12 改善你的模型表现</h1>
+<p class="lead"><span>课程三 结构化机器学习项目</span><span>第一周</span><span>4:36</span><span>分 P 89</span><span>65 段</span><span>40 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P088.html">← 上一讲</a><span class="mid">第 89 / 184 讲</span><a class="next" href="P090.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">你们已经学过正交化。</span><span class="ts">00:00</span></p>
+<p><span class="tx">如何设置开发集和测试集。</span><span class="ts">00:03</span></p>
+<p><span class="tx">用人类水平代表贝叶斯误差。</span><span class="ts">00:06</span></p>
+<p><span class="tx">以及如何估计可避免偏差和方差。</span><span class="ts">00:08</span></p>
+<p><span class="tx">让我们把这些结合成一套准则。</span><span class="ts">00:12</span></p>
+<p><span class="tx">用于改进你的学习算法。</span><span class="ts">00:15</span></p>
+<p><span class="tx">我认为如果一个有监督学习算法能发挥作用。</span><span class="ts">00:18</span></p>
+<figure class="shot"><img src="img/P089/kf001.jpg" alt="画面 00:20" loading="lazy"><figcaption>画面 00:20</figcaption></figure>
+<p><span class="tx">基本上意味着希望或者预设你可以做到两件事。</span><span class="ts">00:21</span></p>
+<figure class="shot"><img src="img/P089/kf002.jpg" alt="画面 00:23" loading="lazy"><figcaption>画面 00:23</figcaption></figure>
+<p><span class="tx">第一是你可以很好地拟合训练集。</span><span class="ts">00:26</span></p>
+<figure class="shot"><img src="img/P089/kf003.jpg" alt="画面 00:28" loading="lazy"><figcaption>画面 00:28</figcaption></figure>
+<p><span class="tx">你可以大致认为你能得到较低的可避免偏差。</span><span class="ts">00:30</span></p>
+<figure class="shot"><img src="img/P089/kf004.jpg" alt="画面 00:32" loading="lazy"><figcaption>画面 00:32</figcaption></figure>
+<p><span class="tx">需要做好的第二点是。</span><span class="ts">00:39</span></p>
+<p><span class="tx">训练集的结果可以。</span><span class="ts">00:41</span></p>
+<figure class="shot"><img src="img/P089/kf005.jpg" alt="画面 00:41" loading="lazy"><figcaption>画面 00:41</figcaption></figure>
+<p><span class="tx">很好地推广到开发集或者测试集。</span><span class="ts">00:44</span></p>
+<p><span class="tx">这就是说方差不太大。</span><span class="ts">00:47</span></p>
+<figure class="shot"><img src="img/P089/kf006.jpg" alt="画面 00:48" loading="lazy"><figcaption>画面 00:48</figcaption></figure>
+<p><span class="tx">从正交化角度来说。</span><span class="ts">00:52</span></p>
+<p><span class="tx">你看到的是存在一组旋钮。</span><span class="ts">00:55</span></p>
+<p><span class="tx">可以修正可避免偏差的问题。</span><span class="ts">00:57</span></p>
+<figure class="shot"><img src="img/P089/kf007.jpg" alt="画面 00:57" loading="lazy"><figcaption>画面 00:57</figcaption></figure>
+<p><span class="tx">比如训练更大的神经网络或者训练更长时间。</span><span class="ts">01:00</span></p>
+<figure class="shot"><img src="img/P089/kf008.jpg" alt="画面 01:02" loading="lazy"><figcaption>画面 01:02</figcaption></figure>
+<p><span class="tx">并且有另一组独立的方法可以用来处理方差的问题。</span><span class="ts">01:04</span></p>
+<figure class="shot"><img src="img/P089/kf009.jpg" alt="画面 01:06" loading="lazy"><figcaption>画面 01:06</figcaption></figure>
+<p><span class="tx">比如正则化或者获取更多训练数据。</span><span class="ts">01:10</span></p>
+<figure class="shot"><img src="img/P089/kf010.jpg" alt="画面 01:12" loading="lazy"><figcaption>画面 01:12</figcaption></figure>
+<p><span class="tx">总结一下之前几个视频里展示的方法。</span><span class="ts">01:13</span></p>
+<figure class="shot"><img src="img/P089/kf011.jpg" alt="画面 01:16" loading="lazy"><figcaption>画面 01:16</figcaption></figure>
+<p><span class="tx">如果想要改善你的机器学习系统。</span><span class="ts">01:18</span></p>
+<figure class="shot"><img src="img/P089/kf012.jpg" alt="画面 01:20" loading="lazy"><figcaption>画面 01:20</figcaption></figure>
+<p><span class="tx">我建议看看你的训练误差和贝叶斯误差估计值。</span><span class="ts">01:22</span></p>
+<figure class="shot"><img src="img/P089/kf013.jpg" alt="画面 01:24" loading="lazy"><figcaption>画面 01:24</figcaption></figure>
+<p><span class="tx">的差距这能让你估计可避免偏差。</span><span class="ts">01:27</span></p>
+<figure class="shot"><img src="img/P089/kf014.jpg" alt="画面 01:29" loading="lazy"><figcaption>画面 01:29</figcaption></figure>
+<p><span class="tx">换句话说就是你认为你的。</span><span class="ts">01:32</span></p>
+<figure class="shot"><img src="img/P089/kf015.jpg" alt="画面 01:34" loading="lazy"><figcaption>画面 01:34</figcaption></figure>
+<p><span class="tx">训练集需要优化到什么程度。</span><span class="ts">01:35</span></p>
+<figure class="shot"><img src="img/P089/kf016.jpg" alt="画面 01:37" loading="lazy"><figcaption>画面 01:37</figcaption></figure>
+<p><span class="tx">然后再看看你的开发集误差。</span><span class="ts">01:38</span></p>
+<p><span class="tx">和训练集误差间的差距来估计你的方差问题有多大。</span><span class="ts">01:40</span></p>
+<figure class="shot"><img src="img/P089/kf017.jpg" alt="画面 01:42" loading="lazy"><figcaption>画面 01:42</figcaption></figure>
+<p><span class="tx">换句话说你需要付出多大的努力。</span><span class="ts">01:45</span></p>
+<p><span class="tx">来把你训练集的结果推广到。</span><span class="ts">01:47</span></p>
+<p><span class="tx">开发集那些没有直接用于训练的数据上。</span><span class="ts">01:49</span></p>
+<figure class="shot"><img src="img/P089/kf018.jpg" alt="画面 01:56" loading="lazy"><figcaption>画面 01:56</figcaption></figure>
+<p><span class="tx">无论你想把可避免偏差降低到什么程度。</span><span class="ts">01:58</span></p>
+<figure class="shot"><img src="img/P089/kf019.jpg" alt="画面 02:00" loading="lazy"><figcaption>画面 02:00</figcaption></figure>
+<p><span class="tx">我会尝试用一些策略比如训练一个更大的模型。</span><span class="ts">02:03</span></p>
+<figure class="shot"><img src="img/P089/kf020.jpg" alt="画面 02:05" loading="lazy"><figcaption>画面 02:05</figcaption></figure>
+<p><span class="tx">这样你的训练集结果会更好或者能训练更长的时间。</span><span class="ts">02:08</span></p>
+<figure class="shot"><img src="img/P089/kf021.jpg" alt="画面 02:10" loading="lazy"><figcaption>画面 02:10</figcaption></figure>
+<p><span class="tx">用更好的优化算法。</span><span class="ts">02:12</span></p>
+<figure class="shot"><img src="img/P089/kf022.jpg" alt="画面 02:14" loading="lazy"><figcaption>画面 02:14</figcaption></figure>
+<p><span class="tx">或者用更好的算法比如 Adam 算法。</span><span class="ts">02:22</span></p>
+<figure class="shot"><img src="img/P089/kf023.jpg" alt="画面 02:24" loading="lazy"><figcaption>画面 02:24</figcaption></figure>
+<p><span class="tx">又或者你可以试试寻找。</span><span class="ts">02:28</span></p>
+<figure class="shot"><img src="img/P089/kf024.jpg" alt="画面 02:30" loading="lazy"><figcaption>画面 02:30</figcaption></figure>
+<p><span class="tx">更好的神经网络架构或者更精准的超参数值。</span><span class="ts">02:33</span></p>
+<figure class="shot"><img src="img/P089/kf025.jpg" alt="画面 02:35" loading="lazy"><figcaption>画面 02:35</figcaption></figure>
+<p><span class="tx">这可能包括从。</span><span class="ts">02:38</span></p>
+<p><span class="tx">改变激活函数到改变层数或者隐含单元数的各个方面。</span><span class="ts">02:40</span></p>
+<figure class="shot"><img src="img/P089/kf026.jpg" alt="画面 02:42" loading="lazy"><figcaption>画面 02:42</figcaption></figure>
+<p><span class="tx">虽然如果你这样做它将朝着增加模型大小。</span><span class="ts">02:44</span></p>
+<figure class="shot"><img src="img/P089/kf027.jpg" alt="画面 02:46" loading="lazy"><figcaption>画面 02:46</figcaption></figure>
+<p><span class="tx">以训练其他模型或其他模型架构的方向发展。</span><span class="ts">02:47</span></p>
+<figure class="shot"><img src="img/P089/kf028.jpg" alt="画面 02:49" loading="lazy"><figcaption>画面 02:49</figcaption></figure>
+<p><span class="tx">比如循环神经网络（RNN）或者卷积神经网络（CNN）。</span><span class="ts">02:53</span></p>
+<figure class="shot"><img src="img/P089/kf029.jpg" alt="画面 02:55" loading="lazy"><figcaption>画面 02:55</figcaption></figure>
+<p><span class="tx">这些内容我们会在之后的课程里学到。</span><span class="ts">02:58</span></p>
+<p><span class="tx">一个新的神经网络架构。</span><span class="ts">03:00</span></p>
+<figure class="shot"><img src="img/P089/kf030.jpg" alt="画面 03:02" loading="lazy"><figcaption>画面 03:02</figcaption></figure>
+<p><span class="tx">能否更好地拟合你的训练集有时候很难提前判断。</span><span class="ts">03:03</span></p>
+<figure class="shot"><img src="img/P089/kf031.jpg" alt="画面 03:05" loading="lazy"><figcaption>画面 03:05</figcaption></figure>
+<p><span class="tx">但有时候用一个更好的架构可以得到好得多的结果。</span><span class="ts">03:06</span></p>
+<figure class="shot"><img src="img/P089/kf032.jpg" alt="画面 03:08" loading="lazy"><figcaption>画面 03:08</figcaption></figure>
+<p><span class="tx">下一步你会发现方差是主要问题。</span><span class="ts">03:11</span></p>
+<figure class="shot"><img src="img/P089/kf033.jpg" alt="画面 03:13" loading="lazy"><figcaption>画面 03:13</figcaption></figure>
+<p><span class="tx">有很多方法你可以尝试包括你可以尝试获得。</span><span class="ts">03:15</span></p>
+<figure class="shot"><img src="img/P089/kf034.jpg" alt="画面 03:17" loading="lazy"><figcaption>画面 03:17</figcaption></figure>
+<p><span class="tx">更多的数据因为用更多的数据来训练可以帮助你。</span><span class="ts">03:21</span></p>
+<figure class="shot"><img src="img/P089/kf035.jpg" alt="画面 03:23" loading="lazy"><figcaption>画面 03:23</figcaption></figure>
+<p><span class="tx">更好地把结果推广到开发集那些你没有遇到过的数据上。</span><span class="ts">03:25</span></p>
+<figure class="shot"><img src="img/P089/kf036.jpg" alt="画面 03:27" loading="lazy"><figcaption>画面 03:27</figcaption></figure>
+<p><span class="tx">你可以试试正则化。</span><span class="ts">03:30</span></p>
+<p><span class="tx">包括 L2正则化随机失活法（dropout）或者数据集扩增。</span><span class="ts">03:32</span></p>
+<figure class="shot"><img src="img/P089/kf037.jpg" alt="画面 03:34" loading="lazy"><figcaption>画面 03:34</figcaption></figure>
+<p><span class="tx">这个我们在之前的课程中讲过文或者。</span><span class="ts">03:40</span></p>
+<figure class="shot"><img src="img/P089/kf038.jpg" alt="画面 03:42" loading="lazy"><figcaption>画面 03:42</figcaption></figure>
+<p><span class="tx">你还可以试试不同的神经网络架构或者超参数搜索。</span><span class="ts">03:46</span></p>
+<figure class="shot"><img src="img/P089/kf039.jpg" alt="画面 03:48" loading="lazy"><figcaption>画面 03:48</figcaption></figure>
+<p><span class="tx">看看是否能帮你。</span><span class="ts">03:51</span></p>
+<p><span class="tx">找到一个更适合这个问题的神经网络构架。</span><span class="ts">03:53</span></p>
+<figure class="shot"><img src="img/P089/kf040.jpg" alt="画面 03:55" loading="lazy"><figcaption>画面 03:55</figcaption></figure>
+<p><span class="tx">我想这些偏差或者说可避免偏差以及方差的概念。</span><span class="ts">03:57</span></p>
+<p><span class="tx">是很容易学但很难精通的东西。</span><span class="ts">04:01</span></p>
+<p><span class="tx">在这周的视频中你可以系统地应用这些概念。</span><span class="ts">04:05</span></p>
+<p><span class="tx">在系统地改善机器学习系统的表现这一方面。</span><span class="ts">04:09</span></p>
+<p><span class="tx">你实际上已经比很多机器学习团队更高效更系统更有策略了。</span><span class="ts">04:16</span></p>
+<p><span class="tx">这周的作业会让你练习实践。</span><span class="ts">04:23</span></p>
+<p><span class="tx">你对这些概念的理解。</span><span class="ts">04:27</span></p>
+<p><span class="tx">祝你们好运。</span><span class="ts">04:31</span></p>
+</main>
+<nav class="pager"><a href="P088.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P090.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 65 个带时间戳的段落、40 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P088.html" title="上一讲">↑</a><a href="P090.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

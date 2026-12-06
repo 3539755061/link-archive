@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 124 讲 3.1 目标定位 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程四 卷积神经网络</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 124 讲 3.1 目标定位</h1>
+<p class="lead"><span>课程四 卷积神经网络</span><span>第三周</span><span>11:54</span><span>分 P 124</span><span>153 段</span><span>121 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P123.html">← 上一讲</a><span class="mid">第 124 / 184 讲</span><a class="next" href="P125.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">大家好欢迎回来。</span><span class="ts">00:02</span></p>
+<figure class="shot"><img src="img/P124/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">这周我们学习对象检测。</span><span class="ts">00:03</span></p>
+<figure class="shot"><img src="img/P124/kf002.jpg" alt="画面 00:04" loading="lazy"><figcaption>画面 00:04</figcaption></figure>
+<p><span class="tx">这是计算机视觉中的一个极速发展的领域。</span><span class="ts">00:06</span></p>
+<p><span class="tx">效果比几年前好很多。</span><span class="ts">00:09</span></p>
+<p><span class="tx">为了建立对象检测，你需要先学习对象定位。</span><span class="ts">00:13</span></p>
+<p><span class="tx">我们先来看一下定义。</span><span class="ts">00:19</span></p>
+<p><span class="tx">你已经对图像分类有所了解。</span><span class="ts">00:21</span></p>
+<figure class="shot"><img src="img/P124/kf003.jpg" alt="画面 00:24" loading="lazy"><figcaption>画面 00:24</figcaption></figure>
+<p><span class="tx">图像分类的这种算法可以，比如，通过这张图片，识别出这是辆车。</span><span class="ts">00:26</span></p>
+<figure class="shot"><img src="img/P124/kf004.jpg" alt="画面 00:28" loading="lazy"><figcaption>画面 00:28</figcaption></figure>
+<p><span class="tx">这就是图像分类。</span><span class="ts">00:31</span></p>
+<p><span class="tx">在接下来的视频中，要解决的问题是学习建立网络。</span><span class="ts">00:35</span></p>
+<figure class="shot"><img src="img/P124/kf005.jpg" alt="画面 00:37" loading="lazy"><figcaption>画面 00:37</figcaption></figure>
+<p><span class="tx">即分类并定位。</span><span class="ts">00:39</span></p>
+<figure class="shot"><img src="img/P124/kf006.jpg" alt="画面 00:41" loading="lazy"><figcaption>画面 00:41</figcaption></figure>
+<p><span class="tx">意味着你不仅仅要识别出，比如这辆车。</span><span class="ts">00:42</span></p>
+<figure class="shot"><img src="img/P124/kf007.jpg" alt="画面 00:44" loading="lazy"><figcaption>画面 00:44</figcaption></figure>
+<p><span class="tx">并且算法也负责生成一个边框。</span><span class="ts">00:46</span></p>
+<figure class="shot"><img src="img/P124/kf008.jpg" alt="画面 00:48" loading="lazy"><figcaption>画面 00:48</figcaption></figure>
+<p><span class="tx">或者是在图中车的周围画一个红色矩形。</span><span class="ts">00:50</span></p>
+<figure class="shot"><img src="img/P124/kf009.jpg" alt="画面 00:52" loading="lazy"><figcaption>画面 00:52</figcaption></figure>
+<p><span class="tx">这就是所谓的分类并定位问题。</span><span class="ts">00:56</span></p>
+<figure class="shot"><img src="img/P124/kf010.jpg" alt="画面 00:58" loading="lazy"><figcaption>画面 00:58</figcaption></figure>
+<p><span class="tx">在这里，术语“定位“指的是在这个图片中。</span><span class="ts">01:00</span></p>
+<figure class="shot"><img src="img/P124/kf011.jpg" alt="画面 01:02" loading="lazy"><figcaption>画面 01:02</figcaption></figure>
+<p><span class="tx">找到你检测到的车的位置。</span><span class="ts">01:04</span></p>
+<p><span class="tx">这周后面，你会学到对象检测。</span><span class="ts">01:06</span></p>
+<figure class="shot"><img src="img/P124/kf012.jpg" alt="画面 01:08" loading="lazy"><figcaption>画面 01:08</figcaption></figure>
+<p><span class="tx">如何检测在一张图片里的多个对象。</span><span class="ts">01:10</span></p>
+<figure class="shot"><img src="img/P124/kf013.jpg" alt="画面 01:12" loading="lazy"><figcaption>画面 01:12</figcaption></figure>
+<p><span class="tx">你必须能够把它们全部检测出来并且定位它们。</span><span class="ts">01:14</span></p>
+<figure class="shot"><img src="img/P124/kf014.jpg" alt="画面 01:16" loading="lazy"><figcaption>画面 01:16</figcaption></figure>
+<p><span class="tx">如果你做这个是为自动驾驶应用。</span><span class="ts">01:18</span></p>
+<figure class="shot"><img src="img/P124/kf015.jpg" alt="画面 01:20" loading="lazy"><figcaption>画面 01:20</figcaption></figure>
+<p><span class="tx">那么你可能需要检测的就不仅仅是其他车辆。</span><span class="ts">01:22</span></p>
+<figure class="shot"><img src="img/P124/kf016.jpg" alt="画面 01:24" loading="lazy"><figcaption>画面 01:24</figcaption></figure>
+<p><span class="tx">还有其他可能的行人和摩托车，甚至其他的一些对象。</span><span class="ts">01:25</span></p>
+<figure class="shot"><img src="img/P124/kf017.jpg" alt="画面 01:27" loading="lazy"><figcaption>画面 01:27</figcaption></figure>
+<p><span class="tx">这周后面你会了解到这些。</span><span class="ts">01:30</span></p>
+<p><span class="tx">所以在我们这周所用的术语中，对于图像分类。</span><span class="ts">01:32</span></p>
+<figure class="shot"><img src="img/P124/kf018.jpg" alt="画面 01:34" loading="lazy"><figcaption>画面 01:34</figcaption></figure>
+<p><span class="tx">和分类并定位问题，通常他们只有一个对象。</span><span class="ts">01:37</span></p>
+<figure class="shot"><img src="img/P124/kf019.jpg" alt="画面 01:39" loading="lazy"><figcaption>画面 01:39</figcaption></figure>
+<p><span class="tx">通常是你要识别一个图片正中央的一个明显的对象。</span><span class="ts">01:43</span></p>
+<figure class="shot"><img src="img/P124/kf020.jpg" alt="画面 01:45" loading="lazy"><figcaption>画面 01:45</figcaption></figure>
+<p><span class="tx">或者识别并定位。</span><span class="ts">01:46</span></p>
+<p><span class="tx">相比之下，在对象检测问题中，可能会有很多对象。</span><span class="ts">01:48</span></p>
+<figure class="shot"><img src="img/P124/kf021.jpg" alt="画面 01:50" loading="lazy"><figcaption>画面 01:50</figcaption></figure>
+<p><span class="tx">事实上可能是来自多个不同的类别的多个对象。</span><span class="ts">01:54</span></p>
+<figure class="shot"><img src="img/P124/kf022.jpg" alt="画面 01:56" loading="lazy"><figcaption>画面 01:56</figcaption></figure>
+<p><span class="tx">都出现在一张图片中。</span><span class="ts">01:58</span></p>
+<p><span class="tx">你在图像分类中学习的方法将会对。</span><span class="ts">02:00</span></p>
+<figure class="shot"><img src="img/P124/kf023.jpg" alt="画面 02:02" loading="lazy"><figcaption>画面 02:02</figcaption></figure>
+<p><span class="tx">分类并定位也有用处。</span><span class="ts">02:04</span></p>
+<p><span class="tx">然后你学习到的定位的方法。</span><span class="ts">02:05</span></p>
+<p><span class="tx">将会对物体检测有帮助。</span><span class="ts">02:07</span></p>
+<figure class="shot"><img src="img/P124/kf024.jpg" alt="画面 02:09" loading="lazy"><figcaption>画面 02:09</figcaption></figure>
+<p><span class="tx">所以让我们来了解一下图像分类并定位。</span><span class="ts">02:11</span></p>
+<figure class="shot"><img src="img/P124/kf025.jpg" alt="画面 02:13" loading="lazy"><figcaption>画面 02:13</figcaption></figure>
+<p><span class="tx">你已经对图像分类有所了解，你可能。</span><span class="ts">02:16</span></p>
+<figure class="shot"><img src="img/P124/kf026.jpg" alt="画面 02:18" loading="lazy"><figcaption>画面 02:18</figcaption></figure>
+<p><span class="tx">在多层卷积网络中输入一张图片。</span><span class="ts">02:21</span></p>
+<figure class="shot"><img src="img/P124/kf027.jpg" alt="画面 02:23" loading="lazy"><figcaption>画面 02:23</figcaption></figure>
+<p><span class="tx">这会导致我们的卷积网络有一个特征向量。</span><span class="ts">02:27</span></p>
+<figure class="shot"><img src="img/P124/kf028.jpg" alt="画面 02:29" loading="lazy"><figcaption>画面 02:29</figcaption></figure>
+<p><span class="tx">将特征向量传给一个可能是 softmax，输出预测的结果。</span><span class="ts">02:32</span></p>
+<figure class="shot"><img src="img/P124/kf029.jpg" alt="画面 02:34" loading="lazy"><figcaption>画面 02:34</figcaption></figure>
+<p><span class="tx">所以，如果你要制作一辆自动驾驶的车辆。</span><span class="ts">02:39</span></p>
+<figure class="shot"><img src="img/P124/kf030.jpg" alt="画面 02:41" loading="lazy"><figcaption>画面 02:41</figcaption></figure>
+<p><span class="tx">那么你的对象类别有以下几项。</span><span class="ts">02:42</span></p>
+<figure class="shot"><img src="img/P124/kf031.jpg" alt="画面 02:44" loading="lazy"><figcaption>画面 02:44</figcaption></figure>
+<p><span class="tx">有行人，车车辆，摩托车，或者一个背景环境。</span><span class="ts">02:45</span></p>
+<figure class="shot"><img src="img/P124/kf032.jpg" alt="画面 02:47" loading="lazy"><figcaption>画面 02:47</figcaption></figure>
+<p><span class="tx">背景将不属于上面的任何一类。</span><span class="ts">02:50</span></p>
+<p><span class="tx">所以如果没有行人。</span><span class="ts">02:52</span></p>
+<figure class="shot"><img src="img/P124/kf033.jpg" alt="画面 02:52" loading="lazy"><figcaption>画面 02:52</figcaption></figure>
+<p><span class="tx">没有车，没有摩托，那么你就只有输出背景。</span><span class="ts">02:54</span></p>
+<figure class="shot"><img src="img/P124/kf034.jpg" alt="画面 02:56" loading="lazy"><figcaption>画面 02:56</figcaption></figure>
+<figure class="shot"><img src="img/P124/kf035.jpg" alt="画面 03:00" loading="lazy"><figcaption>画面 03:00</figcaption></figure>
+<p><span class="tx">这就是标准的图像分类流程。</span><span class="ts">03:04</span></p>
+<figure class="shot"><img src="img/P124/kf036.jpg" alt="画面 03:06" loading="lazy"><figcaption>画面 03:06</figcaption></figure>
+<p><span class="tx">如果你也想要定位图中的汽车。</span><span class="ts">03:08</span></p>
+<figure class="shot"><img src="img/P124/kf037.jpg" alt="画面 03:10" loading="lazy"><figcaption>画面 03:10</figcaption></figure>
+<figure class="shot"><img src="img/P124/kf038.jpg" alt="画面 03:15" loading="lazy"><figcaption>画面 03:15</figcaption></figure>
+<p><span class="tx">通过得到更多的输出单位，使得这个神经网络可以输出一个边框。</span><span class="ts">03:18</span></p>
+<figure class="shot"><img src="img/P124/kf039.jpg" alt="画面 03:20" loading="lazy"><figcaption>画面 03:20</figcaption></figure>
+<p><span class="tx">所以真体地说，你的神经网络要输出额外4个数字。</span><span class="ts">03:22</span></p>
+<figure class="shot"><img src="img/P124/kf040.jpg" alt="画面 03:24" loading="lazy"><figcaption>画面 03:24</figcaption></figure>
+<p><span class="tx">我们可以叫他们 bx，by，bh 和 bw。</span><span class="ts">03:28</span></p>
+<figure class="shot"><img src="img/P124/kf041.jpg" alt="画面 03:30" loading="lazy"><figcaption>画面 03:30</figcaption></figure>
+<figure class="shot"><img src="img/P124/kf042.jpg" alt="画面 03:35" loading="lazy"><figcaption>画面 03:35</figcaption></figure>
+<p><span class="tx">“款程这个系列的视频中，我会使用以下的符号表达方式。</span><span class="ts">03:41</span></p>
+<figure class="shot"><img src="img/P124/kf043.jpg" alt="画面 03:43" loading="lazy"><figcaption>画面 03:43</figcaption></figure>
+<p><span class="tx">图片左上角，我会标为坐标（0，0）。</span><span class="ts">03:45</span></p>
+<figure class="shot"><img src="img/P124/kf044.jpg" alt="画面 03:47" loading="lazy"><figcaption>画面 03:47</figcaption></figure>
+<p><span class="tx">右下角标为(1，1）。</span><span class="ts">03:50</span></p>
+<figure class="shot"><img src="img/P124/kf045.jpg" alt="画面 03:52" loading="lazy"><figcaption>画面 03:52</figcaption></figure>
+<p><span class="tx">所以，为了指定图中红色长方形边框。</span><span class="ts">03:53</span></p>
+<p><span class="tx">我们需要指定边框的中点。</span><span class="ts">03:56</span></p>
+<figure class="shot"><img src="img/P124/kf046.jpg" alt="画面 03:58" loading="lazy"><figcaption>画面 03:58</figcaption></figure>
+<p><span class="tx">所以我们需要点 bx，by。</span><span class="ts">04:01</span></p>
+<p><span class="tx">所以如果你的训练集不仅仅是包含对象列别标签。</span><span class="ts">04:15</span></p>
+<figure class="shot"><img src="img/P124/kf047.jpg" alt="画面 04:17" loading="lazy"><figcaption>画面 04:17</figcaption></figure>
+<p><span class="tx">就是神经网络需要预测的内容，而且。</span><span class="ts">04:20</span></p>
+<figure class="shot"><img src="img/P124/kf048.jpg" alt="画面 04:22" loading="lazy"><figcaption>画面 04:22</figcaption></figure>
+<p><span class="tx">也包含4个额外的数字。</span><span class="ts">04:24</span></p>
+<figure class="shot"><img src="img/P124/kf049.jpg" alt="画面 04:26" loading="lazy"><figcaption>画面 04:26</figcaption></figure>
+<figure class="shot"><img src="img/P124/kf050.jpg" alt="画面 04:29" loading="lazy"><figcaption>画面 04:29</figcaption></figure>
+<p><span class="tx">输出不仅仅是类标签，还有4个变量。</span><span class="ts">04:32</span></p>
+<figure class="shot"><img src="img/P124/kf051.jpg" alt="画面 04:34" loading="lazy"><figcaption>画面 04:34</figcaption></figure>
+<p><span class="tx">来告诉你所检测到的对象的边界框。</span><span class="ts">04:36</span></p>
+<figure class="shot"><img src="img/P124/kf052.jpg" alt="画面 04:38" loading="lazy"><figcaption>画面 04:38</figcaption></figure>
+<figure class="shot"><img src="img/P124/kf053.jpg" alt="画面 04:42" loading="lazy"><figcaption>画面 04:42</figcaption></figure>
+<p><span class="tx">大约是0.5，因为这个大约是到图片右边的一半。</span><span class="ts">04:43</span></p>
+<figure class="shot"><img src="img/P124/kf054.jpg" alt="画面 04:45" loading="lazy"><figcaption>画面 04:45</figcaption></figure>
+<p><span class="tx">by 可能大约0.7。因为这个大约距离图片下方70%。</span><span class="ts">04:48</span></p>
+<figure class="shot"><img src="img/P124/kf055.jpg" alt="画面 04:50" loading="lazy"><figcaption>画面 04:50</figcaption></figure>
+<figure class="shot"><img src="img/P124/kf056.jpg" alt="画面 04:58" loading="lazy"><figcaption>画面 04:58</figcaption></figure>
+<p><span class="tx">大约占是整个图片的30%。</span><span class="ts">05:01</span></p>
+<figure class="shot"><img src="img/P124/kf057.jpg" alt="画面 05:03" loading="lazy"><figcaption>画面 05:03</figcaption></figure>
+<p><span class="tx">bw 可能大约是0.4，比如因为红色的方框的宽度。</span><span class="ts">05:05</span></p>
+<figure class="shot"><img src="img/P124/kf058.jpg" alt="画面 05:07" loading="lazy"><figcaption>画面 05:07</figcaption></figure>
+<p><span class="tx">大约占整体图片的40%。</span><span class="ts">05:11</span></p>
+<figure class="shot"><img src="img/P124/kf059.jpg" alt="画面 05:13" loading="lazy"><figcaption>画面 05:13</figcaption></figure>
+<p><span class="tx">所以再形式化一点，根据我们如何定义目标标签。</span><span class="ts">05:16</span></p>
+<figure class="shot"><img src="img/P124/kf060.jpg" alt="画面 05:18" loading="lazy"><figcaption>画面 05:18</figcaption></figure>
+<p><span class="tx">y 作为监督氏学习任务。</span><span class="ts">05:21</span></p>
+<figure class="shot"><img src="img/P124/kf061.jpg" alt="画面 05:24" loading="lazy"><figcaption>画面 05:24</figcaption></figure>
+<p><span class="tx">稍微提示一下，这些是4个类。</span><span class="ts">05:25</span></p>
+<p><span class="tx">神经网络现在可以输出这4个数字，还有类标签。</span><span class="ts">05:30</span></p>
+<figure class="shot"><img src="img/P124/kf062.jpg" alt="画面 05:32" loading="lazy"><figcaption>画面 05:32</figcaption></figure>
+<p><span class="tx">或者是类标签的概率。</span><span class="ts">05:37</span></p>
+<figure class="shot"><img src="img/P124/kf063.jpg" alt="画面 05:39" loading="lazy"><figcaption>画面 05:39</figcaption></figure>
+<p><span class="tx">所以，目标标签 y 的定义如下。</span><span class="ts">05:41</span></p>
+<figure class="shot"><img src="img/P124/kf064.jpg" alt="画面 05:43" loading="lazy"><figcaption>画面 05:43</figcaption></figure>
+<p><span class="tx">会是个向量。</span><span class="ts">05:48</span></p>
+<p><span class="tx">那是否有个对象？</span><span class="ts">05:54</span></p>
+<p><span class="tx">所以，如果对象是，类1，2或者3，pc 会等于1。</span><span class="ts">05:56</span></p>
+<figure class="shot"><img src="img/P124/kf065.jpg" alt="画面 05:58" loading="lazy"><figcaption>画面 05:58</figcaption></figure>
+<p><span class="tx">并且如果这个是背景类的话，那么。</span><span class="ts">06:03</span></p>
+<p><span class="tx">即没有包含任何你需要检测的类别。</span><span class="ts">06:05</span></p>
+<figure class="shot"><img src="img/P124/kf066.jpg" alt="画面 06:07" loading="lazy"><figcaption>画面 06:07</figcaption></figure>
+<p><span class="tx">你可以把 pc 想成代表。</span><span class="ts">06:09</span></p>
+<figure class="shot"><img src="img/P124/kf067.jpg" alt="画面 06:11" loading="lazy"><figcaption>画面 06:11</figcaption></figure>
+<p><span class="tx">这里包含一个对象的概率。</span><span class="ts">06:12</span></p>
+<p><span class="tx">你努力检测的其中一个类在的概率。</span><span class="ts">06:15</span></p>
+<figure class="shot"><img src="img/P124/kf068.jpg" alt="画面 06:17" loading="lazy"><figcaption>画面 06:17</figcaption></figure>
+<p><span class="tx">即除背景类之外的其他东西。</span><span class="ts">06:20</span></p>
+<figure class="shot"><img src="img/P124/kf069.jpg" alt="画面 06:22" loading="lazy"><figcaption>画面 06:22</figcaption></figure>
+<p><span class="tx">其次，如果有一个对象，你想要输出 bx。</span><span class="ts">06:23</span></p>
+<figure class="shot"><img src="img/P124/kf070.jpg" alt="画面 06:25" loading="lazy"><figcaption>画面 06:25</figcaption></figure>
+<p><span class="tx">by.bh 和 bw，你所检测的对象的边界框。</span><span class="ts">06:29</span></p>
+<figure class="shot"><img src="img/P124/kf071.jpg" alt="画面 06:31" loading="lazy"><figcaption>画面 06:31</figcaption></figure>
+<p><span class="tx">最后，如果确实有一个对象，所以如果 pc 等于1。</span><span class="ts">06:35</span></p>
+<figure class="shot"><img src="img/P124/kf072.jpg" alt="画面 06:37" loading="lazy"><figcaption>画面 06:37</figcaption></figure>
+<p><span class="tx">你也想输出 c1,c2和。</span><span class="ts">06:41</span></p>
+<figure class="shot"><img src="img/P124/kf073.jpg" alt="画面 06:43" loading="lazy"><figcaption>画面 06:43</figcaption></figure>
+<p><span class="tx">c3，这些告诉我们是类1，类2或者类3。</span><span class="ts">06:45</span></p>
+<figure class="shot"><img src="img/P124/kf074.jpg" alt="画面 06:47" loading="lazy"><figcaption>画面 06:47</figcaption></figure>
+<p><span class="tx">所以这是一个行人，一辆汽车或者摩托车。</span><span class="ts">06:50</span></p>
+<figure class="shot"><img src="img/P124/kf075.jpg" alt="画面 06:52" loading="lazy"><figcaption>画面 06:52</figcaption></figure>
+<p><span class="tx">记住在我们解决的问题中。</span><span class="ts">06:53</span></p>
+<figure class="shot"><img src="img/P124/kf076.jpg" alt="画面 06:55" loading="lazy"><figcaption>画面 06:55</figcaption></figure>
+<p><span class="tx">我们假定你的图片只有一个对象。</span><span class="ts">06:57</span></p>
+<figure class="shot"><img src="img/P124/kf077.jpg" alt="画面 06:59" loading="lazy"><figcaption>画面 06:59</figcaption></figure>
+<p><span class="tx">即在分类并定位的问题中。</span><span class="ts">07:00</span></p>
+<figure class="shot"><img src="img/P124/kf078.jpg" alt="画面 07:02" loading="lazy"><figcaption>画面 07:02</figcaption></figure>
+<p><span class="tx">最多有其中的一个对象出现在图片中。</span><span class="ts">07:04</span></p>
+<figure class="shot"><img src="img/P124/kf079.jpg" alt="画面 07:06" loading="lazy"><figcaption>画面 07:06</figcaption></figure>
+<p><span class="tx">让我们来看一些例子 E 幻。</span><span class="ts">07:07</span></p>
+<p><span class="tx">如果这是一个训练集合图像，所以如果这是 x，那么 y 将是。</span><span class="ts">07:10</span></p>
+<figure class="shot"><img src="img/P124/kf080.jpg" alt="画面 07:12" loading="lazy"><figcaption>画面 07:12</figcaption></figure>
+<p><span class="tx">第一个部分的 pc 将等于1，因为有个对象，bx,by。</span><span class="ts">07:17</span></p>
+<figure class="shot"><img src="img/P124/kf081.jpg" alt="画面 07:19" loading="lazy"><figcaption>画面 07:19</figcaption></figure>
+<p><span class="tx">bh，和 bw 将标出边界框。</span><span class="ts">07:23</span></p>
+<figure class="shot"><img src="img/P124/kf082.jpg" alt="画面 07:25" loading="lazy"><figcaption>画面 07:25</figcaption></figure>
+<p><span class="tx">所以你标记的训练集需要在标签上的边界框。</span><span class="ts">07:28</span></p>
+<figure class="shot"><img src="img/P124/kf083.jpg" alt="画面 07:30" loading="lazy"><figcaption>画面 07:30</figcaption></figure>
+<p><span class="tx">最后这是一辆车，所以是类2。</span><span class="ts">07:33</span></p>
+<figure class="shot"><img src="img/P124/kf084.jpg" alt="画面 07:35" loading="lazy"><figcaption>画面 07:35</figcaption></figure>
+<p><span class="tx">所以 c1将是0因为这不是行人。</span><span class="ts">07:36</span></p>
+<p><span class="tx">c2会是1因为这是车，C3会是0因为这不是摩托车。</span><span class="ts">07:39</span></p>
+<figure class="shot"><img src="img/P124/kf085.jpg" alt="画面 07:41" loading="lazy"><figcaption>画面 07:41</figcaption></figure>
+<p><span class="tx">所以在 c1，c2和 c3中，最多有一个会是等于1。</span><span class="ts">07:45</span></p>
+<figure class="shot"><img src="img/P124/kf086.jpg" alt="画面 07:47" loading="lazy"><figcaption>画面 07:47</figcaption></figure>
+<p><span class="tx">这是针对图中有一个对象的情况。</span><span class="ts">07:51</span></p>
+<figure class="shot"><img src="img/P124/kf087.jpg" alt="画面 07:53" loading="lazy"><figcaption>画面 07:53</figcaption></figure>
+<p><span class="tx">如果图中没有对象呢？</span><span class="ts">07:54</span></p>
+<p><span class="tx">如果我们有个训练的例子，x 等于这种情况？</span><span class="ts">07:56</span></p>
+<figure class="shot"><img src="img/P124/kf088.jpg" alt="画面 07:58" loading="lazy"><figcaption>画面 07:58</figcaption></figure>
+<p><span class="tx">这种情况下，Pc 会等于0，并且。</span><span class="ts">08:00</span></p>
+<figure class="shot"><img src="img/P124/kf089.jpg" alt="画面 08:02" loading="lazy"><figcaption>画面 08:02</figcaption></figure>
+<p><span class="tx">其余的元素，都会是不关紧要的。</span><span class="ts">08:04</span></p>
+<p><span class="tx">所以我会写个？在利下的元素。</span><span class="ts">08:09</span></p>
+<figure class="shot"><img src="img/P124/kf090.jpg" alt="画面 08:11" loading="lazy"><figcaption>画面 08:11</figcaption></figure>
+<p><span class="tx">一个无关紧要，因为如果图中没有对象，所以这是。</span><span class="ts">08:14</span></p>
+<figure class="shot"><img src="img/P124/kf091.jpg" alt="画面 08:16" loading="lazy"><figcaption>画面 08:16</figcaption></figure>
+<p><span class="tx">那么你无需关心神经网络输出的边界框是什么，也不会关心。</span><span class="ts">08:19</span></p>
+<figure class="shot"><img src="img/P124/kf092.jpg" alt="画面 08:21" loading="lazy"><figcaption>画面 08:21</figcaption></figure>
+<p><span class="tx">这3个对象，c1,c2,c3会是什么。</span><span class="ts">08:24</span></p>
+<figure class="shot"><img src="img/P124/kf093.jpg" alt="画面 08:26" loading="lazy"><figcaption>画面 08:26</figcaption></figure>
+<p><span class="tx">系列的训练例子，这就是你如何构造 x，所以给。</span><span class="ts">08:28</span></p>
+<figure class="shot"><img src="img/P124/kf094.jpg" alt="画面 08:30" loading="lazy"><figcaption>画面 08:30</figcaption></figure>
+<p><span class="tx">输入图片以及 y，类别标签，对于。</span><span class="ts">08:34</span></p>
+<figure class="shot"><img src="img/P124/kf095.jpg" alt="画面 08:36" loading="lazy"><figcaption>画面 08:36</figcaption></figure>
+<p><span class="tx">图片中有一个对象和图片中没有对象的情况。</span><span class="ts">08:39</span></p>
+<figure class="shot"><img src="img/P124/kf096.jpg" alt="画面 08:41" loading="lazy"><figcaption>画面 08:41</figcaption></figure>
+<p><span class="tx">这个的集合定义了你的训练集。</span><span class="ts">08:43</span></p>
+<figure class="shot"><img src="img/P124/kf097.jpg" alt="画面 08:45" loading="lazy"><figcaption>画面 08:45</figcaption></figure>
+<p><span class="tx">最后下面介绍你所用来训练神经网络的。</span><span class="ts">08:48</span></p>
+<figure class="shot"><img src="img/P124/kf098.jpg" alt="画面 08:50" loading="lazy"><figcaption>画面 08:50</figcaption></figure>
+<p><span class="tx">损失函数。</span><span class="ts">08:52</span></p>
+<p><span class="tx">所以准确标签是 y.神经网络输出的 y 个。</span><span class="ts">08:54</span></p>
+<figure class="shot"><img src="img/P124/kf099.jpg" alt="画面 08:56" loading="lazy"><figcaption>画面 08:56</figcaption></figure>
+<p><span class="tx">那么损失什么？</span><span class="ts">09:00</span></p>
+<p><span class="tx">如果你用的是均方差（squarederor）。</span><span class="ts">09:01</span></p>
+<figure class="shot"><img src="img/P124/kf100.jpg" alt="画面 09:02" loading="lazy"><figcaption>画面 09:02</figcaption></figure>
+<p><span class="tx">那么损失会是（y1^-y1)2）。</span><span class="ts">09:06</span></p>
+<p><span class="tx">注意这里的 y 有8个部分。</span><span class="ts">09:20</span></p>
+<figure class="shot"><img src="img/P124/kf101.jpg" alt="画面 09:22" loading="lazy"><figcaption>画面 09:22</figcaption></figure>
+<p><span class="tx">所以这些是元素平方差的和。</span><span class="ts">09:24</span></p>
+<figure class="shot"><img src="img/P124/kf102.jpg" alt="画面 09:26" loading="lazy"><figcaption>画面 09:26</figcaption></figure>
+<p><span class="tx">这就是损失，如果 y1=1。</span><span class="ts">09:29</span></p>
+<p><span class="tx">这是确实有对象的情况。</span><span class="ts">09:34</span></p>
+<p><span class="tx">所以 PC=1，那么图片中有一个对象。</span><span class="ts">09:40</span></p>
+<figure class="shot"><img src="img/P124/kf103.jpg" alt="画面 09:42" loading="lazy"><figcaption>画面 09:42</figcaption></figure>
+<p><span class="tx">那么损失值是元素平方差之和。</span><span class="ts">09:44</span></p>
+<figure class="shot"><img src="img/P124/kf104.jpg" alt="画面 09:46" loading="lazy"><figcaption>画面 09:46</figcaption></figure>
+<p><span class="tx">另外一种情况，如果 y1=0。</span><span class="ts">09:49</span></p>
+<figure class="shot"><img src="img/P124/kf105.jpg" alt="画面 09:51" loading="lazy"><figcaption>画面 09:51</figcaption></figure>
+<p><span class="tx">所以如果 pc=0。</span><span class="ts">09:54</span></p>
+<p><span class="tx">这种情况下，损失值只是（y1^-y1）2。</span><span class="ts">09:58</span></p>
+<p><span class="tx">因为在第二种情况下，剩余的元素都是无所谓的。</span><span class="ts">10:05</span></p>
+<figure class="shot"><img src="img/P124/kf106.jpg" alt="画面 10:07" loading="lazy"><figcaption>画面 10:07</figcaption></figure>
+<p><span class="tx">1小所以你所要关注的就是神经网络。</span><span class="ts">10:12</span></p>
+<figure class="shot"><img src="img/P124/kf107.jpg" alt="画面 10:14" loading="lazy"><figcaption>画面 10:14</figcaption></figure>
+<p><span class="tx">输出的 pc 有多准确。</span><span class="ts">10:17</span></p>
+<p><span class="tx">所以小总结以下，如果 y1=1.这种情况下。</span><span class="ts">10:20</span></p>
+<figure class="shot"><img src="img/P124/kf108.jpg" alt="画面 10:22" loading="lazy"><figcaption>画面 10:22</figcaption></figure>
+<p><span class="tx">你可以用均方差 penalize 预测的平方偏差。</span><span class="ts">10:24</span></p>
+<figure class="shot"><img src="img/P124/kf109.jpg" alt="画面 10:26" loading="lazy"><figcaption>画面 10:26</figcaption></figure>
+<p><span class="tx">并且从8个组件的数据输出。</span><span class="ts">10:29</span></p>
+<figure class="shot"><img src="img/P124/kf110.jpg" alt="画面 10:31" loading="lazy"><figcaption>画面 10:31</figcaption></figure>
+<p><span class="tx">然而如果 y1=0.那么从第二个到第八个元素我都不关心。</span><span class="ts">10:34</span></p>
+<figure class="shot"><img src="img/P124/kf111.jpg" alt="画面 10:36" loading="lazy"><figcaption>画面 10:36</figcaption></figure>
+<p><span class="tx">你所要关心的就是神经网络预测 y1。</span><span class="ts">10:40</span></p>
+<figure class="shot"><img src="img/P124/kf112.jpg" alt="画面 10:42" loading="lazy"><figcaption>画面 10:42</figcaption></figure>
+<p><span class="tx">有多准确，也就是 y1=pc 的准确度。</span><span class="ts">10:45</span></p>
+<figure class="shot"><img src="img/P124/kf113.jpg" alt="画面 10:47" loading="lazy"><figcaption>画面 10:47</figcaption></figure>
+<p><span class="tx">个侧论，对于那些想要知道更多细节的，仅是作为。</span><span class="ts">10:49</span></p>
+<figure class="shot"><img src="img/P124/kf114.jpg" alt="画面 10:51" loading="lazy"><figcaption>画面 10:51</figcaption></figure>
+<p><span class="tx">我在这用均方差是为了简化描述。</span><span class="ts">10:54</span></p>
+<figure class="shot"><img src="img/P124/kf115.jpg" alt="画面 10:56" loading="lazy"><figcaption>画面 10:56</figcaption></figure>
+<p><span class="tx">在现实中你也可能用 loglikelihood 特征损失。</span><span class="ts">10:58</span></p>
+<figure class="shot"><img src="img/P124/kf116.jpg" alt="画面 11:00" loading="lazy"><figcaption>画面 11:00</figcaption></figure>
+<figure class="shot"><img src="img/P124/kf117.jpg" alt="画面 11:05" loading="lazy"><figcaption>画面 11:05</figcaption></figure>
+<p><span class="tx">其中之一的的元素，你通常可以用均方差或者。</span><span class="ts">11:07</span></p>
+<figure class="shot"><img src="img/P124/kf118.jpg" alt="画面 11:09" loading="lazy"><figcaption>画面 11:09</figcaption></figure>
+<p><span class="tx">些类似均方差针对边界框的坐标，并且。</span><span class="ts">11:11</span></p>
+<figure class="shot"><img src="img/P124/kf119.jpg" alt="画面 11:13" loading="lazy"><figcaption>画面 11:13</figcaption></figure>
+<p><span class="tx">如果 pc 你可以用类似逻辑回归损失。</span><span class="ts">11:15</span></p>
+<figure class="shot"><img src="img/P124/kf120.jpg" alt="画面 11:17" loading="lazy"><figcaption>画面 11:17</figcaption></figure>
+<p><span class="tx">而且即使你只是用均方差，效果可能也是不错的。</span><span class="ts">11:20</span></p>
+<figure class="shot"><img src="img/P124/kf121.jpg" alt="画面 11:22" loading="lazy"><figcaption>画面 11:22</figcaption></figure>
+<p><span class="tx">所以这就是你如何运用神经网络来分类一个对象，也可以用来。</span><span class="ts">11:23</span></p>
+<p><span class="tx">定位它。</span><span class="ts">11:27</span></p>
+<p><span class="tx">让神经网络输出一堆数字的想法。</span><span class="ts">11:30</span></p>
+<p><span class="tx">可以告诉你图片中的东西位置，被证明是一个非常强大的想法。</span><span class="ts">11:34</span></p>
+<p><span class="tx">在下一个教程，我会和你。</span><span class="ts">11:39</span></p>
+<p><span class="tx">分享一些让神经网络输出一系列数字想法的其他应用，几乎相当于回归任务。</span><span class="ts">11:43</span></p>
+<p><span class="tx">强大到也可以应用到计算机视觉的其他地方。</span><span class="ts">11:49</span></p>
+<p><span class="tx">让我们继续下一期教程。</span><span class="ts">11:52</span></p>
+</main>
+<nav class="pager"><a href="P123.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P125.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 153 个带时间戳的段落、121 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P123.html" title="上一讲">↑</a><a href="P125.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

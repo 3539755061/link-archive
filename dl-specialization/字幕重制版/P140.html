@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 140 讲 4.3 孪生神经网络 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程四 卷积神经网络</span><span class="sep">›</span><span>第四周</span></p>
+<h1>第 140 讲 4.3 孪生神经网络</h1>
+<p class="lead"><span>课程四 卷积神经网络</span><span>第四周</span><span>4:51</span><span>分 P 140</span><span>59 段</span><span>49 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P139.html">← 上一讲</a><span class="mid">第 140 / 184 讲</span><a class="next" href="P141.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">我们在上一节视频中学到，函数 d 的任务。</span><span class="ts">00:01</span></p>
+<p><span class="tx">是接受两张脸的输入，并告诉你，它们有多相似，或有多不同。</span><span class="ts">00:05</span></p>
+<p><span class="tx">实现这个的一个好办法是 Siamese 网络。</span><span class="ts">00:09</span></p>
+<p><span class="tx">让我们一起来看看。</span><span class="ts">00:13</span></p>
+<figure class="shot"><img src="img/P140/kf001.jpg" alt="画面 00:13" loading="lazy"><figcaption>画面 00:13</figcaption></figure>
+<p><span class="tx">大家应该熟悉例如这样的 ConvNet 的例子。</span><span class="ts">00:16</span></p>
+<figure class="shot"><img src="img/P140/kf002.jpg" alt="画面 00:18" loading="lazy"><figcaption>画面 00:18</figcaption></figure>
+<p><span class="tx">这里输入是一张图片，我们称之为×1。</span><span class="ts">00:20</span></p>
+<p><span class="tx">经过一系列的卷积和池化以及。</span><span class="ts">00:21</span></p>
+<figure class="shot"><img src="img/P140/kf003.jpg" alt="画面 00:22" loading="lazy"><figcaption>画面 00:22</figcaption></figure>
+<p><span class="tx">全连接层，最后得到了一个特征向量，像这样。</span><span class="ts">00:25</span></p>
+<figure class="shot"><img src="img/P140/kf004.jpg" alt="画面 00:27" loading="lazy"><figcaption>画面 00:27</figcaption></figure>
+<p><span class="tx">我们有时候把它输入到一个 softmax 层中，去做分类。</span><span class="ts">00:31</span></p>
+<figure class="shot"><img src="img/P140/kf005.jpg" alt="画面 00:33" loading="lazy"><figcaption>画面 00:33</figcaption></figure>
+<p><span class="tx">在这节视频中我们不会这样去做。</span><span class="ts">00:36</span></p>
+<figure class="shot"><img src="img/P140/kf006.jpg" alt="画面 00:38" loading="lazy"><figcaption>画面 00:38</figcaption></figure>
+<p><span class="tx">而是专注在这个向量本身，比如说128个数。</span><span class="ts">00:39</span></p>
+<figure class="shot"><img src="img/P140/kf007.jpg" alt="画面 00:41" loading="lazy"><figcaption>画面 00:41</figcaption></figure>
+<p><span class="tx">它由神经网络深处的某个全连接层计算而来。</span><span class="ts">00:45</span></p>
+<figure class="shot"><img src="img/P140/kf008.jpg" alt="画面 00:47" loading="lazy"><figcaption>画面 00:47</figcaption></figure>
+<p><span class="tx">我给这128个数（组成的向量）起个名字。</span><span class="ts">00:51</span></p>
+<figure class="shot"><img src="img/P140/kf009.jpg" alt="画面 00:53" loading="lazy"><figcaption>画面 00:53</figcaption></figure>
+<p><span class="tx">把它叫做 f（x1）。</span><span class="ts">00:55</span></p>
+<figure class="shot"><img src="img/P140/kf010.jpg" alt="画面 00:57" loading="lazy"><figcaption>画面 00:57</figcaption></figure>
+<p><span class="tx">大家可以把 f（x1）看成是输入图片 x1的编码。</span><span class="ts">01:01</span></p>
+<figure class="shot"><img src="img/P140/kf011.jpg" alt="画面 01:03" loading="lazy"><figcaption>画面 01:03</figcaption></figure>
+<p><span class="tx">那么它接受一张输入图片，这里是 Kian 的照片。</span><span class="ts">01:08</span></p>
+<figure class="shot"><img src="img/P140/kf012.jpg" alt="画面 01:10" loading="lazy"><figcaption>画面 01:10</figcaption></figure>
+<p><span class="tx">将它重新表达为一个128个数字组成的向量。</span><span class="ts">01:13</span></p>
+<figure class="shot"><img src="img/P140/kf013.jpg" alt="画面 01:15" loading="lazy"><figcaption>画面 01:15</figcaption></figure>
+<p><span class="tx">那么构建一个人脸识别系统的方法就是，如果你想比较。</span><span class="ts">01:18</span></p>
+<figure class="shot"><img src="img/P140/kf014.jpg" alt="画面 01:20" loading="lazy"><figcaption>画面 01:20</figcaption></figure>
+<p><span class="tx">两张图片，比如这里的第一张和第二张。</span><span class="ts">01:23</span></p>
+<figure class="shot"><img src="img/P140/kf015.jpg" alt="画面 01:25" loading="lazy"><figcaption>画面 01:25</figcaption></figure>
+<p><span class="tx">你可以将第二张图片输入到同一个网络。</span><span class="ts">01:28</span></p>
+<figure class="shot"><img src="img/P140/kf016.jpg" alt="画面 01:30" loading="lazy"><figcaption>画面 01:30</figcaption></figure>
+<p><span class="tx">使用相同的参数，得到一个不同的，128个数字组成的向量。</span><span class="ts">01:32</span></p>
+<figure class="shot"><img src="img/P140/kf017.jpg" alt="画面 01:34" loading="lazy"><figcaption>画面 01:34</figcaption></figure>
+<p><span class="tx">这就是第二张图片的编码。</span><span class="ts">01:38</span></p>
+<figure class="shot"><img src="img/P140/kf018.jpg" alt="画面 01:40" loading="lazy"><figcaption>画面 01:40</figcaption></figure>
+<p><span class="tx">我称之为。</span><span class="ts">01:42</span></p>
+<p><span class="tx">第二张图片的编码，即 f（x2）。</span><span class="ts">01:45</span></p>
+<figure class="shot"><img src="img/P140/kf019.jpg" alt="画面 01:47" loading="lazy"><figcaption>画面 01:47</figcaption></figure>
+<p><span class="tx">在这里我用×1和 x2来代表两张输入图片。</span><span class="ts">01:51</span></p>
+<figure class="shot"><img src="img/P140/kf020.jpg" alt="画面 01:53" loading="lazy"><figcaption>画面 01:53</figcaption></figure>
+<p><span class="tx">七 Z 它们不一定是你训练集中的。</span><span class="ts">01:56</span></p>
+<p><span class="tx">七 Z 第一个和第二个样本。</span><span class="ts">01:58</span></p>
+<figure class="shot"><img src="img/P140/kf021.jpg" alt="画面 01:58" loading="lazy"><figcaption>画面 01:58</figcaption></figure>
+<p><span class="tx">可以是任意两张图片。</span><span class="ts">02:00</span></p>
+<p><span class="tx">最后，如果你确信这些编码是对这两张图片。</span><span class="ts">02:03</span></p>
+<figure class="shot"><img src="img/P140/kf022.jpg" alt="画面 02:05" loading="lazy"><figcaption>画面 02:05</figcaption></figure>
+<p><span class="tx">良好的表达，接下来你可以定义。</span><span class="ts">02:08</span></p>
+<figure class="shot"><img src="img/P140/kf023.jpg" alt="画面 02:10" loading="lazy"><figcaption>画面 02:10</figcaption></figure>
+<p><span class="tx">距离 d 是 x1和。</span><span class="ts">02:13</span></p>
+<figure class="shot"><img src="img/P140/kf024.jpg" alt="画面 02:15" loading="lazy"><figcaption>画面 02:15</figcaption></figure>
+<p><span class="tx">x2这两张图片的编码。</span><span class="ts">02:17</span></p>
+<p><span class="tx">这种方法，用两个完全相同的。</span><span class="ts">02:27</span></p>
+<figure class="shot"><img src="img/P140/kf025.jpg" alt="画面 02:29" loading="lazy"><figcaption>画面 02:29</figcaption></figure>
+<p><span class="tx">卷积神经网络对两张不同的图片进行计算，比较二者的结果。</span><span class="ts">02:30</span></p>
+<figure class="shot"><img src="img/P140/kf026.jpg" alt="画面 02:32" loading="lazy"><figcaption>画面 02:32</figcaption></figure>
+<p><span class="tx">有时我们称之为李生网络（SiameseNetwork）架构。</span><span class="ts">02:35</span></p>
+<figure class="shot"><img src="img/P140/kf027.jpg" alt="画面 02:37" loading="lazy"><figcaption>画面 02:37</figcaption></figure>
+<p><span class="tx">我呈现在这里的很多想法和理念来自于。</span><span class="ts">02:40</span></p>
+<figure class="shot"><img src="img/P140/kf028.jpg" alt="画面 02:42" loading="lazy"><figcaption>画面 02:42</figcaption></figure>
+<figure class="shot"><img src="img/P140/kf029.jpg" alt="画面 02:46" loading="lazy"><figcaption>画面 02:46</figcaption></figure>
+<figure class="shot"><img src="img/P140/kf030.jpg" alt="画面 02:51" loading="lazy"><figcaption>画面 02:51</figcaption></figure>
+<p><span class="tx">我呈现在这里的很多想法和理念来自于 YanivTaigman。</span><span class="ts">02:55</span></p>
+<figure class="shot"><img src="img/P140/kf031.jpg" alt="画面 02:57" loading="lazy"><figcaption>画面 02:57</figcaption></figure>
+<p><span class="tx">LiorWolf 的一篇来自于他们开发的叫做 DeepFace 的系统的论文。</span><span class="ts">03:03</span></p>
+<figure class="shot"><img src="img/P140/kf032.jpg" alt="画面 03:05" loading="lazy"><figcaption>画面 03:05</figcaption></figure>
+<figure class="shot"><img src="img/P140/kf033.jpg" alt="画面 03:11" loading="lazy"><figcaption>画面 03:11</figcaption></figure>
+<figure class="shot"><img src="img/P140/kf034.jpg" alt="画面 03:14" loading="lazy"><figcaption>画面 03:14</figcaption></figure>
+<p><span class="tx">所以你想做的是训练神经网络。</span><span class="ts">03:17</span></p>
+<figure class="shot"><img src="img/P140/kf035.jpg" alt="画面 03:19" loading="lazy"><figcaption>画面 03:19</figcaption></figure>
+<figure class="shot"><img src="img/P140/kf036.jpg" alt="画面 03:22" loading="lazy"><figcaption>画面 03:22</figcaption></figure>
+<p><span class="tx">告诉你这两张照片是同一个人的。</span><span class="ts">03:25</span></p>
+<figure class="shot"><img src="img/P140/kf037.jpg" alt="画面 03:27" loading="lazy"><figcaption>画面 03:27</figcaption></figure>
+<p><span class="tx">更正式的来说，神经网络的参数定义了编码 f（xi）。</span><span class="ts">03:28</span></p>
+<figure class="shot"><img src="img/P140/kf038.jpg" alt="画面 03:30" loading="lazy"><figcaption>画面 03:30</figcaption></figure>
+<p><span class="tx">当给定输入图片 xi。</span><span class="ts">03:34</span></p>
+<p><span class="tx">这个神经网络输出这个128维的编码 f（xi）。</span><span class="ts">03:36</span></p>
+<figure class="shot"><img src="img/P140/kf039.jpg" alt="画面 03:38" loading="lazy"><figcaption>画面 03:38</figcaption></figure>
+<p><span class="tx">更正式的来说，你想做的是学习参数以使得。</span><span class="ts">03:41</span></p>
+<figure class="shot"><img src="img/P140/kf040.jpg" alt="画面 03:43" loading="lazy"><figcaption>画面 03:43</figcaption></figure>
+<p><span class="tx">如果两张图片 xi 和 xj 上是同一个人。</span><span class="ts">03:46</span></p>
+<figure class="shot"><img src="img/P140/kf041.jpg" alt="画面 03:48" loading="lazy"><figcaption>画面 03:48</figcaption></figure>
+<p><span class="tx">那么他们的编码的差距就会小。</span><span class="ts">03:51</span></p>
+<figure class="shot"><img src="img/P140/kf042.jpg" alt="画面 03:53" loading="lazy"><figcaption>画面 03:53</figcaption></figure>
+<p><span class="tx">在之前的幻灯片中，我用了 x1和 x2，但是。</span><span class="ts">03:56</span></p>
+<figure class="shot"><img src="img/P140/kf043.jpg" alt="画面 03:58" loading="lazy"><figcaption>画面 03:58</figcaption></figure>
+<p><span class="tx">它可以是训练集里的任何一对 xi 和 xj。</span><span class="ts">04:00</span></p>
+<figure class="shot"><img src="img/P140/kf044.jpg" alt="画面 04:02" loading="lazy"><figcaption>画面 04:02</figcaption></figure>
+<p><span class="tx">相反的，如果 xi 和 x 上是不同的人。</span><span class="ts">04:04</span></p>
+<figure class="shot"><img src="img/P140/kf045.jpg" alt="画面 04:06" loading="lazy"><figcaption>画面 04:06</figcaption></figure>
+<p><span class="tx">aredif 那么你就想要他们的编码的差距大。</span><span class="ts">04:08</span></p>
+<figure class="shot"><img src="img/P140/kf046.jpg" alt="画面 04:10" loading="lazy"><figcaption>画面 04:10</figcaption></figure>
+<p><span class="tx">are 因此当你改变所有这些层的神经网络的参数，islarge。</span><span class="ts">04:14</span></p>
+<figure class="shot"><img src="img/P140/kf047.jpg" alt="画面 04:16" loading="lazy"><figcaption>画面 04:16</figcaption></figure>
+<p><span class="tx">arediffer 你可以做的是使用反向传播来 x。</span><span class="ts">04:21</span></p>
+<figure class="shot"><img src="img/P140/kf048.jpg" alt="画面 04:21" loading="lazy"><figcaption>画面 04:21</figcaption></figure>
+<p><span class="tx">ared 更改所有这些参数以确保满足这些条件）islarge。</span><span class="ts">04:24</span></p>
+<figure class="shot"><img src="img/P140/kf049.jpg" alt="画面 04:26" loading="lazy"><figcaption>画面 04:26</figcaption></figure>
+<p><span class="tx">现在你已经了解了 SiameseNetwork 的体系结构并且。</span><span class="ts">04:30</span></p>
+<p><span class="tx">对你想要神经网络给你什么样的一个。</span><span class="ts">04:34</span></p>
+<p><span class="tx">输出（需要输出一个好的编码而言）有了一个大概的了解。</span><span class="ts">04:37</span></p>
+<p><span class="tx">但你如何定义一个目标函数。</span><span class="ts">04:40</span></p>
+<p><span class="tx">让神经网络学会做我们刚才讨论的事情？</span><span class="ts">04:43</span></p>
+<p><span class="tx">在下一个视频中让我们看看如何使用三重损耗函数（tripletlossfunction）来做到这一点。</span><span class="ts">04:47</span></p>
+</main>
+<nav class="pager"><a href="P139.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P141.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 59 个带时间戳的段落、49 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P139.html" title="上一讲">↑</a><a href="P141.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

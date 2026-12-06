@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 34 讲 3.11 随机初始化 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程一 神经网络和深度学习</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 34 讲 3.11 随机初始化</h1>
+<p class="lead"><span>课程一 神经网络和深度学习</span><span>第三周</span><span>7:58</span><span>分 P 34</span><span>113 段</span><span>86 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P033.html">← 上一讲</a><span class="mid">第 34 / 184 讲</span><a class="next" href="P035.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">将权重参数进行随机初始化非常重要。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P034/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">在逻辑回归的问题中把权重参数初始化为零是可行的。</span><span class="ts">00:05</span></p>
+<p><span class="tx">但把神经网络的权重参数全部初始化为零并使用梯度下降。</span><span class="ts">00:09</span></p>
+<p><span class="tx">将无法获得预期的效果。</span><span class="ts">00:13</span></p>
+<p><span class="tx">让我们来看看为什么。</span><span class="ts">00:15</span></p>
+<p><span class="tx">这里有两个输入样本参数。</span><span class="ts">00:16</span></p>
+<figure class="shot"><img src="img/P034/kf002.jpg" alt="画面 00:18" loading="lazy"><figcaption>画面 00:18</figcaption></figure>
+<p><span class="tx">因此 n[0]等于2还有两个隐藏单元因此 n[1]也等于2。</span><span class="ts">00:21</span></p>
+<figure class="shot"><img src="img/P034/kf003.jpg" alt="画面 00:23" loading="lazy"><figcaption>画面 00:23</figcaption></figure>
+<p><span class="tx">所以与隐藏层关联的权重 w[1]。</span><span class="ts">00:26</span></p>
+<figure class="shot"><img src="img/P034/kf004.jpg" alt="画面 00:28" loading="lazy"><figcaption>画面 00:28</figcaption></figure>
+<p><span class="tx">是一个2×2的矩阵。</span><span class="ts">00:32</span></p>
+<p><span class="tx">现在我们将这个矩阵的初始值都设为0。</span><span class="ts">00:36</span></p>
+<figure class="shot"><img src="img/P034/kf005.jpg" alt="画面 00:38" loading="lazy"><figcaption>画面 00:38</figcaption></figure>
+<p><span class="tx">同样我们将矩阵 b[1]的值也都初始化为零。</span><span class="ts">00:42</span></p>
+<figure class="shot"><img src="img/P034/kf006.jpg" alt="画面 00:44" loading="lazy"><figcaption>画面 00:44</figcaption></figure>
+<p><span class="tx">偏离度矩阵 b[1]的初始值都是0不会影响最终结果。</span><span class="ts">00:46</span></p>
+<figure class="shot"><img src="img/P034/kf007.jpg" alt="画面 00:48" loading="lazy"><figcaption>画面 00:48</figcaption></figure>
+<p><span class="tx">但是将权重参数矩阵 w[1]初始值都设为零会引起某些问题。</span><span class="ts">00:51</span></p>
+<figure class="shot"><img src="img/P034/kf008.jpg" alt="画面 00:53" loading="lazy"><figcaption>画面 00:53</figcaption></figure>
+<p><span class="tx">这样的初始权重参数会导致。</span><span class="ts">00:55</span></p>
+<figure class="shot"><img src="img/P034/kf009.jpg" alt="画面 00:57" loading="lazy"><figcaption>画面 00:57</figcaption></figure>
+<p><span class="tx">无论使用什么样的样本进行训练。</span><span class="ts">01:00</span></p>
+<figure class="shot"><img src="img/P034/kf010.jpg" alt="画面 01:02" loading="lazy"><figcaption>画面 01:02</figcaption></figure>
+<p><span class="tx">a[1]1与 a[1]2始终是相同的。</span><span class="ts">01:06</span></p>
+<p><span class="tx">这第一个激活函数和这第二个激活函数将是完全一致的。</span><span class="ts">01:10</span></p>
+<figure class="shot"><img src="img/P034/kf011.jpg" alt="画面 01:12" loading="lazy"><figcaption>画面 01:12</figcaption></figure>
+<p><span class="tx">因为这些隐藏神经元在进行完全相同的计算工作。</span><span class="ts">01:13</span></p>
+<figure class="shot"><img src="img/P034/kf012.jpg" alt="画面 01:15" loading="lazy"><figcaption>画面 01:15</figcaption></figure>
+<p><span class="tx">当你进行反向传播的计算时。</span><span class="ts">01:18</span></p>
+<figure class="shot"><img src="img/P034/kf013.jpg" alt="画面 01:20" loading="lazy"><figcaption>画面 01:20</figcaption></figure>
+<p><span class="tx">由于对称问题。</span><span class="ts">01:22</span></p>
+<p><span class="tx">这些隐藏单元将会在同样的条件下被初始化。</span><span class="ts">01:25</span></p>
+<figure class="shot"><img src="img/P034/kf014.jpg" alt="画面 01:27" loading="lazy"><figcaption>画面 01:27</figcaption></figure>
+<p><span class="tx">最终导致 z[111的导数和 dz[1]2的导数也不会有差别。</span><span class="ts">01:31</span></p>
+<figure class="shot"><img src="img/P034/kf015.jpg" alt="画面 01:33" loading="lazy"><figcaption>画面 01:33</figcaption></figure>
+<p><span class="tx">同样的。</span><span class="ts">01:34</span></p>
+<figure class="shot"><img src="img/P034/kf016.jpg" alt="画面 01:36" loading="lazy"><figcaption>画面 01:36</figcaption></figure>
+<p><span class="tx">我假设输出的权重也是相同的。</span><span class="ts">01:37</span></p>
+<p><span class="tx">所以输出权重参数矩阵 w[2]也等于[0.0]。</span><span class="ts">01:40</span></p>
+<figure class="shot"><img src="img/P034/kf017.jpg" alt="画面 01:42" loading="lazy"><figcaption>画面 01:42</figcaption></figure>
+<p><span class="tx">但如果你使用这种方法来初始化神经网络。</span><span class="ts">01:46</span></p>
+<figure class="shot"><img src="img/P034/kf018.jpg" alt="画面 01:48" loading="lazy"><figcaption>画面 01:48</figcaption></figure>
+<p><span class="tx">那么上面这个隐藏单元和下面这个隐藏单元也是相同的。</span><span class="ts">01:49</span></p>
+<figure class="shot"><img src="img/P034/kf019.jpg" alt="画面 01:51" loading="lazy"><figcaption>画面 01:51</figcaption></figure>
+<p><span class="tx">它们实现的是完全相同的功能。</span><span class="ts">01:54</span></p>
+<figure class="shot"><img src="img/P034/kf020.jpg" alt="画面 01:56" loading="lazy"><figcaption>画面 01:56</figcaption></figure>
+<p><span class="tx">有时候我们也称这是“对称”的。</span><span class="ts">01:57</span></p>
+<figure class="shot"><img src="img/P034/kf021.jpg" alt="画面 01:59" loading="lazy"><figcaption>画面 01:59</figcaption></figure>
+<p><span class="tx">我们来归纳一下这个结果。</span><span class="ts">02:02</span></p>
+<p><span class="tx">经过每一次训练迭代你将会得到两个。</span><span class="ts">02:04</span></p>
+<figure class="shot"><img src="img/P034/kf022.jpg" alt="画面 02:06" loading="lazy"><figcaption>画面 02:06</figcaption></figure>
+<p><span class="tx">实现完全相同功能的隐藏单元。</span><span class="ts">02:09</span></p>
+<figure class="shot"><img src="img/P034/kf023.jpg" alt="画面 02:11" loading="lazy"><figcaption>画面 02:11</figcaption></figure>
+<p><span class="tx">在之前的视频中 W 的导数将会是一个矩阵。</span><span class="ts">02:12</span></p>
+<figure class="shot"><img src="img/P034/kf024.jpg" alt="画面 02:14" loading="lazy"><figcaption>画面 02:14</figcaption></figure>
+<p><span class="tx">大概看上去是这样每一行都是相同的。</span><span class="ts">02:18</span></p>
+<figure class="shot"><img src="img/P034/kf025.jpg" alt="画面 02:20" loading="lazy"><figcaption>画面 02:20</figcaption></figure>
+<p><span class="tx">然后我们进行一次权重更新认。</span><span class="ts">02:21</span></p>
+<p><span class="tx">当你在实际操作时 w[1]将被更新成 w[1]-α*dw。</span><span class="ts">02:24</span></p>
+<figure class="shot"><img src="img/P034/kf026.jpg" alt="画面 02:26" loading="lazy"><figcaption>画面 02:26</figcaption></figure>
+<p><span class="tx">而你将会发现经过每一次送代后。</span><span class="ts">02:31</span></p>
+<figure class="shot"><img src="img/P034/kf027.jpg" alt="画面 02:33" loading="lazy"><figcaption>画面 02:33</figcaption></figure>
+<p><span class="tx">W[1]的第一行与第二行是相同的。</span><span class="ts">02:34</span></p>
+<p><span class="tx">所以根据上述信息来归纳我们可以得到一个证明结果。</span><span class="ts">02:38</span></p>
+<figure class="shot"><img src="img/P034/kf028.jpg" alt="画面 02:40" loading="lazy"><figcaption>画面 02:40</figcaption></figure>
+<p><span class="tx">如果你在神经网络中将所有权重参数矩阵 w 的值初始化为零。</span><span class="ts">02:42</span></p>
+<figure class="shot"><img src="img/P034/kf029.jpg" alt="画面 02:44" loading="lazy"><figcaption>画面 02:44</figcaption></figure>
+<p><span class="tx">由于两个隐藏单元肩负着相同的计算功能）又 W。</span><span class="ts">02:45</span></p>
+<figure class="shot"><img src="img/P034/kf030.jpg" alt="画面 02:47" loading="lazy"><figcaption>画面 02:47</figcaption></figure>
+<p><span class="tx">并且也将同样的影响作用在输出神经元上人义 W。</span><span class="ts">02:50</span></p>
+<figure class="shot"><img src="img/P034/kf031.jpg" alt="画面 02:52" loading="lazy"><figcaption>画面 02:52</figcaption></figure>
+<p><span class="tx">经过一次迭代后依然会得到相同的结果义 W。</span><span class="ts">02:54</span></p>
+<figure class="shot"><img src="img/P034/kf032.jpg" alt="画面 02:56" loading="lazy"><figcaption>画面 02:56</figcaption></figure>
+<p><span class="tx">“对称”的 W 这两个隐藏神经元依然是。</span><span class="ts">02:58</span></p>
+<figure class="shot"><img src="img/P034/kf033.jpg" alt="画面 03:00" loading="lazy"><figcaption>画面 03:00</figcaption></figure>
+<p><span class="tx">同样推导下去经过两次送代三次送代以及更多次送代。</span><span class="ts">03:01</span></p>
+<figure class="shot"><img src="img/P034/kf034.jpg" alt="画面 03:03" loading="lazy"><figcaption>画面 03:03</figcaption></figure>
+<p><span class="tx">无论你将这个神经网络训练多久。</span><span class="ts">03:05</span></p>
+<p><span class="tx">这两个隐藏单元仍然在使用同样的功能进行运算义 W。</span><span class="ts">03:07</span></p>
+<figure class="shot"><img src="img/P034/kf035.jpg" alt="画面 03:09" loading="lazy"><figcaption>画面 03:09</figcaption></figure>
+<p><span class="tx">在这个例子中由于隐藏单元实现的都是相同的功能。</span><span class="ts">03:11</span></p>
+<figure class="shot"><img src="img/P034/kf036.jpg" alt="画面 03:13" loading="lazy"><figcaption>画面 03:13</figcaption></figure>
+<p><span class="tx">所以我们使用一个就够了人)。</span><span class="ts">03:16</span></p>
+<figure class="shot"><img src="img/P034/kf037.jpg" alt="画面 03:20" loading="lazy"><figcaption>画面 03:20</figcaption></figure>
+<p><span class="tx">以及非常多的隐藏单元。</span><span class="ts">03:23</span></p>
+<p><span class="tx">一个类似的结论也同样成立人。</span><span class="ts">03:25</span></p>
+<figure class="shot"><img src="img/P034/kf038.jpg" alt="画面 03:27" loading="lazy"><figcaption>画面 03:27</figcaption></figure>
+<p><span class="tx">就像我现在画的这样我不会画出所有的连接线。</span><span class="ts">03:30</span></p>
+<figure class="shot"><img src="img/P034/kf039.jpg" alt="画面 03:32" loading="lazy"><figcaption>画面 03:32</figcaption></figure>
+<p><span class="tx">如果你依然将权重参数矩阵初始化为零那么无论你。</span><span class="ts">03:35</span></p>
+<figure class="shot"><img src="img/P034/kf040.jpg" alt="画面 03:37" loading="lazy"><figcaption>画面 03:37</figcaption></figure>
+<p><span class="tx">入运行梯度下降多长时间所有的隐藏神经元都将是“对称”的。</span><span class="ts">03:38</span></p>
+<figure class="shot"><img src="img/P034/kf041.jpg" alt="画面 03:40" loading="lazy"><figcaption>画面 03:40</figcaption></figure>
+<p><span class="tx">它们依然将运行在完全相同的功能下。</span><span class="ts">03:41</span></p>
+<figure class="shot"><img src="img/P034/kf042.jpg" alt="画面 03:43" loading="lazy"><figcaption>画面 03:43</figcaption></figure>
+<p><span class="tx">而这并不能给我们带来任何帮助&amp;W。</span><span class="ts">03:44</span></p>
+<figure class="shot"><img src="img/P034/kf043.jpg" alt="画面 03:46" loading="lazy"><figcaption>画面 03:46</figcaption></figure>
+<p><span class="tx">因为我们希望两个不同的隐藏单元能实现不同的功能。</span><span class="ts">03:49</span></p>
+<figure class="shot"><img src="img/P034/kf044.jpg" alt="画面 03:51" loading="lazy"><figcaption>画面 03:51</figcaption></figure>
+<p><span class="tx">因此只有进行随机初始化能够解决这样的问题义 W。</span><span class="ts">03:53</span></p>
+<figure class="shot"><img src="img/P034/kf045.jpg" alt="画面 03:55" loading="lazy"><figcaption>画面 03:55</figcaption></figure>
+<p><span class="tx">让我们看看如何在 Python 中操作。</span><span class="ts">03:58</span></p>
+<figure class="shot"><img src="img/P034/kf046.jpg" alt="画面 04:01" loading="lazy"><figcaption>画面 04:01</figcaption></figure>
+<p><span class="tx">这样的写法来对这个2*2的矩阵进行随机初始化。</span><span class="ts">04:05</span></p>
+<p><span class="tx">并乘上一个非常小的数比如0.01这样操作后。</span><span class="ts">04:07</span></p>
+<figure class="shot"><img src="img/P034/kf047.jpg" alt="画面 04:09" loading="lazy"><figcaption>画面 04:09</figcaption></figure>
+<p><span class="tx">你已经将权重参数矩阵赋予了非常小的随机初始值。</span><span class="ts">04:13</span></p>
+<p><span class="tx">然后对于 b 来说 b 并不会由于初始值为零而产生对称问题。</span><span class="ts">04:15</span></p>
+<figure class="shot"><img src="img/P034/kf048.jpg" alt="画面 04:17" loading="lazy"><figcaption>画面 04:17</figcaption></figure>
+<p><span class="tx">或称之为对称失效问题。</span><span class="ts">04:21</span></p>
+<figure class="shot"><img src="img/P034/kf049.jpg" alt="画面 04:23" loading="lazy"><figcaption>画面 04:23</figcaption></figure>
+<p><span class="tx">所以使用 b[间]=np.zeros（（2,1））将 b 矩阵初始值设为零。</span><span class="ts">04:25</span></p>
+<figure class="shot"><img src="img/P034/kf050.jpg" alt="画面 04:27" loading="lazy"><figcaption>画面 04:27</figcaption></figure>
+<p><span class="tx">好了现在权重参数矩阵 w 已经完成了随机初始化。</span><span class="ts">04:30</span></p>
+<figure class="shot"><img src="img/P034/kf051.jpg" alt="画面 04:32" loading="lazy"><figcaption>画面 04:32</figcaption></figure>
+<p><span class="tx">不同的隐藏单元会承担不同的计算工作。</span><span class="ts">04:33</span></p>
+<figure class="shot"><img src="img/P034/kf052.jpg" alt="画面 04:35" loading="lazy"><figcaption>画面 04:35</figcaption></figure>
+<p><span class="tx">我们也不会再遇到类似前面说的对称失效问题了。</span><span class="ts">04:37</span></p>
+<figure class="shot"><img src="img/P034/kf053.jpg" alt="画面 04:39" loading="lazy"><figcaption>画面 04:39</figcaption></figure>
+<p><span class="tx">然后我们可以用同样的方法来将 w[2]进行随机初始化。</span><span class="ts">04:41</span></p>
+<figure class="shot"><img src="img/P034/kf054.jpg" alt="画面 04:43" loading="lazy"><figcaption>画面 04:43</figcaption></figure>
+<p><span class="tx">b[2]也依然可以初始化为零。</span><span class="ts">04:44</span></p>
+<figure class="shot"><img src="img/P034/kf055.jpg" alt="画面 04:46" loading="lazy"><figcaption>画面 04:46</figcaption></figure>
+<p><span class="tx">好了现在你想知道的可能是为什么使用这个常量为什么是0.01。</span><span class="ts">04:49</span></p>
+<figure class="shot"><img src="img/P034/kf056.jpg" alt="画面 04:51" loading="lazy"><figcaption>画面 04:51</figcaption></figure>
+<p><span class="tx">为什么我们不把它设置为100或1000？</span><span class="ts">04:56</span></p>
+<figure class="shot"><img src="img/P034/kf057.jpg" alt="画面 04:58" loading="lazy"><figcaption>画面 04:58</figcaption></figure>
+<p><span class="tx">主要原因是我们通常比较喜欢使用。</span><span class="ts">04:59</span></p>
+<figure class="shot"><img src="img/P034/kf058.jpg" alt="画面 05:01" loading="lazy"><figcaption>画面 05:01</figcaption></figure>
+<p><span class="tx">非常非常小的随机初始值。</span><span class="ts">05:03</span></p>
+<figure class="shot"><img src="img/P034/kf059.jpg" alt="画面 05:05" loading="lazy"><figcaption>画面 05:05</figcaption></figure>
+<p><span class="tx">而当你使用 tanh 或者 sigmoid 的激活函数时。</span><span class="ts">05:06</span></p>
+<figure class="shot"><img src="img/P034/kf060.jpg" alt="画面 05:08" loading="lazy"><figcaption>画面 05:08</figcaption></figure>
+<p><span class="tx">或者在输出层使用了 sigmoid 函数。</span><span class="ts">05:11</span></p>
+<figure class="shot"><img src="img/P034/kf061.jpg" alt="画面 05:13" loading="lazy"><figcaption>画面 05:13</figcaption></figure>
+<p><span class="tx">如果步长过大。</span><span class="ts">05:15</span></p>
+<figure class="shot"><img src="img/P034/kf062.jpg" alt="画面 05:17" loading="lazy"><figcaption>画面 05:17</figcaption></figure>
+<p><span class="tx">那么当你要计算激活值的时候。</span><span class="ts">05:18</span></p>
+<p><span class="tx">所以当 w 非常大的时候。</span><span class="ts">05:35</span></p>
+<p><span class="tx">[飞（的绝对值）也相应的会非常大，或者说 z 可能是一个非常大的数或是一个非常小的数。</span><span class="ts">05:40</span></p>
+<figure class="shot"><img src="img/P034/kf063.jpg" alt="画面 05:42" loading="lazy"><figcaption>画面 05:42</figcaption></figure>
+<p><span class="tx">在这样的情况下你可能最终会发现图上。</span><span class="ts">05:45</span></p>
+<figure class="shot"><img src="img/P034/kf064.jpg" alt="画面 05:47" loading="lazy"><figcaption>画面 05:47</figcaption></figure>
+<p><span class="tx">tanh 和 sigmoid 函数中这些相对平坦的部分，梯度的斜率非常小。</span><span class="ts">05:50</span></p>
+<figure class="shot"><img src="img/P034/kf065.jpg" alt="画面 05:52" loading="lazy"><figcaption>画面 05:52</figcaption></figure>
+<p><span class="tx">这意味着梯度下降会非常缓慢。</span><span class="ts">05:56</span></p>
+<figure class="shot"><img src="img/P034/kf066.jpg" alt="画面 05:58" loading="lazy"><figcaption>画面 05:58</figcaption></figure>
+<p><span class="tx">所以整个学习过程也会变得尤为缓慢。</span><span class="ts">05:59</span></p>
+<p><span class="tx">概括一下如果 w 过大你很容易在开始时就。</span><span class="ts">06:00</span></p>
+<figure class="shot"><img src="img/P034/kf067.jpg" alt="画面 06:02" loading="lazy"><figcaption>画面 06:02</figcaption></figure>
+<p><span class="tx">得出一个非常大的 z。</span><span class="ts">06:05</span></p>
+<figure class="shot"><img src="img/P034/kf068.jpg" alt="画面 06:07" loading="lazy"><figcaption>画面 06:07</figcaption></figure>
+<p><span class="tx">而这会导致你的 tanh 和 sigmoid 激活函数学习进度缓慢。</span><span class="ts">06:09</span></p>
+<figure class="shot"><img src="img/P034/kf069.jpg" alt="画面 06:11" loading="lazy"><figcaption>画面 06:11</figcaption></figure>
+<p><span class="tx">无法实现预期功能。</span><span class="ts">06:14</span></p>
+<p><span class="tx">如果在你的神经网络中未使用。</span><span class="ts">06:16</span></p>
+<figure class="shot"><img src="img/P034/kf070.jpg" alt="画面 06:16" loading="lazy"><figcaption>画面 06:16</figcaption></figure>
+<p><span class="tx">任何 sigmoid 或者 tanh 激活函数这种情况可能不明显。</span><span class="ts">06:18</span></p>
+<figure class="shot"><img src="img/P034/kf071.jpg" alt="画面 06:20" loading="lazy"><figcaption>画面 06:20</figcaption></figure>
+<p><span class="tx">但是如果你使用二分类并且你的输出神经元。</span><span class="ts">06:23</span></p>
+<figure class="shot"><img src="img/P034/kf072.jpg" alt="画面 06:25" loading="lazy"><figcaption>画面 06:25</figcaption></figure>
+<p><span class="tx">使用了 sigmoid 函数那么你不会希望初始参数过大。</span><span class="ts">06:27</span></p>
+<figure class="shot"><img src="img/P034/kf073.jpg" alt="画面 06:29" loading="lazy"><figcaption>画面 06:29</figcaption></figure>
+<p><span class="tx">所以这就是为什么我们说在上述公式中需要乘以0.01。</span><span class="ts">06:31</span></p>
+<figure class="shot"><img src="img/P034/kf074.jpg" alt="画面 06:33" loading="lazy"><figcaption>画面 06:33</figcaption></figure>
+<p><span class="tx">或者其他比较小的数值。</span><span class="ts">06:36</span></p>
+<p><span class="tx">对权重参数矩阵 w2来说也适用。</span><span class="ts">06:37</span></p>
+<figure class="shot"><img src="img/P034/kf075.jpg" alt="画面 06:38" loading="lazy"><figcaption>画面 06:38</figcaption></figure>
+<p><span class="tx">我们可以表示成。</span><span class="ts">06:39</span></p>
+<figure class="shot"><img src="img/P034/kf076.jpg" alt="画面 06:47" loading="lazy"><figcaption>画面 06:47</figcaption></figure>
+<p><span class="tx">噢上面应该是 zeros。</span><span class="ts">06:50</span></p>
+<figure class="shot"><img src="img/P034/kf077.jpg" alt="画面 06:54" loading="lazy"><figcaption>画面 06:54</figcaption></figure>
+<p><span class="tx">当你在训练一个仅含一个隐藏层的神经网络时。</span><span class="ts">07:01</span></p>
+<figure class="shot"><img src="img/P034/kf078.jpg" alt="画面 07:03" loading="lazy"><figcaption>画面 07:03</figcaption></figure>
+<p><span class="tx">[飞显而易见0.01这个数值在类似于这样不含过多隐藏层的。</span><span class="ts">07:05</span></p>
+<figure class="shot"><img src="img/P034/kf079.jpg" alt="画面 07:07" loading="lazy"><figcaption>画面 07:07</figcaption></figure>
+<p><span class="tx">浅层神经网络中是非常合适的。</span><span class="ts">07:10</span></p>
+<figure class="shot"><img src="img/P034/kf080.jpg" alt="画面 07:12" loading="lazy"><figcaption>画面 07:12</figcaption></figure>
+<p><span class="tx">但当你要训练一个非常非常复杂的深度神经网络时。</span><span class="ts">07:13</span></p>
+<figure class="shot"><img src="img/P034/kf081.jpg" alt="画面 07:15" loading="lazy"><figcaption>画面 07:15</figcaption></figure>
+<p><span class="tx">[飞我们会使用一个不同的数值。</span><span class="ts">07:16</span></p>
+<figure class="shot"><img src="img/P034/kf082.jpg" alt="画面 07:18" loading="lazy"><figcaption>画面 07:18</figcaption></figure>
+<p><span class="tx">在下周的课程中我们会简单说一下。</span><span class="ts">07:20</span></p>
+<figure class="shot"><img src="img/P034/kf083.jpg" alt="画面 07:22" loading="lazy"><figcaption>画面 07:22</figcaption></figure>
+<p><span class="tx">如何根据不同的情况来挑一个与0.01不同的数值。</span><span class="ts">07:24</span></p>
+<figure class="shot"><img src="img/P034/kf084.jpg" alt="画面 07:26" loading="lazy"><figcaption>画面 07:26</figcaption></figure>
+<p><span class="tx">无论如何通常情况我们的计算结果都会是一个相对小的数值。</span><span class="ts">07:28</span></p>
+<figure class="shot"><img src="img/P034/kf085.jpg" alt="画面 07:30" loading="lazy"><figcaption>画面 07:30</figcaption></figure>
+<p><span class="tx">所以这周我们就先讲到这里。</span><span class="ts">07:32</span></p>
+<p><span class="tx">含有单独隐藏层的神经网络参数初始化使用前向传播进行预测。</span><span class="ts">07:39</span></p>
+<figure class="shot"><img src="img/P034/kf086.jpg" alt="画面 07:41" loading="lazy"><figcaption>画面 07:41</figcaption></figure>
+<p><span class="tx">以及在梯度下降时使用反向传播中。</span><span class="ts">07:43</span></p>
+<p><span class="tx">涉及的导数计算。</span><span class="ts">07:46</span></p>
+<p><span class="tx">所以现在你应该能完成课后测试和。</span><span class="ts">07:47</span></p>
+<p><span class="tx">本周的编程练习。</span><span class="ts">07:49</span></p>
+<p><span class="tx">祝你好运我希望各位能喜欢我的课程在其中学到知识。</span><span class="ts">07:52</span></p>
+<p><span class="tx">也希望在后几期课程中能继续见到各位。</span><span class="ts">07:53</span></p>
+</main>
+<nav class="pager"><a href="P033.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P035.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 113 个带时间戳的段落、86 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P033.html" title="上一讲">↑</a><a href="P035.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

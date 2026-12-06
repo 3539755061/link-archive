@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 86 讲 1.9 可避免偏差 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程三 结构化机器学习项目</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 86 讲 1.9 可避免偏差</h1>
+<p class="lead"><span>课程三 结构化机器学习项目</span><span>第一周</span><span>7:00</span><span>分 P 86</span><span>105 段</span><span>74 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P085.html">← 上一讲</a><span class="mid">第 86 / 184 讲</span><a class="next" href="P087.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">我们之前讨论过如何使学习算法在训练集上表现良好。</span><span class="ts">00:03</span></p>
+<figure class="shot"><img src="img/P086/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">但是有时候你并不希望它好过头。</span><span class="ts">00:08</span></p>
+<p><span class="tx">如果你知道了人类的水准是什么程度的话。</span><span class="ts">00:11</span></p>
+<p><span class="tx">那你就能够知道对于训练集来说。</span><span class="ts">00:13</span></p>
+<p><span class="tx">怎样的表现算是好但没有过头。</span><span class="ts">00:16</span></p>
+<p><span class="tx">我来展示一下我的意思。</span><span class="ts">00:19</span></p>
+<p><span class="tx">猫分类问题我们讨论过很多次了就是给定一幅图。</span><span class="ts">00:20</span></p>
+<figure class="shot"><img src="img/P086/kf002.jpg" alt="画面 00:22" loading="lazy"><figcaption>画面 00:22</figcaption></figure>
+<p><span class="tx">我们假定人类的分类准确率是近乎完美错误率低到只有1%。</span><span class="ts">00:25</span></p>
+<figure class="shot"><img src="img/P086/kf003.jpg" alt="画面 00:27" loading="lazy"><figcaption>画面 00:27</figcaption></figure>
+<p><span class="tx">在这个情况下如果你的学习算法。</span><span class="ts">00:33</span></p>
+<p><span class="tx">在训练集上错误率为8%开发集上为10%的话。</span><span class="ts">00:35</span></p>
+<figure class="shot"><img src="img/P086/kf004.jpg" alt="画面 00:37" loading="lazy"><figcaption>画面 00:37</figcaption></figure>
+<p><span class="tx">子一些那你可能希望它在训练集上的表现能再好。</span><span class="ts">00:39</span></p>
+<figure class="shot"><img src="img/P086/kf005.jpg" alt="画面 00:41" loading="lazy"><figcaption>画面 00:41</figcaption></figure>
+<p><span class="tx">也就是说因为在你的算法的表现和人类的表现之间。</span><span class="ts">00:45</span></p>
+<figure class="shot"><img src="img/P086/kf006.jpg" alt="画面 00:47" loading="lazy"><figcaption>画面 00:47</figcaption></figure>
+<p><span class="tx">存在着巨大的差距。</span><span class="ts">00:50</span></p>
+<p><span class="tx">这就意味着你的算法甚至都没法良好拟合训练集。</span><span class="ts">00:52</span></p>
+<figure class="shot"><img src="img/P086/kf007.jpg" alt="画面 00:54" loading="lazy"><figcaption>画面 00:54</figcaption></figure>
+<p><span class="tx">所以在消除偏差和方差的工具之中。</span><span class="ts">00:56</span></p>
+<figure class="shot"><img src="img/P086/kf008.jpg" alt="画面 00:58" loading="lazy"><figcaption>画面 00:58</figcaption></figure>
+<p><span class="tx">我推荐在这种情况下重点消除偏差。</span><span class="ts">01:00</span></p>
+<figure class="shot"><img src="img/P086/kf009.jpg" alt="画面 01:02" loading="lazy"><figcaption>画面 01:02</figcaption></figure>
+<p><span class="tx">可以尝试训练更大的神经网络或者训练更长时间。</span><span class="ts">01:04</span></p>
+<figure class="shot"><img src="img/P086/kf010.jpg" alt="画面 01:06" loading="lazy"><figcaption>画面 01:06</figcaption></figure>
+<p><span class="tx">从而提升模型在训练集上的性能。</span><span class="ts">01:10</span></p>
+<p><span class="tx">然后我们看看训练集和开发集上的误差。</span><span class="ts">01:12</span></p>
+<figure class="shot"><img src="img/P086/kf011.jpg" alt="画面 01:14" loading="lazy"><figcaption>画面 01:14</figcaption></figure>
+<p><span class="tx">再想象人类的水准并不是1%的错误率了。</span><span class="ts">01:16</span></p>
+<figure class="shot"><img src="img/P086/kf012.jpg" alt="画面 01:18" loading="lazy"><figcaption>画面 01:18</figcaption></figure>
+<p><span class="tx">所以这个例子结束了但是。</span><span class="ts">01:20</span></p>
+<figure class="shot"><img src="img/P086/kf013.jpg" alt="画面 01:22" loading="lazy"><figcaption>画面 01:22</figcaption></figure>
+<p><span class="tx">假设在一个不同的程序或是不同的数据集上。</span><span class="ts">01:23</span></p>
+<figure class="shot"><img src="img/P086/kf014.jpg" alt="画面 01:25" loading="lazy"><figcaption>画面 01:25</figcaption></figure>
+<p><span class="tx">人类的错误率其实有7.5%。</span><span class="ts">01:26</span></p>
+<figure class="shot"><img src="img/P086/kf015.jpg" alt="画面 01:28" loading="lazy"><figcaption>画面 01:28</figcaption></figure>
+<p><span class="tx">这或许是因为数据集中的图片如此模糊。</span><span class="ts">01:31</span></p>
+<figure class="shot"><img src="img/P086/kf016.jpg" alt="画面 01:33" loading="lazy"><figcaption>画面 01:33</figcaption></figure>
+<p><span class="tx">以至于人类都分不出图中是否有猫。</span><span class="ts">01:34</span></p>
+<figure class="shot"><img src="img/P086/kf017.jpg" alt="画面 01:36" loading="lazy"><figcaption>画面 01:36</figcaption></figure>
+<p><span class="tx">这个情况可能有点为举例而举例的意思。</span><span class="ts">01:38</span></p>
+<figure class="shot"><img src="img/P086/kf018.jpg" alt="画面 01:40" loading="lazy"><figcaption>画面 01:40</figcaption></figure>
+<p><span class="tx">因为人类实际上很擅长通过看来判断图中有没有猫。</span><span class="ts">01:42</span></p>
+<figure class="shot"><img src="img/P086/kf019.jpg" alt="画面 01:44" loading="lazy"><figcaption>画面 01:44</figcaption></figure>
+<p><span class="tx">但就这个例子来说。</span><span class="ts">01:45</span></p>
+<p><span class="tx">如果你的数据集中的图片。</span><span class="ts">01:47</span></p>
+<figure class="shot"><img src="img/P086/kf020.jpg" alt="画面 01:47" loading="lazy"><figcaption>画面 01:47</figcaption></figure>
+<p><span class="tx">实在是太模糊了以至于即使是人类的错误率也高达7.5%。</span><span class="ts">01:49</span></p>
+<figure class="shot"><img src="img/P086/kf021.jpg" alt="画面 01:51" loading="lazy"><figcaption>画面 01:51</figcaption></figure>
+<p><span class="tx">在这个情况下。</span><span class="ts">01:55</span></p>
+<p><span class="tx">虽然训练集和开发集中的错误率与前例一样高。</span><span class="ts">01:57</span></p>
+<figure class="shot"><img src="img/P086/kf022.jpg" alt="画面 01:59" loading="lazy"><figcaption>画面 01:59</figcaption></figure>
+<p><span class="tx">但是你可以认为它在训练集上的表现已经比较好了。</span><span class="ts">02:01</span></p>
+<figure class="shot"><img src="img/P086/kf023.jpg" alt="画面 02:03" loading="lazy"><figcaption>画面 02:03</figcaption></figure>
+<p><span class="tx">它只比人类的水准稍微差一点点。</span><span class="ts">02:04</span></p>
+<figure class="shot"><img src="img/P086/kf024.jpg" alt="画面 02:06" loading="lazy"><figcaption>画面 02:06</figcaption></figure>
+<p><span class="tx">在这第二个例子中。</span><span class="ts">02:08</span></p>
+<p><span class="tx">你可能希望重点减小这一项。</span><span class="ts">02:10</span></p>
+<p><span class="tx">就是你的学习算法中的方差。</span><span class="ts">02:15</span></p>
+<figure class="shot"><img src="img/P086/kf025.jpg" alt="画面 02:17" loading="lazy"><figcaption>画面 02:17</figcaption></figure>
+<p><span class="tx">例如可以尝试使用正则化的办法。</span><span class="ts">02:20</span></p>
+<p><span class="tx">来使开发集上的误差向训练集上的误差靠近。</span><span class="ts">02:22</span></p>
+<figure class="shot"><img src="img/P086/kf026.jpg" alt="画面 02:24" loading="lazy"><figcaption>画面 02:24</figcaption></figure>
+<p><span class="tx">其实在之前的课对偏差和方差的讨论中。</span><span class="ts">02:26</span></p>
+<figure class="shot"><img src="img/P086/kf027.jpg" alt="画面 02:28" loading="lazy"><figcaption>画面 02:28</figcaption></figure>
+<p><span class="tx">我们曾有一个主要的假设是贝叶斯误差接近零。</span><span class="ts">02:30</span></p>
+<figure class="shot"><img src="img/P086/kf028.jpg" alt="画面 02:32" loading="lazy"><figcaption>画面 02:32</figcaption></figure>
+<p><span class="tx">在刚才的两个例子中。</span><span class="ts">02:37</span></p>
+<figure class="shot"><img src="img/P086/kf029.jpg" alt="画面 02:39" loading="lazy"><figcaption>画面 02:39</figcaption></figure>
+<p><span class="tx">也就是猫分类的问题中。</span><span class="ts">02:40</span></p>
+<p><span class="tx">我们可以将人类水准的错误率。</span><span class="ts">02:43</span></p>
+<p><span class="tx">看成是贝叶斯最优误差的代理变量或是估计值。</span><span class="ts">02:48</span></p>
+<figure class="shot"><img src="img/P086/kf030.jpg" alt="画面 02:50" loading="lazy"><figcaption>画面 02:50</figcaption></figure>
+<p><span class="tx">在计算机视觉任务中。</span><span class="ts">02:56</span></p>
+<figure class="shot"><img src="img/P086/kf031.jpg" alt="画面 02:58" loading="lazy"><figcaption>画面 02:58</figcaption></figure>
+<p><span class="tx">这个代理变量的选取是合理的因为人类擅长视觉的任务。</span><span class="ts">02:59</span></p>
+<figure class="shot"><img src="img/P086/kf032.jpg" alt="画面 03:01" loading="lazy"><figcaption>画面 03:01</figcaption></figure>
+<p><span class="tx">所以人类能达到的水准也许离贝叶期斯误差相差不大。</span><span class="ts">03:03</span></p>
+<figure class="shot"><img src="img/P086/kf033.jpg" alt="画面 03:05" loading="lazy"><figcaption>画面 03:05</figcaption></figure>
+<p><span class="tx">从定义上说人类误差必然是。</span><span class="ts">03:09</span></p>
+<figure class="shot"><img src="img/P086/kf034.jpg" alt="画面 03:11" loading="lazy"><figcaption>画面 03:11</figcaption></figure>
+<p><span class="tx">要大于贝叶斯误差的因为没有任何事物。</span><span class="ts">03:12</span></p>
+<figure class="shot"><img src="img/P086/kf035.jpg" alt="画面 03:14" loading="lazy"><figcaption>画面 03:14</figcaption></figure>
+<p><span class="tx">能小于贝叶斯误差但是人类可以做到与贝叶斯误差相比差距不大。</span><span class="ts">03:15</span></p>
+<figure class="shot"><img src="img/P086/kf036.jpg" alt="画面 03:17" loading="lazy"><figcaption>画面 03:17</figcaption></figure>
+<p><span class="tx">所以这里有个惊奇的发现是根据每个任务中人类误差的不同。</span><span class="ts">03:20</span></p>
+<figure class="shot"><img src="img/P086/kf037.jpg" alt="画面 03:22" loading="lazy"><figcaption>画面 03:22</figcaption></figure>
+<p><span class="tx">或说根据贝叶斯误差的估计值或假设值的不同。</span><span class="ts">03:26</span></p>
+<figure class="shot"><img src="img/P086/kf038.jpg" alt="画面 03:28" loading="lazy"><figcaption>画面 03:28</figcaption></figure>
+<p><span class="tx">总之这是我们认为可以达到的错误率。</span><span class="ts">03:32</span></p>
+<figure class="shot"><img src="img/P086/kf039.jpg" alt="画面 03:34" loading="lazy"><figcaption>画面 03:34</figcaption></figure>
+<p><span class="tx">虽然两次实验中的训练集误差和开发集误差都相同。</span><span class="ts">03:36</span></p>
+<figure class="shot"><img src="img/P086/kf040.jpg" alt="画面 03:38" loading="lazy"><figcaption>画面 03:38</figcaption></figure>
+<p><span class="tx">但是改进的侧重点的可能会不同可能是减小偏差或是方差。</span><span class="ts">03:41</span></p>
+<figure class="shot"><img src="img/P086/kf041.jpg" alt="画面 03:43" loading="lazy"><figcaption>画面 03:43</figcaption></figure>
+<p><span class="tx">所以在左边的例子中。</span><span class="ts">03:48</span></p>
+<figure class="shot"><img src="img/P086/kf042.jpg" alt="画面 03:50" loading="lazy"><figcaption>画面 03:50</figcaption></figure>
+<p><span class="tx">8%的训练集错误已经是非常高了。</span><span class="ts">03:52</span></p>
+<figure class="shot"><img src="img/P086/kf043.jpg" alt="画面 03:54" loading="lazy"><figcaption>画面 03:54</figcaption></figure>
+<p><span class="tx">因为只要采取减小偏差的策略就能把错误降低到1%。</span><span class="ts">03:56</span></p>
+<figure class="shot"><img src="img/P086/kf044.jpg" alt="画面 03:58" loading="lazy"><figcaption>画面 03:58</figcaption></figure>
+<p><span class="tx">而在右边的例子中。</span><span class="ts">04:02</span></p>
+<p><span class="tx">如果贝叶斯误差高达7.5%。</span><span class="ts">04:03</span></p>
+<figure class="shot"><img src="img/P086/kf045.jpg" alt="画面 04:04" loading="lazy"><figcaption>画面 04:04</figcaption></figure>
+<p><span class="tx">我们在这里用人类的误差作为代理变量来估算贝叶期斯误差。</span><span class="ts">04:08</span></p>
+<figure class="shot"><img src="img/P086/kf046.jpg" alt="画面 04:10" loading="lazy"><figcaption>画面 04:10</figcaption></figure>
+<p><span class="tx">如果你认为贝叶斯误差。</span><span class="ts">04:13</span></p>
+<p><span class="tx">确实是接近7.5%的话那你就会知道。</span><span class="ts">04:14</span></p>
+<p><span class="tx">训练集上的误差降低的空间就不会太多。</span><span class="ts">04:16</span></p>
+<figure class="shot"><img src="img/P086/kf047.jpg" alt="画面 04:18" loading="lazy"><figcaption>画面 04:18</figcaption></figure>
+<p><span class="tx">而你也不希望错误率低于7.5%太多因为。</span><span class="ts">04:21</span></p>
+<figure class="shot"><img src="img/P086/kf048.jpg" alt="画面 04:23" loading="lazy"><figcaption>画面 04:23</figcaption></figure>
+<p><span class="tx">有可能只有过拟合才会达成那种结果。</span><span class="ts">04:25</span></p>
+<figure class="shot"><img src="img/P086/kf049.jpg" alt="画面 04:27" loading="lazy"><figcaption>画面 04:27</figcaption></figure>
+<p><span class="tx">相反不妨就接受这个数据集上表现一般的事实。</span><span class="ts">04:30</span></p>
+<figure class="shot"><img src="img/P086/kf050.jpg" alt="画面 04:32" loading="lazy"><figcaption>画面 04:32</figcaption></figure>
+<p><span class="tx">把重点放在开发集与训练集的2%的差距上。</span><span class="ts">04:33</span></p>
+<figure class="shot"><img src="img/P086/kf051.jpg" alt="画面 04:35" loading="lazy"><figcaption>画面 04:35</figcaption></figure>
+<p><span class="tx">然后针对它尝试一些。</span><span class="ts">04:37</span></p>
+<p><span class="tx">消除方差的方法警如正则化或者获取更多训练数据。</span><span class="ts">04:39</span></p>
+<figure class="shot"><img src="img/P086/kf052.jpg" alt="画面 04:41" loading="lazy"><figcaption>画面 04:41</figcaption></figure>
+<p><span class="tx">我想给这个问题取一个名字。</span><span class="ts">04:44</span></p>
+<figure class="shot"><img src="img/P086/kf053.jpg" alt="画面 04:46" loading="lazy"><figcaption>画面 04:46</figcaption></figure>
+<p><span class="tx">这个名字现在还不是广泛使用的术语。</span><span class="ts">04:48</span></p>
+<figure class="shot"><img src="img/P086/kf054.jpg" alt="画面 04:50" loading="lazy"><figcaption>画面 04:50</figcaption></figure>
+<p><span class="tx">但是我觉得它对于思考问题有帮助。</span><span class="ts">04:51</span></p>
+<figure class="shot"><img src="img/P086/kf055.jpg" alt="画面 04:53" loading="lazy"><figcaption>画面 04:53</figcaption></figure>
+<p><span class="tx">所以我把贝叶斯误差或是对其的近似。</span><span class="ts">04:55</span></p>
+<figure class="shot"><img src="img/P086/kf056.jpg" alt="画面 04:57" loading="lazy"><figcaption>画面 04:57</figcaption></figure>
+<p><span class="tx">其与训练集上的误差称为可避免的偏差。</span><span class="ts">04:59</span></p>
+<figure class="shot"><img src="img/P086/kf057.jpg" alt="画面 05:01" loading="lazy"><figcaption>画面 05:01</figcaption></figure>
+<p><span class="tx">所以你可能想改进模型在训练集上的表现。</span><span class="ts">05:06</span></p>
+<figure class="shot"><img src="img/P086/kf058.jpg" alt="画面 05:08" loading="lazy"><figcaption>画面 05:08</figcaption></figure>
+<p><span class="tx">直到误差小到与贝叶斯误差齐平。</span><span class="ts">05:12</span></p>
+<p><span class="tx">但是你并不想小于贝叶斯误差。</span><span class="ts">05:14</span></p>
+<figure class="shot"><img src="img/P086/kf059.jpg" alt="画面 05:14" loading="lazy"><figcaption>画面 05:14</figcaption></figure>
+<p><span class="tx">想小于贝叶斯误差是不可能的除非过拟合。</span><span class="ts">05:17</span></p>
+<figure class="shot"><img src="img/P086/kf060.jpg" alt="画面 05:19" loading="lazy"><figcaption>画面 05:19</figcaption></figure>
+<p><span class="tx">而这时模型在训练集与开发集上的误差的不同。</span><span class="ts">05:21</span></p>
+<figure class="shot"><img src="img/P086/kf061.jpg" alt="画面 05:23" loading="lazy"><figcaption>画面 05:23</figcaption></figure>
+<p><span class="tx">则是对模型中存在的方差问题的度量。</span><span class="ts">05:25</span></p>
+<figure class="shot"><img src="img/P086/kf062.jpg" alt="画面 05:27" loading="lazy"><figcaption>画面 05:27</figcaption></figure>
+<p><span class="tx">而可回避的误差这个术语就表现出了。</span><span class="ts">05:30</span></p>
+<figure class="shot"><img src="img/P086/kf063.jpg" alt="画面 05:32" loading="lazy"><figcaption>画面 05:32</figcaption></figure>
+<p><span class="tx">训练时能达成的误差的下限。</span><span class="ts">05:36</span></p>
+<figure class="shot"><img src="img/P086/kf064.jpg" alt="画面 05:38" loading="lazy"><figcaption>画面 05:38</figcaption></figure>
+<p><span class="tx">也就是贝叶斯误差即7.5%。</span><span class="ts">05:39</span></p>
+<p><span class="tx">你大概不希望训练集上的误差比它小。</span><span class="ts">05:43</span></p>
+<figure class="shot"><img src="img/P086/kf065.jpg" alt="画面 05:45" loading="lazy"><figcaption>画面 05:45</figcaption></figure>
+<p><span class="tx">所以与其说在训练集上的误差是8%。</span><span class="ts">05:47</span></p>
+<figure class="shot"><img src="img/P086/kf066.jpg" alt="画面 05:49" loading="lazy"><figcaption>画面 05:49</figcaption></figure>
+<p><span class="tx">也就是说在这个例子中测量出的偏差是8%。</span><span class="ts">05:51</span></p>
+<figure class="shot"><img src="img/P086/kf067.jpg" alt="画面 05:53" loading="lazy"><figcaption>画面 05:53</figcaption></figure>
+<p><span class="tx">不如说可回避的偏差是0.5%或说偏差的度量。</span><span class="ts">05:54</span></p>
+<figure class="shot"><img src="img/P086/kf068.jpg" alt="画面 05:56" loading="lazy"><figcaption>画面 05:56</figcaption></figure>
+<p><span class="tx">是0.5%同时方差的度量是2%。</span><span class="ts">06:02</span></p>
+<figure class="shot"><img src="img/P086/kf069.jpg" alt="画面 06:04" loading="lazy"><figcaption>画面 06:04</figcaption></figure>
+<p><span class="tx">所以在方差上有2%的进步空间比偏差的0.5%要大许多。</span><span class="ts">06:07</span></p>
+<figure class="shot"><img src="img/P086/kf070.jpg" alt="画面 06:09" loading="lazy"><figcaption>画面 06:09</figcaption></figure>
+<p><span class="tx">而在左边的例子中。</span><span class="ts">06:12</span></p>
+<figure class="shot"><img src="img/P086/kf071.jpg" alt="画面 06:14" loading="lazy"><figcaption>画面 06:14</figcaption></figure>
+<p><span class="tx">可回避的偏差的度量高达7%。</span><span class="ts">06:15</span></p>
+<figure class="shot"><img src="img/P086/kf072.jpg" alt="画面 06:17" loading="lazy"><figcaption>画面 06:17</figcaption></figure>
+<p><span class="tx">而可回避的方差的度量只有2%。</span><span class="ts">06:21</span></p>
+<figure class="shot"><img src="img/P086/kf073.jpg" alt="画面 06:23" loading="lazy"><figcaption>画面 06:23</figcaption></figure>
+<p><span class="tx">所以在左边的例子中。</span><span class="ts">06:25</span></p>
+<p><span class="tx">偏差上的进步空间要大很多。</span><span class="ts">06:26</span></p>
+<figure class="shot"><img src="img/P086/kf074.jpg" alt="画面 06:28" loading="lazy"><figcaption>画面 06:28</figcaption></figure>
+<p><span class="tx">在这个例子里。</span><span class="ts">06:32</span></p>
+<p><span class="tx">如果能够理解人类水准的误差。</span><span class="ts">06:34</span></p>
+<p><span class="tx">就能对贝叶斯误差进行估计。</span><span class="ts">06:36</span></p>
+<p><span class="tx">也就能使得你在不同情况下对症下药。</span><span class="ts">06:39</span></p>
+<p><span class="tx">根据情况采取削减偏差或削减方差的策略。</span><span class="ts">06:43</span></p>
+<p><span class="tx">还有很多微妙之处是你在通过考虑人类水准的误差。</span><span class="ts">06:46</span></p>
+<p><span class="tx">来选择偏重的策略时需要注意的。</span><span class="ts">06:49</span></p>
+<p><span class="tx">所以在下一个视频中我们会更深入探讨。</span><span class="ts">06:54</span></p>
+<p><span class="tx">理解人类水准的误差的意义。</span><span class="ts">06:56</span></p>
+</main>
+<nav class="pager"><a href="P085.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P087.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 105 个带时间戳的段落、74 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P085.html" title="上一讲">↑</a><a href="P087.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

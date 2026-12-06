@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 96 讲 2.7 迁移学习 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程三 结构化机器学习项目</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 96 讲 2.7 迁移学习</h1>
+<p class="lead"><span>课程三 结构化机器学习项目</span><span>第二周</span><span>11:18</span><span>分 P 96</span><span>189 段</span><span>118 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P095.html">← 上一讲</a><span class="mid">第 96 / 184 讲</span><a class="next" href="P097.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">深度学习中最有力的方法之一，是有时你可以把在一个任务中神经网络。</span><span class="ts">00:00</span></p>
+<p><span class="tx">学习到的东西，应用到另一个任务中去。</span><span class="ts">00:06</span></p>
+<p><span class="tx">比如，你可以让神经网络。</span><span class="ts">00:11</span></p>
+<p><span class="tx">学习去识别物体，比如猫。</span><span class="ts">00:13</span></p>
+<p><span class="tx">然后用学习到的（一部分）知识。</span><span class="ts">00:16</span></p>
+<p><span class="tx">来帮助你更好地识别 X 射线的结果。</span><span class="ts">00:19</span></p>
+<p><span class="tx">这就是所谓的迁移学习让我们来看看。</span><span class="ts">00:22</span></p>
+<p><span class="tx">假如你现在已经训练了一个图像识别的神经网络。</span><span class="ts">00:25</span></p>
+<figure class="shot"><img src="img/P096/kf001.jpg" alt="画面 00:27" loading="lazy"><figcaption>画面 00:27</figcaption></figure>
+<p><span class="tx">首先你设计一个神经网络并使用 X-Y 对来对其进行训练。</span><span class="ts">00:31</span></p>
+<figure class="shot"><img src="img/P096/kf002.jpg" alt="画面 00:33" loading="lazy"><figcaption>画面 00:33</figcaption></figure>
+<p><span class="tx">其中，X 代表一张图片，Y 代表某个物体。</span><span class="ts">00:35</span></p>
+<figure class="shot"><img src="img/P096/kf003.jpg" alt="画面 00:37" loading="lazy"><figcaption>画面 00:37</figcaption></figure>
+<p><span class="tx">图片可以是一只猫，狗，鸟或者其他的东西。</span><span class="ts">00:38</span></p>
+<figure class="shot"><img src="img/P096/kf004.jpg" alt="画面 00:40" loading="lazy"><figcaption>画面 00:40</figcaption></figure>
+<p><span class="tx">如果你想要将这个已经经过学习的神经网络提取出来并适用到。</span><span class="ts">00:42</span></p>
+<p><span class="tx">或者我们说，迁移到。</span><span class="ts">00:44</span></p>
+<p><span class="tx">另外一个不同的任务中。</span><span class="ts">00:46</span></p>
+<figure class="shot"><img src="img/P096/kf005.jpg" alt="画面 00:46" loading="lazy"><figcaption>画面 00:46</figcaption></figure>
+<p><span class="tx">例如放射扫描结果的诊断过程。</span><span class="ts">00:48</span></p>
+<p><span class="tx">即真实地读取 X 光扫描图像。</span><span class="ts">00:52</span></p>
+<p><span class="tx">你可以做的就是，取出这个神经网络的最后一层。</span><span class="ts">00:55</span></p>
+<figure class="shot"><img src="img/P096/kf006.jpg" alt="画面 00:57" loading="lazy"><figcaption>画面 00:57</figcaption></figure>
+<p><span class="tx">并移除掉这一层以及其相关的权重。</span><span class="ts">01:00</span></p>
+<figure class="shot"><img src="img/P096/kf007.jpg" alt="画面 01:02" loading="lazy"><figcaption>画面 01:02</figcaption></figure>
+<p><span class="tx">然后为最后一层神经网络创建一个新的随机初始化的权重。</span><span class="ts">01:04</span></p>
+<figure class="shot"><img src="img/P096/kf008.jpg" alt="画面 01:06" loading="lazy"><figcaption>画面 01:06</figcaption></figure>
+<p><span class="tx">使用新建的这个输出层来进行放射结果的诊断。</span><span class="ts">01:09</span></p>
+<figure class="shot"><img src="img/P096/kf009.jpg" alt="画面 01:11" loading="lazy"><figcaption>画面 01:11</figcaption></figure>
+<p><span class="tx">所以，具体来说，在训练模型的第一阶段。</span><span class="ts">01:15</span></p>
+<figure class="shot"><img src="img/P096/kf010.jpg" alt="画面 01:17" loading="lazy"><figcaption>画面 01:17</figcaption></figure>
+<p><span class="tx">当你在做图像识别的任务时。</span><span class="ts">01:18</span></p>
+<p><span class="tx">你训练了所有常用的神经网络的参数，所有权值。</span><span class="ts">01:20</span></p>
+<figure class="shot"><img src="img/P096/kf011.jpg" alt="画面 01:22" loading="lazy"><figcaption>画面 01:22</figcaption></figure>
+<p><span class="tx">所有层，然后这个模型。</span><span class="ts">01:24</span></p>
+<figure class="shot"><img src="img/P096/kf012.jpg" alt="画面 01:26" loading="lazy"><figcaption>画面 01:26</figcaption></figure>
+<p><span class="tx">现在能够做出图像识别的预测。</span><span class="ts">01:28</span></p>
+<figure class="shot"><img src="img/P096/kf013.jpg" alt="画面 01:30" loading="lazy"><figcaption>画面 01:30</figcaption></figure>
+<p><span class="tx">训练得出了这样一个神经网络之后。</span><span class="ts">01:33</span></p>
+<figure class="shot"><img src="img/P096/kf014.jpg" alt="画面 01:35" loading="lazy"><figcaption>画面 01:35</figcaption></figure>
+<p><span class="tx">要实现迁移学习，你现在需要把数据集 X 和 Y。</span><span class="ts">01:36</span></p>
+<figure class="shot"><img src="img/P096/kf015.jpg" alt="画面 01:38" loading="lazy"><figcaption>画面 01:38</figcaption></figure>
+<p><span class="tx">设定为放射影像。</span><span class="ts">01:42</span></p>
+<figure class="shot"><img src="img/P096/kf016.jpg" alt="画面 01:44" loading="lazy"><figcaption>画面 01:44</figcaption></figure>
+<p><span class="tx">现在的 Y 是你想要预测的诊断结果。</span><span class="ts">01:48</span></p>
+<p><span class="tx">你要做的是初始化最后一层的权值。</span><span class="ts">01:51</span></p>
+<figure class="shot"><img src="img/P096/kf017.jpg" alt="画面 01:53" loading="lazy"><figcaption>画面 01:53</figcaption></figure>
+<p><span class="tx">我们随机地叫这个为 WL。</span><span class="ts">01:59</span></p>
+<figure class="shot"><img src="img/P096/kf018.jpg" alt="画面 02:01" loading="lazy"><figcaption>画面 02:01</figcaption></figure>
+<p><span class="tx">然后现在，重新在新的数据集上训练这个神经网络。</span><span class="ts">02:03</span></p>
+<figure class="shot"><img src="img/P096/kf019.jpg" alt="画面 02:05" loading="lazy"><figcaption>画面 02:05</figcaption></figure>
+<p><span class="tx">也就是新的放射数据集上。</span><span class="ts">02:08</span></p>
+<p><span class="tx">你有几种方法来重新训练这个放射数据的神经网络。</span><span class="ts">02:10</span></p>
+<figure class="shot"><img src="img/P096/kf020.jpg" alt="画面 02:12" loading="lazy"><figcaption>画面 02:12</figcaption></figure>
+<p><span class="tx">如果你只有一个小的放射数据集。</span><span class="ts">02:15</span></p>
+<p><span class="tx">你可以只重新训练最后一层的权值，就是 WL。</span><span class="ts">02:17</span></p>
+<figure class="shot"><img src="img/P096/kf021.jpg" alt="画面 02:19" loading="lazy"><figcaption>画面 02:19</figcaption></figure>
+<p><span class="tx">和 PL，同时保留其它所有参数。</span><span class="ts">02:21</span></p>
+<p><span class="tx">如果你有足够的数据。</span><span class="ts">02:23</span></p>
+<figure class="shot"><img src="img/P096/kf022.jpg" alt="画面 02:23" loading="lazy"><figcaption>画面 02:23</figcaption></figure>
+<p><span class="tx">你也可以重新训练神经网络的其余所有层。</span><span class="ts">02:24</span></p>
+<figure class="shot"><img src="img/P096/kf023.jpg" alt="画面 02:26" loading="lazy"><figcaption>画面 02:26</figcaption></figure>
+<p><span class="tx">我们的经验就是如果你有一个小规模的数据集。</span><span class="ts">02:28</span></p>
+<figure class="shot"><img src="img/P096/kf024.jpg" alt="画面 02:30" loading="lazy"><figcaption>画面 02:30</figcaption></figure>
+<p><span class="tx">那么就去重新训练最后一层和输出层的神经网络。</span><span class="ts">02:33</span></p>
+<figure class="shot"><img src="img/P096/kf025.jpg" alt="画面 02:35" loading="lazy"><figcaption>画面 02:35</figcaption></figure>
+<p><span class="tx">或者你也可以训练最后一到两层的神经网络。</span><span class="ts">02:36</span></p>
+<p><span class="tx">但是如果你有大量的数据。</span><span class="ts">02:38</span></p>
+<p><span class="tx">你或许可以对这个神经网络的所有参数都进行重新训练。</span><span class="ts">02:39</span></p>
+<figure class="shot"><img src="img/P096/kf026.jpg" alt="画面 02:41" loading="lazy"><figcaption>画面 02:41</figcaption></figure>
+<p><span class="tx">要是你对神经网络的所有参数进行重新训练。</span><span class="ts">02:43</span></p>
+<figure class="shot"><img src="img/P096/kf027.jpg" alt="画面 02:45" loading="lazy"><figcaption>画面 02:45</figcaption></figure>
+<p><span class="tx">那么这样训练的初始化阶段。</span><span class="ts">02:46</span></p>
+<figure class="shot"><img src="img/P096/kf028.jpg" alt="画面 02:48" loading="lazy"><figcaption>画面 02:48</figcaption></figure>
+<p><span class="tx">有时候被我们叫做预训练（pre-training）。</span><span class="ts">02:50</span></p>
+<figure class="shot"><img src="img/P096/kf029.jpg" alt="画面 02:52" loading="lazy"><figcaption>画面 02:52</figcaption></figure>
+<p><span class="tx">原因是，你是在使用图像识别的数据。</span><span class="ts">02:54</span></p>
+<figure class="shot"><img src="img/P096/kf030.jpg" alt="画面 02:56" loading="lazy"><figcaption>画面 02:56</figcaption></figure>
+<p><span class="tx">来预初始化（pre-initialize）或者说预训 l 练神经网络的权重。</span><span class="ts">02:58</span></p>
+<figure class="shot"><img src="img/P096/kf031.jpg" alt="画面 03:00" loading="lazy"><figcaption>画面 03:00</figcaption></figure>
+<p><span class="tx">然后如果你在之后对所有的权重进行更新。</span><span class="ts">03:02</span></p>
+<figure class="shot"><img src="img/P096/kf032.jpg" alt="画面 03:04" loading="lazy"><figcaption>画面 03:04</figcaption></figure>
+<p><span class="tx">那么在放射扫描的数据上的训练有时候被我们叫做微调。</span><span class="ts">03:05</span></p>
+<figure class="shot"><img src="img/P096/kf033.jpg" alt="画面 03:07" loading="lazy"><figcaption>画面 03:07</figcaption></figure>
+<p><span class="tx">所以有时候你会在深度学习领域听到预训练。</span><span class="ts">03:10</span></p>
+<figure class="shot"><img src="img/P096/kf034.jpg" alt="画面 03:12" loading="lazy"><figcaption>画面 03:12</figcaption></figure>
+<p><span class="tx">上面我所说的就是。</span><span class="ts">03:16</span></p>
+<p><span class="tx">他们在迁移学习中表达的真正含义。</span><span class="ts">03:18</span></p>
+<figure class="shot"><img src="img/P096/kf035.jpg" alt="画面 03:20" loading="lazy"><figcaption>画面 03:20</figcaption></figure>
+<p><span class="tx">你在这个例子中已经做的。</span><span class="ts">03:22</span></p>
+<p><span class="tx">是把已经从图像识别中学到的知识信息。</span><span class="ts">03:23</span></p>
+<figure class="shot"><img src="img/P096/kf036.jpg" alt="画面 03:24" loading="lazy"><figcaption>画面 03:24</figcaption></figure>
+<p><span class="tx">应用到，或者说迁移到了放射扫描诊断中。</span><span class="ts">03:26</span></p>
+<figure class="shot"><img src="img/P096/kf037.jpg" alt="画面 03:28" loading="lazy"><figcaption>画面 03:28</figcaption></figure>
+<p><span class="tx">之所以这样的过程是有用的。</span><span class="ts">03:32</span></p>
+<p><span class="tx">是因为从从大规模的图像识别数据集中。</span><span class="ts">03:34</span></p>
+<figure class="shot"><img src="img/P096/kf038.jpg" alt="画面 03:36" loading="lazy"><figcaption>画面 03:36</figcaption></figure>
+<p><span class="tx">学习到的边界检测，曲线检测，明暗对象检测等。</span><span class="ts">03:37</span></p>
+<figure class="shot"><img src="img/P096/kf039.jpg" alt="画面 03:39" loading="lazy"><figcaption>画面 03:39</figcaption></figure>
+<p><span class="tx">低层次的信息。</span><span class="ts">03:40</span></p>
+<figure class="shot"><img src="img/P096/kf040.jpg" alt="画面 03:42" loading="lazy"><figcaption>画面 03:42</figcaption></figure>
+<p><span class="tx">或许能够帮助你的学习算法更好地去进行放射扫描结果的诊断。</span><span class="ts">03:44</span></p>
+<figure class="shot"><img src="img/P096/kf041.jpg" alt="画面 03:46" loading="lazy"><figcaption>画面 03:46</figcaption></figure>
+<p><span class="tx">它会在图像的组织结构和自然特性中学习到很多信息。</span><span class="ts">03:48</span></p>
+<figure class="shot"><img src="img/P096/kf042.jpg" alt="画面 03:50" loading="lazy"><figcaption>画面 03:50</figcaption></figure>
+<p><span class="tx">其中一些信息会非常的有帮助。</span><span class="ts">03:52</span></p>
+<figure class="shot"><img src="img/P096/kf043.jpg" alt="画面 03:54" loading="lazy"><figcaption>画面 03:54</figcaption></figure>
+<p><span class="tx">所以当神经网络学会了图像识别。</span><span class="ts">03:57</span></p>
+<p><span class="tx">意味着它可能学习到了以下信息。</span><span class="ts">03:59</span></p>
+<p><span class="tx">关于不同图片的。</span><span class="ts">04:01</span></p>
+<figure class="shot"><img src="img/P096/kf044.jpg" alt="画面 04:03" loading="lazy"><figcaption>画面 04:03</figcaption></figure>
+<p><span class="tx">点，线，曲面等等信息。</span><span class="ts">04:04</span></p>
+<p><span class="tx">在不同图片中看起来是什么样子的。</span><span class="ts">04:06</span></p>
+<p><span class="tx">或许关于一个物体对象的很小的细节。</span><span class="ts">04:08</span></p>
+<p><span class="tx">都能够帮助你。</span><span class="ts">04:10</span></p>
+<p><span class="tx">在放射信息诊断的神经网络中，学习得更快一些或者减少学习需要的数据。</span><span class="ts">04:11</span></p>
+<figure class="shot"><img src="img/P096/kf045.jpg" alt="画面 04:13" loading="lazy"><figcaption>画面 04:13</figcaption></figure>
+<p><span class="tx">下面再举另一个例子。</span><span class="ts">04:16</span></p>
+<p><span class="tx">假若你现在已经训练好了一个语音识别系统。</span><span class="ts">04:18</span></p>
+<figure class="shot"><img src="img/P096/kf046.jpg" alt="画面 04:20" loading="lazy"><figcaption>画面 04:20</figcaption></figure>
+<p><span class="tx">其中，X 为你的语音或者语音片段的输入。</span><span class="ts">04:21</span></p>
+<figure class="shot"><img src="img/P096/kf047.jpg" alt="画面 04:23" loading="lazy"><figcaption>画面 04:23</figcaption></figure>
+<p><span class="tx">晋人型一些对应的文字片段。</span><span class="ts">04:25</span></p>
+<figure class="shot"><img src="img/P096/kf048.jpg" alt="画面 04:27" loading="lazy"><figcaption>画面 04:27</figcaption></figure>
+<p><span class="tx">就是说你已经训练好了一个语音识别系统来输出对应的文字。</span><span class="ts">04:28</span></p>
+<figure class="shot"><img src="img/P096/kf049.jpg" alt="画面 04:30" loading="lazy"><figcaption>画面 04:30</figcaption></figure>
+<p><span class="tx">现在假设你想要构建一个“唤醒词”。</span><span class="ts">04:35</span></p>
+<figure class="shot"><img src="img/P096/kf050.jpg" alt="画面 04:37" loading="lazy"><figcaption>画面 04:37</figcaption></figure>
+<p><span class="tx">或者一个“触发词”检测系统。</span><span class="ts">04:40</span></p>
+<figure class="shot"><img src="img/P096/kf051.jpg" alt="画面 04:42" loading="lazy"><figcaption>画面 04:42</figcaption></figure>
+<p><span class="tx">想一想一个唤醒词或者一个触发词的含义是。</span><span class="ts">04:46</span></p>
+<figure class="shot"><img src="img/P096/kf052.jpg" alt="画面 04:48" loading="lazy"><figcaption>画面 04:48</figcaption></figure>
+<p><span class="tx">为了唤醒我们的语音控制设备，我们会说。</span><span class="ts">04:50</span></p>
+<figure class="shot"><img src="img/P096/kf053.jpg" alt="画面 04:52" loading="lazy"><figcaption>画面 04:52</figcaption></figure>
+<p><span class="tx">“Alexa”来唤醒 Amazon echo，或者“Ok Google”来唤醒我们谷歌设备，又或者。</span><span class="ts">04:55</span></p>
+<figure class="shot"><img src="img/P096/kf054.jpg" alt="画面 04:57" loading="lazy"><figcaption>画面 04:57</figcaption></figure>
+<p><span class="tx">我们说“hey，Siri”来唤醒苹果设备，说“你好，百度”来唤醒百度设备。</span><span class="ts">04:59</span></p>
+<figure class="shot"><img src="img/P096/kf055.jpg" alt="画面 05:01" loading="lazy"><figcaption>画面 05:01</figcaption></figure>
+<p><span class="tx">为了实现这些功能。</span><span class="ts">05:04</span></p>
+<p><span class="tx">你可以同样去除神经网络的最后一层。</span><span class="ts">05:06</span></p>
+<figure class="shot"><img src="img/P096/kf056.jpg" alt="画面 05:06" loading="lazy"><figcaption>画面 05:06</figcaption></figure>
+<p><span class="tx">然后创建一个新的输出节点。</span><span class="ts">05:10</span></p>
+<figure class="shot"><img src="img/P096/kf057.jpg" alt="画面 05:12" loading="lazy"><figcaption>画面 05:12</figcaption></figure>
+<p><span class="tx">但是有时候，另外一个你可以做的事儿是，你可以不仅仅去创建一个单一的输出。</span><span class="ts">05:14</span></p>
+<figure class="shot"><img src="img/P096/kf058.jpg" alt="画面 05:16" loading="lazy"><figcaption>画面 05:16</figcaption></figure>
+<p><span class="tx">而是创建好几层新的神经网络来让你的神经网络。</span><span class="ts">05:19</span></p>
+<figure class="shot"><img src="img/P096/kf059.jpg" alt="画面 05:21" loading="lazy"><figcaption>画面 05:21</figcaption></figure>
+<p><span class="tx">来给你的语音唤醒检测系统打上对应的 Y 标签。</span><span class="ts">05:24</span></p>
+<figure class="shot"><img src="img/P096/kf060.jpg" alt="画面 05:26" loading="lazy"><figcaption>画面 05:26</figcaption></figure>
+<p><span class="tx">接下来，根据你拥有的数据集规模。</span><span class="ts">05:29</span></p>
+<p><span class="tx">你可能仅对你的神经网络中新建的几层进行训练。</span><span class="ts">05:31</span></p>
+<figure class="shot"><img src="img/P096/kf061.jpg" alt="画面 05:33" loading="lazy"><figcaption>画面 05:33</figcaption></figure>
+<p><span class="tx">或者你也可以重新训练其中更多的几层神经网络。</span><span class="ts">05:35</span></p>
+<figure class="shot"><img src="img/P096/kf062.jpg" alt="画面 05:37" loading="lazy"><figcaption>画面 05:37</figcaption></figure>
+<p><span class="tx">那么迁移学习在什么时候有用呢？</span><span class="ts">05:39</span></p>
+<figure class="shot"><img src="img/P096/kf063.jpg" alt="画面 05:41" loading="lazy"><figcaption>画面 05:41</figcaption></figure>
+<p><span class="tx">当你在你的被迁移的模型中拥有大量的数据。</span><span class="ts">05:43</span></p>
+<p><span class="tx">而你在你需要解决的问题上拥有相对较少的数据时。</span><span class="ts">05:47</span></p>
+<p><span class="tx">迁移学习是适用的。</span><span class="ts">05:50</span></p>
+<figure class="shot"><img src="img/P096/kf064.jpg" alt="画面 05:52" loading="lazy"><figcaption>画面 05:52</figcaption></figure>
+<p><span class="tx">例如，假设你在一个图像识别任务中拥有一百万个样本。</span><span class="ts">05:53</span></p>
+<figure class="shot"><img src="img/P096/kf065.jpg" alt="画面 05:55" loading="lazy"><figcaption>画面 05:55</figcaption></figure>
+<p><span class="tx">这就意味着我们拥有大量数据去学习。</span><span class="ts">05:58</span></p>
+<figure class="shot"><img src="img/P096/kf066.jpg" alt="画面 06:00" loading="lazy"><figcaption>画面 06:00</figcaption></figure>
+<p><span class="tx">低层次特征信息或者在神经网络的前几层的。</span><span class="ts">06:01</span></p>
+<figure class="shot"><img src="img/P096/kf067.jpg" alt="画面 06:03" loading="lazy"><figcaption>画面 06:03</figcaption></figure>
+<p><span class="tx">大量的有帮助的特征信息。</span><span class="ts">06:04</span></p>
+<figure class="shot"><img src="img/P096/kf068.jpg" alt="画面 06:06" loading="lazy"><figcaption>画面 06:06</figcaption></figure>
+<p><span class="tx">但是对于放射扫描结果的诊断任务。</span><span class="ts">06:07</span></p>
+<p><span class="tx">你或许仅仅拥有几百个样本。</span><span class="ts">06:09</span></p>
+<figure class="shot"><img src="img/P096/kf069.jpg" alt="画面 06:09" loading="lazy"><figcaption>画面 06:09</figcaption></figure>
+<p><span class="tx">所以，你在放射诊疗这个问题上就只拥有非常小的数据。</span><span class="ts">06:12</span></p>
+<figure class="shot"><img src="img/P096/kf070.jpg" alt="画面 06:14" loading="lazy"><figcaption>画面 06:14</figcaption></figure>
+<p><span class="tx">或许仅仅是100个 X 光扫描样本。</span><span class="ts">06:16</span></p>
+<p><span class="tx">所以你从图像识别中学习到的大量的信息可以被用于迁移并且。</span><span class="ts">06:18</span></p>
+<figure class="shot"><img src="img/P096/kf071.jpg" alt="画面 06:20" loading="lazy"><figcaption>画面 06:20</figcaption></figure>
+<p><span class="tx">这些信息会有效地帮助你处理好。</span><span class="ts">06:24</span></p>
+<p><span class="tx">放射诊疗，哪怕你没有足够多的数据来开展放射诊疗任务。</span><span class="ts">06:25</span></p>
+<figure class="shot"><img src="img/P096/kf072.jpg" alt="画面 06:27" loading="lazy"><figcaption>画面 06:27</figcaption></figure>
+<p><span class="tx">又比如语音识别，假定或许你使用10000小时的数据。</span><span class="ts">06:30</span></p>
+<p><span class="tx">来训练好了一个语音识别系统。</span><span class="ts">06:32</span></p>
+<figure class="shot"><img src="img/P096/kf073.jpg" alt="画面 06:34" loading="lazy"><figcaption>画面 06:34</figcaption></figure>
+<p><span class="tx">那么，你已经人人类的语音中学习到了很多的信息。</span><span class="ts">06:36</span></p>
+<p><span class="tx">10000个小时的数据真的好多了。</span><span class="ts">06:38</span></p>
+<figure class="shot"><img src="img/P096/kf074.jpg" alt="画面 06:40" loading="lazy"><figcaption>画面 06:40</figcaption></figure>
+<p><span class="tx">但是，在你的语音唤醒系统中。</span><span class="ts">06:42</span></p>
+<p><span class="tx">或许你仅仅有一个小时的数据。</span><span class="ts">06:44</span></p>
+<figure class="shot"><img src="img/P096/kf075.jpg" alt="画面 06:44" loading="lazy"><figcaption>画面 06:44</figcaption></figure>
+<p><span class="tx">所以，这并不是我们说的用大量的数据来解出大量的参数的问题。</span><span class="ts">06:46</span></p>
+<figure class="shot"><img src="img/P096/kf076.jpg" alt="画面 06:48" loading="lazy"><figcaption>画面 06:48</figcaption></figure>
+<p><span class="tx">那么在这个例子中，你从人类说话中学习到的大量信息更像是。</span><span class="ts">06:49</span></p>
+<figure class="shot"><img src="img/P096/kf077.jpg" alt="画面 06:51" loading="lazy"><figcaption>画面 06:51</figcaption></figure>
+<p><span class="tx">人类语音中的组成信息等等。</span><span class="ts">06:54</span></p>
+<figure class="shot"><img src="img/P096/kf078.jpg" alt="画面 06:56" loading="lazy"><figcaption>画面 06:56</figcaption></figure>
+<p><span class="tx">而这在构建一个语音唤醒系统中是真正有用的。</span><span class="ts">06:57</span></p>
+<figure class="shot"><img src="img/P096/kf079.jpg" alt="画面 06:59" loading="lazy"><figcaption>画面 06:59</figcaption></figure>
+<p><span class="tx">尽管，你在这个任务中仅有一个相对小规模的数据集，或者说。</span><span class="ts">07:01</span></p>
+<figure class="shot"><img src="img/P096/kf080.jpg" alt="画面 07:03" loading="lazy"><figcaption>画面 07:03</figcaption></figure>
+<p><span class="tx">至少是一个相对唤醒词检测来说及其小量的数据集。</span><span class="ts">07:04</span></p>
+<figure class="shot"><img src="img/P096/kf081.jpg" alt="画面 07:06" loading="lazy"><figcaption>画面 07:06</figcaption></figure>
+<p><span class="tx">所以总结一下就是，在这两个例子中。</span><span class="ts">07:08</span></p>
+<p><span class="tx">你把一个有大量数据的问题模型。</span><span class="ts">07:10</span></p>
+<p><span class="tx">迁移到了一个相对之下仅有很少数据的问题模型中。</span><span class="ts">07:12</span></p>
+<figure class="shot"><img src="img/P096/kf082.jpg" alt="画面 07:14" loading="lazy"><figcaption>画面 07:14</figcaption></figure>
+<p><span class="tx">一个迁移学习不适用的例子是。</span><span class="ts">07:16</span></p>
+<figure class="shot"><img src="img/P096/kf083.jpg" alt="画面 07:18" loading="lazy"><figcaption>画面 07:18</figcaption></figure>
+<p><span class="tx">（上面讲到的）数据规模被颠倒过来的时候。</span><span class="ts">07:20</span></p>
+<figure class="shot"><img src="img/P096/kf084.jpg" alt="画面 07:22" loading="lazy"><figcaption>画面 07:22</figcaption></figure>
+<p><span class="tx">所以，如果你有一百个图像样本来做图像识别。</span><span class="ts">07:23</span></p>
+<figure class="shot"><img src="img/P096/kf085.jpg" alt="画面 07:25" loading="lazy"><figcaption>画面 07:25</figcaption></figure>
+<p><span class="tx">然后你有100个，或者甚至是1000个样本来做放射诊疗任务。</span><span class="ts">07:28</span></p>
+<figure class="shot"><img src="img/P096/kf086.jpg" alt="画面 07:30" loading="lazy"><figcaption>画面 07:30</figcaption></figure>
+<p><span class="tx">做这个事儿的时候，你可能首先想到的是把放射诊断任务做好。</span><span class="ts">07:35</span></p>
+<figure class="shot"><img src="img/P096/kf087.jpg" alt="画面 07:37" loading="lazy"><figcaption>画面 07:37</figcaption></figure>
+<p><span class="tx">假设你真地想要把这个诊断任务做好。</span><span class="ts">07:39</span></p>
+<figure class="shot"><img src="img/P096/kf088.jpg" alt="画面 07:41" loading="lazy"><figcaption>画面 07:41</figcaption></figure>
+<p><span class="tx">那么放射扫描图像比猫，狗等等的图片更加地有价值。</span><span class="ts">07:42</span></p>
+<figure class="shot"><img src="img/P096/kf089.jpg" alt="画面 07:44" loading="lazy"><figcaption>画面 07:44</figcaption></figure>
+<p><span class="tx">所以在这个地方的样本，就比在这个地方的样本更有价值。</span><span class="ts">07:48</span></p>
+<figure class="shot"><img src="img/P096/kf090.jpg" alt="画面 07:50" loading="lazy"><figcaption>画面 07:50</figcaption></figure>
+<p><span class="tx">至少，在构建一个放射诊断系统时是这样的。</span><span class="ts">07:53</span></p>
+<figure class="shot"><img src="img/P096/kf091.jpg" alt="画面 07:55" loading="lazy"><figcaption>画面 07:55</figcaption></figure>
+<p><span class="tx">那么，如果你已经在放射诊断上有更多的数据时·。</span><span class="ts">07:56</span></p>
+<figure class="shot"><img src="img/P096/kf092.jpg" alt="画面 07:58" loading="lazy"><figcaption>画面 07:58</figcaption></figure>
+<p><span class="tx">那么100张随机的。</span><span class="ts">07:59</span></p>
+<figure class="shot"><img src="img/P096/kf093.jpg" alt="画面 08:01" loading="lazy"><figcaption>画面 08:01</figcaption></figure>
+<p><span class="tx">猫，狗或者汽车等等的图片并没有什么用。</span><span class="ts">08:02</span></p>
+<figure class="shot"><img src="img/P096/kf094.jpg" alt="画面 08:04" loading="lazy"><figcaption>画面 08:04</figcaption></figure>
+<p><span class="tx">因为在猫和狗的图像识别任务中一张图片的价值。</span><span class="ts">08:07</span></p>
+<figure class="shot"><img src="img/P096/kf095.jpg" alt="画面 08:09" loading="lazy"><figcaption>画面 08:09</figcaption></figure>
+<p><span class="tx">就是比用于构建一个良好的放射诊断系统时。</span><span class="ts">08:13</span></p>
+<figure class="shot"><img src="img/P096/kf096.jpg" alt="画面 08:15" loading="lazy"><figcaption>画面 08:15</figcaption></figure>
+<p><span class="tx">用到的 X 光照片更加地低。</span><span class="ts">08:16</span></p>
+<figure class="shot"><img src="img/P096/kf097.jpg" alt="画面 08:18" loading="lazy"><figcaption>画面 08:18</figcaption></figure>
+<p><span class="tx">小结一下，这就是一个迁移学习的反例。</span><span class="ts">08:20</span></p>
+<figure class="shot"><img src="img/P096/kf098.jpg" alt="画面 08:22" loading="lazy"><figcaption>画面 08:22</figcaption></figure>
+<p><span class="tx">这样子做不会对模型造成损失，但是我也不能看出这样做有什么实际的意义。</span><span class="ts">08:23</span></p>
+<figure class="shot"><img src="img/P096/kf099.jpg" alt="画面 08:25" loading="lazy"><figcaption>画面 08:25</figcaption></figure>
+<p><span class="tx">相似地，如果你使用10小时的语音数据来构建一个语音识别系统。</span><span class="ts">08:28</span></p>
+<figure class="shot"><img src="img/P096/kf100.jpg" alt="画面 08:30" loading="lazy"><figcaption>画面 08:30</figcaption></figure>
+<p><span class="tx">但是实际上你有10小时甚至更多的。</span><span class="ts">08:31</span></p>
+<figure class="shot"><img src="img/P096/kf101.jpg" alt="画面 08:33" loading="lazy"><figcaption>画面 08:33</figcaption></figure>
+<p><span class="tx">假设50个小时的数据来构建一个语音唤醒系统。</span><span class="ts">08:35</span></p>
+<figure class="shot"><img src="img/P096/kf102.jpg" alt="画面 08:37" loading="lazy"><figcaption>画面 08:37</figcaption></figure>
+<p><span class="tx">这或许不会造成损失。</span><span class="ts">08:39</span></p>
+<p><span class="tx">或许你将这10个小时的数据添加到迁移学习中不会造成什么损失。</span><span class="ts">08:41</span></p>
+<figure class="shot"><img src="img/P096/kf103.jpg" alt="画面 08:43" loading="lazy"><figcaption>画面 08:43</figcaption></figure>
+<p><span class="tx">但是你也并不要期望这会给你什么有意义的增益。</span><span class="ts">08:44</span></p>
+<figure class="shot"><img src="img/P096/kf104.jpg" alt="画面 08:46" loading="lazy"><figcaption>画面 08:46</figcaption></figure>
+<p><span class="tx">总结一下，什么时候迁移学习是适用的呢？</span><span class="ts">08:48</span></p>
+<figure class="shot"><img src="img/P096/kf105.jpg" alt="画面 08:51" loading="lazy"><figcaption>画面 08:51</figcaption></figure>
+<p><span class="tx">如果你尝试。</span><span class="ts">08:52</span></p>
+<p><span class="tx">从某个任务 A 中学习到的信息迁移到某个任务 B 中。</span><span class="ts">08:54</span></p>
+<figure class="shot"><img src="img/P096/kf106.jpg" alt="画面 08:56" loading="lazy"><figcaption>画面 08:56</figcaption></figure>
+<p><span class="tx">那么当任务 A 和任务 B 在有相同的输入 X 时，迁移学习才能适用。</span><span class="ts">09:01</span></p>
+<figure class="shot"><img src="img/P096/kf107.jpg" alt="画面 09:03" loading="lazy"><figcaption>画面 09:03</figcaption></figure>
+<p><span class="tx">在第一个例子中。</span><span class="ts">09:08</span></p>
+<figure class="shot"><img src="img/P096/kf108.jpg" alt="画面 09:10" loading="lazy"><figcaption>画面 09:10</figcaption></figure>
+<p><span class="tx">A 和 B 都以图片作为输入。</span><span class="ts">09:11</span></p>
+<p><span class="tx">在第二个例子中。</span><span class="ts">09:13</span></p>
+<p><span class="tx">它们都以语音片段作为输入。</span><span class="ts">09:14</span></p>
+<p><span class="tx">必须在任务 A 比任务 B 有更多的数据时，迁移学习才适用。</span><span class="ts">09:18</span></p>
+<figure class="shot"><img src="img/P096/kf109.jpg" alt="画面 09:20" loading="lazy"><figcaption>画面 09:20</figcaption></figure>
+<p><span class="tx">所有条件都是在想要把任务 B 做好的前提下。</span><span class="ts">09:23</span></p>
+<figure class="shot"><img src="img/P096/kf110.jpg" alt="画面 09:25" loading="lazy"><figcaption>画面 09:25</figcaption></figure>
+<p><span class="tx">因为在任务 B 中的数据比在任务 A 中更加地有价值。</span><span class="ts">09:28</span></p>
+<figure class="shot"><img src="img/P096/kf111.jpg" alt="画面 09:30" loading="lazy"><figcaption>画面 09:30</figcaption></figure>
+<p><span class="tx">通常你需要为任务 A 准备更多的数据，因为。</span><span class="ts">09:32</span></p>
+<figure class="shot"><img src="img/P096/kf112.jpg" alt="画面 09:34" loading="lazy"><figcaption>画面 09:34</figcaption></figure>
+<p><span class="tx">在任务 A 中的样本比任务 B 中的样本价值更低。</span><span class="ts">09:37</span></p>
+<figure class="shot"><img src="img/P096/kf113.jpg" alt="画面 09:39" loading="lazy"><figcaption>画面 09:39</figcaption></figure>
+<p><span class="tx">最后，迁移学习更加适用的场景。</span><span class="ts">09:44</span></p>
+<figure class="shot"><img src="img/P096/kf114.jpg" alt="画面 09:46" loading="lazy"><figcaption>画面 09:46</figcaption></figure>
+<p><span class="tx">是当你认为，任务 A 中的低层次特征会帮助任务 B 达成目标。</span><span class="ts">09:48</span></p>
+<figure class="shot"><img src="img/P096/kf115.jpg" alt="画面 09:50" loading="lazy"><figcaption>画面 09:50</figcaption></figure>
+<p><span class="tx">在上面我们提到的例子中。</span><span class="ts">09:53</span></p>
+<p><span class="tx">或许图像识别任务教给了你足够的信息。</span><span class="ts">09:55</span></p>
+<p><span class="tx">用迁移学习来进行一个放射诊断。</span><span class="ts">09:57</span></p>
+<figure class="shot"><img src="img/P096/kf116.jpg" alt="画面 09:59" loading="lazy"><figcaption>画面 09:59</figcaption></figure>
+<p><span class="tx">或许语音识别的例子教给你了。</span><span class="ts">10:00</span></p>
+<figure class="shot"><img src="img/P096/kf117.jpg" alt="画面 10:02" loading="lazy"><figcaption>画面 10:02</figcaption></figure>
+<p><span class="tx">如何把语音识别系统迁移到语音唤醒系统中。</span><span class="ts">10:03</span></p>
+<figure class="shot"><img src="img/P096/kf118.jpg" alt="画面 10:05" loading="lazy"><figcaption>画面 10:05</figcaption></figure>
+<p><span class="tx">继续总结，迁移学习必须是。</span><span class="ts">10:06</span></p>
+<p><span class="tx">你尝试把任务 B 中的任务做好时才会有效。</span><span class="ts">10:09</span></p>
+<p><span class="tx">即通常情况下，你要把这个拥有更少数据的任务做好时。</span><span class="ts">10:12</span></p>
+<p><span class="tx">例如，在放射诊断中。</span><span class="ts">10:15</span></p>
+<p><span class="tx">获取大量的 X 光扫描。</span><span class="ts">10:17</span></p>
+<p><span class="tx">来进行一个良好的放射诊断系统是很难的。</span><span class="ts">10:19</span></p>
+<p><span class="tx">在这个例子中，你或许发现一个相关但又不同的任务。</span><span class="ts">10:22</span></p>
+<p><span class="tx">例如图像识别。</span><span class="ts">10:26</span></p>
+<p><span class="tx">如此以来你就能够通过迁移学习来尝试把任务 B 即放射诊断任务做得很好。</span><span class="ts">10:31</span></p>
+<p><span class="tx">尽管你并没有那么足够多的数据。</span><span class="ts">10:35</span></p>
+<p><span class="tx">那，什么时候迁移学习会是适用的呢？</span><span class="ts">10:39</span></p>
+<p><span class="tx">迁移学习确确实实会提高你所进行的任务的表现。</span><span class="ts">10:41</span></p>
+<p><span class="tx">但是我也有遇到过，迁移学习在应用于。</span><span class="ts">10:44</span></p>
+<p><span class="tx">任务 A 实际上拥有比任务 B 更少的数据的时候，在这样的情况下。</span><span class="ts">10:48</span></p>
+<p><span class="tx">你并不能得到很大的增益。</span><span class="ts">10:53</span></p>
+<p><span class="tx">那么，这就是迁移学习。</span><span class="ts">10:56</span></p>
+<p><span class="tx">一种你把从一个任务中学到的信息迁移到另外一个不同的任务中的方式。</span><span class="ts">10:58</span></p>
+<p><span class="tx">还有另外一种关于。</span><span class="ts">11:01</span></p>
+<p><span class="tx">从多个任务中学习的版本叫做多任务学习。</span><span class="ts">11:03</span></p>
+<p><span class="tx">这是一种当你尝试同时从多个任务中学习的方式。</span><span class="ts">11:06</span></p>
+<p><span class="tx">而不是序列化的先从一个任务学习。</span><span class="ts">11:08</span></p>
+<p><span class="tx">然后迁移到另外一个任务的学习。</span><span class="ts">11:11</span></p>
+<p><span class="tx">下个视频中。</span><span class="ts">11:15</span></p>
+<p><span class="tx">我们将会讨论一下多任务学习。</span><span class="ts">11:16</span></p>
+</main>
+<nav class="pager"><a href="P095.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P097.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 189 个带时间戳的段落、118 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P095.html" title="上一讲">↑</a><a href="P097.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 68 讲 3.1 参数调整过程 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 改善深层神经网络</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 68 讲 3.1 参数调整过程</h1>
+<p class="lead"><span>课程二 改善深层神经网络</span><span>第三周</span><span>7:10</span><span>分 P 68</span><span>121 段</span><span>78 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P067.html">← 上一讲</a><span class="mid">第 68 / 184 讲</span><a class="next" href="P069.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">大家好，欢迎回来。</span><span class="ts">00:00</span></p>
+<p><span class="tx">到目前为止同学们应该已经了解了。</span><span class="ts">00:02</span></p>
+<p><span class="tx">调整神经网络的过程包含了对很多不同超参数的设置。</span><span class="ts">00:05</span></p>
+<p><span class="tx">然而你该怎样为这些参数找到比较合适的设定值呢。</span><span class="ts">00:08</span></p>
+<p><span class="tx">在这个视频中我会与你们分享一些指导原则。</span><span class="ts">00:12</span></p>
+<p><span class="tx">以及系统化进行超参数调优的技巧。</span><span class="ts">00:14</span></p>
+<p><span class="tx">它们将帮助你更有效地。</span><span class="ts">00:19</span></p>
+<p><span class="tx">获得合适的超参数。</span><span class="ts">00:21</span></p>
+<p><span class="tx">有一种痛苦是在深度神经网络训练中。</span><span class="ts">00:24</span></p>
+<p><span class="tx">处理大量的超参数。</span><span class="ts">00:26</span></p>
+<figure class="shot"><img src="img/P068/kf001.jpg" alt="画面 00:28" loading="lazy"><figcaption>画面 00:28</figcaption></figure>
+<p><span class="tx">包括学习速率α如果使用动量算法的话还包括动量超参数。</span><span class="ts">00:30</span></p>
+<figure class="shot"><img src="img/P068/kf002.jpg" alt="画面 00:32" loading="lazy"><figcaption>画面 00:32</figcaption></figure>
+<p><span class="tx">还有 Adam 优化算法里的超参数β1。</span><span class="ts">00:36</span></p>
+<figure class="shot"><img src="img/P068/kf003.jpg" alt="画面 00:38" loading="lazy"><figcaption>画面 00:38</figcaption></figure>
+<figure class="shot"><img src="img/P068/kf004.jpg" alt="画面 00:44" loading="lazy"><figcaption>画面 00:44</figcaption></figure>
+<p><span class="tx">也许还包括网络层数。</span><span class="ts">00:45</span></p>
+<p><span class="tx">以及每层网络中隐藏单元的数量。</span><span class="ts">00:48</span></p>
+<figure class="shot"><img src="img/P068/kf005.jpg" alt="画面 00:50" loading="lazy"><figcaption>画面 00:50</figcaption></figure>
+<p><span class="tx">也许你还想使用学习率衰减。</span><span class="ts">00:51</span></p>
+<figure class="shot"><img src="img/P068/kf006.jpg" alt="画面 00:53" loading="lazy"><figcaption>画面 00:53</figcaption></figure>
+<p><span class="tx">这样你就不只是用一个单一的学习速率α。</span><span class="ts">00:56</span></p>
+<figure class="shot"><img src="img/P068/kf007.jpg" alt="画面 00:58" loading="lazy"><figcaption>画面 00:58</figcaption></figure>
+<p><span class="tx">当然接下来。</span><span class="ts">01:00</span></p>
+<p><span class="tx">你需要选择 Mini-Batch 的大小。</span><span class="ts">01:02</span></p>
+<figure class="shot"><img src="img/P068/kf008.jpg" alt="画面 01:02" loading="lazy"><figcaption>画面 01:02</figcaption></figure>
+<p><span class="tx">根据我的实践经验一部分超参数比其他的更加重要。</span><span class="ts">01:07</span></p>
+<figure class="shot"><img src="img/P068/kf009.jpg" alt="画面 01:09" loading="lazy"><figcaption>画面 01:09</figcaption></figure>
+<p><span class="tx">我认为对于大多数学习算法应用。</span><span class="ts">01:10</span></p>
+<figure class="shot"><img src="img/P068/kf010.jpg" alt="画面 01:12" loading="lazy"><figcaption>画面 01:12</figcaption></figure>
+<p><span class="tx">学习速率α是需要调优的超参数中最重要的一个。</span><span class="ts">01:13</span></p>
+<figure class="shot"><img src="img/P068/kf011.jpg" alt="画面 01:15" loading="lazy"><figcaption>画面 01:15</figcaption></figure>
+<p><span class="tx">除了α我接下来会调整的一些超参数。</span><span class="ts">01:16</span></p>
+<figure class="shot"><img src="img/P068/kf012.jpg" alt="画面 01:18" loading="lazy"><figcaption>画面 01:18</figcaption></figure>
+<p><span class="tx">也许是动量项。</span><span class="ts">01:22</span></p>
+<figure class="shot"><img src="img/P068/kf013.jpg" alt="画面 01:24" loading="lazy"><figcaption>画面 01:24</figcaption></figure>
+<p><span class="tx">0.9是一个不错的默认值。</span><span class="ts">01:26</span></p>
+<p><span class="tx">我还会调整 Mini-Batch 的大小。</span><span class="ts">01:28</span></p>
+<p><span class="tx">来保证最优化算法的运行效率。</span><span class="ts">01:31</span></p>
+<figure class="shot"><img src="img/P068/kf014.jpg" alt="画面 01:33" loading="lazy"><figcaption>画面 01:33</figcaption></figure>
+<p><span class="tx">我还经常调试隐藏单元数量。</span><span class="ts">01:35</span></p>
+<p><span class="tx">就是那些我用橙色圈起来的参数。</span><span class="ts">01:37</span></p>
+<figure class="shot"><img src="img/P068/kf015.jpg" alt="画面 01:37" loading="lazy"><figcaption>画面 01:37</figcaption></figure>
+<p><span class="tx">这三个是我认为重要性仅次于。</span><span class="ts">01:40</span></p>
+<figure class="shot"><img src="img/P068/kf016.jpg" alt="画面 01:42" loading="lazy"><figcaption>画面 01:42</figcaption></figure>
+<p><span class="tx">学习速率α的超参数在调整好这些超参数后。</span><span class="ts">01:44</span></p>
+<figure class="shot"><img src="img/P068/kf017.jpg" alt="画面 01:46" loading="lazy"><figcaption>画面 01:46</figcaption></figure>
+<p><span class="tx">接下来是重要性排在第三的超参数。</span><span class="ts">01:47</span></p>
+<figure class="shot"><img src="img/P068/kf018.jpg" alt="画面 01:49" loading="lazy"><figcaption>画面 01:49</figcaption></figure>
+<p><span class="tx">网络层数有时候对结果起到重要作用。</span><span class="ts">01:50</span></p>
+<p><span class="tx">学习率衰减有时也一样。</span><span class="ts">01:52</span></p>
+<figure class="shot"><img src="img/P068/kf019.jpg" alt="画面 01:54" loading="lazy"><figcaption>画面 01:54</figcaption></figure>
+<p><span class="tx">当使用 Adam 优化算法时我几乎不调节β1。</span><span class="ts">01:55</span></p>
+<figure class="shot"><img src="img/P068/kf020.jpg" alt="画面 01:57" loading="lazy"><figcaption>画面 01:57</figcaption></figure>
+<figure class="shot"><img src="img/P068/kf021.jpg" alt="画面 02:01" loading="lazy"><figcaption>画面 02:01</figcaption></figure>
+<p><span class="tx">如果你有兴趣也可以对这些参数进行调整。</span><span class="ts">02:02</span></p>
+<figure class="shot"><img src="img/P068/kf022.jpg" alt="画面 02:04" loading="lazy"><figcaption>画面 02:04</figcaption></figure>
+<p><span class="tx">希望这让你对超参数的重要性排序有一个大概的了解。</span><span class="ts">02:09</span></p>
+<figure class="shot"><img src="img/P068/kf023.jpg" alt="画面 02:11" loading="lazy"><figcaption>画面 02:11</figcaption></figure>
+<p><span class="tx">知道哪些参数可能会比其他的重要。</span><span class="ts">02:13</span></p>
+<figure class="shot"><img src="img/P068/kf024.jpg" alt="画面 02:15" loading="lazy"><figcaption>画面 02:15</figcaption></figure>
+<p><span class="tx">毋庸置疑α是最重要的。</span><span class="ts">02:17</span></p>
+<p><span class="tx">其次也许是那些我用橙色圈起来的超参数。</span><span class="ts">02:19</span></p>
+<figure class="shot"><img src="img/P068/kf025.jpg" alt="画面 02:21" loading="lazy"><figcaption>画面 02:21</figcaption></figure>
+<p><span class="tx">但这并不是一个死板的规定。</span><span class="ts">02:26</span></p>
+<p><span class="tx">我想其他深度学习从业者也许。</span><span class="ts">02:28</span></p>
+<figure class="shot"><img src="img/P068/kf026.jpg" alt="画面 02:28" loading="lazy"><figcaption>画面 02:28</figcaption></figure>
+<p><span class="tx">不同意我的观点或者有自己的不同见解。</span><span class="ts">02:31</span></p>
+<figure class="shot"><img src="img/P068/kf027.jpg" alt="画面 02:33" loading="lazy"><figcaption>画面 02:33</figcaption></figure>
+<p><span class="tx">冬一些超参数我们继续说下去如果你要调整。</span><span class="ts">02:34</span></p>
+<figure class="shot"><img src="img/P068/kf028.jpg" alt="画面 02:36" loading="lazy"><figcaption>画面 02:36</figcaption></figure>
+<p><span class="tx">该怎样选择这些值的组合呢。</span><span class="ts">02:38</span></p>
+<figure class="shot"><img src="img/P068/kf029.jpg" alt="画面 02:40" loading="lazy"><figcaption>画面 02:40</figcaption></figure>
+<p><span class="tx">在早期的机器学习算法中。</span><span class="ts">02:41</span></p>
+<p><span class="tx">如果你有两个超参数。</span><span class="ts">02:43</span></p>
+<figure class="shot"><img src="img/P068/kf030.jpg" alt="画面 02:43" loading="lazy"><figcaption>画面 02:43</figcaption></figure>
+<p><span class="tx">假设是超参数1和超参数2。</span><span class="ts">02:45</span></p>
+<p><span class="tx">人们经常会像这样在一个网格中对点进行取样。</span><span class="ts">02:48</span></p>
+<figure class="shot"><img src="img/P068/kf031.jpg" alt="画面 02:50" loading="lazy"><figcaption>画面 02:50</figcaption></figure>
+<p><span class="tx">然后系统化地尝试这些点所代表的值。</span><span class="ts">02:54</span></p>
+<figure class="shot"><img src="img/P068/kf032.jpg" alt="画面 02:56" loading="lazy"><figcaption>画面 02:56</figcaption></figure>
+<p><span class="tx">在这里我放的是一个5*5的网格。</span><span class="ts">03:00</span></p>
+<p><span class="tx">实际上可能比这个大或者比这个小。</span><span class="ts">03:01</span></p>
+<figure class="shot"><img src="img/P068/kf033.jpg" alt="画面 03:03" loading="lazy"><figcaption>画面 03:03</figcaption></figure>
+<p><span class="tx">在这个例子中当你尝试过所有25个点后选择最优的超参数。</span><span class="ts">03:07</span></p>
+<figure class="shot"><img src="img/P068/kf034.jpg" alt="画面 03:09" loading="lazy"><figcaption>画面 03:09</figcaption></figure>
+<p><span class="tx">当超参数的数量相对较少时这样的取参方法较为实用。</span><span class="ts">03:13</span></p>
+<figure class="shot"><img src="img/P068/kf035.jpg" alt="画面 03:15" loading="lazy"><figcaption>画面 03:15</figcaption></figure>
+<p><span class="tx">但是在深度学习中。</span><span class="ts">03:18</span></p>
+<p><span class="tx">我推荐你采取另一种方法。</span><span class="ts">03:20</span></p>
+<figure class="shot"><img src="img/P068/kf036.jpg" alt="画面 03:20" loading="lazy"><figcaption>画面 03:20</figcaption></figure>
+<p><span class="tx">在网格中进行随机取样。</span><span class="ts">03:22</span></p>
+<p><span class="tx">一些点同样的我们选择25个点像这样随机选择。</span><span class="ts">03:24</span></p>
+<figure class="shot"><img src="img/P068/kf037.jpg" alt="画面 03:26" loading="lazy"><figcaption>画面 03:26</figcaption></figure>
+<p><span class="tx">然后在这些随机选取的点中尝试所有的超参数。</span><span class="ts">03:28</span></p>
+<figure class="shot"><img src="img/P068/kf038.jpg" alt="画面 03:30" loading="lazy"><figcaption>画面 03:30</figcaption></figure>
+<p><span class="tx">这样做的原因是。</span><span class="ts">03:35</span></p>
+<figure class="shot"><img src="img/P068/kf039.jpg" alt="画面 03:37" loading="lazy"><figcaption>画面 03:37</figcaption></figure>
+<p><span class="tx">事先你很难知道在你的问题中哪个超参数是最重要的。</span><span class="ts">03:39</span></p>
+<figure class="shot"><img src="img/P068/kf040.jpg" alt="画面 03:41" loading="lazy"><figcaption>画面 03:41</figcaption></figure>
+<p><span class="tx">正如你在上一页幻灯片中看到的。</span><span class="ts">03:44</span></p>
+<p><span class="tx">有一些超参数实际上比其它的要重要很多。</span><span class="ts">03:45</span></p>
+<figure class="shot"><img src="img/P068/kf041.jpg" alt="画面 03:47" loading="lazy"><figcaption>画面 03:47</figcaption></figure>
+<p><span class="tx">举个例子。</span><span class="ts">03:48</span></p>
+<p><span class="tx">假设超参数1是学习速率α。</span><span class="ts">03:50</span></p>
+<figure class="shot"><img src="img/P068/kf042.jpg" alt="画面 03:50" loading="lazy"><figcaption>画面 03:50</figcaption></figure>
+<p><span class="tx">举一个极端一点的例子。</span><span class="ts">03:54</span></p>
+<p><span class="tx">假设超参数2。</span><span class="ts">03:56</span></p>
+<p><span class="tx">是 Adam 优化算法分母中的 E。</span><span class="ts">03:59</span></p>
+<p><span class="tx">按照我们之前说的α的选择很关键而ε的选择却影响不大。</span><span class="ts">04:03</span></p>
+<figure class="shot"><img src="img/P068/kf043.jpg" alt="画面 04:05" loading="lazy"><figcaption>画面 04:05</figcaption></figure>
+<p><span class="tx">那么如果你在网格中取样当你尝试过。</span><span class="ts">04:08</span></p>
+<figure class="shot"><img src="img/P068/kf044.jpg" alt="画面 04:10" loading="lazy"><figcaption>画面 04:10</figcaption></figure>
+<p><span class="tx">5个α的值之后。</span><span class="ts">04:13</span></p>
+<figure class="shot"><img src="img/P068/kf045.jpg" alt="画面 04:15" loading="lazy"><figcaption>画面 04:15</figcaption></figure>
+<p><span class="tx">可能会发现即使ε的值有所不同。</span><span class="ts">04:17</span></p>
+<p><span class="tx">得到的结果却基本上相同。</span><span class="ts">04:19</span></p>
+<figure class="shot"><img src="img/P068/kf046.jpg" alt="画面 04:21" loading="lazy"><figcaption>画面 04:21</figcaption></figure>
+<p><span class="tx">所以你相当于训练了25个模型。</span><span class="ts">04:22</span></p>
+<p><span class="tx">但是只尝试了5个有用的α的值。</span><span class="ts">04:25</span></p>
+<figure class="shot"><img src="img/P068/kf047.jpg" alt="画面 04:27" loading="lazy"><figcaption>画面 04:27</figcaption></figure>
+<p><span class="tx">而其实α才是最重要的。</span><span class="ts">04:28</span></p>
+<p><span class="tx">相对而言如果你在网格中随机取样。</span><span class="ts">04:30</span></p>
+<figure class="shot"><img src="img/P068/kf048.jpg" alt="画面 04:32" loading="lazy"><figcaption>画面 04:32</figcaption></figure>
+<p><span class="tx">那么你将获得25个不同的。</span><span class="ts">04:34</span></p>
+<figure class="shot"><img src="img/P068/kf049.jpg" alt="画面 04:36" loading="lazy"><figcaption>画面 04:36</figcaption></figure>
+<p><span class="tx">学习速率α因此你找到理想值。</span><span class="ts">04:38</span></p>
+<figure class="shot"><img src="img/P068/kf050.jpg" alt="画面 04:40" loading="lazy"><figcaption>画面 04:40</figcaption></figure>
+<p><span class="tx">的概率也就变得更大。</span><span class="ts">04:41</span></p>
+<p><span class="tx">我刚才举的例子。</span><span class="ts">04:44</span></p>
+<p><span class="tx">只用到两个超参数。</span><span class="ts">04:45</span></p>
+<p><span class="tx">实际上你可能会面对更多的超参数。</span><span class="ts">04:48</span></p>
+<figure class="shot"><img src="img/P068/kf051.jpg" alt="画面 04:50" loading="lazy"><figcaption>画面 04:50</figcaption></figure>
+<p><span class="tx">比如说你有。</span><span class="ts">04:51</span></p>
+<p><span class="tx">3个超参数那么你将不是在平面正方形中寻找。</span><span class="ts">04:52</span></p>
+<figure class="shot"><img src="img/P068/kf052.jpg" alt="画面 04:54" loading="lazy"><figcaption>画面 04:54</figcaption></figure>
+<p><span class="tx">而是在三维立方体中寻找超参数3即为第三个维度。</span><span class="ts">04:56</span></p>
+<figure class="shot"><img src="img/P068/kf053.jpg" alt="画面 04:58" loading="lazy"><figcaption>画面 04:58</figcaption></figure>
+<p><span class="tx">通过在。</span><span class="ts">05:01</span></p>
+<p><span class="tx">这个三维立方体中抽样。</span><span class="ts">05:03</span></p>
+<figure class="shot"><img src="img/P068/kf054.jpg" alt="画面 05:03" loading="lazy"><figcaption>画面 05:03</figcaption></figure>
+<p><span class="tx">你需要尝试更多这三个超参数的组合值。</span><span class="ts">05:06</span></p>
+<figure class="shot"><img src="img/P068/kf055.jpg" alt="画面 05:08" loading="lazy"><figcaption>画面 05:08</figcaption></figure>
+<p><span class="tx">而在实践中你要寻找的。</span><span class="ts">05:09</span></p>
+<figure class="shot"><img src="img/P068/kf056.jpg" alt="画面 05:11" loading="lazy"><figcaption>画面 05:11</figcaption></figure>
+<p><span class="tx">可能不仅仅是三个超参数。</span><span class="ts">05:12</span></p>
+<figure class="shot"><img src="img/P068/kf057.jpg" alt="画面 05:14" loading="lazy"><figcaption>画面 05:14</figcaption></figure>
+<p><span class="tx">有时真正的困难在于你需要事先知道哪一个超参数。</span><span class="ts">05:15</span></p>
+<figure class="shot"><img src="img/P068/kf058.jpg" alt="画面 05:17" loading="lazy"><figcaption>画面 05:17</figcaption></figure>
+<p><span class="tx">对于你的模型更重要这种情况下使用随机取样。</span><span class="ts">05:18</span></p>
+<figure class="shot"><img src="img/P068/kf059.jpg" alt="画面 05:20" loading="lazy"><figcaption>画面 05:20</figcaption></figure>
+<p><span class="tx">而不是在网格中规则抽样将帮助你更充分地。</span><span class="ts">05:23</span></p>
+<figure class="shot"><img src="img/P068/kf060.jpg" alt="画面 05:25" loading="lazy"><figcaption>画面 05:25</figcaption></figure>
+<p><span class="tx">为最重要的超参数尝试尽可能多的值的组合。</span><span class="ts">05:26</span></p>
+<figure class="shot"><img src="img/P068/kf061.jpg" alt="画面 05:28" loading="lazy"><figcaption>画面 05:28</figcaption></figure>
+<p><span class="tx">无论最重要的超参数是哪个。</span><span class="ts">05:29</span></p>
+<figure class="shot"><img src="img/P068/kf062.jpg" alt="画面 05:31" loading="lazy"><figcaption>画面 05:31</figcaption></figure>
+<p><span class="tx">另一个常见的做法是使用区域定位的抽样方案。</span><span class="ts">05:34</span></p>
+<figure class="shot"><img src="img/P068/kf063.jpg" alt="画面 05:36" loading="lazy"><figcaption>画面 05:36</figcaption></figure>
+<p><span class="tx">比如在这个二维的例子中你抽取了这些点。</span><span class="ts">05:38</span></p>
+<figure class="shot"><img src="img/P068/kf064.jpg" alt="画面 05:40" loading="lazy"><figcaption>画面 05:40</figcaption></figure>
+<p><span class="tx">也许你发现这个点能产生最好的结果。</span><span class="ts">05:43</span></p>
+<figure class="shot"><img src="img/P068/kf065.jpg" alt="画面 05:45" loading="lazy"><figcaption>画面 05:45</figcaption></figure>
+<p><span class="tx">并且旁边的一些点的结果也不错。</span><span class="ts">05:46</span></p>
+<figure class="shot"><img src="img/P068/kf066.jpg" alt="画面 05:48" loading="lazy"><figcaption>画面 05:48</figcaption></figure>
+<p><span class="tx">那么在这个方案中你需要做的是对。</span><span class="ts">05:50</span></p>
+<figure class="shot"><img src="img/P068/kf067.jpg" alt="画面 05:52" loading="lazy"><figcaption>画面 05:52</figcaption></figure>
+<p><span class="tx">这些点所在的区域进行限定然后在这个区域内进行密度更高的抽样。</span><span class="ts">05:54</span></p>
+<figure class="shot"><img src="img/P068/kf068.jpg" alt="画面 05:56" loading="lazy"><figcaption>画面 05:56</figcaption></figure>
+<p><span class="tx">或者依然选择随机抽样。</span><span class="ts">06:01</span></p>
+<p><span class="tx">但是需要把更多资源集中在这个蓝色方块中搜索。</span><span class="ts">06:03</span></p>
+<figure class="shot"><img src="img/P068/kf069.jpg" alt="画面 06:05" loading="lazy"><figcaption>画面 06:05</figcaption></figure>
+<p><span class="tx">前提是你大体能确定这个区域内取的值能产生最优结果。</span><span class="ts">06:07</span></p>
+<figure class="shot"><img src="img/P068/kf070.jpg" alt="画面 06:09" loading="lazy"><figcaption>画面 06:09</figcaption></figure>
+<p><span class="tx">即最理想的超参数来自于这个区域。</span><span class="ts">06:12</span></p>
+<p><span class="tx">在对整个框定范围进行粗略的抽样后。</span><span class="ts">06:14</span></p>
+<figure class="shot"><img src="img/P068/kf071.jpg" alt="画面 06:16" loading="lazy"><figcaption>画面 06:16</figcaption></figure>
+<p><span class="tx">结果会引导你集中在一个更小的区域内。</span><span class="ts">06:19</span></p>
+<figure class="shot"><img src="img/P068/kf072.jpg" alt="画面 06:21" loading="lazy"><figcaption>画面 06:21</figcaption></figure>
+<p><span class="tx">然后你可以在更小的方块内进行更密集的抽样。</span><span class="ts">06:23</span></p>
+<figure class="shot"><img src="img/P068/kf073.jpg" alt="画面 06:25" loading="lazy"><figcaption>画面 06:25</figcaption></figure>
+<p><span class="tx">所以这种区域型的搜素也是一种常用方法。</span><span class="ts">06:27</span></p>
+<figure class="shot"><img src="img/P068/kf074.jpg" alt="画面 06:29" loading="lazy"><figcaption>画面 06:29</figcaption></figure>
+<p><span class="tx">通过尝试这些超参数的不同值接下来你可以。</span><span class="ts">06:30</span></p>
+<figure class="shot"><img src="img/P068/kf075.jpg" alt="画面 06:32" loading="lazy"><figcaption>画面 06:32</figcaption></figure>
+<p><span class="tx">选择最理想的参数。</span><span class="ts">06:34</span></p>
+<figure class="shot"><img src="img/P068/kf076.jpg" alt="画面 06:36" loading="lazy"><figcaption>画面 06:36</figcaption></figure>
+<p><span class="tx">使训练集或者开发集有最理想的结果。</span><span class="ts">06:38</span></p>
+<figure class="shot"><img src="img/P068/kf077.jpg" alt="画面 06:40" loading="lazy"><figcaption>画面 06:40</figcaption></figure>
+<p><span class="tx">或者在超参数搜寻的过程中实现你希望获得的其它优化结果。</span><span class="ts">06:42</span></p>
+<figure class="shot"><img src="img/P068/kf078.jpg" alt="画面 06:44" loading="lazy"><figcaption>画面 06:44</figcaption></figure>
+<p><span class="tx">希望以上内容能帮助你找到。</span><span class="ts">06:47</span></p>
+<p><span class="tx">系统化组织超参数搜索过程的方法。</span><span class="ts">06:49</span></p>
+<p><span class="tx">本期我们学习的两个主要内容是。</span><span class="ts">06:52</span></p>
+<p><span class="tx">使用随机取样充分搜素。</span><span class="ts">06:54</span></p>
+<p><span class="tx">以及随机实现一个粗到精的搜索过程。</span><span class="ts">06:56</span></p>
+<p><span class="tx">但是除此以外还有很多超参数探寻的方法。</span><span class="ts">07:02</span></p>
+<p><span class="tx">让我们在下一个视频中继续讨论。</span><span class="ts">07:05</span></p>
+<p><span class="tx">如何正确选择超参数取样的范围。</span><span class="ts">07:08</span></p>
+</main>
+<nav class="pager"><a href="P067.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P069.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 121 个带时间戳的段落、78 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P067.html" title="上一讲">↑</a><a href="P069.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

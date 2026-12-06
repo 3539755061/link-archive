@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 67 讲 2.10 局部最优解问题 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 改善深层神经网络</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 67 讲 2.10 局部最优解问题</h1>
+<p class="lead"><span>课程二 改善深层神经网络</span><span>第二周</span><span>5:23</span><span>分 P 67</span><span>93 段</span><span>50 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P066.html">← 上一讲</a><span class="mid">第 67 / 184 讲</span><a class="next" href="P068.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">在深度学习的早期阶段。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P067/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">人们常常担心优化算法。</span><span class="ts">00:02</span></p>
+<p><span class="tx">会陷入糟糕的局部最优（LocalOptima）之中。</span><span class="ts">00:05</span></p>
+<p><span class="tx">但随着深度学习理论的发展。</span><span class="ts">00:08</span></p>
+<p><span class="tx">我们对局部最优的理解也在改变。</span><span class="ts">00:10</span></p>
+<p><span class="tx">我来向大家介绍一下现在我们是如何看待局部最优。</span><span class="ts">00:14</span></p>
+<figure class="shot"><img src="img/P067/kf002.jpg" alt="画面 00:16" loading="lazy"><figcaption>画面 00:16</figcaption></figure>
+<p><span class="tx">以及深度学习中的优化问题。</span><span class="ts">00:17</span></p>
+<figure class="shot"><img src="img/P067/kf003.jpg" alt="画面 00:19" loading="lazy"><figcaption>画面 00:19</figcaption></figure>
+<p><span class="tx">当人们担心局部最优的时候他们脑海中浮现的往往是这幅图。</span><span class="ts">00:22</span></p>
+<figure class="shot"><img src="img/P067/kf004.jpg" alt="画面 00:24" loading="lazy"><figcaption>画面 00:24</figcaption></figure>
+<p><span class="tx">假设你正在优化某些参数。</span><span class="ts">00:26</span></p>
+<figure class="shot"><img src="img/P067/kf005.jpg" alt="画面 00:28" loading="lazy"><figcaption>画面 00:28</figcaption></figure>
+<p><span class="tx">这个曲面的高度表示代价函数。</span><span class="ts">00:31</span></p>
+<p><span class="tx">在这幅图中看上去到处都是局部最优。</span><span class="ts">00:34</span></p>
+<figure class="shot"><img src="img/P067/kf006.jpg" alt="画面 00:36" loading="lazy"><figcaption>画面 00:36</figcaption></figure>
+<p><span class="tx">对于梯度下降。</span><span class="ts">00:39</span></p>
+<p><span class="tx">或其他的算法。</span><span class="ts">00:41</span></p>
+<figure class="shot"><img src="img/P067/kf007.jpg" alt="画面 00:41" loading="lazy"><figcaption>画面 00:41</figcaption></figure>
+<p><span class="tx">都很容易陷入局部最优而找不到全局最优。</span><span class="ts">00:44</span></p>
+<figure class="shot"><img src="img/P067/kf008.jpg" alt="画面 00:46" loading="lazy"><figcaption>画面 00:46</figcaption></figure>
+<p><span class="tx">如果你画的是一张二维的图。</span><span class="ts">00:48</span></p>
+<figure class="shot"><img src="img/P067/kf009.jpg" alt="画面 00:50" loading="lazy"><figcaption>画面 00:50</figcaption></figure>
+<p><span class="tx">确实容易像这样有很多局部最优。</span><span class="ts">00:52</span></p>
+<figure class="shot"><img src="img/P067/kf010.jpg" alt="画面 00:54" loading="lazy"><figcaption>画面 00:54</figcaption></figure>
+<p><span class="tx">而人们的直觉往往被这些低维图像所引导。</span><span class="ts">00:57</span></p>
+<figure class="shot"><img src="img/P067/kf011.jpg" alt="画面 00:59" loading="lazy"><figcaption>画面 00:59</figcaption></figure>
+<p><span class="tx">但实际上这种直觉上的感受并不准确。</span><span class="ts">01:01</span></p>
+<p><span class="tx">如果你是在训练一个神经网络。</span><span class="ts">01:03</span></p>
+<p><span class="tx">代价函数中大部分梯度为零的点实际上并不是像这样的局部最优。</span><span class="ts">01:05</span></p>
+<figure class="shot"><img src="img/P067/kf012.jpg" alt="画面 01:07" loading="lazy"><figcaption>画面 01:07</figcaption></figure>
+<figure class="shot"><img src="img/P067/kf013.jpg" alt="画面 01:12" loading="lazy"><figcaption>画面 01:12</figcaption></figure>
+<p><span class="tx">这个点就是一个梯度为零的点。</span><span class="ts">01:16</span></p>
+<p><span class="tx">这两个坐标轴是 W1W2。</span><span class="ts">01:18</span></p>
+<figure class="shot"><img src="img/P067/kf014.jpg" alt="画面 01:18" loading="lazy"><figcaption>画面 01:18</figcaption></figure>
+<p><span class="tx">高度代表代价函数的值。</span><span class="ts">01:20</span></p>
+<figure class="shot"><img src="img/P067/kf015.jpg" alt="画面 01:22" loading="lazy"><figcaption>画面 01:22</figcaption></figure>
+<p><span class="tx">从经验上来说对于一个高维空间的函数。</span><span class="ts">01:26</span></p>
+<figure class="shot"><img src="img/P067/kf016.jpg" alt="画面 01:28" loading="lazy"><figcaption>画面 01:28</figcaption></figure>
+<p><span class="tx">如果梯度为零。</span><span class="ts">01:29</span></p>
+<p><span class="tx">则在每个方向上。</span><span class="ts">01:31</span></p>
+<figure class="shot"><img src="img/P067/kf017.jpg" alt="画面 01:31" loading="lazy"><figcaption>画面 01:31</figcaption></figure>
+<p><span class="tx">它可能是凸函数或者是凹函数。</span><span class="ts">01:33</span></p>
+<p><span class="tx">假设在一个。</span><span class="ts">01:37</span></p>
+<p><span class="tx">20000维的空间中。</span><span class="ts">01:39</span></p>
+<p><span class="tx">如果一个点要成为局部最优。</span><span class="ts">01:41</span></p>
+<p><span class="tx">则需要在所有的2万个方向上都像这样。</span><span class="ts">01:43</span></p>
+<figure class="shot"><img src="img/P067/kf018.jpg" alt="画面 01:45" loading="lazy"><figcaption>画面 01:45</figcaption></figure>
+<p><span class="tx">因此这件事发生的概率非常低。</span><span class="ts">01:46</span></p>
+<figure class="shot"><img src="img/P067/kf019.jpg" alt="画面 01:48" loading="lazy"><figcaption>画面 01:48</figcaption></figure>
+<p><span class="tx">大概2的负2万次方。</span><span class="ts">01:50</span></p>
+<p><span class="tx">你更有可能遇到的情况是某些方向的曲线像这样向上弯曲。</span><span class="ts">01:52</span></p>
+<figure class="shot"><img src="img/P067/kf020.jpg" alt="画面 01:54" loading="lazy"><figcaption>画面 01:54</figcaption></figure>
+<p><span class="tx">同时另一些方向的曲线则向下弯曲。</span><span class="ts">01:58</span></p>
+<figure class="shot"><img src="img/P067/kf021.jpg" alt="画面 02:00" loading="lazy"><figcaption>画面 02:00</figcaption></figure>
+<p><span class="tx">并非所有曲线都向上弯曲。</span><span class="ts">02:02</span></p>
+<figure class="shot"><img src="img/P067/kf022.jpg" alt="画面 02:04" loading="lazy"><figcaption>画面 02:04</figcaption></figure>
+<p><span class="tx">这就是为什么在高维空间中。</span><span class="ts">02:05</span></p>
+<figure class="shot"><img src="img/P067/kf023.jpg" alt="画面 02:07" loading="lazy"><figcaption>画面 02:07</figcaption></figure>
+<p><span class="tx">你更有可能碰到一个像右图这样的鞍点。</span><span class="ts">02:08</span></p>
+<figure class="shot"><img src="img/P067/kf024.jpg" alt="画面 02:10" loading="lazy"><figcaption>画面 02:10</figcaption></figure>
+<p><span class="tx">而不是局部最优个。</span><span class="ts">02:11</span></p>
+<figure class="shot"><img src="img/P067/kf025.jpg" alt="画面 02:13" loading="lazy"><figcaption>画面 02:13</figcaption></figure>
+<p><span class="tx">至于为什么把这样的曲面称为鞍点。</span><span class="ts">02:14</span></p>
+<p><span class="tx">你可以想象一下人。</span><span class="ts">02:17</span></p>
+<p><span class="tx">这像是放在马身上的鞍对吧。</span><span class="ts">02:18</span></p>
+<p><span class="tx">一匹马比方说这是个。</span><span class="ts">02:22</span></p>
+<p><span class="tx">马画的不太好但你们可以感受一下。</span><span class="ts">02:29</span></p>
+<figure class="shot"><img src="img/P067/kf026.jpg" alt="画面 02:31" loading="lazy"><figcaption>画面 02:31</figcaption></figure>
+<p><span class="tx">然后你是那个骑马的人个。</span><span class="ts">02:34</span></p>
+<p><span class="tx">会坐在这个马鞍上个。</span><span class="ts">02:35</span></p>
+<figure class="shot"><img src="img/P067/kf027.jpg" alt="画面 02:37" loading="lazy"><figcaption>画面 02:37</figcaption></figure>
+<p><span class="tx">这就是。</span><span class="ts">02:39</span></p>
+<p><span class="tx">这个导数为零的点。</span><span class="ts">02:42</span></p>
+<p><span class="tx">叫做鞍点的原因。</span><span class="ts">02:44</span></p>
+<p><span class="tx">我猜你坐在马鞍上的那一点。</span><span class="ts">02:48</span></p>
+<p><span class="tx">导数应该正好是零。</span><span class="ts">02:51</span></p>
+<figure class="shot"><img src="img/P067/kf028.jpg" alt="画面 02:53" loading="lazy"><figcaption>画面 02:53</figcaption></figure>
+<p><span class="tx">这就是我们在深度学习历史中学到的一课。</span><span class="ts">02:54</span></p>
+<figure class="shot"><img src="img/P067/kf029.jpg" alt="画面 02:56" loading="lazy"><figcaption>画面 02:56</figcaption></figure>
+<p><span class="tx">就是我们在低维空间里的大部分直观感受。</span><span class="ts">02:57</span></p>
+<figure class="shot"><img src="img/P067/kf030.jpg" alt="画面 02:59" loading="lazy"><figcaption>画面 02:59</figcaption></figure>
+<p><span class="tx">比如左边这幅图个。</span><span class="ts">03:00</span></p>
+<figure class="shot"><img src="img/P067/kf031.jpg" alt="画面 03:02" loading="lazy"><figcaption>画面 03:02</figcaption></figure>
+<p><span class="tx">我们深度学习算法所应用的那些高维空间中。</span><span class="ts">03:04</span></p>
+<figure class="shot"><img src="img/P067/kf032.jpg" alt="画面 03:06" loading="lazy"><figcaption>画面 03:06</figcaption></figure>
+<p><span class="tx">因为如果你有2万个参数。</span><span class="ts">03:08</span></p>
+<figure class="shot"><img src="img/P067/kf033.jpg" alt="画面 03:10" loading="lazy"><figcaption>画面 03:10</figcaption></figure>
+<p><span class="tx">那么 J 作为一个2万维向量的函数。</span><span class="ts">03:11</span></p>
+<p><span class="tx">你更有可能遇到鞍点而不是局部最优。</span><span class="ts">03:15</span></p>
+<figure class="shot"><img src="img/P067/kf034.jpg" alt="画面 03:17" loading="lazy"><figcaption>画面 03:17</figcaption></figure>
+<p><span class="tx">如果局部最优不是问题。</span><span class="ts">03:18</span></p>
+<p><span class="tx">那么问题是什么呢。</span><span class="ts">03:21</span></p>
+<figure class="shot"><img src="img/P067/kf035.jpg" alt="画面 03:21" loading="lazy"><figcaption>画面 03:21</figcaption></figure>
+<p><span class="tx">真正会降低学习速度的实际上是停滞区（Plateaus。</span><span class="ts">03:22</span></p>
+<figure class="shot"><img src="img/P067/kf036.jpg" alt="画面 03:24" loading="lazy"><figcaption>画面 03:24</figcaption></figure>
+<p><span class="tx">停滞区指的是导数长时间接近于零的一段区域。</span><span class="ts">03:27</span></p>
+<figure class="shot"><img src="img/P067/kf037.jpg" alt="画面 03:29" loading="lazy"><figcaption>画面 03:29</figcaption></figure>
+<p><span class="tx">如果你在这里。</span><span class="ts">03:32</span></p>
+<p><span class="tx">那么梯度下降会沿着这个曲面向下移动。</span><span class="ts">03:34</span></p>
+<figure class="shot"><img src="img/P067/kf038.jpg" alt="画面 03:36" loading="lazy"><figcaption>画面 03:36</figcaption></figure>
+<p><span class="tx">然而因为梯度为零或接近于零。</span><span class="ts">03:39</span></p>
+<figure class="shot"><img src="img/P067/kf039.jpg" alt="画面 03:41" loading="lazy"><figcaption>画面 03:41</figcaption></figure>
+<p><span class="tx">曲面很平。</span><span class="ts">03:42</span></p>
+<p><span class="tx">你会花费很长的时间。</span><span class="ts">03:43</span></p>
+<p><span class="tx">缓慢地在停滞区里找到这个点。</span><span class="ts">03:46</span></p>
+<figure class="shot"><img src="img/P067/kf040.jpg" alt="画面 03:48" loading="lazy"><figcaption>画面 03:48</figcaption></figure>
+<p><span class="tx">然后因为左侧或右侧的随机扰动。</span><span class="ts">03:52</span></p>
+<p><span class="tx">为了能更清晰地展示我换一个颜色。</span><span class="ts">03:54</span></p>
+<figure class="shot"><img src="img/P067/kf041.jpg" alt="画面 03:56" loading="lazy"><figcaption>画面 03:56</figcaption></figure>
+<p><span class="tx">你的算法终于能够离开这个停带区。</span><span class="ts">03:58</span></p>
+<figure class="shot"><img src="img/P067/kf042.jpg" alt="画面 04:00" loading="lazy"><figcaption>画面 04:00</figcaption></figure>
+<p><span class="tx">它一直沿着这个很长的坡往下走。</span><span class="ts">04:01</span></p>
+<figure class="shot"><img src="img/P067/kf043.jpg" alt="画面 04:03" loading="lazy"><figcaption>画面 04:03</figcaption></figure>
+<p><span class="tx">直到抵达此处离开这个停滞区。</span><span class="ts">04:05</span></p>
+<figure class="shot"><img src="img/P067/kf044.jpg" alt="画面 04:07" loading="lazy"><figcaption>画面 04:07</figcaption></figure>
+<p><span class="tx">本次视频的要点是。</span><span class="ts">04:10</span></p>
+<p><span class="tx">首先实际上你不太可能陷入糟糕的局部最优点。</span><span class="ts">04:12</span></p>
+<p><span class="tx">只要你训练的是一个较大的神经网络。</span><span class="ts">04:14</span></p>
+<figure class="shot"><img src="img/P067/kf045.jpg" alt="画面 04:16" loading="lazy"><figcaption>画面 04:16</figcaption></figure>
+<p><span class="tx">有很多参数。</span><span class="ts">04:18</span></p>
+<p><span class="tx">代价函数定义在一个相对高维的空间上。</span><span class="ts">04:19</span></p>
+<figure class="shot"><img src="img/P067/kf046.jpg" alt="画面 04:21" loading="lazy"><figcaption>画面 04:21</figcaption></figure>
+<p><span class="tx">其次停滞区是个问题它会让学习过程变得相当慢。</span><span class="ts">04:24</span></p>
+<figure class="shot"><img src="img/P067/kf047.jpg" alt="画面 04:31" loading="lazy"><figcaption>画面 04:31</figcaption></figure>
+<p><span class="tx">或 Adam 算法能改善你的学习算法的地方。</span><span class="ts">04:32</span></p>
+<figure class="shot"><img src="img/P067/kf048.jpg" alt="画面 04:34" loading="lazy"><figcaption>画面 04:34</figcaption></figure>
+<p><span class="tx">这些场景下更复杂的算法比如 Adam 算法。</span><span class="ts">04:36</span></p>
+<figure class="shot"><img src="img/P067/kf049.jpg" alt="画面 04:38" loading="lazy"><figcaption>画面 04:38</figcaption></figure>
+<p><span class="tx">可以加快沿停滞区向下移动。</span><span class="ts">04:41</span></p>
+<figure class="shot"><img src="img/P067/kf050.jpg" alt="画面 04:43" loading="lazy"><figcaption>画面 04:43</figcaption></figure>
+<p><span class="tx">然后离开停滞区的速度。</span><span class="ts">04:44</span></p>
+<p><span class="tx">因为神经网络是在。</span><span class="ts">04:47</span></p>
+<p><span class="tx">非常高维的空间上解决优化问题。</span><span class="ts">04:50</span></p>
+<p><span class="tx">说实话我觉得没有人能直观地了解这类空间长什么样。</span><span class="ts">04:54</span></p>
+<p><span class="tx">我们对它们的理解还在不断发展。</span><span class="ts">04:58</span></p>
+<p><span class="tx">但我希望这节课能够让你们。</span><span class="ts">05:00</span></p>
+<p><span class="tx">对优化算法所面对的挑战有一些更直观的感受。</span><span class="ts">05:03</span></p>
+<p><span class="tx">至此恭喜你们学完了这周最后的内容。</span><span class="ts">05:07</span></p>
+<p><span class="tx">请做一下这周的小测验和编程练习。</span><span class="ts">05:12</span></p>
+<p><span class="tx">希望你们能在本周的编程练习中学以致用。</span><span class="ts">05:16</span></p>
+<p><span class="tx">期待在下周的视频中再和你们见面。</span><span class="ts">05:19</span></p>
+</main>
+<nav class="pager"><a href="P066.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P068.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 93 个带时间戳的段落、50 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P066.html" title="上一讲">↑</a><a href="P068.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 101 讲 1.1 计算机视觉 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程四 卷积神经网络</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 101 讲 1.1 计算机视觉</h1>
+<p class="lead"><span>课程四 卷积神经网络</span><span>第一周</span><span>5:44</span><span>分 P 101</span><span>99 段</span><span>34 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P100.html">← 上一讲</a><span class="mid">第 101 / 184 讲</span><a class="next" href="P102.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">欢迎来到卷积网络这门课。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P101/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">受益于深度学习。</span><span class="ts">00:04</span></p>
+<p><span class="tx">计算机视觉是目前快速发展的领域之一。</span><span class="ts">00:06</span></p>
+<p><span class="tx">深度学习的计算机视觉，现在能帮助自动驾驶汽车。</span><span class="ts">00:09</span></p>
+<p><span class="tx">判断其周围的其他汽车，和行人的位置以躲避他们。</span><span class="ts">00:12</span></p>
+<p><span class="tx">也使面部识别比从前任何时候都要好。</span><span class="ts">00:16</span></p>
+<p><span class="tx">你们中的一部分人也许很快或已经。</span><span class="ts">00:19</span></p>
+<p><span class="tx">能使用面部识别解锁手机。</span><span class="ts">00:22</span></p>
+<p><span class="tx">甚至打开门。</span><span class="ts">00:24</span></p>
+<p><span class="tx">如果你查看一下你的手机。</span><span class="ts">00:26</span></p>
+<p><span class="tx">我相信会有很多应用，为你们展示食物的图片。</span><span class="ts">00:28</span></p>
+<p><span class="tx">酒店的图片或一些有趣的风景图片。</span><span class="ts">00:30</span></p>
+<p><span class="tx">部分开发这些应用的公司。</span><span class="ts">00:33</span></p>
+<p><span class="tx">正使用深度学习向你展示最具吸引力。</span><span class="ts">00:35</span></p>
+<p><span class="tx">最美或最相关的图片。</span><span class="ts">00:38</span></p>
+<p><span class="tx">我认为深度学习，甚至催生了新的艺术形式。</span><span class="ts">00:41</span></p>
+<p><span class="tx">因此我认为计算机视觉的深度学习。</span><span class="ts">00:46</span></p>
+<p><span class="tx">吸引了我也许也能吸引 l 你们的原因主要有两个。</span><span class="ts">00:49</span></p>
+<p><span class="tx">首先计算机视觉的急速发展，能产生全新的应用。</span><span class="ts">00:52</span></p>
+<p><span class="tx">而他们在几年前是不可能的。</span><span class="ts">00:58</span></p>
+<p><span class="tx">通过学习这些技术。</span><span class="ts">01:00</span></p>
+<p><span class="tx">也许你将能够发明这些新产品和应用。</span><span class="ts">01:02</span></p>
+<p><span class="tx">第二个原因?即使你最终没能，亲身开发计算机视觉系统。</span><span class="ts">01:06</span></p>
+<p><span class="tx">我发现?因为计算机视觉，研究社区已经如此。</span><span class="ts">01:10</span></p>
+<p><span class="tx">具有创造力？创新精神。</span><span class="ts">01:14</span></p>
+<p><span class="tx">在产生新的神经网络架构，和算法的方面。</span><span class="ts">01:16</span></p>
+<p><span class="tx">实际上也启发产生了，许多与其他领域的交叉。</span><span class="ts">01:19</span></p>
+<p><span class="tx">比如？当我研究语音识别的时候。</span><span class="ts">01:23</span></p>
+<p><span class="tx">实际上我有时候，会从计算机视觉中获得灵感。</span><span class="ts">01:26</span></p>
+<p><span class="tx">并将它们借鉴到语音领域。</span><span class="ts">01:28</span></p>
+<p><span class="tx">所以?即使你们最后不会做，计算机视觉这方面的工作。</span><span class="ts">01:32</span></p>
+<p><span class="tx">我希望你们在这门课中，学到的思想能对。</span><span class="ts">01:34</span></p>
+<p><span class="tx">你们的一些算法和结构有帮助。</span><span class="ts">01:38</span></p>
+<p><span class="tx">所以让我们开始吧。</span><span class="ts">01:42</span></p>
+<p><span class="tx">这里列出几个将在这堂课上，学习的计算机视觉问题的例子。</span><span class="ts">01:44</span></p>
+<figure class="shot"><img src="img/P101/kf002.jpg" alt="画面 01:46" loading="lazy"><figcaption>画面 01:46</figcaption></figure>
+<p><span class="tx">你们已经看到图像分类了。</span><span class="ts">01:49</span></p>
+<p><span class="tx">有时也叫图像识别。</span><span class="ts">01:51</span></p>
+<figure class="shot"><img src="img/P101/kf003.jpg" alt="画面 01:51" loading="lazy"><figcaption>画面 01:51</figcaption></figure>
+<p><span class="tx">你们也许输入一个，64x64的图像然后试着判断。</span><span class="ts">01:53</span></p>
+<figure class="shot"><img src="img/P101/kf004.jpg" alt="画面 01:55" loading="lazy"><figcaption>画面 01:55</figcaption></figure>
+<p><span class="tx">它是不是一只猫。</span><span class="ts">01:57</span></p>
+<p><span class="tx">计算机视觉的另一个例子是目标检测。</span><span class="ts">01:59</span></p>
+<figure class="shot"><img src="img/P101/kf005.jpg" alt="画面 02:01" loading="lazy"><figcaption>画面 02:01</figcaption></figure>
+<p><span class="tx">所以如果你们正在制作一辆无人车。</span><span class="ts">02:03</span></p>
+<p><span class="tx">也许你不仅需要，发现图片里有其它车辆。</span><span class="ts">02:05</span></p>
+<figure class="shot"><img src="img/P101/kf006.jpg" alt="画面 02:07" loading="lazy"><figcaption>画面 02:07</figcaption></figure>
+<p><span class="tx">还需要计算出在这张图片中的，其他汽车的位置。</span><span class="ts">02:09</span></p>
+<figure class="shot"><img src="img/P101/kf007.jpg" alt="画面 02:11" loading="lazy"><figcaption>画面 02:11</figcaption></figure>
+<p><span class="tx">这样你的车就能避开它们。</span><span class="ts">02:13</span></p>
+<p><span class="tx">通常在目标检测中。</span><span class="ts">02:15</span></p>
+<figure class="shot"><img src="img/P101/kf008.jpg" alt="画面 02:15" loading="lazy"><figcaption>画面 02:15</figcaption></figure>
+<p><span class="tx">我们不仅要找出在图片中的，其他物体?像汽车。</span><span class="ts">02:17</span></p>
+<figure class="shot"><img src="img/P101/kf009.jpg" alt="画面 02:19" loading="lazy"><figcaption>画面 02:19</figcaption></figure>
+<p><span class="tx">而且要圈出他们。</span><span class="ts">02:21</span></p>
+<figure class="shot"><img src="img/P101/kf010.jpg" alt="画面 02:23" loading="lazy"><figcaption>画面 02:23</figcaption></figure>
+<p><span class="tx">我们有别的办法能辨识出，这些物体在图片中的位置。</span><span class="ts">02:24</span></p>
+<figure class="shot"><img src="img/P101/kf011.jpg" alt="画面 02:26" loading="lazy"><figcaption>画面 02:26</figcaption></figure>
+<p><span class="tx">需要注意的一点是？在这个例子中。</span><span class="ts">02:30</span></p>
+<p><span class="tx">在同一张图片中可能有多辆汽车。</span><span class="ts">02:31</span></p>
+<figure class="shot"><img src="img/P101/kf012.jpg" alt="画面 02:32" loading="lazy"><figcaption>画面 02:32</figcaption></figure>
+<p><span class="tx">或者至少它们中的每一个，都与你的汽车有特定距离。</span><span class="ts">02:35</span></p>
+<figure class="shot"><img src="img/P101/kf013.jpg" alt="画面 02:37" loading="lazy"><figcaption>画面 02:37</figcaption></figure>
+<p><span class="tx">这是另一个例子，也许更有趣一点的神经风格转换。</span><span class="ts">02:39</span></p>
+<figure class="shot"><img src="img/P101/kf014.jpg" alt="画面 02:41" loading="lazy"><figcaption>画面 02:41</figcaption></figure>
+<p><span class="tx">假设你有一张图片。</span><span class="ts">02:43</span></p>
+<p><span class="tx">你想要将这张图片，用不同的风格重绘。</span><span class="ts">02:45</span></p>
+<p><span class="tx">所以神经风格转换。</span><span class="ts">02:50</span></p>
+<p><span class="tx">是指你有一张内容图像。</span><span class="ts">02:51</span></p>
+<p><span class="tx">和一张风格图像。</span><span class="ts">02:53</span></p>
+<p><span class="tx">右边的图片实际上是毕加索的画。</span><span class="ts">02:55</span></p>
+<p><span class="tx">然后你能用神经网络把它们放在一起。</span><span class="ts">02:57</span></p>
+<p><span class="tx">用右边的图像的风格。</span><span class="ts">03:00</span></p>
+<p><span class="tx">去重绘左边的那张内容图像。</span><span class="ts">03:03</span></p>
+<p><span class="tx">最后你能得到在最底下的这张图片。</span><span class="ts">03:06</span></p>
+<p><span class="tx">所以像这些算法能够，创造新型的艺术作品。</span><span class="ts">03:09</span></p>
+<p><span class="tx">在这堂课上?你会学到，如何自己做到神经风格转换。</span><span class="ts">03:13</span></p>
+<p><span class="tx">计算机视觉问题的一个挑战，是输入可以任意大。</span><span class="ts">03:16</span></p>
+<figure class="shot"><img src="img/P101/kf015.jpg" alt="画面 03:20" loading="lazy"><figcaption>画面 03:20</figcaption></figure>
+<p><span class="tx">比如?在之前的课程中。</span><span class="ts">03:22</span></p>
+<p><span class="tx">你用到64x64的图像。</span><span class="ts">03:24</span></p>
+<figure class="shot"><img src="img/P101/kf016.jpg" alt="画面 03:24" loading="lazy"><figcaption>画面 03:24</figcaption></figure>
+<p><span class="tx">那是64x64x3？因为有三个颜色通道。</span><span class="ts">03:26</span></p>
+<figure class="shot"><img src="img/P101/kf017.jpg" alt="画面 03:28" loading="lazy"><figcaption>画面 03:28</figcaption></figure>
+<p><span class="tx">如果你把它们相乘得到12288。</span><span class="ts">03:29</span></p>
+<figure class="shot"><img src="img/P101/kf018.jpg" alt="画面 03:31" loading="lazy"><figcaption>画面 03:31</figcaption></figure>
+<p><span class="tx">所以输入特征×的维度是12288。</span><span class="ts">03:33</span></p>
+<p><span class="tx">那并不太差。</span><span class="ts">03:38</span></p>
+<p><span class="tx">但是64x64事实上是一个非常小的图像。</span><span class="ts">03:39</span></p>
+<p><span class="tx">如果你使用较大的图像。</span><span class="ts">03:43</span></p>
+<p><span class="tx">也许这是一个1000像素，乘以1000像素的图像。</span><span class="ts">03:45</span></p>
+<figure class="shot"><img src="img/P101/kf019.jpg" alt="画面 03:47" loading="lazy"><figcaption>画面 03:47</figcaption></figure>
+<p><span class="tx">那事实上只是1M 像素。</span><span class="ts">03:49</span></p>
+<figure class="shot"><img src="img/P101/kf020.jpg" alt="画面 03:51" loading="lazy"><figcaption>画面 03:51</figcaption></figure>
+<p><span class="tx">但是输入特征的维度，将会是1000x1000x3。</span><span class="ts">03:52</span></p>
+<figure class="shot"><img src="img/P101/kf021.jpg" alt="画面 03:54" loading="lazy"><figcaption>画面 03:54</figcaption></figure>
+<p><span class="tx">因为你有3个 RGB 通道。</span><span class="ts">03:58</span></p>
+<p><span class="tx">然后那就是3百万。</span><span class="ts">04:00</span></p>
+<figure class="shot"><img src="img/P101/kf022.jpg" alt="画面 04:00" loading="lazy"><figcaption>画面 04:00</figcaption></figure>
+<p><span class="tx">如果你用一个小屏幕看它。</span><span class="ts">04:03</span></p>
+<p><span class="tx">这也许并不明显。</span><span class="ts">04:05</span></p>
+<figure class="shot"><img src="img/P101/kf023.jpg" alt="画面 04:08" loading="lazy"><figcaption>画面 04:08</figcaption></figure>
+<figure class="shot"><img src="img/P101/kf024.jpg" alt="画面 04:11" loading="lazy"><figcaption>画面 04:11</figcaption></figure>
+<p><span class="tx">假如你有三百万维的输入特征。</span><span class="ts">04:12</span></p>
+<figure class="shot"><img src="img/P101/kf025.jpg" alt="画面 04:14" loading="lazy"><figcaption>画面 04:14</figcaption></figure>
+<p><span class="tx">也就是 X 有三百万维。</span><span class="ts">04:15</span></p>
+<figure class="shot"><img src="img/P101/kf026.jpg" alt="画面 04:17" loading="lazy"><figcaption>画面 04:17</figcaption></figure>
+<p><span class="tx">所以如果第一个隐藏层，你也许只有1000个隐藏的单元。</span><span class="ts">04:22</span></p>
+<figure class="shot"><img src="img/P101/kf027.jpg" alt="画面 04:24" loading="lazy"><figcaption>画面 04:24</figcaption></figure>
+<p><span class="tx">然后总共的权重?W1矩阵。</span><span class="ts">04:28</span></p>
+<figure class="shot"><img src="img/P101/kf028.jpg" alt="画面 04:30" loading="lazy"><figcaption>画面 04:30</figcaption></figure>
+<figure class="shot"><img src="img/P101/kf029.jpg" alt="画面 04:39" loading="lazy"><figcaption>画面 04:39</figcaption></figure>
+<figure class="shot"><img src="img/P101/kf030.jpg" alt="画面 04:45" loading="lazy"><figcaption>画面 04:45</figcaption></figure>
+<figure class="shot"><img src="img/P101/kf031.jpg" alt="画面 04:53" loading="lazy"><figcaption>画面 04:53</figcaption></figure>
+<p><span class="tx">我用3m 来表示3百万。</span><span class="ts">04:56</span></p>
+<p><span class="tx">这表示在这里这个矩阵会有。</span><span class="ts">04:58</span></p>
+<p><span class="tx">三百方个参数这是非常非常大的。</span><span class="ts">05:01</span></p>
+<p><span class="tx">有这么多的参数。</span><span class="ts">05:06</span></p>
+<p><span class="tx">很难获得足够的数据，以避免神经网络过拟合。</span><span class="ts">05:07</span></p>
+<figure class="shot"><img src="img/P101/kf032.jpg" alt="画面 05:09" loading="lazy"><figcaption>画面 05:09</figcaption></figure>
+<figure class="shot"><img src="img/P101/kf033.jpg" alt="画面 05:15" loading="lazy"><figcaption>画面 05:15</figcaption></figure>
+<p><span class="tx">对计算量和内存的需求是不太可行的。</span><span class="ts">05:17</span></p>
+<figure class="shot"><img src="img/P101/kf034.jpg" alt="画面 05:19" loading="lazy"><figcaption>画面 05:19</figcaption></figure>
+<p><span class="tx">但对于计算机视觉应用。</span><span class="ts">05:21</span></p>
+<p><span class="tx">你不会想要被限制于使用一个小图像。</span><span class="ts">05:23</span></p>
+<p><span class="tx">你想要用大图像。</span><span class="ts">05:26</span></p>
+<p><span class="tx">为了做到这点，你需要更好地运用卷积运算。</span><span class="ts">05:28</span></p>
+<p><span class="tx">它是卷积神经网络的基础之一。</span><span class="ts">05:32</span></p>
+<p><span class="tx">让我们在下一个视频中了解它的含义。</span><span class="ts">05:36</span></p>
+<p><span class="tx">以及你可以如何运用它。</span><span class="ts">05:38</span></p>
+<p><span class="tx">我们将会用边缘检测。</span><span class="ts">05:40</span></p>
+<p><span class="tx">来说明卷积网络。</span><span class="ts">05:41</span></p>
+</main>
+<nav class="pager"><a href="P100.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P102.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 99 个带时间戳的段落、34 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P100.html" title="上一讲">↑</a><a href="P102.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

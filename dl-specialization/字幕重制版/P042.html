@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 42 讲 4.7 参数 vs 超参数 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程一 神经网络和深度学习</span><span class="sep">›</span><span>第四周</span></p>
+<h1>第 42 讲 4.7 参数 vs 超参数</h1>
+<p class="lead"><span>课程一 神经网络和深度学习</span><span>第四周</span><span>7:17</span><span>分 P 42</span><span>164 段</span><span>20 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P041.html">← 上一讲</a><span class="mid">第 42 / 184 讲</span><a class="next" href="P043.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">想要让你的深度神经网络。</span><span class="ts">00:01</span></p>
+<p><span class="tx">运作得更为高效。</span><span class="ts">00:03</span></p>
+<p><span class="tx">你不仅要好好设置参数。</span><span class="ts">00:05</span></p>
+<p><span class="tx">更需要用心配置超参数。</span><span class="ts">00:07</span></p>
+<p><span class="tx">让我们来看一下什么是超参数。</span><span class="ts">00:10</span></p>
+<figure class="shot"><img src="img/P042/kf001.jpg" alt="画面 00:11" loading="lazy"><figcaption>画面 00:11</figcaption></figure>
+<p><span class="tx">在神经网络模型中?我们常见的参数是 W 和 b。</span><span class="ts">00:12</span></p>
+<figure class="shot"><img src="img/P042/kf002.jpg" alt="画面 00:14" loading="lazy"><figcaption>画面 00:14</figcaption></figure>
+<p><span class="tx">而在整个学习算法模型中。</span><span class="ts">00:16</span></p>
+<p><span class="tx">还有另一些参数。</span><span class="ts">00:18</span></p>
+<figure class="shot"><img src="img/P042/kf003.jpg" alt="画面 00:18" loading="lazy"><figcaption>画面 00:18</figcaption></figure>
+<p><span class="tx">比如学习率α。</span><span class="ts">00:22</span></p>
+<p><span class="tx">和梯度下降。</span><span class="ts">00:27</span></p>
+<p><span class="tx">算法中的迭代次数。</span><span class="ts">00:29</span></p>
+<p><span class="tx">决定了你神经网络模型中的参数。</span><span class="ts">00:33</span></p>
+<p><span class="tx">会如何变化。</span><span class="ts">00:35</span></p>
+<p><span class="tx">你还需要为学习算法设定其他超参数。</span><span class="ts">00:39</span></p>
+<p><span class="tx">比如隐藏层的层数?即 L。</span><span class="ts">00:43</span></p>
+<p><span class="tx">还有隐藏神经元的个数。</span><span class="ts">00:48</span></p>
+<p><span class="tx">还有激活函数的选择。</span><span class="ts">00:57</span></p>
+<p><span class="tx">在隐藏层中可以使用 ReLu 或 tanh 或 sigmoid。</span><span class="ts">01:04</span></p>
+<p><span class="tx">或其他激活函数。</span><span class="ts">01:06</span></p>
+<figure class="shot"><img src="img/P042/kf004.jpg" alt="画面 01:06" loading="lazy"><figcaption>画面 01:06</figcaption></figure>
+<p><span class="tx">这些参数都是你需要在学习算法中设定的。</span><span class="ts">01:07</span></p>
+<figure class="shot"><img src="img/P042/kf005.jpg" alt="画面 01:09" loading="lazy"><figcaption>画面 01:09</figcaption></figure>
+<figure class="shot"><img src="img/P042/kf006.jpg" alt="画面 01:14" loading="lazy"><figcaption>画面 01:14</figcaption></figure>
+<p><span class="tx">它们会影响到参数 W 和 b 的最终结果。</span><span class="ts">01:16</span></p>
+<figure class="shot"><img src="img/P042/kf007.jpg" alt="画面 01:18" loading="lazy"><figcaption>画面 01:18</figcaption></figure>
+<p><span class="tx">我们称之为超参数。</span><span class="ts">01:23</span></p>
+<p><span class="tx">因为像学习率 a?送代次数。</span><span class="ts">01:26</span></p>
+<p><span class="tx">还有隐藏层的层数等等。</span><span class="ts">01:31</span></p>
+<p><span class="tx">都会影响 W 和 b。</span><span class="ts">01:33</span></p>
+<p><span class="tx">所以我们称之为超参数。</span><span class="ts">01:36</span></p>
+<p><span class="tx">因为超参数在某种程度上。</span><span class="ts">01:40</span></p>
+<p><span class="tx">决定了 W 和 b 的最终结果。</span><span class="ts">01:42</span></p>
+<p><span class="tx">实际上深度学习中有许多不同的超参数。</span><span class="ts">01:47</span></p>
+<p><span class="tx">在后面的课程中。</span><span class="ts">01:54</span></p>
+<p><span class="tx">我们会学习其他超参数。</span><span class="ts">01:56</span></p>
+<p><span class="tx">比如动量?最小批大小。</span><span class="ts">01:58</span></p>
+<p><span class="tx">以及各种形式的正则化参数等等。</span><span class="ts">02:06</span></p>
+<p><span class="tx">如果这些术语你都不理解。</span><span class="ts">02:08</span></p>
+<p><span class="tx">别担心。</span><span class="ts">02:15</span></p>
+<p><span class="tx">我们会在第二课中学习这些知识。</span><span class="ts">02:16</span></p>
+<p><span class="tx">跟之前几代的机器学习算法相比。</span><span class="ts">02:19</span></p>
+<p><span class="tx">深度学习算法多了不少超参数。</span><span class="ts">02:22</span></p>
+<p><span class="tx">以后我都会把学习率 a 称为超参数。</span><span class="ts">02:25</span></p>
+<figure class="shot"><img src="img/P042/kf008.jpg" alt="画面 02:27" loading="lazy"><figcaption>画面 02:27</figcaption></figure>
+<p><span class="tx">而不是参数。</span><span class="ts">02:32</span></p>
+<p><span class="tx">在之前的机器学习时代中。</span><span class="ts">02:34</span></p>
+<p><span class="tx">我们没有这么多的超参数。</span><span class="ts">02:36</span></p>
+<p><span class="tx">很多人就常常偷懒把α称为参数。</span><span class="ts">02:38</span></p>
+<p><span class="tx">其实α的确是个参数。</span><span class="ts">02:43</span></p>
+<p><span class="tx">只是它是一个可以决定真正参数的参数。</span><span class="ts">02:45</span></p>
+<figure class="shot"><img src="img/P042/kf009.jpg" alt="画面 02:47" loading="lazy"><figcaption>画面 02:47</figcaption></figure>
+<p><span class="tx">所以为了在学习的过程中将概念梳理得更为清晰。</span><span class="ts">02:48</span></p>
+<figure class="shot"><img src="img/P042/kf010.jpg" alt="画面 02:50" loading="lazy"><figcaption>画面 02:50</figcaption></figure>
+<p><span class="tx">我们会将类似 a 和送代次数的这类参数。</span><span class="ts">02:51</span></p>
+<p><span class="tx">统称为超参数。</span><span class="ts">02:52</span></p>
+<figure class="shot"><img src="img/P042/kf011.jpg" alt="画面 02:53" loading="lazy"><figcaption>画面 02:53</figcaption></figure>
+<p><span class="tx">当你在训练深度神经网络的时候。</span><span class="ts">02:55</span></p>
+<p><span class="tx">你会发现在超参数取值的问题上。</span><span class="ts">02:56</span></p>
+<p><span class="tx">会有很多不同的选择。</span><span class="ts">02:58</span></p>
+<p><span class="tx">而你需要尝试许多可能的值。</span><span class="ts">03:00</span></p>
+<p><span class="tx">所以在深度学习算法中的超参数如何取值。</span><span class="ts">03:02</span></p>
+<p><span class="tx">是一个以实验为依据的过程。</span><span class="ts">03:05</span></p>
+<figure class="shot"><img src="img/P042/kf012.jpg" alt="画面 03:07" loading="lazy"><figcaption>画面 03:07</figcaption></figure>
+<p><span class="tx">你可能经常会有些直觉。</span><span class="ts">03:08</span></p>
+<p><span class="tx">比如?当你在设定学习率的时候。</span><span class="ts">03:10</span></p>
+<p><span class="tx">你可能会说。</span><span class="ts">03:13</span></p>
+<p><span class="tx">我认为α应该设为0.01。</span><span class="ts">03:14</span></p>
+<p><span class="tx">然后你实际操作了一下。</span><span class="ts">03:17</span></p>
+<p><span class="tx">并且得到了最终结果。</span><span class="ts">03:21</span></p>
+<p><span class="tx">但是基于结果?你可能会说。</span><span class="ts">03:23</span></p>
+<p><span class="tx">我觉得把学习率增加到0.05。</span><span class="ts">03:24</span></p>
+<p><span class="tx">会比较好。</span><span class="ts">03:26</span></p>
+<p><span class="tx">所以如果你不确定。</span><span class="ts">03:29</span></p>
+<p><span class="tx">学习率的最优值应该是多少。</span><span class="ts">03:31</span></p>
+<figure class="shot"><img src="img/P042/kf013.jpg" alt="画面 03:31" loading="lazy"><figcaption>画面 03:31</figcaption></figure>
+<p><span class="tx">你可以先随意尝试一个学习率α。</span><span class="ts">03:33</span></p>
+<p><span class="tx">如果发现代价函数像这样下降。</span><span class="ts">03:35</span></p>
+<p><span class="tx">你可能会尝试一个更大的值。</span><span class="ts">03:38</span></p>
+<p><span class="tx">却发现代价函数增长并且发散了。</span><span class="ts">03:42</span></p>
+<p><span class="tx">你可能会再换一个值。</span><span class="ts">03:44</span></p>
+<p><span class="tx">发现它迅速下降。</span><span class="ts">03:46</span></p>
+<p><span class="tx">但却收敛于一个较高的值。</span><span class="ts">03:48</span></p>
+<p><span class="tx">你就会再试一个值。</span><span class="ts">03:50</span></p>
+<p><span class="tx">发现代价函数如图所示。</span><span class="ts">03:52</span></p>
+<p><span class="tx">基于你所尝试的取值集合。</span><span class="ts">03:54</span></p>
+<p><span class="tx">你可能会说?最后这个α的取值。</span><span class="ts">03:56</span></p>
+<p><span class="tx">让学习效率变得很高。</span><span class="ts">03:58</span></p>
+<p><span class="tx">并且使代价函数收敛于一个较低的值。</span><span class="ts">04:01</span></p>
+<p><span class="tx">所以我决定就用这个值来作为学习率。</span><span class="ts">04:03</span></p>
+<p><span class="tx">在之前的幻灯片中可以看到。</span><span class="ts">04:07</span></p>
+<figure class="shot"><img src="img/P042/kf014.jpg" alt="画面 04:07" loading="lazy"><figcaption>画面 04:07</figcaption></figure>
+<p><span class="tx">有许多不同的超参数。</span><span class="ts">04:09</span></p>
+<p><span class="tx">并且当你创建新模型的时候。</span><span class="ts">04:11</span></p>
+<p><span class="tx">很难提前知道超参数的最优取值是多少。</span><span class="ts">04:14</span></p>
+<p><span class="tx">所以通常我们会这么做。</span><span class="ts">04:18</span></p>
+<figure class="shot"><img src="img/P042/kf015.jpg" alt="画面 04:18" loading="lazy"><figcaption>画面 04:18</figcaption></figure>
+<p><span class="tx">首先尝试许多不同的取值。</span><span class="ts">04:21</span></p>
+<p><span class="tx">就像图中的模型这样。</span><span class="ts">04:23</span></p>
+<p><span class="tx">尝试不同的参数配置。</span><span class="ts">04:25</span></p>
+<p><span class="tx">比如5个隐藏层?数个隐藏单元。</span><span class="ts">04:27</span></p>
+<p><span class="tx">构建模型并运行?看看效果如何。</span><span class="ts">04:29</span></p>
+<p><span class="tx">然后循环往复直到找到最优值。</span><span class="ts">04:32</span></p>
+<p><span class="tx">这个幻灯片的标题是。</span><span class="ts">04:35</span></p>
+<p><span class="tx">应用深度学习是一个基于实验的过程。</span><span class="ts">04:37</span></p>
+<figure class="shot"><img src="img/P042/kf016.jpg" alt="画面 04:37" loading="lazy"><figcaption>画面 04:37</figcaption></figure>
+<p><span class="tx">基于实验的过程就是。</span><span class="ts">04:39</span></p>
+<p><span class="tx">不断尝试然后找到最优值的高端说法。</span><span class="ts">04:41</span></p>
+<p><span class="tx">另一个我观察到的现象是。</span><span class="ts">04:43</span></p>
+<p><span class="tx">如今深度学习被应用于众多领域。</span><span class="ts">04:46</span></p>
+<p><span class="tx">从计算机视觉到语音识别。</span><span class="ts">04:49</span></p>
+<p><span class="tx">到自然语言处理。</span><span class="ts">04:52</span></p>
+<p><span class="tx">到许多结构化数据应用。</span><span class="ts">04:54</span></p>
+<p><span class="tx">比如在线广告或者网页搜索。</span><span class="ts">04:56</span></p>
+<p><span class="tx">或者产品推荐等等。</span><span class="ts">05:00</span></p>
+<p><span class="tx">我观察到的情形有以下几种。</span><span class="ts">05:03</span></p>
+<p><span class="tx">第一种?某一个领域的研究者。</span><span class="ts">05:06</span></p>
+<p><span class="tx">尝试去拓展另一个领域。</span><span class="ts">05:09</span></p>
+<p><span class="tx">有时候可以完美继承对超参数配置的直觉。</span><span class="ts">05:11</span></p>
+<p><span class="tx">而有时候却得到大相径庭的结果。</span><span class="ts">05:13</span></p>
+<p><span class="tx">所以我建议大家。</span><span class="ts">05:15</span></p>
+<p><span class="tx">多尝试几次?取不同的值。</span><span class="ts">05:17</span></p>
+<figure class="shot"><img src="img/P042/kf017.jpg" alt="画面 05:17" loading="lazy"><figcaption>画面 05:17</figcaption></figure>
+<p><span class="tx">看看结果是不是尽如人意。</span><span class="ts">05:18</span></p>
+<p><span class="tx">尤其是在开始新项目的时候。</span><span class="ts">05:21</span></p>
+<p><span class="tx">下节课?我们会学习一些。</span><span class="ts">05:24</span></p>
+<p><span class="tx">系统性方法。</span><span class="ts">05:26</span></p>
+<p><span class="tx">来看看怎样才能取到最优值。</span><span class="ts">05:28</span></p>
+<p><span class="tx">第二种情形是?就算你已经在某个领域上。</span><span class="ts">05:31</span></p>
+<p><span class="tx">已经工作了很久很久。</span><span class="ts">05:33</span></p>
+<p><span class="tx">比如?你在研究在线广告。</span><span class="ts">05:34</span></p>
+<p><span class="tx">随着你的研究不断深入。</span><span class="ts">05:36</span></p>
+<p><span class="tx">很有可能学习率。</span><span class="ts">05:38</span></p>
+<p><span class="tx">和隐藏单元的个数等超参数的最优值。</span><span class="ts">05:40</span></p>
+<p><span class="tx">会发生改变。</span><span class="ts">05:42</span></p>
+<figure class="shot"><img src="img/P042/kf018.jpg" alt="画面 05:42" loading="lazy"><figcaption>画面 05:42</figcaption></figure>
+<p><span class="tx">尽管已经把模型的参数都。</span><span class="ts">05:44</span></p>
+<p><span class="tx">设置成当前的最优值。</span><span class="ts">05:47</span></p>
+<p><span class="tx">一有可能一年后你会发现。</span><span class="ts">05:50</span></p>
+<p><span class="tx">一这些竟然不是最优值了。</span><span class="ts">05:52</span></p>
+<p><span class="tx">可能是因为计算机基础结构。</span><span class="ts">05:54</span></p>
+<p><span class="tx">比如 CPU?GPU 的类型。</span><span class="ts">05:56</span></p>
+<p><span class="tx">些构架发生了很大改变或者其他。</span><span class="ts">05:58</span></p>
+<p><span class="tx">所以这里我分享一个经验之谈。</span><span class="ts">06:00</span></p>
+<p><span class="tx">如果你研究的问题会持续比较久。</span><span class="ts">06:02</span></p>
+<figure class="shot"><img src="img/P042/kf019.jpg" alt="画面 06:02" loading="lazy"><figcaption>画面 06:02</figcaption></figure>
+<p><span class="tx">例如很多年。</span><span class="ts">06:04</span></p>
+<p><span class="tx">你可以不时地?比如每隔几个月。</span><span class="ts">06:06</span></p>
+<p><span class="tx">尝试一些不同的超参数取值。</span><span class="ts">06:07</span></p>
+<p><span class="tx">来确认这些超参数。</span><span class="ts">06:09</span></p>
+<p><span class="tx">是否存在更为合适的取值。</span><span class="ts">06:11</span></p>
+<p><span class="tx">相信经过不断尝试并且。</span><span class="ts">06:13</span></p>
+<p><span class="tx">些经验之后累积一！</span><span class="ts">06:16</span></p>
+<p><span class="tx">最优超参数取值的直觉。</span><span class="ts">06:19</span></p>
+<p><span class="tx">说到这里?我也明白。</span><span class="ts">06:20</span></p>
+<p><span class="tx">去逐个尝试超参数的取值。</span><span class="ts">06:22</span></p>
+<p><span class="tx">听起来可能是深度学习中。</span><span class="ts">06:24</span></p>
+<p><span class="tx">不那么令人愉快的部分。</span><span class="ts">06:26</span></p>
+<p><span class="tx">但这是因为深度学习的研究。</span><span class="ts">06:28</span></p>
+<p><span class="tx">依然处于初级阶段。</span><span class="ts">06:31</span></p>
+<p><span class="tx">或许不久后对于。</span><span class="ts">06:33</span></p>
+<p><span class="tx">超参数的最优值选取。</span><span class="ts">06:34</span></p>
+<p><span class="tx">会出现更好的方法。</span><span class="ts">06:37</span></p>
+<p><span class="tx">但也有可能因为 CPU?GPU?网络和数据库。</span><span class="ts">06:39</span></p>
+<figure class="shot"><img src="img/P042/kf020.jpg" alt="画面 06:41" loading="lazy"><figcaption>画面 06:41</figcaption></figure>
+<p><span class="tx">直在不断变化。</span><span class="ts">06:42</span></p>
+<p><span class="tx">这些方法在一段时间内不会趋于一致。</span><span class="ts">06:44</span></p>
+<p><span class="tx">你还是需要不断地尝试。</span><span class="ts">06:46</span></p>
+<p><span class="tx">对超参数不同的取值。</span><span class="ts">06:48</span></p>
+<p><span class="tx">在预留的交叉验证集。</span><span class="ts">06:50</span></p>
+<p><span class="tx">或其他集合上进行评估。</span><span class="ts">06:51</span></p>
+<p><span class="tx">然后选取最优解。</span><span class="ts">06:53</span></p>
+<p><span class="tx">这就是本期视频教程中。</span><span class="ts">06:55</span></p>
+<p><span class="tx">关于超参数的简短讨论。</span><span class="ts">06:57</span></p>
+<p><span class="tx">在第二课中？我们会就。</span><span class="ts">06:59</span></p>
+<p><span class="tx">如何系统地探索超参数空间提供一些建议。</span><span class="ts">07:01</span></p>
+<p><span class="tx">但是学习完本视频后。</span><span class="ts">07:04</span></p>
+<p><span class="tx">其实你已经具备了所有。</span><span class="ts">07:07</span></p>
+<p><span class="tx">完成编程作业需要的工具和方法。</span><span class="ts">07:08</span></p>
+<p><span class="tx">在下个视频中?就一个提问频率比较高的问题。</span><span class="ts">07:10</span></p>
+<p><span class="tx">深度学习和人类大脑有什么关系。</span><span class="ts">07:12</span></p>
+<p><span class="tx">我还会分享一些想法。</span><span class="ts">07:15</span></p>
+</main>
+<nav class="pager"><a href="P041.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P043.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 164 个带时间戳的段落、20 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P041.html" title="上一讲">↑</a><a href="P043.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

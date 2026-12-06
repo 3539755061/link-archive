@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 16 讲 2.10 m 个样本的梯度下降 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程一 神经网络和深度学习</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 16 讲 2.10 m 个样本的梯度下降</h1>
+<p class="lead"><span>课程一 神经网络和深度学习</span><span>第二周</span><span>8:00</span><span>分 P 16</span><span>119 段</span><span>74 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P015.html">← 上一讲</a><span class="mid">第 16 / 184 讲</span><a class="next" href="P017.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">在之前的视频中，已经学习了如何计算导数以及。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P016/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">在单个训练样本情况下实现逻辑回归的梯度。</span><span class="ts">00:04</span></p>
+<p><span class="tx">现在，我们要做的是在 m 个训练样本上实现它。</span><span class="ts">00:09</span></p>
+<p><span class="tx">首先，让我们回顾一下代价函数的定义。</span><span class="ts">00:12</span></p>
+<figure class="shot"><img src="img/P016/kf002.jpg" alt="画面 00:14" loading="lazy"><figcaption>画面 00:14</figcaption></figure>
+<p><span class="tx">对于代价函数 J（w，b），你关心的是它的平均值。</span><span class="ts">00:16</span></p>
+<figure class="shot"><img src="img/P016/kf003.jpg" alt="画面 00:18" loading="lazy"><figcaption>画面 00:18</figcaption></figure>
+<p><span class="tx">m 分之一乘以 i 从1个到 m 求和。</span><span class="ts">00:20</span></p>
+<figure class="shot"><img src="img/P016/kf004.jpg" alt="画面 00:22" loading="lazy"><figcaption>画面 00:22</figcaption></figure>
+<p><span class="tx">当您的算法的输出 ai 和 y 之间的损失。</span><span class="ts">00:24</span></p>
+<figure class="shot"><img src="img/P016/kf005.jpg" alt="画面 00:26" loading="lazy"><figcaption>画面 00:26</figcaption></figure>
+<p><span class="tx">其中 a_i 是对第 i 个训练样本的预测值，也就是 sigma（z_i）的值。</span><span class="ts">00:29</span></p>
+<figure class="shot"><img src="img/P016/kf006.jpg" alt="画面 00:31" loading="lazy"><figcaption>画面 00:31</figcaption></figure>
+<p><span class="tx">这等于 w 的转置 xi 加 b 作为输入计算 sigma 函数值。</span><span class="ts">00:37</span></p>
+<figure class="shot"><img src="img/P016/kf007.jpg" alt="画面 00:39" loading="lazy"><figcaption>画面 00:39</figcaption></figure>
+<p><span class="tx">所以，我们在上一张幻灯片中展示的是任何单个训练样本。</span><span class="ts">00:46</span></p>
+<figure class="shot"><img src="img/P016/kf008.jpg" alt="画面 00:48" loading="lazy"><figcaption>画面 00:48</figcaption></figure>
+<p><span class="tx">你只有一个训练样本时如何计算导数。</span><span class="ts">00:50</span></p>
+<figure class="shot"><img src="img/P016/kf009.jpg" alt="画面 00:52" loading="lazy"><figcaption>画面 00:52</figcaption></figure>
+<figure class="shot"><img src="img/P016/kf010.jpg" alt="画面 00:59" loading="lazy"><figcaption>画面 00:59</figcaption></figure>
+<p><span class="tx">现有一个上标 i 来表示。</span><span class="ts">01:03</span></p>
+<p><span class="tx">您正在执行我们在上一张幻灯片中所做的操作，则会得到相应的值。</span><span class="ts">01:05</span></p>
+<figure class="shot"><img src="img/P016/kf011.jpg" alt="画面 01:07" loading="lazy"><figcaption>画面 01:07</figcaption></figure>
+<p><span class="tx">但只是用一个训练样本。</span><span class="ts">01:10</span></p>
+<figure class="shot"><img src="img/P016/kf012.jpg" alt="画面 01:12" loading="lazy"><figcaption>画面 01:12</figcaption></figure>
+<p><span class="tx">所以，现在你注意到总的代价函数作为一个总和的平均值。</span><span class="ts">01:17</span></p>
+<figure class="shot"><img src="img/P016/kf013.jpg" alt="画面 01:19" loading="lazy"><figcaption>画面 01:19</figcaption></figure>
+<p><span class="tx">因为这里的1/m 项。</span><span class="ts">01:23</span></p>
+<figure class="shot"><img src="img/P016/kf014.jpg" alt="画面 01:25" loading="lazy"><figcaption>画面 01:25</figcaption></figure>
+<p><span class="tx">所以，事实证明。</span><span class="ts">01:26</span></p>
+<p><span class="tx">总代价函数对 W1的偏导数也将是。</span><span class="ts">01:29</span></p>
+<figure class="shot"><img src="img/P016/kf015.jpg" alt="画面 01:31" loading="lazy"><figcaption>画面 01:31</figcaption></figure>
+<p><span class="tx">对所有单个样本的损失对 W1的偏导求和再求平均值。</span><span class="ts">01:36</span></p>
+<figure class="shot"><img src="img/P016/kf016.jpg" alt="画面 01:38" loading="lazy"><figcaption>画面 01:38</figcaption></figure>
+<p><span class="tx">但以前，我们已经展示了如何计算这一项 dw_1i。</span><span class="ts">01:46</span></p>
+<figure class="shot"><img src="img/P016/kf017.jpg" alt="画面 01:48" loading="lazy"><figcaption>画面 01:48</figcaption></figure>
+<p><span class="tx">我们，在上一张幻灯片。</span><span class="ts">01:53</span></p>
+<figure class="shot"><img src="img/P016/kf018.jpg" alt="画面 01:55" loading="lazy"><figcaption>画面 01:55</figcaption></figure>
+<p><span class="tx">演示如何在单个训练样本中计算此值。</span><span class="ts">01:56</span></p>
+<figure class="shot"><img src="img/P016/kf019.jpg" alt="画面 01:58" loading="lazy"><figcaption>画面 01:58</figcaption></figure>
+<p><span class="tx">所以，你需要做的是真正计算。</span><span class="ts">01:59</span></p>
+<p><span class="tx">正如我们在前面的训练样本的偏导数求和再求平均值。</span><span class="ts">02:01</span></p>
+<figure class="shot"><img src="img/P016/kf020.jpg" alt="画面 02:03" loading="lazy"><figcaption>画面 02:03</figcaption></figure>
+<p><span class="tx">这将求得。</span><span class="ts">02:06</span></p>
+<p><span class="tx">整体的梯度用于实现梯度下降。</span><span class="ts">02:08</span></p>
+<figure class="shot"><img src="img/P016/kf021.jpg" alt="画面 02:10" loading="lazy"><figcaption>画面 02:10</figcaption></figure>
+<p><span class="tx">所以，我知道这里有很多细节。</span><span class="ts">02:12</span></p>
+<figure class="shot"><img src="img/P016/kf022.jpg" alt="画面 02:14" loading="lazy"><figcaption>画面 02:14</figcaption></figure>
+<p><span class="tx">但让我们把这一切看做。</span><span class="ts">02:15</span></p>
+<figure class="shot"><img src="img/P016/kf023.jpg" alt="画面 02:17" loading="lazy"><figcaption>画面 02:17</figcaption></figure>
+<p><span class="tx">一个具体的算法，这样你就应该。</span><span class="ts">02:18</span></p>
+<p><span class="tx">可以实现逻辑回归的梯度下降。</span><span class="ts">02:20</span></p>
+<figure class="shot"><img src="img/P016/kf024.jpg" alt="画面 02:22" loading="lazy"><figcaption>画面 02:22</figcaption></figure>
+<p><span class="tx">所以，你可以做的是：让我们初始化 j 等于零。</span><span class="ts">02:24</span></p>
+<figure class="shot"><img src="img/P016/kf025.jpg" alt="画面 02:26" loading="lazy"><figcaption>画面 02:26</figcaption></figure>
+<p><span class="tx">dw_1等于零，dw_2等于零，db 等于零。</span><span class="ts">02:30</span></p>
+<figure class="shot"><img src="img/P016/kf026.jpg" alt="画面 02:32" loading="lazy"><figcaption>画面 02:32</figcaption></figure>
+<p><span class="tx">我们要做的是在训练集中使用一个 for 循环。</span><span class="ts">02:39</span></p>
+<figure class="shot"><img src="img/P016/kf027.jpg" alt="画面 02:41" loading="lazy"><figcaption>画面 02:41</figcaption></figure>
+<p><span class="tx">并计算每个训练样本的导数，然后将它们相加。</span><span class="ts">02:44</span></p>
+<figure class="shot"><img src="img/P016/kf028.jpg" alt="画面 02:46" loading="lazy"><figcaption>画面 02:46</figcaption></figure>
+<p><span class="tx">所以，这就是我们如何做到这一点，是从1到 m 的循环。</span><span class="ts">02:48</span></p>
+<figure class="shot"><img src="img/P016/kf029.jpg" alt="画面 02:50" loading="lazy"><figcaption>画面 02:50</figcaption></figure>
+<p><span class="tx">所以 m 是训练样本的数量。</span><span class="ts">02:51</span></p>
+<p><span class="tx">我们计算 zi 等于 w 转置乘以 xi 加 b。</span><span class="ts">02:53</span></p>
+<figure class="shot"><img src="img/P016/kf030.jpg" alt="画面 02:53" loading="lazy"><figcaption>画面 02:53</figcaption></figure>
+<p><span class="tx">预测值 ai 等于 zi 的 sigma 值。</span><span class="ts">02:57</span></p>
+<figure class="shot"><img src="img/P016/kf031.jpg" alt="画面 02:59" loading="lazy"><figcaption>画面 02:59</figcaption></figure>
+<p><span class="tx">然后让我们把它们加起来得到』。</span><span class="ts">03:01</span></p>
+<p><span class="tx">然后把负号放在整个式子的前面。</span><span class="ts">03:12</span></p>
+<figure class="shot"><img src="img/P016/kf032.jpg" alt="画面 03:14" loading="lazy"><figcaption>画面 03:14</figcaption></figure>
+<p><span class="tx">然后正如我们之前所看到的。</span><span class="ts">03:15</span></p>
+<p><span class="tx">我们的 dzi 等于 ai 减去 y_i,。</span><span class="ts">03:16</span></p>
+<figure class="shot"><img src="img/P016/kf033.jpg" alt="画面 03:17" loading="lazy"><figcaption>画面 03:17</figcaption></figure>
+<p><span class="tx">我之所以这样做是假设只有两个特征。</span><span class="ts">03:33</span></p>
+<figure class="shot"><img src="img/P016/kf034.jpg" alt="画面 03:35" loading="lazy"><figcaption>画面 03:35</figcaption></figure>
+<p><span class="tx">所以 n 等于2，否则。</span><span class="ts">03:37</span></p>
+<p><span class="tx">你要为 dw_1。</span><span class="ts">03:39</span></p>
+<figure class="shot"><img src="img/P016/kf035.jpg" alt="画面 03:39" loading="lazy"><figcaption>画面 03:39</figcaption></figure>
+<p><span class="tx">然后 db 加等于 dzi,。</span><span class="ts">03:42</span></p>
+<p><span class="tx">我想这就是 for 循环的结束。</span><span class="ts">03:45</span></p>
+<p><span class="tx">最后，在所有 m 训练样本中都这样做了。</span><span class="ts">03:48</span></p>
+<figure class="shot"><img src="img/P016/kf036.jpg" alt="画面 03:50" loading="lazy"><figcaption>画面 03:50</figcaption></figure>
+<p><span class="tx">你仍然需要除以 m，因为我们要计算平均值。</span><span class="ts">03:51</span></p>
+<figure class="shot"><img src="img/P016/kf037.jpg" alt="画面 03:53" loading="lazy"><figcaption>画面 03:53</figcaption></figure>
+<p><span class="tx">所以，dw_1除以等于 m。</span><span class="ts">03:56</span></p>
+<figure class="shot"><img src="img/P016/kf038.jpg" alt="画面 03:58" loading="lazy"><figcaption>画面 03:58</figcaption></figure>
+<p><span class="tx">dw2除以等于 m,。</span><span class="ts">03:59</span></p>
+<p><span class="tx">db 除以等于。</span><span class="ts">04:02</span></p>
+<p><span class="tx">所以，有了所有这些计算。</span><span class="ts">04:06</span></p>
+<p><span class="tx">你刚刚计算的代价函数』。</span><span class="ts">04:09</span></p>
+<p><span class="tx">对每个参数 w_1、w_2和 b 的偏导。</span><span class="ts">04:12</span></p>
+<figure class="shot"><img src="img/P016/kf039.jpg" alt="画面 04:14" loading="lazy"><figcaption>画面 04:14</figcaption></figure>
+<p><span class="tx">只是关于我们正在做的事情的几个细节。</span><span class="ts">04:16</span></p>
+<p><span class="tx">我们用 dw_1和 dw_2和 db 作为累加器。</span><span class="ts">04:18</span></p>
+<figure class="shot"><img src="img/P016/kf040.jpg" alt="画面 04:20" loading="lazy"><figcaption>画面 04:20</figcaption></figure>
+<p><span class="tx">这样在计算之后。</span><span class="ts">04:25</span></p>
+<figure class="shot"><img src="img/P016/kf041.jpg" alt="画面 04:27" loading="lazy"><figcaption>画面 04:27</figcaption></figure>
+<p><span class="tx">您的所有代价函数对 w_1偏导的综合，dw2和 db 也一样。</span><span class="ts">04:31</span></p>
+<figure class="shot"><img src="img/P016/kf042.jpg" alt="画面 04:33" loading="lazy"><figcaption>画面 04:33</figcaption></figure>
+<p><span class="tx">所以，请注意，dw_1和 dw_2没有上标 i,。</span><span class="ts">04:37</span></p>
+<figure class="shot"><img src="img/P016/kf043.jpg" alt="画面 04:39" loading="lazy"><figcaption>画面 04:39</figcaption></figure>
+<p><span class="tx">这是因为我们在这代码中把它们作为。</span><span class="ts">04:40</span></p>
+<p><span class="tx">在整个训练集中的总和。</span><span class="ts">04:42</span></p>
+<figure class="shot"><img src="img/P016/kf044.jpg" alt="画面 04:42" loading="lazy"><figcaption>画面 04:42</figcaption></figure>
+<p><span class="tx">而与此形成鲜明对比的是 dz_i。</span><span class="ts">04:45</span></p>
+<p><span class="tx">这只是对于单个训练样本 dz。</span><span class="ts">04:47</span></p>
+<figure class="shot"><img src="img/P016/kf045.jpg" alt="画面 04:49" loading="lazy"><figcaption>画面 04:49</figcaption></figure>
+<p><span class="tx">所以，这就是为什么这有一个上标1来代表某个训练样本。</span><span class="ts">04:52</span></p>
+<figure class="shot"><img src="img/P016/kf046.jpg" alt="画面 04:54" loading="lazy"><figcaption>画面 04:54</figcaption></figure>
+<p><span class="tx">1是不断变化的。</span><span class="ts">04:55</span></p>
+<p><span class="tx">所以，完成了所有这些计算。</span><span class="ts">04:57</span></p>
+<figure class="shot"><img src="img/P016/kf047.jpg" alt="画面 04:57" loading="lazy"><figcaption>画面 04:57</figcaption></figure>
+<p><span class="tx">实现一个梯度下降的步骤。</span><span class="ts">05:00</span></p>
+<figure class="shot"><img src="img/P016/kf048.jpg" alt="画面 05:02" loading="lazy"><figcaption>画面 05:02</figcaption></figure>
+<p><span class="tx">你将实现 w_1。</span><span class="ts">05:03</span></p>
+<p><span class="tx">被更新为 w1减去学习率乘以 dw_1。</span><span class="ts">05:04</span></p>
+<p><span class="tx">2,这最终作为 w_2减去学习率倍 dw_2,。</span><span class="ts">05:09</span></p>
+<p><span class="tx">和 b 被更新为 b 减去学习率乘以 db。</span><span class="ts">05:13</span></p>
+<figure class="shot"><img src="img/P016/kf049.jpg" alt="画面 05:15" loading="lazy"><figcaption>画面 05:15</figcaption></figure>
+<figure class="shot"><img src="img/P016/kf050.jpg" alt="画面 05:20" loading="lazy"><figcaption>画面 05:20</figcaption></figure>
+<p><span class="tx">最后，J 这里也将是您的代价函数的正确值。</span><span class="ts">05:23</span></p>
+<figure class="shot"><img src="img/P016/kf051.jpg" alt="画面 05:25" loading="lazy"><figcaption>画面 05:25</figcaption></figure>
+<p><span class="tx">所以，幻灯片上的所有内容只需实现一个步骤的梯度下降。</span><span class="ts">05:28</span></p>
+<figure class="shot"><img src="img/P016/kf052.jpg" alt="画面 05:30" loading="lazy"><figcaption>画面 05:30</figcaption></figure>
+<p><span class="tx">所以你必须多次重复这张幻灯片上的所有内容。</span><span class="ts">05:33</span></p>
+<figure class="shot"><img src="img/P016/kf053.jpg" alt="画面 05:35" loading="lazy"><figcaption>画面 05:35</figcaption></figure>
+<p><span class="tx">以实现多个步骤的梯度下降。</span><span class="ts">05:36</span></p>
+<figure class="shot"><img src="img/P016/kf054.jpg" alt="画面 05:38" loading="lazy"><figcaption>画面 05:38</figcaption></figure>
+<p><span class="tx">万一这些细节看起来太复杂了。</span><span class="ts">05:39</span></p>
+<figure class="shot"><img src="img/P016/kf055.jpg" alt="画面 05:41" loading="lazy"><figcaption>画面 05:41</figcaption></figure>
+<p><span class="tx">现在不要太担心了。</span><span class="ts">05:43</span></p>
+<p><span class="tx">希望这一切将更清楚，当你。</span><span class="ts">05:45</span></p>
+<figure class="shot"><img src="img/P016/kf056.jpg" alt="画面 05:47" loading="lazy"><figcaption>画面 05:47</figcaption></figure>
+<p><span class="tx">并在编程作业中实现此函数。</span><span class="ts">05:48</span></p>
+<p><span class="tx">但事实证明。</span><span class="ts">05:50</span></p>
+<figure class="shot"><img src="img/P016/kf057.jpg" alt="画面 05:52" loading="lazy"><figcaption>画面 05:52</figcaption></figure>
+<p><span class="tx">我们所实现的方法有两个缺点。</span><span class="ts">05:54</span></p>
+<p><span class="tx">也就是说，要以这种方式实现逻辑回归。</span><span class="ts">05:58</span></p>
+<figure class="shot"><img src="img/P016/kf058.jpg" alt="画面 06:00" loading="lazy"><figcaption>画面 06:00</figcaption></figure>
+<p><span class="tx">您需要写两重循环个。</span><span class="ts">06:02</span></p>
+<p><span class="tx">第一个 for 循环是用于在 m 训练样本上循环的。</span><span class="ts">06:04</span></p>
+<figure class="shot"><img src="img/P016/kf059.jpg" alt="画面 06:06" loading="lazy"><figcaption>画面 06:06</figcaption></figure>
+<p><span class="tx">第二个 for 循环是用于计算这里的所有特征。</span><span class="ts">06:07</span></p>
+<figure class="shot"><img src="img/P016/kf060.jpg" alt="画面 06:09" loading="lazy"><figcaption>画面 06:09</figcaption></figure>
+<p><span class="tx">在这个例子里。</span><span class="ts">06:12</span></p>
+<figure class="shot"><img src="img/P016/kf061.jpg" alt="画面 06:14" loading="lazy"><figcaption>画面 06:14</figcaption></figure>
+<p><span class="tx">但也许我们有更多的特征。</span><span class="ts">06:17</span></p>
+<p><span class="tx">你最终会在这里写 dw_1dw2。</span><span class="ts">06:19</span></p>
+<p><span class="tx">你对 dwt 的计算类似。</span><span class="ts">06:21</span></p>
+<p><span class="tx">所以，似乎你需要有一个 for 循环去计算这 n 个特征。</span><span class="ts">06:26</span></p>
+<figure class="shot"><img src="img/P016/kf062.jpg" alt="画面 06:28" loading="lazy"><figcaption>画面 06:28</figcaption></figure>
+<p><span class="tx">当你在实现深度学习算法时。</span><span class="ts">06:32</span></p>
+<figure class="shot"><img src="img/P016/kf063.jpg" alt="画面 06:34" loading="lazy"><figcaption>画面 06:34</figcaption></figure>
+<p><span class="tx">你会发现，有循环。</span><span class="ts">06:35</span></p>
+<figure class="shot"><img src="img/P016/kf064.jpg" alt="画面 06:37" loading="lazy"><figcaption>画面 06:37</figcaption></figure>
+<p><span class="tx">在你的代码里，会降低算法的运行效率。</span><span class="ts">06:38</span></p>
+<figure class="shot"><img src="img/P016/kf065.jpg" alt="画面 06:40" loading="lazy"><figcaption>画面 06:40</figcaption></figure>
+<p><span class="tx">所以在深度学习领域。</span><span class="ts">06:42</span></p>
+<p><span class="tx">我们会转移到一个越来越大的数据集。</span><span class="ts">06:44</span></p>
+<p><span class="tx">因此，能够实现您的算法，而无需使用显式。</span><span class="ts">06:47</span></p>
+<figure class="shot"><img src="img/P016/kf066.jpg" alt="画面 06:49" loading="lazy"><figcaption>画面 06:49</figcaption></figure>
+<p><span class="tx">循环是非常重要的，这将帮助您扩展到更大的数据集。</span><span class="ts">06:51</span></p>
+<figure class="shot"><img src="img/P016/kf067.jpg" alt="画面 06:53" loading="lazy"><figcaption>画面 06:53</figcaption></figure>
+<p><span class="tx">所以，事实证明，有一套技术叫矢量化。</span><span class="ts">06:55</span></p>
+<figure class="shot"><img src="img/P016/kf068.jpg" alt="画面 06:57" loading="lazy"><figcaption>画面 06:57</figcaption></figure>
+<p><span class="tx">技术，使您可以摆脱这些代码中的显式循环。</span><span class="ts">06:59</span></p>
+<figure class="shot"><img src="img/P016/kf069.jpg" alt="画面 07:01" loading="lazy"><figcaption>画面 07:01</figcaption></figure>
+<p><span class="tx">我认为在前深度学习时代。</span><span class="ts">07:04</span></p>
+<figure class="shot"><img src="img/P016/kf070.jpg" alt="画面 07:06" loading="lazy"><figcaption>画面 07:06</figcaption></figure>
+<p><span class="tx">那是在深度学习的兴起之前。</span><span class="ts">07:07</span></p>
+<p><span class="tx">矢量化是一个很好的个。</span><span class="ts">07:09</span></p>
+<p><span class="tx">所以你有时可以这样做，以加快你的代码，有时却不可以。</span><span class="ts">07:11</span></p>
+<figure class="shot"><img src="img/P016/kf071.jpg" alt="画面 07:13" loading="lazy"><figcaption>画面 07:13</figcaption></figure>
+<p><span class="tx">但在深度学习时代，矢量化。</span><span class="ts">07:15</span></p>
+<figure class="shot"><img src="img/P016/kf072.jpg" alt="画面 07:17" loading="lazy"><figcaption>画面 07:17</figcaption></figure>
+<p><span class="tx">是摆脱。</span><span class="ts">07:18</span></p>
+<p><span class="tx">像这样和这样的循环个个。</span><span class="ts">07:20</span></p>
+<p><span class="tx">已经变得非常重要。</span><span class="ts">07:21</span></p>
+<p><span class="tx">因为我们正在对越来越大的数据集进行训练。</span><span class="ts">07:23</span></p>
+<figure class="shot"><img src="img/P016/kf073.jpg" alt="画面 07:25" loading="lazy"><figcaption>画面 07:25</figcaption></figure>
+<p><span class="tx">所以你的代码真的需要非常高效。</span><span class="ts">07:27</span></p>
+<p><span class="tx">所以，在接下来的几个视频中，个个。</span><span class="ts">07:29</span></p>
+<figure class="shot"><img src="img/P016/kf074.jpg" alt="画面 07:29" loading="lazy"><figcaption>画面 07:29</figcaption></figure>
+<p><span class="tx">我们将讨论矢量化，以及如何。</span><span class="ts">07:31</span></p>
+<p><span class="tx">实现这一切，甚至不使用循环。</span><span class="ts">07:34</span></p>
+<p><span class="tx">所以，有了这个，我希望你有大概明白如何。</span><span class="ts">07:39</span></p>
+<p><span class="tx">实现逻辑回归或梯度下降，以实现逻辑回归。</span><span class="ts">07:42</span></p>
+<p><span class="tx">当您实现编程练习时，事情会变得更清楚。</span><span class="ts">07:46</span></p>
+<p><span class="tx">但在实际做编程练习之前。</span><span class="ts">07:49</span></p>
+<p><span class="tx">让我们先来谈谈矢量化，这样你就可以实现这所有的代码。</span><span class="ts">07:52</span></p>
+<p><span class="tx">实现一次梯度下降的送代，而不使用任何循环。</span><span class="ts">07:56</span></p>
+</main>
+<nav class="pager"><a href="P015.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P017.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 119 个带时间戳的段落、74 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P015.html" title="上一讲">↑</a><a href="P017.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

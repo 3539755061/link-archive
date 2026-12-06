@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 95 讲 2.6 解决数据不匹配问题 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程三 结构化机器学习项目</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 95 讲 2.6 解决数据不匹配问题</h1>
+<p class="lead"><span>课程三 结构化机器学习项目</span><span>第二周</span><span>10:09</span><span>分 P 95</span><span>164 段</span><span>105 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P094.html">← 上一讲</a><span class="mid">第 95 / 184 讲</span><a class="next" href="P096.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">如果训练集的分布。</span><span class="ts">00:00</span></p>
+<p><span class="tx">与你的开发集和测试集的分布不同。</span><span class="ts">00:03</span></p>
+<p><span class="tx">并且如果误差分析表明出现了数据不匹配的问题你该怎么解决？</span><span class="ts">00:05</span></p>
+<p><span class="tx">当然这个问题有系统的解决方案。</span><span class="ts">00:10</span></p>
+<p><span class="tx">但是先看看我们怎么尝试解决。</span><span class="ts">00:14</span></p>
+<p><span class="tx">如果发现出现了严重的数据不匹配问题。</span><span class="ts">00:16</span></p>
+<figure class="shot"><img src="img/P095/kf001.jpg" alt="画面 00:18" loading="lazy"><figcaption>画面 00:18</figcaption></figure>
+<p><span class="tx">我通常会人工地分析误差。</span><span class="ts">00:20</span></p>
+<figure class="shot"><img src="img/P095/kf002.jpg" alt="画面 00:22" loading="lazy"><figcaption>画面 00:22</figcaption></figure>
+<p><span class="tx">并且试着去理解训练集与开发/测试集之间的差异。</span><span class="ts">00:24</span></p>
+<figure class="shot"><img src="img/P095/kf003.jpg" alt="画面 00:26" loading="lazy"><figcaption>画面 00:26</figcaption></figure>
+<p><span class="tx">为了避免测试集上的过拟合。</span><span class="ts">00:32</span></p>
+<figure class="shot"><img src="img/P095/kf004.jpg" alt="画面 00:34" loading="lazy"><figcaption>画面 00:34</figcaption></figure>
+<p><span class="tx">技术上对误差分析来说。</span><span class="ts">00:35</span></p>
+<p><span class="tx">你的关注点应该只是开发集而不是测试集。</span><span class="ts">00:36</span></p>
+<figure class="shot"><img src="img/P095/kf005.jpg" alt="画面 00:38" loading="lazy"><figcaption>画面 00:38</figcaption></figure>
+<p><span class="tx">但举一个具体的例子。</span><span class="ts">00:40</span></p>
+<figure class="shot"><img src="img/P095/kf006.jpg" alt="画面 00:42" loading="lazy"><figcaption>画面 00:42</figcaption></figure>
+<p><span class="tx">当你在构建语音激活后视镜的应用时。</span><span class="ts">00:43</span></p>
+<figure class="shot"><img src="img/P095/kf007.jpg" alt="画面 00:45" loading="lazy"><figcaption>画面 00:45</figcaption></figure>
+<p><span class="tx">你可以看，但我想这些是语音。</span><span class="ts">00:47</span></p>
+<figure class="shot"><img src="img/P095/kf008.jpg" alt="画面 00:49" loading="lazy"><figcaption>画面 00:49</figcaption></figure>
+<p><span class="tx">那就去听开发集中的样本。</span><span class="ts">00:50</span></p>
+<p><span class="tx">弄明自开发集和你的训练集有什么不同。</span><span class="ts">00:54</span></p>
+<figure class="shot"><img src="img/P095/kf009.jpg" alt="画面 00:56" loading="lazy"><figcaption>画面 00:56</figcaption></figure>
+<p><span class="tx">比如说，你可能发现。</span><span class="ts">00:57</span></p>
+<p><span class="tx">开发集中的许多样本的噪声很大并且有大量的车辆噪音。</span><span class="ts">00:59</span></p>
+<figure class="shot"><img src="img/P095/kf010.jpg" alt="画面 01:01" loading="lazy"><figcaption>画面 01:01</figcaption></figure>
+<p><span class="tx">这是开发集不同于你测试集的一个方面。</span><span class="ts">01:04</span></p>
+<figure class="shot"><img src="img/P095/kf011.jpg" alt="画面 01:06" loading="lazy"><figcaption>画面 01:06</figcaption></figure>
+<p><span class="tx">也许你会发现其他类型的错误。</span><span class="ts">01:09</span></p>
+<figure class="shot"><img src="img/P095/kf012.jpg" alt="画面 01:11" loading="lazy"><figcaption>画面 01:11</figcaption></figure>
+<p><span class="tx">例如，在语音激活后视镜应用中。</span><span class="ts">01:12</span></p>
+<figure class="shot"><img src="img/P095/kf013.jpg" alt="画面 01:14" loading="lazy"><figcaption>画面 01:14</figcaption></figure>
+<p><span class="tx">你会发现它经常错误地识别。</span><span class="ts">01:18</span></p>
+<figure class="shot"><img src="img/P095/kf014.jpg" alt="画面 01:20" loading="lazy"><figcaption>画面 01:20</figcaption></figure>
+<p><span class="tx">街道号码.这是因为。</span><span class="ts">01:21</span></p>
+<p><span class="tx">很多的导航查询需要街道地址。</span><span class="ts">01:23</span></p>
+<p><span class="tx">因此，正确地获取街道号码是非常重要的。</span><span class="ts">01:26</span></p>
+<figure class="shot"><img src="img/P095/kf015.jpg" alt="画面 01:28" loading="lazy"><figcaption>画面 01:28</figcaption></figure>
+<p><span class="tx">当你研究开发集误差的本质时。</span><span class="ts">01:29</span></p>
+<figure class="shot"><img src="img/P095/kf016.jpg" alt="画面 01:31" loading="lazy"><figcaption>画面 01:31</figcaption></figure>
+<p><span class="tx">或当观察开发集。</span><span class="ts">01:32</span></p>
+<p><span class="tx">跟训练集相比存在怎样的差异或者难点时。</span><span class="ts">01:34</span></p>
+<figure class="shot"><img src="img/P095/kf017.jpg" alt="画面 01:36" loading="lazy"><figcaption>画面 01:36</figcaption></figure>
+<p><span class="tx">你所能做的就是想方设法使训练集更为相似。</span><span class="ts">01:38</span></p>
+<figure class="shot"><img src="img/P095/kf018.jpg" alt="画面 01:40" loading="lazy"><figcaption>画面 01:40</figcaption></figure>
+<p><span class="tx">或者也可以收集更多与开发/测试集较为相似的数据。</span><span class="ts">01:42</span></p>
+<figure class="shot"><img src="img/P095/kf019.jpg" alt="画面 01:44" loading="lazy"><figcaption>画面 01:44</figcaption></figure>
+<p><span class="tx">比方说，如果你发现车辆的背景噪声是主要的误差来源。</span><span class="ts">01:48</span></p>
+<figure class="shot"><img src="img/P095/kf020.jpg" alt="画面 01:50" loading="lazy"><figcaption>画面 01:50</figcaption></figure>
+<p><span class="tx">你可以模拟出车载噪声数据。</span><span class="ts">01:54</span></p>
+<figure class="shot"><img src="img/P095/kf021.jpg" alt="画面 01:56" loading="lazy"><figcaption>画面 01:56</figcaption></figure>
+<p><span class="tx">下张幻灯片将阐述更多操作方法。</span><span class="ts">02:01</span></p>
+<figure class="shot"><img src="img/P095/kf022.jpg" alt="画面 02:03" loading="lazy"><figcaption>画面 02:03</figcaption></figure>
+<p><span class="tx">或者当你发现你不能识别街道号码时。</span><span class="ts">02:04</span></p>
+<figure class="shot"><img src="img/P095/kf023.jpg" alt="画面 02:06" loading="lazy"><figcaption>画面 02:06</figcaption></figure>
+<p><span class="tx">也许你可以收集关于。</span><span class="ts">02:07</span></p>
+<figure class="shot"><img src="img/P095/kf024.jpg" alt="画面 02:09" loading="lazy"><figcaption>画面 02:09</figcaption></figure>
+<p><span class="tx">说话人数的数据并收入你的测试集。</span><span class="ts">02:11</span></p>
+<figure class="shot"><img src="img/P095/kf025.jpg" alt="画面 02:13" loading="lazy"><figcaption>画面 02:13</figcaption></figure>
+<p><span class="tx">我认为这张幻灯片可以给你的尝试提供一个粗略的方案。</span><span class="ts">02:16</span></p>
+<figure class="shot"><img src="img/P095/kf026.jpg" alt="画面 02:18" loading="lazy"><figcaption>画面 02:18</figcaption></figure>
+<p><span class="tx">但这不是一个系统化的过程并且。</span><span class="ts">02:21</span></p>
+<figure class="shot"><img src="img/P095/kf027.jpg" alt="画面 02:23" loading="lazy"><figcaption>画面 02:23</figcaption></figure>
+<p><span class="tx">我认为不能保证你获得所需的见解以取得进展。</span><span class="ts">02:24</span></p>
+<figure class="shot"><img src="img/P095/kf028.jpg" alt="画面 02:26" loading="lazy"><figcaption>画面 02:26</figcaption></figure>
+<p><span class="tx">但是我发现这人为的观察。</span><span class="ts">02:28</span></p>
+<figure class="shot"><img src="img/P095/kf029.jpg" alt="画面 02:30" loading="lazy"><figcaption>画面 02:30</figcaption></figure>
+<p><span class="tx">能使数据在我们所关心的维度上具有更强的相似性。</span><span class="ts">02:33</span></p>
+<figure class="shot"><img src="img/P095/kf030.jpg" alt="画面 02:35" loading="lazy"><figcaption>画面 02:35</figcaption></figure>
+<p><span class="tx">这对很多问题都有帮助。</span><span class="ts">02:36</span></p>
+<figure class="shot"><img src="img/P095/kf031.jpg" alt="画面 02:38" loading="lazy"><figcaption>画面 02:38</figcaption></figure>
+<p><span class="tx">因此，如果你的目标是使训练集与开发集更加相似。</span><span class="ts">02:40</span></p>
+<figure class="shot"><img src="img/P095/kf032.jpg" alt="画面 02:42" loading="lazy"><figcaption>画面 02:42</figcaption></figure>
+<p><span class="tx">这样有什么解决方法呢？</span><span class="ts">02:46</span></p>
+<figure class="shot"><img src="img/P095/kf033.jpg" alt="画面 02:48" loading="lazy"><figcaption>画面 02:48</figcaption></figure>
+<p><span class="tx">其中一个方法是你可以通过。</span><span class="ts">02:49</span></p>
+<p><span class="tx">人工数据合成。</span><span class="ts">02:51</span></p>
+<p><span class="tx">让我们在解决汽车噪声问题的背景下讨论这个问题。</span><span class="ts">02:53</span></p>
+<figure class="shot"><img src="img/P095/kf034.jpg" alt="画面 02:55" loading="lazy"><figcaption>画面 02:55</figcaption></figure>
+<p><span class="tx">为了构建一个语音识别系统。</span><span class="ts">02:57</span></p>
+<figure class="shot"><img src="img/P095/kf035.jpg" alt="画面 02:59" loading="lazy"><figcaption>画面 02:59</figcaption></figure>
+<p><span class="tx">你可能没有足够的车载音频数据。</span><span class="ts">03:00</span></p>
+<p><span class="tx">伴随车外的背景噪声。</span><span class="ts">03:02</span></p>
+<figure class="shot"><img src="img/P095/kf036.jpg" alt="画面 03:04" loading="lazy"><figcaption>画面 03:04</figcaption></figure>
+<p><span class="tx">高速公路的背景噪声等等。</span><span class="ts">03:05</span></p>
+<p><span class="tx">实际上有一种人工合成的方法。</span><span class="ts">03:08</span></p>
+<p><span class="tx">所以，假设你已经记录了。</span><span class="ts">03:10</span></p>
+<p><span class="tx">大量干净的、没有车辆背景噪声的音频。</span><span class="ts">03:12</span></p>
+<figure class="shot"><img src="img/P095/kf037.jpg" alt="画面 03:14" loading="lazy"><figcaption>画面 03:14</figcaption></figure>
+<p><span class="tx">这个是你的训练集中的一个示例。</span><span class="ts">03:16</span></p>
+<figure class="shot"><img src="img/P095/kf038.jpg" alt="画面 03:18" loading="lazy"><figcaption>画面 03:18</figcaption></figure>
+<p><span class="tx">而且，这个句子经常用在 AI 测试上。</span><span class="ts">03:22</span></p>
+<figure class="shot"><img src="img/P095/kf039.jpg" alt="画面 03:24" loading="lazy"><figcaption>画面 03:24</figcaption></figure>
+<p><span class="tx">因为这个短句包含了 A 到 Z 所有字母。</span><span class="ts">03:27</span></p>
+<figure class="shot"><img src="img/P095/kf040.jpg" alt="画面 03:29" loading="lazy"><figcaption>画面 03:29</figcaption></figure>
+<p><span class="tx">所以你会经常看到这个句子。</span><span class="ts">03:31</span></p>
+<p><span class="tx">但是，基于音频“快速的棕色狐狸跳过懒狗”。</span><span class="ts">03:33</span></p>
+<figure class="shot"><img src="img/P095/kf041.jpg" alt="画面 03:35" loading="lazy"><figcaption>画面 03:35</figcaption></figure>
+<p><span class="tx">你也可以得到这样的汽车噪声。</span><span class="ts">03:37</span></p>
+<figure class="shot"><img src="img/P095/kf042.jpg" alt="画面 03:39" loading="lazy"><figcaption>画面 03:39</figcaption></figure>
+<p><span class="tx">这就是汽车内部的声音。</span><span class="ts">03:47</span></p>
+<p><span class="tx">如果你安静地开车。</span><span class="ts">03:49</span></p>
+<p><span class="tx">如果你把这两个音频剪辑加在一起。</span><span class="ts">03:51</span></p>
+<figure class="shot"><img src="img/P095/kf043.jpg" alt="画面 03:53" loading="lazy"><figcaption>画面 03:53</figcaption></figure>
+<p><span class="tx">你可以合成出。</span><span class="ts">03:54</span></p>
+<p><span class="tx">“快速的棕色狐狸跳过懒狗”的声音。</span><span class="ts">03:56</span></p>
+<figure class="shot"><img src="img/P095/kf044.jpg" alt="画面 03:58" loading="lazy"><figcaption>画面 03:58</figcaption></figure>
+<p><span class="tx">如果你在嘈杂的车厢里说这句话它将听起来像这样。</span><span class="ts">03:59</span></p>
+<figure class="shot"><img src="img/P095/kf045.jpg" alt="画面 04:01" loading="lazy"><figcaption>画面 04:01</figcaption></figure>
+<p><span class="tx">因此，这是一个相对简单的音频合成示例。</span><span class="ts">04:07</span></p>
+<figure class="shot"><img src="img/P095/kf046.jpg" alt="画面 04:09" loading="lazy"><figcaption>画面 04:09</figcaption></figure>
+<p><span class="tx">实际上，你可以合成其他音频效果，比如。</span><span class="ts">04:11</span></p>
+<figure class="shot"><img src="img/P095/kf047.jpg" alt="画面 04:13" loading="lazy"><figcaption>画面 04:13</figcaption></figure>
+<p><span class="tx">回响，也就是你的声音。</span><span class="ts">04:15</span></p>
+<p><span class="tx">在汽车内壁上来回震动。</span><span class="ts">04:17</span></p>
+<figure class="shot"><img src="img/P095/kf048.jpg" alt="画面 04:17" loading="lazy"><figcaption>画面 04:17</figcaption></figure>
+<p><span class="tx">但通过人工合成数据。</span><span class="ts">04:20</span></p>
+<p><span class="tx">你可以够快速创建更多的数据。</span><span class="ts">04:23</span></p>
+<figure class="shot"><img src="img/P095/kf049.jpg" alt="画面 04:25" loading="lazy"><figcaption>画面 04:25</figcaption></figure>
+<p><span class="tx">听起来就好比不需要出门就能收集得到的车载音频。</span><span class="ts">04:27</span></p>
+<figure class="shot"><img src="img/P095/kf050.jpg" alt="画面 04:29" loading="lazy"><figcaption>画面 04:29</figcaption></figure>
+<p><span class="tx">也许数干或数万小时的车内音频数据。</span><span class="ts">04:33</span></p>
+<p><span class="tx">是从实际驾车时获取的。</span><span class="ts">04:35</span></p>
+<figure class="shot"><img src="img/P095/kf051.jpg" alt="画面 04:37" loading="lazy"><figcaption>画面 04:37</figcaption></figure>
+<p><span class="tx">因此，如果你的误差分析显示你应该尝试。</span><span class="ts">04:38</span></p>
+<figure class="shot"><img src="img/P095/kf052.jpg" alt="画面 04:40" loading="lazy"><figcaption>画面 04:40</figcaption></figure>
+<p><span class="tx">让你的数据听起来更像是在车里记录的。</span><span class="ts">04:42</span></p>
+<figure class="shot"><img src="img/P095/kf053.jpg" alt="画面 04:44" loading="lazy"><figcaption>画面 04:44</figcaption></figure>
+<p><span class="tx">那么这个过程能够让你合理地。</span><span class="ts">04:46</span></p>
+<p><span class="tx">合成这类型的数据，提供给你的训练算法。</span><span class="ts">04:48</span></p>
+<figure class="shot"><img src="img/P095/kf054.jpg" alt="画面 04:50" loading="lazy"><figcaption>画面 04:50</figcaption></figure>
+<p><span class="tx">现在有一点关于人工数据合成。</span><span class="ts">04:52</span></p>
+<figure class="shot"><img src="img/P095/kf055.jpg" alt="画面 04:54" loading="lazy"><figcaption>画面 04:54</figcaption></figure>
+<p><span class="tx">我想提出注意的是。</span><span class="ts">04:55</span></p>
+<figure class="shot"><img src="img/P095/kf056.jpg" alt="画面 04:57" loading="lazy"><figcaption>画面 04:57</figcaption></figure>
+<p><span class="tx">比如说，你有在安静的背景下记录的1万小时的数据。</span><span class="ts">04:58</span></p>
+<figure class="shot"><img src="img/P095/kf057.jpg" alt="画面 05:00" loading="lazy"><figcaption>画面 05:00</figcaption></figure>
+<p><span class="tx">并且其中有一个小时伴随着汽车噪声。</span><span class="ts">05:05</span></p>
+<figure class="shot"><img src="img/P095/kf058.jpg" alt="画面 05:07" loading="lazy"><figcaption>画面 05:07</figcaption></figure>
+<p><span class="tx">你可以尝试将这一个小时的。</span><span class="ts">05:12</span></p>
+<figure class="shot"><img src="img/P095/kf059.jpg" alt="画面 05:14" loading="lazy"><figcaption>画面 05:14</figcaption></figure>
+<p><span class="tx">汽车噪声反复循环1万次。</span><span class="ts">05:15</span></p>
+<p><span class="tx">目的是叠加这1万个小时在安静背景的音频数据。</span><span class="ts">05:18</span></p>
+<figure class="shot"><img src="img/P095/kf060.jpg" alt="画面 05:20" loading="lazy"><figcaption>画面 05:20</figcaption></figure>
+<p><span class="tx">如果你这样做，人耳听起来会觉得不错。</span><span class="ts">05:25</span></p>
+<figure class="shot"><img src="img/P095/kf061.jpg" alt="画面 05:27" loading="lazy"><figcaption>画面 05:27</figcaption></figure>
+<p><span class="tx">但是这里有可能。</span><span class="ts">05:30</span></p>
+<p><span class="tx">会使学习算法对这一小时的汽车噪声造成过度拟合。</span><span class="ts">05:31</span></p>
+<figure class="shot"><img src="img/P095/kf062.jpg" alt="画面 05:33" loading="lazy"><figcaption>画面 05:33</figcaption></figure>
+<p><span class="tx">特别的是，如果这组音频。</span><span class="ts">05:39</span></p>
+<figure class="shot"><img src="img/P095/kf063.jpg" alt="画面 05:41" loading="lazy"><figcaption>画面 05:41</figcaption></figure>
+<p><span class="tx">能够在汽车中收集。</span><span class="ts">05:45</span></p>
+<p><span class="tx">或者这组音频的背景噪声是你所能想象的。</span><span class="ts">05:53</span></p>
+<figure class="shot"><img src="img/P095/kf064.jpg" alt="画面 05:55" loading="lazy"><figcaption>画面 05:55</figcaption></figure>
+<p><span class="tx">如果你只有一个小时的汽车噪音背景。</span><span class="ts">05:57</span></p>
+<figure class="shot"><img src="img/P095/kf065.jpg" alt="画面 05:59" loading="lazy"><figcaption>画面 05:59</figcaption></figure>
+<p><span class="tx">你可能只会模拟这其中很小的一个子集。</span><span class="ts">06:00</span></p>
+<figure class="shot"><img src="img/P095/kf066.jpg" alt="画面 06:02" loading="lazy"><figcaption>画面 06:02</figcaption></figure>
+<p><span class="tx">从而只从这个很小的子集进行合成。</span><span class="ts">06:04</span></p>
+<figure class="shot"><img src="img/P095/kf067.jpg" alt="画面 06:06" loading="lazy"><figcaption>画面 06:06</figcaption></figure>
+<p><span class="tx">对于人类的听觉来说。</span><span class="ts">06:09</span></p>
+<p><span class="tx">因为一小时的汽车噪音这些音频没有任何问题。</span><span class="ts">06:11</span></p>
+<figure class="shot"><img src="img/P095/kf068.jpg" alt="画面 06:13" loading="lazy"><figcaption>画面 06:13</figcaption></figure>
+<p><span class="tx">听起来和其他时段的汽车噪音没有区别。</span><span class="ts">06:14</span></p>
+<figure class="shot"><img src="img/P095/kf069.jpg" alt="画面 06:16" loading="lazy"><figcaption>画面 06:16</figcaption></figure>
+<p><span class="tx">但是，有可能从这个很小的子集进行合成。</span><span class="ts">06:18</span></p>
+<figure class="shot"><img src="img/P095/kf070.jpg" alt="画面 06:20" loading="lazy"><figcaption>画面 06:20</figcaption></figure>
+<p><span class="tx">这个神经网络可能。</span><span class="ts">06:24</span></p>
+<p><span class="tx">会造成那一个小时的汽车噪音过拟合。</span><span class="ts">06:26</span></p>
+<figure class="shot"><img src="img/P095/kf071.jpg" alt="画面 06:28" loading="lazy"><figcaption>画面 06:28</figcaption></figure>
+<p><span class="tx">我不了解低成本地收集一万小时的。</span><span class="ts">06:31</span></p>
+<figure class="shot"><img src="img/P095/kf072.jpg" alt="画面 06:33" loading="lazy"><figcaption>画面 06:33</figcaption></figure>
+<p><span class="tx">汽车噪声数据的可行性有多大。</span><span class="ts">06:34</span></p>
+<figure class="shot"><img src="img/P095/kf073.jpg" alt="画面 06:36" loading="lazy"><figcaption>画面 06:36</figcaption></figure>
+<p><span class="tx">以便你不用不断地重复一小时的汽车噪音。</span><span class="ts">06:38</span></p>
+<p><span class="tx">而是使用1万小时的不重复的。</span><span class="ts">06:40</span></p>
+<figure class="shot"><img src="img/P095/kf074.jpg" alt="画面 06:42" loading="lazy"><figcaption>画面 06:42</figcaption></figure>
+<p><span class="tx">汽车噪声去叠加到1万小时的安静背景音频。</span><span class="ts">06:43</span></p>
+<figure class="shot"><img src="img/P095/kf075.jpg" alt="画面 06:45" loading="lazy"><figcaption>画面 06:45</figcaption></figure>
+<p><span class="tx">虽然不能保证可行性。</span><span class="ts">06:48</span></p>
+<figure class="shot"><img src="img/P095/kf076.jpg" alt="画面 06:50" loading="lazy"><figcaption>画面 06:50</figcaption></figure>
+<p><span class="tx">但是确实是有可能去使用一万小时的汽车噪声而不是那仅仅一小时。</span><span class="ts">06:51</span></p>
+<figure class="shot"><img src="img/P095/kf077.jpg" alt="画面 06:53" loading="lazy"><figcaption>画面 06:53</figcaption></figure>
+<p><span class="tx">这样通过学习算法可以提高性能。</span><span class="ts">06:57</span></p>
+<figure class="shot"><img src="img/P095/kf078.jpg" alt="画面 06:59" loading="lazy"><figcaption>画面 06:59</figcaption></figure>
+<p><span class="tx">并且对于人类听觉来说人工数据合成是一个挑战。</span><span class="ts">07:02</span></p>
+<figure class="shot"><img src="img/P095/kf079.jpg" alt="画面 07:04" loading="lazy"><figcaption>画面 07:04</figcaption></figure>
+<p><span class="tx">在你的听觉看来。</span><span class="ts">07:06</span></p>
+<p><span class="tx">这一万小时的声音和一小时没有区别。</span><span class="ts">07:08</span></p>
+<figure class="shot"><img src="img/P095/kf080.jpg" alt="画面 07:08" loading="lazy"><figcaption>画面 07:08</figcaption></figure>
+<p><span class="tx">因此你可能就不会再。</span><span class="ts">07:11</span></p>
+<figure class="shot"><img src="img/P095/kf081.jpg" alt="画面 07:13" loading="lazy"><figcaption>画面 07:13</figcaption></figure>
+<p><span class="tx">毫无意识地从更小的子集中。</span><span class="ts">07:14</span></p>
+<p><span class="tx">合成数据集。</span><span class="ts">07:17</span></p>
+<p><span class="tx">这里是另一个人工数据合成的例子。</span><span class="ts">07:20</span></p>
+<p><span class="tx">比方说你在构建自动驾驶车辆并且你想检测出。</span><span class="ts">07:24</span></p>
+<figure class="shot"><img src="img/P095/kf082.jpg" alt="画面 07:26" loading="lazy"><figcaption>画面 07:26</figcaption></figure>
+<p><span class="tx">这样的一辆车并用矩形框圈出。</span><span class="ts">07:27</span></p>
+<figure class="shot"><img src="img/P095/kf083.jpg" alt="画面 07:29" loading="lazy"><figcaption>画面 07:29</figcaption></figure>
+<p><span class="tx">很多人讨论的一个想法是。</span><span class="ts">07:32</span></p>
+<figure class="shot"><img src="img/P095/kf084.jpg" alt="画面 07:34" loading="lazy"><figcaption>画面 07:34</figcaption></figure>
+<p><span class="tx">为什么要用计算机图形学来模拟大量的汽车图片？</span><span class="ts">07:35</span></p>
+<figure class="shot"><img src="img/P095/kf085.jpg" alt="画面 07:37" loading="lazy"><figcaption>画面 07:37</figcaption></figure>
+<p><span class="tx">事实上，这里有几张。</span><span class="ts">07:40</span></p>
+<p><span class="tx">由计算机图形学来生成的汽车的图片。</span><span class="ts">07:42</span></p>
+<figure class="shot"><img src="img/P095/kf086.jpg" alt="画面 07:44" loading="lazy"><figcaption>画面 07:44</figcaption></figure>
+<p><span class="tx">我认为这些图形的效果是相当不错的。</span><span class="ts">07:45</span></p>
+<p><span class="tx">我能想象，通过合成像这样的图片。</span><span class="ts">07:47</span></p>
+<figure class="shot"><img src="img/P095/kf087.jpg" alt="画面 07:49" loading="lazy"><figcaption>画面 07:49</figcaption></figure>
+<p><span class="tx">你可以训练一个优秀的计算机视觉系统来检测车辆。</span><span class="ts">07:51</span></p>
+<figure class="shot"><img src="img/P095/kf088.jpg" alt="画面 07:53" loading="lazy"><figcaption>画面 07:53</figcaption></figure>
+<p><span class="tx">不幸的是，我在前面幻灯片画出的图片。</span><span class="ts">07:55</span></p>
+<p><span class="tx">可以再一次应用到这个设定中。</span><span class="ts">07:57</span></p>
+<figure class="shot"><img src="img/P095/kf089.jpg" alt="画面 07:59" loading="lazy"><figcaption>画面 07:59</figcaption></figure>
+<p><span class="tx">可能这是所有汽车的一个子集并且。</span><span class="ts">08:01</span></p>
+<figure class="shot"><img src="img/P095/kf090.jpg" alt="画面 08:03" loading="lazy"><figcaption>画面 08:03</figcaption></figure>
+<p><span class="tx">如果你对这些汽车中非常小的子集进行合成。</span><span class="ts">08:06</span></p>
+<figure class="shot"><img src="img/P095/kf091.jpg" alt="画面 08:08" loading="lazy"><figcaption>画面 08:08</figcaption></figure>
+<p><span class="tx">那么可能对人眼来说。</span><span class="ts">08:11</span></p>
+<p><span class="tx">这些合成的图像看上去没问题。</span><span class="ts">08:13</span></p>
+<figure class="shot"><img src="img/P095/kf092.jpg" alt="画面 08:13" loading="lazy"><figcaption>画面 08:13</figcaption></figure>
+<p><span class="tx">但是可能会对这个子集造成过拟合的问题。</span><span class="ts">08:16</span></p>
+<figure class="shot"><img src="img/P095/kf093.jpg" alt="画面 08:18" loading="lazy"><figcaption>画面 08:18</figcaption></figure>
+<p><span class="tx">特别的是，很多人纷纷提出一个想法。</span><span class="ts">08:19</span></p>
+<figure class="shot"><img src="img/P095/kf094.jpg" alt="画面 08:21" loading="lazy"><figcaption>画面 08:21</figcaption></figure>
+<p><span class="tx">一旦你发现一个电子游戏具有良好的汽车计算机图形。</span><span class="ts">08:24</span></p>
+<figure class="shot"><img src="img/P095/kf095.jpg" alt="画面 08:26" loading="lazy"><figcaption>画面 08:26</figcaption></figure>
+<p><span class="tx">并捕捉汽车图像获得一个庞大的汽车图片数据集。</span><span class="ts">08:27</span></p>
+<figure class="shot"><img src="img/P095/kf096.jpg" alt="画面 08:29" loading="lazy"><figcaption>画面 08:29</figcaption></figure>
+<p><span class="tx">事实证明，如果你在看在电子游戏。</span><span class="ts">08:32</span></p>
+<p><span class="tx">如果在电子游戏中有20辆各异的汽车。</span><span class="ts">08:34</span></p>
+<figure class="shot"><img src="img/P095/kf097.jpg" alt="画面 08:36" loading="lazy"><figcaption>画面 08:36</figcaption></figure>
+<p><span class="tx">那么电子游戏看起来没问题。</span><span class="ts">08:39</span></p>
+<p><span class="tx">因为你在电子游戏中驾驶汽车。</span><span class="ts">08:40</span></p>
+<figure class="shot"><img src="img/P095/kf098.jpg" alt="画面 08:42" loading="lazy"><figcaption>画面 08:42</figcaption></figure>
+<p><span class="tx">同时看到另外20辆汽车这看起来像一个相当接近现实的模拟。</span><span class="ts">08:43</span></p>
+<figure class="shot"><img src="img/P095/kf099.jpg" alt="画面 08:45" loading="lazy"><figcaption>画面 08:45</figcaption></figure>
+<p><span class="tx">但是现实中的汽车模型远多于20种。</span><span class="ts">08:48</span></p>
+<figure class="shot"><img src="img/P095/kf100.jpg" alt="画面 08:50" loading="lazy"><figcaption>画面 08:50</figcaption></figure>
+<p><span class="tx">并且如果你所合成的训练集中只包含20种汽车。</span><span class="ts">08:52</span></p>
+<figure class="shot"><img src="img/P095/kf101.jpg" alt="画面 08:54" loading="lazy"><figcaption>画面 08:54</figcaption></figure>
+<p><span class="tx">那么你的神经网络可能会对这20种汽车过拟合。</span><span class="ts">08:57</span></p>
+<figure class="shot"><img src="img/P095/kf102.jpg" alt="画面 08:59" loading="lazy"><figcaption>画面 08:59</figcaption></figure>
+<p><span class="tx">即使这些图像看起来很现实。</span><span class="ts">09:01</span></p>
+<figure class="shot"><img src="img/P095/kf103.jpg" alt="画面 09:03" loading="lazy"><figcaption>画面 09:03</figcaption></figure>
+<p><span class="tx">对于一个人来说也很难轻易辨别出来。</span><span class="ts">09:04</span></p>
+<figure class="shot"><img src="img/P095/kf104.jpg" alt="画面 09:06" loading="lazy"><figcaption>画面 09:06</figcaption></figure>
+<p><span class="tx">但实际上，你确实只涵盖了所有汽车的很小的一部分。</span><span class="ts">09:07</span></p>
+<figure class="shot"><img src="img/P095/kf105.jpg" alt="画面 09:09" loading="lazy"><figcaption>画面 09:09</figcaption></figure>
+<p><span class="tx">因此，总得来说，如果你认为你遇到了数据不匹配的问题。</span><span class="ts">09:12</span></p>
+<p><span class="tx">我推荐你做误差分析。</span><span class="ts">09:16</span></p>
+<p><span class="tx">或者观察一下训练集。</span><span class="ts">09:18</span></p>
+<p><span class="tx">或者观察一下开发集。</span><span class="ts">09:19</span></p>
+<p><span class="tx">以便试图深入了解这两种数据分布的不同所在。</span><span class="ts">09:21</span></p>
+<p><span class="tx">你可以设法来获得更多的。</span><span class="ts">09:25</span></p>
+<p><span class="tx">看起来更像你的开发集的训练数据。</span><span class="ts">09:27</span></p>
+<p><span class="tx">我们所讨论的一种方法是人工数据合成。</span><span class="ts">09:30</span></p>
+<p><span class="tx">并且人工数据合成的确能起到作用。</span><span class="ts">09:34</span></p>
+<p><span class="tx">在语音识别方面，我已经看到人工数据合成。</span><span class="ts">09:36</span></p>
+<p><span class="tx">显着提升了已经非常好的语音识别系统的性能。</span><span class="ts">09:40</span></p>
+<p><span class="tx">所以这种方法很好。</span><span class="ts">09:44</span></p>
+<p><span class="tx">但如果你使用人工数据合成。</span><span class="ts">09:46</span></p>
+<p><span class="tx">你必须小心并且记住，你是否可能意外地。</span><span class="ts">09:48</span></p>
+<p><span class="tx">模拟了所有可能样本的子集中的数据。</span><span class="ts">09:52</span></p>
+<p><span class="tx">这就是如何处理数据不匹配的问题。</span><span class="ts">09:58</span></p>
+<p><span class="tx">接下来，我想与你分享一些想法。</span><span class="ts">10:02</span></p>
+<p><span class="tx">关于如何同时从多种类型的数据中学习。</span><span class="ts">10:05</span></p>
+</main>
+<nav class="pager"><a href="P094.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P096.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 164 个带时间戳的段落、105 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P094.html" title="上一讲">↑</a><a href="P096.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

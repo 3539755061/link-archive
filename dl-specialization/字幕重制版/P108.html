@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 108 讲 1.8 简单卷积网络的示例 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程四 卷积神经网络</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 108 讲 1.8 简单卷积网络的示例</h1>
+<p class="lead"><span>课程四 卷积神经网络</span><span>第一周</span><span>8:32</span><span>分 P 108</span><span>105 段</span><span>78 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P107.html">← 上一讲</a><span class="mid">第 108 / 184 讲</span><a class="next" href="P109.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">在上一节课中，你看到了一层神经网络的的构造。</span><span class="ts">00:01</span></p>
+<figure class="shot"><img src="img/P108/kf001.jpg" alt="画面 00:03" loading="lazy"><figcaption>画面 00:03</figcaption></figure>
+<p><span class="tx">ConvNet 中的一个卷积层。</span><span class="ts">00:04</span></p>
+<p><span class="tx">现在我们来研究一个深度卷积神经网络的实例。</span><span class="ts">00:07</span></p>
+<p><span class="tx">这将会让你再次熟悉一些我们在。</span><span class="ts">00:13</span></p>
+<p><span class="tx">上一节课中靠近结尾的部分引入的一些概念和符号。</span><span class="ts">00:16</span></p>
+<p><span class="tx">假设我们有一张图像。</span><span class="ts">00:20</span></p>
+<figure class="shot"><img src="img/P108/kf002.jpg" alt="画面 00:22" loading="lazy"><figcaption>画面 00:22</figcaption></figure>
+<p><span class="tx">并且你想做图像分类，或图像识别。</span><span class="ts">00:23</span></p>
+<figure class="shot"><img src="img/P108/kf003.jpg" alt="画面 00:25" loading="lazy"><figcaption>画面 00:25</figcaption></figure>
+<p><span class="tx">输入为一个图像，×，然后判断这是不是一只猫，0或1。</span><span class="ts">00:27</span></p>
+<figure class="shot"><img src="img/P108/kf004.jpg" alt="画面 00:29" loading="lazy"><figcaption>画面 00:29</figcaption></figure>
+<p><span class="tx">所以这是一个分类问题。</span><span class="ts">00:32</span></p>
+<figure class="shot"><img src="img/P108/kf005.jpg" alt="画面 00:34" loading="lazy"><figcaption>画面 00:34</figcaption></figure>
+<p><span class="tx">让我们构建一个可用于此任务的 ConvNet 范例。</span><span class="ts">00:35</span></p>
+<figure class="shot"><img src="img/P108/kf006.jpg" alt="画面 00:37" loading="lazy"><figcaption>画面 00:37</figcaption></figure>
+<p><span class="tx">为举例起见，我将使用一个相当小的图像。</span><span class="ts">00:39</span></p>
+<figure class="shot"><img src="img/P108/kf007.jpg" alt="画面 00:41" loading="lazy"><figcaption>画面 00:41</figcaption></figure>
+<p><span class="tx">假设这个图像是39×39×3。</span><span class="ts">00:43</span></p>
+<figure class="shot"><img src="img/P108/kf008.jpg" alt="画面 00:45" loading="lazy"><figcaption>画面 00:45</figcaption></figure>
+<p><span class="tx">这个假设只是为了使得有些计算更加简单。</span><span class="ts">00:49</span></p>
+<figure class="shot"><img src="img/P108/kf009.jpg" alt="画面 00:51" loading="lazy"><figcaption>画面 00:51</figcaption></figure>
+<p><span class="tx">因此，第 O 层中的 nH（高度）和 nW（宽度）都。</span><span class="ts">00:52</span></p>
+<figure class="shot"><img src="img/P108/kf010.jpg" alt="画面 00:54" loading="lazy"><figcaption>画面 00:54</figcaption></figure>
+<p><span class="tx">因此，第0层中的 nH 和 nW 都为39。</span><span class="ts">00:58</span></p>
+<figure class="shot"><img src="img/P108/kf011.jpg" alt="画面 01:00" loading="lazy"><figcaption>画面 01:00</figcaption></figure>
+<p><span class="tx">然后通道数为3。</span><span class="ts">01:01</span></p>
+<p><span class="tx">假设第一层使用一组3乘3过滤器。</span><span class="ts">01:07</span></p>
+<p><span class="tx">来检测特征，所以，f=3，或写成 f1=3。</span><span class="ts">01:12</span></p>
+<figure class="shot"><img src="img/P108/kf012.jpg" alt="画面 01:14" loading="lazy"><figcaption>画面 01:14</figcaption></figure>
+<p><span class="tx">因为我们使用的是一个3x3的过程。</span><span class="ts">01:17</span></p>
+<figure class="shot"><img src="img/P108/kf013.jpg" alt="画面 01:19" loading="lazy"><figcaption>画面 01:19</figcaption></figure>
+<p><span class="tx">假设我们使用为1的步长（stride）不使用填充（padding）。</span><span class="ts">01:21</span></p>
+<figure class="shot"><img src="img/P108/kf014.jpg" alt="画面 01:23" loading="lazy"><figcaption>画面 01:23</figcaption></figure>
+<p><span class="tx">使用相同的卷积，假设你有10过滤器。</span><span class="ts">01:27</span></p>
+<figure class="shot"><img src="img/P108/kf015.jpg" alt="画面 01:29" loading="lazy"><figcaption>画面 01:29</figcaption></figure>
+<p><span class="tx">那神经网络下一层的激活数。</span><span class="ts">01:35</span></p>
+<figure class="shot"><img src="img/P108/kf016.jpg" alt="画面 01:37" loading="lazy"><figcaption>画面 01:37</figcaption></figure>
+<p><span class="tx">这里10因为你使用了10个过滤器。</span><span class="ts">01:44</span></p>
+<p><span class="tx">37来自以下公式。</span><span class="ts">01:50</span></p>
+<p><span class="tx">所以这就是为什么输出是37×37，这是一个有效的卷积。</span><span class="ts">02:11</span></p>
+<figure class="shot"><img src="img/P108/kf017.jpg" alt="画面 02:13" loading="lazy"><figcaption>画面 02:13</figcaption></figure>
+<p><span class="tx">并且这就是输出的大小。</span><span class="ts">02:15</span></p>
+<figure class="shot"><img src="img/P108/kf018.jpg" alt="画面 02:17" loading="lazy"><figcaption>画面 02:17</figcaption></figure>
+<figure class="shot"><img src="img/P108/kf019.jpg" alt="画面 02:20" loading="lazy"><figcaption>画面 02:20</figcaption></figure>
+<figure class="shot"><img src="img/P108/kf020.jpg" alt="画面 02:27" loading="lazy"><figcaption>画面 02:27</figcaption></figure>
+<p><span class="tx">nc[1]同时也等于第一层的过滤器的数量。</span><span class="ts">02:31</span></p>
+<p><span class="tx">因此，这就是第一层的激活的维度。</span><span class="ts">02:37</span></p>
+<figure class="shot"><img src="img/P108/kf021.jpg" alt="画面 02:39" loading="lazy"><figcaption>画面 02:39</figcaption></figure>
+<p><span class="tx">假设你现在有另一个卷积层。</span><span class="ts">02:44</span></p>
+<p><span class="tx">而且假设这次你使用5×5个过滤器。</span><span class="ts">02:46</span></p>
+<figure class="shot"><img src="img/P108/kf022.jpg" alt="画面 02:48" loading="lazy"><figcaption>画面 02:48</figcaption></figure>
+<p><span class="tx">所以，用我们的符号表示，下一个层神经网络的 f[2]=5。</span><span class="ts">02:49</span></p>
+<figure class="shot"><img src="img/P108/kf023.jpg" alt="画面 02:51" loading="lazy"><figcaption>画面 02:51</figcaption></figure>
+<p><span class="tx">假设这次使用2作为步长。</span><span class="ts">02:55</span></p>
+<figure class="shot"><img src="img/P108/kf024.jpg" alt="画面 02:57" loading="lazy"><figcaption>画面 02:57</figcaption></figure>
+<p><span class="tx">和20个过滤器。</span><span class="ts">03:04</span></p>
+<p><span class="tx">那这次的输出的纬度将会是。</span><span class="ts">03:10</span></p>
+<figure class="shot"><img src="img/P108/kf025.jpg" alt="画面 03:12" loading="lazy"><figcaption>画面 03:12</figcaption></figure>
+<p><span class="tx">请注意，因为你现在使用的步长为2。</span><span class="ts">03:21</span></p>
+<p><span class="tx">维度收缩得更快。</span><span class="ts">03:24</span></p>
+<p><span class="tx">37×37下降因子稍微超过2，到17×17。</span><span class="ts">03:26</span></p>
+<figure class="shot"><img src="img/P108/kf026.jpg" alt="画面 03:28" loading="lazy"><figcaption>画面 03:28</figcaption></figure>
+<p><span class="tx">因为使用20个过滤器，所以现在的通道数是20。</span><span class="ts">03:33</span></p>
+<figure class="shot"><img src="img/P108/kf027.jpg" alt="画面 03:35" loading="lazy"><figcaption>画面 03:35</figcaption></figure>
+<p><span class="tx">所以这里的激活 a2。</span><span class="ts">03:38</span></p>
+<figure class="shot"><img src="img/P108/kf028.jpg" alt="画面 03:40" loading="lazy"><figcaption>画面 03:40</figcaption></figure>
+<p><span class="tx">将是这个维度。</span><span class="ts">03:43</span></p>
+<p><span class="tx">好，让我们再加最后一个卷积层。</span><span class="ts">03:56</span></p>
+<p><span class="tx">假设你还是使用5×5过滤器。</span><span class="ts">03:59</span></p>
+<figure class="shot"><img src="img/P108/kf029.jpg" alt="画面 04:01" loading="lazy"><figcaption>画面 04:01</figcaption></figure>
+<p><span class="tx">同时步长为2。</span><span class="ts">04:05</span></p>
+<p><span class="tx">如果你这样做，通过计算，你将得到7×7。</span><span class="ts">04:08</span></p>
+<figure class="shot"><img src="img/P108/kf030.jpg" alt="画面 04:10" loading="lazy"><figcaption>画面 04:10</figcaption></figure>
+<p><span class="tx">假设您使用40过滤器，没有填充，40过滤器。</span><span class="ts">04:14</span></p>
+<figure class="shot"><img src="img/P108/kf031.jpg" alt="画面 04:16" loading="lazy"><figcaption>画面 04:16</figcaption></figure>
+<p><span class="tx">你将会得到7×7×40。</span><span class="ts">04:20</span></p>
+<figure class="shot"><img src="img/P108/kf032.jpg" alt="画面 04:22" loading="lazy"><figcaption>画面 04:22</figcaption></figure>
+<p><span class="tx">所以现在你所做的是，把39×39×3的输入图像。</span><span class="ts">04:23</span></p>
+<figure class="shot"><img src="img/P108/kf033.jpg" alt="画面 04:25" loading="lazy"><figcaption>画面 04:25</figcaption></figure>
+<p><span class="tx">计算出此图像的7×7×40特征。</span><span class="ts">04:30</span></p>
+<figure class="shot"><img src="img/P108/kf034.jpg" alt="画面 04:32" loading="lazy"><figcaption>画面 04:32</figcaption></figure>
+<p><span class="tx">最后.通常会做的是，如果你把这个7×7×40。</span><span class="ts">04:35</span></p>
+<figure class="shot"><img src="img/P108/kf035.jpg" alt="画面 04:37" loading="lazy"><figcaption>画面 04:37</figcaption></figure>
+<p><span class="tx">7乘以7乘以40实际上是1960。</span><span class="ts">04:42</span></p>
+<figure class="shot"><img src="img/P108/kf036.jpg" alt="画面 04:44" loading="lazy"><figcaption>画面 04:44</figcaption></figure>
+<p><span class="tx">现在，我们可以把这些特征。</span><span class="ts">04:46</span></p>
+<figure class="shot"><img src="img/P108/kf037.jpg" alt="画面 04:48" loading="lazy"><figcaption>画面 04:48</figcaption></figure>
+<p><span class="tx">展开为1960个单元，对吧。</span><span class="ts">04:51</span></p>
+<figure class="shot"><img src="img/P108/kf038.jpg" alt="画面 04:53" loading="lazy"><figcaption>画面 04:53</figcaption></figure>
+<p><span class="tx">扁平化成一个向量。</span><span class="ts">04:56</span></p>
+<p><span class="tx">然后将其输入到一个逻辑回归或 softmax 单元。</span><span class="ts">05:00</span></p>
+<figure class="shot"><img src="img/P108/kf039.jpg" alt="画面 05:02" loading="lazy"><figcaption>画面 05:02</figcaption></figure>
+<p><span class="tx">“有猫“或者“无猫取决于你是在试图识别（二元。</span><span class="ts">05:08</span></p>
+<figure class="shot"><img src="img/P108/kf040.jpg" alt="画面 05:10" loading="lazy"><figcaption>画面 05:10</figcaption></figure>
+<p><span class="tx">或者试图识别任意的 k 种东西（多元。</span><span class="ts">05:12</span></p>
+<figure class="shot"><img src="img/P108/kf041.jpg" alt="画面 05:14" loading="lazy"><figcaption>画面 05:14</figcaption></figure>
+<p><span class="tx">这就会给出神经网络的最终预测输出。</span><span class="ts">05:16</span></p>
+<figure class="shot"><img src="img/P108/kf042.jpg" alt="画面 05:18" loading="lazy"><figcaption>画面 05:18</figcaption></figure>
+<p><span class="tx">所以，要清楚，这最后一步只是采取所有这些数字。</span><span class="ts">05:21</span></p>
+<figure class="shot"><img src="img/P108/kf043.jpg" alt="画面 05:23" loading="lazy"><figcaption>画面 05:23</figcaption></figure>
+<p><span class="tx">所有1960数字，并展开他们成为一个非常长的矢量。</span><span class="ts">05:27</span></p>
+<figure class="shot"><img src="img/P108/kf044.jpg" alt="画面 05:29" loading="lazy"><figcaption>画面 05:29</figcaption></figure>
+<p><span class="tx">所以，你只是有一个长的向量，你可以输送到 softmax，直到它是。</span><span class="ts">05:33</span></p>
+<figure class="shot"><img src="img/P108/kf045.jpg" alt="画面 05:35" loading="lazy"><figcaption>画面 05:35</figcaption></figure>
+<p><span class="tx">为了做出最终预测输出的一个回归。</span><span class="ts">05:37</span></p>
+<figure class="shot"><img src="img/P108/kf046.jpg" alt="画面 05:39" loading="lazy"><figcaption>画面 05:39</figcaption></figure>
+<p><span class="tx">所以这将是一个非常典型的 ConvNet 的例子。</span><span class="ts">05:42</span></p>
+<figure class="shot"><img src="img/P108/kf047.jpg" alt="画面 05:44" loading="lazy"><figcaption>画面 05:44</figcaption></figure>
+<p><span class="tx">卷积神经网络设计中的许多工作是选择。</span><span class="ts">05:48</span></p>
+<figure class="shot"><img src="img/P108/kf048.jpg" alt="画面 05:50" loading="lazy"><figcaption>画面 05:50</figcaption></figure>
+<p><span class="tx">像这样的超参数（hyperparameter）：总单元数是多少?。</span><span class="ts">05:52</span></p>
+<figure class="shot"><img src="img/P108/kf049.jpg" alt="画面 05:54" loading="lazy"><figcaption>画面 05:54</figcaption></figure>
+<p><span class="tx">步长是什么？</span><span class="ts">05:55</span></p>
+<p><span class="tx">padding 是多少和使用了多少过滤器？</span><span class="ts">05:56</span></p>
+<figure class="shot"><img src="img/P108/kf050.jpg" alt="画面 05:58" loading="lazy"><figcaption>画面 05:58</figcaption></figure>
+<p><span class="tx">在本周晚些时候以及下周，我们将给一些。</span><span class="ts">06:01</span></p>
+<figure class="shot"><img src="img/P108/kf051.jpg" alt="画面 06:03" loading="lazy"><figcaption>画面 06:03</figcaption></figure>
+<p><span class="tx">关于如何做出这些选择的一些建议和指导方针。</span><span class="ts">06:04</span></p>
+<figure class="shot"><img src="img/P108/kf052.jpg" alt="画面 06:06" loading="lazy"><figcaption>画面 06:06</figcaption></figure>
+<p><span class="tx">但是就目前而言，我们要记住的一件事是随着你建的神经网络越来越深。</span><span class="ts">06:08</span></p>
+<figure class="shot"><img src="img/P108/kf053.jpg" alt="画面 06:10" loading="lazy"><figcaption>画面 06:10</figcaption></figure>
+<p><span class="tx">图像都是比较大的，例如39乘39通常你开始的时候。</span><span class="ts">06:13</span></p>
+<figure class="shot"><img src="img/P108/kf054.jpg" alt="画面 06:15" loading="lazy"><figcaption>画面 06:15</figcaption></figure>
+<p><span class="tx">高度和宽度在保持不变一阵子后。</span><span class="ts">06:18</span></p>
+<figure class="shot"><img src="img/P108/kf055.jpg" alt="画面 06:20" loading="lazy"><figcaption>画面 06:20</figcaption></figure>
+<p><span class="tx">随着你在神经网络中的深入，逐渐变小。</span><span class="ts">06:22</span></p>
+<figure class="shot"><img src="img/P108/kf056.jpg" alt="画面 06:24" loading="lazy"><figcaption>画面 06:24</figcaption></figure>
+<p><span class="tx">在我们的这个例子里，它从39到37到17到14。</span><span class="ts">06:26</span></p>
+<figure class="shot"><img src="img/P108/kf057.jpg" alt="画面 06:28" loading="lazy"><figcaption>画面 06:28</figcaption></figure>
+<p><span class="tx">不好意思，是39到37到17到7。</span><span class="ts">06:30</span></p>
+<figure class="shot"><img src="img/P108/kf058.jpg" alt="画面 06:32" loading="lazy"><figcaption>画面 06:32</figcaption></figure>
+<p><span class="tx">而频道的数目一般会增加。</span><span class="ts">06:34</span></p>
+<figure class="shot"><img src="img/P108/kf059.jpg" alt="画面 06:36" loading="lazy"><figcaption>画面 06:36</figcaption></figure>
+<p><span class="tx">它已经从3到10到20到40。</span><span class="ts">06:37</span></p>
+<figure class="shot"><img src="img/P108/kf060.jpg" alt="画面 06:39" loading="lazy"><figcaption>画面 06:39</figcaption></figure>
+<p><span class="tx">而你会在许多其他卷积神经网络中看到这样的一种常见的趋势。</span><span class="ts">06:42</span></p>
+<figure class="shot"><img src="img/P108/kf061.jpg" alt="画面 06:44" loading="lazy"><figcaption>画面 06:44</figcaption></figure>
+<p><span class="tx">因此，我们将在以后的视频中给出更多如何设计这些参数的指导。</span><span class="ts">06:48</span></p>
+<figure class="shot"><img src="img/P108/kf062.jpg" alt="画面 06:50" loading="lazy"><figcaption>画面 06:50</figcaption></figure>
+<p><span class="tx">但你现在已经看到了一个卷积神经网络的第一个例子。</span><span class="ts">06:53</span></p>
+<figure class="shot"><img src="img/P108/kf063.jpg" alt="画面 06:55" loading="lazy"><figcaption>画面 06:55</figcaption></figure>
+<p><span class="tx">或者简称为 ConvNet。</span><span class="ts">06:58</span></p>
+<p><span class="tx">恭喜你。</span><span class="ts">07:00</span></p>
+<figure class="shot"><img src="img/P108/kf064.jpg" alt="画面 07:00" loading="lazy"><figcaption>画面 07:00</figcaption></figure>
+<p><span class="tx">事实证明，在一个典型的 ConvNet。</span><span class="ts">07:03</span></p>
+<figure class="shot"><img src="img/P108/kf065.jpg" alt="画面 07:05" loading="lazy"><figcaption>画面 07:05</figcaption></figure>
+<p><span class="tx">通常有三种类型的层。</span><span class="ts">07:06</span></p>
+<p><span class="tx">一个是卷积层，通常我们会将其表示为一个 Conv 层。</span><span class="ts">07:08</span></p>
+<figure class="shot"><img src="img/P108/kf066.jpg" alt="画面 07:10" loading="lazy"><figcaption>画面 07:10</figcaption></figure>
+<p><span class="tx">这就是我们在前面的网络中使用的。</span><span class="ts">07:14</span></p>
+<figure class="shot"><img src="img/P108/kf067.jpg" alt="画面 07:16" loading="lazy"><figcaption>画面 07:16</figcaption></figure>
+<p><span class="tx">事实证明，还有两种常见的层类型。</span><span class="ts">07:17</span></p>
+<figure class="shot"><img src="img/P108/kf068.jpg" alt="画面 07:19" loading="lazy"><figcaption>画面 07:19</figcaption></figure>
+<p><span class="tx">你没有看到，但是我们会在后面的几个视频中讲到。</span><span class="ts">07:21</span></p>
+<figure class="shot"><img src="img/P108/kf069.jpg" alt="画面 07:23" loading="lazy"><figcaption>画面 07:23</figcaption></figure>
+<p><span class="tx">一个称为“池”层，通常我会直接称为池。</span><span class="ts">07:24</span></p>
+<figure class="shot"><img src="img/P108/kf070.jpg" alt="画面 07:26" loading="lazy"><figcaption>画面 07:26</figcaption></figure>
+<p><span class="tx">最后是一个完全连通的层称为 FC。</span><span class="ts">07:29</span></p>
+<figure class="shot"><img src="img/P108/kf071.jpg" alt="画面 07:31" loading="lazy"><figcaption>画面 07:31</figcaption></figure>
+<p><span class="tx">虽然我们可能只是使用。</span><span class="ts">07:33</span></p>
+<figure class="shot"><img src="img/P108/kf072.jpg" alt="画面 07:35" loading="lazy"><figcaption>画面 07:35</figcaption></figure>
+<p><span class="tx">卷积层来设计一个相当好的神经网络，大多数神经网络架构也将有几个池层。</span><span class="ts">07:37</span></p>
+<figure class="shot"><img src="img/P108/kf073.jpg" alt="画面 07:39" loading="lazy"><figcaption>画面 07:39</figcaption></figure>
+<p><span class="tx">和几个完全连接层。</span><span class="ts">07:42</span></p>
+<figure class="shot"><img src="img/P108/kf074.jpg" alt="画面 07:46" loading="lazy"><figcaption>画面 07:46</figcaption></figure>
+<p><span class="tx">幸运的是池层和。</span><span class="ts">07:47</span></p>
+<p><span class="tx">些完全连接层比卷积层要简单一！</span><span class="ts">07:49</span></p>
+<figure class="shot"><img src="img/P108/kf075.jpg" alt="画面 07:51" loading="lazy"><figcaption>画面 07:51</figcaption></figure>
+<p><span class="tx">因此，我们将在下两节课中做简单的介绍。</span><span class="ts">07:55</span></p>
+<figure class="shot"><img src="img/P108/kf076.jpg" alt="画面 07:57" loading="lazy"><figcaption>画面 07:57</figcaption></figure>
+<p><span class="tx">你将对卷积神经网络中所有常见的层都有一个感觉。</span><span class="ts">07:59</span></p>
+<figure class="shot"><img src="img/P108/kf077.jpg" alt="画面 08:01" loading="lazy"><figcaption>画面 08:01</figcaption></figure>
+<p><span class="tx">你将会够构建比我们刚刚展示的。</span><span class="ts">08:04</span></p>
+<figure class="shot"><img src="img/P108/kf078.jpg" alt="画面 08:06" loading="lazy"><figcaption>画面 08:06</figcaption></figure>
+<p><span class="tx">更强大的神经网络。</span><span class="ts">08:07</span></p>
+<p><span class="tx">再次恭喜你看到你的第一个完整的卷积神经网络。</span><span class="ts">08:09</span></p>
+<p><span class="tx">我们还将在本周晚些时候讨论如何训练这些网络。</span><span class="ts">08:15</span></p>
+<p><span class="tx">但是在那之前，我们会先简单地谈谈池层和完全连接层。</span><span class="ts">08:19</span></p>
+<p><span class="tx">我们将使用熟悉的反向传播。</span><span class="ts">08:23</span></p>
+<p><span class="tx">来练这些网络。</span><span class="ts">08:25</span></p>
+<p><span class="tx">但在下一节课中，让我们快速了解如何实现。</span><span class="ts">08:27</span></p>
+<p><span class="tx">ConvNet 中的某个池层。</span><span class="ts">08:31</span></p>
+</main>
+<nav class="pager"><a href="P107.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P109.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 105 个带时间戳的段落、78 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P107.html" title="上一讲">↑</a><a href="P109.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

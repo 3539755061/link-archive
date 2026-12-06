@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 56 讲 1.13 梯度检验 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 改善深层神经网络</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 56 讲 1.13 梯度检验</h1>
+<p class="lead"><span>课程二 改善深层神经网络</span><span>第一周</span><span>6:35</span><span>分 P 56</span><span>98 段</span><span>67 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P055.html">← 上一讲</a><span class="mid">第 56 / 184 讲</span><a class="next" href="P057.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">梯度检验节省了我大量的时间。</span><span class="ts">00:01</span></p>
+<p><span class="tx">还帮我多次找出了反向传播代码中的错误。</span><span class="ts">00:04</span></p>
+<p><span class="tx">接下来我将介绍怎么用梯度检验来调试代码。</span><span class="ts">00:09</span></p>
+<p><span class="tx">并检验你的反向传播代码。</span><span class="ts">00:11</span></p>
+<figure class="shot"><img src="img/P056/kf001.jpg" alt="画面 00:14" loading="lazy"><figcaption>画面 00:14</figcaption></figure>
+<p><span class="tx">你刚刚写的神经网络里有一些参数从 W1，B1，一直到，WL，bL。</span><span class="ts">00:15</span></p>
+<figure class="shot"><img src="img/P056/kf002.jpg" alt="画面 00:17" loading="lazy"><figcaption>画面 00:17</figcaption></figure>
+<p><span class="tx">要实现梯度检查算法首先要把你的所有参数。</span><span class="ts">00:21</span></p>
+<figure class="shot"><img src="img/P056/kf003.jpg" alt="画面 00:23" loading="lazy"><figcaption>画面 00:23</figcaption></figure>
+<p><span class="tx">重新拼成一个巨大的参数向量0。</span><span class="ts">00:24</span></p>
+<figure class="shot"><img src="img/P056/kf004.jpg" alt="画面 00:26" loading="lazy"><figcaption>画面 00:26</figcaption></figure>
+<p><span class="tx">你需要做的就是把 W 矩阵转化成一个向量。</span><span class="ts">00:29</span></p>
+<figure class="shot"><img src="img/P056/kf005.jpg" alt="画面 00:31" loading="lazy"><figcaption>画面 00:31</figcaption></figure>
+<p><span class="tx">把所有的 W 矩阵都转化成向量。</span><span class="ts">00:35</span></p>
+<figure class="shot"><img src="img/P056/kf006.jpg" alt="画面 00:37" loading="lazy"><figcaption>画面 00:37</figcaption></figure>
+<p><span class="tx">然后把他们首尾相接拼在一起。</span><span class="ts">00:40</span></p>
+<figure class="shot"><img src="img/P056/kf007.jpg" alt="画面 00:42" loading="lazy"><figcaption>画面 00:42</figcaption></figure>
+<p><span class="tx">成为一个巨大的参数向量0。</span><span class="ts">00:46</span></p>
+<p><span class="tx">之前代价函数是所有 W 和 b 的函数。</span><span class="ts">00:47</span></p>
+<figure class="shot"><img src="img/P056/kf008.jpg" alt="画面 00:49" loading="lazy"><figcaption>画面 00:49</figcaption></figure>
+<p><span class="tx">经过向量转化后它变成了日的函数。</span><span class="ts">00:53</span></p>
+<figure class="shot"><img src="img/P056/kf009.jpg" alt="画面 00:55" loading="lazy"><figcaption>画面 00:55</figcaption></figure>
+<p><span class="tx">W 和 b 按照同样的顺序转化后。</span><span class="ts">00:59</span></p>
+<figure class="shot"><img src="img/P056/kf010.jpg" alt="画面 01:02" loading="lazy"><figcaption>画面 01:02</figcaption></figure>
+<p><span class="tx">你也可以把 dW[11.dB[1]等等参数都转化成。</span><span class="ts">01:03</span></p>
+<figure class="shot"><img src="img/P056/kf011.jpg" alt="画面 01:05" loading="lazy"><figcaption>画面 01:05</figcaption></figure>
+<p><span class="tx">和 e 的维度相同的向量 de。</span><span class="ts">01:08</span></p>
+<figure class="shot"><img src="img/P056/kf012.jpg" alt="画面 01:10" loading="lazy"><figcaption>画面 01:10</figcaption></figure>
+<p><span class="tx">和之前一样.把 dW[1]转化成向量 db[1]已经是向量。</span><span class="ts">01:13</span></p>
+<figure class="shot"><img src="img/P056/kf013.jpg" alt="画面 01:15" loading="lazy"><figcaption>画面 01:15</figcaption></figure>
+<p><span class="tx">把所有的 dW 矩阵转化成向量。</span><span class="ts">01:18</span></p>
+<figure class="shot"><img src="img/P056/kf014.jpg" alt="画面 01:20" loading="lazy"><figcaption>画面 01:20</figcaption></figure>
+<p><span class="tx">记住 dW[1]和 W[1]的维度相同。</span><span class="ts">01:22</span></p>
+<figure class="shot"><img src="img/P056/kf015.jpg" alt="画面 01:24" loading="lazy"><figcaption>画面 01:24</figcaption></figure>
+<figure class="shot"><img src="img/P056/kf016.jpg" alt="画面 01:27" loading="lazy"><figcaption>画面 01:27</figcaption></figure>
+<p><span class="tx">经过相同的矩阵转化和向量拼接之后。</span><span class="ts">01:28</span></p>
+<figure class="shot"><img src="img/P056/kf017.jpg" alt="画面 01:30" loading="lazy"><figcaption>画面 01:30</figcaption></figure>
+<p><span class="tx">你就把所有的微分也转化成一个参数向量 de。</span><span class="ts">01:32</span></p>
+<figure class="shot"><img src="img/P056/kf018.jpg" alt="画面 01:34" loading="lazy"><figcaption>画面 01:34</figcaption></figure>
+<p><span class="tx">de 和 e 的维度一样。</span><span class="ts">01:37</span></p>
+<p><span class="tx">现在的问题是0是代价函数的梯度。</span><span class="ts">01:39</span></p>
+<figure class="shot"><img src="img/P056/kf019.jpg" alt="画面 01:39" loading="lazy"><figcaption>画面 01:39</figcaption></figure>
+<p><span class="tx">或者斜率吗？</span><span class="ts">01:44</span></p>
+<figure class="shot"><img src="img/P056/kf020.jpg" alt="画面 01:46" loading="lazy"><figcaption>画面 01:46</figcaption></figure>
+<p><span class="tx">接下来就是如何编写梯度检验算法。</span><span class="ts">01:48</span></p>
+<figure class="shot"><img src="img/P056/kf021.jpg" alt="画面 01:52" loading="lazy"><figcaption>画面 01:52</figcaption></figure>
+<p><span class="tx">现在代价函数是0的函数。</span><span class="ts">01:53</span></p>
+<figure class="shot"><img src="img/P056/kf022.jpg" alt="画面 01:55" loading="lazy"><figcaption>画面 01:55</figcaption></figure>
+<p><span class="tx">也就是说不管这个参数向量0的维度是多少。</span><span class="ts">01:59</span></p>
+<figure class="shot"><img src="img/P056/kf023.jpg" alt="画面 02:01" loading="lazy"><figcaption>画面 02:01</figcaption></figure>
+<p><span class="tx">代价函数都是01，02.03等参数的函数。</span><span class="ts">02:07</span></p>
+<figure class="shot"><img src="img/P056/kf024.jpg" alt="画面 02:09" loading="lazy"><figcaption>画面 02:09</figcaption></figure>
+<p><span class="tx">实现梯度检验算法时我们首先要写一个循环。</span><span class="ts">02:12</span></p>
+<figure class="shot"><img src="img/P056/kf025.jpg" alt="画面 02:14" loading="lazy"><figcaption>画面 02:14</figcaption></figure>
+<p><span class="tx">对于每个 i 取出0的每个分量0i。</span><span class="ts">02:19</span></p>
+<figure class="shot"><img src="img/P056/kf026.jpg" alt="画面 02:21" loading="lazy"><figcaption>画面 02:21</figcaption></figure>
+<p><span class="tx">计算0i 的近似微分。</span><span class="ts">02:23</span></p>
+<p><span class="tx">让我们取双向微分。</span><span class="ts">02:27</span></p>
+<p><span class="tx">代价函数的参数是。</span><span class="ts">02:29</span></p>
+<p><span class="tx">我们给0加上一个极小数ε。</span><span class="ts">02:35</span></p>
+<p><span class="tx">并保持其他的日分量不变。</span><span class="ts">02:39</span></p>
+<figure class="shot"><img src="img/P056/kf027.jpg" alt="画面 02:41" loading="lazy"><figcaption>画面 02:41</figcaption></figure>
+<p><span class="tx">因为我们要做双向微分。</span><span class="ts">02:43</span></p>
+<p><span class="tx">我们把另一边的代价函数的参数0i 减去8。</span><span class="ts">02:47</span></p>
+<figure class="shot"><img src="img/P056/kf028.jpg" alt="画面 02:49" loading="lazy"><figcaption>画面 02:49</figcaption></figure>
+<p><span class="tx">0的其他分量不变。</span><span class="ts">02:52</span></p>
+<figure class="shot"><img src="img/P056/kf029.jpg" alt="画面 02:54" loading="lazy"><figcaption>画面 02:54</figcaption></figure>
+<p><span class="tx">然后把两个 J 相减的结果除以28。</span><span class="ts">02:55</span></p>
+<figure class="shot"><img src="img/P056/kf030.jpg" alt="画面 02:57" loading="lazy"><figcaption>画面 02:57</figcaption></figure>
+<p><span class="tx">我们之前讲过。</span><span class="ts">03:00</span></p>
+<figure class="shot"><img src="img/P056/kf031.jpg" alt="画面 03:02" loading="lazy"><figcaption>画面 03:02</figcaption></figure>
+<p><span class="tx">这个结果应该约等于 dei。</span><span class="ts">03:05</span></p>
+<p><span class="tx">因为 dei 应该是代价函数。</span><span class="ts">03:11</span></p>
+<figure class="shot"><img src="img/P056/kf032.jpg" alt="画面 03:13" loading="lazy"><figcaption>画面 03:13</figcaption></figure>
+<p><span class="tx">关于日的导数。</span><span class="ts">03:16</span></p>
+<figure class="shot"><img src="img/P056/kf033.jpg" alt="画面 03:18" loading="lazy"><figcaption>画面 03:18</figcaption></figure>
+<p><span class="tx">所以你要把0的所有分量0i 都按照这个方法计算一遍。</span><span class="ts">03:22</span></p>
+<figure class="shot"><img src="img/P056/kf034.jpg" alt="画面 03:24" loading="lazy"><figcaption>画面 03:24</figcaption></figure>
+<p><span class="tx">最后你将得到两个向量。</span><span class="ts">03:26</span></p>
+<figure class="shot"><img src="img/P056/kf035.jpg" alt="画面 03:28" loading="lazy"><figcaption>画面 03:28</figcaption></figure>
+<p><span class="tx">de 的近似值和 de。</span><span class="ts">03:29</span></p>
+<p><span class="tx">de 的近似值和 de 的维度相同。</span><span class="ts">03:32</span></p>
+<p><span class="tx">他们的维度又和日一样。</span><span class="ts">03:36</span></p>
+<p><span class="tx">你要检查这两个向量是否。</span><span class="ts">03:40</span></p>
+<figure class="shot"><img src="img/P056/kf036.jpg" alt="画面 03:42" loading="lazy"><figcaption>画面 03:42</figcaption></figure>
+<p><span class="tx">大致相等。</span><span class="ts">03:44</span></p>
+<p><span class="tx">那么怎样定义两个向量。</span><span class="ts">03:45</span></p>
+<p><span class="tx">是大致相等呢？</span><span class="ts">03:48</span></p>
+<p><span class="tx">我是这么做的。</span><span class="ts">03:51</span></p>
+<p><span class="tx">我计算两个向量的欧几里得距离。</span><span class="ts">03:53</span></p>
+<p><span class="tx">de 的近似减去 de 并把结果 o2标准化。</span><span class="ts">03:58</span></p>
+<figure class="shot"><img src="img/P056/kf037.jpg" alt="画面 04:00" loading="lazy"><figcaption>画面 04:00</figcaption></figure>
+<p><span class="tx">注意这个式子的右上角没有平方符号。</span><span class="ts">04:03</span></p>
+<p><span class="tx">它把两个向量的每个分量的差的平方之和再开方。</span><span class="ts">04:04</span></p>
+<figure class="shot"><img src="img/P056/kf038.jpg" alt="画面 04:06" loading="lazy"><figcaption>画面 04:06</figcaption></figure>
+<p><span class="tx">就是欧几里得距离。</span><span class="ts">04:07</span></p>
+<figure class="shot"><img src="img/P056/kf039.jpg" alt="画面 04:09" loading="lazy"><figcaption>画面 04:09</figcaption></figure>
+<p><span class="tx">再把结果根据向量的长度标准化。</span><span class="ts">04:10</span></p>
+<figure class="shot"><img src="img/P056/kf040.jpg" alt="画面 04:12" loading="lazy"><figcaption>画面 04:12</figcaption></figure>
+<p><span class="tx">把它除以向量 de 的近似再加上向量 de。</span><span class="ts">04:16</span></p>
+<figure class="shot"><img src="img/P056/kf041.jpg" alt="画面 04:18" loading="lazy"><figcaption>画面 04:18</figcaption></figure>
+<p><span class="tx">取这些向量的欧几里得长度。</span><span class="ts">04:20</span></p>
+<figure class="shot"><img src="img/P056/kf042.jpg" alt="画面 04:22" loading="lazy"><figcaption>画面 04:22</figcaption></figure>
+<p><span class="tx">除以这个分母是为了防止这两个向量太小或太大。</span><span class="ts">04:23</span></p>
+<figure class="shot"><img src="img/P056/kf043.jpg" alt="画面 04:25" loading="lazy"><figcaption>画面 04:25</figcaption></figure>
+<p><span class="tx">除以分母就把这个式子变成了一个比值。</span><span class="ts">04:29</span></p>
+<figure class="shot"><img src="img/P056/kf044.jpg" alt="画面 04:31" loading="lazy"><figcaption>画面 04:31</figcaption></figure>
+<p><span class="tx">在实际中。</span><span class="ts">04:33</span></p>
+<figure class="shot"><img src="img/P056/kf045.jpg" alt="画面 04:35" loading="lazy"><figcaption>画面 04:35</figcaption></figure>
+<p><span class="tx">我取ε为10的负7次方。</span><span class="ts">04:36</span></p>
+<p><span class="tx">这样如果这个式子的结果。</span><span class="ts">04:40</span></p>
+<figure class="shot"><img src="img/P056/kf046.jpg" alt="画面 04:42" loading="lazy"><figcaption>画面 04:42</figcaption></figure>
+<p><span class="tx">小于10的负7次方那就认为计算正确。</span><span class="ts">04:45</span></p>
+<figure class="shot"><img src="img/P056/kf047.jpg" alt="画面 04:47" loading="lazy"><figcaption>画面 04:47</figcaption></figure>
+<p><span class="tx">它表示你的微分近似是对的。</span><span class="ts">04:50</span></p>
+<figure class="shot"><img src="img/P056/kf048.jpg" alt="画面 04:52" loading="lazy"><figcaption>画面 04:52</figcaption></figure>
+<p><span class="tx">因为（误差）很小。</span><span class="ts">04:54</span></p>
+<p><span class="tx">十如果该式的结果在10的负5次方的量级的话。</span><span class="ts">04:56</span></p>
+<figure class="shot"><img src="img/P056/kf049.jpg" alt="画面 04:58" loading="lazy"><figcaption>画面 04:58</figcaption></figure>
+<p><span class="tx">十我会很仔细地检查一遍有可能式子也是对的。</span><span class="ts">05:01</span></p>
+<p><span class="tx">但我会再三检查这个向量的每个分量。</span><span class="ts">05:03</span></p>
+<figure class="shot"><img src="img/P056/kf050.jpg" alt="画面 05:05" loading="lazy"><figcaption>画面 05:05</figcaption></figure>
+<p><span class="tx">确定没有某个分量很大。</span><span class="ts">05:06</span></p>
+<p><span class="tx">如果某个分量很大的话。</span><span class="ts">05:08</span></p>
+<figure class="shot"><img src="img/P056/kf051.jpg" alt="画面 05:08" loading="lazy"><figcaption>画面 05:08</figcaption></figure>
+<p><span class="tx">那么可能你的式子里有错误了。</span><span class="ts">05:11</span></p>
+<p><span class="tx">十如果左面的式子在10的负3次方的量级的话。</span><span class="ts">05:13</span></p>
+<figure class="shot"><img src="img/P056/kf052.jpg" alt="画面 05:15" loading="lazy"><figcaption>画面 05:15</figcaption></figure>
+<p><span class="tx">我觉得你一定要检查代码它很可能有错误。</span><span class="ts">05:18</span></p>
+<figure class="shot"><img src="img/P056/kf053.jpg" alt="画面 05:20" loading="lazy"><figcaption>画面 05:20</figcaption></figure>
+<p><span class="tx">十它的结果应该远远小于10的负3次方。</span><span class="ts">05:22</span></p>
+<figure class="shot"><img src="img/P056/kf054.jpg" alt="画面 05:24" loading="lazy"><figcaption>画面 05:24</figcaption></figure>
+<p><span class="tx">如果（某个分量）大于10的负3次方。</span><span class="ts">05:26</span></p>
+<figure class="shot"><img src="img/P056/kf055.jpg" alt="画面 05:28" loading="lazy"><figcaption>画面 05:28</figcaption></figure>
+<p><span class="tx">那么我担心你的代码可能有错误。</span><span class="ts">05:30</span></p>
+<figure class="shot"><img src="img/P056/kf056.jpg" alt="画面 05:32" loading="lazy"><figcaption>画面 05:32</figcaption></figure>
+<p><span class="tx">你应该仔细检查数据的每个部分。</span><span class="ts">05:33</span></p>
+<figure class="shot"><img src="img/P056/kf057.jpg" alt="画面 05:35" loading="lazy"><figcaption>画面 05:35</figcaption></figure>
+<p><span class="tx">看看是不是有某个 i。</span><span class="ts">05:38</span></p>
+<figure class="shot"><img src="img/P056/kf058.jpg" alt="画面 05:40" loading="lazy"><figcaption>画面 05:40</figcaption></figure>
+<p><span class="tx">使得 dei 的近似和 dei 很不一样&gt;。</span><span class="ts">05:42</span></p>
+<figure class="shot"><img src="img/P056/kf059.jpg" alt="画面 05:44" loading="lazy"><figcaption>画面 05:44</figcaption></figure>
+<p><span class="tx">然后继续跟踪调试，看看。</span><span class="ts">05:46</span></p>
+<p><span class="tx">你的求导部分可能有错。</span><span class="ts">05:48</span></p>
+<figure class="shot"><img src="img/P056/kf060.jpg" alt="画面 05:48" loading="lazy"><figcaption>画面 05:48</figcaption></figure>
+<p><span class="tx">调试程序之后最终这个数字应该很小很小。</span><span class="ts">05:52</span></p>
+<figure class="shot"><img src="img/P056/kf061.jpg" alt="画面 05:54" loading="lazy"><figcaption>画面 05:54</figcaption></figure>
+<p><span class="tx">这样你的代码就是正确的一7。</span><span class="ts">05:55</span></p>
+<figure class="shot"><img src="img/P056/kf062.jpg" alt="画面 05:57" loading="lazy"><figcaption>画面 05:57</figcaption></figure>
+<p><span class="tx">在写神经网络时。</span><span class="ts">06:00</span></p>
+<p><span class="tx">我会经常写正向传播和反向传播算法。</span><span class="ts">06:02</span></p>
+<figure class="shot"><img src="img/P056/kf063.jpg" alt="画面 06:04" loading="lazy"><figcaption>画面 06:04</figcaption></figure>
+<p><span class="tx">然后我可能会发现梯度检验得出了一个很大的值。</span><span class="ts">06:05</span></p>
+<figure class="shot"><img src="img/P056/kf064.jpg" alt="画面 06:07" loading="lazy"><figcaption>画面 06:07</figcaption></figure>
+<p><span class="tx">那么我的程序可能有错，得赶紧调试，调试，调试。</span><span class="ts">06:09</span></p>
+<figure class="shot"><img src="img/P056/kf065.jpg" alt="画面 06:11" loading="lazy"><figcaption>画面 06:11</figcaption></figure>
+<p><span class="tx">调试之后如果我的算法通过了梯度检验。</span><span class="ts">06:13</span></p>
+<figure class="shot"><img src="img/P056/kf066.jpg" alt="画面 06:15" loading="lazy"><figcaption>画面 06:15</figcaption></figure>
+<p><span class="tx">得出了一个小值那么我可以自信地说我的算法是对的一?。</span><span class="ts">06:17</span></p>
+<figure class="shot"><img src="img/P056/kf067.jpg" alt="画面 06:19" loading="lazy"><figcaption>画面 06:19</figcaption></figure>
+<p><span class="tx">现在你知道梯度检验是怎么回事了。</span><span class="ts">06:21</span></p>
+<p><span class="tx">它找出了我写的神经网络中的很多错误。</span><span class="ts">06:23</span></p>
+<p><span class="tx">我希望它也会帮到你。</span><span class="ts">06:25</span></p>
+<p><span class="tx">在下一段视频中我将讲一些。</span><span class="ts">06:28</span></p>
+<p><span class="tx">实现梯度检验的小窍门。</span><span class="ts">06:30</span></p>
+</main>
+<nav class="pager"><a href="P055.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P057.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 98 个带时间戳的段落、67 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P055.html" title="上一讲">↑</a><a href="P057.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

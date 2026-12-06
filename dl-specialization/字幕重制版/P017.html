@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 17 讲 2.11 向量化 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程一 神经网络和深度学习</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 17 讲 2.11 向量化</h1>
+<p class="lead"><span>课程一 神经网络和深度学习</span><span>第二周</span><span>8:04</span><span>分 P 17</span><span>103 段</span><span>55 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P016.html">← 上一讲</a><span class="mid">第 17 / 184 讲</span><a class="next" href="P018.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">欢迎回来.向量化基本上就是。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P017/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">一项让你的代码变得更高效的艺术。</span><span class="ts">00:04</span></p>
+<p><span class="tx">在深度学习的实际应用中。</span><span class="ts">00:08</span></p>
+<p><span class="tx">你可能会遇到大量的训练数据。</span><span class="ts">00:12</span></p>
+<figure class="shot"><img src="img/P017/kf002.jpg" alt="画面 00:14" loading="lazy"><figcaption>画面 00:14</figcaption></figure>
+<p><span class="tx">因为深度学习算法在此情况下表现更好。</span><span class="ts">00:16</span></p>
+<p><span class="tx">所以你的代码运行的运行速度非常重要，否则。</span><span class="ts">00:19</span></p>
+<p><span class="tx">如果它运行在一个大的数据集上面。</span><span class="ts">00:23</span></p>
+<p><span class="tx">你的代码可能花费很长时间去运行，你会发现。</span><span class="ts">00:25</span></p>
+<p><span class="tx">你将要等待非常长的时间去得到结果。</span><span class="ts">00:27</span></p>
+<p><span class="tx">所以在深度学习领域。</span><span class="ts">00:31</span></p>
+<p><span class="tx">我认为实现向量化的能力已经变成一个关键的技巧。</span><span class="ts">00:32</span></p>
+<p><span class="tx">让我们从一个例子开始。</span><span class="ts">00:38</span></p>
+<figure class="shot"><img src="img/P017/kf003.jpg" alt="画面 00:41" loading="lazy"><figcaption>画面 00:41</figcaption></figure>
+<p><span class="tx">什么是向量化？</span><span class="ts">00:43</span></p>
+<p><span class="tx">在逻辑回归中，你需要去计算 Z=WTX+B。</span><span class="ts">00:49</span></p>
+<figure class="shot"><img src="img/P017/kf004.jpg" alt="画面 00:51" loading="lazy"><figcaption>画面 00:51</figcaption></figure>
+<p><span class="tx">W 是列向量，X 也是列向量。</span><span class="ts">00:56</span></p>
+<p><span class="tx">如果你有很多的特征，那么就会有一个非常大的向量，所以 W 和 X 是 R 内的 nx 维向量。</span><span class="ts">00:58</span></p>
+<figure class="shot"><img src="img/P017/kf005.jpg" alt="画面 01:00" loading="lazy"><figcaption>画面 01:00</figcaption></figure>
+<p><span class="tx">所以去计算 WTX。</span><span class="ts">01:08</span></p>
+<figure class="shot"><img src="img/P017/kf006.jpg" alt="画面 01:10" loading="lazy"><figcaption>画面 01:10</figcaption></figure>
+<p><span class="tx">如果你有一个非向量化的实现。</span><span class="ts">01:11</span></p>
+<p><span class="tx">你将会做一些事情，例如 Z=0。</span><span class="ts">01:16</span></p>
+<p><span class="tx">所以你在最后 z+=b。</span><span class="ts">01:35</span></p>
+<figure class="shot"><img src="img/P017/kf007.jpg" alt="画面 01:37" loading="lazy"><figcaption>画面 01:37</figcaption></figure>
+<p><span class="tx">所以，这是一个非向量化的实现。</span><span class="ts">01:38</span></p>
+<p><span class="tx">你会发现这真的很慢。</span><span class="ts">01:40</span></p>
+<p><span class="tx">作为对比，一个向量化的实现将会非常直接计算 WTX。</span><span class="ts">01:44</span></p>
+<figure class="shot"><img src="img/P017/kf008.jpg" alt="画面 01:46" loading="lazy"><figcaption>画面 01:46</figcaption></figure>
+<figure class="shot"><img src="img/P017/kf009.jpg" alt="画面 01:51" loading="lazy"><figcaption>画面 01:51</figcaption></figure>
+<p><span class="tx">这是在计算 WTX。</span><span class="ts">02:02</span></p>
+<p><span class="tx">你也可以直接加上 B。</span><span class="ts">02:07</span></p>
+<p><span class="tx">你将会发现这个非常快。</span><span class="ts">02:10</span></p>
+<p><span class="tx">让我们用一个小例子说明一下。</span><span class="ts">02:13</span></p>
+<figure class="shot"><img src="img/P017/kf010.jpg" alt="画面 02:20" loading="lazy"><figcaption>画面 02:20</figcaption></figure>
+<p><span class="tx">首先，让我们导入 numpy 库。</span><span class="ts">02:22</span></p>
+<figure class="shot"><img src="img/P017/kf011.jpg" alt="画面 02:24" loading="lazy"><figcaption>画面 02:24</figcaption></figure>
+<p><span class="tx">作为 np，例如。</span><span class="ts">02:29</span></p>
+<p><span class="tx">像下面这样我将要创建一个数据 A。</span><span class="ts">02:30</span></p>
+<p><span class="tx">让我们看下打印 A。</span><span class="ts">02:37</span></p>
+<p><span class="tx">现在，写下这些代码块。</span><span class="ts">02:40</span></p>
+<p><span class="tx">如果我在键盘敲击 shift 和 enter 两个键。</span><span class="ts">02:42</span></p>
+<p><span class="tx">它将会执行这个代码。</span><span class="ts">02:44</span></p>
+<p><span class="tx">所以，它创建了数组 A 以及打印它。</span><span class="ts">02:45</span></p>
+<figure class="shot"><img src="img/P017/kf012.jpg" alt="画面 02:47" loading="lazy"><figcaption>画面 02:47</figcaption></figure>
+<p><span class="tx">现在，让我们完成向量化的例子。</span><span class="ts">02:48</span></p>
+<p><span class="tx">我将要导入 time 库。</span><span class="ts">02:51</span></p>
+<p><span class="tx">因为我要使用那个。</span><span class="ts">02:52</span></p>
+<figure class="shot"><img src="img/P017/kf013.jpg" alt="画面 02:53" loading="lazy"><figcaption>画面 02:53</figcaption></figure>
+<p><span class="tx">为了去计算两次不同的操作花费了多长时间。</span><span class="ts">02:54</span></p>
+<figure class="shot"><img src="img/P017/kf014.jpg" alt="画面 02:56" loading="lazy"><figcaption>画面 02:56</figcaption></figure>
+<p><span class="tx">他们能创建一个数组 A 吗。</span><span class="ts">02:57</span></p>
+<figure class="shot"><img src="img/P017/kf015.jpg" alt="画面 02:59" loading="lazy"><figcaption>画面 02:59</figcaption></figure>
+<p><span class="tx">通过 random.rand 函数随机得到。</span><span class="ts">03:00</span></p>
+<figure class="shot"><img src="img/P017/kf016.jpg" alt="画面 03:02" loading="lazy"><figcaption>画面 03:02</figcaption></figure>
+<p><span class="tx">用随机数值创建了一个百万维度的数组。</span><span class="ts">03:03</span></p>
+<figure class="shot"><img src="img/P017/kf017.jpg" alt="画面 03:05" loading="lazy"><figcaption>画面 03:05</figcaption></figure>
+<figure class="shot"><img src="img/P017/kf018.jpg" alt="画面 03:13" loading="lazy"><figcaption>画面 03:13</figcaption></figure>
+<p><span class="tx">另外一个百万维度的数组。</span><span class="ts">03:14</span></p>
+<p><span class="tx">现在 tic=time.time0测量一下当前时间。</span><span class="ts">03:17</span></p>
+<figure class="shot"><img src="img/P017/kf019.jpg" alt="画面 03:19" loading="lazy"><figcaption>画面 03:19</figcaption></figure>
+<figure class="shot"><img src="img/P017/kf020.jpg" alt="画面 03:32" loading="lazy"><figcaption>画面 03:32</figcaption></figure>
+<p><span class="tx">现在让我们打印一下。</span><span class="ts">03:38</span></p>
+<p><span class="tx">让我们看一下持续时间。</span><span class="ts">03:42</span></p>
+<p><span class="tx">所以我们表达这个在毫秒级上。</span><span class="ts">03:49</span></p>
+<p><span class="tx">ms 代表毫秒。</span><span class="ts">03:53</span></p>
+<p><span class="tx">我将要同时敲击 Shift 和 Enter。</span><span class="ts">03:55</span></p>
+<p><span class="tx">所以这个代码花费3毫秒或者这个时间的1.5倍。</span><span class="ts">03:57</span></p>
+<figure class="shot"><img src="img/P017/kf021.jpg" alt="画面 03:59" loading="lazy"><figcaption>画面 03:59</figcaption></figure>
+<p><span class="tx">或许大概1.5或者3.5毫秒。</span><span class="ts">04:02</span></p>
+<p><span class="tx">它有点变化当我再次运行它的时候。</span><span class="ts">04:07</span></p>
+<p><span class="tx">但是好像，平均她要花费1.5毫秒。</span><span class="ts">04:09</span></p>
+<p><span class="tx">或许我这次运行是2毫秒。</span><span class="ts">04:13</span></p>
+<figure class="shot"><img src="img/P017/kf022.jpg" alt="画面 04:15" loading="lazy"><figcaption>画面 04:15</figcaption></figure>
+<p><span class="tx">好吧那就这样吧！</span><span class="ts">04:16</span></p>
+<p><span class="tx">让我们继续增加这个代码。</span><span class="ts">04:17</span></p>
+<p><span class="tx">这是非向量化的版本。</span><span class="ts">04:19</span></p>
+<figure class="shot"><img src="img/P017/kf023.jpg" alt="画面 04:20" loading="lazy"><figcaption>画面 04:20</figcaption></figure>
+<p><span class="tx">让我们看看，c=0。</span><span class="ts">04:23</span></p>
+<figure class="shot"><img src="img/P017/kf024.jpg" alt="画面 04:26" loading="lazy"><figcaption>画面 04:26</figcaption></figure>
+<p><span class="tx">现在它实现了一个 loop。</span><span class="ts">04:28</span></p>
+<figure class="shot"><img src="img/P017/kf025.jpg" alt="画面 04:32" loading="lazy"><figcaption>画面 04:32</figcaption></figure>
+<p><span class="tx">我将要取出0右边的数字。</span><span class="ts">04:36</span></p>
+<figure class="shot"><img src="img/P017/kf026.jpg" alt="画面 04:53" loading="lazy"><figcaption>画面 04:53</figcaption></figure>
+<figure class="shot"><img src="img/P017/kf027.jpg" alt="画面 05:13" loading="lazy"><figcaption>画面 05:13</figcaption></figure>
+<p><span class="tx">目的是为了知道我们正在做这个在毫秒级别。</span><span class="ts">05:16</span></p>
+<p><span class="tx">让我们再做点其他的事情。</span><span class="ts">05:18</span></p>
+<p><span class="tx">我们打印出 C 的值。</span><span class="ts">05:20</span></p>
+<figure class="shot"><img src="img/P017/kf028.jpg" alt="画面 05:22" loading="lazy"><figcaption>画面 05:22</figcaption></figure>
+<p><span class="tx">计算一下它，确认在两个案例中他们是相同的。</span><span class="ts">05:23</span></p>
+<figure class="shot"><img src="img/P017/kf029.jpg" alt="画面 05:25" loading="lazy"><figcaption>画面 05:25</figcaption></figure>
+<p><span class="tx">我打算去敲击 shift 和 enter 去运行这个，检查一下结果。</span><span class="ts">05:28</span></p>
+<figure class="shot"><img src="img/P017/kf030.jpg" alt="画面 05:35" loading="lazy"><figcaption>画面 05:35</figcaption></figure>
+<p><span class="tx">在两个案例中，向量化版本。</span><span class="ts">05:36</span></p>
+<figure class="shot"><img src="img/P017/kf031.jpg" alt="画面 05:38" loading="lazy"><figcaption>画面 05:38</figcaption></figure>
+<p><span class="tx">和非向量化版本计算了相同的值。</span><span class="ts">05:39</span></p>
+<p><span class="tx">正如你知道的，250286左右。</span><span class="ts">05:42</span></p>
+<p><span class="tx">向量化版本花费了1.5毫秒。</span><span class="ts">05:46</span></p>
+<figure class="shot"><img src="img/P017/kf032.jpg" alt="画面 05:48" loading="lazy"><figcaption>画面 05:48</figcaption></figure>
+<p><span class="tx">很明确，forloop 和非向量化版本花费了大约400，几乎500毫秒。</span><span class="ts">05:49</span></p>
+<figure class="shot"><img src="img/P017/kf033.jpg" alt="画面 05:51" loading="lazy"><figcaption>画面 05:51</figcaption></figure>
+<p><span class="tx">非向量化版本多花费了。</span><span class="ts">05:58</span></p>
+<figure class="shot"><img src="img/P017/kf034.jpg" alt="画面 06:00" loading="lazy"><figcaption>画面 06:00</figcaption></figure>
+<p><span class="tx">300倍向量化版本的时间。</span><span class="ts">06:02</span></p>
+<p><span class="tx">用这个例子你将会看见如果你仅仅记住去向量化你的代码。</span><span class="ts">06:06</span></p>
+<figure class="shot"><img src="img/P017/kf035.jpg" alt="画面 06:08" loading="lazy"><figcaption>画面 06:08</figcaption></figure>
+<p><span class="tx">你的代码完全运行300倍快。</span><span class="ts">06:12</span></p>
+<figure class="shot"><img src="img/P017/kf036.jpg" alt="画面 06:14" loading="lazy"><figcaption>画面 06:14</figcaption></figure>
+<p><span class="tx">让我们再次运行一下它。</span><span class="ts">06:16</span></p>
+<figure class="shot"><img src="img/P017/kf037.jpg" alt="画面 06:18" loading="lazy"><figcaption>画面 06:18</figcaption></figure>
+<p><span class="tx">向量化版本1.5毫秒，循环使用了。</span><span class="ts">06:19</span></p>
+<p><span class="tx">481毫秒。</span><span class="ts">06:23</span></p>
+<p><span class="tx">大约慢300倍用循环做这个。</span><span class="ts">06:26</span></p>
+<p><span class="tx">如果时间变慢。</span><span class="ts">06:30</span></p>
+<p><span class="tx">这个有很大的不同在你的代码花费一分钟去运行和。</span><span class="ts">06:31</span></p>
+<figure class="shot"><img src="img/P017/kf038.jpg" alt="画面 06:33" loading="lazy"><figcaption>画面 06:33</figcaption></figure>
+<p><span class="tx">花费5个小时去运行。</span><span class="ts">06:34</span></p>
+<figure class="shot"><img src="img/P017/kf039.jpg" alt="画面 06:36" loading="lazy"><figcaption>画面 06:36</figcaption></figure>
+<p><span class="tx">当你正在实现深度学习算法。</span><span class="ts">06:38</span></p>
+<figure class="shot"><img src="img/P017/kf040.jpg" alt="画面 06:40" loading="lazy"><figcaption>画面 06:40</figcaption></figure>
+<p><span class="tx">你能真正的快速得到一个返回的结果。</span><span class="ts">06:42</span></p>
+<p><span class="tx">它将会更快，如果你向量化你的代码。</span><span class="ts">06:44</span></p>
+<figure class="shot"><img src="img/P017/kf041.jpg" alt="画面 06:46" loading="lazy"><figcaption>画面 06:46</figcaption></figure>
+<p><span class="tx">你可能听过很多这样的话。</span><span class="ts">06:47</span></p>
+<figure class="shot"><img src="img/P017/kf042.jpg" alt="画面 06:49" loading="lazy"><figcaption>画面 06:49</figcaption></figure>
+<p><span class="tx">大规模的深度学习使用了 GPU 或者图像处理单元实现。</span><span class="ts">06:50</span></p>
+<figure class="shot"><img src="img/P017/kf043.jpg" alt="画面 06:52" loading="lazy"><figcaption>画面 06:52</figcaption></figure>
+<p><span class="tx">但是我做的所有的案例都是在 Jupiternotebook 上面实现，这里只有 CPU。</span><span class="ts">06:55</span></p>
+<figure class="shot"><img src="img/P017/kf044.jpg" alt="画面 06:57" loading="lazy"><figcaption>画面 06:57</figcaption></figure>
+<p><span class="tx">CPU 和 GPU 都有并行化的指令。</span><span class="ts">07:00</span></p>
+<figure class="shot"><img src="img/P017/kf045.jpg" alt="画面 07:02" loading="lazy"><figcaption>画面 07:02</figcaption></figure>
+<p><span class="tx">他们有时候会叫做 SIMD 指令。</span><span class="ts">07:05</span></p>
+<figure class="shot"><img src="img/P017/kf046.jpg" alt="画面 07:07" loading="lazy"><figcaption>画面 07:07</figcaption></figure>
+<p><span class="tx">这个代表了一个单独指令多维数据。</span><span class="ts">07:08</span></p>
+<figure class="shot"><img src="img/P017/kf047.jpg" alt="画面 07:10" loading="lazy"><figcaption>画面 07:10</figcaption></figure>
+<p><span class="tx">它的基础意义是什么？</span><span class="ts">07:12</span></p>
+<p><span class="tx">像这样如果你使用了 built-in 函数。</span><span class="ts">07:14</span></p>
+<figure class="shot"><img src="img/P017/kf048.jpg" alt="画面 07:14" loading="lazy"><figcaption>画面 07:14</figcaption></figure>
+<p><span class="tx">np.function 或者并不要求你实现循环的函数。</span><span class="ts">07:17</span></p>
+<figure class="shot"><img src="img/P017/kf049.jpg" alt="画面 07:19" loading="lazy"><figcaption>画面 07:19</figcaption></figure>
+<figure class="shot"><img src="img/P017/kf050.jpg" alt="画面 07:26" loading="lazy"><figcaption>画面 07:26</figcaption></figure>
+<p><span class="tx">利用并行化去更快的计算。</span><span class="ts">07:29</span></p>
+<figure class="shot"><img src="img/P017/kf051.jpg" alt="画面 07:31" loading="lazy"><figcaption>画面 07:31</figcaption></figure>
+<p><span class="tx">这是事实在 GPU 和 CPU 上面计算。</span><span class="ts">07:34</span></p>
+<figure class="shot"><img src="img/P017/kf052.jpg" alt="画面 07:36" loading="lazy"><figcaption>画面 07:36</figcaption></figure>
+<p><span class="tx">GPU 被标记更加擅长。</span><span class="ts">07:39</span></p>
+<figure class="shot"><img src="img/P017/kf053.jpg" alt="画面 07:41" loading="lazy"><figcaption>画面 07:41</figcaption></figure>
+<p><span class="tx">SIMD 计算但是 CPU 事实上也不是太差。</span><span class="ts">07:42</span></p>
+<figure class="shot"><img src="img/P017/kf054.jpg" alt="画面 07:44" loading="lazy"><figcaption>画面 07:44</figcaption></figure>
+<p><span class="tx">可能没有 GPU 那么擅长吧。</span><span class="ts">07:45</span></p>
+<figure class="shot"><img src="img/P017/kf055.jpg" alt="画面 07:47" loading="lazy"><figcaption>画面 07:47</figcaption></figure>
+<p><span class="tx">你看下，怎么向量化能够加速你的代码。</span><span class="ts">07:48</span></p>
+<p><span class="tx">经验规律是无论什么时候。</span><span class="ts">07:52</span></p>
+<p><span class="tx">都避免使用明确的 for 循环。</span><span class="ts">07:55</span></p>
+<p><span class="tx">让我们进入到下一个视频去看下更多的向量化的案例。</span><span class="ts">07:58</span></p>
+<p><span class="tx">和开始学习向量化逻辑回归。</span><span class="ts">08:00</span></p>
+</main>
+<nav class="pager"><a href="P016.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P018.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 103 个带时间戳的段落、55 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P016.html" title="上一讲">↑</a><a href="P018.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

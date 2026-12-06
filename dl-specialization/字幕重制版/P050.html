@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 50 讲 1.7 理解 Dropout · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 改善深层神经网络</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 50 讲 1.7 理解 Dropout</h1>
+<p class="lead"><span>课程二 改善深层神经网络</span><span>第一周</span><span>7:05</span><span>分 P 50</span><span>126 段</span><span>79 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P049.html">← 上一讲</a><span class="mid">第 50 / 184 讲</span><a class="next" href="P051.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">随机失活（dropout）这种从网络中随机敲除神经元的做法看起来有些疯狂。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P050/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">但是为什么用于正则化时它的表现这么好呢？</span><span class="ts">00:06</span></p>
+<p><span class="tx">让我们再深究一下。</span><span class="ts">00:09</span></p>
+<p><span class="tx">在之前的视频中。</span><span class="ts">00:11</span></p>
+<p><span class="tx">我解释了 dropout 会让神经元随机失活。</span><span class="ts">00:12</span></p>
+<figure class="shot"><img src="img/P050/kf002.jpg" alt="画面 00:14" loading="lazy"><figcaption>画面 00:14</figcaption></figure>
+<p><span class="tx">这就使得好像每一次送代都会在一个更小的神经网络中计算。</span><span class="ts">00:17</span></p>
+<figure class="shot"><img src="img/P050/kf003.jpg" alt="画面 00:19" loading="lazy"><figcaption>画面 00:19</figcaption></figure>
+<p><span class="tx">而使用更小的神经网络就好像具有正则化效果。</span><span class="ts">00:21</span></p>
+<figure class="shot"><img src="img/P050/kf004.jpg" alt="画面 00:23" loading="lazy"><figcaption>画面 00:23</figcaption></figure>
+<p><span class="tx">这里再给出第二个解释。</span><span class="ts">00:27</span></p>
+<p><span class="tx">我们从单一神经元的角度来看这个问题比如这个点。</span><span class="ts">00:29</span></p>
+<figure class="shot"><img src="img/P050/kf005.jpg" alt="画面 00:31" loading="lazy"><figcaption>画面 00:31</figcaption></figure>
+<p><span class="tx">它的任务就是。</span><span class="ts">00:35</span></p>
+<figure class="shot"><img src="img/P050/kf006.jpg" alt="画面 00:37" loading="lazy"><figcaption>画面 00:37</figcaption></figure>
+<p><span class="tx">利用这些输入单元生成一个有意义的输出。</span><span class="ts">00:38</span></p>
+<figure class="shot"><img src="img/P050/kf007.jpg" alt="画面 00:40" loading="lazy"><figcaption>画面 00:40</figcaption></figure>
+<p><span class="tx">而如果使用了 dropout。</span><span class="ts">00:42</span></p>
+<p><span class="tx">这些输入会被随机的丢弃。</span><span class="ts">00:43</span></p>
+<p><span class="tx">有的时候这两个神经元会被丢弃。</span><span class="ts">00:46</span></p>
+<figure class="shot"><img src="img/P050/kf008.jpg" alt="画面 00:48" loading="lazy"><figcaption>画面 00:48</figcaption></figure>
+<p><span class="tx">因此这就意味着。</span><span class="ts">00:51</span></p>
+<p><span class="tx">我用紫色圈起来的这个。</span><span class="ts">00:53</span></p>
+<figure class="shot"><img src="img/P050/kf009.jpg" alt="画面 00:53" loading="lazy"><figcaption>画面 00:53</figcaption></figure>
+<p><span class="tx">它不能依赖于任何一个特征因为每个都可能被随机丢弃。</span><span class="ts">00:54</span></p>
+<figure class="shot"><img src="img/P050/kf010.jpg" alt="画面 00:56" loading="lazy"><figcaption>画面 00:56</figcaption></figure>
+<p><span class="tx">或者说它的每一个输入都可能随机失活。</span><span class="ts">00:59</span></p>
+<figure class="shot"><img src="img/P050/kf011.jpg" alt="画面 01:01" loading="lazy"><figcaption>画面 01:01</figcaption></figure>
+<p><span class="tx">所以在特定的时候就不愿把所有的赌注。</span><span class="ts">01:04</span></p>
+<figure class="shot"><img src="img/P050/kf012.jpg" alt="画面 01:06" loading="lazy"><figcaption>画面 01:06</figcaption></figure>
+<p><span class="tx">只放在这一个输入神经元上对吗？</span><span class="ts">01:09</span></p>
+<p><span class="tx">因为任何一个输入都可能失活。</span><span class="ts">01:11</span></p>
+<figure class="shot"><img src="img/P050/kf013.jpg" alt="画面 01:11" loading="lazy"><figcaption>画面 01:11</figcaption></figure>
+<p><span class="tx">所以我们也不愿把太多的权重放在某一个上。</span><span class="ts">01:13</span></p>
+<figure class="shot"><img src="img/P050/kf014.jpg" alt="画面 01:15" loading="lazy"><figcaption>画面 01:15</figcaption></figure>
+<p><span class="tx">因此这个神经元将会更积极的使用这种方式。</span><span class="ts">01:16</span></p>
+<figure class="shot"><img src="img/P050/kf015.jpg" alt="画面 01:18" loading="lazy"><figcaption>画面 01:18</figcaption></figure>
+<p><span class="tx">对于每个输入都给一个比较小的权重。</span><span class="ts">01:21</span></p>
+<figure class="shot"><img src="img/P050/kf016.jpg" alt="画面 01:23" loading="lazy"><figcaption>画面 01:23</figcaption></figure>
+<p><span class="tx">而泛化这些权值。</span><span class="ts">01:27</span></p>
+<p><span class="tx">将有利于压缩这些权重的平方泛数（平方和。</span><span class="ts">01:28</span></p>
+<figure class="shot"><img src="img/P050/kf017.jpg" alt="画面 01:30" loading="lazy"><figcaption>画面 01:30</figcaption></figure>
+<p><span class="tx">和 L2正则化类似。</span><span class="ts">01:35</span></p>
+<figure class="shot"><img src="img/P050/kf018.jpg" alt="画面 01:37" loading="lazy"><figcaption>画面 01:37</figcaption></figure>
+<p><span class="tx">使用 dropout 有助于。</span><span class="ts">01:39</span></p>
+<p><span class="tx">收缩权值以及防止过拟合。</span><span class="ts">01:42</span></p>
+<figure class="shot"><img src="img/P050/kf019.jpg" alt="画面 01:44" loading="lazy"><figcaption>画面 01:44</figcaption></figure>
+<p><span class="tx">但是更准确的来说。</span><span class="ts">01:47</span></p>
+<p><span class="tx">dropout 应该被看作一种自适应形式而不是正则化。</span><span class="ts">01:49</span></p>
+<figure class="shot"><img src="img/P050/kf020.jpg" alt="画面 01:51" loading="lazy"><figcaption>画面 01:51</figcaption></figure>
+<p><span class="tx">L2正则对不同权值的惩罚方式有所不同。</span><span class="ts">01:52</span></p>
+<figure class="shot"><img src="img/P050/kf021.jpg" alt="画面 01:54" loading="lazy"><figcaption>画面 01:54</figcaption></figure>
+<p><span class="tx">这取决于被激活的乘方大小。</span><span class="ts">01:56</span></p>
+<figure class="shot"><img src="img/P050/kf022.jpg" alt="画面 01:58" loading="lazy"><figcaption>画面 01:58</figcaption></figure>
+<p><span class="tx">总的来说。</span><span class="ts">01:59</span></p>
+<p><span class="tx">dropout 能起到和 L2正则类似的效果。</span><span class="ts">02:03</span></p>
+<p><span class="tx">只是针对不同的情况 L2正则可以有。</span><span class="ts">02:07</span></p>
+<figure class="shot"><img src="img/P050/kf023.jpg" alt="画面 02:09" loading="lazy"><figcaption>画面 02:09</figcaption></figure>
+<p><span class="tx">少许的变化所以适用面更广。</span><span class="ts">02:10</span></p>
+<figure class="shot"><img src="img/P050/kf024.jpg" alt="画面 02:12" loading="lazy"><figcaption>画面 02:12</figcaption></figure>
+<p><span class="tx">当你使用 dropout 时还要注意一个细节。</span><span class="ts">02:14</span></p>
+<p><span class="tx">这里是一个神经网络有3个输入。</span><span class="ts">02:16</span></p>
+<figure class="shot"><img src="img/P050/kf025.jpg" alt="画面 02:18" loading="lazy"><figcaption>画面 02:18</figcaption></figure>
+<p><span class="tx">这里有7个隐藏神经元。</span><span class="ts">02:20</span></p>
+<p><span class="tx">7个3个2个1个。</span><span class="ts">02:22</span></p>
+<figure class="shot"><img src="img/P050/kf026.jpg" alt="画面 02:22" loading="lazy"><figcaption>画面 02:22</figcaption></figure>
+<p><span class="tx">我们必须要确定的一个参数是留存率。</span><span class="ts">02:25</span></p>
+<p><span class="tx">它表示一层中一个神经元不失活的概率。</span><span class="ts">02:27</span></p>
+<figure class="shot"><img src="img/P050/kf027.jpg" alt="画面 02:29" loading="lazy"><figcaption>画面 02:29</figcaption></figure>
+<p><span class="tx">因此可以对每一层设定不同的留存率。</span><span class="ts">02:32</span></p>
+<figure class="shot"><img src="img/P050/kf028.jpg" alt="画面 02:34" loading="lazy"><figcaption>画面 02:34</figcaption></figure>
+<p><span class="tx">第一层中。</span><span class="ts">02:37</span></p>
+<p><span class="tx">W1权值矩阵是37。</span><span class="ts">02:41</span></p>
+<p><span class="tx">第二层 W2是77。</span><span class="ts">02:43</span></p>
+<p><span class="tx">第三层 W3是73以此类推。</span><span class="ts">02:47</span></p>
+<p><span class="tx">很明显 W2是最大的权值矩阵。</span><span class="ts">02:50</span></p>
+<figure class="shot"><img src="img/P050/kf029.jpg" alt="画面 02:52" loading="lazy"><figcaption>画面 02:52</figcaption></figure>
+<p><span class="tx">因为它的参数最多。</span><span class="ts">02:54</span></p>
+<p><span class="tx">达到了77。</span><span class="ts">02:56</span></p>
+<p><span class="tx">所以为了让这里不容易发生过拟合。</span><span class="ts">02:59</span></p>
+<p><span class="tx">可能对于这一层。</span><span class="ts">03:02</span></p>
+<p><span class="tx">我猜是第二层个。</span><span class="ts">03:04</span></p>
+<p><span class="tx">你可以设定一个相对低的留存率八。</span><span class="ts">03:06</span></p>
+<p><span class="tx">比如0.5。</span><span class="ts">03:09</span></p>
+<p><span class="tx">而对于其他你不太担心会发生过拟合的层八。</span><span class="ts">03:11</span></p>
+<figure class="shot"><img src="img/P050/kf030.jpg" alt="画面 03:13" loading="lazy"><figcaption>画面 03:13</figcaption></figure>
+<p><span class="tx">你可以设定一个更高的留存率八。</span><span class="ts">03:14</span></p>
+<p><span class="tx">比如0.7。</span><span class="ts">03:16</span></p>
+<figure class="shot"><img src="img/P050/kf031.jpg" alt="画面 03:16" loading="lazy"><figcaption>画面 03:16</figcaption></figure>
+<p><span class="tx">如果某一层我们完全不担心会过拟合八。</span><span class="ts">03:19</span></p>
+<p><span class="tx">你可以把留存率设定为1.0八。</span><span class="ts">03:23</span></p>
+<figure class="shot"><img src="img/P050/kf032.jpg" alt="画面 03:25" loading="lazy"><figcaption>画面 03:25</figcaption></figure>
+<p><span class="tx">为清楚起见我把这些数字用紫色框起来八。</span><span class="ts">03:26</span></p>
+<figure class="shot"><img src="img/P050/kf033.jpg" alt="画面 03:28" loading="lazy"><figcaption>画面 03:28</figcaption></figure>
+<p><span class="tx">可以看到不同层有不同的留存率八。</span><span class="ts">03:31</span></p>
+<figure class="shot"><img src="img/P050/kf034.jpg" alt="画面 03:33" loading="lazy"><figcaption>画面 03:33</figcaption></figure>
+<p><span class="tx">需要注意的是留存率1.0表示你保留了每一个神经元八。</span><span class="ts">03:35</span></p>
+<figure class="shot"><img src="img/P050/kf035.jpg" alt="画面 03:37" loading="lazy"><figcaption>画面 03:37</figcaption></figure>
+<p><span class="tx">在这一层你并没有使用 dropout 个八。</span><span class="ts">03:40</span></p>
+<p><span class="tx">但是对于那些容易发生过拟合的层八。</span><span class="ts">03:42</span></p>
+<figure class="shot"><img src="img/P050/kf036.jpg" alt="画面 03:44" loading="lazy"><figcaption>画面 03:44</figcaption></figure>
+<p><span class="tx">也就是那些有许多参数的层八。</span><span class="ts">03:45</span></p>
+<p><span class="tx">为了达到更好的效果你可以设定个较小的留存率。</span><span class="ts">03:47</span></p>
+<figure class="shot"><img src="img/P050/kf037.jpg" alt="画面 03:49" loading="lazy"><figcaption>画面 03:49</figcaption></figure>
+<p><span class="tx">这就好像。</span><span class="ts">03:52</span></p>
+<p><span class="tx">你对参数入进行起始设定八。</span><span class="ts">03:54</span></p>
+<figure class="shot"><img src="img/P050/kf038.jpg" alt="画面 03:54" loading="lazy"><figcaption>画面 03:54</figcaption></figure>
+<p><span class="tx">想使用 L2正则对某些层进行更严格的正则化。</span><span class="ts">03:55</span></p>
+<figure class="shot"><img src="img/P050/kf039.jpg" alt="画面 03:57" loading="lazy"><figcaption>画面 03:57</figcaption></figure>
+<p><span class="tx">从技术上来说你也可以在输入层上使用 dropout。</span><span class="ts">03:58</span></p>
+<figure class="shot"><img src="img/P050/kf040.jpg" alt="画面 04:00" loading="lazy"><figcaption>画面 04:00</figcaption></figure>
+<p><span class="tx">随机的选择一个或几个输入特征进行组合大八。</span><span class="ts">04:03</span></p>
+<figure class="shot"><img src="img/P050/kf041.jpg" alt="画面 04:05" loading="lazy"><figcaption>画面 04:05</figcaption></figure>
+<p><span class="tx">但是在实践中通常不会这样做八。</span><span class="ts">04:08</span></p>
+<figure class="shot"><img src="img/P050/kf042.jpg" alt="画面 04:10" loading="lazy"><figcaption>画面 04:10</figcaption></figure>
+<p><span class="tx">最常见的做法是将这一层的留存率设为1.0八。</span><span class="ts">04:12</span></p>
+<figure class="shot"><img src="img/P050/kf043.jpg" alt="画面 04:14" loading="lazy"><figcaption>画面 04:14</figcaption></figure>
+<p><span class="tx">当然你也可以设置一个较高的值比如0.9。</span><span class="ts">04:16</span></p>
+<p><span class="tx">但一般不会让一半的特征输入失活。</span><span class="ts">04:18</span></p>
+<figure class="shot"><img src="img/P050/kf044.jpg" alt="画面 04:20" loading="lazy"><figcaption>画面 04:20</figcaption></figure>
+<p><span class="tx">所以对于输入层如果你要使用 dropout。</span><span class="ts">04:23</span></p>
+<figure class="shot"><img src="img/P050/kf045.jpg" alt="画面 04:25" loading="lazy"><figcaption>画面 04:25</figcaption></figure>
+<p><span class="tx">个接近1的数通常是把它设置为。</span><span class="ts">04:26</span></p>
+<figure class="shot"><img src="img/P050/kf046.jpg" alt="画面 04:28" loading="lazy"><figcaption>画面 04:28</figcaption></figure>
+<p><span class="tx">下总结。</span><span class="ts">04:32</span></p>
+<p><span class="tx">如果你觉得某一层比其他层更容易发生过拟合。</span><span class="ts">04:34</span></p>
+<figure class="shot"><img src="img/P050/kf047.jpg" alt="画面 04:36" loading="lazy"><figcaption>画面 04:36</figcaption></figure>
+<p><span class="tx">就可以给这一层设置更低的留存率。</span><span class="ts">04:37</span></p>
+<figure class="shot"><img src="img/P050/kf048.jpg" alt="画面 04:39" loading="lazy"><figcaption>画面 04:39</figcaption></figure>
+<p><span class="tx">这样的缺点是。</span><span class="ts">04:41</span></p>
+<p><span class="tx">在交叉验证搜索时会有更多的超参数。</span><span class="ts">04:42</span></p>
+<figure class="shot"><img src="img/P050/kf049.jpg" alt="画面 04:44" loading="lazy"><figcaption>画面 04:44</figcaption></figure>
+<p><span class="tx">另一个选择就是对一些层使用 dropouit（留存率相同。</span><span class="ts">04:45</span></p>
+<figure class="shot"><img src="img/P050/kf050.jpg" alt="画面 04:47" loading="lazy"><figcaption>画面 04:47</figcaption></figure>
+<p><span class="tx">而另一些不使用。</span><span class="ts">04:49</span></p>
+<p><span class="tx">这样的话。</span><span class="ts">04:51</span></p>
+<figure class="shot"><img src="img/P050/kf051.jpg" alt="画面 04:51" loading="lazy"><figcaption>画面 04:51</figcaption></figure>
+<p><span class="tx">就只有一个超参数了。</span><span class="ts">04:53</span></p>
+<p><span class="tx">在最后总结之前再说几个实际使用时值得注意的八。</span><span class="ts">04:56</span></p>
+<figure class="shot"><img src="img/P050/kf052.jpg" alt="画面 04:58" loading="lazy"><figcaption>画面 04:58</figcaption></figure>
+<p><span class="tx">最早对 dropou 技术的成功应用许多是在计算机视觉领域八。</span><span class="ts">05:00</span></p>
+<figure class="shot"><img src="img/P050/kf053.jpg" alt="画面 05:02" loading="lazy"><figcaption>画面 05:02</figcaption></figure>
+<p><span class="tx">在这个领域中。</span><span class="ts">05:04</span></p>
+<p><span class="tx">它的输入层向量维度非常大个。</span><span class="ts">05:06</span></p>
+<figure class="shot"><img src="img/P050/kf054.jpg" alt="画面 05:06" loading="lazy"><figcaption>画面 05:06</figcaption></figure>
+<p><span class="tx">因为要包含每个像素点的值几乎不可能有足够的数据八。</span><span class="ts">05:07</span></p>
+<figure class="shot"><img src="img/P050/kf055.jpg" alt="画面 05:09" loading="lazy"><figcaption>画面 05:09</figcaption></figure>
+<p><span class="tx">因此 dropout 在计算机视觉领域使用非常频繁八。</span><span class="ts">05:12</span></p>
+<figure class="shot"><img src="img/P050/kf056.jpg" alt="画面 05:14" loading="lazy"><figcaption>画面 05:14</figcaption></figure>
+<p><span class="tx">有些研究人员总是使用它。</span><span class="ts">05:15</span></p>
+<figure class="shot"><img src="img/P050/kf057.jpg" alt="画面 05:17" loading="lazy"><figcaption>画面 05:17</figcaption></figure>
+<p><span class="tx">种默认了几乎已经成为一。</span><span class="ts">05:18</span></p>
+<p><span class="tx">种正则化技术但需要记住 dropout 是一禾。</span><span class="ts">05:20</span></p>
+<figure class="shot"><img src="img/P050/kf058.jpg" alt="画面 05:22" loading="lazy"><figcaption>画面 05:22</figcaption></figure>
+<p><span class="tx">目的是防止过拟合。</span><span class="ts">05:25</span></p>
+<p><span class="tx">所以除非我的算法已经过拟合了。</span><span class="ts">05:27</span></p>
+<figure class="shot"><img src="img/P050/kf059.jpg" alt="画面 05:27" loading="lazy"><figcaption>画面 05:27</figcaption></figure>
+<p><span class="tx">我是不会考虑使用 dropout 的。</span><span class="ts">05:31</span></p>
+<figure class="shot"><img src="img/P050/kf060.jpg" alt="画面 05:33" loading="lazy"><figcaption>画面 05:33</figcaption></figure>
+<p><span class="tx">所以相对计算机视觉领域。</span><span class="ts">05:34</span></p>
+<figure class="shot"><img src="img/P050/kf061.jpg" alt="画面 05:36" loading="lazy"><figcaption>画面 05:36</figcaption></figure>
+<p><span class="tx">它在其他应用领域使用会少一些八。</span><span class="ts">05:37</span></p>
+<p><span class="tx">因为一般没有足够的数据。</span><span class="ts">05:39</span></p>
+<figure class="shot"><img src="img/P050/kf062.jpg" alt="画面 05:39" loading="lazy"><figcaption>画面 05:39</figcaption></figure>
+<p><span class="tx">几乎总是发生过拟合。</span><span class="ts">05:41</span></p>
+<p><span class="tx">这才导致一些计算机视觉专家特别依赖 dropout。</span><span class="ts">05:43</span></p>
+<figure class="shot"><img src="img/P050/kf063.jpg" alt="画面 05:45" loading="lazy"><figcaption>画面 05:45</figcaption></figure>
+<p><span class="tx">但这并不表示其他领域也如此。</span><span class="ts">05:47</span></p>
+<figure class="shot"><img src="img/P050/kf064.jpg" alt="画面 05:49" loading="lazy"><figcaption>画面 05:49</figcaption></figure>
+<p><span class="tx">dropout 的另一个缺点是让代价函数变得不那么明确八。</span><span class="ts">05:53</span></p>
+<figure class="shot"><img src="img/P050/kf065.jpg" alt="画面 05:55" loading="lazy"><figcaption>画面 05:55</figcaption></figure>
+<p><span class="tx">因为每一次迭代都有一！些神经元随机失活八。</span><span class="ts">06:01</span></p>
+<figure class="shot"><img src="img/P050/kf066.jpg" alt="画面 06:03" loading="lazy"><figcaption>画面 06:03</figcaption></figure>
+<p><span class="tx">所以当你去检验梯度下降算法表现的时候。</span><span class="ts">06:07</span></p>
+<figure class="shot"><img src="img/P050/kf067.jpg" alt="画面 06:09" loading="lazy"><figcaption>画面 06:09</figcaption></figure>
+<p><span class="tx">你会发现很难再次确认代价函数是否已经定义的足够好八。</span><span class="ts">06:11</span></p>
+<figure class="shot"><img src="img/P050/kf068.jpg" alt="画面 06:13" loading="lazy"><figcaption>画面 06:13</figcaption></figure>
+<p><span class="tx">（随着迭代值不断变小。</span><span class="ts">06:15</span></p>
+<figure class="shot"><img src="img/P050/kf069.jpg" alt="画面 06:17" loading="lazy"><figcaption>画面 06:17</figcaption></figure>
+<p><span class="tx">这是因为你对代价函数的定义不明确。</span><span class="ts">06:21</span></p>
+<figure class="shot"><img src="img/P050/kf070.jpg" alt="画面 06:23" loading="lazy"><figcaption>画面 06:23</figcaption></figure>
+<p><span class="tx">或者难以计算。</span><span class="ts">06:25</span></p>
+<figure class="shot"><img src="img/P050/kf071.jpg" alt="画面 06:27" loading="lazy"><figcaption>画面 06:27</figcaption></figure>
+<p><span class="tx">因此就不能用绘图的方法去调试错误了八。</span><span class="ts">06:28</span></p>
+<figure class="shot"><img src="img/P050/kf072.jpg" alt="画面 06:30" loading="lazy"><figcaption>画面 06:30</figcaption></figure>
+<p><span class="tx">像这样的图 o 井。</span><span class="ts">06:31</span></p>
+<p><span class="tx">通常这个时候我会关闭 dropout 井。</span><span class="ts">06:32</span></p>
+<p><span class="tx">把留存率设为1。</span><span class="ts">06:35</span></p>
+<figure class="shot"><img src="img/P050/kf073.jpg" alt="画面 06:37" loading="lazy"><figcaption>画面 06:37</figcaption></figure>
+<p><span class="tx">然后再运行代码并确保代价函数是单调递减的八。</span><span class="ts">06:38</span></p>
+<figure class="shot"><img src="img/P050/kf074.jpg" alt="画面 06:40" loading="lazy"><figcaption>画面 06:40</figcaption></figure>
+<p><span class="tx">最后再打开 dropout 并期待。</span><span class="ts">06:41</span></p>
+<figure class="shot"><img src="img/P050/kf075.jpg" alt="画面 06:43" loading="lazy"><figcaption>画面 06:43</figcaption></figure>
+<p><span class="tx">使用 dropout 的时候没有引 l 入别的错误八。</span><span class="ts">06:44</span></p>
+<figure class="shot"><img src="img/P050/kf076.jpg" alt="画面 06:46" loading="lazy"><figcaption>画面 06:46</figcaption></figure>
+<p><span class="tx">我想你需要使用其他方法井。</span><span class="ts">06:47</span></p>
+<figure class="shot"><img src="img/P050/kf077.jpg" alt="画面 06:49" loading="lazy"><figcaption>画面 06:49</figcaption></figure>
+<p><span class="tx">而不是类似这种画图的方法去确保你的代码八。</span><span class="ts">06:50</span></p>
+<figure class="shot"><img src="img/P050/kf078.jpg" alt="画面 06:52" loading="lazy"><figcaption>画面 06:52</figcaption></figure>
+<p><span class="tx">在使用 dropout 后梯度下降算法依然有效八。</span><span class="ts">06:53</span></p>
+<figure class="shot"><img src="img/P050/kf079.jpg" alt="画面 06:55" loading="lazy"><figcaption>画面 06:55</figcaption></figure>
+<p><span class="tx">到此为止。</span><span class="ts">06:56</span></p>
+<p><span class="tx">仍然有一些值得我们去了解的正则化技术。</span><span class="ts">06:59</span></p>
+<p><span class="tx">我们将在下一段视频中介绍。</span><span class="ts">07:02</span></p>
+</main>
+<nav class="pager"><a href="P049.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P051.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 126 个带时间戳的段落、79 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P049.html" title="上一讲">↑</a><a href="P051.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

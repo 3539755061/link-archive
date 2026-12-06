@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 135 讲 3.12 转置卷积 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程四 卷积神经网络</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 135 讲 3.12 转置卷积</h1>
+<p class="lead"><span>课程四 卷积神经网络</span><span>第三周</span><span>7:39</span><span>分 P 135</span><span>93 段</span><span>90 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P134.html">← 上一讲</a><span class="mid">第 135 / 184 讲</span><a class="next" href="P136.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">转置卷积是单元架构的关键部分。</span><span class="ts">00:03</span></p>
+<p><span class="tx">你如何接受二乘二的输入。</span><span class="ts">00:08</span></p>
+<p><span class="tx">并将其炸成四乘四维输出？</span><span class="ts">00:11</span></p>
+<p><span class="tx">转置卷积可以让你做到这一点。</span><span class="ts">00:15</span></p>
+<p><span class="tx">让我们深入了解细节。</span><span class="ts">00:18</span></p>
+<p><span class="tx">其中新网络的典型层可能您熟悉普通卷积。</span><span class="ts">00:20</span></p>
+<figure class="shot"><img src="img/P135/kf001.jpg" alt="画面 00:22" loading="lazy"><figcaption>画面 00:22</figcaption></figure>
+<figure class="shot"><img src="img/P135/kf002.jpg" alt="画面 00:27" loading="lazy"><figcaption>画面 00:27</figcaption></figure>
+<p><span class="tx">的图像，将其与一组图像进行卷积，例如。</span><span class="ts">00:29</span></p>
+<figure class="shot"><img src="img/P135/kf003.jpg" alt="画面 00:31" loading="lazy"><figcaption>画面 00:31</figcaption></figure>
+<p><span class="tx">三乘三乘三过滤器，如果你有五个。</span><span class="ts">00:32</span></p>
+<p><span class="tx">然后你最终得到一个四乘四乘五的输出。</span><span class="ts">00:36</span></p>
+<p><span class="tx">转置卷积看起来有点不同。</span><span class="ts">00:40</span></p>
+<figure class="shot"><img src="img/P135/kf004.jpg" alt="画面 00:42" loading="lazy"><figcaption>画面 00:42</figcaption></figure>
+<p><span class="tx">表示激活你可以输入一个二乘二。</span><span class="ts">00:43</span></p>
+<figure class="shot"><img src="img/P135/kf005.jpg" alt="画面 00:45" loading="lazy"><figcaption>画面 00:45</figcaption></figure>
+<p><span class="tx">米用一个三乘三的滤波器对其进行卷积，最终得到一个四乘四的输出。</span><span class="ts">00:48</span></p>
+<figure class="shot"><img src="img/P135/kf006.jpg" alt="画面 00:50" loading="lazy"><figcaption>画面 00:50</figcaption></figure>
+<figure class="shot"><img src="img/P135/kf007.jpg" alt="画面 00:54" loading="lazy"><figcaption>画面 00:54</figcaption></figure>
+<p><span class="tx">大于原始输入。</span><span class="ts">00:55</span></p>
+<figure class="shot"><img src="img/P135/kf008.jpg" alt="画面 00:57" loading="lazy"><figcaption>画面 00:57</figcaption></figure>
+<p><span class="tx">让我们通过一个更详细的例子来说明它是如何工作的。</span><span class="ts">00:58</span></p>
+<figure class="shot"><img src="img/P135/kf009.jpg" alt="画面 01:00" loading="lazy"><figcaption>画面 01:00</figcaption></figure>
+<p><span class="tx">在这个例子中，我们将采取。</span><span class="ts">01:03</span></p>
+<figure class="shot"><img src="img/P135/kf010.jpg" alt="画面 01:05" loading="lazy"><figcaption>画面 01:05</figcaption></figure>
+<p><span class="tx">像他们一样的两乘二输入。</span><span class="ts">01:06</span></p>
+<figure class="shot"><img src="img/P135/kf011.jpg" alt="画面 01:08" loading="lazy"><figcaption>画面 01:08</figcaption></figure>
+<p><span class="tx">如左图所示，我们希望得到一个四乘四的输出。</span><span class="ts">01:09</span></p>
+<figure class="shot"><img src="img/P135/kf012.jpg" alt="画面 01:11" loading="lazy"><figcaption>画面 01:11</figcaption></figure>
+<figure class="shot"><img src="img/P135/kf013.jpg" alt="画面 01:14" loading="lazy"><figcaption>画面 01:14</figcaption></figure>
+<p><span class="tx">但是从二乘二到四乘四。</span><span class="ts">01:15</span></p>
+<figure class="shot"><img src="img/P135/kf014.jpg" alt="画面 01:17" loading="lazy"><figcaption>画面 01:17</figcaption></figure>
+<p><span class="tx">我将选择使用三乘三的过滤器。</span><span class="ts">01:18</span></p>
+<figure class="shot"><img src="img/P135/kf015.jpg" alt="画面 01:22" loading="lazy"><figcaption>画面 01:22</figcaption></figure>
+<p><span class="tx">过滤器是 fxf，我要选择乘三。</span><span class="ts">01:23</span></p>
+<figure class="shot"><img src="img/P135/kf016.jpg" alt="画面 01:25" loading="lazy"><figcaption>画面 01:25</figcaption></figure>
+<figure class="shot"><img src="img/P135/kf017.jpg" alt="画面 01:28" loading="lazy"><figcaption>画面 01:28</figcaption></figure>
+<p><span class="tx">假设这是我们将使用的过滤器。</span><span class="ts">01:29</span></p>
+<figure class="shot"><img src="img/P135/kf018.jpg" alt="画面 01:31" loading="lazy"><figcaption>画面 01:31</figcaption></figure>
+<p><span class="tx">我还将使用填充 p 等于1在输出中。</span><span class="ts">01:32</span></p>
+<figure class="shot"><img src="img/P135/kf019.jpg" alt="画面 01:35" loading="lazy"><figcaption>画面 01:35</figcaption></figure>
+<p><span class="tx">我要申请，然后最后。</span><span class="ts">01:39</span></p>
+<figure class="shot"><img src="img/P135/kf020.jpg" alt="画面 01:42" loading="lazy"><figcaption>画面 01:42</figcaption></figure>
+<p><span class="tx">我将在本示例中使用等于2的步幅。</span><span class="ts">01:44</span></p>
+<figure class="shot"><img src="img/P135/kf021.jpg" alt="画面 01:48" loading="lazy"><figcaption>画面 01:48</figcaption></figure>
+<p><span class="tx">让我们看看转置卷积是如何工作的。</span><span class="ts">01:50</span></p>
+<figure class="shot"><img src="img/P135/kf022.jpg" alt="画面 01:52" loading="lazy"><figcaption>画面 01:52</figcaption></figure>
+<p><span class="tx">在常规卷积中·您将使用过滤器并将其放在。</span><span class="ts">01:53</span></p>
+<p><span class="tx">输入的顶部，然后相乘和相加 s+d。</span><span class="ts">01:57</span></p>
+<figure class="shot"><img src="img/P135/kf023.jpg" alt="画面 01:59" loading="lazy"><figcaption>画面 01:59</figcaption></figure>
+<p><span class="tx">在转置卷积中，不是将滤波器放在输入上。</span><span class="ts">02:00</span></p>
+<figure class="shot"><img src="img/P135/kf024.jpg" alt="画面 02:02" loading="lazy"><figcaption>画面 02:02</figcaption></figure>
+<figure class="shot"><img src="img/P135/kf025.jpg" alt="画面 02:05" loading="lazy"><figcaption>画面 02:05</figcaption></figure>
+<p><span class="tx">您将改为在输出上放置一个过滤器。</span><span class="ts">02:06</span></p>
+<figure class="shot"><img src="img/P135/kf026.jpg" alt="画面 02:08" loading="lazy"><figcaption>画面 02:08</figcaption></figure>
+<p><span class="tx">让我通过机械地逐步完成以下步骤来说明这六点 s=2。</span><span class="ts">02:09</span></p>
+<figure class="shot"><img src="img/P135/kf027.jpg" alt="画面 02:11" loading="lazy"><figcaption>画面 02:11</figcaption></figure>
+<p><span class="tx">转置卷积计算。</span><span class="ts">02:14</span></p>
+<figure class="shot"><img src="img/P135/kf028.jpg" alt="画面 02:16" loading="lazy"><figcaption>画面 02:16</figcaption></figure>
+<p><span class="tx">让我们从输入的左上角条目开始，它是一个二。</span><span class="ts">02:17</span></p>
+<figure class="shot"><img src="img/P135/kf029.jpg" alt="画面 02:19" loading="lazy"><figcaption>画面 02:19</figcaption></figure>
+<figure class="shot"><img src="img/P135/kf030.jpg" alt="画面 02:22" loading="lazy"><figcaption>画面 02:22</figcaption></figure>
+<p><span class="tx">我们将把这个数字乘以2并乘以+。</span><span class="ts">02:23</span></p>
+<figure class="shot"><img src="img/P135/kf031.jpg" alt="画面 02:25" loading="lazy"><figcaption>画面 02:25</figcaption></figure>
+<figure class="shot"><img src="img/P135/kf032.jpg" alt="画面 02:29" loading="lazy"><figcaption>画面 02:29</figcaption></figure>
+<p><span class="tx">过滤器，我们将得到输出，它它是3rd。</span><span class="ts">02:31</span></p>
+<p><span class="tx">三并粘贴到这个位置。</span><span class="ts">02:35</span></p>
+<figure class="shot"><img src="img/P135/kf033.jpg" alt="画面 02:37" loading="lazy"><figcaption>画面 02:37</figcaption></figure>
+<p><span class="tx">填充区域不会包含任何值，+d 现在。</span><span class="ts">02:40</span></p>
+<figure class="shot"><img src="img/P135/kf034.jpg" alt="画面 02:42" loading="lazy"><figcaption>画面 02:42</figcaption></figure>
+<p><span class="tx">我们最终要做的就是忽略这个稻田，然后扔。</span><span class="ts">02:45</span></p>
+<figure class="shot"><img src="img/P135/kf035.jpg" alt="画面 02:49" loading="lazy"><figcaption>画面 02:49</figcaption></figure>
+<p><span class="tx">在红色类出显示区域的四个值中，特别是。</span><span class="ts">02:51</span></p>
+<figure class="shot"><img src="img/P135/kf036.jpg" alt="画面 02:53" loading="lazy"><figcaption>画面 02:53</figcaption></figure>
+<p><span class="tx">左上的条目是零乘以，所以是零 d。</span><span class="ts">02:57</span></p>
+<figure class="shot"><img src="img/P135/kf037.jpg" alt="画面 02:59" loading="lazy"><figcaption>画面 02:59</figcaption></figure>
+<figure class="shot"><img src="img/P135/kf038.jpg" alt="画面 03:04" loading="lazy"><figcaption>画面 03:04</figcaption></figure>
+<p><span class="tx">然后在这里。</span><span class="ts">03:08</span></p>
+<figure class="shot"><img src="img/P135/kf039.jpg" alt="画面 03:10" loading="lazy"><figcaption>画面 03:10</figcaption></figure>
+<figure class="shot"><img src="img/P135/kf040.jpg" alt="画面 03:14" loading="lazy"><figcaption>画面 03:14</figcaption></figure>
+<p><span class="tx">3是一乘立》守二。</span><span class="ts">03:15</span></p>
+<figure class="shot"><img src="img/P135/kf041.jpg" alt="画面 03:17" loading="lazy"><figcaption>画面 03:17</figcaption></figure>
+<p><span class="tx">让我们看一下输入的第二个条目，s 它是。个、=2。</span><span class="ts">03:18</span></p>
+<p><span class="tx">我将为此切换到绿笔。</span><span class="ts">03:24</span></p>
+<figure class="shot"><img src="img/P135/kf042.jpg" alt="画面 03:26" loading="lazy"><figcaption>画面 03:26</figcaption></figure>
+<p><span class="tx">t 再淡。双一个1并乘以过滤器的每个元素=2我们将取。</span><span class="ts">03:27</span></p>
+<figure class="shot"><img src="img/P135/kf043.jpg" alt="画面 03:31" loading="lazy"><figcaption>画面 03:31</figcaption></figure>
+<p><span class="tx">（因为我们使用的是2的步幅：所以我们现在将转到其中的框。</span><span class="ts">03:33</span></p>
+<figure class="shot"><img src="img/P135/kf044.jpg" alt="画面 03:35" loading="lazy"><figcaption>画面 03:35</figcaption></figure>
+<figure class="shot"><img src="img/P135/kf045.jpg" alt="画面 03:39" loading="lazy"><figcaption>画面 03:39</figcaption></figure>
+<p><span class="tx">我们将数字复制两步。</span><span class="ts">03:41</span></p>
+<figure class="shot"><img src="img/P135/kf046.jpg" alt="画面 03:43" loading="lazy"><figcaption>画面 03:43</figcaption></figure>
+<p><span class="tx">同样，手我们将忽略填充中的区域以及我们需要复制的唯一区域。</span><span class="ts">03:45</span></p>
+<figure class="shot"><img src="img/P135/kf047.jpg" alt="画面 03:47" loading="lazy"><figcaption>画面 03:47</figcaption></figure>
+<p><span class="tx">上面的数字是这个绿色阴影区域+d。</span><span class="ts">03:52</span></p>
+<figure class="shot"><img src="img/P135/kf048.jpg" alt="画面 03:54" loading="lazy"><figcaption>画面 03:54</figcaption></figure>
+<p><span class="tx">(t 您可能会注意到我们复制的地方之间存在+些重叠=2。</span><span class="ts">03:55</span></p>
+<figure class="shot"><img src="img/P135/kf049.jpg" alt="画面 03:58" loading="lazy"><figcaption>画面 03:58</figcaption></figure>
+<p><span class="tx">过滤器的红色版本和。</span><span class="ts">03:59</span></p>
+<figure class="shot"><img src="img/P135/kf050.jpg" alt="画面 04:01" loading="lazy"><figcaption>画面 04:01</figcaption></figure>
+<p><span class="tx">C 绿色版本，手我们不能简单地将绿色值复制到红色值上、=2。</span><span class="ts">04:03</span></p>
+<figure class="shot"><img src="img/P135/kf051.jpg" alt="画面 04:05" loading="lazy"><figcaption>画面 04:05</figcaption></figure>
+<figure class="shot"><img src="img/P135/kf052.jpg" alt="画面 04:08" loading="lazy"><figcaption>画面 04:08</figcaption></figure>
+<p><span class="tx">在红色和绿色框重叠的地方，您将两个值相。</span><span class="ts">04:10</span></p>
+<figure class="shot"><img src="img/P135/kf053.jpg" alt="画面 04:12" loading="lazy"><figcaption>画面 04:12</figcaption></figure>
+<figure class="shot"><img src="img/P135/kf054.jpg" alt="画面 04:16" loading="lazy"><figcaption>画面 04:16</figcaption></figure>
+<figure class="shot"><img src="img/P135/kf055.jpg" alt="画面 04:23" loading="lazy"><figcaption>画面 04:23</figcaption></figure>
+<p><span class="tx">您将绿色区域的第个值添加到它也是两个。</span><span class="ts">04:24</span></p>
+<p><span class="tx">你最终得到二加工。</span><span class="ts">04:28</span></p>
+<figure class="shot"><img src="img/P135/kf056.jpg" alt="画面 04:30" loading="lazy"><figcaption>画面 04:30</figcaption></figure>
+<p><span class="tx">示个条自零乘一等于零、然后你有一个，三加上零乘以一。</span><span class="ts">04:31</span></p>
+<figure class="shot"><img src="img/P135/kf057.jpg" alt="画面 04:33" loading="lazy"><figcaption>画面 04:33</figcaption></figure>
+<figure class="shot"><img src="img/P135/kf058.jpg" alt="画面 04:36" loading="lazy"><figcaption>画面 04:36</figcaption></figure>
+<p><span class="tx">一航以一加零，然后是子，然后是一，然后。</span><span class="ts">04:38</span></p>
+<figure class="shot"><img src="img/P135/kf059.jpg" alt="画面 04:40" loading="lazy"><figcaption>画面 04:40</figcaption></figure>
+<p><span class="tx">十*我们将两个方块从这里的红框移到绿框\。</span><span class="ts">04:45</span></p>
+<figure class="shot"><img src="img/P135/kf060.jpg" alt="画面 04:47" loading="lazy"><figcaption>画面 04:47</figcaption></figure>
+<p><span class="tx">因为它使用了两个步幅+d 在这里。</span><span class="ts">04:50</span></p>
+<figure class="shot"><img src="img/P135/kf061.jpg" alt="画面 04:52" loading="lazy"><figcaption>画面 04:52</figcaption></figure>
+<p><span class="tx">接下来我们来看看。</span><span class="ts">04:53</span></p>
+<p><span class="tx">f=输入的左下方条自即三。</span><span class="ts">04:55</span></p>
+<figure class="shot"><img src="img/P135/kf062.jpg" alt="画面 04:57" loading="lazy"><figcaption>画面 04:57</figcaption></figure>
+<p><span class="tx">我们将使用过滤器将每个元素乘以三。</span><span class="ts">04:59</span></p>
+<p><span class="tx">而我们在这步就走下坡路了。s+de。</span><span class="ts">05:03</span></p>
+<figure class="shot"><img src="img/P135/kf063.jpg" alt="画面 05:05" loading="lazy"><figcaption>画面 05:05</figcaption></figure>
+<p><span class="tx">我们这里要走两步。</span><span class="ts">05:06</span></p>
+<figure class="shot"><img src="img/P135/kf064.jpg" alt="画面 05:08" loading="lazy"><figcaption>画面 05:08</figcaption></figure>
+<p><span class="tx">我们将在这个兰乘三的方格中填写我们的数字，您会发现2。</span><span class="ts">05:09</span></p>
+<figure class="shot"><img src="img/P135/kf065.jpg" alt="画面 05:11" loading="lazy"><figcaption>画面 05:11</figcaption></figure>
+<figure class="shot"><img src="img/P135/kf066.jpg" alt="画面 05:16" loading="lazy"><figcaption>画面 05:16</figcaption></figure>
+<p><span class="tx">你复制的数字是立乘三即六，一乘三 de。</span><span class="ts">05:17</span></p>
+<figure class="shot"><img src="img/P135/kf067.jpg" alt="画面 05:21" loading="lazy"><figcaption>画面 05:21</figcaption></figure>
+<p><span class="tx">零乘以三：即零，以此类推+d。</span><span class="ts">05:22</span></p>
+<figure class="shot"><img src="img/P135/kf068.jpg" alt="画面 05:24" loading="lazy"><figcaption>画面 05:24</figcaption></figure>
+<p><span class="tx">六让我们进入最后一个输入元素，即二。2。</span><span class="ts">05:27</span></p>
+<figure class="shot"><img src="img/P135/kf069.jpg" alt="画面 05:29" loading="lazy"><figcaption>画面 05:29</figcaption></figure>
+<figure class="shot"><img src="img/P135/kf070.jpg" alt="画面 05:32" loading="lazy"><figcaption>画面 05:32</figcaption></figure>
+<p><span class="tx">我们将过滤器的每个元素乘以2并将它们添到 s=2。</span><span class="ts">05:35</span></p>
+<figure class="shot"><img src="img/P135/kf071.jpg" alt="画面 05:37" loading="lazy"><figcaption>画面 05:37</figcaption></figure>
+<figure class="shot"><img src="img/P135/kf072.jpg" alt="画面 05:41" loading="lazy"><figcaption>画面 05:41</figcaption></figure>
+<p><span class="tx">你最终会加一乘土，即咖 d。</span><span class="ts">05:43</span></p>
+<figure class="shot"><img src="img/P135/kf073.jpg" alt="画面 05:45" loading="lazy"><figcaption>画面 05:45</figcaption></figure>
+<figure class="shot"><img src="img/P135/kf074.jpg" alt="画面 05:48" loading="lazy"><figcaption>画面 05:48</figcaption></figure>
+<p><span class="tx">其余元素依此类推。</span><span class="ts">05:51</span></p>
+<figure class="shot"><img src="img/P135/kf075.jpg" alt="画面 05:53" loading="lazy"><figcaption>画面 05:53</figcaption></figure>
+<p><span class="tx">最后步是取这四乘四矩阵中的所有数字。</span><span class="ts">05:55</span></p>
+<figure class="shot"><img src="img/P135/kf076.jpg" alt="画面 05:57" loading="lazy"><figcaption>画面 05:57</figcaption></figure>
+<figure class="shot"><img src="img/P135/kf077.jpg" alt="画面 06:00" loading="lazy"><figcaption>画面 06:00</figcaption></figure>
+<p><span class="tx">6个值中的值并将它们相加 strad。</span><span class="ts">06:01</span></p>
+<figure class="shot"><img src="img/P135/kf078.jpg" alt="画面 06:03" loading="lazy"><figcaption>画面 06:03</figcaption></figure>
+<p><span class="tx">你在这重以零结束，二加二等于四，零十。</span><span class="ts">06:04</span></p>
+<figure class="shot"><img src="img/P135/kf079.jpg" alt="画面 06:07" loading="lazy"><figcaption>画面 06:07</figcaption></figure>
+<p><span class="tx">四加六等于十加零加三加二等于七 d。</span><span class="ts">06:10</span></p>
+<figure class="shot"><img src="img/P135/kf080.jpg" alt="画面 06:14" loading="lazy"><figcaption>画面 06:14</figcaption></figure>
+<p><span class="tx">平咖四等于六。</span><span class="ts">06:16</span></p>
+<p><span class="tx">我知道这看起来有点乱，因为我写的是零人。</span><span class="ts">06:18</span></p>
+<p><span class="tx">加四等于七零六三加零等于三。</span><span class="ts">06:22</span></p>
+<figure class="shot"><img src="img/P135/kf081.jpg" alt="画面 06:24" loading="lazy"><figcaption>画面 06:24</figcaption></figure>
+<figure class="shot"><img src="img/P135/kf082.jpg" alt="画面 06:28" loading="lazy"><figcaption>画面 06:28</figcaption></figure>
+<p><span class="tx">因此这是您的四乘四输出。</span><span class="ts">06:29</span></p>
+<figure class="shot"><img src="img/P135/kf083.jpg" alt="画面 06:31" loading="lazy"><figcaption>画面 06:31</figcaption></figure>
+<p><span class="tx">如果您想知道为什么我们必须这样做。</span><span class="ts">06:35</span></p>
+<figure class="shot"><img src="img/P135/kf084.jpg" alt="画面 06:41" loading="lazy"><figcaption>画面 06:41</figcaption></figure>
+<figure class="shot"><img src="img/P135/kf085.jpg" alt="画面 06:44" loading="lazy"><figcaption>画面 06:44</figcaption></figure>
+<p><span class="tx">t·但是转置卷积恰好是种有效的方法，当您学习时=2。</span><span class="ts">06:46</span></p>
+<figure class="shot"><img src="img/P135/kf086.jpg" alt="画面 06:48" loading="lazy"><figcaption>画面 06:48</figcaption></figure>
+<figure class="shot"><img src="img/P135/kf087.jpg" alt="画面 06:52" loading="lazy"><figcaption>画面 06:52</figcaption></figure>
+<p><span class="tx">过滤器的所有参数都在这重》当你把它放进去时，结果会很好。</span><span class="ts">06:53</span></p>
+<figure class="shot"><img src="img/P135/kf088.jpg" alt="画面 06:57" loading="lazy"><figcaption>画面 06:57</figcaption></figure>
+<p><span class="tx">十现在将使用作为学习算法的联合上下文.d。</span><span class="ts">06:58</span></p>
+<figure class="shot"><img src="img/P135/kf089.jpg" alt="画面 07:02" loading="lazy"><figcaption>画面 07:02</figcaption></figure>
+<p><span class="tx">让我们返回并继续构建该单元 s+da。</span><span class="ts">07:03</span></p>
+<figure class="shot"><img src="img/P135/kf090.jpg" alt="画面 07:05" loading="lazy"><figcaption>画面 07:05</figcaption></figure>
+<p><span class="tx">在本视频中，我们将逐步介绍如何。</span><span class="ts">07:07</span></p>
+<p><span class="tx">转置卷积可以让你接受一个小输入。</span><span class="ts">07:10</span></p>
+<p><span class="tx">说二乘二，多然后将其放大为更大的输出。</span><span class="ts">07:13</span></p>
+<p><span class="tx">说四乘四。</span><span class="ts">07:16</span></p>
+<p><span class="tx">这是您可以在其中实施和使用的单元架构的关键构建块。</span><span class="ts">07:18</span></p>
+<p><span class="tx">这周的编程练习很好。</span><span class="ts">07:24</span></p>
+<p><span class="tx">现在您已经了解了转置卷积，现在让我们使用这个构建块。</span><span class="ts">07:27</span></p>
+<p><span class="tx">拥有并查看它如何融入整体单元架构。</span><span class="ts">07:31</span></p>
+<p><span class="tx">可用于语义分割。</span><span class="ts">07:35</span></p>
+<p><span class="tx">让我们继续下一个视频。</span><span class="ts">07:38</span></p>
+</main>
+<nav class="pager"><a href="P134.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P136.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 93 个带时间戳的段落、90 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P134.html" title="上一讲">↑</a><a href="P136.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

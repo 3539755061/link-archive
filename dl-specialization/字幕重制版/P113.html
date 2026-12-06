@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 113 讲 2.3 残差网络 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程四 卷积神经网络</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 113 讲 2.3 残差网络</h1>
+<p class="lead"><span>课程四 卷积神经网络</span><span>第二周</span><span>7:08</span><span>分 P 113</span><span>111 段</span><span>65 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P112.html">← 上一讲</a><span class="mid">第 113 / 184 讲</span><a class="next" href="P114.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">太深的神经网络训练起来很难，因为有。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P113/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">梯度消失和爆炸这类问题。</span><span class="ts">00:04</span></p>
+<figure class="shot"><img src="img/P113/kf002.jpg" alt="画面 00:06" loading="lazy"><figcaption>画面 00:06</figcaption></figure>
+<p><span class="tx">在这个视频中，你将会学到。</span><span class="ts">00:08</span></p>
+<p><span class="tx">它能让你从一层中得到激活。</span><span class="ts">00:09</span></p>
+<p><span class="tx">甚至更深的神经网络层并突然把它递给下一层。</span><span class="ts">00:13</span></p>
+<p><span class="tx">利用它，你就可以训练网络层很深很深的残差网络（ResNet）。</span><span class="ts">00:18</span></p>
+<p><span class="tx">有时甚至可以超过100层的网络。让我们看看吧。</span><span class="ts">00:23</span></p>
+<p><span class="tx">让我们看看吧有时甚至可以超过100层的网络。</span><span class="ts">00:26</span></p>
+<p><span class="tx">是使用了残差结构的网络。</span><span class="ts">00:27</span></p>
+<figure class="shot"><img src="img/P113/kf003.jpg" alt="画面 00:29" loading="lazy"><figcaption>画面 00:29</figcaption></figure>
+<p><span class="tx">我们先来看看那是什么。</span><span class="ts">00:31</span></p>
+<figure class="shot"><img src="img/P113/kf004.jpg" alt="画面 00:33" loading="lazy"><figcaption>画面 00:33</figcaption></figure>
+<p><span class="tx">这里有两层神经网络，开始于。</span><span class="ts">00:34</span></p>
+<p><span class="tx">a[山代表第 l 层中的激活函数。</span><span class="ts">00:36</span></p>
+<figure class="shot"><img src="img/P113/kf005.jpg" alt="画面 00:40" loading="lazy"><figcaption>画面 00:40</figcaption></figure>
+<p><span class="tx">所以在这个计算步骤里，你先有一个 a[l]。</span><span class="ts">00:44</span></p>
+<figure class="shot"><img src="img/P113/kf006.jpg" alt="画面 00:46" loading="lazy"><figcaption>画面 00:46</figcaption></figure>
+<p><span class="tx">之后你做的第一件事是将这个线性运算应用在它上面。</span><span class="ts">00:49</span></p>
+<figure class="shot"><img src="img/P113/kf007.jpg" alt="画面 00:51" loading="lazy"><figcaption>画面 00:51</figcaption></figure>
+<p><span class="tx">是由这个等式得到的。</span><span class="ts">00:55</span></p>
+<figure class="shot"><img src="img/P113/kf008.jpg" alt="画面 00:57" loading="lazy"><figcaption>画面 00:57</figcaption></figure>
+<p><span class="tx">所以你用 a[山]来计算 z[+1]。</span><span class="ts">00:58</span></p>
+<p><span class="tx">通过乘一个加权矩阵，并加上一个偏置。</span><span class="ts">01:02</span></p>
+<figure class="shot"><img src="img/P113/kf009.jpg" alt="画面 01:04" loading="lazy"><figcaption>画面 01:04</figcaption></figure>
+<p><span class="tx">之后，你应用非线性 ReLU 来得到 a[+1]。</span><span class="ts">01:08</span></p>
+<figure class="shot"><img src="img/P113/kf010.jpg" alt="画面 01:10" loading="lazy"><figcaption>画面 01:10</figcaption></figure>
+<figure class="shot"><img src="img/P113/kf011.jpg" alt="画面 01:20" loading="lazy"><figcaption>画面 01:20</figcaption></figure>
+<p><span class="tx">然后?在下一层。</span><span class="ts">01:25</span></p>
+<p><span class="tx">再次应用这个线性步骤。</span><span class="ts">01:27</span></p>
+<figure class="shot"><img src="img/P113/kf012.jpg" alt="画面 01:27" loading="lazy"><figcaption>画面 01:27</figcaption></figure>
+<p><span class="tx">所以是由这个方程式。</span><span class="ts">01:31</span></p>
+<p><span class="tx">这与我们在左边看到的等式很相似。</span><span class="ts">01:34</span></p>
+<p><span class="tx">最后，你再用一次 ReLU 变换，这是。</span><span class="ts">01:39</span></p>
+<figure class="shot"><img src="img/P113/kf013.jpg" alt="画面 01:41" loading="lazy"><figcaption>画面 01:41</figcaption></figure>
+<p><span class="tx">现在?是由这个等式得到的，G 在这里是非线性 ReLU。</span><span class="ts">01:44</span></p>
+<figure class="shot"><img src="img/P113/kf014.jpg" alt="画面 01:46" loading="lazy"><figcaption>画面 01:46</figcaption></figure>
+<p><span class="tx">你可以得到一个 a[+2]。</span><span class="ts">01:53</span></p>
+<figure class="shot"><img src="img/P113/kf015.jpg" alt="画面 01:55" loading="lazy"><figcaption>画面 01:55</figcaption></figure>
+<p><span class="tx">换言之。</span><span class="ts">01:57</span></p>
+<p><span class="tx">它需要经过所有这些步骤，我会把这称作。</span><span class="ts">02:03</span></p>
+<figure class="shot"><img src="img/P113/kf016.jpg" alt="画面 02:05" loading="lazy"><figcaption>画面 02:05</figcaption></figure>
+<p><span class="tx">这组层的主路径。</span><span class="ts">02:08</span></p>
+<figure class="shot"><img src="img/P113/kf017.jpg" alt="画面 02:10" loading="lazy"><figcaption>画面 02:10</figcaption></figure>
+<p><span class="tx">在残差网络（ResNet）中。</span><span class="ts">02:14</span></p>
+<p><span class="tx">我们要做个改变。</span><span class="ts">02:15</span></p>
+<p><span class="tx">我们要把 a]。</span><span class="ts">02:17</span></p>
+<p><span class="tx">然后把它往前提，复制。</span><span class="ts">02:19</span></p>
+<p><span class="tx">提到神经网络很往后的位置。</span><span class="ts">02:23</span></p>
+<p><span class="tx">然后把它加在这。</span><span class="ts">02:27</span></p>
+<p><span class="tx">最后应用一些非线性处理，比如线性整流函数（ReLU）。</span><span class="ts">02:29</span></p>
+<figure class="shot"><img src="img/P113/kf018.jpg" alt="画面 02:31" loading="lazy"><figcaption>画面 02:31</figcaption></figure>
+<p><span class="tx">我将把这叫做快捷路径。</span><span class="ts">02:35</span></p>
+<figure class="shot"><img src="img/P113/kf019.jpg" alt="画面 02:37" loading="lazy"><figcaption>画面 02:37</figcaption></figure>
+<p><span class="tx">所以，无需遵循主路径。</span><span class="ts">02:38</span></p>
+<p><span class="tx">al 中的信息现在可以遵循。</span><span class="ts">02:41</span></p>
+<p><span class="tx">快捷路径进入到更深层的神经网络中。</span><span class="ts">02:44</span></p>
+<figure class="shot"><img src="img/P113/kf020.jpg" alt="画面 02:46" loading="lazy"><figcaption>画面 02:46</figcaption></figure>
+<p><span class="tx">这意味着最后一个等式。</span><span class="ts">02:47</span></p>
+<figure class="shot"><img src="img/P113/kf021.jpg" alt="画面 02:49" loading="lazy"><figcaption>画面 02:49</figcaption></figure>
+<p><span class="tx">消失了，取而代之，我们有了。</span><span class="ts">02:50</span></p>
+<figure class="shot"><img src="img/P113/kf022.jpg" alt="画面 02:52" loading="lazy"><figcaption>画面 02:52</figcaption></figure>
+<p><span class="tx">和以前一样，应用到 z［+2]上。</span><span class="ts">02:53</span></p>
+<figure class="shot"><img src="img/P113/kf023.jpg" alt="画面 02:55" loading="lazy"><figcaption>画面 02:55</figcaption></figure>
+<p><span class="tx">但现在加上 a 心]。</span><span class="ts">03:01</span></p>
+<p><span class="tx">所以，在这里添加一个 a[1]。</span><span class="ts">03:03</span></p>
+<figure class="shot"><img src="img/P113/kf024.jpg" alt="画面 03:03" loading="lazy"><figcaption>画面 03:03</figcaption></figure>
+<p><span class="tx">使这成为了一个残差块（ResidualBlock）。</span><span class="ts">03:06</span></p>
+<p><span class="tx">在这幅图中，你还可以在这个图片上修改。</span><span class="ts">03:08</span></p>
+<figure class="shot"><img src="img/P113/kf025.jpg" alt="画面 03:10" loading="lazy"><figcaption>画面 03:10</figcaption></figure>
+<p><span class="tx">把这个快捷路径画到这。</span><span class="ts">03:12</span></p>
+<figure class="shot"><img src="img/P113/kf026.jpg" alt="画面 03:14" loading="lazy"><figcaption>画面 03:14</figcaption></figure>
+<p><span class="tx">我们打算画成?它进入到第二层的这里。</span><span class="ts">03:16</span></p>
+<figure class="shot"><img src="img/P113/kf027.jpg" alt="画面 03:18" loading="lazy"><figcaption>画面 03:18</figcaption></figure>
+<p><span class="tx">是因为实际上?快捷路径是加在 ReLU 非线性之前的。</span><span class="ts">03:21</span></p>
+<figure class="shot"><img src="img/P113/kf028.jpg" alt="画面 03:23" loading="lazy"><figcaption>画面 03:23</figcaption></figure>
+<p><span class="tx">所以这里的每个节点。</span><span class="ts">03:27</span></p>
+<p><span class="tx">义2都应用一个线性方程和一个 ReLU。</span><span class="ts">03:28</span></p>
+<figure class="shot"><img src="img/P113/kf029.jpg" alt="画面 03:29" loading="lazy"><figcaption>画面 03:29</figcaption></figure>
+<p><span class="tx">ReLU 部分之前所以 a 心插入于线性部分之后。</span><span class="ts">03:31</span></p>
+<figure class="shot"><img src="img/P113/kf030.jpg" alt="画面 03:33" loading="lazy"><figcaption>画面 03:33</figcaption></figure>
+<p><span class="tx">有时这个术语不叫做快捷路径。</span><span class="ts">03:35</span></p>
+<figure class="shot"><img src="img/P113/kf031.jpg" alt="画面 03:37" loading="lazy"><figcaption>画面 03:37</figcaption></figure>
+<p><span class="tx">你也会听到“跳跃连接”（skipconnection）这个词。</span><span class="ts">03:38</span></p>
+<figure class="shot"><img src="img/P113/kf032.jpg" alt="画面 03:40" loading="lazy"><figcaption>画面 03:40</figcaption></figure>
+<p><span class="tx">这是指 a 山跳过一层或者跳过。</span><span class="ts">03:41</span></p>
+<figure class="shot"><img src="img/P113/kf033.jpg" alt="画面 03:43" loading="lazy"><figcaption>画面 03:43</figcaption></figure>
+<p><span class="tx">几乎两层把信息传递到更深的神经网络中去。</span><span class="ts">03:45</span></p>
+<figure class="shot"><img src="img/P113/kf034.jpg" alt="画面 03:47" loading="lazy"><figcaption>画面 03:47</figcaption></figure>
+<p><span class="tx">ResNet 的发明者。</span><span class="ts">03:52</span></p>
+<figure class="shot"><img src="img/P113/kf035.jpg" alt="画面 03:54" loading="lazy"><figcaption>画面 03:54</figcaption></figure>
+<p><span class="tx">他们发现使用残差块。</span><span class="ts">03:59</span></p>
+<p><span class="tx">让你可以训练更深层的神经网络。</span><span class="ts">04:02</span></p>
+<p><span class="tx">而你建立一个 ResNet 的方法就是是通过大量的这些残差块。</span><span class="ts">04:06</span></p>
+<figure class="shot"><img src="img/P113/kf036.jpg" alt="画面 04:08" loading="lazy"><figcaption>画面 04:08</figcaption></figure>
+<p><span class="tx">例如这个，然后把他们堆叠起来，形成一个深层网络。</span><span class="ts">04:11</span></p>
+<figure class="shot"><img src="img/P113/kf037.jpg" alt="画面 04:13" loading="lazy"><figcaption>画面 04:13</figcaption></figure>
+<p><span class="tx">那么，让我们看看这个网络。</span><span class="ts">04:16</span></p>
+<p><span class="tx">这个还不是残差网络。</span><span class="ts">04:19</span></p>
+<figure class="shot"><img src="img/P113/kf038.jpg" alt="画面 04:19" loading="lazy"><figcaption>画面 04:19</figcaption></figure>
+<p><span class="tx">这个被称为普通（plain）网络。</span><span class="ts">04:20</span></p>
+<p><span class="tx">这是 ResNet 论文的术语。</span><span class="ts">04:23</span></p>
+<p><span class="tx">要把这个变成 ResNet。</span><span class="ts">04:27</span></p>
+<p><span class="tx">你做的是添加所有这些。</span><span class="ts">04:29</span></p>
+<p><span class="tx">跳跃连接（或称为快捷路径连接。</span><span class="ts">04:32</span></p>
+<figure class="shot"><img src="img/P113/kf039.jpg" alt="画面 04:34" loading="lazy"><figcaption>画面 04:34</figcaption></figure>
+<p><span class="tx">所以每两层结束于。</span><span class="ts">04:37</span></p>
+<figure class="shot"><img src="img/P113/kf040.jpg" alt="画面 04:39" loading="lazy"><figcaption>画面 04:39</figcaption></figure>
+<p><span class="tx">额外的改变，如同我们。</span><span class="ts">04:40</span></p>
+<p><span class="tx">在之前幻灯片中看到的?将这些每个都变成残差块。</span><span class="ts">04:45</span></p>
+<figure class="shot"><img src="img/P113/kf041.jpg" alt="画面 04:47" loading="lazy"><figcaption>画面 04:47</figcaption></figure>
+<p><span class="tx">这张图片显示了5个残差块堆积在一起。</span><span class="ts">04:50</span></p>
+<figure class="shot"><img src="img/P113/kf042.jpg" alt="画面 04:52" loading="lazy"><figcaption>画面 04:52</figcaption></figure>
+<p><span class="tx">这就是一个残差网络。</span><span class="ts">04:54</span></p>
+<figure class="shot"><img src="img/P113/kf043.jpg" alt="画面 04:56" loading="lazy"><figcaption>画面 04:56</figcaption></figure>
+<p><span class="tx">事实证明，如果你使用。</span><span class="ts">04:57</span></p>
+<p><span class="tx">标准的优化算法，如。</span><span class="ts">05:00</span></p>
+<p><span class="tx">梯度下降法，或者。</span><span class="ts">05:03</span></p>
+<p><span class="tx">以下很高级的优化算法之一，来训练普通网络。</span><span class="ts">05:05</span></p>
+<figure class="shot"><img src="img/P113/kf044.jpg" alt="画面 05:07" loading="lazy"><figcaption>画面 05:07</figcaption></figure>
+<p><span class="tx">没有这些额外的残差。</span><span class="ts">05:08</span></p>
+<figure class="shot"><img src="img/P113/kf045.jpg" alt="画面 05:10" loading="lazy"><figcaption>画面 05:10</figcaption></figure>
+<p><span class="tx">比如我刚刚画的那些没有所有额外的快速路径或跳跃连接。</span><span class="ts">05:11</span></p>
+<figure class="shot"><img src="img/P113/kf046.jpg" alt="画面 05:13" loading="lazy"><figcaption>画面 05:13</figcaption></figure>
+<p><span class="tx">从经验上来说，你会发现当你增加层数时。</span><span class="ts">05:14</span></p>
+<figure class="shot"><img src="img/P113/kf047.jpg" alt="画面 05:16" loading="lazy"><figcaption>画面 05:16</figcaption></figure>
+<p><span class="tx">训练误差会在下降一段时间后。</span><span class="ts">05:19</span></p>
+<figure class="shot"><img src="img/P113/kf048.jpg" alt="画面 05:21" loading="lazy"><figcaption>画面 05:21</figcaption></figure>
+<p><span class="tx">但它们又会回升上去。</span><span class="ts">05:22</span></p>
+<p><span class="tx">在理论上，当你使神经网络更深。</span><span class="ts">05:25</span></p>
+<figure class="shot"><img src="img/P113/kf049.jpg" alt="画面 05:27" loading="lazy"><figcaption>画面 05:27</figcaption></figure>
+<p><span class="tx">十人心它在训练数据上的性能应该只会更好。</span><span class="ts">05:30</span></p>
+<figure class="shot"><img src="img/P113/kf050.jpg" alt="画面 05:32" loading="lazy"><figcaption>画面 05:32</figcaption></figure>
+<p><span class="tx">是的这个理论，理论上来讲。</span><span class="ts">05:33</span></p>
+<figure class="shot"><img src="img/P113/kf051.jpg" alt="画面 05:35" loading="lazy"><figcaption>画面 05:35</figcaption></figure>
+<p><span class="tx">个更深层次的网络只会有帮助。</span><span class="ts">05:36</span></p>
+<p><span class="tx">但在实践中，或在现实中。</span><span class="ts">05:38</span></p>
+<p><span class="tx">有一个普通网络，没有 ResNet。</span><span class="ts">05:41</span></p>
+<p><span class="tx">有一个很深的纯网络意味着。</span><span class="ts">05:43</span></p>
+<p><span class="tx">你的优化算法训练起来会更困难。</span><span class="ts">05:46</span></p>
+<figure class="shot"><img src="img/P113/kf052.jpg" alt="画面 05:48" loading="lazy"><figcaption>画面 05:48</figcaption></figure>
+<p><span class="tx">所以，在现实中。</span><span class="ts">05:51</span></p>
+<p><span class="tx">如果你选择的网络太深，则训练误差会更糟。</span><span class="ts">05:52</span></p>
+<figure class="shot"><img src="img/P113/kf053.jpg" alt="画面 05:54" loading="lazy"><figcaption>画面 05:54</figcaption></figure>
+<p><span class="tx">但有了 ResNet 的情况是，即使层数越来越深。</span><span class="ts">05:56</span></p>
+<figure class="shot"><img src="img/P113/kf054.jpg" alt="画面 05:58" loading="lazy"><figcaption>画面 05:58</figcaption></figure>
+<p><span class="tx">你仍可以让训练误差继续下降。</span><span class="ts">06:02</span></p>
+<figure class="shot"><img src="img/P113/kf055.jpg" alt="画面 06:04" loading="lazy"><figcaption>画面 06:04</figcaption></figure>
+<p><span class="tx">即使我们训练一个超过100层的网络。</span><span class="ts">06:07</span></p>
+<figure class="shot"><img src="img/P113/kf056.jpg" alt="画面 06:09" loading="lazy"><figcaption>画面 06:09</figcaption></figure>
+<p><span class="tx">然后现在有些人甚至拿超过1000层的网络做实验。</span><span class="ts">06:10</span></p>
+<figure class="shot"><img src="img/P113/kf057.jpg" alt="画面 06:12" loading="lazy"><figcaption>画面 06:12</figcaption></figure>
+<p><span class="tx">尽管我很少看到有人在实际应用中用到那么多层的网络。</span><span class="ts">06:13</span></p>
+<figure class="shot"><img src="img/P113/kf058.jpg" alt="画面 06:15" loading="lazy"><figcaption>画面 06:15</figcaption></figure>
+<p><span class="tx">但把这些激活 X。</span><span class="ts">06:18</span></p>
+<figure class="shot"><img src="img/P113/kf059.jpg" alt="画面 06:20" loading="lazy"><figcaption>画面 06:20</figcaption></figure>
+<p><span class="tx">或者这些中间层的激活输出，连接到更后面的层去。</span><span class="ts">06:21</span></p>
+<figure class="shot"><img src="img/P113/kf060.jpg" alt="画面 06:23" loading="lazy"><figcaption>画面 06:23</figcaption></figure>
+<p><span class="tx">这确实对解决梯度消失和爆炸问题非常有帮助。</span><span class="ts">06:25</span></p>
+<figure class="shot"><img src="img/P113/kf061.jpg" alt="画面 06:27" loading="lazy"><figcaption>画面 06:27</figcaption></figure>
+<p><span class="tx">使得我们可以训练。</span><span class="ts">06:31</span></p>
+<p><span class="tx">深得多的神经元网络而不会看到性能倒退的现象。</span><span class="ts">06:32</span></p>
+<figure class="shot"><img src="img/P113/kf062.jpg" alt="画面 06:34" loading="lazy"><figcaption>画面 06:34</figcaption></figure>
+<p><span class="tx">尽管可能在某一个点会达到平原阶段。</span><span class="ts">06:37</span></p>
+<figure class="shot"><img src="img/P113/kf063.jpg" alt="画面 06:39" loading="lazy"><figcaption>画面 06:39</figcaption></figure>
+<p><span class="tx">这时候就算再加层也不会有帮助。</span><span class="ts">06:40</span></p>
+<figure class="shot"><img src="img/P113/kf064.jpg" alt="画面 06:42" loading="lazy"><figcaption>画面 06:42</figcaption></figure>
+<p><span class="tx">但是 Resnet 确实对训 l 练很深的网络有很大的帮助。</span><span class="ts">06:44</span></p>
+<figure class="shot"><img src="img/P113/kf065.jpg" alt="画面 06:46" loading="lazy"><figcaption>画面 06:46</figcaption></figure>
+<p><span class="tx">所以你现在已经了解了 ResNets 是如何工作的。</span><span class="ts">06:50</span></p>
+<p><span class="tx">在本周的编程练习中。</span><span class="ts">06:53</span></p>
+<p><span class="tx">你会自己去实现这个结构，可以自己看看它到底怎样有效。</span><span class="ts">06:56</span></p>
+<p><span class="tx">下一节我将与你分享一些如何建立。</span><span class="ts">07:00</span></p>
+<p><span class="tx">Resnet 如此有效的原因。</span><span class="ts">07:03</span></p>
+<p><span class="tx">我们下一节再见。</span><span class="ts">07:07</span></p>
+</main>
+<nav class="pager"><a href="P112.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P114.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 111 个带时间戳的段落、65 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P112.html" title="上一讲">↑</a><a href="P114.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

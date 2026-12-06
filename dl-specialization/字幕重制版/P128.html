@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 128 讲 3.5 边界框预测 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程四 卷积神经网络</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 128 讲 3.5 边界框预测</h1>
+<p class="lead"><span>课程四 卷积神经网络</span><span>第三周</span><span>14:32</span><span>分 P 128</span><span>235 段</span><span>123 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P127.html">← 上一讲</a><span class="mid">第 128 / 184 讲</span><a class="next" href="P129.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">上个视频中。</span><span class="ts">00:00</span></p>
+<p><span class="tx">您学习了如何使用卷积实现滑动窗口方法。</span><span class="ts">00:02</span></p>
+<figure class="shot"><img src="img/P128/kf001.jpg" alt="画面 00:06" loading="lazy"><figcaption>画面 00:06</figcaption></figure>
+<p><span class="tx">虽然这在计算上更有效率。</span><span class="ts">00:07</span></p>
+<p><span class="tx">但它依然存在无法精确输出边界框的问题。</span><span class="ts">00:09</span></p>
+<figure class="shot"><img src="img/P128/kf002.jpg" alt="画面 00:11" loading="lazy"><figcaption>画面 00:11</figcaption></figure>
+<p><span class="tx">在这个视频中我们将学习。</span><span class="ts">00:15</span></p>
+<p><span class="tx">如何更精确地预测边界框。</span><span class="ts">00:17</span></p>
+<figure class="shot"><img src="img/P128/kf003.jpg" alt="画面 00:17" loading="lazy"><figcaption>画面 00:17</figcaption></figure>
+<p><span class="tx">使用滑动窗口。</span><span class="ts">00:20</span></p>
+<p><span class="tx">通过这些预先决定的窗口来扫过整个图像。</span><span class="ts">00:22</span></p>
+<figure class="shot"><img src="img/P128/kf004.jpg" alt="画面 00:24" loading="lazy"><figcaption>画面 00:24</figcaption></figure>
+<p><span class="tx">在这种情况下。</span><span class="ts">00:27</span></p>
+<p><span class="tx">没有一个边框与车的位置恰好吻合。</span><span class="ts">00:28</span></p>
+<figure class="shot"><img src="img/P128/kf005.jpg" alt="画面 00:30" loading="lazy"><figcaption>画面 00:30</figcaption></figure>
+<p><span class="tx">所以也许这个边框是最吻合的。</span><span class="ts">00:33</span></p>
+<figure class="shot"><img src="img/P128/kf006.jpg" alt="画面 00:35" loading="lazy"><figcaption>画面 00:35</figcaption></figure>
+<p><span class="tx">另一方面看上去一个更为精确的边界框。</span><span class="ts">00:36</span></p>
+<p><span class="tx">实际上并不是一个正方形。</span><span class="ts">00:39</span></p>
+<p><span class="tx">它是一个较宽的长方形长宽比稍扁平。</span><span class="ts">00:42</span></p>
+<figure class="shot"><img src="img/P128/kf007.jpg" alt="画面 00:44" loading="lazy"><figcaption>画面 00:44</figcaption></figure>
+<p><span class="tx">所以是否有一个算法可以给出更精确的边界框？</span><span class="ts">00:49</span></p>
+<figure class="shot"><img src="img/P128/kf008.jpg" alt="画面 00:51" loading="lazy"><figcaption>画面 00:51</figcaption></figure>
+<p><span class="tx">YOLO 算法就是一个比较好的能精确输出边界框的算法。</span><span class="ts">00:54</span></p>
+<figure class="shot"><img src="img/P128/kf009.jpg" alt="画面 00:57" loading="lazy"><figcaption>画面 00:57</figcaption></figure>
+<figure class="shot"><img src="img/P128/kf010.jpg" alt="画面 01:02" loading="lazy"><figcaption>画面 01:02</figcaption></figure>
+<p><span class="tx">下面是具体的做法。</span><span class="ts">01:08</span></p>
+<figure class="shot"><img src="img/P128/kf011.jpg" alt="画面 01:10" loading="lazy"><figcaption>画面 01:10</figcaption></figure>
+<p><span class="tx">假设你有一张100乘100的图片作为输入。</span><span class="ts">01:11</span></p>
+<p><span class="tx">接着你要将其用网格划分。</span><span class="ts">01:15</span></p>
+<figure class="shot"><img src="img/P128/kf012.jpg" alt="画面 01:17" loading="lazy"><figcaption>画面 01:17</figcaption></figure>
+<p><span class="tx">出于演示的目的。</span><span class="ts">01:18</span></p>
+<p><span class="tx">我将使用3乘3的网格。</span><span class="ts">01:20</span></p>
+<p><span class="tx">虽然在实际的操作中。</span><span class="ts">01:22</span></p>
+<p><span class="tx">你会使用更细分的网格。</span><span class="ts">01:24</span></p>
+<p><span class="tx">基本思路是你将把。</span><span class="ts">01:28</span></p>
+<p><span class="tx">几个视频以前学习的图像分类及定位的算法。</span><span class="ts">01:31</span></p>
+<figure class="shot"><img src="img/P128/kf013.jpg" alt="画面 01:33" loading="lazy"><figcaption>画面 01:33</figcaption></figure>
+<p><span class="tx">应用到这九个网格中的每一个。</span><span class="ts">01:37</span></p>
+<figure class="shot"><img src="img/P128/kf014.jpg" alt="画面 01:39" loading="lazy"><figcaption>画面 01:39</figcaption></figure>
+<p><span class="tx">基本思路是你将把。</span><span class="ts">01:41</span></p>
+<figure class="shot"><img src="img/P128/kf015.jpg" alt="画面 01:43" loading="lazy"><figcaption>画面 01:43</figcaption></figure>
+<p><span class="tx">本周第一个视频中学习的图像分类及定位的算法。</span><span class="ts">01:48</span></p>
+<figure class="shot"><img src="img/P128/kf016.jpg" alt="画面 01:50" loading="lazy"><figcaption>画面 01:50</figcaption></figure>
+<p><span class="tx">应用到这九个网格中的每一个。</span><span class="ts">01:53</span></p>
+<figure class="shot"><img src="img/P128/kf017.jpg" alt="画面 01:55" loading="lazy"><figcaption>画面 01:55</figcaption></figure>
+<p><span class="tx">所以具体来说。</span><span class="ts">01:59</span></p>
+<p><span class="tx">下面是你要如何定义用于训练的标签。</span><span class="ts">02:00</span></p>
+<figure class="shot"><img src="img/P128/kf018.jpg" alt="画面 02:02" loading="lazy"><figcaption>画面 02:02</figcaption></figure>
+<p><span class="tx">对于这九个网格中的每一个你要给定一个标签 Y。</span><span class="ts">02:06</span></p>
+<figure class="shot"><img src="img/P128/kf019.jpg" alt="画面 02:08" loading="lazy"><figcaption>画面 02:08</figcaption></figure>
+<p><span class="tx">这里标签 Y 是一个8维的向量。</span><span class="ts">02:09</span></p>
+<figure class="shot"><img src="img/P128/kf020.jpg" alt="画面 02:11" loading="lazy"><figcaption>画面 02:11</figcaption></figure>
+<p><span class="tx">和之前你学到的一样。</span><span class="ts">02:15</span></p>
+<p><span class="tx">第一个输出值 Pc（0或1）取决于。</span><span class="ts">02:17</span></p>
+<figure class="shot"><img src="img/P128/kf021.jpg" alt="画面 02:17" loading="lazy"><figcaption>画面 02:17</figcaption></figure>
+<p><span class="tx">那一个网格元中是否有目标物。</span><span class="ts">02:20</span></p>
+<figure class="shot"><img src="img/P128/kf022.jpg" alt="画面 02:22" loading="lazy"><figcaption>画面 02:22</figcaption></figure>
+<p><span class="tx">如果在那个网格元中有目标物。</span><span class="ts">02:25</span></p>
+<figure class="shot"><img src="img/P128/kf023.jpg" alt="画面 02:27" loading="lazy"><figcaption>画面 02:27</figcaption></figure>
+<p><span class="tx">bxbybh 和 bw 将指定边界框的位置。</span><span class="ts">02:31</span></p>
+<figure class="shot"><img src="img/P128/kf024.jpg" alt="画面 02:33" loading="lazy"><figcaption>画面 02:33</figcaption></figure>
+<p><span class="tx">最后需要包括 C1C2和 C3。</span><span class="ts">02:34</span></p>
+<p><span class="tx">如果你想要识别三种类型的目标物不包括背景。</span><span class="ts">02:37</span></p>
+<figure class="shot"><img src="img/P128/kf025.jpg" alt="画面 02:39" loading="lazy"><figcaption>画面 02:39</figcaption></figure>
+<p><span class="tx">比如你想要识别行人汽车。</span><span class="ts">02:41</span></p>
+<figure class="shot"><img src="img/P128/kf026.jpg" alt="画面 02:43" loading="lazy"><figcaption>画面 02:43</figcaption></figure>
+<p><span class="tx">摩托车和背景。</span><span class="ts">02:44</span></p>
+<p><span class="tx">那么 C1C2和 C3就可以代表行人。</span><span class="ts">02:46</span></p>
+<p><span class="tx">汽车和摩托车。</span><span class="ts">02:48</span></p>
+<p><span class="tx">所以每一个网格元你都会有一个这样的向量。</span><span class="ts">02:54</span></p>
+<figure class="shot"><img src="img/P128/kf027.jpg" alt="画面 02:56" loading="lazy"><figcaption>画面 02:56</figcaption></figure>
+<p><span class="tx">让我们从左上角的网格元开始。</span><span class="ts">03:00</span></p>
+<figure class="shot"><img src="img/P128/kf028.jpg" alt="画面 03:02" loading="lazy"><figcaption>画面 03:02</figcaption></figure>
+<p><span class="tx">这里这个。</span><span class="ts">03:03</span></p>
+<p><span class="tx">在这个网格中没有目标物。</span><span class="ts">03:04</span></p>
+<p><span class="tx">所以左上角这个网格元的标签 Y 会是0。</span><span class="ts">03:07</span></p>
+<figure class="shot"><img src="img/P128/kf029.jpg" alt="画面 03:09" loading="lazy"><figcaption>画面 03:09</figcaption></figure>
+<p><span class="tx">然后不考虑其他的元素。</span><span class="ts">03:12</span></p>
+<figure class="shot"><img src="img/P128/kf030.jpg" alt="画面 03:14" loading="lazy"><figcaption>画面 03:14</figcaption></figure>
+<p><span class="tx">这个网格元和所有不包含目标物。</span><span class="ts">03:17</span></p>
+<p><span class="tx">不包含感兴趣的目标物的网格元。</span><span class="ts">03:21</span></p>
+<figure class="shot"><img src="img/P128/kf031.jpg" alt="画面 03:23" loading="lazy"><figcaption>画面 03:23</figcaption></figure>
+<p><span class="tx">的输出标签 Y 都会是一样的，这样的。</span><span class="ts">03:25</span></p>
+<figure class="shot"><img src="img/P128/kf032.jpg" alt="画面 03:27" loading="lazy"><figcaption>画面 03:27</figcaption></figure>
+<p><span class="tx">那么这个网格元是怎么样的呢？</span><span class="ts">03:28</span></p>
+<p><span class="tx">详细地说。</span><span class="ts">03:33</span></p>
+<p><span class="tx">YOLO 算法是将这两个目标物分别分配到。</span><span class="ts">03:37</span></p>
+<figure class="shot"><img src="img/P128/kf033.jpg" alt="画面 03:39" loading="lazy"><figcaption>画面 03:39</figcaption></figure>
+<p><span class="tx">包含它们的中心点的网格元中。</span><span class="ts">03:41</span></p>
+<figure class="shot"><img src="img/P128/kf034.jpg" alt="画面 03:43" loading="lazy"><figcaption>画面 03:43</figcaption></figure>
+<p><span class="tx">所以左边的汽车被分到了这个网格元中。</span><span class="ts">03:46</span></p>
+<figure class="shot"><img src="img/P128/kf035.jpg" alt="画面 03:48" loading="lazy"><figcaption>画面 03:48</figcaption></figure>
+<p><span class="tx">而右边的汽车。</span><span class="ts">03:50</span></p>
+<p><span class="tx">这是它的中心点。</span><span class="ts">03:52</span></p>
+<figure class="shot"><img src="img/P128/kf036.jpg" alt="画面 03:52" loading="lazy"><figcaption>画面 03:52</figcaption></figure>
+<p><span class="tx">被分到了这个网格元中。</span><span class="ts">03:54</span></p>
+<p><span class="tx">所以即使中间的网格元包含这两辆车的一部分。</span><span class="ts">03:58</span></p>
+<figure class="shot"><img src="img/P128/kf037.jpg" alt="画面 04:00" loading="lazy"><figcaption>画面 04:00</figcaption></figure>
+<p><span class="tx">我们会假设中间的网格元不包含感兴趣的目标物。</span><span class="ts">04:03</span></p>
+<figure class="shot"><img src="img/P128/kf038.jpg" alt="画面 04:05" loading="lazy"><figcaption>画面 04:05</figcaption></figure>
+<p><span class="tx">所以中间的网格元会有这样不包含目标物的标签 Y。</span><span class="ts">04:07</span></p>
+<figure class="shot"><img src="img/P128/kf039.jpg" alt="画面 04:09" loading="lazy"><figcaption>画面 04:09</figcaption></figure>
+<p><span class="tx">所以有第一个元素 PC。</span><span class="ts">04:12</span></p>
+<p><span class="tx">然后其他的元素都不重要。</span><span class="ts">04:14</span></p>
+<figure class="shot"><img src="img/P128/kf040.jpg" alt="画面 04:14" loading="lazy"><figcaption>画面 04:14</figcaption></figure>
+<p><span class="tx">而这个网格元。</span><span class="ts">04:15</span></p>
+<p><span class="tx">在左边的这个我用绿色框圈出的网格元。</span><span class="ts">04:18</span></p>
+<figure class="shot"><img src="img/P128/kf041.jpg" alt="画面 04:20" loading="lazy"><figcaption>画面 04:20</figcaption></figure>
+<p><span class="tx">它的目标标签 Y 会如下所示。</span><span class="ts">04:21</span></p>
+<figure class="shot"><img src="img/P128/kf042.jpg" alt="画面 04:23" loading="lazy"><figcaption>画面 04:23</figcaption></figure>
+<p><span class="tx">它包含一个目标物。</span><span class="ts">04:24</span></p>
+<p><span class="tx">然后你写出 bxbybh 和 bw。</span><span class="ts">04:26</span></p>
+<p><span class="tx">来给出这个边界框的位置。</span><span class="ts">04:27</span></p>
+<p><span class="tx">然后你需要指出。</span><span class="ts">04:33</span></p>
+<p><span class="tx">如果第一类是行人那么它是0。</span><span class="ts">04:35</span></p>
+<p><span class="tx">第二类是汽车它是1。</span><span class="ts">04:39</span></p>
+<p><span class="tx">第三类是摩托车它是0。</span><span class="ts">04:41</span></p>
+<p><span class="tx">类似的右边这个网格元。</span><span class="ts">04:44</span></p>
+<p><span class="tx">由于它包含一个目标物。</span><span class="ts">04:46</span></p>
+<p><span class="tx">它也会有一个像这样的向量。</span><span class="ts">04:49</span></p>
+<p><span class="tx">来作为与其对应的目标标签。</span><span class="ts">04:53</span></p>
+<p><span class="tx">所以对于这9个网格元中的每一个。</span><span class="ts">04:59</span></p>
+<p><span class="tx">你都会有一个8维的输出向量。</span><span class="ts">05:01</span></p>
+<p><span class="tx">由于你有3乘3个网格元。</span><span class="ts">05:05</span></p>
+<figure class="shot"><img src="img/P128/kf043.jpg" alt="画面 05:07" loading="lazy"><figcaption>画面 05:07</figcaption></figure>
+<p><span class="tx">一共是9个网格元。</span><span class="ts">05:09</span></p>
+<p><span class="tx">输出的总大小将会是3乘3乘8。</span><span class="ts">05:10</span></p>
+<figure class="shot"><img src="img/P128/kf044.jpg" alt="画面 05:12" loading="lazy"><figcaption>画面 05:12</figcaption></figure>
+<p><span class="tx">因此输出目标将会是3乘3乘8因为你有3乘3个网格元。</span><span class="ts">05:18</span></p>
+<figure class="shot"><img src="img/P128/kf045.jpg" alt="画面 05:20" loading="lazy"><figcaption>画面 05:20</figcaption></figure>
+<p><span class="tx">然后这3乘3个网格元中的每一个。</span><span class="ts">05:25</span></p>
+<figure class="shot"><img src="img/P128/kf046.jpg" alt="画面 05:27" loading="lazy"><figcaption>画面 05:27</figcaption></figure>
+<p><span class="tx">你都有一个8维的 Y 向量。</span><span class="ts">05:29</span></p>
+<p><span class="tx">所以输出目标的总量是3乘3乘8。</span><span class="ts">05:33</span></p>
+<p><span class="tx">举个例子这个位于左上角的。</span><span class="ts">05:37</span></p>
+<p><span class="tx">1乘1乘8的输出块就对应着。</span><span class="ts">05:42</span></p>
+<p><span class="tx">这9个网格元中位于左上角的这个的输出向量。</span><span class="ts">05:43</span></p>
+<figure class="shot"><img src="img/P128/kf047.jpg" alt="画面 05:45" loading="lazy"><figcaption>画面 05:45</figcaption></figure>
+<p><span class="tx">所以这3乘3个位置中的每一个。</span><span class="ts">05:48</span></p>
+<figure class="shot"><img src="img/P128/kf048.jpg" alt="画面 05:50" loading="lazy"><figcaption>画面 05:50</figcaption></figure>
+<p><span class="tx">对于这9个网格中的每一个。</span><span class="ts">05:51</span></p>
+<p><span class="tx">这都对应着一个你要输出的8维目标向量 Y。</span><span class="ts">05:53</span></p>
+<figure class="shot"><img src="img/P128/kf049.jpg" alt="画面 05:55" loading="lazy"><figcaption>画面 05:55</figcaption></figure>
+<p><span class="tx">如果那个网格元中不包含目标物。</span><span class="ts">05:59</span></p>
+<p><span class="tx">其中的一些元素可以是不重要的。</span><span class="ts">06:00</span></p>
+<p><span class="tx">这就是为什么总的目标输出。</span><span class="ts">06:01</span></p>
+<figure class="shot"><img src="img/P128/kf050.jpg" alt="画面 06:02" loading="lazy"><figcaption>画面 06:02</figcaption></figure>
+<p><span class="tx">即这个图像的输出标签现在是3乘3乘8的。</span><span class="ts">06:04</span></p>
+<figure class="shot"><img src="img/P128/kf051.jpg" alt="画面 06:06" loading="lazy"><figcaption>画面 06:06</figcaption></figure>
+<p><span class="tx">所以现在为了训练你的神经网络。</span><span class="ts">06:09</span></p>
+<figure class="shot"><img src="img/P128/kf052.jpg" alt="画面 06:11" loading="lazy"><figcaption>画面 06:11</figcaption></figure>
+<p><span class="tx">输入的大小是100乘100乘3。</span><span class="ts">06:12</span></p>
+<p><span class="tx">也就是输入的图像。</span><span class="ts">06:18</span></p>
+<p><span class="tx">然后是一个普通的卷积神经网络。</span><span class="ts">06:19</span></p>
+<p><span class="tx">包括卷积层、最大池化层等等。</span><span class="ts">06:23</span></p>
+<figure class="shot"><img src="img/P128/kf053.jpg" alt="画面 06:25" loading="lazy"><figcaption>画面 06:25</figcaption></figure>
+<p><span class="tx">你需要选择这些卷积层和最大池化层等等?。</span><span class="ts">06:29</span></p>
+<figure class="shot"><img src="img/P128/kf054.jpg" alt="画面 06:31" loading="lazy"><figcaption>画面 06:31</figcaption></figure>
+<p><span class="tx">使得它逐渐映射到3乘3乘8的输出上。</span><span class="ts">06:35</span></p>
+<figure class="shot"><img src="img/P128/kf055.jpg" alt="画面 06:37" loading="lazy"><figcaption>画面 06:37</figcaption></figure>
+<p><span class="tx">所以你要做的是你有一个像这样的图像输入 X。</span><span class="ts">06:43</span></p>
+<figure class="shot"><img src="img/P128/kf056.jpg" alt="画面 06:45" loading="lazy"><figcaption>画面 06:45</figcaption></figure>
+<p><span class="tx">和这些3乘3乘8的目标标签 Y。</span><span class="ts">06:47</span></p>
+<figure class="shot"><img src="img/P128/kf057.jpg" alt="画面 06:49" loading="lazy"><figcaption>画面 06:49</figcaption></figure>
+<p><span class="tx">然后你用反向传播来训练神经网络。</span><span class="ts">06:51</span></p>
+<figure class="shot"><img src="img/P128/kf058.jpg" alt="画面 06:53" loading="lazy"><figcaption>画面 06:53</figcaption></figure>
+<p><span class="tx">来将任。</span><span class="ts">06:55</span></p>
+<figure class="shot"><img src="img/P128/kf059.jpg" alt="画面 06:57" loading="lazy"><figcaption>画面 06:57</figcaption></figure>
+<p><span class="tx">这个算法的优势在于。</span><span class="ts">06:59</span></p>
+<p><span class="tx">该神经网络可以精确地输出如下的边界框。</span><span class="ts">07:02</span></p>
+<figure class="shot"><img src="img/P128/kf060.jpg" alt="画面 07:04" loading="lazy"><figcaption>画面 07:04</figcaption></figure>
+<p><span class="tx">所以在测试时。</span><span class="ts">07:08</span></p>
+<p><span class="tx">你需要做的是给进输入图像 X。</span><span class="ts">07:09</span></p>
+<figure class="shot"><img src="img/P128/kf061.jpg" alt="画面 07:10" loading="lazy"><figcaption>画面 07:10</figcaption></figure>
+<p><span class="tx">然后运行前向传播直到得到输出向量 Y 一&gt;。</span><span class="ts">07:11</span></p>
+<figure class="shot"><img src="img/P128/kf062.jpg" alt="画面 07:13" loading="lazy"><figcaption>画面 07:13</figcaption></figure>
+<p><span class="tx">然后对于这9个向量中的每一个。</span><span class="ts">07:15</span></p>
+<p><span class="tx">也就是这3乘3个位置中的每一个。</span><span class="ts">07:17</span></p>
+<figure class="shot"><img src="img/P128/kf063.jpg" alt="画面 07:17" loading="lazy"><figcaption>画面 07:17</figcaption></figure>
+<p><span class="tx">你可以读到1成者0。</span><span class="ts">07:20</span></p>
+<figure class="shot"><img src="img/P128/kf064.jpg" alt="画面 07:22" loading="lazy"><figcaption>画面 07:22</figcaption></figure>
+<p><span class="tx">说明了在这9个中的某一个是否包含目标物。</span><span class="ts">07:23</span></p>
+<figure class="shot"><img src="img/P128/kf065.jpg" alt="画面 07:25" loading="lazy"><figcaption>画面 07:25</figcaption></figure>
+<p><span class="tx">以及如果包含目标物那么那个目标物是什么。</span><span class="ts">07:28</span></p>
+<p><span class="tx">还有该网格元中的自标物的边界框。</span><span class="ts">07:30</span></p>
+<figure class="shot"><img src="img/P128/kf066.jpg" alt="画面 07:32" loading="lazy"><figcaption>画面 07:32</figcaption></figure>
+<p><span class="tx">所以只要在每个网格中有不超过一个目标物。</span><span class="ts">07:37</span></p>
+<figure class="shot"><img src="img/P128/kf067.jpg" alt="画面 07:39" loading="lazy"><figcaption>画面 07:39</figcaption></figure>
+<p><span class="tx">这个算法应该没有问题。</span><span class="ts">07:40</span></p>
+<p><span class="tx">而在某个网格中有多手一个目标物的问题。</span><span class="ts">07:42</span></p>
+<p><span class="tx">我们将在之后提及。</span><span class="ts">07:44</span></p>
+<figure class="shot"><img src="img/P128/kf068.jpg" alt="画面 07:46" loading="lazy"><figcaption>画面 07:46</figcaption></figure>
+<p><span class="tx">但在实际操作中相比这里使用的相对较少的3乘3的网格。</span><span class="ts">07:47</span></p>
+<figure class="shot"><img src="img/P128/kf069.jpg" alt="画面 07:49" loading="lazy"><figcaption>画面 07:49</figcaption></figure>
+<p><span class="tx">你可能会使用更精细的网格?。</span><span class="ts">07:52</span></p>
+<figure class="shot"><img src="img/P128/kf070.jpg" alt="画面 07:54" loading="lazy"><figcaption>画面 07:54</figcaption></figure>
+<p><span class="tx">可能是19乘19的网格。</span><span class="ts">07:55</span></p>
+<p><span class="tx">所以最终你会得到19乘19乘8的结果。</span><span class="ts">07:57</span></p>
+<figure class="shot"><img src="img/P128/kf071.jpg" alt="画面 07:57" loading="lazy"><figcaption>画面 07:57</figcaption></figure>
+<p><span class="tx">由于使用了更精细的网格。</span><span class="ts">07:59</span></p>
+<figure class="shot"><img src="img/P128/kf072.jpg" alt="画面 08:01" loading="lazy"><figcaption>画面 08:01</figcaption></figure>
+<p><span class="tx">这会减少同一个网格元中有多个目标物的可能性。</span><span class="ts">08:03</span></p>
+<figure class="shot"><img src="img/P128/kf073.jpg" alt="画面 08:05" loading="lazy"><figcaption>画面 08:05</figcaption></figure>
+<p><span class="tx">值得提醒的是。</span><span class="ts">08:08</span></p>
+<p><span class="tx">将自标物分配到网格元中的方式。</span><span class="ts">08:09</span></p>
+<figure class="shot"><img src="img/P128/kf074.jpg" alt="画面 08:10" loading="lazy"><figcaption>画面 08:10</figcaption></figure>
+<p><span class="tx">即先找到目标物的中心点。</span><span class="ts">08:12</span></p>
+<p><span class="tx">再根据中心点的位置将它分配到包含该中心点的网格中。</span><span class="ts">08:15</span></p>
+<figure class="shot"><img src="img/P128/kf075.jpg" alt="画面 08:17" loading="lazy"><figcaption>画面 08:17</figcaption></figure>
+<p><span class="tx">个自标物即使它跨越了多个网格所以对于每。</span><span class="ts">08:20</span></p>
+<figure class="shot"><img src="img/P128/kf076.jpg" alt="画面 08:22" loading="lazy"><figcaption>画面 08:22</figcaption></figure>
+<figure class="shot"><img src="img/P128/kf077.jpg" alt="画面 08:26" loading="lazy"><figcaption>画面 08:26</figcaption></figure>
+<p><span class="tx">或者说这3乘3个网格元中的一个。</span><span class="ts">08:28</span></p>
+<p><span class="tx">或者19乘19个网格元中的一个。</span><span class="ts">08:29</span></p>
+<figure class="shot"><img src="img/P128/kf078.jpg" alt="画面 08:30" loading="lazy"><figcaption>画面 08:30</figcaption></figure>
+<p><span class="tx">而使用19乘19的网格的算法&amp;可。</span><span class="ts">08:32</span></p>
+<p><span class="tx">满个自标物的中心 X 可×。</span><span class="ts">08:34</span></p>
+<p><span class="tx">出现在同一个网格完中的概率会稍小。</span><span class="ts">08:37</span></p>
+<figure class="shot"><img src="img/P128/kf079.jpg" alt="画面 08:39" loading="lazy"><figcaption>画面 08:39</figcaption></figure>
+<p><span class="tx">所以值得注意的有两点。</span><span class="ts">08:42</span></p>
+<figure class="shot"><img src="img/P128/kf080.jpg" alt="画面 08:44" loading="lazy"><figcaption>画面 08:44</figcaption></figure>
+<p><span class="tx">第一这种算法和本周的第一个视频中讲到的。</span><span class="ts">08:45</span></p>
+<p><span class="tx">图像识别和定位算法十分相似。</span><span class="ts">08:47</span></p>
+<figure class="shot"><img src="img/P128/kf081.jpg" alt="画面 08:49" loading="lazy"><figcaption>画面 08:49</figcaption></figure>
+<p><span class="tx">它会直接输出边界框的坐标位置。</span><span class="ts">08:52</span></p>
+<figure class="shot"><img src="img/P128/kf082.jpg" alt="画面 08:54" loading="lazy"><figcaption>画面 08:54</figcaption></figure>
+<p><span class="tx">以及它允许你的神经网络输出。</span><span class="ts">08:56</span></p>
+<figure class="shot"><img src="img/P128/kf083.jpg" alt="画面 08:58" loading="lazy"><figcaption>画面 08:58</figcaption></figure>
+<p><span class="tx">任意长宽比的边界框。</span><span class="ts">08:59</span></p>
+<p><span class="tx">同时输出的坐标位置也更为精确。</span><span class="ts">09:03</span></p>
+<p><span class="tx">而不会受限于滑动窗口的步长。</span><span class="ts">09:06</span></p>
+<figure class="shot"><img src="img/P128/kf084.jpg" alt="画面 09:08" loading="lazy"><figcaption>画面 09:08</figcaption></figure>
+<p><span class="tx">第兰这个算法是。</span><span class="ts">09:11</span></p>
+<p><span class="tx">通过卷积实现的你不需要在3乘3的网格上。</span><span class="ts">09:13</span></p>
+<figure class="shot"><img src="img/P128/kf085.jpg" alt="画面 09:15" loading="lazy"><figcaption>画面 09:15</figcaption></figure>
+<p><span class="tx">→执行这个算法9次如果你使用19乘19的网格19的平方是361。</span><span class="ts">09:18</span></p>
+<figure class="shot"><img src="img/P128/kf086.jpg" alt="画面 09:20" loading="lazy"><figcaption>画面 09:20</figcaption></figure>
+<p><span class="tx">所以你不需要运行同样的算法361次或者说19的平方次。</span><span class="ts">09:26</span></p>
+<figure class="shot"><img src="img/P128/kf087.jpg" alt="画面 09:28" loading="lazy"><figcaption>画面 09:28</figcaption></figure>
+<p><span class="tx">与此不同的是这个算法是一整个卷积实现的。</span><span class="ts">09:32</span></p>
+<figure class="shot"><img src="img/P128/kf088.jpg" alt="画面 09:34" loading="lazy"><figcaption>画面 09:34</figcaption></figure>
+<p><span class="tx">你只需要用一个卷积网络使得所有3乘3或19乘19个网格。</span><span class="ts">09:35</span></p>
+<figure class="shot"><img src="img/P128/kf089.jpg" alt="画面 09:37" loading="lazy"><figcaption>画面 09:37</figcaption></figure>
+<p><span class="tx">所需的计算被大量地共享。</span><span class="ts">09:40</span></p>
+<figure class="shot"><img src="img/P128/kf090.jpg" alt="画面 09:42" loading="lazy"><figcaption>画面 09:42</figcaption></figure>
+<p><span class="tx">所以这是一个非常有效率的算法。</span><span class="ts">09:47</span></p>
+<figure class="shot"><img src="img/P128/kf091.jpg" alt="画面 09:49" loading="lazy"><figcaption>画面 09:49</figcaption></figure>
+<p><span class="tx">事实上 YOLO 算法的个好处。</span><span class="ts">09:50</span></p>
+<figure class="shot"><img src="img/P128/kf092.jpg" alt="画面 09:52" loading="lazy"><figcaption>画面 09:52</figcaption></figure>
+<p><span class="tx">也是它一直很流行的原因是它是通过卷积实现的。</span><span class="ts">09:53</span></p>
+<figure class="shot"><img src="img/P128/kf093.jpg" alt="画面 09:55" loading="lazy"><figcaption>画面 09:55</figcaption></figure>
+<p><span class="tx">它实际上运行起来非常快。</span><span class="ts">09:58</span></p>
+<p><span class="tx">所以它甚至可以运用在实时的目标识别上?。</span><span class="ts">09:59</span></p>
+<figure class="shot"><img src="img/P128/kf094.jpg" alt="画面 10:01" loading="lazy"><figcaption>画面 10:01</figcaption></figure>
+<p><span class="tx">现在在总结前&gt;可个。</span><span class="ts">10:03</span></p>
+<p><span class="tx">我还想和你们分享一个细节。</span><span class="ts">10:04</span></p>
+<p><span class="tx">那就是如何决定边界框的参数 bxbybh 和 bw。</span><span class="ts">10:07</span></p>
+<figure class="shot"><img src="img/P128/kf095.jpg" alt="画面 10:09" loading="lazy"><figcaption>画面 10:09</figcaption></figure>
+<p><span class="tx">我们会在下一张幻灯片中讨论。</span><span class="ts">10:13</span></p>
+<figure class="shot"><img src="img/P128/kf096.jpg" alt="画面 10:15" loading="lazy"><figcaption>画面 10:15</figcaption></figure>
+<p><span class="tx">所以给定图像中的这两辆车。</span><span class="ts">10:17</span></p>
+<figure class="shot"><img src="img/P128/kf097.jpg" alt="画面 10:18" loading="lazy"><figcaption>画面 10:18</figcaption></figure>
+<p><span class="tx">还记得我们有3乘3的网格。</span><span class="ts">10:19</span></p>
+<figure class="shot"><img src="img/P128/kf098.jpg" alt="画面 10:21" loading="lazy"><figcaption>画面 10:21</figcaption></figure>
+<p><span class="tx">让我们以右边的汽车为例。</span><span class="ts">10:22</span></p>
+<p><span class="tx">在这个网格元中有一个目标物所以它的目标标签 Y 会是1。</span><span class="ts">10:26</span></p>
+<figure class="shot"><img src="img/P128/kf099.jpg" alt="画面 10:28" loading="lazy"><figcaption>画面 10:28</figcaption></figure>
+<p><span class="tx">也就是 Pc 等于1。</span><span class="ts">10:33</span></p>
+<figure class="shot"><img src="img/P128/kf100.jpg" alt="画面 10:35" loading="lazy"><figcaption>画面 10:35</figcaption></figure>
+<p><span class="tx">所以该如何指定边界框呢？</span><span class="ts">10:41</span></p>
+<p><span class="tx">在 YOLO 算法中相对于这个正方形。</span><span class="ts">10:44</span></p>
+<p><span class="tx">我将按惯例把左上角的点。</span><span class="ts">10:49</span></p>
+<figure class="shot"><img src="img/P128/kf101.jpg" alt="画面 10:51" loading="lazy"><figcaption>画面 10:51</figcaption></figure>
+<p><span class="tx">定为00而把右下角的点定为11。</span><span class="ts">10:52</span></p>
+<p><span class="tx">所以要指定中心点的位置。</span><span class="ts">10:57</span></p>
+<p><span class="tx">也就是那个橙色的点的位置 bx 可能是。</span><span class="ts">11:00</span></p>
+<figure class="shot"><img src="img/P128/kf102.jpg" alt="画面 11:02" loading="lazy"><figcaption>画面 11:02</figcaption></figure>
+<p><span class="tx">×看上去在0.4左右。</span><span class="ts">11:03</span></p>
+<p><span class="tx">因为它大概在距离左边0.4左右的位置，（译者：Andrew 原话说到右边0.4左右，应该是口误。</span><span class="ts">11:06</span></p>
+<figure class="shot"><img src="img/P128/kf103.jpg" alt="画面 11:08" loading="lazy"><figcaption>画面 11:08</figcaption></figure>
+<p><span class="tx">然后 y 看上去在0.3左右。</span><span class="ts">11:10</span></p>
+<figure class="shot"><img src="img/P128/kf104.jpg" alt="画面 11:12" loading="lazy"><figcaption>画面 11:12</figcaption></figure>
+<p><span class="tx">然后边界框的高度是通过它和。</span><span class="ts">11:16</span></p>
+<p><span class="tx">整个网格宽度的比例来指定的。</span><span class="ts">11:20</span></p>
+<figure class="shot"><img src="img/P128/kf105.jpg" alt="画面 11:22" loading="lazy"><figcaption>画面 11:22</figcaption></figure>
+<p><span class="tx">所以这个红色方框的宽度大概是那条蓝色线段的90%。</span><span class="ts">11:25</span></p>
+<figure class="shot"><img src="img/P128/kf106.jpg" alt="画面 11:27" loading="lazy"><figcaption>画面 11:27</figcaption></figure>
+<p><span class="tx">所以 bh 就是0.9然后它的高度。</span><span class="ts">11:31</span></p>
+<figure class="shot"><img src="img/P128/kf107.jpg" alt="画面 11:33" loading="lazy"><figcaption>画面 11:33</figcaption></figure>
+<p><span class="tx">大概是整个网格元的一半。</span><span class="ts">11:35</span></p>
+<figure class="shot"><img src="img/P128/kf108.jpg" alt="画面 11:37" loading="lazy"><figcaption>画面 11:37</figcaption></figure>
+<p><span class="tx">那么 bw 大概是0.5。</span><span class="ts">11:43</span></p>
+<p><span class="tx">换句话说这里的 bxbybhbw。</span><span class="ts">11:47</span></p>
+<p><span class="tx">是相对网格来指定的。</span><span class="ts">11:50</span></p>
+<figure class="shot"><img src="img/P128/kf109.jpg" alt="画面 11:52" loading="lazy"><figcaption>画面 11:52</figcaption></figure>
+<p><span class="tx">一定会在0到1之间对吧？</span><span class="ts">11:56</span></p>
+<p><span class="tx">因为根据定义。</span><span class="ts">11:59</span></p>
+<p><span class="tx">那个橙色的点一定是在包含它的网格元中的。</span><span class="ts">12:02</span></p>
+<figure class="shot"><img src="img/P128/kf110.jpg" alt="画面 12:04" loading="lazy"><figcaption>画面 12:04</figcaption></figure>
+<p><span class="tx">如果它们不在0到1之间那它就在那个正方形外部了。</span><span class="ts">12:05</span></p>
+<figure class="shot"><img src="img/P128/kf111.jpg" alt="画面 12:07" loading="lazy"><figcaption>画面 12:07</figcaption></figure>
+<p><span class="tx">那么它将会被分配到另一个网格元中。</span><span class="ts">12:09</span></p>
+<figure class="shot"><img src="img/P128/kf112.jpg" alt="画面 12:11" loading="lazy"><figcaption>画面 12:11</figcaption></figure>
+<p><span class="tx">但是这两个量可以大于1。</span><span class="ts">12:12</span></p>
+<figure class="shot"><img src="img/P128/kf113.jpg" alt="画面 12:14" loading="lazy"><figcaption>画面 12:14</figcaption></figure>
+<p><span class="tx">特别是如果有一辆车它有像这样的边界框。</span><span class="ts">12:15</span></p>
+<figure class="shot"><img src="img/P128/kf114.jpg" alt="画面 12:17" loading="lazy"><figcaption>画面 12:17</figcaption></figure>
+<p><span class="tx">那么它的边界框的高度和宽度。</span><span class="ts">12:19</span></p>
+<figure class="shot"><img src="img/P128/kf115.jpg" alt="画面 12:21" loading="lazy"><figcaption>画面 12:21</figcaption></figure>
+<p><span class="tx">可以大于1。</span><span class="ts">12:22</span></p>
+<p><span class="tx">所以虽然有很多种指定边界框的方式。</span><span class="ts">12:24</span></p>
+<figure class="shot"><img src="img/P128/kf116.jpg" alt="画面 12:26" loading="lazy"><figcaption>画面 12:26</figcaption></figure>
+<p><span class="tx">但依据这种惯例是一种较为合理的方式。</span><span class="ts">12:27</span></p>
+<figure class="shot"><img src="img/P128/kf117.jpg" alt="画面 12:29" loading="lazy"><figcaption>画面 12:29</figcaption></figure>
+<p><span class="tx">虽然当你阅读 YOLO 算法的研究论文时。</span><span class="ts">12:31</span></p>
+<figure class="shot"><img src="img/P128/kf118.jpg" alt="画面 12:33" loading="lazy"><figcaption>画面 12:33</figcaption></figure>
+<p><span class="tx">那些关于 YOLO 的研究会用到。</span><span class="ts">12:34</span></p>
+<p><span class="tx">其他更好一些的参数化。</span><span class="ts">12:36</span></p>
+<p><span class="tx">但我希望可以提供这种较为合理效果也不错的形式给大家。</span><span class="ts">12:40</span></p>
+<figure class="shot"><img src="img/P128/kf119.jpg" alt="画面 12:42" loading="lazy"><figcaption>画面 12:42</figcaption></figure>
+<p><span class="tx">虽然有一些更复杂的参数化。</span><span class="ts">12:45</span></p>
+<figure class="shot"><img src="img/P128/kf120.jpg" alt="画面 12:47" loading="lazy"><figcaption>画面 12:47</figcaption></figure>
+<p><span class="tx">会用到 S 型（sigmoid）函数来保证这些参数介于0到1之间。</span><span class="ts">12:48</span></p>
+<figure class="shot"><img src="img/P128/kf121.jpg" alt="画面 12:50" loading="lazy"><figcaption>画面 12:50</figcaption></figure>
+<p><span class="tx">还会用到指数参数来保证这些是非负的。</span><span class="ts">12:52</span></p>
+<figure class="shot"><img src="img/P128/kf122.jpg" alt="画面 12:54" loading="lazy"><figcaption>画面 12:54</figcaption></figure>
+<p><span class="tx">因为0.90.5这些必须是大于等于0的。</span><span class="ts">12:58</span></p>
+<figure class="shot"><img src="img/P128/kf123.jpg" alt="画面 13:00" loading="lazy"><figcaption>画面 13:00</figcaption></figure>
+<p><span class="tx">还有一些更高级的参数化。</span><span class="ts">13:02</span></p>
+<p><span class="tx">效果会更好一些。</span><span class="ts">13:04</span></p>
+<p><span class="tx">但我们所讲的这一种效果也不错。</span><span class="ts">13:06</span></p>
+<p><span class="tx">在接下来的几个视频中我会向你展示。</span><span class="ts">13:15</span></p>
+<p><span class="tx">其他几种使得这个算法更优的想法。</span><span class="ts">13:18</span></p>
+<p><span class="tx">同时如果你愿意的话。</span><span class="ts">13:22</span></p>
+<p><span class="tx">你可以读一下。</span><span class="ts">13:24</span></p>
+<p><span class="tx">在前几页幻灯片的下方我列出的关于 YOLO 算法的参考文献。</span><span class="ts">13:25</span></p>
+<p><span class="tx">需要注意的是。</span><span class="ts">13:30</span></p>
+<p><span class="tx">当你读这些论文（你会发现。</span><span class="ts">13:32</span></p>
+<p><span class="tx">YOLO 的论文是较难读懂的论文之一。</span><span class="ts">13:34</span></p>
+<p><span class="tx">我还记得我第一次读这些论文的时候。</span><span class="ts">13:38</span></p>
+<p><span class="tx">我真的很难搞懂这些论文在说些什么。</span><span class="ts">13:41</span></p>
+<p><span class="tx">于是我问了几个做研究很棒的朋友。</span><span class="ts">13:44</span></p>
+<p><span class="tx">来帮我弄清楚。</span><span class="ts">13:47</span></p>
+<p><span class="tx">甚至他们也很难理解这篇论文中的一些细节。</span><span class="ts">13:49</span></p>
+<p><span class="tx">所以当你读这篇文章。</span><span class="ts">13:54</span></p>
+<p><span class="tx">并发现它很难理解这都是正常的。</span><span class="ts">13:55</span></p>
+<p><span class="tx">我希望这不那么常见。</span><span class="ts">13:59</span></p>
+<p><span class="tx">但不幸的是这并不少见。</span><span class="ts">14:01</span></p>
+<p><span class="tx">即使是审阅论文的。</span><span class="ts">14:03</span></p>
+<p><span class="tx">资深研究人员也很难完全理解其中的一些细节。</span><span class="ts">14:06</span></p>
+<p><span class="tx">他们不得不查看源代码。</span><span class="ts">14:09</span></p>
+<p><span class="tx">或者联系作者本人。</span><span class="ts">14:11</span></p>
+<p><span class="tx">或通过其他的方式来弄清楚这些结果的细节。</span><span class="ts">14:12</span></p>
+<p><span class="tx">但如果你想读的话不要因问我刚才的话而退怯。</span><span class="ts">14:16</span></p>
+<p><span class="tx">但这的确是一篇较难的文章。</span><span class="ts">14:20</span></p>
+<p><span class="tx">所以你现在已经理解了 YOLO 算法的基本概念。</span><span class="ts">14:22</span></p>
+<p><span class="tx">让我们继续学习使得此算法更优化的一些其他部分。</span><span class="ts">14:26</span></p>
+</main>
+<nav class="pager"><a href="P127.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P129.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 235 个带时间戳的段落、123 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P127.html" title="上一讲">↑</a><a href="P129.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

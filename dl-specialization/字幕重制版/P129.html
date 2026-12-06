@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 129 讲 3.6 交并比 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程四 卷积神经网络</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 129 讲 3.6 交并比</h1>
+<p class="lead"><span>课程四 卷积神经网络</span><span>第三周</span><span>4:19</span><span>分 P 129</span><span>64 段</span><span>37 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P128.html">← 上一讲</a><span class="mid">第 129 / 184 讲</span><a class="next" href="P130.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">关于该如何判断你的判断目标检测算法是否有效。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P129/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">这个视频里你会学到一个函数叫做交并比（IntersectionOverUnion）。</span><span class="ts">00:06</span></p>
+<p><span class="tx">它既可以用来评价你的目标检测算法。</span><span class="ts">00:11</span></p>
+<p><span class="tx">也可以用于下个视频会说到的。</span><span class="ts">00:15</span></p>
+<p><span class="tx">往目标检测算法中加入其他特征部分。</span><span class="ts">00:17</span></p>
+<p><span class="tx">来进一步改善它。</span><span class="ts">00:21</span></p>
+<p><span class="tx">让我们开始吧在建立自标检测时。</span><span class="ts">00:23</span></p>
+<figure class="shot"><img src="img/P129/kf002.jpg" alt="画面 00:23" loading="lazy"><figcaption>画面 00:23</figcaption></figure>
+<p><span class="tx">你希望也能定位目标。</span><span class="ts">00:26</span></p>
+<figure class="shot"><img src="img/P129/kf003.jpg" alt="画面 00:28" loading="lazy"><figcaption>画面 00:28</figcaption></figure>
+<p><span class="tx">如果这是真实的边界框。</span><span class="ts">00:29</span></p>
+<p><span class="tx">而你的算法输出的是紫色的这个边界框。</span><span class="ts">00:32</span></p>
+<figure class="shot"><img src="img/P129/kf004.jpg" alt="画面 00:34" loading="lazy"><figcaption>画面 00:34</figcaption></figure>
+<p><span class="tx">这个结果是好是坏呢。</span><span class="ts">00:36</span></p>
+<p><span class="tx">交并比或者说是 loU 函数做的就是。</span><span class="ts">00:39</span></p>
+<p><span class="tx">它计算了这两个边界框的交集除以并集的比率。</span><span class="ts">00:45</span></p>
+<figure class="shot"><img src="img/P129/kf005.jpg" alt="画面 00:47" loading="lazy"><figcaption>画面 00:47</figcaption></figure>
+<p><span class="tx">这两个边界框的并集是这块区域。</span><span class="ts">00:54</span></p>
+<figure class="shot"><img src="img/P129/kf006.jpg" alt="画面 00:56" loading="lazy"><figcaption>画面 00:56</figcaption></figure>
+<p><span class="tx">实际上就是这两个边界框包含的所有区域。</span><span class="ts">01:00</span></p>
+<figure class="shot"><img src="img/P129/kf007.jpg" alt="画面 01:02" loading="lazy"><figcaption>画面 01:02</figcaption></figure>
+<p><span class="tx">而交集是这一小块区域。</span><span class="ts">01:07</span></p>
+<figure class="shot"><img src="img/P129/kf008.jpg" alt="画面 01:09" loading="lazy"><figcaption>画面 01:09</figcaption></figure>
+<p><span class="tx">交并比是指先计算交集的大小。</span><span class="ts">01:12</span></p>
+<figure class="shot"><img src="img/P129/kf009.jpg" alt="画面 01:14" loading="lazy"><figcaption>画面 01:14</figcaption></figure>
+<p><span class="tx">也就是橙色区域的面积。</span><span class="ts">01:19</span></p>
+<figure class="shot"><img src="img/P129/kf010.jpg" alt="画面 01:21" loading="lazy"><figcaption>画面 01:21</figcaption></figure>
+<p><span class="tx">然后除以并集的面积。</span><span class="ts">01:23</span></p>
+<p><span class="tx">也就是这个绿色区域。</span><span class="ts">01:28</span></p>
+<p><span class="tx">按惯例或者说计算机视觉领域的原则。</span><span class="ts">01:31</span></p>
+<figure class="shot"><img src="img/P129/kf011.jpg" alt="画面 01:33" loading="lazy"><figcaption>画面 01:33</figcaption></figure>
+<p><span class="tx">如果 loU 大于0.5你的结果就会被判断为正确的。</span><span class="ts">01:35</span></p>
+<figure class="shot"><img src="img/P129/kf012.jpg" alt="画面 01:37" loading="lazy"><figcaption>画面 01:37</figcaption></figure>
+<p><span class="tx">如果预测的和真实的边界框完美重合了。</span><span class="ts">01:40</span></p>
+<figure class="shot"><img src="img/P129/kf013.jpg" alt="画面 01:42" loading="lazy"><figcaption>画面 01:42</figcaption></figure>
+<p><span class="tx">loU 就会是1。</span><span class="ts">01:46</span></p>
+<p><span class="tx">因为交集和并集是相同的。</span><span class="ts">01:48</span></p>
+<figure class="shot"><img src="img/P129/kf014.jpg" alt="画面 01:48" loading="lazy"><figcaption>画面 01:48</figcaption></figure>
+<p><span class="tx">但一般来说只要 loU 大于等于0.5。</span><span class="ts">01:51</span></p>
+<figure class="shot"><img src="img/P129/kf015.jpg" alt="画面 01:53" loading="lazy"><figcaption>画面 01:53</figcaption></figure>
+<p><span class="tx">结果就可以了或者说看上去不错了。</span><span class="ts">01:56</span></p>
+<figure class="shot"><img src="img/P129/kf016.jpg" alt="画面 01:58" loading="lazy"><figcaption>画面 01:58</figcaption></figure>
+<p><span class="tx">而按照惯例0.5很经常作为一个临界值。</span><span class="ts">02:00</span></p>
+<figure class="shot"><img src="img/P129/kf017.jpg" alt="画面 02:02" loading="lazy"><figcaption>画面 02:02</figcaption></figure>
+<p><span class="tx">来判断预测的边界框是香准确。</span><span class="ts">02:04</span></p>
+<figure class="shot"><img src="img/P129/kf018.jpg" alt="画面 02:06" loading="lazy"><figcaption>画面 02:06</figcaption></figure>
+<p><span class="tx">这只是一个常规值。</span><span class="ts">02:11</span></p>
+<p><span class="tx">如果你想更严格一些。</span><span class="ts">02:12</span></p>
+<figure class="shot"><img src="img/P129/kf019.jpg" alt="画面 02:13" loading="lazy"><figcaption>画面 02:13</figcaption></figure>
+<p><span class="tx">你可以把准确的标准提高到。</span><span class="ts">02:13</span></p>
+<p><span class="tx">仅当 loU 大于等于0.6或者别的数值。</span><span class="ts">02:15</span></p>
+<figure class="shot"><img src="img/P129/kf020.jpg" alt="画面 02:17" loading="lazy"><figcaption>画面 02:17</figcaption></figure>
+<p><span class="tx">loU 越高。</span><span class="ts">02:20</span></p>
+<p><span class="tx">边界框就越准确。</span><span class="ts">02:22</span></p>
+<figure class="shot"><img src="img/P129/kf021.jpg" alt="画面 02:22" loading="lazy"><figcaption>画面 02:22</figcaption></figure>
+<p><span class="tx">因此有一个衡量定位准确度的方法。</span><span class="ts">02:25</span></p>
+<figure class="shot"><img src="img/P129/kf022.jpg" alt="画面 02:27" loading="lazy"><figcaption>画面 02:27</figcaption></figure>
+<p><span class="tx">只需要数出算法准确检测并定位一个目标的次数。</span><span class="ts">02:28</span></p>
+<figure class="shot"><img src="img/P129/kf023.jpg" alt="画面 02:30" loading="lazy"><figcaption>画面 02:30</figcaption></figure>
+<p><span class="tx">可以用这个来定义。</span><span class="ts">02:33</span></p>
+<figure class="shot"><img src="img/P129/kf024.jpg" alt="画面 02:35" loading="lazy"><figcaption>画面 02:35</figcaption></figure>
+<p><span class="tx">目标是否被准确地定位。</span><span class="ts">02:38</span></p>
+<p><span class="tx">再重复一下0.5只是人为选择的惯例。</span><span class="ts">02:43</span></p>
+<figure class="shot"><img src="img/P129/kf025.jpg" alt="画面 02:45" loading="lazy"><figcaption>画面 02:45</figcaption></figure>
+<p><span class="tx">背后并没有更深的理论依据。</span><span class="ts">02:47</span></p>
+<figure class="shot"><img src="img/P129/kf026.jpg" alt="画面 02:49" loading="lazy"><figcaption>画面 02:49</figcaption></figure>
+<p><span class="tx">你也可以选择其他的临界值比如0.6如果你想严格一些。</span><span class="ts">02:50</span></p>
+<figure class="shot"><img src="img/P129/kf027.jpg" alt="画面 02:52" loading="lazy"><figcaption>画面 02:52</figcaption></figure>
+<p><span class="tx">我有时还见过别人用更严的标准像0.6甚至0.7。</span><span class="ts">02:55</span></p>
+<figure class="shot"><img src="img/P129/kf028.jpg" alt="画面 02:57" loading="lazy"><figcaption>画面 02:57</figcaption></figure>
+<p><span class="tx">几乎不会见到低于0.5的临界值。</span><span class="ts">03:01</span></p>
+<figure class="shot"><img src="img/P129/kf029.jpg" alt="画面 03:03" loading="lazy"><figcaption>画面 03:03</figcaption></figure>
+<p><span class="tx">那么什么是 loU 创立的初衷。</span><span class="ts">03:05</span></p>
+<figure class="shot"><img src="img/P129/kf030.jpg" alt="画面 03:07" loading="lazy"><figcaption>画面 03:07</figcaption></figure>
+<p><span class="tx">作为一个评估的方法。</span><span class="ts">03:09</span></p>
+<p><span class="tx">来判断你的目标定位算法是否准确。</span><span class="ts">03:11</span></p>
+<figure class="shot"><img src="img/P129/kf031.jpg" alt="画面 03:13" loading="lazy"><figcaption>画面 03:13</figcaption></figure>
+<p><span class="tx">但更普遍地说 loU 是两个边界框重叠程度的一个度量值。</span><span class="ts">03:15</span></p>
+<figure class="shot"><img src="img/P129/kf032.jpg" alt="画面 03:17" loading="lazy"><figcaption>画面 03:17</figcaption></figure>
+<p><span class="tx">当你有两个框时。</span><span class="ts">03:21</span></p>
+<p><span class="tx">你可以计算交集。</span><span class="ts">03:23</span></p>
+<figure class="shot"><img src="img/P129/kf033.jpg" alt="画面 03:23" loading="lazy"><figcaption>画面 03:23</figcaption></figure>
+<p><span class="tx">计算并集然后求两个面积的比值。</span><span class="ts">03:24</span></p>
+<figure class="shot"><img src="img/P129/kf034.jpg" alt="画面 03:26" loading="lazy"><figcaption>画面 03:26</figcaption></figure>
+<p><span class="tx">因此这也是一个方法来衡量两个框的相近程度。</span><span class="ts">03:30</span></p>
+<figure class="shot"><img src="img/P129/kf035.jpg" alt="画面 03:32" loading="lazy"><figcaption>画面 03:32</figcaption></figure>
+<p><span class="tx">我们会再一次看到这个方法。</span><span class="ts">03:35</span></p>
+<figure class="shot"><img src="img/P129/kf036.jpg" alt="画面 03:37" loading="lazy"><figcaption>画面 03:37</figcaption></figure>
+<p><span class="tx">在下个视频中，当我们讨论非最大值抑制。</span><span class="ts">03:38</span></p>
+<figure class="shot"><img src="img/P129/kf037.jpg" alt="画面 03:40" loading="lazy"><figcaption>画面 03:40</figcaption></figure>
+<p><span class="tx">这就是 loU 或者说是交并比。</span><span class="ts">03:41</span></p>
+<p><span class="tx">别把 loU 和欠条（loweyou）混淆了。</span><span class="ts">03:47</span></p>
+<p><span class="tx">如果你借钱给某人他们会给你写个欠条上面写着。</span><span class="ts">03:51</span></p>
+<p><span class="tx">我欠你（loweU）多少钱这也读作 loU。</span><span class="ts">03:54</span></p>
+<p><span class="tx">这是完全不同的概念。</span><span class="ts">03:56</span></p>
+<p><span class="tx">但挺好玩的这两个东西有相似的名字。</span><span class="ts">03:59</span></p>
+<p><span class="tx">那么现在了解了 loU 或者说交并比的定义之后。</span><span class="ts">04:04</span></p>
+<p><span class="tx">这里这个。</span><span class="ts">04:08</span></p>
+<p><span class="tx">这个工具可以用来让 YOLO 的结果变得更理想。</span><span class="ts">04:13</span></p>
+<p><span class="tx">让我们继续下一期教程。</span><span class="ts">04:17</span></p>
+</main>
+<nav class="pager"><a href="P128.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P130.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 64 个带时间戳的段落、37 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P128.html" title="上一讲">↑</a><a href="P130.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

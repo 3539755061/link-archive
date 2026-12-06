@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 76 讲 3.10 深度学习框架 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 改善深层神经网络</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 76 讲 3.10 深度学习框架</h1>
+<p class="lead"><span>课程二 改善深层神经网络</span><span>第三周</span><span>4:15</span><span>分 P 76</span><span>70 段</span><span>35 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P075.html">← 上一讲</a><span class="mid">第 76 / 184 讲</span><a class="next" href="P077.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">通过使用 Pyhton 和 NumPy 你或多或少的。</span><span class="ts">00:00</span></p>
+<p><span class="tx">能够从头开始完成深度学习的算法。</span><span class="ts">00:04</span></p>
+<p><span class="tx">我非常高兴你成功了因为我希望你能够理解。</span><span class="ts">00:07</span></p>
+<p><span class="tx">这些深度学习的算法到底在做什么。</span><span class="ts">00:09</span></p>
+<p><span class="tx">但你会发现当你要实现复杂的模型时。</span><span class="ts">00:12</span></p>
+<p><span class="tx">例如卷积神经网络（CNN）或循环神经网络（RNN。</span><span class="ts">00:15</span></p>
+<p><span class="tx">或你着手的复杂模型时你会发现越来越难操作。</span><span class="ts">00:19</span></p>
+<p><span class="tx">至少对于大多数人所有事情从头亲力亲为是不现实的。</span><span class="ts">00:24</span></p>
+<p><span class="tx">幸运的是现在有许多。</span><span class="ts">00:29</span></p>
+<p><span class="tx">好的深度学习框架可以帮你实现这些模型。</span><span class="ts">00:30</span></p>
+<p><span class="tx">做一个类比。</span><span class="ts">00:35</span></p>
+<p><span class="tx">你可能知道如何计算。</span><span class="ts">00:37</span></p>
+<p><span class="tx">矩阵乘法你也应该知道如何写代码。</span><span class="ts">00:39</span></p>
+<p><span class="tx">来将两个矩阵相乘。</span><span class="ts">00:44</span></p>
+<p><span class="tx">但当你建立大型的应用时。</span><span class="ts">00:46</span></p>
+<p><span class="tx">你可能不想自已去实现矩阵乘法函数。</span><span class="ts">00:48</span></p>
+<p><span class="tx">而是希望。</span><span class="ts">00:52</span></p>
+<p><span class="tx">有数值线性代数库可以更高效地帮你完成计算。</span><span class="ts">00:54</span></p>
+<p><span class="tx">但明自矩阵乘法的原理仍然是有帮助的。</span><span class="ts">00:58</span></p>
+<p><span class="tx">我认为深度学习已经发展到一个成熟的阶段。</span><span class="ts">01:02</span></p>
+<p><span class="tx">现在使用深度学习框架可以使一些任务。</span><span class="ts">01:06</span></p>
+<p><span class="tx">变得更实际更高效。</span><span class="ts">01:08</span></p>
+<p><span class="tx">那我们来看看市面上的一些深度学习框架。</span><span class="ts">01:11</span></p>
+<p><span class="tx">现在有许多深度学习的框架。</span><span class="ts">01:14</span></p>
+<figure class="shot"><img src="img/P076/kf001.jpg" alt="画面 01:16" loading="lazy"><figcaption>画面 01:16</figcaption></figure>
+<p><span class="tx">让你能够简便地实现神经网络。</span><span class="ts">01:17</span></p>
+<figure class="shot"><img src="img/P076/kf002.jpg" alt="画面 01:19" loading="lazy"><figcaption>画面 01:19</figcaption></figure>
+<p><span class="tx">在此列出一些领先的框架。</span><span class="ts">01:20</span></p>
+<p><span class="tx">每个框架都有自己忠诚的用户和开发人员社区。</span><span class="ts">01:23</span></p>
+<figure class="shot"><img src="img/P076/kf003.jpg" alt="画面 01:25" loading="lazy"><figcaption>画面 01:25</figcaption></figure>
+<p><span class="tx">我认为这里的每一个框架。</span><span class="ts">01:28</span></p>
+<p><span class="tx">在一些应用中都是可靠的选择。</span><span class="ts">01:30</span></p>
+<figure class="shot"><img src="img/P076/kf004.jpg" alt="画面 01:30" loading="lazy"><figcaption>画面 01:30</figcaption></figure>
+<p><span class="tx">有许多人写文章来比较。</span><span class="ts">01:34</span></p>
+<p><span class="tx">不同的深度学习框架以及它们的变化过程。</span><span class="ts">01:37</span></p>
+<figure class="shot"><img src="img/P076/kf005.jpg" alt="画面 01:39" loading="lazy"><figcaption>画面 01:39</figcaption></figure>
+<p><span class="tx">因为这些框架每个月都会进化变得更好。</span><span class="ts">01:42</span></p>
+<figure class="shot"><img src="img/P076/kf006.jpg" alt="画面 01:44" loading="lazy"><figcaption>画面 01:44</figcaption></figure>
+<p><span class="tx">我觉得你可以自行上网查阅相关资料。</span><span class="ts">01:47</span></p>
+<figure class="shot"><img src="img/P076/kf007.jpg" alt="画面 01:49" loading="lazy"><figcaption>画面 01:49</figcaption></figure>
+<p><span class="tx">来看看关于不同平台之间的利的讨论。</span><span class="ts">01:50</span></p>
+<figure class="shot"><img src="img/P076/kf008.jpg" alt="画面 01:52" loading="lazy"><figcaption>画面 01:52</figcaption></figure>
+<p><span class="tx">但我相信很多框架都在迅速地进化变得更优秀。</span><span class="ts">01:55</span></p>
+<figure class="shot"><img src="img/P076/kf009.jpg" alt="画面 01:57" loading="lazy"><figcaption>画面 01:57</figcaption></figure>
+<p><span class="tx">所以比起强烈推荐某一个框架我更愿意分享。</span><span class="ts">02:00</span></p>
+<figure class="shot"><img src="img/P076/kf010.jpg" alt="画面 02:02" loading="lazy"><figcaption>画面 02:02</figcaption></figure>
+<p><span class="tx">如何选择深度学习框架的标准。</span><span class="ts">02:05</span></p>
+<figure class="shot"><img src="img/P076/kf011.jpg" alt="画面 02:07" loading="lazy"><figcaption>画面 02:07</figcaption></figure>
+<p><span class="tx">其中一个重要条件是编程的简便性。</span><span class="ts">02:11</span></p>
+<figure class="shot"><img src="img/P076/kf012.jpg" alt="画面 02:13" loading="lazy"><figcaption>画面 02:13</figcaption></figure>
+<p><span class="tx">这同时有利于开发神经网络。</span><span class="ts">02:14</span></p>
+<p><span class="tx">对它进行迭代改善以及在生产环境中进行实战布署。</span><span class="ts">02:16</span></p>
+<figure class="shot"><img src="img/P076/kf013.jpg" alt="画面 02:18" loading="lazy"><figcaption>画面 02:18</figcaption></figure>
+<p><span class="tx">根据你所要做的事为数干数百万。</span><span class="ts">02:20</span></p>
+<figure class="shot"><img src="img/P076/kf014.jpg" alt="画面 02:22" loading="lazy"><figcaption>画面 02:22</figcaption></figure>
+<p><span class="tx">甚至上亿用户进行服务。</span><span class="ts">02:26</span></p>
+<p><span class="tx">第二个重要标准是运行速度。</span><span class="ts">02:28</span></p>
+<figure class="shot"><img src="img/P076/kf015.jpg" alt="画面 02:28" loading="lazy"><figcaption>画面 02:28</figcaption></figure>
+<p><span class="tx">特别是在大数据集上进行训练时。</span><span class="ts">02:31</span></p>
+<p><span class="tx">有些框架比起其他框架能够让你在运行。</span><span class="ts">02:33</span></p>
+<figure class="shot"><img src="img/P076/kf016.jpg" alt="画面 02:35" loading="lazy"><figcaption>画面 02:35</figcaption></figure>
+<p><span class="tx">和训练神经网络时更为高效。</span><span class="ts">02:36</span></p>
+<figure class="shot"><img src="img/P076/kf017.jpg" alt="画面 02:38" loading="lazy"><figcaption>画面 02:38</figcaption></figure>
+<p><span class="tx">还有一个标准人们不常提起但我觉得重要的是。</span><span class="ts">02:39</span></p>
+<figure class="shot"><img src="img/P076/kf018.jpg" alt="画面 02:41" loading="lazy"><figcaption>画面 02:41</figcaption></figure>
+<p><span class="tx">这个框架是否真正的开源。</span><span class="ts">02:43</span></p>
+<figure class="shot"><img src="img/P076/kf019.jpg" alt="画面 02:45" loading="lazy"><figcaption>画面 02:45</figcaption></figure>
+<p><span class="tx">作为一个真正开放的框架。</span><span class="ts">02:47</span></p>
+<p><span class="tx">它不仅需要开放源码还需要良好的管理。</span><span class="ts">02:50</span></p>
+<figure class="shot"><img src="img/P076/kf020.jpg" alt="画面 02:52" loading="lazy"><figcaption>画面 02:52</figcaption></figure>
+<p><span class="tx">不幸的是在软件产业中曾有一些企业。</span><span class="ts">02:55</span></p>
+<figure class="shot"><img src="img/P076/kf021.jpg" alt="画面 02:57" loading="lazy"><figcaption>画面 02:57</figcaption></figure>
+<p><span class="tx">虽然将软件开源但却独占着领导权。</span><span class="ts">02:59</span></p>
+<figure class="shot"><img src="img/P076/kf022.jpg" alt="画面 03:01" loading="lazy"><figcaption>画面 03:01</figcaption></figure>
+<p><span class="tx">几年以后。</span><span class="ts">03:05</span></p>
+<p><span class="tx">当人们开始使用该软件后。</span><span class="ts">03:07</span></p>
+<figure class="shot"><img src="img/P076/kf023.jpg" alt="画面 03:07" loading="lazy"><figcaption>画面 03:07</figcaption></figure>
+<p><span class="tx">曾经有公司将曾经开源的渐渐关闭。</span><span class="ts">03:09</span></p>
+<figure class="shot"><img src="img/P076/kf024.jpg" alt="画面 03:11" loading="lazy"><figcaption>画面 03:11</figcaption></figure>
+<p><span class="tx">或者将一些功能移入私有的云服务中。</span><span class="ts">03:15</span></p>
+<figure class="shot"><img src="img/P076/kf025.jpg" alt="画面 03:17" loading="lazy"><figcaption>画面 03:17</figcaption></figure>
+<p><span class="tx">有一个我会提醒你注意的地方是。</span><span class="ts">03:20</span></p>
+<figure class="shot"><img src="img/P076/kf026.jpg" alt="画面 03:22" loading="lazy"><figcaption>画面 03:22</figcaption></figure>
+<p><span class="tx">你有多信任这个框架在很长一段时间。</span><span class="ts">03:23</span></p>
+<p><span class="tx">会保持开源而不是被单一公司所掌控。</span><span class="ts">03:26</span></p>
+<figure class="shot"><img src="img/P076/kf027.jpg" alt="画面 03:28" loading="lazy"><figcaption>画面 03:28</figcaption></figure>
+<p><span class="tx">因为这样即使现在它是开源的。</span><span class="ts">03:32</span></p>
+<figure class="shot"><img src="img/P076/kf028.jpg" alt="画面 03:34" loading="lazy"><figcaption>画面 03:34</figcaption></figure>
+<p><span class="tx">在以后可能会因各种原因所关闭。</span><span class="ts">03:36</span></p>
+<figure class="shot"><img src="img/P076/kf029.jpg" alt="画面 03:38" loading="lazy"><figcaption>画面 03:38</figcaption></figure>
+<p><span class="tx">但至少在短期内取决于你对程序语言的偏好。</span><span class="ts">03:41</span></p>
+<figure class="shot"><img src="img/P076/kf030.jpg" alt="画面 03:43" loading="lazy"><figcaption>画面 03:43</figcaption></figure>
+<figure class="shot"><img src="img/P076/kf031.jpg" alt="画面 03:47" loading="lazy"><figcaption>画面 03:47</figcaption></figure>
+<p><span class="tx">还取决于你在构建的是什么应用。</span><span class="ts">03:49</span></p>
+<figure class="shot"><img src="img/P076/kf032.jpg" alt="画面 03:51" loading="lazy"><figcaption>画面 03:51</figcaption></figure>
+<p><span class="tx">是计算机视觉或进行自然语言处理。</span><span class="ts">03:52</span></p>
+<figure class="shot"><img src="img/P076/kf033.jpg" alt="画面 03:54" loading="lazy"><figcaption>画面 03:54</figcaption></figure>
+<p><span class="tx">或者在线广告或其他。</span><span class="ts">03:55</span></p>
+<figure class="shot"><img src="img/P076/kf034.jpg" alt="画面 03:57" loading="lazy"><figcaption>画面 03:57</figcaption></figure>
+<p><span class="tx">我认为其中许多框架都会是不错的选择。</span><span class="ts">03:58</span></p>
+<figure class="shot"><img src="img/P076/kf035.jpg" alt="画面 04:00" loading="lazy"><figcaption>画面 04:00</figcaption></figure>
+<p><span class="tx">那么以上我们讨论的编程框架。</span><span class="ts">04:02</span></p>
+<p><span class="tx">是比数值线性代数程序库更高层次的抽象。</span><span class="ts">04:06</span></p>
+<p><span class="tx">这些程序框架中的任何一个都能让你。</span><span class="ts">04:10</span></p>
+<p><span class="tx">开发机器学习应用时更高效。</span><span class="ts">04:12</span></p>
+</main>
+<nav class="pager"><a href="P075.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P077.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 70 个带时间戳的段落、35 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P075.html" title="上一讲">↑</a><a href="P077.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

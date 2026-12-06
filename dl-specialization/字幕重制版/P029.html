@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 29 讲 3.4 多样本向量化 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程一 神经网络和深度学习</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 29 讲 3.4 多样本向量化</h1>
+<p class="lead"><span>课程一 神经网络和深度学习</span><span>第三周</span><span>9:06</span><span>分 P 29</span><span>98 段</span><span>84 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P028.html">← 上一讲</a><span class="mid">第 29 / 184 讲</span><a class="next" href="P030.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">在上一节课中我们看到了如何计算神经网络。</span><span class="ts">00:01</span></p>
+<figure class="shot"><img src="img/P029/kf001.jpg" alt="画面 00:03" loading="lazy"><figcaption>画面 00:03</figcaption></figure>
+<p><span class="tx">对于单个训练实例的预测。</span><span class="ts">00:05</span></p>
+<p><span class="tx">在这节课中我们会看到如何对多个训练实例矢量化。</span><span class="ts">00:07</span></p>
+<p><span class="tx">这个结果会和我们之前看到的逻辑回归的结果很相似。</span><span class="ts">00:12</span></p>
+<p><span class="tx">通过把不同的训练实例按列堆叠在一个矩阵里面。</span><span class="ts">00:16</span></p>
+<p><span class="tx">我们就可以拿来之前的视频里的等式。</span><span class="ts">00:20</span></p>
+<p><span class="tx">做一些很小的改动使得神经网络在同时计算。</span><span class="ts">00:24</span></p>
+<p><span class="tx">所有训练实例的预测。</span><span class="ts">00:28</span></p>
+<p><span class="tx">那么我们来看一下具体怎么做。</span><span class="ts">00:33</span></p>
+<p><span class="tx">这些是我们之前视频看到的4个等式。</span><span class="ts">00:36</span></p>
+<figure class="shot"><img src="img/P029/kf002.jpg" alt="画面 00:38" loading="lazy"><figcaption>画面 00:38</figcaption></figure>
+<p><span class="tx">用来计算 z1a1z2和 a2（如图示)。</span><span class="ts">00:41</span></p>
+<p><span class="tx">这些等式告诉我们给定一个特征矢量×（如图示。</span><span class="ts">00:42</span></p>
+<figure class="shot"><img src="img/P029/kf003.jpg" alt="画面 00:44" loading="lazy"><figcaption>画面 00:44</figcaption></figure>
+<p><span class="tx">我们可以用它们来取得一个训练实例的 a2=y^（如图示。</span><span class="ts">00:47</span></p>
+<figure class="shot"><img src="img/P029/kf004.jpg" alt="画面 00:49" loading="lazy"><figcaption>画面 00:49</figcaption></figure>
+<p><span class="tx">如果我们有 m 个训练实例我们需要重复这个过程。</span><span class="ts">00:55</span></p>
+<figure class="shot"><img src="img/P029/kf005.jpg" alt="画面 00:57" loading="lazy"><figcaption>画面 00:57</figcaption></figure>
+<p><span class="tx">比如说对于第一个训练实例。</span><span class="ts">01:01</span></p>
+<p><span class="tx">给定 x 个（1）来计算 y 个（1）（如图示。</span><span class="ts">01:02</span></p>
+<figure class="shot"><img src="img/P029/kf006.jpg" alt="画面 01:04" loading="lazy"><figcaption>画面 01:04</figcaption></figure>
+<p><span class="tx">这是第一个训练实例的预测。</span><span class="ts">01:07</span></p>
+<figure class="shot"><img src="img/P029/kf007.jpg" alt="画面 01:09" loading="lazy"><figcaption>画面 01:09</figcaption></figure>
+<p><span class="tx">接下来用 x 个（2）来生成预测 y^（2）（如图示。</span><span class="ts">01:12</span></p>
+<figure class="shot"><img src="img/P029/kf008.jpg" alt="画面 01:14" loading="lazy"><figcaption>画面 01:14</figcaption></figure>
+<p><span class="tx">以此类推直到用 x 个（m）来生成预测 y^（m）（如图示。</span><span class="ts">01:17</span></p>
+<figure class="shot"><img src="img/P029/kf009.jpg" alt="画面 01:19" loading="lazy"><figcaption>画面 01:19</figcaption></figure>
+<p><span class="tx">为了用激活函数的标记法。</span><span class="ts">01:24</span></p>
+<figure class="shot"><img src="img/P029/kf010.jpg" alt="画面 01:26" loading="lazy"><figcaption>画面 01:26</figcaption></figure>
+<figure class="shot"><img src="img/P029/kf011.jpg" alt="画面 01:31" loading="lazy"><figcaption>画面 01:31</figcaption></figure>
+<p><span class="tx">接下来是 a 个[2]（2）（如图示。</span><span class="ts">01:32</span></p>
+<p><span class="tx">然后是 a 个[2]（m）（如图示。</span><span class="ts">01:37</span></p>
+<p><span class="tx">这个记号法 a^[2]()。</span><span class="ts">01:41</span></p>
+<p><span class="tx">这个圆括号代表第 i 个训练实例。</span><span class="ts">01:47</span></p>
+<p><span class="tx">而这个方括号代表第2层。</span><span class="ts">01:53</span></p>
+<figure class="shot"><img src="img/P029/kf012.jpg" alt="画面 01:55" loading="lazy"><figcaption>画面 01:55</figcaption></figure>
+<p><span class="tx">这就是方括号和圆括号里的指数代表的意思。</span><span class="ts">01:59</span></p>
+<figure class="shot"><img src="img/P029/kf013.jpg" alt="画面 02:01" loading="lazy"><figcaption>画面 02:01</figcaption></figure>
+<p><span class="tx">所以如果你有一个未矢量化的实现。</span><span class="ts">02:05</span></p>
+<figure class="shot"><img src="img/P029/kf014.jpg" alt="画面 02:07" loading="lazy"><figcaption>画面 02:07</figcaption></figure>
+<p><span class="tx">当你想要计算所有训练实例的预测时。</span><span class="ts">02:08</span></p>
+<figure class="shot"><img src="img/P029/kf015.jpg" alt="画面 02:10" loading="lazy"><figcaption>画面 02:10</figcaption></figure>
+<p><span class="tx">你需要用一个循环 i 认1到 m（如图示。</span><span class="ts">02:11</span></p>
+<figure class="shot"><img src="img/P029/kf016.jpg" alt="画面 02:13" loading="lazy"><figcaption>画面 02:13</figcaption></figure>
+<p><span class="tx">实现这4个等式。</span><span class="ts">02:16</span></p>
+<figure class="shot"><img src="img/P029/kf017.jpg" alt="画面 02:18" loading="lazy"><figcaption>画面 02:18</figcaption></figure>
+<p><span class="tx">需要让 z 个[1](）（如图示)。</span><span class="ts">02:19</span></p>
+<p><span class="tx">（如图示念写的公式。</span><span class="ts">02:44</span></p>
+<figure class="shot"><img src="img/P029/kf018.jpg" alt="画面 02:46" loading="lazy"><figcaption>画面 02:46</figcaption></figure>
+<p><span class="tx">所以基本上就是上面这4个等式（。</span><span class="ts">02:57</span></p>
+<figure class="shot"><img src="img/P029/kf019.jpg" alt="画面 02:59" loading="lazy"><figcaption>画面 02:59</figcaption></figure>
+<p><span class="tx">在所有训练实例的因变量上加上上角标（i。</span><span class="ts">03:04</span></p>
+<figure class="shot"><img src="img/P029/kf020.jpg" alt="画面 03:06" loading="lazy"><figcaption>画面 03:06</figcaption></figure>
+<p><span class="tx">也就是在 xz 和 a 上面加上上角标（i)。</span><span class="ts">03:09</span></p>
+<figure class="shot"><img src="img/P029/kf021.jpg" alt="画面 03:11" loading="lazy"><figcaption>画面 03:11</figcaption></figure>
+<p><span class="tx">来计算所有 m 个训练实例的输出。</span><span class="ts">03:13</span></p>
+<figure class="shot"><img src="img/P029/kf022.jpg" alt="画面 03:15" loading="lazy"><figcaption>画面 03:15</figcaption></figure>
+<p><span class="tx">我们想做的是矢量化整个计算来去除这个 for 循环。</span><span class="ts">03:19</span></p>
+<figure class="shot"><img src="img/P029/kf023.jpg" alt="画面 03:21" loading="lazy"><figcaption>画面 03:21</figcaption></figure>
+<p><span class="tx">)万一这部分看起来像是我在讲些线性代数的繁琐细节。</span><span class="ts">03:24</span></p>
+<figure class="shot"><img src="img/P029/kf024.jpg" alt="画面 03:26" loading="lazy"><figcaption>画面 03:26</figcaption></figure>
+<p><span class="tx">实际上能够正确的实现这个（。</span><span class="ts">03:28</span></p>
+<figure class="shot"><img src="img/P029/kf025.jpg" alt="画面 03:30" loading="lazy"><figcaption>画面 03:30</figcaption></figure>
+<p><span class="tx">在这个深度学习的纪元是很重要的。</span><span class="ts">03:32</span></p>
+<figure class="shot"><img src="img/P029/kf026.jpg" alt="画面 03:34" loading="lazy"><figcaption>画面 03:34</figcaption></figure>
+<p><span class="tx">而且我们在这门课里是非常仔细的选择标记法。</span><span class="ts">03:35</span></p>
+<figure class="shot"><img src="img/P029/kf027.jpg" alt="画面 03:37" loading="lazy"><figcaption>画面 03:37</figcaption></figure>
+<p><span class="tx">以便于失量化的过程尽可能的容易。</span><span class="ts">03:39</span></p>
+<figure class="shot"><img src="img/P029/kf028.jpg" alt="画面 03:41" loading="lazy"><figcaption>画面 03:41</figcaption></figure>
+<p><span class="tx">所以我希望走进这些繁琐细节能够实际上帮助你们。</span><span class="ts">03:42</span></p>
+<figure class="shot"><img src="img/P029/kf029.jpg" alt="画面 03:44" loading="lazy"><figcaption>画面 03:44</figcaption></figure>
+<p><span class="tx">更快得到这些算法的正确实现（。</span><span class="ts">03:47</span></p>
+<figure class="shot"><img src="img/P029/kf030.jpg" alt="画面 03:49" loading="lazy"><figcaption>画面 03:49</figcaption></figure>
+<figure class="shot"><img src="img/P029/kf031.jpg" alt="画面 03:54" loading="lazy"><figcaption>画面 03:54</figcaption></figure>
+<p><span class="tx">然后我们会看到如何把这部分矢量化。</span><span class="ts">03:57</span></p>
+<p><span class="tx">这是我们前一页看到的。</span><span class="ts">04:00</span></p>
+<figure class="shot"><img src="img/P029/kf032.jpg" alt="画面 04:01" loading="lazy"><figcaption>画面 04:01</figcaption></figure>
+<p><span class="tx">for 循环走过所有 m 个训练实例。</span><span class="ts">04:03</span></p>
+<p><span class="tx">记得我们定义矩阵 X。</span><span class="ts">04:05</span></p>
+<figure class="shot"><img src="img/P029/kf033.jpg" alt="画面 04:07" loading="lazy"><figcaption>画面 04:07</figcaption></figure>
+<p><span class="tx">是由训练实例按列堆叠组成的（如图示。</span><span class="ts">04:10</span></p>
+<figure class="shot"><img src="img/P029/kf034.jpg" alt="画面 04:12" loading="lazy"><figcaption>画面 04:12</figcaption></figure>
+<p><span class="tx">也就是说拿来训练实例把它们按列堆叠。</span><span class="ts">04:17</span></p>
+<figure class="shot"><img src="img/P029/kf035.jpg" alt="画面 04:19" loading="lazy"><figcaption>画面 04:19</figcaption></figure>
+<p><span class="tx">所有这是一个维度为 n。</span><span class="ts">04:21</span></p>
+<figure class="shot"><img src="img/P029/kf036.jpg" alt="画面 04:23" loading="lazy"><figcaption>画面 04:23</figcaption></figure>
+<p><span class="tx">或者说 n_x 乘以 m 的矩阵（如图示。</span><span class="ts">04:24</span></p>
+<p><span class="tx">我就直接说重点告诉你们需要做什么。</span><span class="ts">04:30</span></p>
+<figure class="shot"><img src="img/P029/kf037.jpg" alt="画面 04:32" loading="lazy"><figcaption>画面 04:32</figcaption></figure>
+<p><span class="tx">来得到这个 for 循环的矢量化实现。</span><span class="ts">04:33</span></p>
+<figure class="shot"><img src="img/P029/kf038.jpg" alt="画面 04:35" loading="lazy"><figcaption>画面 04:35</figcaption></figure>
+<p><span class="tx">实际上你们需要做的是计算。</span><span class="ts">04:36</span></p>
+<figure class="shot"><img src="img/P029/kf039.jpg" alt="画面 04:38" loading="lazy"><figcaption>画面 04:38</figcaption></figure>
+<p><span class="tx">（如图示念写的公式。</span><span class="ts">04:47</span></p>
+<p><span class="tx">所以如果你们想要相似对比我们就是从小写的 x 们出发。</span><span class="ts">05:11</span></p>
+<figure class="shot"><img src="img/P029/kf040.jpg" alt="画面 05:13" loading="lazy"><figcaption>画面 05:13</figcaption></figure>
+<p><span class="tx">把小写的 x 们按列堆叠得到了大写的 X 矩阵。</span><span class="ts">05:17</span></p>
+<figure class="shot"><img src="img/P029/kf041.jpg" alt="画面 05:19" loading="lazy"><figcaption>画面 05:19</figcaption></figure>
+<p><span class="tx">如果我们对于 z 做同样的操作。</span><span class="ts">05:24</span></p>
+<figure class="shot"><img src="img/P029/kf042.jpg" alt="画面 05:26" loading="lazy"><figcaption>画面 05:26</figcaption></figure>
+<figure class="shot"><img src="img/P029/kf043.jpg" alt="画面 05:31" loading="lazy"><figcaption>画面 05:31</figcaption></figure>
+<p><span class="tx">注意这些也都是列矢量直到 z 个[1]（m）（如图示。</span><span class="ts">05:34</span></p>
+<figure class="shot"><img src="img/P029/kf044.jpg" alt="画面 05:36" loading="lazy"><figcaption>画面 05:36</figcaption></figure>
+<p><span class="tx">这就是这第一个变量（左上角 z 个[11（i））所有 m 个按列堆叠起来的。</span><span class="ts">05:41</span></p>
+<figure class="shot"><img src="img/P029/kf045.jpg" alt="画面 05:43" loading="lazy"><figcaption>画面 05:43</figcaption></figure>
+<p><span class="tx">这就是矩阵 Z 个[1]（如图示。</span><span class="ts">05:47</span></p>
+<figure class="shot"><img src="img/P029/kf046.jpg" alt="画面 05:49" loading="lazy"><figcaption>画面 05:49</figcaption></figure>
+<p><span class="tx">类似的如果我们看这个变量（左上角 a 个[1]（0)。</span><span class="ts">05:51</span></p>
+<figure class="shot"><img src="img/P029/kf047.jpg" alt="画面 05:53" loading="lazy"><figcaption>画面 05:53</figcaption></figure>
+<figure class="shot"><img src="img/P029/kf048.jpg" alt="画面 05:58" loading="lazy"><figcaption>画面 05:58</figcaption></figure>
+<p><span class="tx">直到 a 个[1]（m）把它们按列堆叠起来。</span><span class="ts">06:01</span></p>
+<figure class="shot"><img src="img/P029/kf049.jpg" alt="画面 06:03" loading="lazy"><figcaption>画面 06:03</figcaption></figure>
+<figure class="shot"><img src="img/P029/kf050.jpg" alt="画面 06:09" loading="lazy"><figcaption>画面 06:09</figcaption></figure>
+<p><span class="tx">从小写的 z 到大写的之。</span><span class="ts">06:12</span></p>
+<figure class="shot"><img src="img/P029/kf051.jpg" alt="画面 06:16" loading="lazy"><figcaption>画面 06:16</figcaption></figure>
+<p><span class="tx">对于之个[21和 A 个[21是类似的（妙图示)（箭头指示上面等式里的 A 个[11。</span><span class="ts">06:21</span></p>
+<figure class="shot"><img src="img/P029/kf052.jpg" alt="画面 06:23" loading="lazy"><figcaption>画面 06:23</figcaption></figure>
+<p><span class="tx">它们也是通过把这些矢量。</span><span class="ts">06:27</span></p>
+<figure class="shot"><img src="img/P029/kf053.jpg" alt="画面 06:29" loading="lazy"><figcaption>画面 06:29</figcaption></figure>
+<p><span class="tx">横着堆叠起来。</span><span class="ts">06:31</span></p>
+<p><span class="tx">（如图示）也就是把这些矢量横着堆叠起来。</span><span class="ts">06:32</span></p>
+<figure class="shot"><img src="img/P029/kf054.jpg" alt="画面 06:34" loading="lazy"><figcaption>画面 06:34</figcaption></figure>
+<p><span class="tx">来得到大写的 Z 个[2]和 A 个[2]人。</span><span class="ts">06:38</span></p>
+<figure class="shot"><img src="img/P029/kf055.jpg" alt="画面 06:40" loading="lazy"><figcaption>画面 06:40</figcaption></figure>
+<p><span class="tx">这个标记法有一个性质可能会有助于你们理解它。</span><span class="ts">06:41</span></p>
+<figure class="shot"><img src="img/P029/kf056.jpg" alt="画面 06:43" loading="lazy"><figcaption>画面 06:43</figcaption></figure>
+<p><span class="tx">这些矩阵比如说 Z 和 A。</span><span class="ts">06:45</span></p>
+<figure class="shot"><img src="img/P029/kf057.jpg" alt="画面 06:47" loading="lazy"><figcaption>画面 06:47</figcaption></figure>
+<figure class="shot"><img src="img/P029/kf058.jpg" alt="画面 06:50" loading="lazy"><figcaption>画面 06:50</figcaption></figure>
+<p><span class="tx">这也就是为什么横的指数双对应不同的训练实例。</span><span class="ts">06:52</span></p>
+<figure class="shot"><img src="img/P029/kf059.jpg" alt="画面 06:54" loading="lazy"><figcaption>画面 06:54</figcaption></figure>
+<figure class="shot"><img src="img/P029/kf060.jpg" alt="画面 06:58" loading="lazy"><figcaption>画面 06:58</figcaption></figure>
+<p><span class="tx">而竖着来看二。</span><span class="ts">07:00</span></p>
+<figure class="shot"><img src="img/P029/kf061.jpg" alt="画面 07:02" loading="lazy"><figcaption>画面 07:02</figcaption></figure>
+<p><span class="tx">竖的指数对应着圣经网络里面的不同结点。</span><span class="ts">07:05</span></p>
+<p><span class="tx">比如说送个结点。</span><span class="ts">07:07</span></p>
+<figure class="shot"><img src="img/P029/kf062.jpg" alt="画面 07:09" loading="lazy"><figcaption>画面 07:09</figcaption></figure>
+<p><span class="tx">这个矩阵最左上角的值（如图示）对应着。</span><span class="ts">07:12</span></p>
+<figure class="shot"><img src="img/P029/kf063.jpg" alt="画面 07:14" loading="lazy"><figcaption>画面 07:14</figcaption></figure>
+<p><span class="tx">一个隐藏单元的激活值第一个训练实例的第。</span><span class="ts">07:17</span></p>
+<figure class="shot"><img src="img/P029/kf064.jpg" alt="画面 07:19" loading="lazy"><figcaption>画面 07:19</figcaption></figure>
+<figure class="shot"><img src="img/P029/kf065.jpg" alt="画面 07:24" loading="lazy"><figcaption>画面 07:24</figcaption></figure>
+<p><span class="tx">对第一个训练实例的激活值。</span><span class="ts">07:26</span></p>
+<p><span class="tx">介训练实例的激活值以此类推然后是第三个隐藏单元对第。</span><span class="ts">07:28</span></p>
+<figure class="shot"><img src="img/P029/kf066.jpg" alt="画面 07:30" loading="lazy"><figcaption>画面 07:30</figcaption></figure>
+<p><span class="tx">所以当我们向下扫的时候我们对应的是隐藏单元号码。</span><span class="ts">07:32</span></p>
+<figure class="shot"><img src="img/P029/kf067.jpg" alt="画面 07:34" loading="lazy"><figcaption>画面 07:34</figcaption></figure>
+<p><span class="tx">个隐藏单元而当我们横向扫过的时候我们是人第。</span><span class="ts">07:40</span></p>
+<figure class="shot"><img src="img/P029/kf068.jpg" alt="画面 07:42" loading="lazy"><figcaption>画面 07:42</figcaption></figure>
+<p><span class="tx">对于第一个训练实例 GTC 字幕组翻译。</span><span class="ts">07:43</span></p>
+<figure class="shot"><img src="img/P029/kf069.jpg" alt="画面 07:45" loading="lazy"><figcaption>画面 07:45</figcaption></figure>
+<p><span class="tx">到第一个隐藏单元对于第兰个第三个训练实例等等门)。</span><span class="ts">07:46</span></p>
+<figure class="shot"><img src="img/P029/kf070.jpg" alt="画面 07:48" loading="lazy"><figcaption>画面 07:48</figcaption></figure>
+<p><span class="tx">直到这个结点（如图示。</span><span class="ts">07:49</span></p>
+<figure class="shot"><img src="img/P029/kf071.jpg" alt="画面 07:51" loading="lazy"><figcaption>画面 07:51</figcaption></figure>
+<p><span class="tx">对应第一个隐藏单元对最后第 m 个训练实例的激活值。</span><span class="ts">07:54</span></p>
+<figure class="shot"><img src="img/P029/kf072.jpg" alt="画面 07:56" loading="lazy"><figcaption>画面 07:56</figcaption></figure>
+<p><span class="tx">所以横向来看矩阵 A 代表不同训练实例个。</span><span class="ts">08:01</span></p>
+<figure class="shot"><img src="img/P029/kf073.jpg" alt="画面 08:03" loading="lazy"><figcaption>画面 08:03</figcaption></figure>
+<figure class="shot"><img src="img/P029/kf074.jpg" alt="画面 08:10" loading="lazy"><figcaption>画面 08:10</figcaption></figure>
+<p><span class="tx">而纵向来看不同的指数。</span><span class="ts">08:11</span></p>
+<p><span class="tx">代表不同的隐藏单元。</span><span class="ts">08:15</span></p>
+<figure class="shot"><img src="img/P029/kf075.jpg" alt="画面 08:17" loading="lazy"><figcaption>画面 08:17</figcaption></figure>
+<p><span class="tx">我们可以把类似的直觉用于矩阵之。</span><span class="ts">08:23</span></p>
+<figure class="shot"><img src="img/P029/kf076.jpg" alt="画面 08:25" loading="lazy"><figcaption>画面 08:25</figcaption></figure>
+<p><span class="tx">对于 X 也是一样它横向来看是不同训练实例。</span><span class="ts">08:27</span></p>
+<figure class="shot"><img src="img/P029/kf077.jpg" alt="画面 08:29" loading="lazy"><figcaption>画面 08:29</figcaption></figure>
+<p><span class="tx">h 纵向来看是不同的输入特征。</span><span class="ts">08:32</span></p>
+<figure class="shot"><img src="img/P029/kf078.jpg" alt="画面 08:34" loading="lazy"><figcaption>画面 08:34</figcaption></figure>
+<p><span class="tx">这些输入特征其实也就是输入层的不同节点个。</span><span class="ts">08:37</span></p>
+<figure class="shot"><img src="img/P029/kf079.jpg" alt="画面 08:39" loading="lazy"><figcaption>画面 08:39</figcaption></figure>
+<p><span class="tx">所以有了这些等式你们现在知道了怎么实现神经网络矢量化个。</span><span class="ts">08:43</span></p>
+<figure class="shot"><img src="img/P029/kf080.jpg" alt="画面 08:45" loading="lazy"><figcaption>画面 08:45</figcaption></figure>
+<p><span class="tx">h~也就是把多个实例矢量化个。</span><span class="ts">08:47</span></p>
+<figure class="shot"><img src="img/P029/kf081.jpg" alt="画面 08:49" loading="lazy"><figcaption>画面 08:49</figcaption></figure>
+<figure class="shot"><img src="img/P029/kf082.jpg" alt="画面 08:54" loading="lazy"><figcaption>画面 08:54</figcaption></figure>
+<p><span class="tx">来解释为什么这是这种矢量化的正确执行。</span><span class="ts">08:56</span></p>
+<figure class="shot"><img src="img/P029/kf083.jpg" alt="画面 08:58" loading="lazy"><figcaption>画面 08:58</figcaption></figure>
+<p><span class="tx">其实这个理由和你们之前看到的逻辑回自的很相似个。</span><span class="ts">09:00</span></p>
+<figure class="shot"><img src="img/P029/kf084.jpg" alt="画面 09:02" loading="lazy"><figcaption>画面 09:02</figcaption></figure>
+<p><span class="tx">一节再见我们下。</span><span class="ts">09:04</span></p>
+</main>
+<nav class="pager"><a href="P028.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P030.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 98 个带时间戳的段落、84 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P028.html" title="上一讲">↑</a><a href="P030.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

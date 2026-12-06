@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 80 讲 1.3 单一量化评估指标 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程三 结构化机器学习项目</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 80 讲 1.3 单一量化评估指标</h1>
+<p class="lead"><span>课程三 结构化机器学习项目</span><span>第一周</span><span>7:16</span><span>分 P 80</span><span>103 段</span><span>73 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P079.html">← 上一讲</a><span class="mid">第 80 / 184 讲</span><a class="next" href="P081.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">无论你是选择调整超参数或是选择不同的机器学习算法。</span><span class="ts">00:01</span></p>
+<p><span class="tx">还是在构建机器学习系统时。</span><span class="ts">00:04</span></p>
+<p><span class="tx">尝试不同的配置项。</span><span class="ts">00:07</span></p>
+<p><span class="tx">你都会发现如果你有单一的量化评估指标。</span><span class="ts">00:08</span></p>
+<p><span class="tx">可以让你知道新的方法比上一次是更好还是更糟。</span><span class="ts">00:12</span></p>
+<p><span class="tx">那么整个进程会加快很多。</span><span class="ts">00:17</span></p>
+<p><span class="tx">所以当团队在启动一个机器学习项目时我常常建议。</span><span class="ts">00:21</span></p>
+<p><span class="tx">设置一个单一的量化评估指标。</span><span class="ts">00:25</span></p>
+<p><span class="tx">我们来看个例子。</span><span class="ts">00:30</span></p>
+<p><span class="tx">我之前有说过应用机器学习。</span><span class="ts">00:33</span></p>
+<figure class="shot"><img src="img/P080/kf001.jpg" alt="画面 00:35" loading="lazy"><figcaption>画面 00:35</figcaption></figure>
+<p><span class="tx">有一个非常经典的流程。</span><span class="ts">00:36</span></p>
+<p><span class="tx">我们通常是先有一个想法用代码实现它再实验验证它的效果。</span><span class="ts">00:37</span></p>
+<figure class="shot"><img src="img/P080/kf002.jpg" alt="画面 00:39" loading="lazy"><figcaption>画面 00:39</figcaption></figure>
+<p><span class="tx">然后通过验证的结果来改进之前的想法。</span><span class="ts">00:41</span></p>
+<figure class="shot"><img src="img/P080/kf003.jpg" alt="画面 00:43" loading="lazy"><figcaption>画面 00:43</figcaption></figure>
+<p><span class="tx">不断的在这个循环中改进你的算法。</span><span class="ts">00:45</span></p>
+<figure class="shot"><img src="img/P080/kf004.jpg" alt="画面 00:47" loading="lazy"><figcaption>画面 00:47</figcaption></figure>
+<p><span class="tx">让我们举个例子你构建了某个分类器 A。</span><span class="ts">00:49</span></p>
+<figure class="shot"><img src="img/P080/kf005.jpg" alt="画面 00:51" loading="lazy"><figcaption>画面 00:51</figcaption></figure>
+<p><span class="tx">通过调整超参和训练集或者其他什么方法。</span><span class="ts">00:55</span></p>
+<figure class="shot"><img src="img/P080/kf006.jpg" alt="画面 00:57" loading="lazy"><figcaption>画面 00:57</figcaption></figure>
+<p><span class="tx">你训练得到了一个新的分类器 B。</span><span class="ts">00:59</span></p>
+<p><span class="tx">这时一个合理的评估你分类器好坏的方法。</span><span class="ts">01:02</span></p>
+<figure class="shot"><img src="img/P080/kf007.jpg" alt="画面 01:04" loading="lazy"><figcaption>画面 01:04</figcaption></figure>
+<p><span class="tx">就是去看它的精确率和召回率。</span><span class="ts">01:07</span></p>
+<p><span class="tx">不用太关心这个例子中的精准率和召回率。</span><span class="ts">01:09</span></p>
+<figure class="shot"><img src="img/P080/kf008.jpg" alt="画面 01:11" loading="lazy"><figcaption>画面 01:11</figcaption></figure>
+<p><span class="tx">究竟是什么。</span><span class="ts">01:13</span></p>
+<p><span class="tx">简单地说对于你那个分类器。</span><span class="ts">01:14</span></p>
+<figure class="shot"><img src="img/P080/kf009.jpg" alt="画面 01:15" loading="lazy"><figcaption>画面 01:15</figcaption></figure>
+<p><span class="tx">精准率就是。</span><span class="ts">01:17</span></p>
+<figure class="shot"><img src="img/P080/kf010.jpg" alt="画面 01:23" loading="lazy"><figcaption>画面 01:23</figcaption></figure>
+<p><span class="tx">它识别出是猫的集合中有多少百分比真正是猫。</span><span class="ts">01:24</span></p>
+<figure class="shot"><img src="img/P080/kf011.jpg" alt="画面 01:26" loading="lazy"><figcaption>画面 01:26</figcaption></figure>
+<figure class="shot"><img src="img/P080/kf012.jpg" alt="画面 01:29" loading="lazy"><figcaption>画面 01:29</figcaption></figure>
+<p><span class="tx">因此如果分类器 A 有95%的精准率就意味着。</span><span class="ts">01:33</span></p>
+<figure class="shot"><img src="img/P080/kf013.jpg" alt="画面 01:35" loading="lazy"><figcaption>画面 01:35</figcaption></figure>
+<p><span class="tx">A 如果把一张图片分类为猫那么95%可能它就是猫。</span><span class="ts">01:38</span></p>
+<figure class="shot"><img src="img/P080/kf014.jpg" alt="画面 01:40" loading="lazy"><figcaption>画面 01:40</figcaption></figure>
+<p><span class="tx">而召回率就是对于所有是猫的图片。</span><span class="ts">01:42</span></p>
+<figure class="shot"><img src="img/P080/kf015.jpg" alt="画面 01:44" loading="lazy"><figcaption>画面 01:44</figcaption></figure>
+<p><span class="tx">你的分类器有多少百分比可以正确的识别出来。</span><span class="ts">01:46</span></p>
+<figure class="shot"><img src="img/P080/kf016.jpg" alt="画面 01:48" loading="lazy"><figcaption>画面 01:48</figcaption></figure>
+<p><span class="tx">即多少比率的真猫被正确的识别出了。</span><span class="ts">01:51</span></p>
+<figure class="shot"><img src="img/P080/kf017.jpg" alt="画面 01:53" loading="lazy"><figcaption>画面 01:53</figcaption></figure>
+<figure class="shot"><img src="img/P080/kf018.jpg" alt="画面 02:00" loading="lazy"><figcaption>画面 02:00</figcaption></figure>
+<p><span class="tx">因此如果分类器 A 的召回率是90%意味着。</span><span class="ts">02:05</span></p>
+<figure class="shot"><img src="img/P080/kf019.jpg" alt="画面 02:07" loading="lazy"><figcaption>画面 02:07</figcaption></figure>
+<p><span class="tx">你验证集中真猫的图片。</span><span class="ts">02:09</span></p>
+<p><span class="tx">分类器 A 正确分出了90%。</span><span class="ts">02:11</span></p>
+<figure class="shot"><img src="img/P080/kf020.jpg" alt="画面 02:11" loading="lazy"><figcaption>画面 02:11</figcaption></figure>
+<p><span class="tx">不用太在意精准率和召回率的定义。</span><span class="ts">02:14</span></p>
+<figure class="shot"><img src="img/P080/kf021.jpg" alt="画面 02:16" loading="lazy"><figcaption>画面 02:16</figcaption></figure>
+<p><span class="tx">事实证明你常常要在这两者之间做权衡。</span><span class="ts">02:20</span></p>
+<figure class="shot"><img src="img/P080/kf022.jpg" alt="画面 02:22" loading="lazy"><figcaption>画面 02:22</figcaption></figure>
+<p><span class="tx">需要同时关注这两个指标。</span><span class="ts">02:24</span></p>
+<p><span class="tx">你要的是当分类器说它是猫时。</span><span class="ts">02:27</span></p>
+<p><span class="tx">它有很高的可能性是猫。</span><span class="ts">02:30</span></p>
+<p><span class="tx">而对于所有真正是猫的图片。</span><span class="ts">02:32</span></p>
+<figure class="shot"><img src="img/P080/kf023.jpg" alt="画面 02:32" loading="lazy"><figcaption>画面 02:32</figcaption></figure>
+<p><span class="tx">你同样希望分类器可以把绝大多数都识别出来。</span><span class="ts">02:34</span></p>
+<figure class="shot"><img src="img/P080/kf024.jpg" alt="画面 02:36" loading="lazy"><figcaption>画面 02:36</figcaption></figure>
+<p><span class="tx">所以使用精准率和召回率来评估分类器。</span><span class="ts">02:38</span></p>
+<figure class="shot"><img src="img/P080/kf025.jpg" alt="画面 02:40" loading="lazy"><figcaption>画面 02:40</figcaption></figure>
+<p><span class="tx">看起来应该是合理的。</span><span class="ts">02:41</span></p>
+<figure class="shot"><img src="img/P080/kf026.jpg" alt="画面 02:43" loading="lazy"><figcaption>画面 02:43</figcaption></figure>
+<p><span class="tx">问题就在于把他们作为评估指标时。</span><span class="ts">02:45</span></p>
+<figure class="shot"><img src="img/P080/kf027.jpg" alt="画面 02:47" loading="lazy"><figcaption>画面 02:47</figcaption></figure>
+<p><span class="tx">如果分类器 A 的召回率比较好像这里。</span><span class="ts">02:50</span></p>
+<figure class="shot"><img src="img/P080/kf028.jpg" alt="画面 02:52" loading="lazy"><figcaption>画面 02:52</figcaption></figure>
+<p><span class="tx">而分类器 B 的精准率更好些你就不能确定究竟哪个分类器更好了。</span><span class="ts">02:55</span></p>
+<figure class="shot"><img src="img/P080/kf029.jpg" alt="画面 02:57" loading="lazy"><figcaption>画面 02:57</figcaption></figure>
+<figure class="shot"><img src="img/P080/kf030.jpg" alt="画面 03:02" loading="lazy"><figcaption>画面 03:02</figcaption></figure>
+<p><span class="tx">并且如果你尝试许多不同的算法就会有许多超参数。</span><span class="ts">03:04</span></p>
+<figure class="shot"><img src="img/P080/kf031.jpg" alt="画面 03:06" loading="lazy"><figcaption>画面 03:06</figcaption></figure>
+<p><span class="tx">你就不止人两个分类器中选择。</span><span class="ts">03:07</span></p>
+<figure class="shot"><img src="img/P080/kf032.jpg" alt="画面 03:09" loading="lazy"><figcaption>画面 03:09</figcaption></figure>
+<p><span class="tx">可能需要从十几个中快速地选出最好的那个。</span><span class="ts">03:12</span></p>
+<figure class="shot"><img src="img/P080/kf033.jpg" alt="画面 03:14" loading="lazy"><figcaption>画面 03:14</figcaption></figure>
+<p><span class="tx">以便你可以在这个基础上继续送代。</span><span class="ts">03:15</span></p>
+<figure class="shot"><img src="img/P080/kf034.jpg" alt="画面 03:19" loading="lazy"><figcaption>画面 03:19</figcaption></figure>
+<p><span class="tx">当有两个评估指标时。</span><span class="ts">03:20</span></p>
+<figure class="shot"><img src="img/P080/kf035.jpg" alt="画面 03:22" loading="lazy"><figcaption>画面 03:22</figcaption></figure>
+<p><span class="tx">快速找出最好的那个会很困难。</span><span class="ts">03:24</span></p>
+<figure class="shot"><img src="img/P080/kf036.jpg" alt="画面 03:26" loading="lazy"><figcaption>画面 03:26</figcaption></figure>
+<p><span class="tx">因此我的建议是与其使用两个数字。</span><span class="ts">03:30</span></p>
+<figure class="shot"><img src="img/P080/kf037.jpg" alt="画面 03:32" loading="lazy"><figcaption>画面 03:32</figcaption></figure>
+<p><span class="tx">精准率和召回率来选择分类器。</span><span class="ts">03:34</span></p>
+<p><span class="tx">不如找一个新的评估指标它兼顾了精准率和召回率。</span><span class="ts">03:36</span></p>
+<figure class="shot"><img src="img/P080/kf038.jpg" alt="画面 03:38" loading="lazy"><figcaption>画面 03:38</figcaption></figure>
+<p><span class="tx">在机器学习领域标准的方法是。</span><span class="ts">03:42</span></p>
+<figure class="shot"><img src="img/P080/kf039.jpg" alt="画面 03:44" loading="lazy"><figcaption>画面 03:44</figcaption></figure>
+<p><span class="tx">使用 F1分数。</span><span class="ts">03:46</span></p>
+<p><span class="tx">F1分数的细节并不重要简单的说。</span><span class="ts">03:47</span></p>
+<figure class="shot"><img src="img/P080/kf040.jpg" alt="画面 03:48" loading="lazy"><figcaption>画面 03:48</figcaption></figure>
+<p><span class="tx">你可以把它理解为精准率 P 和召回率 R 的一种平均值。</span><span class="ts">03:53</span></p>
+<figure class="shot"><img src="img/P080/kf041.jpg" alt="画面 03:55" loading="lazy"><figcaption>画面 03:55</figcaption></figure>
+<p><span class="tx">F1分数的计算公式是。</span><span class="ts">03:59</span></p>
+<figure class="shot"><img src="img/P080/kf042.jpg" alt="画面 04:01" loading="lazy"><figcaption>画面 04:01</figcaption></figure>
+<p><span class="tx">在数学里这个方程被称为。</span><span class="ts">04:08</span></p>
+<p><span class="tx">精准率 P 和召回率 R 的调和平均数。</span><span class="ts">04:13</span></p>
+<figure class="shot"><img src="img/P080/kf043.jpg" alt="画面 04:15" loading="lazy"><figcaption>画面 04:15</figcaption></figure>
+<p><span class="tx">但通俗一些的说。</span><span class="ts">04:17</span></p>
+<p><span class="tx">你还是可以把这理解为精准率和召回率的某种平均。</span><span class="ts">04:18</span></p>
+<figure class="shot"><img src="img/P080/kf044.jpg" alt="画面 04:20" loading="lazy"><figcaption>画面 04:20</figcaption></figure>
+<p><span class="tx">只是我们不使用算术平均数。</span><span class="ts">04:23</span></p>
+<figure class="shot"><img src="img/P080/kf045.jpg" alt="画面 04:25" loading="lazy"><figcaption>画面 04:25</figcaption></figure>
+<p><span class="tx">而是使用像上面公式那样的调和平均数。</span><span class="ts">04:26</span></p>
+<figure class="shot"><img src="img/P080/kf046.jpg" alt="画面 04:28" loading="lazy"><figcaption>画面 04:28</figcaption></figure>
+<p><span class="tx">它在权衡精准率和召回率时是很好用的。</span><span class="ts">04:29</span></p>
+<figure class="shot"><img src="img/P080/kf047.jpg" alt="画面 04:31" loading="lazy"><figcaption>画面 04:31</figcaption></figure>
+<p><span class="tx">像这个例子。</span><span class="ts">04:34</span></p>
+<p><span class="tx">你可以立刻发现分类器 A 的 F1分数更高。</span><span class="ts">04:35</span></p>
+<figure class="shot"><img src="img/P080/kf048.jpg" alt="画面 04:37" loading="lazy"><figcaption>画面 04:37</figcaption></figure>
+<p><span class="tx">如果 F1分数是一个整合精准率和召回率的合理方法。</span><span class="ts">04:40</span></p>
+<figure class="shot"><img src="img/P080/kf049.jpg" alt="画面 04:42" loading="lazy"><figcaption>画面 04:42</figcaption></figure>
+<p><span class="tx">你就可以很快的在这里选择分类器 A。</span><span class="ts">04:44</span></p>
+<figure class="shot"><img src="img/P080/kf050.jpg" alt="画面 04:46" loading="lazy"><figcaption>画面 04:46</figcaption></figure>
+<p><span class="tx">许多机器学习的团队都有一个很好的验证集。</span><span class="ts">04:49</span></p>
+<figure class="shot"><img src="img/P080/kf051.jpg" alt="画面 04:51" loading="lazy"><figcaption>画面 04:51</figcaption></figure>
+<p><span class="tx">来评估精准率和召回率和一个单一量化评估指标。</span><span class="ts">04:53</span></p>
+<figure class="shot"><img src="img/P080/kf052.jpg" alt="画面 04:55" loading="lazy"><figcaption>画面 04:55</figcaption></figure>
+<figure class="shot"><img src="img/P080/kf053.jpg" alt="画面 05:00" loading="lazy"><figcaption>画面 05:00</figcaption></figure>
+<p><span class="tx">这个评估指标可以帮你快速判断哪个分类器更好。</span><span class="ts">05:05</span></p>
+<figure class="shot"><img src="img/P080/kf054.jpg" alt="画面 05:07" loading="lazy"><figcaption>画面 05:07</figcaption></figure>
+<p><span class="tx">所以一个好的验证集和单一量化评估指标。</span><span class="ts">05:10</span></p>
+<figure class="shot"><img src="img/P080/kf055.jpg" alt="画面 05:12" loading="lazy"><figcaption>画面 05:12</figcaption></figure>
+<figure class="shot"><img src="img/P080/kf056.jpg" alt="画面 05:16" loading="lazy"><figcaption>画面 05:16</figcaption></figure>
+<figure class="shot"><img src="img/P080/kf057.jpg" alt="画面 05:21" loading="lazy"><figcaption>画面 05:21</figcaption></figure>
+<p><span class="tx">它加速整个流程让你的机器学习算法不断改进。</span><span class="ts">05:22</span></p>
+<figure class="shot"><img src="img/P080/kf058.jpg" alt="画面 05:24" loading="lazy"><figcaption>画面 05:24</figcaption></figure>
+<p><span class="tx">我们来看另一个例子。</span><span class="ts">05:27</span></p>
+<p><span class="tx">假如你做了一个关于猫的应用给四个主要地区的猫的爱好者。</span><span class="ts">05:30</span></p>
+<figure class="shot"><img src="img/P080/kf059.jpg" alt="画面 05:32" loading="lazy"><figcaption>画面 05:32</figcaption></figure>
+<p><span class="tx">美国中国印度和其他。</span><span class="ts">05:36</span></p>
+<figure class="shot"><img src="img/P080/kf060.jpg" alt="画面 05:38" loading="lazy"><figcaption>画面 05:38</figcaption></figure>
+<p><span class="tx">你的两个分类器在这四个地区的数据上。</span><span class="ts">05:41</span></p>
+<figure class="shot"><img src="img/P080/kf061.jpg" alt="画面 05:43" loading="lazy"><figcaption>画面 05:43</figcaption></figure>
+<p><span class="tx">有不同的错误率。</span><span class="ts">05:46</span></p>
+<figure class="shot"><img src="img/P080/kf062.jpg" alt="画面 05:48" loading="lazy"><figcaption>画面 05:48</figcaption></figure>
+<p><span class="tx">算法 A 在美国用户提交的图片上达到了3%的错误率等等。</span><span class="ts">05:49</span></p>
+<figure class="shot"><img src="img/P080/kf063.jpg" alt="画面 05:51" loading="lazy"><figcaption>画面 05:51</figcaption></figure>
+<p><span class="tx">可能追踪每个不同地区上你分类器的效果。</span><span class="ts">05:57</span></p>
+<figure class="shot"><img src="img/P080/kf064.jpg" alt="画面 05:59" loading="lazy"><figcaption>画面 05:59</figcaption></figure>
+<p><span class="tx">是有道理的。</span><span class="ts">06:00</span></p>
+<figure class="shot"><img src="img/P080/kf065.jpg" alt="画面 06:02" loading="lazy"><figcaption>画面 06:02</figcaption></figure>
+<p><span class="tx">但是同时考量4个数字让你快速的确定。</span><span class="ts">06:04</span></p>
+<figure class="shot"><img src="img/P080/kf066.jpg" alt="画面 06:06" loading="lazy"><figcaption>画面 06:06</figcaption></figure>
+<p><span class="tx">分类器 A 好还是 B 好会很困难。</span><span class="ts">06:07</span></p>
+<figure class="shot"><img src="img/P080/kf067.jpg" alt="画面 06:09" loading="lazy"><figcaption>画面 06:09</figcaption></figure>
+<p><span class="tx">并且如果你同时测试许多不同的分类器。</span><span class="ts">06:11</span></p>
+<p><span class="tx">那将会更加困难。</span><span class="ts">06:14</span></p>
+<figure class="shot"><img src="img/P080/kf068.jpg" alt="画面 06:16" loading="lazy"><figcaption>画面 06:16</figcaption></figure>
+<p><span class="tx">因此在这个例子中我建议除了追踪。</span><span class="ts">06:18</span></p>
+<figure class="shot"><img src="img/P080/kf069.jpg" alt="画面 06:20" loading="lazy"><figcaption>画面 06:20</figcaption></figure>
+<p><span class="tx">4个不同地区的表现应该同时关注它们的平均值。</span><span class="ts">06:23</span></p>
+<p><span class="tx">平均表现是一个合理的单一量化评估指标。</span><span class="ts">06:27</span></p>
+<figure class="shot"><img src="img/P080/kf070.jpg" alt="画面 06:29" loading="lazy"><figcaption>画面 06:29</figcaption></figure>
+<p><span class="tx">通过计算平均值。</span><span class="ts">06:31</span></p>
+<figure class="shot"><img src="img/P080/kf071.jpg" alt="画面 06:33" loading="lazy"><figcaption>画面 06:33</figcaption></figure>
+<p><span class="tx">你可以很快的看出似乎算法 C 的错误率最低。</span><span class="ts">06:34</span></p>
+<figure class="shot"><img src="img/P080/kf072.jpg" alt="画面 06:36" loading="lazy"><figcaption>画面 06:36</figcaption></figure>
+<p><span class="tx">然后你就可以继续对于它做改进了。</span><span class="ts">06:39</span></p>
+<p><span class="tx">你必须选择一个算法并且不断的对它进行送代。</span><span class="ts">06:41</span></p>
+<figure class="shot"><img src="img/P080/kf073.jpg" alt="画面 06:43" loading="lazy"><figcaption>画面 06:43</figcaption></figure>
+<p><span class="tx">在进行机器学习类工作的时候常常先有一个想法。</span><span class="ts">06:45</span></p>
+<p><span class="tx">然后实现它然后你想要知道你的想法是否有效。</span><span class="ts">06:48</span></p>
+<p><span class="tx">所以在这节课中你学到找一个单一量化评估指标。</span><span class="ts">06:52</span></p>
+<p><span class="tx">可以很好的提高你的效率。</span><span class="ts">06:57</span></p>
+<p><span class="tx">让你的团队可以更快速的做决策。</span><span class="ts">06:59</span></p>
+<p><span class="tx">到目前为止。</span><span class="ts">07:03</span></p>
+<p><span class="tx">我们还没有讨论完如何效率的设置评估指标。</span><span class="ts">07:04</span></p>
+<p><span class="tx">下一节课程。</span><span class="ts">07:08</span></p>
+<p><span class="tx">我将和你分享如何设置优化和满意度矩阵。</span><span class="ts">07:09</span></p>
+<p><span class="tx">让我们来看下一个视频。</span><span class="ts">07:14</span></p>
+</main>
+<nav class="pager"><a href="P079.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P081.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 103 个带时间戳的段落、73 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P079.html" title="上一讲">↑</a><a href="P081.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

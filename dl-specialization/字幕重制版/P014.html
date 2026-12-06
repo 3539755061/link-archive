@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 14 讲 2.8 计算图的导数计算 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程一 神经网络和深度学习</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 14 讲 2.8 计算图的导数计算</h1>
+<p class="lead"><span>课程一 神经网络和深度学习</span><span>第二周</span><span>14:34</span><span>分 P 14</span><span>170 段</span><span>65 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P013.html">← 上一讲</a><span class="mid">第 14 / 184 讲</span><a class="next" href="P015.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">上个视频中。</span><span class="ts">00:01</span></p>
+<p><span class="tx">我们看了一个使用计算图来计算函数的例子。</span><span class="ts">00:02</span></p>
+<figure class="shot"><img src="img/P014/kf001.jpg" alt="画面 00:04" loading="lazy"><figcaption>画面 00:04</figcaption></figure>
+<p><span class="tx">现在让我们用一个简明的例子。</span><span class="ts">00:07</span></p>
+<p><span class="tx">说明如何用计算图来计算函数 J。</span><span class="ts">00:10</span></p>
+<p><span class="tx">的导数。</span><span class="ts">00:14</span></p>
+<figure class="shot"><img src="img/P014/kf002.jpg" alt="画面 00:14" loading="lazy"><figcaption>画面 00:14</figcaption></figure>
+<figure class="shot"><img src="img/P014/kf003.jpg" alt="画面 00:17" loading="lazy"><figcaption>画面 00:17</figcaption></figure>
+<p><span class="tx">比方说你想计算 J 对于 v 的导数。</span><span class="ts">00:18</span></p>
+<p><span class="tx">它等于多少呢。</span><span class="ts">00:24</span></p>
+<p><span class="tx">也就是说如果我们把 v 的值。</span><span class="ts">00:25</span></p>
+<figure class="shot"><img src="img/P014/kf004.jpg" alt="画面 00:26" loading="lazy"><figcaption>画面 00:26</figcaption></figure>
+<p><span class="tx">改变一点点 J 的值将会如何变化呢？</span><span class="ts">00:28</span></p>
+<figure class="shot"><img src="img/P014/kf005.jpg" alt="画面 00:30" loading="lazy"><figcaption>画面 00:30</figcaption></figure>
+<p><span class="tx">J 被定义为3乘以 v。</span><span class="ts">00:33</span></p>
+<p><span class="tx">因此如果我们把 v 提高一点点到11.001。</span><span class="ts">00:43</span></p>
+<p><span class="tx">那么 J 就从目前的33。</span><span class="ts">00:49</span></p>
+<figure class="shot"><img src="img/P014/kf006.jpg" alt="画面 00:51" loading="lazy"><figcaption>画面 00:51</figcaption></figure>
+<p><span class="tx">这里我们把 v 提高0.001。</span><span class="ts">00:57</span></p>
+<p><span class="tx">结果 J 增加了3个0.001。</span><span class="ts">01:00</span></p>
+<p><span class="tx">因此对 v 的导数等于3。</span><span class="ts">01:04</span></p>
+<p><span class="tx">因为 J 的增量是 v 增量的3倍。</span><span class="ts">01:09</span></p>
+<p><span class="tx">事实上这和我们之前视频的例子很相似。</span><span class="ts">01:13</span></p>
+<figure class="shot"><img src="img/P014/kf007.jpg" alt="画面 01:15" loading="lazy"><figcaption>画面 01:15</figcaption></figure>
+<p><span class="tx">之前的视频中 f（a）=3a。</span><span class="ts">01:19</span></p>
+<figure class="shot"><img src="img/P014/kf008.jpg" alt="画面 01:21" loading="lazy"><figcaption>画面 01:21</figcaption></figure>
+<p><span class="tx">我们推导得到一个简化的 df/da。</span><span class="ts">01:25</span></p>
+<figure class="shot"><img src="img/P014/kf009.jpg" alt="画面 01:27" loading="lazy"><figcaption>画面 01:27</figcaption></figure>
+<p><span class="tx">我们采用不那么严谨的写法 df/da=3。</span><span class="ts">01:31</span></p>
+<figure class="shot"><img src="img/P014/kf010.jpg" alt="画面 01:33" loading="lazy"><figcaption>画面 01:33</figcaption></figure>
+<p><span class="tx">回到我们现在的例子，我们有=3v。</span><span class="ts">01:37</span></p>
+<p><span class="tx">这里 J 的作用相当于之前例子里的 f。</span><span class="ts">01:45</span></p>
+<p><span class="tx">而 v 相当于 a。</span><span class="ts">01:52</span></p>
+<figure class="shot"><img src="img/P014/kf011.jpg" alt="画面 01:54" loading="lazy"><figcaption>画面 01:54</figcaption></figure>
+<p><span class="tx">用反向传播这个术语来解释的话。</span><span class="ts">01:59</span></p>
+<figure class="shot"><img src="img/P014/kf012.jpg" alt="画面 02:01" loading="lazy"><figcaption>画面 02:01</figcaption></figure>
+<p><span class="tx">如果你想要计算最终输出变量对于 v 的导数。</span><span class="ts">02:04</span></p>
+<figure class="shot"><img src="img/P014/kf013.jpg" alt="画面 02:06" loading="lazy"><figcaption>画面 02:06</figcaption></figure>
+<p><span class="tx">而这也是你通常最关心的变量。</span><span class="ts">02:10</span></p>
+<figure class="shot"><img src="img/P014/kf014.jpg" alt="画面 02:12" loading="lazy"><figcaption>画面 02:12</figcaption></figure>
+<p><span class="tx">这就是一步反向传播。</span><span class="ts">02:14</span></p>
+<p><span class="tx">我们把这个过程叫做图中的一步反向传播。</span><span class="ts">02:19</span></p>
+<figure class="shot"><img src="img/P014/kf015.jpg" alt="画面 02:21" loading="lazy"><figcaption>画面 02:21</figcaption></figure>
+<p><span class="tx">现在我们来看另一个例子。</span><span class="ts">02:23</span></p>
+<figure class="shot"><img src="img/P014/kf016.jpg" alt="画面 02:25" loading="lazy"><figcaption>画面 02:25</figcaption></figure>
+<p><span class="tx">换句话说如果我们增大一点 a 的值 J 的值会如何变化呢。</span><span class="ts">02:29</span></p>
+<figure class="shot"><img src="img/P014/kf017.jpg" alt="画面 02:31" loading="lazy"><figcaption>画面 02:31</figcaption></figure>
+<p><span class="tx">让我们仔细看一下这个例子，现在 a=5。</span><span class="ts">02:36</span></p>
+<figure class="shot"><img src="img/P014/kf018.jpg" alt="画面 02:38" loading="lazy"><figcaption>画面 02:38</figcaption></figure>
+<p><span class="tx">我们把它增大到5.001。</span><span class="ts">02:40</span></p>
+<figure class="shot"><img src="img/P014/kf019.jpg" alt="画面 02:42" loading="lazy"><figcaption>画面 02:42</figcaption></figure>
+<p><span class="tx">原来是11那么对于 v 的影响，注意到 v=a+u。</span><span class="ts">02:43</span></p>
+<figure class="shot"><img src="img/P014/kf020.jpg" alt="画面 02:45" loading="lazy"><figcaption>画面 02:45</figcaption></figure>
+<p><span class="tx">现在增加到11.001。</span><span class="ts">02:49</span></p>
+<figure class="shot"><img src="img/P014/kf021.jpg" alt="画面 02:51" loading="lazy"><figcaption>画面 02:51</figcaption></figure>
+<p><span class="tx">了一正如我们在之前的例子中看到的那样。</span><span class="ts">02:53</span></p>
+<figure class="shot"><img src="img/P014/kf022.jpg" alt="画面 02:55" loading="lazy"><figcaption>画面 02:55</figcaption></figure>
+<p><span class="tx">J 现在从33增加到33.003。</span><span class="ts">02:58</span></p>
+<p><span class="tx">我们看到如果 a 增加0.001J 会增加0.003。</span><span class="ts">03:02</span></p>
+<figure class="shot"><img src="img/P014/kf023.jpg" alt="画面 03:04" loading="lazy"><figcaption>画面 03:04</figcaption></figure>
+<p><span class="tx">刚才我说的增大 a 的意思是在原来值为5的基础上。</span><span class="ts">03:08</span></p>
+<figure class="shot"><img src="img/P014/kf024.jpg" alt="画面 03:10" loading="lazy"><figcaption>画面 03:10</figcaption></figure>
+<p><span class="tx">再加一个新的值。</span><span class="ts">03:12</span></p>
+<figure class="shot"><img src="img/P014/kf025.jpg" alt="画面 03:14" loading="lazy"><figcaption>画面 03:14</figcaption></figure>
+<p><span class="tx">那么 a 的变化会在计算图中向右传播。</span><span class="ts">03:15</span></p>
+<figure class="shot"><img src="img/P014/kf026.jpg" alt="画面 03:17" loading="lazy"><figcaption>画面 03:17</figcaption></figure>
+<p><span class="tx">结果 J 变成了33.003。</span><span class="ts">03:18</span></p>
+<p><span class="tx">因此增量是 a 增量的3倍。</span><span class="ts">03:20</span></p>
+<figure class="shot"><img src="img/P014/kf027.jpg" alt="画面 03:20" loading="lazy"><figcaption>画面 03:20</figcaption></figure>
+<p><span class="tx">这意味着对 a 的导数为3。</span><span class="ts">03:29</span></p>
+<p><span class="tx">我们来分解一下这个过程如果你改变了 a。</span><span class="ts">03:32</span></p>
+<figure class="shot"><img src="img/P014/kf028.jpg" alt="画面 03:34" loading="lazy"><figcaption>画面 03:34</figcaption></figure>
+<p><span class="tx">V 也会随之改变。</span><span class="ts">03:38</span></p>
+<p><span class="tx">V 改变了 J 也会改变。</span><span class="ts">03:41</span></p>
+<figure class="shot"><img src="img/P014/kf029.jpg" alt="画面 03:43" loading="lazy"><figcaption>画面 03:43</figcaption></figure>
+<p><span class="tx">所以当你增大 a 时的时候的改变量。</span><span class="ts">03:44</span></p>
+<p><span class="tx">也就是说当你将 a 的值改变一点点的时候。</span><span class="ts">03:50</span></p>
+<figure class="shot"><img src="img/P014/kf030.jpg" alt="画面 03:52" loading="lazy"><figcaption>画面 03:52</figcaption></figure>
+<figure class="shot"><img src="img/P014/kf031.jpg" alt="画面 03:57" loading="lazy"><figcaption>画面 03:57</figcaption></figure>
+<p><span class="tx">首先因为 a 有变化所以 v 也随之变化。</span><span class="ts">03:58</span></p>
+<figure class="shot"><img src="img/P014/kf032.jpg" alt="画面 04:00" loading="lazy"><figcaption>画面 04:00</figcaption></figure>
+<p><span class="tx">v 的值增加多少呢。</span><span class="ts">04:03</span></p>
+<p><span class="tx">v 的增加量取决于 dv/da。</span><span class="ts">04:06</span></p>
+<p><span class="tx">然后 v 的改变使得的值也改变了。</span><span class="ts">04:12</span></p>
+<p><span class="tx">在微积分中这叫做链式法则 a 影响 v。</span><span class="ts">04:20</span></p>
+<figure class="shot"><img src="img/P014/kf033.jpg" alt="画面 04:22" loading="lazy"><figcaption>画面 04:22</figcaption></figure>
+<p><span class="tx">v 影响然后当你改变 a 的时候的改变量等于。</span><span class="ts">04:28</span></p>
+<figure class="shot"><img src="img/P014/kf034.jpg" alt="画面 04:30" loading="lazy"><figcaption>画面 04:30</figcaption></figure>
+<p><span class="tx">改变 a 时 v 的改变量乘以。</span><span class="ts">04:32</span></p>
+<figure class="shot"><img src="img/P014/kf035.jpg" alt="画面 04:34" loading="lazy"><figcaption>画面 04:34</figcaption></figure>
+<p><span class="tx">改变 v 时的改变量。</span><span class="ts">04:37</span></p>
+<p><span class="tx">再强调一下在微积分中这叫做链式法则。</span><span class="ts">04:43</span></p>
+<p><span class="tx">我们从这个例子中可以看到如果 a 增加0.001。</span><span class="ts">04:47</span></p>
+<figure class="shot"><img src="img/P014/kf036.jpg" alt="画面 04:49" loading="lazy"><figcaption>画面 04:49</figcaption></figure>
+<p><span class="tx">v 也变大了0.001。</span><span class="ts">04:53</span></p>
+<figure class="shot"><img src="img/P014/kf037.jpg" alt="画面 04:55" loading="lazy"><figcaption>画面 04:55</figcaption></figure>
+<p><span class="tx">事实上如果把之前的式子代入。</span><span class="ts">05:00</span></p>
+<p><span class="tx">乘积是3乘1。</span><span class="ts">05:12</span></p>
+<p><span class="tx">我们得到 dJ/da 正确答案是3。</span><span class="ts">05:15</span></p>
+<figure class="shot"><img src="img/P014/kf038.jpg" alt="画面 05:17" loading="lazy"><figcaption>画面 05:17</figcaption></figure>
+<p><span class="tx">这个小例子展示了如何通过计算 dJ/dv。</span><span class="ts">05:19</span></p>
+<figure class="shot"><img src="img/P014/kf039.jpg" alt="画面 05:21" loading="lazy"><figcaption>画面 05:21</figcaption></figure>
+<p><span class="tx">即关于 v 的导数。</span><span class="ts">05:25</span></p>
+<figure class="shot"><img src="img/P014/kf040.jpg" alt="画面 05:27" loading="lazy"><figcaption>画面 05:27</figcaption></figure>
+<p><span class="tx">来帮助你计算 dJ/da。</span><span class="ts">05:31</span></p>
+<p><span class="tx">这是反向传播的另一步。</span><span class="ts">05:34</span></p>
+<p><span class="tx">接下来我要介绍另一种符号惯例。</span><span class="ts">05:40</span></p>
+<figure class="shot"><img src="img/P014/kf041.jpg" alt="画面 05:42" loading="lazy"><figcaption>画面 05:42</figcaption></figure>
+<p><span class="tx">当你写反向传播代码的时候。</span><span class="ts">05:45</span></p>
+<figure class="shot"><img src="img/P014/kf042.jpg" alt="画面 05:47" loading="lazy"><figcaption>画面 05:47</figcaption></figure>
+<p><span class="tx">那些你真正关心的。</span><span class="ts">05:50</span></p>
+<figure class="shot"><img src="img/P014/kf043.jpg" alt="画面 05:52" loading="lazy"><figcaption>画面 05:52</figcaption></figure>
+<p><span class="tx">或者你想优化的最终输出变量。</span><span class="ts">05:55</span></p>
+<figure class="shot"><img src="img/P014/kf044.jpg" alt="画面 05:57" loading="lazy"><figcaption>画面 05:57</figcaption></figure>
+<p><span class="tx">在这个例子里！最终输出变量是！</span><span class="ts">06:02</span></p>
+<figure class="shot"><img src="img/P014/kf045.jpg" alt="画面 06:04" loading="lazy"><figcaption>画面 06:04</figcaption></figure>
+<p><span class="tx">也就是计算图中的最后一个节点。</span><span class="ts">06:05</span></p>
+<figure class="shot"><img src="img/P014/kf046.jpg" alt="画面 06:07" loading="lazy"><figcaption>画面 06:07</figcaption></figure>
+<p><span class="tx">因此你会做许多关于。</span><span class="ts">06:08</span></p>
+<figure class="shot"><img src="img/P014/kf047.jpg" alt="画面 06:10" loading="lazy"><figcaption>画面 06:10</figcaption></figure>
+<p><span class="tx">最终输出变量的导数的计算。</span><span class="ts">06:12</span></p>
+<p><span class="tx">即这个 FinalOutputVar（最终输出变量）对于其他变量。</span><span class="ts">06:14</span></p>
+<figure class="shot"><img src="img/P014/kf048.jpg" alt="画面 06:16" loading="lazy"><figcaption>画面 06:16</figcaption></figure>
+<p><span class="tx">F 我们就叫它 dvar。</span><span class="ts">06:18</span></p>
+<figure class="shot"><img src="img/P014/kf049.jpg" alt="画面 06:20" loading="lazy"><figcaption>画面 06:20</figcaption></figure>
+<p><span class="tx">你会需要计算做许多关于最终输出变量导数的计算。</span><span class="ts">06:24</span></p>
+<figure class="shot"><img src="img/P014/kf050.jpg" alt="画面 06:26" loading="lazy"><figcaption>画面 06:26</figcaption></figure>
+<p><span class="tx">在这个例子中是儿这会牵涉到许多中间变量。</span><span class="ts">06:28</span></p>
+<figure class="shot"><img src="img/P014/kf051.jpg" alt="画面 06:30" loading="lazy"><figcaption>画面 06:30</figcaption></figure>
+<p><span class="tx">当你在程序中实现的时候?你给这些变量取什么名字呢。</span><span class="ts">06:35</span></p>
+<figure class="shot"><img src="img/P014/kf052.jpg" alt="画面 06:37" loading="lazy"><figcaption>画面 06:37</figcaption></figure>
+<figure class="shot"><img src="img/P014/kf053.jpg" alt="画面 06:44" loading="lazy"><figcaption>画面 06:44</figcaption></figure>
+<figure class="shot"><img src="img/P014/kf054.jpg" alt="画面 06:47" loading="lazy"><figcaption>画面 06:47</figcaption></figure>
+<p><span class="tx">人但这是一个很长的变量名。</span><span class="ts">06:51</span></p>
+<p><span class="tx">你可以把这叫做 dJdvar。</span><span class="ts">06:52</span></p>
+<figure class="shot"><img src="img/P014/kf055.jpg" alt="画面 06:53" loading="lazy"><figcaption>画面 06:53</figcaption></figure>
+<p><span class="tx">但因为导数都是关于最终输出变量的。</span><span class="ts">06:55</span></p>
+<figure class="shot"><img src="img/P014/kf056.jpg" alt="画面 06:57" loading="lazy"><figcaption>画面 06:57</figcaption></figure>
+<p><span class="tx">我想引入一种新的记号。</span><span class="ts">06:59</span></p>
+<figure class="shot"><img src="img/P014/kf057.jpg" alt="画面 07:01" loading="lazy"><figcaption>画面 07:01</figcaption></figure>
+<p><span class="tx">当你在代码中计算这个导数的时候。</span><span class="ts">07:04</span></p>
+<figure class="shot"><img src="img/P014/kf058.jpg" alt="画面 07:06" loading="lazy"><figcaption>画面 07:06</figcaption></figure>
+<p><span class="tx">我们就用变量名 dvar 来代表这个值。</span><span class="ts">07:10</span></p>
+<figure class="shot"><img src="img/P014/kf059.jpg" alt="画面 07:12" loading="lazy"><figcaption>画面 07:12</figcaption></figure>
+<p><span class="tx">所以 dvar 在你的代码里就代表。</span><span class="ts">07:17</span></p>
+<figure class="shot"><img src="img/P014/kf060.jpg" alt="画面 07:19" loading="lazy"><figcaption>画面 07:19</figcaption></figure>
+<p><span class="tx">最终输出变量.比如对它的导数。</span><span class="ts">07:22</span></p>
+<p><span class="tx">有时候，对于各种中间量的损失。</span><span class="ts">07:26</span></p>
+<figure class="shot"><img src="img/P014/kf061.jpg" alt="画面 07:28" loading="lazy"><figcaption>画面 07:28</figcaption></figure>
+<p><span class="tx">人下在你代码的计算中。</span><span class="ts">07:30</span></p>
+<p><span class="tx">人 F 用 dv 来代表这个值。</span><span class="ts">07:32</span></p>
+<figure class="shot"><img src="img/P014/kf062.jpg" alt="画面 07:32" loading="lazy"><figcaption>画面 07:32</figcaption></figure>
+<p><span class="tx">在代码里.你用 da 代表这个值。</span><span class="ts">07:43</span></p>
+<p><span class="tx">通过这个计算图，我们介绍了一部分反向传播的知识。</span><span class="ts">07:52</span></p>
+<figure class="shot"><img src="img/P014/kf063.jpg" alt="画面 07:54" loading="lazy"><figcaption>画面 07:54</figcaption></figure>
+<p><span class="tx">我们将在下一张幻灯片中继续这个例子。</span><span class="ts">07:58</span></p>
+<figure class="shot"><img src="img/P014/kf064.jpg" alt="画面 08:00" loading="lazy"><figcaption>画面 08:00</figcaption></figure>
+<p><span class="tx">人让我们换一张干净的图。</span><span class="ts">08:03</span></p>
+<figure class="shot"><img src="img/P014/kf065.jpg" alt="画面 08:06" loading="lazy"><figcaption>画面 08:06</figcaption></figure>
+<p><span class="tx">让我们回顾一下。</span><span class="ts">08:07</span></p>
+<p><span class="tx">我们通过反向运算得到 dv=3。</span><span class="ts">08:10</span></p>
+<p><span class="tx">dv 只是一个变量名。</span><span class="ts">08:15</span></p>
+<p><span class="tx">它代表的其实是 dJ/dv。</span><span class="ts">08:19</span></p>
+<p><span class="tx">我们已经计算出 da=3。</span><span class="ts">08:21</span></p>
+<p><span class="tx">同样 da 也是 dJ/da 在代码中的变量名。</span><span class="ts">08:25</span></p>
+<p><span class="tx">我们推演了反向传播是如何在这两条边上实现的。</span><span class="ts">08:33</span></p>
+<p><span class="tx">现在让我们继续计算导数。</span><span class="ts">08:40</span></p>
+<p><span class="tx">现在看 u 的值。</span><span class="ts">08:42</span></p>
+<p><span class="tx">我们来做一个跟之前类似的计算。</span><span class="ts">08:48</span></p>
+<p><span class="tx">从 u=6开始。</span><span class="ts">08:53</span></p>
+<p><span class="tx">如果 u 从6变成6.001那么 v。</span><span class="ts">08:55</span></p>
+<p><span class="tx">原来是11变成了11.001。</span><span class="ts">08:58</span></p>
+<p><span class="tx">J 原来是33变成了33.003。</span><span class="ts">09:03</span></p>
+<p><span class="tx">因此增加了3倍 u 增加的量。</span><span class="ts">09:08</span></p>
+<p><span class="tx">关于 u 的分析与对 a 的分析非常相像。</span><span class="ts">09:13</span></p>
+<p><span class="tx">用 dJ/dv 乘以 dv/du 可以算出来。</span><span class="ts">09:17</span></p>
+<p><span class="tx">这一项 dJ/dv 我们已经算出来是3。</span><span class="ts">09:24</span></p>
+<p><span class="tx">这一项 dv/du 可以算出是1。</span><span class="ts">09:31</span></p>
+<p><span class="tx">所以我们又完成了一步反向传播。</span><span class="ts">09:34</span></p>
+<p><span class="tx">我们得出了 du 也等于3的结论。</span><span class="ts">09:37</span></p>
+<p><span class="tx">我们再来仔细的计算最后一个例子。</span><span class="ts">09:48</span></p>
+<p><span class="tx">想一想如果你能改变 b 的值。</span><span class="ts">09:55</span></p>
+<p><span class="tx">你想通过改变 b 的值来最小化。</span><span class="ts">09:58</span></p>
+<p><span class="tx">或者最大化的值。</span><span class="ts">10:02</span></p>
+<p><span class="tx">或者说当你稍微改变 b 的值函数的斜率是多少呢。</span><span class="ts">10:06</span></p>
+<p><span class="tx">使用链式法则来计算。</span><span class="ts">10:12</span></p>
+<p><span class="tx">dJ/db 可以写成两项相乘。</span><span class="ts">10:16</span></p>
+<p><span class="tx">原因是如果你稍稍改变 b 的值。</span><span class="ts">10:25</span></p>
+<p><span class="tx">b 首先改变 u。</span><span class="ts">10:35</span></p>
+<p><span class="tx">那么它会对 u 产生多大影响呢。</span><span class="ts">10:39</span></p>
+<p><span class="tx">u 被定义为 b 乘 c。</span><span class="ts">10:41</span></p>
+<p><span class="tx">u 一开始是6。</span><span class="ts">10:45</span></p>
+<p><span class="tx">因为在我们的例子中 c=2。</span><span class="ts">10:54</span></p>
+<p><span class="tx">这告诉我们 du/db=2。</span><span class="ts">11:00</span></p>
+<p><span class="tx">当你把 b 增加0.001时 u 增加两倍也就是0.002。</span><span class="ts">11:06</span></p>
+<p><span class="tx">现在我们知道 u 的变化是 b 的变化的2倍。</span><span class="ts">11:16</span></p>
+<p><span class="tx">那么 dJ/du 是什么。</span><span class="ts">11:22</span></p>
+<p><span class="tx">我们已经算出了这等于3。</span><span class="ts">11:25</span></p>
+<p><span class="tx">因此把这两项乘起来我们得到 dJ/db=6。</span><span class="ts">11:28</span></p>
+<p><span class="tx">重复一下这个推导过程的第二部分。</span><span class="ts">11:33</span></p>
+<p><span class="tx">我们想知道当 u 增加了0.002的时候 J 怎样变化。</span><span class="ts">11:37</span></p>
+<p><span class="tx">当 u 增加0.002时 J 应该增加这个数值的3倍。</span><span class="ts">11:49</span></p>
+<p><span class="tx">因此应该增加0.006。</span><span class="ts">11:55</span></p>
+<p><span class="tx">如果举例计算一下。</span><span class="ts">12:06</span></p>
+<p><span class="tx">你会发现如果 b 变成3.001。</span><span class="ts">12:10</span></p>
+<p><span class="tx">这是 a+u 也就是5+U。</span><span class="ts">12:21</span></p>
+<p><span class="tx">然后 J 等于3倍的 v。</span><span class="ts">12:25</span></p>
+<p><span class="tx">结果就是33.006。</span><span class="ts">12:29</span></p>
+<p><span class="tx">以上就是你推导出 dJ/db=6的过程。</span><span class="ts">12:34</span></p>
+<p><span class="tx">当我们反向传播的时候这里是 db=6。</span><span class="ts">12:38</span></p>
+<p><span class="tx">最后一个例子我就不详细说了·（。</span><span class="ts">12:51</span></p>
+<p><span class="tx">但如果你也算出 d？··。</span><span class="ts">12:54</span></p>
+<p><span class="tx">结果是9也就是3乘3。</span><span class="ts">13:06</span></p>
+<p><span class="tx">这个例子我就不细讲了。</span><span class="ts">13:10</span></p>
+<p><span class="tx">通过最后一步我们可以算出 dc=9。</span><span class="ts">13:12</span></p>
+<p><span class="tx">这个视频这个例子里最重要的东西是。</span><span class="ts">13:21</span></p>
+<p><span class="tx">当在计算导数的时候最有效率的方式。</span><span class="ts">13:25</span></p>
+<p><span class="tx">是按红色箭头方向从右往左。</span><span class="ts">13:30</span></p>
+<p><span class="tx">特别的我们先计算对 v 的导数。</span><span class="ts">13:35</span></p>
+<p><span class="tx">计算得到的结果？·d 了 d 了。</span><span class="ts">13:38</span></p>
+<p><span class="tx">对于计算 J 对 a 的导数和对 u 的导数很有用。</span><span class="ts">13:41</span></p>
+<p><span class="tx">然后对 u 的导数？·Cd 了。</span><span class="ts">13:46</span></p>
+<p><span class="tx">这一项和这一项？.○6。</span><span class="ts">13:49</span></p>
+<p><span class="tx">对于计算 J 对 b 的导数：·（。</span><span class="ts">13:52</span></p>
+<p><span class="tx">和对 c 的导数都有用。</span><span class="ts">13:56</span></p>
+<p><span class="tx">这就是计算图以及前向或者说从左到右。</span><span class="ts">13:58</span></p>
+<p><span class="tx">计算代价函数比如你想优化的。</span><span class="ts">14:03</span></p>
+<p><span class="tx">以及如何反向或从右到左计算导数。</span><span class="ts">14:08</span></p>
+<p><span class="tx">如果你对微积分或者链式法则不熟悉。</span><span class="ts">14:13</span></p>
+<p><span class="tx">我知道有些细节可能过得很快 J 了。</span><span class="ts">14:16</span></p>
+<p><span class="tx">如果你没有跟上这些细节别担心。</span><span class="ts">14:19</span></p>
+<p><span class="tx">这里这个。</span><span class="ts">14:22</span></p>
+<p><span class="tx">我们会在讲解逻辑回归时再次复习这个视频中的内容。</span><span class="ts">14:23</span></p>
+<p><span class="tx">并且展示你要怎样实现一个计算图。</span><span class="ts">14:27</span></p>
+<p><span class="tx">在逻辑回归模型中计算导数 J 了。</span><span class="ts">14:31</span></p>
+</main>
+<nav class="pager"><a href="P013.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P015.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 170 个带时间戳的段落、65 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P013.html" title="上一讲">↑</a><a href="P015.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 11 讲 2.5 导数 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程一 神经网络和深度学习</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 11 讲 2.5 导数</h1>
+<p class="lead"><span>课程一 神经网络和深度学习</span><span>第二周</span><span>7:10</span><span>分 P 11</span><span>92 段</span><span>58 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P010.html">← 上一讲</a><span class="mid">第 11 / 184 讲</span><a class="next" href="P012.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">在这个视频中我要帮助你更直观地理解微积分和导数。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P011/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">你或许以为自己自从大学毕业以来就再没用过微积分。</span><span class="ts">00:08</span></p>
+<p><span class="tx">这取决于你什么时候毕业也许有一段时间了。</span><span class="ts">00:14</span></p>
+<p><span class="tx">如果你有顾虑请别担心。</span><span class="ts">00:16</span></p>
+<p><span class="tx">学习神经网络和深度学习并不需要你有多深的微积分基础。</span><span class="ts">00:19</span></p>
+<p><span class="tx">因止如果你观看这个视频或者以后的视频时。</span><span class="ts">00:27</span></p>
+<p><span class="tx">遇到很难的数学计算。</span><span class="ts">00:30</span></p>
+<p><span class="tx">我的建议是坚持看视频。</span><span class="ts">00:34</span></p>
+<p><span class="tx">并做编程练习如果你能完成编程作业。</span><span class="ts">00:39</span></p>
+<p><span class="tx">然后你就掌握深度学习了。</span><span class="ts">00:44</span></p>
+<p><span class="tx">事实上你将看到在第4周会定义。</span><span class="ts">00:47</span></p>
+<p><span class="tx">很多种类的函数类型它们能够帮助你把。</span><span class="ts">00:50</span></p>
+<p><span class="tx">所有需要的微积分知识结合起来。</span><span class="ts">00:53</span></p>
+<p><span class="tx">这些函数里有正向（传播）函数和反向（传播）函数。</span><span class="ts">00:57</span></p>
+<p><span class="tx">因此你不需要了解所有你使用的。</span><span class="ts">01:02</span></p>
+<p><span class="tx">那些微积分中的函数所以也无需担心。</span><span class="ts">01:05</span></p>
+<p><span class="tx">但我觉得在浅尝深度学习的这一周里。</span><span class="ts">01:09</span></p>
+<figure class="shot"><img src="img/P011/kf002.jpg" alt="画面 01:12" loading="lazy"><figcaption>画面 01:12</figcaption></figure>
+<p><span class="tx">我们要或多或少地了解微积分的细节。</span><span class="ts">01:13</span></p>
+<p><span class="tx">但是你只需要略知微积分的基本知识就足以构建深度学习算法。</span><span class="ts">01:17</span></p>
+<figure class="shot"><img src="img/P011/kf003.jpg" alt="画面 01:22" loading="lazy"><figcaption>画面 01:22</figcaption></figure>
+<p><span class="tx">最后如果你属于少数的精通微积分的人你可以跳过这个视频。</span><span class="ts">01:26</span></p>
+<p><span class="tx">而对于其他同学让我们开始学习微积分和导数。</span><span class="ts">01:31</span></p>
+<figure class="shot"><img src="img/P011/kf004.jpg" alt="画面 01:35" loading="lazy"><figcaption>画面 01:35</figcaption></figure>
+<p><span class="tx">我在这里画了一个函数 f（a）=3a 它是一条直线。</span><span class="ts">01:36</span></p>
+<figure class="shot"><img src="img/P011/kf005.jpg" alt="画面 01:38" loading="lazy"><figcaption>画面 01:38</figcaption></figure>
+<p><span class="tx">为了理解导数让我们看看这个函数其中的几个要点。</span><span class="ts">01:42</span></p>
+<figure class="shot"><img src="img/P011/kf006.jpg" alt="画面 01:44" loading="lazy"><figcaption>画面 01:44</figcaption></figure>
+<p><span class="tx">假定 a=2。</span><span class="ts">01:46</span></p>
+<figure class="shot"><img src="img/P011/kf007.jpg" alt="画面 01:48" loading="lazy"><figcaption>画面 01:48</figcaption></figure>
+<p><span class="tx">那么 f（a）等于 a 的3倍等于6也就是说如果 a 等于2。</span><span class="ts">01:49</span></p>
+<p><span class="tx">那么函数 f（a）等于6。</span><span class="ts">01:50</span></p>
+<figure class="shot"><img src="img/P011/kf008.jpg" alt="画面 01:52" loading="lazy"><figcaption>画面 01:52</figcaption></figure>
+<p><span class="tx">也就是说如果 a 等于2。</span><span class="ts">01:53</span></p>
+<p><span class="tx">那么函数 f（a）等于6。</span><span class="ts">01:56</span></p>
+<p><span class="tx">假定我们稍微改变 a 的值。</span><span class="ts">01:59</span></p>
+<p><span class="tx">增加一点点到2.001。</span><span class="ts">02:04</span></p>
+<p><span class="tx">这是向右移动了非常短的距离。</span><span class="ts">02:07</span></p>
+<p><span class="tx">这时是2.001别在意图表的比例坐标值是2.001。</span><span class="ts">02:11</span></p>
+<figure class="shot"><img src="img/P011/kf009.jpg" alt="画面 02:13" loading="lazy"><figcaption>画面 02:13</figcaption></figure>
+<p><span class="tx">0.001的差别实在太小了在图上很难展示。</span><span class="ts">02:14</span></p>
+<figure class="shot"><img src="img/P011/kf010.jpg" alt="画面 02:18" loading="lazy"><figcaption>画面 02:18</figcaption></figure>
+<p><span class="tx">我们把它右移一点。</span><span class="ts">02:21</span></p>
+<figure class="shot"><img src="img/P011/kf011.jpg" alt="画面 02:23" loading="lazy"><figcaption>画面 02:23</figcaption></figure>
+<p><span class="tx">现在 f（a）等于 a 的3倍是6.003，画在这里。</span><span class="ts">02:26</span></p>
+<figure class="shot"><img src="img/P011/kf012.jpg" alt="画面 02:28" loading="lazy"><figcaption>画面 02:28</figcaption></figure>
+<p><span class="tx">同样别在意图表的比例这是6.003。</span><span class="ts">02:30</span></p>
+<figure class="shot"><img src="img/P011/kf013.jpg" alt="画面 02:32" loading="lazy"><figcaption>画面 02:32</figcaption></figure>
+<p><span class="tx">看这个小三角形绿色高亮部分。</span><span class="ts">02:34</span></p>
+<figure class="shot"><img src="img/P011/kf014.jpg" alt="画面 02:36" loading="lazy"><figcaption>画面 02:36</figcaption></figure>
+<p><span class="tx">我们发现如果横坐标向右移动了0.001。</span><span class="ts">02:38</span></p>
+<figure class="shot"><img src="img/P011/kf015.jpg" alt="画面 02:40" loading="lazy"><figcaption>画面 02:40</figcaption></figure>
+<p><span class="tx">那么纵坐标 f（a）会向上移动0.003。</span><span class="ts">02:43</span></p>
+<figure class="shot"><img src="img/P011/kf016.jpg" alt="画面 02:45" loading="lazy"><figcaption>画面 02:45</figcaption></figure>
+<p><span class="tx">所以纵坐标上 f（a）的变化量是。</span><span class="ts">02:48</span></p>
+<p><span class="tx">横坐标右移变化量的三倍。</span><span class="ts">02:49</span></p>
+<figure class="shot"><img src="img/P011/kf017.jpg" alt="画面 02:51" loading="lazy"><figcaption>画面 02:51</figcaption></figure>
+<p><span class="tx">我们的结论是函数 f（a）的斜率。</span><span class="ts">02:55</span></p>
+<p><span class="tx">或者说导数在 a 的值为2时或者说当 a=2时斜率为3。</span><span class="ts">02:57</span></p>
+<figure class="shot"><img src="img/P011/kf018.jpg" alt="画面 02:59" loading="lazy"><figcaption>画面 02:59</figcaption></figure>
+<p><span class="tx">导数也就是斜率。</span><span class="ts">03:07</span></p>
+<figure class="shot"><img src="img/P011/kf019.jpg" alt="画面 03:09" loading="lazy"><figcaption>画面 03:09</figcaption></figure>
+<p><span class="tx">导数听起来很高大上。</span><span class="ts">03:10</span></p>
+<p><span class="tx">而一说斜率就很接地气斜率就是导数。</span><span class="ts">03:13</span></p>
+<figure class="shot"><img src="img/P011/kf020.jpg" alt="画面 03:15" loading="lazy"><figcaption>画面 03:15</figcaption></figure>
+<p><span class="tx">所以提到导数的时候把它当做函数的斜率就好了。</span><span class="ts">03:17</span></p>
+<figure class="shot"><img src="img/P011/kf021.jpg" alt="画面 03:19" loading="lazy"><figcaption>画面 03:19</figcaption></figure>
+<p><span class="tx">更正式地我们把斜率定义为这个绿色小三角形的高除以宽。</span><span class="ts">03:21</span></p>
+<figure class="shot"><img src="img/P011/kf022.jpg" alt="画面 03:23" loading="lazy"><figcaption>画面 03:23</figcaption></figure>
+<figure class="shot"><img src="img/P011/kf023.jpg" alt="画面 03:27" loading="lazy"><figcaption>画面 03:27</figcaption></figure>
+<figure class="shot"><img src="img/P011/kf024.jpg" alt="画面 03:32" loading="lazy"><figcaption>画面 03:32</figcaption></figure>
+<p><span class="tx">斜率为3或者说导数等于3。</span><span class="ts">03:34</span></p>
+<figure class="shot"><img src="img/P011/kf025.jpg" alt="画面 03:36" loading="lazy"><figcaption>画面 03:36</figcaption></figure>
+<p><span class="tx">这表示当你将 a 右移一点点比如0.001时。</span><span class="ts">03:38</span></p>
+<figure class="shot"><img src="img/P011/kf026.jpg" alt="画面 03:40" loading="lazy"><figcaption>画面 03:40</figcaption></figure>
+<p><span class="tx">f（a）的值将增加这个水平位移数值的三倍。</span><span class="ts">03:44</span></p>
+<figure class="shot"><img src="img/P011/kf027.jpg" alt="画面 03:46" loading="lazy"><figcaption>画面 03:46</figcaption></figure>
+<p><span class="tx">这就是这条线的斜率。</span><span class="ts">03:53</span></p>
+<p><span class="tx">现在让我们从另一个角度看这个函数。</span><span class="ts">03:55</span></p>
+<figure class="shot"><img src="img/P011/kf028.jpg" alt="画面 03:57" loading="lazy"><figcaption>画面 03:57</figcaption></figure>
+<p><span class="tx">假设 a 等于5。</span><span class="ts">03:58</span></p>
+<figure class="shot"><img src="img/P011/kf029.jpg" alt="画面 04:00" loading="lazy"><figcaption>画面 04:00</figcaption></figure>
+<p><span class="tx">我再一次将 a 右移一点点。</span><span class="ts">04:04</span></p>
+<p><span class="tx">当我再一次把 a 右移（增大）0.001时。</span><span class="ts">04:15</span></p>
+<figure class="shot"><img src="img/P011/kf030.jpg" alt="画面 04:17" loading="lazy"><figcaption>画面 04:17</figcaption></figure>
+<p><span class="tx">f（a）讲增加到这个值的3倍。</span><span class="ts">04:22</span></p>
+<p><span class="tx">所以在 a 等于5时斜率依然是3。</span><span class="ts">04:24</span></p>
+<p><span class="tx">我们可以将函数 f 等于3的斜率公式写成 df（a）)/da。</span><span class="ts">04:29</span></p>
+<figure class="shot"><img src="img/P011/kf031.jpg" alt="画面 04:32" loading="lazy"><figcaption>画面 04:32</figcaption></figure>
+<figure class="shot"><img src="img/P011/kf032.jpg" alt="画面 04:36" loading="lazy"><figcaption>画面 04:36</figcaption></figure>
+<p><span class="tx">它表示 f（a）的斜率。</span><span class="ts">04:39</span></p>
+<figure class="shot"><img src="img/P011/kf033.jpg" alt="画面 04:41" loading="lazy"><figcaption>画面 04:41</figcaption></figure>
+<p><span class="tx">当你将变量 a 改变一点点时这个斜率的式子等于3。</span><span class="ts">04:42</span></p>
+<figure class="shot"><img src="img/P011/kf034.jpg" alt="画面 04:44" loading="lazy"><figcaption>画面 04:44</figcaption></figure>
+<p><span class="tx">导数公式还有另一种写法。</span><span class="ts">04:48</span></p>
+<figure class="shot"><img src="img/P011/kf035.jpg" alt="画面 04:50" loading="lazy"><figcaption>画面 04:50</figcaption></figure>
+<p><span class="tx">你可以写成黑板上这样 d/da*f(a。</span><span class="ts">04:53</span></p>
+<figure class="shot"><img src="img/P011/kf036.jpg" alt="画面 04:55" loading="lazy"><figcaption>画面 04:55</figcaption></figure>
+<p><span class="tx">所以无论你将 f（a）写在上面或者右边，都是可以的。</span><span class="ts">04:58</span></p>
+<figure class="shot"><img src="img/P011/kf037.jpg" alt="画面 05:00" loading="lazy"><figcaption>画面 05:00</figcaption></figure>
+<p><span class="tx">但是所有这些等式都意味着如果我将坐标向右移动一点点。</span><span class="ts">05:06</span></p>
+<figure class="shot"><img src="img/P011/kf038.jpg" alt="画面 05:08" loading="lazy"><figcaption>画面 05:08</figcaption></figure>
+<p><span class="tx">函数值都会增加这个值的三倍。</span><span class="ts">05:09</span></p>
+<figure class="shot"><img src="img/P011/kf039.jpg" alt="画面 05:11" loading="lazy"><figcaption>画面 05:11</figcaption></figure>
+<p><span class="tx">部分导数的内容在这个视频中我讲解了一。</span><span class="ts">05:15</span></p>
+<figure class="shot"><img src="img/P011/kf040.jpg" alt="画面 05:17" loading="lazy"><figcaption>画面 05:17</figcaption></figure>
+<p><span class="tx">谈论的情况是我们将变量 a 偏移0.001。</span><span class="ts">05:19</span></p>
+<figure class="shot"><img src="img/P011/kf041.jpg" alt="画面 05:21" loading="lazy"><figcaption>画面 05:21</figcaption></figure>
+<p><span class="tx">如果你想知道正式的数学定义。</span><span class="ts">05:26</span></p>
+<figure class="shot"><img src="img/P011/kf042.jpg" alt="画面 05:28" loading="lazy"><figcaption>画面 05:28</figcaption></figure>
+<p><span class="tx">导数意味着无论将 a 向右增加多少哪怕是再小的量。</span><span class="ts">05:29</span></p>
+<figure class="shot"><img src="img/P011/kf043.jpg" alt="画面 05:31" loading="lazy"><figcaption>画面 05:31</figcaption></figure>
+<figure class="shot"><img src="img/P011/kf044.jpg" alt="画面 05:37" loading="lazy"><figcaption>画面 05:37</figcaption></figure>
+<p><span class="tx">甚至比这个还要小_3飞。</span><span class="ts">05:43</span></p>
+<p><span class="tx">通常导数的定义是如果你将 a 向右移动。</span><span class="ts">05:45</span></p>
+<figure class="shot"><img src="img/P011/kf045.jpg" alt="画面 05:47" loading="lazy"><figcaption>画面 05:47</figcaption></figure>
+<p><span class="tx">一个无限小但是可度量的值。</span><span class="ts">05:51</span></p>
+<figure class="shot"><img src="img/P011/kf046.jpg" alt="画面 05:53" loading="lazy"><figcaption>画面 05:53</figcaption></figure>
+<p><span class="tx">那么 f（a）将向上增加3倍于这个值的量。</span><span class="ts">05:54</span></p>
+<figure class="shot"><img src="img/P011/kf047.jpg" alt="画面 05:56" loading="lazy"><figcaption>画面 05:56</figcaption></figure>
+<p><span class="tx">也就是增加了一个非常非常小的值。</span><span class="ts">05:59</span></p>
+<figure class="shot"><img src="img/P011/kf048.jpg" alt="画面 06:01" loading="lazy"><figcaption>画面 06:01</figcaption></figure>
+<p><span class="tx">所以这就是导数的正式定义。</span><span class="ts">06:02</span></p>
+<figure class="shot"><img src="img/P011/kf049.jpg" alt="画面 06:04" loading="lazy"><figcaption>画面 06:04</figcaption></figure>
+<p><span class="tx">但是为了讲解方便3。</span><span class="ts">06:05</span></p>
+<figure class="shot"><img src="img/P011/kf050.jpg" alt="画面 06:07" loading="lazy"><figcaption>画面 06:07</figcaption></figure>
+<p><span class="tx">我们探讨 a 向右移动0.001这个值。</span><span class="ts">06:08</span></p>
+<figure class="shot"><img src="img/P011/kf051.jpg" alt="画面 06:10" loading="lazy"><figcaption>画面 06:10</figcaption></figure>
+<p><span class="tx">即使0.001并不是无穷小的可度量的量。</span><span class="ts">06:13</span></p>
+<figure class="shot"><img src="img/P011/kf052.jpg" alt="画面 06:15" loading="lazy"><figcaption>画面 06:15</figcaption></figure>
+<p><span class="tx">个特性是它处处为3这个函数的导数的。</span><span class="ts">06:19</span></p>
+<figure class="shot"><img src="img/P011/kf053.jpg" alt="画面 06:21" loading="lazy"><figcaption>画面 06:21</figcaption></figure>
+<p><span class="tx">这个函数的导数的一个特性是它处处为3飞。</span><span class="ts">06:25</span></p>
+<p><span class="tx">不管 a 等于2或 a 等于5。</span><span class="ts">06:26</span></p>
+<figure class="shot"><img src="img/P011/kf054.jpg" alt="画面 06:28" loading="lazy"><figcaption>画面 06:28</figcaption></figure>
+<p><span class="tx">这个函数的斜率始终是3。</span><span class="ts">06:29</span></p>
+<p><span class="tx">也就是说不管 a 的值是多少如果 a 增加0.001。</span><span class="ts">06:32</span></p>
+<figure class="shot"><img src="img/P011/kf055.jpg" alt="画面 06:34" loading="lazy"><figcaption>画面 06:34</figcaption></figure>
+<p><span class="tx">f（a）的值就增加0.001的3倍。</span><span class="ts">06:35</span></p>
+<figure class="shot"><img src="img/P011/kf056.jpg" alt="画面 06:37" loading="lazy"><figcaption>画面 06:37</figcaption></figure>
+<p><span class="tx">这个函数的斜率处处相等。</span><span class="ts">06:41</span></p>
+<p><span class="tx">一种证明的方式是无论你将小三角形画在哪里。</span><span class="ts">06:43</span></p>
+<figure class="shot"><img src="img/P011/kf057.jpg" alt="画面 06:45" loading="lazy"><figcaption>画面 06:45</figcaption></figure>
+<p><span class="tx">它的高除以宽的比值总是3比1。</span><span class="ts">06:48</span></p>
+<figure class="shot"><img src="img/P011/kf058.jpg" alt="画面 06:50" loading="lazy"><figcaption>画面 06:50</figcaption></figure>
+<p><span class="tx">我希望这能让你直观地感受到一条直线的斜率和导数是什么。</span><span class="ts">06:53</span></p>
+<p><span class="tx">本例中这条直线的斜率为3。</span><span class="ts">06:59</span></p>
+<p><span class="tx">下一个视频中我们会遇到更复杂的例子。</span><span class="ts">07:03</span></p>
+<p><span class="tx">函数不同点上的斜率有可能不同。</span><span class="ts">07:07</span></p>
+</main>
+<nav class="pager"><a href="P010.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P012.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 92 个带时间戳的段落、58 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P010.html" title="上一讲">↑</a><a href="P012.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 12 讲 2.6 更多导数的例子 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程一 神经网络和深度学习</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 12 讲 2.6 更多导数的例子</h1>
+<p class="lead"><span>课程一 神经网络和深度学习</span><span>第二周</span><span>10:28</span><span>分 P 12</span><span>130 段</span><span>88 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P011.html">← 上一讲</a><span class="mid">第 12 / 184 讲</span><a class="next" href="P013.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">在这个视频中我将向你们展示一个稍更复杂的例子。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P012/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">函数的斜率在这个函数的不同地方取值不同。</span><span class="ts">00:04</span></p>
+<p><span class="tx">让我们从一个例子开始。</span><span class="ts">00:07</span></p>
+<p><span class="tx">对于一个函数 f（a）=a^2。</span><span class="ts">00:09</span></p>
+<figure class="shot"><img src="img/P012/kf002.jpg" alt="画面 00:11" loading="lazy"><figcaption>画面 00:11</figcaption></figure>
+<p><span class="tx">让我们看看 a=2这个点。</span><span class="ts">00:12</span></p>
+<p><span class="tx">让我们把 a 稍稍向右移动一点这时 a=2.001。</span><span class="ts">00:20</span></p>
+<figure class="shot"><img src="img/P012/kf003.jpg" alt="画面 00:22" loading="lazy"><figcaption>画面 00:22</figcaption></figure>
+<figure class="shot"><img src="img/P012/kf004.jpg" alt="画面 00:27" loading="lazy"><figcaption>画面 00:27</figcaption></figure>
+<p><span class="tx">确切的值。</span><span class="ts">00:32</span></p>
+<p><span class="tx">如果你使用计算器的话，将会是4.004001。</span><span class="ts">00:34</span></p>
+<figure class="shot"><img src="img/P012/kf005.jpg" alt="画面 00:36" loading="lazy"><figcaption>画面 00:36</figcaption></figure>
+<p><span class="tx">我的意思是4.004已经足够接近了。</span><span class="ts">00:40</span></p>
+<figure class="shot"><img src="img/P012/kf006.jpg" alt="画面 00:42" loading="lazy"><figcaption>画面 00:42</figcaption></figure>
+<p><span class="tx">那么这意味着当 a=2。</span><span class="ts">00:43</span></p>
+<p><span class="tx">让我们在图上画出来。</span><span class="ts">00:45</span></p>
+<p><span class="tx">那么我的意思是，如果 a=2。</span><span class="ts">00:47</span></p>
+<p><span class="tx">那么 f（a）=4，在这里 x 轴和 y 轴不是按比例画的。</span><span class="ts">00:50</span></p>
+<figure class="shot"><img src="img/P012/kf007.jpg" alt="画面 00:52" loading="lazy"><figcaption>画面 00:52</figcaption></figure>
+<p><span class="tx">严格来说，垂直方向的高度应该比。</span><span class="ts">00:57</span></p>
+<figure class="shot"><img src="img/P012/kf008.jpg" alt="画面 00:59" loading="lazy"><figcaption>画面 00:59</figcaption></figure>
+<p><span class="tx">水平方向高许多，所以 x 轴和 y 轴不是按比例画的。</span><span class="ts">01:00</span></p>
+<figure class="shot"><img src="img/P012/kf009.jpg" alt="画面 01:02" loading="lazy"><figcaption>画面 01:02</figcaption></figure>
+<p><span class="tx">但是如果我现在将 a 移动到2.001，那么 f（a）大约为4.004。</span><span class="ts">01:04</span></p>
+<figure class="shot"><img src="img/P012/kf010.jpg" alt="画面 01:06" loading="lazy"><figcaption>画面 01:06</figcaption></figure>
+<p><span class="tx">那么如果我们画出这个小三角形。</span><span class="ts">01:11</span></p>
+<figure class="shot"><img src="img/P012/kf011.jpg" alt="画面 01:13" loading="lazy"><figcaption>画面 01:13</figcaption></figure>
+<p><span class="tx">这意味着，如果我将 a 向右移动0.001。</span><span class="ts">01:14</span></p>
+<figure class="shot"><img src="img/P012/kf012.jpg" alt="画面 01:16" loading="lazy"><figcaption>画面 01:16</figcaption></figure>
+<p><span class="tx">f（a）将增加 a 移动量的4倍之多即0.004。</span><span class="ts">01:19</span></p>
+<figure class="shot"><img src="img/P012/kf013.jpg" alt="画面 01:21" loading="lazy"><figcaption>画面 01:21</figcaption></figure>
+<p><span class="tx">那么用微积分学的语言来说。</span><span class="ts">01:24</span></p>
+<figure class="shot"><img src="img/P012/kf014.jpg" alt="画面 01:28" loading="lazy"><figcaption>画面 01:28</figcaption></figure>
+<p><span class="tx">等于4，如果用微积分学的符号来表示。</span><span class="ts">01:31</span></p>
+<figure class="shot"><img src="img/P012/kf015.jpg" alt="画面 01:33" loading="lazy"><figcaption>画面 01:33</figcaption></figure>
+<figure class="shot"><img src="img/P012/kf016.jpg" alt="画面 01:39" loading="lazy"><figcaption>画面 01:39</figcaption></figure>
+<p><span class="tx">对于这个函数 f（a）=a^2而言。</span><span class="ts">01:43</span></p>
+<p><span class="tx">它的斜率在不同 a 点的取值不同。</span><span class="ts">01:46</span></p>
+<p><span class="tx">这与我们在前面章节见到的例子不同。</span><span class="ts">01:50</span></p>
+<figure class="shot"><img src="img/P012/kf017.jpg" alt="画面 01:52" loading="lazy"><figcaption>画面 01:52</figcaption></figure>
+<p><span class="tx">那么让我们看一个不同的点。</span><span class="ts">01:53</span></p>
+<figure class="shot"><img src="img/P012/kf018.jpg" alt="画面 01:55" loading="lazy"><figcaption>画面 01:55</figcaption></figure>
+<p><span class="tx">如果 a=5。</span><span class="ts">01:56</span></p>
+<p><span class="tx">那么 a^2=25即为 f（a）的值。</span><span class="ts">01:59</span></p>
+<p><span class="tx">如果我再一次将 a 向右平移。</span><span class="ts">02:05</span></p>
+<p><span class="tx">一个很小的量。</span><span class="ts">02:08</span></p>
+<figure class="shot"><img src="img/P012/kf019.jpg" alt="画面 02:12" loading="lazy"><figcaption>画面 02:12</figcaption></figure>
+<p><span class="tx">那么我们可以看到，当 a 增大0.001时。</span><span class="ts">02:19</span></p>
+<figure class="shot"><img src="img/P012/kf020.jpg" alt="画面 02:21" loading="lazy"><figcaption>画面 02:21</figcaption></figure>
+<p><span class="tx">f（a）增大了 a 增大量的10倍。</span><span class="ts">02:24</span></p>
+<figure class="shot"><img src="img/P012/kf021.jpg" alt="画面 02:28" loading="lazy"><figcaption>画面 02:28</figcaption></figure>
+<p><span class="tx">因为当我将 a 移动一个很小的量时。</span><span class="ts">02:31</span></p>
+<figure class="shot"><img src="img/P012/kf022.jpg" alt="画面 02:33" loading="lazy"><figcaption>画面 02:33</figcaption></figure>
+<p><span class="tx">f（a）增大了 a 增大量的10倍。</span><span class="ts">02:34</span></p>
+<p><span class="tx">观察为什么导数在不同点的取值不同的一个方法是。</span><span class="ts">02:37</span></p>
+<figure class="shot"><img src="img/P012/kf023.jpg" alt="画面 02:39" loading="lazy"><figcaption>画面 02:39</figcaption></figure>
+<p><span class="tx">在不同点画这样的小三角形。</span><span class="ts">02:42</span></p>
+<figure class="shot"><img src="img/P012/kf024.jpg" alt="画面 02:44" loading="lazy"><figcaption>画面 02:44</figcaption></figure>
+<p><span class="tx">你会看到在图上不同的点，三角形的高。</span><span class="ts">02:46</span></p>
+<figure class="shot"><img src="img/P012/kf025.jpg" alt="画面 02:48" loading="lazy"><figcaption>画面 02:48</figcaption></figure>
+<p><span class="tx">关于宽的比值是不同的。</span><span class="ts">02:50</span></p>
+<figure class="shot"><img src="img/P012/kf026.jpg" alt="画面 02:52" loading="lazy"><figcaption>画面 02:52</figcaption></figure>
+<p><span class="tx">在这里当 a=2时斜率=4，当 a=5时斜率=10。</span><span class="ts">02:54</span></p>
+<figure class="shot"><img src="img/P012/kf027.jpg" alt="画面 02:56" loading="lazy"><figcaption>画面 02:56</figcaption></figure>
+<p><span class="tx">现在如果你拿出微积分教材。</span><span class="ts">03:00</span></p>
+<figure class="shot"><img src="img/P012/kf028.jpg" alt="画面 03:02" loading="lazy"><figcaption>画面 03:02</figcaption></figure>
+<p><span class="tx">你会在微积分教材中，找到这样一个公式。</span><span class="ts">03:10</span></p>
+<figure class="shot"><img src="img/P012/kf029.jpg" alt="画面 03:12" loading="lazy"><figcaption>画面 03:12</figcaption></figure>
+<p><span class="tx">函数 a^2的斜率是2a。</span><span class="ts">03:14</span></p>
+<figure class="shot"><img src="img/P012/kf030.jpg" alt="画面 03:16" loading="lazy"><figcaption>画面 03:16</figcaption></figure>
+<p><span class="tx">我不会在这里证明这个结论，但是要找到它的方法就是。</span><span class="ts">03:17</span></p>
+<figure class="shot"><img src="img/P012/kf031.jpg" alt="画面 03:19" loading="lazy"><figcaption>画面 03:19</figcaption></figure>
+<p><span class="tx">打开一本微积分教材。</span><span class="ts">03:20</span></p>
+<figure class="shot"><img src="img/P012/kf032.jpg" alt="画面 03:22" loading="lazy"><figcaption>画面 03:22</figcaption></figure>
+<p><span class="tx">找到公式表，它会告诉你 a^2的导数是2a。</span><span class="ts">03:23</span></p>
+<figure class="shot"><img src="img/P012/kf033.jpg" alt="画面 03:25" loading="lazy"><figcaption>画面 03:25</figcaption></figure>
+<p><span class="tx">致的这确实与我们之前得到的结论是。</span><span class="ts">03:29</span></p>
+<figure class="shot"><img src="img/P012/kf034.jpg" alt="画面 03:31" loading="lazy"><figcaption>画面 03:31</figcaption></figure>
+<p><span class="tx">即当 a=2时，关于 a 的函数的斜率是2*2=4。</span><span class="ts">03:32</span></p>
+<figure class="shot"><img src="img/P012/kf035.jpg" alt="画面 03:34" loading="lazy"><figcaption>画面 03:34</figcaption></figure>
+<figure class="shot"><img src="img/P012/kf036.jpg" alt="画面 03:42" loading="lazy"><figcaption>画面 03:42</figcaption></figure>
+<p><span class="tx">所以如果你打开一本微积分教材，并且找到这个公式。</span><span class="ts">03:47</span></p>
+<figure class="shot"><img src="img/P012/kf037.jpg" alt="画面 03:49" loading="lazy"><figcaption>画面 03:49</figcaption></figure>
+<p><span class="tx">a^2的导数是2a。</span><span class="ts">03:51</span></p>
+<figure class="shot"><img src="img/P012/kf038.jpg" alt="画面 03:53" loading="lazy"><figcaption>画面 03:53</figcaption></figure>
+<p><span class="tx">这意味着对于 a 的任意值。</span><span class="ts">03:55</span></p>
+<p><span class="tx">如果 a 增大0.001这样一个微小值。</span><span class="ts">03:58</span></p>
+<figure class="shot"><img src="img/P012/kf039.jpg" alt="画面 04:00" loading="lazy"><figcaption>画面 04:00</figcaption></figure>
+<p><span class="tx">你会发现 f（a）将增大2a。</span><span class="ts">04:05</span></p>
+<figure class="shot"><img src="img/P012/kf040.jpg" alt="画面 04:07" loading="lazy"><figcaption>画面 04:07</figcaption></figure>
+<figure class="shot"><img src="img/P012/kf041.jpg" alt="画面 04:12" loading="lazy"><figcaption>画面 04:12</figcaption></figure>
+<p><span class="tx">乘上 a 的增大量。</span><span class="ts">04:13</span></p>
+<figure class="shot"><img src="img/P012/kf042.jpg" alt="画面 04:15" loading="lazy"><figcaption>画面 04:15</figcaption></figure>
+<p><span class="tx">还有一个小细节。</span><span class="ts">04:17</span></p>
+<p><span class="tx">在这里我用到的是约等于，这个值并不正好等于4.004。</span><span class="ts">04:19</span></p>
+<figure class="shot"><img src="img/P012/kf043.jpg" alt="画面 04:21" loading="lazy"><figcaption>画面 04:21</figcaption></figure>
+<p><span class="tx">这里还有一个多出的0.001。</span><span class="ts">04:24</span></p>
+<figure class="shot"><img src="img/P012/kf044.jpg" alt="画面 04:26" loading="lazy"><figcaption>画面 04:26</figcaption></figure>
+<p><span class="tx">是因为我们将 a 向右移动了0.001。</span><span class="ts">04:30</span></p>
+<figure class="shot"><img src="img/P012/kf045.jpg" alt="画面 04:32" loading="lazy"><figcaption>画面 04:32</figcaption></figure>
+<p><span class="tx">如果我们将 a 向右移动。</span><span class="ts">04:35</span></p>
+<figure class="shot"><img src="img/P012/kf046.jpg" alt="画面 04:37" loading="lazy"><figcaption>画面 04:37</figcaption></figure>
+<p><span class="tx">一个无限小的值，那么这个多余的项将消失。</span><span class="ts">04:38</span></p>
+<figure class="shot"><img src="img/P012/kf047.jpg" alt="画面 04:40" loading="lazy"><figcaption>画面 04:40</figcaption></figure>
+<p><span class="tx">那会发现 f（a）增大的值。</span><span class="ts">04:44</span></p>
+<figure class="shot"><img src="img/P012/kf048.jpg" alt="画面 04:46" loading="lazy"><figcaption>画面 04:46</figcaption></figure>
+<p><span class="tx">正好等于 f(a）的导数乘上 a 向右移动的值。</span><span class="ts">04:49</span></p>
+<figure class="shot"><img src="img/P012/kf049.jpg" alt="画面 04:51" loading="lazy"><figcaption>画面 04:51</figcaption></figure>
+<p><span class="tx">f（a）并不正好等于4.004的原因是。</span><span class="ts">04:54</span></p>
+<figure class="shot"><img src="img/P012/kf050.jpg" alt="画面 04:56" loading="lazy"><figcaption>画面 04:56</figcaption></figure>
+<p><span class="tx">导数在定义时是将 a 移动一个无限小的值，而0.001并不是无限小。</span><span class="ts">05:00</span></p>
+<figure class="shot"><img src="img/P012/kf051.jpg" alt="画面 05:02" loading="lazy"><figcaption>画面 05:02</figcaption></figure>
+<p><span class="tx">虽然它很小。</span><span class="ts">05:06</span></p>
+<figure class="shot"><img src="img/P012/kf052.jpg" alt="画面 05:08" loading="lazy"><figcaption>画面 05:08</figcaption></figure>
+<p><span class="tx">这就是为什么 f（a）增大的值。</span><span class="ts">05:10</span></p>
+<figure class="shot"><img src="img/P012/kf053.jpg" alt="画面 05:12" loading="lazy"><figcaption>画面 05:12</figcaption></figure>
+<p><span class="tx">与公式计算的值并不完全相等，而只能通过导数来近似计算。</span><span class="ts">05:14</span></p>
+<figure class="shot"><img src="img/P012/kf054.jpg" alt="画面 05:16" loading="lazy"><figcaption>画面 05:16</figcaption></figure>
+<p><span class="tx">在这个视频的最后。</span><span class="ts">05:18</span></p>
+<p><span class="tx">些简短的例子让我们再来看。</span><span class="ts">05:19</span></p>
+<figure class="shot"><img src="img/P012/kf055.jpg" alt="画面 05:20" loading="lazy"><figcaption>画面 05:20</figcaption></figure>
+<p><span class="tx">之前你们看到的例子是，如果 f（a）=a^2。</span><span class="ts">05:22</span></p>
+<figure class="shot"><img src="img/P012/kf056.jpg" alt="画面 05:24" loading="lazy"><figcaption>画面 05:24</figcaption></figure>
+<p><span class="tx">那么微积分教材里的公示表会告诉你，它的导数是2a。</span><span class="ts">05:28</span></p>
+<figure class="shot"><img src="img/P012/kf057.jpg" alt="画面 05:30" loading="lazy"><figcaption>画面 05:30</figcaption></figure>
+<p><span class="tx">在我们的例子中，当 a=2时。</span><span class="ts">05:35</span></p>
+<figure class="shot"><img src="img/P012/kf058.jpg" alt="画面 05:37" loading="lazy"><figcaption>画面 05:37</figcaption></figure>
+<p><span class="tx">将它增大一点，那么 f（a）约等于4.004。</span><span class="ts">05:42</span></p>
+<figure class="shot"><img src="img/P012/kf059.jpg" alt="画面 05:44" loading="lazy"><figcaption>画面 05:44</figcaption></figure>
+<p><span class="tx">即 f（a）增大了 a 增大量的4倍，确实当 a=2时。</span><span class="ts">05:46</span></p>
+<figure class="shot"><img src="img/P012/kf060.jpg" alt="画面 05:48" loading="lazy"><figcaption>画面 05:48</figcaption></figure>
+<p><span class="tx">导数等于4。</span><span class="ts">05:52</span></p>
+<p><span class="tx">让我们看些其它的例子。</span><span class="ts">05:54</span></p>
+<figure class="shot"><img src="img/P012/kf061.jpg" alt="画面 05:54" loading="lazy"><figcaption>画面 05:54</figcaption></figure>
+<p><span class="tx">如果你拿出微积分教材，并且找到公示表。</span><span class="ts">05:59</span></p>
+<figure class="shot"><img src="img/P012/kf062.jpg" alt="画面 06:01" loading="lazy"><figcaption>画面 06:01</figcaption></figure>
+<p><span class="tx">你会看到这个函数的斜率。</span><span class="ts">06:04</span></p>
+<figure class="shot"><img src="img/P012/kf063.jpg" alt="画面 06:06" loading="lazy"><figcaption>画面 06:06</figcaption></figure>
+<p><span class="tx">即函数的导数等于3a^2。</span><span class="ts">06:07</span></p>
+<p><span class="tx">你可以在微积分教材中得到这个公式。</span><span class="ts">06:10</span></p>
+<figure class="shot"><img src="img/P012/kf064.jpg" alt="画面 06:12" loading="lazy"><figcaption>画面 06:12</figcaption></figure>
+<p><span class="tx">这意味着什么？</span><span class="ts">06:15</span></p>
+<p><span class="tx">它的解释将在下面提到。</span><span class="ts">06:17</span></p>
+<figure class="shot"><img src="img/P012/kf065.jpg" alt="画面 06:17" loading="lazy"><figcaption>画面 06:17</figcaption></figure>
+<p><span class="tx">让我们再一次以 a=2为例。</span><span class="ts">06:20</span></p>
+<p><span class="tx">我们稍稍移动 a。</span><span class="ts">06:28</span></p>
+<p><span class="tx">你发现 f（a）与等于8.012，你可以检查一下这个结果。</span><span class="ts">06:31</span></p>
+<figure class="shot"><img src="img/P012/kf066.jpg" alt="画面 06:33" loading="lazy"><figcaption>画面 06:33</figcaption></figure>
+<figure class="shot"><img src="img/P012/kf067.jpg" alt="画面 06:40" loading="lazy"><figcaption>画面 06:40</figcaption></figure>
+<p><span class="tx">你会发现结果非常接近8.012。</span><span class="ts">06:41</span></p>
+<figure class="shot"><img src="img/P012/kf068.jpg" alt="画面 06:44" loading="lazy"><figcaption>画面 06:44</figcaption></figure>
+<p><span class="tx">等于12。</span><span class="ts">06:50</span></p>
+<p><span class="tx">即导数公式预测了如果你将 a 向右移动了一点点。</span><span class="ts">06:51</span></p>
+<figure class="shot"><img src="img/P012/kf069.jpg" alt="画面 06:53" loading="lazy"><figcaption>画面 06:53</figcaption></figure>
+<p><span class="tx">f（a）会增大 a 增大量的12倍。</span><span class="ts">06:56</span></p>
+<figure class="shot"><img src="img/P012/kf070.jpg" alt="画面 06:58" loading="lazy"><figcaption>画面 06:58</figcaption></figure>
+<p><span class="tx">确实当 a 增大0.001时。</span><span class="ts">06:59</span></p>
+<p><span class="tx">f（a）增大了 a 增大量的12倍即0.012。</span><span class="ts">07:02</span></p>
+<p><span class="tx">最后一个例子。</span><span class="ts">07:07</span></p>
+<p><span class="tx">让我们假设 f（a）是一个 log 函数。</span><span class="ts">07:09</span></p>
+<p><span class="tx">我用的是以 e 为基底的 log 函数。</span><span class="ts">07:15</span></p>
+<p><span class="tx">有些人将这表示为 In（a。</span><span class="ts">07:18</span></p>
+<p><span class="tx">如果你打开微积分教材。</span><span class="ts">07:21</span></p>
+<p><span class="tx">你会发现求 log（a）的导数时。</span><span class="ts">07:23</span></p>
+<p><span class="tx">这个函数看起来是这样。</span><span class="ts">07:27</span></p>
+<p><span class="tx">斜率等于1/a。</span><span class="ts">07:30</span></p>
+<p><span class="tx">让我们来做一个解释，当 a 等于任意值。</span><span class="ts">07:35</span></p>
+<figure class="shot"><img src="img/P012/kf071.jpg" alt="画面 07:37" loading="lazy"><figcaption>画面 07:37</figcaption></figure>
+<p><span class="tx">我们还是以 a=2为例，如果你将 a 向右移动0.001。</span><span class="ts">07:41</span></p>
+<figure class="shot"><img src="img/P012/kf072.jpg" alt="画面 07:43" loading="lazy"><figcaption>画面 07:43</figcaption></figure>
+<p><span class="tx">你会发现 f（a）增大了。</span><span class="ts">07:47</span></p>
+<figure class="shot"><img src="img/P012/kf073.jpg" alt="画面 07:49" loading="lazy"><figcaption>画面 07:49</figcaption></figure>
+<p><span class="tx">1/a 即 f（a）的导数，乘上 a 的增大量。</span><span class="ts">07:51</span></p>
+<figure class="shot"><img src="img/P012/kf074.jpg" alt="画面 07:53" loading="lazy"><figcaption>画面 07:53</figcaption></figure>
+<p><span class="tx">事实上，如果你用计算器算。</span><span class="ts">07:57</span></p>
+<figure class="shot"><img src="img/P012/kf075.jpg" alt="画面 07:59" loading="lazy"><figcaption>画面 07:59</figcaption></figure>
+<p><span class="tx">你会发现，如果 a=2。</span><span class="ts">08:01</span></p>
+<figure class="shot"><img src="img/P012/kf076.jpg" alt="画面 08:13" loading="lazy"><figcaption>画面 08:13</figcaption></figure>
+<p><span class="tx">即增大了0.0005。</span><span class="ts">08:22</span></p>
+<figure class="shot"><img src="img/P012/kf077.jpg" alt="画面 08:24" loading="lazy"><figcaption>画面 08:24</figcaption></figure>
+<p><span class="tx">确实如果你看到函数的导数公式，当 a=2时。</span><span class="ts">08:28</span></p>
+<figure class="shot"><img src="img/P012/kf078.jpg" alt="画面 08:30" loading="lazy"><figcaption>画面 08:30</figcaption></figure>
+<figure class="shot"><img src="img/P012/kf079.jpg" alt="画面 08:35" loading="lazy"><figcaption>画面 08:35</figcaption></figure>
+<p><span class="tx">所以这个导数公式预测了，如果你将 a 增大0.001。</span><span class="ts">08:37</span></p>
+<figure class="shot"><img src="img/P012/kf080.jpg" alt="画面 08:39" loading="lazy"><figcaption>画面 08:39</figcaption></figure>
+<p><span class="tx">你会发现 f（a）只增大了 a 增大量的一半。</span><span class="ts">08:42</span></p>
+<figure class="shot"><img src="img/P012/kf081.jpg" alt="画面 08:44" loading="lazy"><figcaption>画面 08:44</figcaption></figure>
+<p><span class="tx">0.001的一半就是0.0005，与我们之前得到的值相同。</span><span class="ts">08:47</span></p>
+<figure class="shot"><img src="img/P012/kf082.jpg" alt="画面 08:49" loading="lazy"><figcaption>画面 08:49</figcaption></figure>
+<figure class="shot"><img src="img/P012/kf083.jpg" alt="画面 08:54" loading="lazy"><figcaption>画面 08:54</figcaption></figure>
+<p><span class="tx">f(a)增大了 a 增大量的一半。</span><span class="ts">08:57</span></p>
+<figure class="shot"><img src="img/P012/kf084.jpg" alt="画面 08:59" loading="lazy"><figcaption>画面 08:59</figcaption></figure>
+<p><span class="tx">即增大了大约0.0005。</span><span class="ts">09:02</span></p>
+<p><span class="tx">那么我们画的小三角形。</span><span class="ts">09:05</span></p>
+<figure class="shot"><img src="img/P012/kf085.jpg" alt="画面 09:07" loading="lazy"><figcaption>画面 09:07</figcaption></figure>
+<p><span class="tx">水平坐标轴上增加了0.001，垂直坐标轴上。</span><span class="ts">09:09</span></p>
+<figure class="shot"><img src="img/P012/kf086.jpg" alt="画面 09:11" loading="lazy"><figcaption>画面 09:11</figcaption></figure>
+<figure class="shot"><img src="img/P012/kf087.jpg" alt="画面 09:16" loading="lazy"><figcaption>画面 09:16</figcaption></figure>
+<figure class="shot"><img src="img/P012/kf088.jpg" alt="画面 09:21" loading="lazy"><figcaption>画面 09:21</figcaption></figure>
+<p><span class="tx">就是这条线在 a=2时的斜率。</span><span class="ts">09:23</span></p>
+<p><span class="tx">这就是导数的全部内容。</span><span class="ts">09:28</span></p>
+<p><span class="tx">这个视频的两个重要点。</span><span class="ts">09:31</span></p>
+<p><span class="tx">第一函数的导数就是函数的斜率。</span><span class="ts">09:33</span></p>
+<p><span class="tx">并且函数的斜率。</span><span class="ts">09:37</span></p>
+<p><span class="tx">在函数的不同的取值可能不同。</span><span class="ts">09:40</span></p>
+<p><span class="tx">在我们的第一个例子中，当 f（a）=3a 这是一个直线。</span><span class="ts">09:42</span></p>
+<p><span class="tx">在函数的任何地方导数都相同。</span><span class="ts">09:46</span></p>
+<p><span class="tx">导数值都等于3。</span><span class="ts">09:48</span></p>
+<p><span class="tx">图像的斜率在不同点取值不同。</span><span class="ts">09:53</span></p>
+<p><span class="tx">所以曲线的斜率或者说导数，在不同点取值可能不同。</span><span class="ts">09:55</span></p>
+<p><span class="tx">这是第一个重要点。</span><span class="ts">10:00</span></p>
+<p><span class="tx">导数就是图像的斜率。</span><span class="ts">10:01</span></p>
+<p><span class="tx">第二个重要点是，如果你想要查找一个函数的导数。</span><span class="ts">10:04</span></p>
+<p><span class="tx">你可以打开微积分教材，或者在 Wikipedia 中搜索。</span><span class="ts">10:07</span></p>
+<p><span class="tx">你可以找到这个函数在不同点的斜率公式。</span><span class="ts">10:11</span></p>
+<p><span class="tx">那么我希望你已经对导数，或者说图像的斜率有了直观的理解。</span><span class="ts">10:16</span></p>
+<p><span class="tx">以及如何用它来计算更复杂函数的导数。</span><span class="ts">10:25</span></p>
+</main>
+<nav class="pager"><a href="P011.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P013.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 130 个带时间戳的段落、88 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P011.html" title="上一讲">↑</a><a href="P013.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

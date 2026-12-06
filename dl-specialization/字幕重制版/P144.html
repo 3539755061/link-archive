@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 144 讲 4.7 什么是深度卷积神经网络学习 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程四 卷积神经网络</span><span class="sep">›</span><span>第四周</span></p>
+<h1>第 144 讲 4.7 什么是深度卷积神经网络学习</h1>
+<p class="lead"><span>课程四 卷积神经网络</span><span>第四周</span><span>7:58</span><span>分 P 144</span><span>116 段</span><span>46 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P143.html">← 上一讲</a><span class="mid">第 144 / 184 讲</span><a class="next" href="P145.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">深度 ConvNets 真正在学习什么。</span><span class="ts">00:01</span></p>
+<p><span class="tx">在本节中我想向你展示一些可视化的结果帮你。</span><span class="ts">00:04</span></p>
+<p><span class="tx">训练直觉了解 ConvNet 中那些很深的层真正在做什么。</span><span class="ts">00:08</span></p>
+<p><span class="tx">这能帮助我们通盘考虑如何实现。</span><span class="ts">00:12</span></p>
+<p><span class="tx">神经风格迁移。</span><span class="ts">00:15</span></p>
+<p><span class="tx">让我们从一个例子开始。</span><span class="ts">00:17</span></p>
+<p><span class="tx">假设你已经训 l 练好了一个 ConvNet 就像 AlexNet 这样的网络。</span><span class="ts">00:19</span></p>
+<p><span class="tx">你想用可视化的方法把不同层中隐藏单元的当前计算内容展现出来。</span><span class="ts">00:24</span></p>
+<p><span class="tx">你可以这么做。</span><span class="ts">00:29</span></p>
+<p><span class="tx">让我们从第一层的隐藏单元开始。</span><span class="ts">00:31</span></p>
+<p><span class="tx">假设你浏览你的训练集找出哪些图像或。</span><span class="ts">00:34</span></p>
+<p><span class="tx">图块对该单元的激励程度最大。</span><span class="ts">00:39</span></p>
+<p><span class="tx">换句话说在你的神经网络中把训练集暂停下来。</span><span class="ts">00:44</span></p>
+<p><span class="tx">弄清楚哪个图片最大程度地激活了该特定单元。</span><span class="ts">00:50</span></p>
+<p><span class="tx">现在我们来看第1层中的隐藏单元。</span><span class="ts">00:56</span></p>
+<p><span class="tx">只能看到这个神经网络中较小的一部分。</span><span class="ts">00:59</span></p>
+<p><span class="tx">所以如果你要可视化画出是什么激活了该单元。</span><span class="ts">01:03</span></p>
+<p><span class="tx">只画出一小块图像也是合理的。</span><span class="ts">01:09</span></p>
+<p><span class="tx">因为那个特定的单元只看到了这些图像部分。</span><span class="ts">01:12</span></p>
+<p><span class="tx">所以如果你选择了一个隐藏层要找出有哪九个输入图像最大程度地。</span><span class="ts">01:16</span></p>
+<p><span class="tx">激励了该单元你可能会发现像这样的九个图块。</span><span class="ts">01:21</span></p>
+<p><span class="tx">看起来就像在那个特定的隐藏单元看到的图片中。</span><span class="ts">01:26</span></p>
+<p><span class="tx">它正在偏下的区域找像一条边或一根线那样的东西。</span><span class="ts">01:31</span></p>
+<p><span class="tx">所以这些就是那九个图块他们最大程度地激活了。</span><span class="ts">01:35</span></p>
+<p><span class="tx">一个隐藏单元。</span><span class="ts">01:40</span></p>
+<p><span class="tx">接下来你可以在第1层中挑出不同的隐藏单元再做一遍类似的事。</span><span class="ts">01:42</span></p>
+<p><span class="tx">这是不同的隐藏单元看起来第二个隐藏单元。</span><span class="ts">01:48</span></p>
+<p><span class="tx">由这9个图块表示。</span><span class="ts">01:52</span></p>
+<p><span class="tx">看起来这个隐藏单元正在输入区域的那部分里面找。</span><span class="ts">01:55</span></p>
+<p><span class="tx">对于其他的隐藏单元如果你这么做你会发现其他的隐藏单元。</span><span class="ts">02:03</span></p>
+<p><span class="tx">倾向于受到类似这样的图块激活。</span><span class="ts">02:08</span></p>
+<p><span class="tx">这一个看起来喜欢垂直的浅色边但是。</span><span class="ts">02:12</span></p>
+<p><span class="tx">最好它的左侧是绿色的。</span><span class="ts">02:16</span></p>
+<p><span class="tx">这一个真的喜欢橘色这是一个有趣的图块。</span><span class="ts">02:19</span></p>
+<p><span class="tx">红色和绿色合在一起会组成棕色或棕橘色。</span><span class="ts">02:24</span></p>
+<p><span class="tx">不过神经元仍然很高兴会被它激活，等等。</span><span class="ts">02:30</span></p>
+<p><span class="tx">这是九种不同的代表性神经元。</span><span class="ts">02:35</span></p>
+<p><span class="tx">每种都对应能最大程度激活它的九个图块。</span><span class="ts">02:39</span></p>
+<p><span class="tx">这会给你一种感觉第1层中的训练用隐藏单元。</span><span class="ts">02:44</span></p>
+<p><span class="tx">它们通常在寻找。</span><span class="ts">02:49</span></p>
+<p><span class="tx">相对简单的特征比如边或特别的颜色。</span><span class="ts">02:50</span></p>
+<p><span class="tx">我在这个视频中用到的所有例子。</span><span class="ts">02:55</span></p>
+<p><span class="tx">论文的标题为可视化及理解卷积网络。</span><span class="ts">03:02</span></p>
+<p><span class="tx">下面我会用一种更简单的方式来。</span><span class="ts">03:07</span></p>
+<p><span class="tx">可视化展现神经网络中隐藏单元所计算的东西。</span><span class="ts">03:11</span></p>
+<p><span class="tx">如果你读过他们的论文会发现在 ConvNet 运行时。</span><span class="ts">03:15</span></p>
+<p><span class="tx">还可以用一些更复杂的方法进行可视化。</span><span class="ts">03:19</span></p>
+<p><span class="tx">现在你把这个过程已经重复了好几遍。</span><span class="ts">03:23</span></p>
+<p><span class="tx">得到了第1层中九个隐藏单元的情况。</span><span class="ts">03:27</span></p>
+<p><span class="tx">在神经网络更深的层中。</span><span class="ts">03:29</span></p>
+<p><span class="tx">如果你对其中的某些隐藏单元做这样的操作会发生什么呢。</span><span class="ts">03:30</span></p>
+<p><span class="tx">在更深的层中神经网络学习了什么。</span><span class="ts">03:34</span></p>
+<p><span class="tx">在更深的层中隐藏单元将看到更大一部分图像。</span><span class="ts">03:38</span></p>
+<p><span class="tx">在极端的情况下每个像素。</span><span class="ts">03:44</span></p>
+<p><span class="tx">说不定都会影响神经网络后面这些层的输出。</span><span class="ts">03:47</span></p>
+<p><span class="tx">所以后续的单元实际上看到了更大的图块。</span><span class="ts">03:52</span></p>
+<p><span class="tx">在这些幻灯片上面我会画一！些相同大小的图块。</span><span class="ts">03:56</span></p>
+<p><span class="tx">但是如果我们重复这一过程也就是之前在第1层做的那样。</span><span class="ts">04:00</span></p>
+<figure class="shot"><img src="img/P144/kf001.jpg" alt="画面 04:04" loading="lazy"><figcaption>画面 04:04</figcaption></figure>
+<p><span class="tx">这是最大程度激活第2层中九个不同隐藏单元。</span><span class="ts">04:05</span></p>
+<figure class="shot"><img src="img/P144/kf002.jpg" alt="画面 04:07" loading="lazy"><figcaption>画面 04:07</figcaption></figure>
+<p><span class="tx">的因素的可视化。</span><span class="ts">04:10</span></p>
+<figure class="shot"><img src="img/P144/kf003.jpg" alt="画面 04:12" loading="lazy"><figcaption>画面 04:12</figcaption></figure>
+<p><span class="tx">现在我想讲清楚这个可视化是什么。</span><span class="ts">04:13</span></p>
+<p><span class="tx">这些是让一个隐藏单元高度激活的九个图块。</span><span class="ts">04:16</span></p>
+<figure class="shot"><img src="img/P144/kf004.jpg" alt="画面 04:18" loading="lazy"><figcaption>画面 04:18</figcaption></figure>
+<p><span class="tx">然后对于每个分组这是由九个图块组成的不同的集合。</span><span class="ts">04:21</span></p>
+<figure class="shot"><img src="img/P144/kf005.jpg" alt="画面 04:23" loading="lazy"><figcaption>画面 04:23</figcaption></figure>
+<p><span class="tx">使得一个隐藏单元被激活。</span><span class="ts">04:26</span></p>
+<p><span class="tx">这个可视化展示了第2层的九个隐藏单元。</span><span class="ts">04:28</span></p>
+<figure class="shot"><img src="img/P144/kf006.jpg" alt="画面 04:30" loading="lazy"><figcaption>画面 04:30</figcaption></figure>
+<p><span class="tx">对于其中的每一个展示了九个图块它们让隐藏单元。</span><span class="ts">04:33</span></p>
+<figure class="shot"><img src="img/P144/kf007.jpg" alt="画面 04:35" loading="lazy"><figcaption>画面 04:35</figcaption></figure>
+<p><span class="tx">拥有了非常大的输出非常大的激活。</span><span class="ts">04:37</span></p>
+<figure class="shot"><img src="img/P144/kf008.jpg" alt="画面 04:39" loading="lazy"><figcaption>画面 04:39</figcaption></figure>
+<p><span class="tx">对于更深的层你也可以重复这些过程。</span><span class="ts">04:40</span></p>
+<p><span class="tx">现在在这张幻灯片上我知道看清这些小的图块。</span><span class="ts">04:45</span></p>
+<p><span class="tx">有点难所以让我们放大其中的一部分。</span><span class="ts">04:47</span></p>
+<figure class="shot"><img src="img/P144/kf009.jpg" alt="画面 04:49" loading="lazy"><figcaption>画面 04:49</figcaption></figure>
+<p><span class="tx">对于第1层你已经看到了这个。</span><span class="ts">04:50</span></p>
+<figure class="shot"><img src="img/P144/kf010.jpg" alt="画面 04:52" loading="lazy"><figcaption>画面 04:52</figcaption></figure>
+<p><span class="tx">例如这是我们看到的第一个高度激活的单元。</span><span class="ts">04:53</span></p>
+<figure class="shot"><img src="img/P144/kf011.jpg" alt="画面 04:55" loading="lazy"><figcaption>画面 04:55</figcaption></figure>
+<p><span class="tx">如果在输入图片的区域内你可以看到可能那个角上面有一条边。</span><span class="ts">04:59</span></p>
+<figure class="shot"><img src="img/P144/kf012.jpg" alt="画面 05:01" loading="lazy"><figcaption>画面 05:01</figcaption></figure>
+<p><span class="tx">现在我们再放大第2层看看这边的可视化。</span><span class="ts">05:04</span></p>
+<figure class="shot"><img src="img/P144/kf013.jpg" alt="画面 05:06" loading="lazy"><figcaption>画面 05:06</figcaption></figure>
+<p><span class="tx">很有意思。</span><span class="ts">05:09</span></p>
+<p><span class="tx">看起来第2层在检测更复杂的形状和模式。</span><span class="ts">05:10</span></p>
+<figure class="shot"><img src="img/P144/kf014.jpg" alt="画面 05:12" loading="lazy"><figcaption>画面 05:12</figcaption></figure>
+<p><span class="tx">例如这个隐藏单元看起来像在寻找。</span><span class="ts">05:14</span></p>
+<figure class="shot"><img src="img/P144/kf015.jpg" alt="画面 05:16" loading="lazy"><figcaption>画面 05:16</figcaption></figure>
+<p><span class="tx">拥有很多垂直线条的垂直纹理。</span><span class="ts">05:18</span></p>
+<figure class="shot"><img src="img/P144/kf016.jpg" alt="画面 05:20" loading="lazy"><figcaption>画面 05:20</figcaption></figure>
+<p><span class="tx">这个隐藏单元看起来就像当图像的左边部分。</span><span class="ts">05:22</span></p>
+<figure class="shot"><img src="img/P144/kf017.jpg" alt="画面 05:24" loading="lazy"><figcaption>画面 05:24</figcaption></figure>
+<p><span class="tx">有一个较圆的形状时它就会被高度激活。</span><span class="ts">05:25</span></p>
+<figure class="shot"><img src="img/P144/kf018.jpg" alt="画面 05:27" loading="lazy"><figcaption>画面 05:27</figcaption></figure>
+<p><span class="tx">这个在寻找非常细的垂直线条等等。</span><span class="ts">05:28</span></p>
+<figure class="shot"><img src="img/P144/kf019.jpg" alt="画面 05:30" loading="lazy"><figcaption>画面 05:30</figcaption></figure>
+<p><span class="tx">所以第二层探测的特征变得更复杂。</span><span class="ts">05:34</span></p>
+<figure class="shot"><img src="img/P144/kf020.jpg" alt="画面 05:36" loading="lazy"><figcaption>画面 05:36</figcaption></figure>
+<p><span class="tx">第3层怎么样呢。</span><span class="ts">05:39</span></p>
+<p><span class="tx">我们放大一下事实上让我再放大一点。</span><span class="ts">05:40</span></p>
+<figure class="shot"><img src="img/P144/kf021.jpg" alt="画面 05:42" loading="lazy"><figcaption>画面 05:42</figcaption></figure>
+<p><span class="tx">你可以看得更清楚这些是最大程度激活第3层的东西。</span><span class="ts">05:44</span></p>
+<figure class="shot"><img src="img/P144/kf022.jpg" alt="画面 05:46" loading="lazy"><figcaption>画面 05:46</figcaption></figure>
+<p><span class="tx">让我们再放大一点这也非常有意思。</span><span class="ts">05:49</span></p>
+<figure class="shot"><img src="img/P144/kf023.jpg" alt="画面 05:52" loading="lazy"><figcaption>画面 05:52</figcaption></figure>
+<p><span class="tx">看起来有一个隐藏单元似乎对。</span><span class="ts">05:53</span></p>
+<figure class="shot"><img src="img/P144/kf024.jpg" alt="画面 05:55" loading="lazy"><figcaption>画面 05:55</figcaption></figure>
+<p><span class="tx">图像左下部分处较圆的形状反应很大。</span><span class="ts">05:58</span></p>
+<figure class="shot"><img src="img/P144/kf025.jpg" alt="画面 06:00" loading="lazy"><figcaption>画面 06:00</figcaption></figure>
+<p><span class="tx">所以最后检测出了很多汽车狗。</span><span class="ts">06:02</span></p>
+<figure class="shot"><img src="img/P144/kf026.jpg" alt="画面 06:04" loading="lazy"><figcaption>画面 06:04</figcaption></figure>
+<p><span class="tx">令人惊喜的是甚至开始检测人。</span><span class="ts">06:07</span></p>
+<figure class="shot"><img src="img/P144/kf027.jpg" alt="画面 06:09" loading="lazy"><figcaption>画面 06:09</figcaption></figure>
+<p><span class="tx">这个看起来正在检测像蜂巢的某种纹理。</span><span class="ts">06:11</span></p>
+<figure class="shot"><img src="img/P144/kf028.jpg" alt="画面 06:13" loading="lazy"><figcaption>画面 06:13</figcaption></figure>
+<p><span class="tx">或是方形或是不规则的纹理。</span><span class="ts">06:16</span></p>
+<figure class="shot"><img src="img/P144/kf029.jpg" alt="画面 06:18" loading="lazy"><figcaption>画面 06:18</figcaption></figure>
+<p><span class="tx">其中的一些看起来相当难需要人工判断它。</span><span class="ts">06:19</span></p>
+<figure class="shot"><img src="img/P144/kf030.jpg" alt="画面 06:21" loading="lazy"><figcaption>画面 06:21</figcaption></figure>
+<p><span class="tx">正在检测的是什么但它明显开始在检测更复杂的模式。</span><span class="ts">06:23</span></p>
+<figure class="shot"><img src="img/P144/kf031.jpg" alt="画面 06:25" loading="lazy"><figcaption>画面 06:25</figcaption></figure>
+<p><span class="tx">那么下一层是什么情况呢。</span><span class="ts">06:27</span></p>
+<p><span class="tx">这是第4层你会看到正在检测。</span><span class="ts">06:28</span></p>
+<figure class="shot"><img src="img/P144/kf032.jpg" alt="画面 06:30" loading="lazy"><figcaption>画面 06:30</figcaption></figure>
+<p><span class="tx">的特征或模式更为复杂。</span><span class="ts">06:31</span></p>
+<figure class="shot"><img src="img/P144/kf033.jpg" alt="画面 06:33" loading="lazy"><figcaption>画面 06:33</figcaption></figure>
+<p><span class="tx">看起来几乎已经学出了一个狗检测器但是。</span><span class="ts">06:34</span></p>
+<figure class="shot"><img src="img/P144/kf034.jpg" alt="画面 06:36" loading="lazy"><figcaption>画面 06:36</figcaption></figure>
+<p><span class="tx">所有这些狗都比较类似对吧。</span><span class="ts">06:38</span></p>
+<p><span class="tx">这是我不知道是哪种狗或者说不知道狗的血统。</span><span class="ts">06:40</span></p>
+<figure class="shot"><img src="img/P144/kf035.jpg" alt="画面 06:42" loading="lazy"><figcaption>画面 06:42</figcaption></figure>
+<p><span class="tx">不过现在所有这些都是狗它们看起来比较彼此相似。</span><span class="ts">06:43</span></p>
+<figure class="shot"><img src="img/P144/kf036.jpg" alt="画面 06:45" loading="lazy"><figcaption>画面 06:45</figcaption></figure>
+<p><span class="tx">看看这个隐藏单元它在识别水。</span><span class="ts">06:48</span></p>
+<figure class="shot"><img src="img/P144/kf037.jpg" alt="画面 06:50" loading="lazy"><figcaption>画面 06:50</figcaption></figure>
+<p><span class="tx">这个看起来像实际上在识别鸟腿等等。</span><span class="ts">06:54</span></p>
+<figure class="shot"><img src="img/P144/kf038.jpg" alt="画面 06:56" loading="lazy"><figcaption>画面 06:56</figcaption></figure>
+<p><span class="tx">然后第5层在识别更复杂的东西。</span><span class="ts">06:59</span></p>
+<p><span class="tx">那么你会发现这还有一个神经元似乎是一个狗检测器。</span><span class="ts">07:03</span></p>
+<p><span class="tx">但这里检测出的狗的集合中狗的种类看起来更多。</span><span class="ts">07:08</span></p>
+<figure class="shot"><img src="img/P144/kf039.jpg" alt="画面 07:10" loading="lazy"><figcaption>画面 07:10</figcaption></figure>
+<p><span class="tx">然后这看起来这是在识别键盘以及带类似键盘纹理的东西。</span><span class="ts">07:13</span></p>
+<figure class="shot"><img src="img/P144/kf040.jpg" alt="画面 07:15" loading="lazy"><figcaption>画面 07:15</figcaption></figure>
+<p><span class="tx">虽然可能是背景上的很多点。</span><span class="ts">07:18</span></p>
+<figure class="shot"><img src="img/P144/kf041.jpg" alt="画面 07:20" loading="lazy"><figcaption>画面 07:20</figcaption></figure>
+<p><span class="tx">我觉得这个神经元可能在检测文字总是很难得到确定的答案。</span><span class="ts">07:23</span></p>
+<figure class="shot"><img src="img/P144/kf042.jpg" alt="画面 07:25" loading="lazy"><figcaption>画面 07:25</figcaption></figure>
+<p><span class="tx">这个在检测花。</span><span class="ts">07:28</span></p>
+<figure class="shot"><img src="img/P144/kf043.jpg" alt="画面 07:30" loading="lazy"><figcaption>画面 07:30</figcaption></figure>
+<p><span class="tx">我们经历了很长的过程才检测出相对简单的东西。</span><span class="ts">07:32</span></p>
+<figure class="shot"><img src="img/P144/kf044.jpg" alt="画面 07:34" loading="lazy"><figcaption>画面 07:34</figcaption></figure>
+<p><span class="tx">比如从第1层的边到第2层的纹理。</span><span class="ts">07:36</span></p>
+<figure class="shot"><img src="img/P144/kf045.jpg" alt="画面 07:38" loading="lazy"><figcaption>画面 07:38</figcaption></figure>
+<p><span class="tx">再到在更深的层中检测的非常复杂的物体。</span><span class="ts">07:39</span></p>
+<figure class="shot"><img src="img/P144/kf046.jpg" alt="画面 07:41" loading="lazy"><figcaption>画面 07:41</figcaption></figure>
+<p><span class="tx">所以我希望这能让你有更好的直觉了解。</span><span class="ts">07:44</span></p>
+<p><span class="tx">神经网络中较浅和较深的各层在计算什么。</span><span class="ts">07:49</span></p>
+<p><span class="tx">在下一节中我们会使用这种直觉搭建神经风格迁移。</span><span class="ts">07:53</span></p>
+</main>
+<nav class="pager"><a href="P143.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P145.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 116 个带时间戳的段落、46 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P143.html" title="上一讲">↑</a><a href="P145.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

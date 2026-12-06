@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 99 讲 2.10 是否要使用端到端深度学习 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程三 结构化机器学习项目</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 99 讲 2.10 是否要使用端到端深度学习</h1>
+<p class="lead"><span>课程三 结构化机器学习项目</span><span>第二周</span><span>10:20</span><span>分 P 99</span><span>158 段</span><span>116 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P098.html">← 上一讲</a><span class="mid">第 99 / 184 讲</span><a class="next" href="P100.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">比方说，构建一个机器学习系统时。</span><span class="ts">00:00</span></p>
+<p><span class="tx">你想决定是否要使用端到端的方法。</span><span class="ts">00:03</span></p>
+<p><span class="tx">让我们先来看一下端到端深度学习的优缺点。</span><span class="ts">00:06</span></p>
+<p><span class="tx">这样你可以获得。</span><span class="ts">00:09</span></p>
+<p><span class="tx">些准则来判断。</span><span class="ts">00:11</span></p>
+<p><span class="tx">端到端的方法是否适用于你的系统。</span><span class="ts">00:13</span></p>
+<p><span class="tx">这里列举了使用端到端学习方法的一些好处。</span><span class="ts">00:18</span></p>
+<figure class="shot"><img src="img/P099/kf001.jpg" alt="画面 00:20" loading="lazy"><figcaption>画面 00:20</figcaption></figure>
+<p><span class="tx">第一点就是端到端学习真正地让数据发挥主导作用。</span><span class="ts">00:21</span></p>
+<figure class="shot"><img src="img/P099/kf002.jpg" alt="画面 00:23" loading="lazy"><figcaption>画面 00:23</figcaption></figure>
+<p><span class="tx">所以如果你有足够的（X，Y）的数据。</span><span class="ts">00:26</span></p>
+<figure class="shot"><img src="img/P099/kf003.jpg" alt="画面 00:28" loading="lazy"><figcaption>画面 00:28</figcaption></figure>
+<p><span class="tx">那么不论那个能最好地将 X 映射到 Y 的函数是什么样子。</span><span class="ts">00:29</span></p>
+<figure class="shot"><img src="img/P099/kf004.jpg" alt="画面 00:31" loading="lazy"><figcaption>画面 00:31</figcaption></figure>
+<p><span class="tx">只要你有足够大的神经网络。</span><span class="ts">00:34</span></p>
+<p><span class="tx">顺利的话，神经网络都能拟合出来。</span><span class="ts">00:36</span></p>
+<figure class="shot"><img src="img/P099/kf005.jpg" alt="画面 00:38" loading="lazy"><figcaption>画面 00:38</figcaption></figure>
+<p><span class="tx">通过单纯的使用机器学习方法。</span><span class="ts">00:39</span></p>
+<figure class="shot"><img src="img/P099/kf006.jpg" alt="画面 00:41" loading="lazy"><figcaption>画面 00:41</figcaption></figure>
+<p><span class="tx">你的神经网络能够更好从输入的 X-&gt;Y 中。</span><span class="ts">00:42</span></p>
+<figure class="shot"><img src="img/P099/kf007.jpg" alt="画面 00:44" loading="lazy"><figcaption>画面 00:44</figcaption></figure>
+<figure class="shot"><img src="img/P099/kf008.jpg" alt="画面 00:47" loading="lazy"><figcaption>画面 00:47</figcaption></figure>
+<p><span class="tx">而不是被迫去反映人的先见。</span><span class="ts">00:49</span></p>
+<figure class="shot"><img src="img/P099/kf009.jpg" alt="画面 00:51" loading="lazy"><figcaption>画面 00:51</figcaption></figure>
+<p><span class="tx">所以，比如拿语音识别来举例。</span><span class="ts">00:53</span></p>
+<p><span class="tx">早起的语音识别系统有“音素”这样一个概念。</span><span class="ts">00:56</span></p>
+<figure class="shot"><img src="img/P099/kf010.jpg" alt="画面 00:58" loading="lazy"><figcaption>画面 00:58</figcaption></figure>
+<p><span class="tx">“音素”是声音中的基本单元。</span><span class="ts">00:59</span></p>
+<figure class="shot"><img src="img/P099/kf011.jpg" alt="画面 01:01" loading="lazy"><figcaption>画面 01:01</figcaption></figure>
+<p><span class="tx">比如 C，A，T 的发音组成了 cat 这个单词。</span><span class="ts">01:02</span></p>
+<figure class="shot"><img src="img/P099/kf012.jpg" alt="画面 01:04" loading="lazy"><figcaption>画面 01:04</figcaption></figure>
+<p><span class="tx">我认为“音素”是人类语言学创造的产物。</span><span class="ts">01:05</span></p>
+<figure class="shot"><img src="img/P099/kf013.jpg" alt="画面 01:07" loading="lazy"><figcaption>画面 01:07</figcaption></figure>
+<p><span class="tx">实际上我认为“音素”是语言学家虚构的。</span><span class="ts">01:10</span></p>
+<figure class="shot"><img src="img/P099/kf014.jpg" alt="画面 01:12" loading="lazy"><figcaption>画面 01:12</figcaption></figure>
+<p><span class="tx">用来合理描述语言的产物。</span><span class="ts">01:13</span></p>
+<figure class="shot"><img src="img/P099/kf015.jpg" alt="画面 01:15" loading="lazy"><figcaption>画面 01:15</figcaption></figure>
+<p><span class="tx">但是你并不清楚，强迫你的学习算法使用“音素”的概念，是不是有利的。</span><span class="ts">01:16</span></p>
+<figure class="shot"><img src="img/P099/kf016.jpg" alt="画面 01:18" loading="lazy"><figcaption>画面 01:18</figcaption></figure>
+<p><span class="tx">如果你让你的学习算法，不加限制地学习任何可能学习到的表示形式。</span><span class="ts">01:22</span></p>
+<figure class="shot"><img src="img/P099/kf017.jpg" alt="画面 01:24" loading="lazy"><figcaption>画面 01:24</figcaption></figure>
+<p><span class="tx">而不是强迫你的学习算法去使用音素作为一种表示形式。</span><span class="ts">01:26</span></p>
+<figure class="shot"><img src="img/P099/kf018.jpg" alt="画面 01:28" loading="lazy"><figcaption>画面 01:28</figcaption></figure>
+<p><span class="tx">那么系统的整体表现可能会变的更好。</span><span class="ts">01:31</span></p>
+<figure class="shot"><img src="img/P099/kf019.jpg" alt="画面 01:33" loading="lazy"><figcaption>画面 01:33</figcaption></figure>
+<p><span class="tx">使用端到端深度学习的第二个好处就是。</span><span class="ts">01:35</span></p>
+<figure class="shot"><img src="img/P099/kf020.jpg" alt="画面 01:37" loading="lazy"><figcaption>画面 01:37</figcaption></figure>
+<p><span class="tx">所需的人类动手设计的组件变的更少了。</span><span class="ts">01:38</span></p>
+<figure class="shot"><img src="img/P099/kf021.jpg" alt="画面 01:40" loading="lazy"><figcaption>画面 01:40</figcaption></figure>
+<p><span class="tx">所以这可以简化你的设计工作流程。</span><span class="ts">01:41</span></p>
+<figure class="shot"><img src="img/P099/kf022.jpg" alt="画面 01:43" loading="lazy"><figcaption>画面 01:43</figcaption></figure>
+<p><span class="tx">意味着你不需要花大量的时间去动手设计特征。</span><span class="ts">01:44</span></p>
+<figure class="shot"><img src="img/P099/kf023.jpg" alt="画面 01:46" loading="lazy"><figcaption>画面 01:46</figcaption></figure>
+<p><span class="tx">手工设计这些中间表示形式。</span><span class="ts">01:48</span></p>
+<figure class="shot"><img src="img/P099/kf024.jpg" alt="画面 01:50" loading="lazy"><figcaption>画面 01:50</figcaption></figure>
+<p><span class="tx">那么端到端学习的缺点呢？</span><span class="ts">01:52</span></p>
+<p><span class="tx">些缺点下面是它的。</span><span class="ts">01:53</span></p>
+<p><span class="tx">第一，端到端学习需要大量的数据。</span><span class="ts">01:55</span></p>
+<p><span class="tx">所以为了使用机器学习直接得出 X 到 Y 的映射。</span><span class="ts">01:57</span></p>
+<figure class="shot"><img src="img/P099/kf025.jpg" alt="画面 01:59" loading="lazy"><figcaption>画面 01:59</figcaption></figure>
+<p><span class="tx">你或许需要大量的（X，Y）数据。</span><span class="ts">02:01</span></p>
+<p><span class="tx">就像我们在前面视频中看到的。</span><span class="ts">02:03</span></p>
+<figure class="shot"><img src="img/P099/kf026.jpg" alt="画面 02:05" loading="lazy"><figcaption>画面 02:05</figcaption></figure>
+<p><span class="tx">可以为你的子任务获得大量数据的例子。</span><span class="ts">02:07</span></p>
+<figure class="shot"><img src="img/P099/kf027.jpg" alt="画面 02:09" loading="lazy"><figcaption>画面 02:09</figcaption></figure>
+<p><span class="tx">比如拿面部识别来说。</span><span class="ts">02:11</span></p>
+<figure class="shot"><img src="img/P099/kf028.jpg" alt="画面 02:13" loading="lazy"><figcaption>画面 02:13</figcaption></figure>
+<p><span class="tx">我们需要大量的数据去学习在图像中寻找面孔。</span><span class="ts">02:14</span></p>
+<figure class="shot"><img src="img/P099/kf029.jpg" alt="画面 02:16" loading="lazy"><figcaption>画面 02:16</figcaption></figure>
+<p><span class="tx">和辨别你找到的面孔。</span><span class="ts">02:18</span></p>
+<figure class="shot"><img src="img/P099/kf030.jpg" alt="画面 02:20" loading="lazy"><figcaption>画面 02:20</figcaption></figure>
+<p><span class="tx">但是对于整个端到端的任务来说你能获得的数据是不够的。</span><span class="ts">02:21</span></p>
+<figure class="shot"><img src="img/P099/kf031.jpg" alt="画面 02:23" loading="lazy"><figcaption>画面 02:23</figcaption></figure>
+<p><span class="tx">比如说 X 是你的端到端学习的输入端，而 Y 是你的输出端。</span><span class="ts">02:25</span></p>
+<figure class="shot"><img src="img/P099/kf032.jpg" alt="画面 02:27" loading="lazy"><figcaption>画面 02:27</figcaption></figure>
+<p><span class="tx">所以，你需要有关输入输出端的所有的。</span><span class="ts">02:33</span></p>
+<figure class="shot"><img src="img/P099/kf033.jpg" alt="画面 02:35" loading="lazy"><figcaption>画面 02:35</figcaption></figure>
+<p><span class="tx">（X，Y）数据去训练你的系统。</span><span class="ts">02:37</span></p>
+<figure class="shot"><img src="img/P099/kf034.jpg" alt="画面 02:39" loading="lazy"><figcaption>画面 02:39</figcaption></figure>
+<p><span class="tx">这就是为什么我们叫它端到端的学习，因为你正在学习的是。</span><span class="ts">02:41</span></p>
+<figure class="shot"><img src="img/P099/kf035.jpg" alt="画面 02:43" loading="lazy"><figcaption>画面 02:43</figcaption></figure>
+<p><span class="tx">一个从系统一端一直到系统另一端的直接映射。</span><span class="ts">02:46</span></p>
+<figure class="shot"><img src="img/P099/kf036.jpg" alt="画面 02:48" loading="lazy"><figcaption>画面 02:48</figcaption></figure>
+<p><span class="tx">另一个缺点就是它排除了一些具有潜在用途的手工设计组件。</span><span class="ts">02:53</span></p>
+<figure class="shot"><img src="img/P099/kf037.jpg" alt="画面 02:55" loading="lazy"><figcaption>画面 02:55</figcaption></figure>
+<p><span class="tx">所以机器学习研究人员往往会轻视手工设计的组件。</span><span class="ts">02:59</span></p>
+<figure class="shot"><img src="img/P099/kf038.jpg" alt="画面 03:01" loading="lazy"><figcaption>画面 03:01</figcaption></figure>
+<p><span class="tx">但是如果你没有足够的数据。</span><span class="ts">03:05</span></p>
+<p><span class="tx">那么你的学习算法就不能够洞悉你数据中的规律。</span><span class="ts">03:07</span></p>
+<figure class="shot"><img src="img/P099/kf039.jpg" alt="画面 03:09" loading="lazy"><figcaption>画面 03:09</figcaption></figure>
+<p><span class="tx">因为你的训练集很小。</span><span class="ts">03:10</span></p>
+<figure class="shot"><img src="img/P099/kf040.jpg" alt="画面 03:12" loading="lazy"><figcaption>画面 03:12</figcaption></figure>
+<p><span class="tx">所以手工设计的组件的确是一条可行之路。</span><span class="ts">03:14</span></p>
+<figure class="shot"><img src="img/P099/kf041.jpg" alt="画面 03:16" loading="lazy"><figcaption>画面 03:16</figcaption></figure>
+<p><span class="tx">去将人工知识融入到算法中。</span><span class="ts">03:18</span></p>
+<figure class="shot"><img src="img/P099/kf042.jpg" alt="画面 03:20" loading="lazy"><figcaption>画面 03:20</figcaption></figure>
+<p><span class="tx">而且这并不总是个坏主意。</span><span class="ts">03:22</span></p>
+<p><span class="tx">我认为学习算法有两个主要的知识来源。</span><span class="ts">03:25</span></p>
+<figure class="shot"><img src="img/P099/kf043.jpg" alt="画面 03:27" loading="lazy"><figcaption>画面 03:27</figcaption></figure>
+<p><span class="tx">另一个是你手工设计的东西。</span><span class="ts">03:29</span></p>
+<figure class="shot"><img src="img/P099/kf044.jpg" alt="画面 03:31" loading="lazy"><figcaption>画面 03:31</figcaption></figure>
+<p><span class="tx">这些东西可以是算法中的组件，或者是特征，或者是其他的东西。</span><span class="ts">03:34</span></p>
+<figure class="shot"><img src="img/P099/kf045.jpg" alt="画面 03:36" loading="lazy"><figcaption>画面 03:36</figcaption></figure>
+<p><span class="tx">所以如果你有很多很多的数据。</span><span class="ts">03:38</span></p>
+<p><span class="tx">手士设计就没那么重要了：但是如果你没有那么多的数据。</span><span class="ts">03:40</span></p>
+<figure class="shot"><img src="img/P099/kf046.jpg" alt="画面 03:42" loading="lazy"><figcaption>画面 03:42</figcaption></figure>
+<p><span class="tx">那么有一个精心手工设计的系统实际上可以让人们向。</span><span class="ts">03:45</span></p>
+<figure class="shot"><img src="img/P099/kf047.jpg" alt="画面 03:47" loading="lazy"><figcaption>画面 03:47</figcaption></figure>
+<p><span class="tx">算法中注入人类关于这个问题的知识。</span><span class="ts">03:50</span></p>
+<p><span class="tx">而且这会是非常有用的。</span><span class="ts">03:52</span></p>
+<figure class="shot"><img src="img/P099/kf048.jpg" alt="画面 03:54" loading="lazy"><figcaption>画面 03:54</figcaption></figure>
+<p><span class="tx">所以端到端学习的一个缺点就是。</span><span class="ts">03:55</span></p>
+<figure class="shot"><img src="img/P099/kf049.jpg" alt="画面 03:57" loading="lazy"><figcaption>画面 03:57</figcaption></figure>
+<p><span class="tx">它排除了可能潜在有用的手工设计的成分。</span><span class="ts">03:59</span></p>
+<figure class="shot"><img src="img/P099/kf050.jpg" alt="画面 04:01" loading="lazy"><figcaption>画面 04:01</figcaption></figure>
+<p><span class="tx">如果设计良好，手工设计的成分会带来有很大的帮助。</span><span class="ts">04:03</span></p>
+<figure class="shot"><img src="img/P099/kf051.jpg" alt="画面 04:05" loading="lazy"><figcaption>画面 04:05</figcaption></figure>
+<p><span class="tx">如果它们限制了你算法的表现，它它们也会变的有害。</span><span class="ts">04:07</span></p>
+<figure class="shot"><img src="img/P099/kf052.jpg" alt="画面 04:09" loading="lazy"><figcaption>画面 04:09</figcaption></figure>
+<p><span class="tx">例如，当你强迫你的算法去以音素的方式思考。</span><span class="ts">04:10</span></p>
+<figure class="shot"><img src="img/P099/kf053.jpg" alt="画面 04:12" loading="lazy"><figcaption>画面 04:12</figcaption></figure>
+<p><span class="tx">恒是它已经自己找到一个更好的表示形式的时候。</span><span class="ts">04:13</span></p>
+<figure class="shot"><img src="img/P099/kf054.jpg" alt="画面 04:15" loading="lazy"><figcaption>画面 04:15</figcaption></figure>
+<p><span class="tx">所以这是一把双刃剑，它又可能有害。</span><span class="ts">04:17</span></p>
+<figure class="shot"><img src="img/P099/kf055.jpg" alt="画面 04:19" loading="lazy"><figcaption>画面 04:19</figcaption></figure>
+<p><span class="tx">也有可能有利，亻但是它的确倾向于有利的方面。</span><span class="ts">04:20</span></p>
+<p><span class="tx">当你程一个很小的训练集上训练的时候，手工设计的成分更有可能帮助到你。</span><span class="ts">04:22</span></p>
+<figure class="shot"><img src="img/P099/kf056.jpg" alt="画面 04:24" loading="lazy"><figcaption>画面 04:24</figcaption></figure>
+<p><span class="tx">比如你正在构建一个新的机器学习系统，你正在尝试去决定。</span><span class="ts">04:27</span></p>
+<figure class="shot"><img src="img/P099/kf057.jpg" alt="画面 04:29" loading="lazy"><figcaption>画面 04:29</figcaption></figure>
+<p><span class="tx">是香要使用端到端的深度学习。</span><span class="ts">04:30</span></p>
+<p><span class="tx">我认为关键的问题是。</span><span class="ts">04:33</span></p>
+<p><span class="tx">你是否有足够的数据去学习出。</span><span class="ts">04:35</span></p>
+<figure class="shot"><img src="img/P099/kf058.jpg" alt="画面 04:35" loading="lazy"><figcaption>画面 04:35</figcaption></figure>
+<p><span class="tx">具有能够映射 X 到 Y 所需复杂度的方程。</span><span class="ts">04:38</span></p>
+<figure class="shot"><img src="img/P099/kf059.jpg" alt="画面 04:40" loading="lazy"><figcaption>画面 04:40</figcaption></figure>
+<p><span class="tx">我没有一个关于这个表达的正式的定义。</span><span class="ts">04:42</span></p>
+<figure class="shot"><img src="img/P099/kf060.jpg" alt="画面 04:44" loading="lazy"><figcaption>画面 04:44</figcaption></figure>
+<p><span class="tx">关于所需的复杂度，但是从直观上讲。</span><span class="ts">04:45</span></p>
+<figure class="shot"><img src="img/P099/kf061.jpg" alt="画面 04:47" loading="lazy"><figcaption>画面 04:47</figcaption></figure>
+<p><span class="tx">如果你尝试去学习出一个 X-&gt;Y 的方程。</span><span class="ts">04:50</span></p>
+<figure class="shot"><img src="img/P099/kf062.jpg" alt="画面 04:52" loading="lazy"><figcaption>画面 04:52</figcaption></figure>
+<p><span class="tx">比如说当观察这样的一张图片。</span><span class="ts">04:53</span></p>
+<p><span class="tx">需要识别出骨头在这张图像中的位置。</span><span class="ts">04:55</span></p>
+<figure class="shot"><img src="img/P099/kf063.jpg" alt="画面 04:57" loading="lazy"><figcaption>画面 04:57</figcaption></figure>
+<p><span class="tx">或许这看起来像一个比较简单的问题。</span><span class="ts">04:58</span></p>
+<figure class="shot"><img src="img/P099/kf064.jpg" alt="画面 05:00" loading="lazy"><figcaption>画面 05:00</figcaption></figure>
+<p><span class="tx">去识别图像中的骨骼，为了这个任务算法可能需要这么多数据。</span><span class="ts">05:02</span></p>
+<figure class="shot"><img src="img/P099/kf065.jpg" alt="画面 05:04" loading="lazy"><figcaption>画面 05:04</figcaption></figure>
+<p><span class="tx">亦或是给定一个人的照片。</span><span class="ts">05:06</span></p>
+<figure class="shot"><img src="img/P099/kf066.jpg" alt="画面 05:08" loading="lazy"><figcaption>画面 05:08</figcaption></figure>
+<p><span class="tx">或许在这张图片中找到那个人的脸不像是一个难题。</span><span class="ts">05:12</span></p>
+<figure class="shot"><img src="img/P099/kf067.jpg" alt="画面 05:14" loading="lazy"><figcaption>画面 05:14</figcaption></figure>
+<p><span class="tx">所以你不需要太多的数据去学习找到一个人的脸。</span><span class="ts">05:19</span></p>
+<figure class="shot"><img src="img/P099/kf068.jpg" alt="画面 05:21" loading="lazy"><figcaption>画面 05:21</figcaption></figure>
+<p><span class="tx">或者至少你可以找到足够的数据来解决这个任务而相比之下。</span><span class="ts">05:24</span></p>
+<figure class="shot"><img src="img/P099/kf069.jpg" alt="画面 05:26" loading="lazy"><figcaption>画面 05:26</figcaption></figure>
+<p><span class="tx">观看手的图片并把这个图片映射到儿童的年龄所需的方程。</span><span class="ts">05:29</span></p>
+<figure class="shot"><img src="img/P099/kf070.jpg" alt="画面 05:31" loading="lazy"><figcaption>画面 05:31</figcaption></figure>
+<p><span class="tx">似乎看起来是一个更为复杂的问题，直觉上来说也许你需要。</span><span class="ts">05:35</span></p>
+<figure class="shot"><img src="img/P099/kf071.jpg" alt="画面 05:37" loading="lazy"><figcaption>画面 05:37</figcaption></figure>
+<p><span class="tx">更多的数据去学习，如果你使用端到端学习的方法。</span><span class="ts">05:39</span></p>
+<figure class="shot"><img src="img/P099/kf072.jpg" alt="画面 05:41" loading="lazy"><figcaption>画面 05:41</figcaption></figure>
+<p><span class="tx">让我来以一个更复杂的例子结束这个视频。</span><span class="ts">05:46</span></p>
+<figure class="shot"><img src="img/P099/kf073.jpg" alt="画面 05:48" loading="lazy"><figcaption>画面 05:48</figcaption></figure>
+<p><span class="tx">你或许知道我曾经花过一些时间去帮助。</span><span class="ts">05:51</span></p>
+<p><span class="tx">一个自动驾驶公司，Drive.ai。</span><span class="ts">05:53</span></p>
+<figure class="shot"><img src="img/P099/kf074.jpg" alt="画面 05:55" loading="lazy"><figcaption>画面 05:55</figcaption></figure>
+<p><span class="tx">所以，其实我对自动驾驶非常感兴趣。</span><span class="ts">05:56</span></p>
+<figure class="shot"><img src="img/P099/kf075.jpg" alt="画面 05:58" loading="lazy"><figcaption>画面 05:58</figcaption></figure>
+<p><span class="tx">所以我们怎么能建造一个自动驾驶的车呢。</span><span class="ts">06:01</span></p>
+<figure class="shot"><img src="img/P099/kf076.jpg" alt="画面 06:03" loading="lazy"><figcaption>画面 06:03</figcaption></figure>
+<p><span class="tx">这有一种办法你可以尝试。</span><span class="ts">06:04</span></p>
+<figure class="shot"><img src="img/P099/kf077.jpg" alt="画面 06:06" loading="lazy"><figcaption>画面 06:06</figcaption></figure>
+<p><span class="tx">而这不是一种端到端的深度学习方法。</span><span class="ts">06:07</span></p>
+<p><span class="tx">你可以将汽车前面的图像作为输入。</span><span class="ts">06:09</span></p>
+<figure class="shot"><img src="img/P099/kf078.jpg" alt="画面 06:11" loading="lazy"><figcaption>画面 06:11</figcaption></figure>
+<p><span class="tx">例如雷达，车载点烟器或其他的传感器。</span><span class="ts">06:16</span></p>
+<p><span class="tx">但是为了简化表示。</span><span class="ts">06:18</span></p>
+<figure class="shot"><img src="img/P099/kf079.jpg" alt="画面 06:18" loading="lazy"><figcaption>画面 06:18</figcaption></figure>
+<p><span class="tx">我们只用一张有关你的车前面或者周围的图像。</span><span class="ts">06:20</span></p>
+<figure class="shot"><img src="img/P099/kf080.jpg" alt="画面 06:22" loading="lazy"><figcaption>画面 06:22</figcaption></figure>
+<p><span class="tx">为了能够安全地驾驶。</span><span class="ts">06:25</span></p>
+<figure class="shot"><img src="img/P099/kf081.jpg" alt="画面 06:27" loading="lazy"><figcaption>画面 06:27</figcaption></figure>
+<p><span class="tx">你需要监测其他的车辆和行人。</span><span class="ts">06:29</span></p>
+<p><span class="tx">当然，你还需要监测其他的东西。</span><span class="ts">06:34</span></p>
+<p><span class="tx">但是我们在这里仅仅展示一个简化的模型。</span><span class="ts">06:36</span></p>
+<figure class="shot"><img src="img/P099/kf082.jpg" alt="画面 06:38" loading="lazy"><figcaption>画面 06:38</figcaption></figure>
+<p><span class="tx">在检测到其他的车辆和行人的位置后。</span><span class="ts">06:39</span></p>
+<figure class="shot"><img src="img/P099/kf083.jpg" alt="画面 06:41" loading="lazy"><figcaption>画面 06:41</figcaption></figure>
+<p><span class="tx">你需要为你的车辆规划路径。</span><span class="ts">06:43</span></p>
+<figure class="shot"><img src="img/P099/kf084.jpg" alt="画面 06:45" loading="lazy"><figcaption>画面 06:45</figcaption></figure>
+<p><span class="tx">换言之。</span><span class="ts">06:49</span></p>
+<p><span class="tx">如果你监测到其他的车辆的位置。</span><span class="ts">06:51</span></p>
+<p><span class="tx">或者行人的位置，你需要决定如何行驶你的车辆。</span><span class="ts">06:55</span></p>
+<figure class="shot"><img src="img/P099/kf085.jpg" alt="画面 06:57" loading="lazy"><figcaption>画面 06:57</figcaption></figure>
+<p><span class="tx">以及在下面的几秒中按照什么路线驾驶。</span><span class="ts">06:59</span></p>
+<figure class="shot"><img src="img/P099/kf086.jpg" alt="画面 07:01" loading="lazy"><figcaption>画面 07:01</figcaption></figure>
+<p><span class="tx">在已经为你的车辆规划好确切的路径之后。</span><span class="ts">07:03</span></p>
+<figure class="shot"><img src="img/P099/kf087.jpg" alt="画面 07:05" loading="lazy"><figcaption>画面 07:05</figcaption></figure>
+<p><span class="tx">我们从一个俯视的角度来看一条路，这个是你的车。</span><span class="ts">07:09</span></p>
+<figure class="shot"><img src="img/P099/kf088.jpg" alt="画面 07:11" loading="lazy"><figcaption>画面 07:11</figcaption></figure>
+<p><span class="tx">或许你已经决定了驾驶路线。</span><span class="ts">07:15</span></p>
+<figure class="shot"><img src="img/P099/kf089.jpg" alt="画面 07:17" loading="lazy"><figcaption>画面 07:17</figcaption></figure>
+<p><span class="tx">这个就是你的路径。</span><span class="ts">07:18</span></p>
+<p><span class="tx">然后你需要生成正确的转角来沿这条路径行驶。</span><span class="ts">07:19</span></p>
+<figure class="shot"><img src="img/P099/kf090.jpg" alt="画面 07:21" loading="lazy"><figcaption>画面 07:21</figcaption></figure>
+<p><span class="tx">当然还需要有正确的加速和刹车指令。</span><span class="ts">07:26</span></p>
+<figure class="shot"><img src="img/P099/kf091.jpg" alt="画面 07:28" loading="lazy"><figcaption>画面 07:28</figcaption></figure>
+<p><span class="tx">因此从接收你的图像或传感器输入到监测车辆和行人。</span><span class="ts">07:29</span></p>
+<figure class="shot"><img src="img/P099/kf092.jpg" alt="画面 07:31" loading="lazy"><figcaption>画面 07:31</figcaption></figure>
+<p><span class="tx">这些任务就可以使用深度学习来实现。</span><span class="ts">07:34</span></p>
+<figure class="shot"><img src="img/P099/kf093.jpg" alt="画面 07:36" loading="lazy"><figcaption>画面 07:36</figcaption></figure>
+<p><span class="tx">但是当你已经明确了其他车辆和行人要去哪里。</span><span class="ts">07:38</span></p>
+<figure class="shot"><img src="img/P099/kf094.jpg" alt="画面 07:40" loading="lazy"><figcaption>画面 07:40</figcaption></figure>
+<p><span class="tx">选择一条正确的路径去驾驶你的车辆。</span><span class="ts">07:41</span></p>
+<figure class="shot"><img src="img/P099/kf095.jpg" alt="画面 07:43" loading="lazy"><figcaption>画面 07:43</figcaption></figure>
+<p><span class="tx">这件事通常不是用深度学习实现的。</span><span class="ts">07:46</span></p>
+<p><span class="tx">相反，这项任务是由一个叫做“运动规划”的软件实现的。</span><span class="ts">07:48</span></p>
+<figure class="shot"><img src="img/P099/kf096.jpg" alt="画面 07:50" loading="lazy"><figcaption>画面 07:50</figcaption></figure>
+<p><span class="tx">如果你参加过一门机器人学习的课程，你会更了解运动计划。</span><span class="ts">07:52</span></p>
+<figure class="shot"><img src="img/P099/kf097.jpg" alt="画面 07:54" loading="lazy"><figcaption>画面 07:54</figcaption></figure>
+<p><span class="tx">当你决定了你想驾驶车辆形式的路线。</span><span class="ts">07:56</span></p>
+<figure class="shot"><img src="img/P099/kf098.jpg" alt="画面 07:58" loading="lazy"><figcaption>画面 07:58</figcaption></figure>
+<p><span class="tx">会有一些其他的算法。</span><span class="ts">08:00</span></p>
+<p><span class="tx">我们说这是一种控制算法，来作出准确的决策。</span><span class="ts">08:01</span></p>
+<figure class="shot"><img src="img/P099/kf099.jpg" alt="画面 08:03" loading="lazy"><figcaption>画面 08:03</figcaption></figure>
+<p><span class="tx">来决定到底要转多少方向。</span><span class="ts">08:07</span></p>
+<figure class="shot"><img src="img/P099/kf100.jpg" alt="画面 08:09" loading="lazy"><figcaption>画面 08:09</figcaption></figure>
+<p><span class="tx">和需要做多少加速或者减速。</span><span class="ts">08:10</span></p>
+<figure class="shot"><img src="img/P099/kf101.jpg" alt="画面 08:12" loading="lazy"><figcaption>画面 08:12</figcaption></figure>
+<p><span class="tx">所以，我认为这个例子说明的是。</span><span class="ts">08:14</span></p>
+<figure class="shot"><img src="img/P099/kf102.jpg" alt="画面 08:16" loading="lazy"><figcaption>画面 08:16</figcaption></figure>
+<figure class="shot"><img src="img/P099/kf103.jpg" alt="画面 08:19" loading="lazy"><figcaption>画面 08:19</figcaption></figure>
+<p><span class="tx">来学习一些些单独的组成部分，当应用监督式学习。</span><span class="ts">08:22</span></p>
+<figure class="shot"><img src="img/P099/kf104.jpg" alt="画面 08:24" loading="lazy"><figcaption>画面 08:24</figcaption></figure>
+<p><span class="tx">你应该认真选择一种 X 到 Y 的映射类型。</span><span class="ts">08:31</span></p>
+<figure class="shot"><img src="img/P099/kf105.jpg" alt="画面 08:33" loading="lazy"><figcaption>画面 08:33</figcaption></figure>
+<p><span class="tx">这可以根据你想要学习的任务。</span><span class="ts">08:38</span></p>
+<figure class="shot"><img src="img/P099/kf106.jpg" alt="画面 08:40" loading="lazy"><figcaption>画面 08:40</figcaption></figure>
+<p><span class="tx">能香得到数据来判断。</span><span class="ts">08:45</span></p>
+<figure class="shot"><img src="img/P099/kf107.jpg" alt="画面 08:47" loading="lazy"><figcaption>画面 08:47</figcaption></figure>
+<p><span class="tx">相比之下，我们很高兴去讨论。</span><span class="ts">08:49</span></p>
+<figure class="shot"><img src="img/P099/kf108.jpg" alt="画面 08:51" loading="lazy"><figcaption>画面 08:51</figcaption></figure>
+<p><span class="tx">单纯的端对端学习，当你输入一张图像。</span><span class="ts">08:52</span></p>
+<figure class="shot"><img src="img/P099/kf109.jpg" alt="画面 08:54" loading="lazy"><figcaption>画面 08:54</figcaption></figure>
+<p><span class="tx">然后直接得到驾驶方向。</span><span class="ts">08:55</span></p>
+<figure class="shot"><img src="img/P099/kf110.jpg" alt="画面 08:57" loading="lazy"><figcaption>画面 08:57</figcaption></figure>
+<p><span class="tx">但是根据数据的可用性。</span><span class="ts">08:58</span></p>
+<p><span class="tx">和我们如今可以用神经网络学习东西的类型。</span><span class="ts">09:05</span></p>
+<figure class="shot"><img src="img/P099/kf111.jpg" alt="画面 09:07" loading="lazy"><figcaption>画面 09:07</figcaption></figure>
+<p><span class="tx">这个其实并不是最有希望的方式。</span><span class="ts">09:09</span></p>
+<figure class="shot"><img src="img/P099/kf112.jpg" alt="画面 09:11" loading="lazy"><figcaption>画面 09:11</figcaption></figure>
+<p><span class="tx">或者不是我认为团队能得到的最好方法。</span><span class="ts">09:13</span></p>
+<figure class="shot"><img src="img/P099/kf113.jpg" alt="画面 09:15" loading="lazy"><figcaption>画面 09:15</figcaption></figure>
+<p><span class="tx">我认为这种纯粹的端对端学习方式&gt;。</span><span class="ts">09:19</span></p>
+<figure class="shot"><img src="img/P099/kf114.jpg" alt="画面 09:21" loading="lazy"><figcaption>画面 09:21</figcaption></figure>
+<p><span class="tx">比这种复杂的方式，可行性更低&gt;。</span><span class="ts">09:23</span></p>
+<figure class="shot"><img src="img/P099/kf115.jpg" alt="画面 09:25" loading="lazy"><figcaption>画面 09:25</figcaption></figure>
+<p><span class="tx">考虑到数据可用性和我们现在训练神经网络的能力。</span><span class="ts">09:28</span></p>
+<figure class="shot"><img src="img/P099/kf116.jpg" alt="画面 09:30" loading="lazy"><figcaption>画面 09:30</figcaption></figure>
+<p><span class="tx">以上就是端对端深度学习。</span><span class="ts">09:33</span></p>
+<p><span class="tx">它有时候可以工作的很好。</span><span class="ts">09:36</span></p>
+<p><span class="tx">但是你也必须注意在何处使用。</span><span class="ts">09:39</span></p>
+<p><span class="tx">最后，感谢并恭喜你学习到这里。</span><span class="ts">09:43</span></p>
+<p><span class="tx">如果你完成了上周和本周的视频。</span><span class="ts">09:47</span></p>
+<p><span class="tx">我相信你已经变得更聪明、更具战略性。</span><span class="ts">09:51</span></p>
+<p><span class="tx">并且能更好的做出正确的优先级决策。</span><span class="ts">09:54</span></p>
+<p><span class="tx">来进一步完成你的机器学习项目。</span><span class="ts">09:58</span></p>
+<p><span class="tx">你甚至可能优于很多机器学习工程师。</span><span class="ts">10:02</span></p>
+<p><span class="tx">和我在硅谷看到的很多研究人员。</span><span class="ts">10:04</span></p>
+<p><span class="tx">所以恭喜你所学到的一切，我希望你也看一看。</span><span class="ts">10:07</span></p>
+<p><span class="tx">这周的作业问题，这将给你提供另一个机会。</span><span class="ts">10:12</span></p>
+<p><span class="tx">来实践这些想法，并确保你真正掌握了这些内容。</span><span class="ts">10:14</span></p>
+</main>
+<nav class="pager"><a href="P098.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P100.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 158 个带时间戳的段落、116 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P098.html" title="上一讲">↑</a><a href="P100.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

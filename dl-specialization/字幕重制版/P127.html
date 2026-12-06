@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 127 讲 3.4 卷积的滑动窗口实现 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程四 卷积神经网络</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 127 讲 3.4 卷积的滑动窗口实现</h1>
+<p class="lead"><span>课程四 卷积神经网络</span><span>第三周</span><span>11:08</span><span>分 P 127</span><span>152 段</span><span>116 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P126.html">← 上一讲</a><span class="mid">第 127 / 184 讲</span><a class="next" href="P128.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">上个视频中。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P127/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">你学到了滑动窗口（slidingwindows）目标检测算法。</span><span class="ts">00:02</span></p>
+<p><span class="tx">它运用了卷积神经网络（ConvNet）但是我们看到了它的速度太慢。</span><span class="ts">00:04</span></p>
+<p><span class="tx">在这个视频中你将学习如何用卷积的形式（convolutionally）来实现这个算法。</span><span class="ts">00:09</span></p>
+<p><span class="tx">让我们一起来看看为什么这么说。</span><span class="ts">00:14</span></p>
+<p><span class="tx">为了搭建一个用卷积实现的滑动窗口，让我们先来看一下。</span><span class="ts">00:15</span></p>
+<figure class="shot"><img src="img/P127/kf002.jpg" alt="画面 00:17" loading="lazy"><figcaption>画面 00:17</figcaption></figure>
+<p><span class="tx">如何将神经网络中的全连接（Fully-Connected）层转化成卷积层。</span><span class="ts">00:21</span></p>
+<figure class="shot"><img src="img/P127/kf003.jpg" alt="画面 00:23" loading="lazy"><figcaption>画面 00:23</figcaption></figure>
+<p><span class="tx">我们先在这张幻灯片上介绍（概念），然后在下一张上。</span><span class="ts">00:26</span></p>
+<figure class="shot"><img src="img/P127/kf004.jpg" alt="画面 00:28" loading="lazy"><figcaption>画面 00:28</figcaption></figure>
+<p><span class="tx">我们会用这张幻灯片上的概念，来展示如果进行卷积实现。</span><span class="ts">00:29</span></p>
+<figure class="shot"><img src="img/P127/kf005.jpg" alt="画面 00:31" loading="lazy"><figcaption>画面 00:31</figcaption></figure>
+<p><span class="tx">假设你的目标检测算法的输入是14×14×3的图像。</span><span class="ts">00:34</span></p>
+<figure class="shot"><img src="img/P127/kf006.jpg" alt="画面 00:37" loading="lazy"><figcaption>画面 00:37</figcaption></figure>
+<p><span class="tx">这是个很小的图像，只是用来说明。</span><span class="ts">00:40</span></p>
+<figure class="shot"><img src="img/P127/kf007.jpg" alt="画面 00:42" loading="lazy"><figcaption>画面 00:42</figcaption></figure>
+<p><span class="tx">假设算法用5x5的滤波器。</span><span class="ts">00:43</span></p>
+<p><span class="tx">然后假设用16个滤波器也就是把14x14x3映射到10x10x16上。</span><span class="ts">00:46</span></p>
+<figure class="shot"><img src="img/P127/kf008.jpg" alt="画面 00:49" loading="lazy"><figcaption>画面 00:49</figcaption></figure>
+<p><span class="tx">然后做一个2x2的最大池化（maxpooling）把它缩小到5x5×16。</span><span class="ts">00:53</span></p>
+<p><span class="tx">随后有一个全连接层连接到400个（神经）单元上。</span><span class="ts">00:57</span></p>
+<figure class="shot"><img src="img/P127/kf009.jpg" alt="画面 00:59" loading="lazy"><figcaption>画面 00:59</figcaption></figure>
+<p><span class="tx">然后另一个全连接层，最后用一个 Softmax 单元输出一个 y。</span><span class="ts">01:02</span></p>
+<figure class="shot"><img src="img/P127/kf010.jpg" alt="画面 01:04" loading="lazy"><figcaption>画面 01:04</figcaption></figure>
+<p><span class="tx">为了做我们马上要做出的改变。</span><span class="ts">01:08</span></p>
+<figure class="shot"><img src="img/P127/kf011.jpg" alt="画面 01:10" loading="lazy"><figcaption>画面 01:10</figcaption></figure>
+<p><span class="tx">我要修改一下这张图。</span><span class="ts">01:12</span></p>
+<figure class="shot"><img src="img/P127/kf012.jpg" alt="画面 01:14" loading="lazy"><figcaption>画面 01:14</figcaption></figure>
+<p><span class="tx">我将输出 y 改为4个数字。</span><span class="ts">01:15</span></p>
+<p><span class="tx">分别代表分类到 softmax 分类单元。</span><span class="ts">01:19</span></p>
+<p><span class="tx">所区分的4个类别中每一类的概率。</span><span class="ts">01:21</span></p>
+<figure class="shot"><img src="img/P127/kf013.jpg" alt="画面 01:23" loading="lazy"><figcaption>画面 01:23</figcaption></figure>
+<p><span class="tx">这4个类别可以是。</span><span class="ts">01:27</span></p>
+<figure class="shot"><img src="img/P127/kf014.jpg" alt="画面 01:29" loading="lazy"><figcaption>画面 01:29</figcaption></figure>
+<p><span class="tx">行人、汽车、摩托车和背景，或者其他东西。</span><span class="ts">01:32</span></p>
+<figure class="shot"><img src="img/P127/kf015.jpg" alt="画面 01:34" loading="lazy"><figcaption>画面 01:34</figcaption></figure>
+<p><span class="tx">现在我想做的是展示。</span><span class="ts">01:36</span></p>
+<figure class="shot"><img src="img/P127/kf016.jpg" alt="画面 01:38" loading="lazy"><figcaption>画面 01:38</figcaption></figure>
+<p><span class="tx">如何将这些层转化成卷积层。</span><span class="ts">01:39</span></p>
+<p><span class="tx">这是一个卷积神经网络，前几层和之前相同。</span><span class="ts">01:43</span></p>
+<p><span class="tx">现在，实现这一层全连接层的一个方式。</span><span class="ts">01:48</span></p>
+<figure class="shot"><img src="img/P127/kf017.jpg" alt="画面 01:50" loading="lazy"><figcaption>画面 01:50</figcaption></figure>
+<p><span class="tx">是用5×5的滤波器。</span><span class="ts">01:51</span></p>
+<figure class="shot"><img src="img/P127/kf018.jpg" alt="画面 01:53" loading="lazy"><figcaption>画面 01:53</figcaption></figure>
+<p><span class="tx">让我们用400个5×5的滤波器。</span><span class="ts">01:55</span></p>
+<figure class="shot"><img src="img/P127/kf019.jpg" alt="画面 01:57" loading="lazy"><figcaption>画面 01:57</figcaption></figure>
+<p><span class="tx">如果你拿一个和5x5x16的图像和一个5x5的滤波器做卷积操作。</span><span class="ts">02:03</span></p>
+<figure class="shot"><img src="img/P127/kf020.jpg" alt="画面 02:11" loading="lazy"><figcaption>画面 02:11</figcaption></figure>
+<p><span class="tx">因为按照惯例，这个滤波器要作用于全部16个通道。</span><span class="ts">02:14</span></p>
+<figure class="shot"><img src="img/P127/kf021.jpg" alt="画面 02:16" loading="lazy"><figcaption>画面 02:16</figcaption></figure>
+<p><span class="tx">所以这个16和这个16要匹配，这样输出就必须是1x1。</span><span class="ts">02:20</span></p>
+<figure class="shot"><img src="img/P127/kf022.jpg" alt="画面 02:22" loading="lazy"><figcaption>画面 02:22</figcaption></figure>
+<p><span class="tx">如果你有400个这样的5X5x16的滤波器。</span><span class="ts">02:26</span></p>
+<figure class="shot"><img src="img/P127/kf023.jpg" alt="画面 02:28" loading="lazy"><figcaption>画面 02:28</figcaption></figure>
+<p><span class="tx">那么输出的维度就是1x1x400。</span><span class="ts">02:31</span></p>
+<figure class="shot"><img src="img/P127/kf024.jpg" alt="画面 02:33" loading="lazy"><figcaption>画面 02:33</figcaption></figure>
+<p><span class="tx">所以与其只是把这400个看做一组节点。</span><span class="ts">02:37</span></p>
+<figure class="shot"><img src="img/P127/kf025.jpg" alt="画面 02:39" loading="lazy"><figcaption>画面 02:39</figcaption></figure>
+<p><span class="tx">我们将把它看做个1x1x400的体。</span><span class="ts">02:41</span></p>
+<figure class="shot"><img src="img/P127/kf026.jpg" alt="画面 02:43" loading="lazy"><figcaption>画面 02:43</figcaption></figure>
+<p><span class="tx">数学操作上来讲，这和一个全连接层是一样的！</span><span class="ts">02:45</span></p>
+<figure class="shot"><img src="img/P127/kf027.jpg" alt="画面 02:47" loading="lazy"><figcaption>画面 02:47</figcaption></figure>
+<p><span class="tx">个都对应一个维度为5x5×16的滤波器因为这400个节点中的每。</span><span class="ts">02:51</span></p>
+<figure class="shot"><img src="img/P127/kf028.jpg" alt="画面 02:53" loading="lazy"><figcaption>画面 02:53</figcaption></figure>
+<p><span class="tx">也就是说这400个值中的每一个都是。</span><span class="ts">02:58</span></p>
+<p><span class="tx">这5×5×16个前一层的激活值，输入某个任意的线性方程的结果。</span><span class="ts">03:00</span></p>
+<figure class="shot"><img src="img/P127/kf029.jpg" alt="画面 03:02" loading="lazy"><figcaption>画面 03:02</figcaption></figure>
+<p><span class="tx">为了实现下一个卷积层接下来。</span><span class="ts">03:08</span></p>
+<figure class="shot"><img src="img/P127/kf030.jpg" alt="画面 03:10" loading="lazy"><figcaption>画面 03:10</figcaption></figure>
+<p><span class="tx">我们将实现-个11的卷积。</span><span class="ts">03:11</span></p>
+<p><span class="tx">如果你有400个1x1的滤波器。</span><span class="ts">03:15</span></p>
+<figure class="shot"><img src="img/P127/kf031.jpg" alt="画面 03:17" loading="lazy"><figcaption>画面 03:17</figcaption></figure>
+<p><span class="tx">那么下一层（的维度）也是1x1x400。</span><span class="ts">03:19</span></p>
+<figure class="shot"><img src="img/P127/kf032.jpg" alt="画面 03:21" loading="lazy"><figcaption>画面 03:21</figcaption></figure>
+<p><span class="tx">这就得到了这个全连接层。</span><span class="ts">03:25</span></p>
+<figure class="shot"><img src="img/P127/kf033.jpg" alt="画面 03:27" loading="lazy"><figcaption>画面 03:27</figcaption></figure>
+<p><span class="tx">最后我们还将用个1的滤波器。</span><span class="ts">03:29</span></p>
+<figure class="shot"><img src="img/P127/kf034.jpg" alt="画面 03:31" loading="lazy"><figcaption>画面 03:31</figcaption></figure>
+<p><span class="tx">然后是 Softmax 激活。</span><span class="ts">03:36</span></p>
+<p><span class="tx">以输出。</span><span class="ts">03:38</span></p>
+<figure class="shot"><img src="img/P127/kf035.jpg" alt="画面 03:38" loading="lazy"><figcaption>画面 03:38</figcaption></figure>
+<p><span class="tx">以对应（上面的）这个网络输出的4个数学。</span><span class="ts">03:41</span></p>
+<figure class="shot"><img src="img/P127/kf036.jpg" alt="画面 03:43" loading="lazy"><figcaption>画面 03:43</figcaption></figure>
+<p><span class="tx">这个过程，展示了如何将全连接网络层。</span><span class="ts">03:47</span></p>
+<figure class="shot"><img src="img/P127/kf037.jpg" alt="画面 03:49" loading="lazy"><figcaption>画面 03:49</figcaption></figure>
+<p><span class="tx">用卷积层来实现。</span><span class="ts">03:50</span></p>
+<figure class="shot"><img src="img/P127/kf038.jpg" alt="画面 03:52" loading="lazy"><figcaption>画面 03:52</figcaption></figure>
+<p><span class="tx">从而可以将这些单元。</span><span class="ts">03:55</span></p>
+<figure class="shot"><img src="img/P127/kf039.jpg" alt="画面 03:57" loading="lazy"><figcaption>画面 03:57</figcaption></figure>
+<figure class="shot"><img src="img/P127/kf040.jpg" alt="画面 04:00" loading="lazy"><figcaption>画面 04:00</figcaption></figure>
+<p><span class="tx">在这一转化之后。</span><span class="ts">04:03</span></p>
+<p><span class="tx">让我们来看一下你怎么样用卷积的形式来实现滑动窗口目标识别。</span><span class="ts">04:07</span></p>
+<figure class="shot"><img src="img/P127/kf041.jpg" alt="画面 04:09" loading="lazy"><figcaption>画面 04:09</figcaption></figure>
+<p><span class="tx">这个幻灯片上展示的内容根据是 OverFeat 论文。</span><span class="ts">04:12</span></p>
+<figure class="shot"><img src="img/P127/kf042.jpg" alt="画面 04:14" loading="lazy"><figcaption>画面 04:14</figcaption></figure>
+<figure class="shot"><img src="img/P127/kf043.jpg" alt="画面 04:19" loading="lazy"><figcaption>画面 04:19</figcaption></figure>
+<p><span class="tx">假设你的滑动窗口卷积神经网络的输入是14×14x3的图像。</span><span class="ts">04:25</span></p>
+<figure class="shot"><img src="img/P127/kf044.jpg" alt="画面 04:27" loading="lazy"><figcaption>画面 04:27</figcaption></figure>
+<p><span class="tx">同样我在幻灯片里用小的尺寸，比如14×14的图像。</span><span class="ts">04:32</span></p>
+<figure class="shot"><img src="img/P127/kf045.jpg" alt="画面 04:34" loading="lazy"><figcaption>画面 04:34</figcaption></figure>
+<p><span class="tx">主要是为了简化示范。</span><span class="ts">04:36</span></p>
+<figure class="shot"><img src="img/P127/kf046.jpg" alt="画面 04:38" loading="lazy"><figcaption>画面 04:38</figcaption></figure>
+<p><span class="tx">与之前相同，你有一个这样的神经网路。</span><span class="ts">04:41</span></p>
+<figure class="shot"><img src="img/P127/kf047.jpg" alt="画面 04:44" loading="lazy"><figcaption>画面 04:44</figcaption></figure>
+<p><span class="tx">最终的输出是一个1×1×14的体。</span><span class="ts">04:45</span></p>
+<figure class="shot"><img src="img/P127/kf048.jpg" alt="画面 04:47" loading="lazy"><figcaption>画面 04:47</figcaption></figure>
+<p><span class="tx">也就是 Softmax 单元的输出。</span><span class="ts">04:50</span></p>
+<figure class="shot"><img src="img/P127/kf049.jpg" alt="画面 04:52" loading="lazy"><figcaption>画面 04:52</figcaption></figure>
+<p><span class="tx">同样，为了简化绘图。</span><span class="ts">04:53</span></p>
+<figure class="shot"><img src="img/P127/kf050.jpg" alt="画面 04:57" loading="lazy"><figcaption>画面 04:57</figcaption></figure>
+<p><span class="tx">或者10x10x16也应该是体。</span><span class="ts">05:02</span></p>
+<p><span class="tx">不过为了简化幻灯片上的绘图。</span><span class="ts">05:03</span></p>
+<figure class="shot"><img src="img/P127/kf051.jpg" alt="画面 05:04" loading="lazy"><figcaption>画面 05:04</figcaption></figure>
+<p><span class="tx">我就只画出这些体的前向的面。</span><span class="ts">05:05</span></p>
+<figure class="shot"><img src="img/P127/kf052.jpg" alt="画面 05:07" loading="lazy"><figcaption>画面 05:07</figcaption></figure>
+<p><span class="tx">不画出1x1x400的体。</span><span class="ts">05:08</span></p>
+<p><span class="tx">只画1×1的部分。</span><span class="ts">05:11</span></p>
+<p><span class="tx">也就是丢掉这些绘图里的3维部分。</span><span class="ts">05:15</span></p>
+<figure class="shot"><img src="img/P127/kf053.jpg" alt="画面 05:17" loading="lazy"><figcaption>画面 05:17</figcaption></figure>
+<p><span class="tx">假设你的卷积神经网络的输入14×14的图像。</span><span class="ts">05:20</span></p>
+<figure class="shot"><img src="img/P127/kf054.jpg" alt="画面 05:22" loading="lazy"><figcaption>画面 05:22</figcaption></figure>
+<p><span class="tx">或者是说14x14x3的图像而你的测试集里的图像（的维度）是16x16x3。</span><span class="ts">05:24</span></p>
+<figure class="shot"><img src="img/P127/kf055.jpg" alt="画面 05:28" loading="lazy"><figcaption>画面 05:28</figcaption></figure>
+<p><span class="tx">也就是现在把这条黄色的边加到图像的边缘。</span><span class="ts">05:29</span></p>
+<figure class="shot"><img src="img/P127/kf056.jpg" alt="画面 05:31" loading="lazy"><figcaption>画面 05:31</figcaption></figure>
+<p><span class="tx">在原来的滑动窗口算法中。</span><span class="ts">05:34</span></p>
+<figure class="shot"><img src="img/P127/kf057.jpg" alt="画面 05:36" loading="lazy"><figcaption>画面 05:36</figcaption></figure>
+<p><span class="tx">你可以把蓝色的区域输入到卷积神经网络中。</span><span class="ts">05:37</span></p>
+<figure class="shot"><img src="img/P127/kf058.jpg" alt="画面 05:39" loading="lazy"><figcaption>画面 05:39</figcaption></figure>
+<p><span class="tx">运行一次来得到分类结果0或1，然后向下滑动一点。</span><span class="ts">05:42</span></p>
+<figure class="shot"><img src="img/P127/kf059.jpg" alt="画面 05:44" loading="lazy"><figcaption>画面 05:44</figcaption></figure>
+<p><span class="tx">这里我们用两个像素点的步长然后你可以向右滑动。</span><span class="ts">05:47</span></p>
+<figure class="shot"><img src="img/P127/kf060.jpg" alt="画面 05:49" loading="lazy"><figcaption>画面 05:49</figcaption></figure>
+<p><span class="tx">两个像素，将这个绿色的矩形区域。</span><span class="ts">05:54</span></p>
+<figure class="shot"><img src="img/P127/kf061.jpg" alt="画面 05:56" loading="lazy"><figcaption>画面 05:56</figcaption></figure>
+<p><span class="tx">输入到卷积神经网络中。</span><span class="ts">05:57</span></p>
+<p><span class="tx">然后完整运算一次卷积神经网络来得到又一个标记0或1。</span><span class="ts">06:00</span></p>
+<figure class="shot"><img src="img/P127/kf062.jpg" alt="画面 06:02" loading="lazy"><figcaption>画面 06:02</figcaption></figure>
+<p><span class="tx">之后你可以输入。</span><span class="ts">06:03</span></p>
+<figure class="shot"><img src="img/P127/kf063.jpg" alt="画面 06:05" loading="lazy"><figcaption>画面 06:05</figcaption></figure>
+<p><span class="tx">这个橙色的区域，然后再运行一次来得到标记。</span><span class="ts">06:06</span></p>
+<figure class="shot"><img src="img/P127/kf064.jpg" alt="画面 06:08" loading="lazy"><figcaption>画面 06:08</figcaption></figure>
+<p><span class="tx">第四次，也是最后一次，输入右下角这个紫色矩形的区域。</span><span class="ts">06:13</span></p>
+<figure class="shot"><img src="img/P127/kf065.jpg" alt="画面 06:15" loading="lazy"><figcaption>画面 06:15</figcaption></figure>
+<p><span class="tx">也就是说在这个相当小的16x16x3的图像上进行滑动窗口运算。</span><span class="ts">06:22</span></p>
+<figure class="shot"><img src="img/P127/kf066.jpg" alt="画面 06:24" loading="lazy"><figcaption>画面 06:24</figcaption></figure>
+<p><span class="tx">你就需要运行这个卷积神经网络4次来得到4个标记。</span><span class="ts">06:27</span></p>
+<figure class="shot"><img src="img/P127/kf067.jpg" alt="画面 06:29" loading="lazy"><figcaption>画面 06:29</figcaption></figure>
+<p><span class="tx">不过事实上，这里面的很多。</span><span class="ts">06:33</span></p>
+<p><span class="tx">运行卷积神经网络的计算是重复的。</span><span class="ts">06:35</span></p>
+<figure class="shot"><img src="img/P127/kf068.jpg" alt="画面 06:37" loading="lazy"><figcaption>画面 06:37</figcaption></figure>
+<p><span class="tx">所以对滑动窗口的卷积方式的实现。</span><span class="ts">06:39</span></p>
+<figure class="shot"><img src="img/P127/kf069.jpg" alt="画面 06:41" loading="lazy"><figcaption>画面 06:41</figcaption></figure>
+<p><span class="tx">是让这4次卷积神经网络的前向（forwardpass）运算共享计算过程。</span><span class="ts">06:43</span></p>
+<figure class="shot"><img src="img/P127/kf070.jpg" alt="画面 06:45" loading="lazy"><figcaption>画面 06:45</figcaption></figure>
+<p><span class="tx">具体来说，你可以这么做。</span><span class="ts">06:49</span></p>
+<p><span class="tx">你可以运行这个卷积神经网络，用同样的参数。</span><span class="ts">06:50</span></p>
+<figure class="shot"><img src="img/P127/kf071.jpg" alt="画面 06:52" loading="lazy"><figcaption>画面 06:52</figcaption></figure>
+<p><span class="tx">相同的5x5滤波器。</span><span class="ts">06:55</span></p>
+<p><span class="tx">运行同样的16个5x5的滤波器。</span><span class="ts">06:57</span></p>
+<figure class="shot"><img src="img/P127/kf072.jpg" alt="画面 06:57" loading="lazy"><figcaption>画面 06:57</figcaption></figure>
+<p><span class="tx">现在你得到一个12×12x16的输出。</span><span class="ts">07:01</span></p>
+<figure class="shot"><img src="img/P127/kf073.jpg" alt="画面 07:03" loading="lazy"><figcaption>画面 07:03</figcaption></figure>
+<p><span class="tx">然后像之前一样，做最大池化（maxpool）。</span><span class="ts">07:05</span></p>
+<figure class="shot"><img src="img/P127/kf074.jpg" alt="画面 07:07" loading="lazy"><figcaption>画面 07:07</figcaption></figure>
+<p><span class="tx">得到一个6x6x16（维度。</span><span class="ts">07:08</span></p>
+<p><span class="tx">使用相同的400个5x5的滤波器得到一个2×2x40的卷。</span><span class="ts">07:10</span></p>
+<figure class="shot"><img src="img/P127/kf075.jpg" alt="画面 07:12" loading="lazy"><figcaption>画面 07:12</figcaption></figure>
+<p><span class="tx">也就不再是一个1x1x400的卷。</span><span class="ts">07:19</span></p>
+<figure class="shot"><img src="img/P127/kf076.jpg" alt="画面 07:21" loading="lazy"><figcaption>画面 07:21</figcaption></figure>
+<p><span class="tx">而是得到一个2x2x400的卷。</span><span class="ts">07:25</span></p>
+<figure class="shot"><img src="img/P127/kf077.jpg" alt="画面 07:27" loading="lazy"><figcaption>画面 07:27</figcaption></figure>
+<p><span class="tx">再经过一个1×1滤波器（卷积。</span><span class="ts">07:30</span></p>
+<figure class="shot"><img src="img/P127/kf078.jpg" alt="画面 07:32" loading="lazy"><figcaption>画面 07:32</figcaption></figure>
+<figure class="shot"><img src="img/P127/kf079.jpg" alt="画面 07:35" loading="lazy"><figcaption>画面 07:35</figcaption></figure>
+<p><span class="tx">再做一次，你就得到一个。</span><span class="ts">07:38</span></p>
+<figure class="shot"><img src="img/P127/kf080.jpg" alt="画面 07:40" loading="lazy"><figcaption>画面 07:40</figcaption></figure>
+<p><span class="tx">维度为2x2x4的输出体，而不是1x1x4。</span><span class="ts">07:41</span></p>
+<figure class="shot"><img src="img/P127/kf081.jpg" alt="画面 07:43" loading="lazy"><figcaption>画面 07:43</figcaption></figure>
+<p><span class="tx">可以发现，这个蓝色的1x1x4的子域。</span><span class="ts">07:45</span></p>
+<figure class="shot"><img src="img/P127/kf082.jpg" alt="画面 07:47" loading="lazy"><figcaption>画面 07:47</figcaption></figure>
+<p><span class="tx">包含的就是对（输入中）左上的这个14×14的部分图像做（原来的）卷积运算的结果。</span><span class="ts">07:50</span></p>
+<figure class="shot"><img src="img/P127/kf083.jpg" alt="画面 07:52" loading="lazy"><figcaption>画面 07:52</figcaption></figure>
+<p><span class="tx">这个右上角的1x1x4的体包含右上部分的结果。</span><span class="ts">07:55</span></p>
+<figure class="shot"><img src="img/P127/kf084.jpg" alt="画面 07:57" loading="lazy"><figcaption>画面 07:57</figcaption></figure>
+<p><span class="tx">左下包含的是。</span><span class="ts">08:02</span></p>
+<figure class="shot"><img src="img/P127/kf085.jpg" alt="画面 08:04" loading="lazy"><figcaption>画面 08:04</figcaption></figure>
+<p><span class="tx">对左下部分14×14的部分做卷积神经网络运算的结果。</span><span class="ts">08:05</span></p>
+<figure class="shot"><img src="img/P127/kf086.jpg" alt="画面 08:07" loading="lazy"><figcaption>画面 08:07</figcaption></figure>
+<p><span class="tx">右下1×1x4的数据体包含的是。</span><span class="ts">08:09</span></p>
+<figure class="shot"><img src="img/P127/kf087.jpg" alt="画面 08:11" loading="lazy"><figcaption>画面 08:11</figcaption></figure>
+<p><span class="tx">和对右下部分图像14×14的部分做卷积神经网络运算一样的结果。</span><span class="ts">08:14</span></p>
+<figure class="shot"><img src="img/P127/kf088.jpg" alt="画面 08:16" loading="lazy"><figcaption>画面 08:16</figcaption></figure>
+<p><span class="tx">如果你一步一步经过所有的运算过程。</span><span class="ts">08:19</span></p>
+<p><span class="tx">例如让我们来看一下绿色的部分。</span><span class="ts">08:21</span></p>
+<figure class="shot"><img src="img/P127/kf089.jpg" alt="画面 08:23" loading="lazy"><figcaption>画面 08:23</figcaption></figure>
+<p><span class="tx">如果你只裁剪出这个部分。</span><span class="ts">08:24</span></p>
+<p><span class="tx">然后让它经过卷积神经网络的运算。</span><span class="ts">08:26</span></p>
+<figure class="shot"><img src="img/P127/kf090.jpg" alt="画面 08:28" loading="lazy"><figcaption>画面 08:28</figcaption></figure>
+<p><span class="tx">那么第一层的激活值会刚好在这个区域里。</span><span class="ts">08:30</span></p>
+<figure class="shot"><img src="img/P127/kf091.jpg" alt="画面 08:32" loading="lazy"><figcaption>画面 08:32</figcaption></figure>
+<p><span class="tx">下一层最大池化后得到的激活值就会。</span><span class="ts">08:35</span></p>
+<p><span class="tx">刚好在这个区域。</span><span class="ts">08:37</span></p>
+<figure class="shot"><img src="img/P127/kf092.jpg" alt="画面 08:39" loading="lazy"><figcaption>画面 08:39</figcaption></figure>
+<p><span class="tx">下一层、下下一层，以此类推。</span><span class="ts">08:41</span></p>
+<p><span class="tx">那么这个过程所做的。</span><span class="ts">08:44</span></p>
+<p><span class="tx">也就是这个卷积形式的实现做的。</span><span class="ts">08:45</span></p>
+<figure class="shot"><img src="img/P127/kf093.jpg" alt="画面 08:47" loading="lazy"><figcaption>画面 08:47</figcaption></figure>
+<p><span class="tx">就是不去强行在输入图像的4个子图像上分别。</span><span class="ts">08:48</span></p>
+<figure class="shot"><img src="img/P127/kf094.jpg" alt="画面 08:50" loading="lazy"><figcaption>画面 08:50</figcaption></figure>
+<figure class="shot"><img src="img/P127/kf095.jpg" alt="画面 08:53" loading="lazy"><figcaption>画面 08:53</figcaption></figure>
+<p><span class="tx">而是把4个合并成一个前向传播（forwardprop）运算。</span><span class="ts">08:55</span></p>
+<figure class="shot"><img src="img/P127/kf096.jpg" alt="画面 08:57" loading="lazy"><figcaption>画面 08:57</figcaption></figure>
+<p><span class="tx">从而利用这4个14×14的图像块的共同区域。</span><span class="ts">08:59</span></p>
+<figure class="shot"><img src="img/P127/kf097.jpg" alt="画面 09:01" loading="lazy"><figcaption>画面 09:01</figcaption></figure>
+<p><span class="tx">共享了大量的运算。</span><span class="ts">09:03</span></p>
+<figure class="shot"><img src="img/P127/kf098.jpg" alt="画面 09:05" loading="lazy"><figcaption>画面 09:05</figcaption></figure>
+<p><span class="tx">现在让我们来看一个更大的例子。</span><span class="ts">09:08</span></p>
+<p><span class="tx">假设你想在一个28×28x3的图像上使用滑动窗口。</span><span class="ts">09:10</span></p>
+<figure class="shot"><img src="img/P127/kf099.jpg" alt="画面 09:12" loading="lazy"><figcaption>画面 09:12</figcaption></figure>
+<p><span class="tx">事实证明。</span><span class="ts">09:15</span></p>
+<p><span class="tx">如果你用同样的方式进行前向传播你会得到一个8x8x4的输出。</span><span class="ts">09:17</span></p>
+<p><span class="tx">你会得到一个8x8x4的输出如果你用同样的方式进行前向传播。</span><span class="ts">09:19</span></p>
+<figure class="shot"><img src="img/P127/kf100.jpg" alt="画面 09:21" loading="lazy"><figcaption>画面 09:21</figcaption></figure>
+<p><span class="tx">这对应的是对这个14x14的区域使用滑动窗口算法。</span><span class="ts">09:22</span></p>
+<figure class="shot"><img src="img/P127/kf101.jpg" alt="画面 09:24" loading="lazy"><figcaption>画面 09:24</figcaption></figure>
+<figure class="shot"><img src="img/P127/kf102.jpg" alt="画面 09:30" loading="lazy"><figcaption>画面 09:30</figcaption></figure>
+<p><span class="tx">得到和左上角（区域）相对应的输出。</span><span class="ts">09:34</span></p>
+<figure class="shot"><img src="img/P127/kf103.jpg" alt="画面 09:36" loading="lazy"><figcaption>画面 09:36</figcaption></figure>
+<p><span class="tx">然后用两个像素的步长将窗口移动一次。</span><span class="ts">09:37</span></p>
+<figure class="shot"><img src="img/P127/kf104.jpg" alt="画面 09:39" loading="lazy"><figcaption>画面 09:39</figcaption></figure>
+<p><span class="tx">再移动一次，如此下去再移动一次、一共有8个位置。</span><span class="ts">09:40</span></p>
+<figure class="shot"><img src="img/P127/kf105.jpg" alt="画面 09:42" loading="lazy"><figcaption>画面 09:42</figcaption></figure>
+<p><span class="tx">这样得到第一行（的结果），一然后当你在图像中继续进行下去。</span><span class="ts">09:44</span></p>
+<figure class="shot"><img src="img/P127/kf106.jpg" alt="画面 09:46" loading="lazy"><figcaption>画面 09:46</figcaption></figure>
+<p><span class="tx">你可以得到所有8x8x4的输出。</span><span class="ts">09:49</span></p>
+<figure class="shot"><img src="img/P127/kf107.jpg" alt="画面 09:51" loading="lazy"><figcaption>画面 09:51</figcaption></figure>
+<figure class="shot"><img src="img/P127/kf108.jpg" alt="画面 09:56" loading="lazy"><figcaption>画面 09:56</figcaption></figure>
+<p><span class="tx">这个过程相当于在原来的图像上以2为步长运行神经网络。</span><span class="ts">09:59</span></p>
+<figure class="shot"><img src="img/P127/kf109.jpg" alt="画面 10:01" loading="lazy"><figcaption>画面 10:01</figcaption></figure>
+<p><span class="tx">复习一下。</span><span class="ts">10:05</span></p>
+<figure class="shot"><img src="img/P127/kf110.jpg" alt="画面 10:07" loading="lazy"><figcaption>画面 10:07</figcaption></figure>
+<p><span class="tx">之前的方法是，裁剪出一个区域。</span><span class="ts">10:08</span></p>
+<p><span class="tx">我们假设这是14x14。</span><span class="ts">10:12</span></p>
+<p><span class="tx">让它通过卷积神经网络然后对旁边下一个区域如法炮制。</span><span class="ts">10:15</span></p>
+<figure class="shot"><img src="img/P127/kf111.jpg" alt="画面 10:17" loading="lazy"><figcaption>画面 10:17</figcaption></figure>
+<p><span class="tx">接着是下一个14×14的区域。</span><span class="ts">10:19</span></p>
+<figure class="shot"><img src="img/P127/kf112.jpg" alt="画面 10:21" loading="lazy"><figcaption>画面 10:21</figcaption></figure>
+<p><span class="tx">然后下一个区域、下一个区域。</span><span class="ts">10:22</span></p>
+<p><span class="tx">直到有可能这个（区域）识别出一辆车。</span><span class="ts">10:26</span></p>
+<p><span class="tx">但是现在，我们不顺序进行运输。</span><span class="ts">10:30</span></p>
+<p><span class="tx">利用之前幻灯片上展示的卷积形式的实现。</span><span class="ts">10:32</span></p>
+<figure class="shot"><img src="img/P127/kf113.jpg" alt="画面 10:34" loading="lazy"><figcaption>画面 10:34</figcaption></figure>
+<p><span class="tx">你可以实现对整张图像。</span><span class="ts">10:36</span></p>
+<p><span class="tx">比如整个28x28的区域，以卷积操作的形式。</span><span class="ts">10:38</span></p>
+<figure class="shot"><img src="img/P127/kf114.jpg" alt="画面 10:40" loading="lazy"><figcaption>画面 10:40</figcaption></figure>
+<p><span class="tx">进行一次这个大的卷积神经网络的前向传播同时得到得到所有的预测。</span><span class="ts">10:43</span></p>
+<figure class="shot"><img src="img/P127/kf115.jpg" alt="画面 10:45" loading="lazy"><figcaption>画面 10:45</figcaption></figure>
+<p><span class="tx">然后就有可能识别出这辆车的位置。</span><span class="ts">10:47</span></p>
+<figure class="shot"><img src="img/P127/kf116.jpg" alt="画面 10:49" loading="lazy"><figcaption>画面 10:49</figcaption></figure>
+<p><span class="tx">这就是如何用卷积的形式实现滑动窗口算法。</span><span class="ts">10:51</span></p>
+<p><span class="tx">这使得整个过程高效了很多。</span><span class="ts">10:54</span></p>
+<p><span class="tx">不过，这个算法仍然有一个弱点。</span><span class="ts">10:58</span></p>
+<p><span class="tx">那就是窗口边框的定位并不精确。</span><span class="ts">11:00</span></p>
+<p><span class="tx">在下一节视频中。</span><span class="ts">11:05</span></p>
+<p><span class="tx">让我们看看你应当如何解决这个问题。</span><span class="ts">11:06</span></p>
+</main>
+<nav class="pager"><a href="P126.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P128.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 152 个带时间戳的段落、116 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P126.html" title="上一讲">↑</a><a href="P128.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

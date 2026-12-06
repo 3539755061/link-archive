@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 40 讲 4.5 搭建深层神经网络块 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程一 神经网络和深度学习</span><span class="sep">›</span><span>第四周</span></p>
+<h1>第 40 讲 4.5 搭建深层神经网络块</h1>
+<p class="lead"><span>课程一 神经网络和深度学习</span><span>第四周</span><span>8:34</span><span>分 P 40</span><span>95 段</span><span>44 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P039.html">← 上一讲</a><span class="mid">第 40 / 184 讲</span><a class="next" href="P041.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">从本周以及。</span><span class="ts">00:01</span></p>
+<p><span class="tx">之前几周的视频里。</span><span class="ts">00:02</span></p>
+<figure class="shot"><img src="img/P040/kf001.jpg" alt="画面 00:03" loading="lazy"><figcaption>画面 00:03</figcaption></figure>
+<p><span class="tx">你已经了解。</span><span class="ts">00:05</span></p>
+<p><span class="tx">前向传播和后向传播的基本框架。</span><span class="ts">00:08</span></p>
+<p><span class="tx">以及构建深度神经网络须知的要点。</span><span class="ts">00:12</span></p>
+<p><span class="tx">我们来看怎样将这些要点合并起来构造深度神经网络。</span><span class="ts">00:16</span></p>
+<p><span class="tx">让我们来选一层，并只关注该层中的计算。</span><span class="ts">00:19</span></p>
+<figure class="shot"><img src="img/P040/kf002.jpg" alt="画面 00:21" loading="lazy"><figcaption>画面 00:21</figcaption></figure>
+<p><span class="tx">对于 L 层，你有参数 WL 和 BL。</span><span class="ts">00:23</span></p>
+<figure class="shot"><img src="img/P040/kf003.jpg" alt="画面 00:25" loading="lazy"><figcaption>画面 00:25</figcaption></figure>
+<p><span class="tx">对前向传播而言。</span><span class="ts">00:28</span></p>
+<figure class="shot"><img src="img/P040/kf004.jpg" alt="画面 00:30" loading="lazy"><figcaption>画面 00:30</figcaption></figure>
+<p><span class="tx">你将从前一层输入激励向量 AL-1。</span><span class="ts">00:32</span></p>
+<p><span class="tx">然后输出 AL。</span><span class="ts">00:38</span></p>
+<figure class="shot"><img src="img/P040/kf005.jpg" alt="画面 00:48" loading="lazy"><figcaption>画面 00:48</figcaption></figure>
+<p><span class="tx">这就是怎样从输入 AL-1计算输出 AL。</span><span class="ts">00:50</span></p>
+<p><span class="tx">在后面的计算中你会发现。</span><span class="ts">00:56</span></p>
+<p><span class="tx">将 ZL 的值缓存是非常有用的。</span><span class="ts">00:57</span></p>
+<p><span class="tx">让我也将缓存也包含进来，因为。</span><span class="ts">01:01</span></p>
+<figure class="shot"><img src="img/P040/kf006.jpg" alt="画面 01:03" loading="lazy"><figcaption>画面 01:03</figcaption></figure>
+<p><span class="tx">把 ZL 的存起来对反向传播很有用。</span><span class="ts">01:08</span></p>
+<figure class="shot"><img src="img/P040/kf007.jpg" alt="画面 01:10" loading="lazy"><figcaption>画面 01:10</figcaption></figure>
+<p><span class="tx">对于反向传播。</span><span class="ts">01:16</span></p>
+<figure class="shot"><img src="img/P040/kf008.jpg" alt="画面 01:18" loading="lazy"><figcaption>画面 01:18</figcaption></figure>
+<p><span class="tx">我们只关注 L 层的计算。</span><span class="ts">01:22</span></p>
+<p><span class="tx">你将实现一个函数，它的输入为。</span><span class="ts">01:29</span></p>
+<figure class="shot"><img src="img/P040/kf009.jpg" alt="画面 01:31" loading="lazy"><figcaption>画面 01:31</figcaption></figure>
+<figure class="shot"><img src="img/P040/kf010.jpg" alt="画面 01:37" loading="lazy"><figcaption>画面 01:37</figcaption></figure>
+<p><span class="tx">为了细节完整，我们说。</span><span class="ts">01:40</span></p>
+<p><span class="tx">输入实际上包括 L 层的 DA。</span><span class="ts">01:44</span></p>
+<p><span class="tx">以及缓存。</span><span class="ts">01:49</span></p>
+<p><span class="tx">接着输出 DAL-1。</span><span class="ts">01:52</span></p>
+<figure class="shot"><img src="img/P040/kf011.jpg" alt="画面 01:54" loading="lazy"><figcaption>画面 01:54</figcaption></figure>
+<p><span class="tx">你也可以输出梯度，如果你想。</span><span class="ts">01:57</span></p>
+<p><span class="tx">应用梯度下降学习算法。</span><span class="ts">02:00</span></p>
+<p><span class="tx">[见这就是基本框架：怎么实现前向传播。</span><span class="ts">02:01</span></p>
+<figure class="shot"><img src="img/P040/kf012.jpg" alt="画面 02:02" loading="lazy"><figcaption>画面 02:02</figcaption></figure>
+<p><span class="tx">（或称前向函数）以及实现反向传播。</span><span class="ts">02:04</span></p>
+<figure class="shot"><img src="img/P040/kf013.jpg" alt="画面 02:06" loading="lazy"><figcaption>画面 02:06</figcaption></figure>
+<p><span class="tx">（我们应该称为反向函数）。</span><span class="ts">02:07</span></p>
+<figure class="shot"><img src="img/P040/kf014.jpg" alt="画面 02:09" loading="lazy"><figcaption>画面 02:09</figcaption></figure>
+<p><span class="tx">总结一下，在 L 层。</span><span class="ts">02:13</span></p>
+<p><span class="tx">你要有前向传播或前向函数。</span><span class="ts">02:18</span></p>
+<p><span class="tx">输入 AL-1和输出 AL。</span><span class="ts">02:24</span></p>
+<p><span class="tx">以及为了计算。</span><span class="ts">02:27</span></p>
+<p><span class="tx">需要使用 WL 和 BL。以及。</span><span class="ts">02:31</span></p>
+<p><span class="tx">我要设置缓存为0，和反向函数。</span><span class="ts">02:38</span></p>
+<p><span class="tx">（在反向传播被使用。</span><span class="ts">02:42</span></p>
+<figure class="shot"><img src="img/P040/kf015.jpg" alt="画面 02:44" loading="lazy"><figcaption>画面 02:44</figcaption></figure>
+<p><span class="tx">将是另外一个函数，输出为。</span><span class="ts">02:45</span></p>
+<p><span class="tx">这就告诉你，知道激励向量的导数。</span><span class="ts">02:50</span></p>
+<p><span class="tx">即 DA[L].其他导数是怎样的？</span><span class="ts">02:52</span></p>
+<p><span class="tx">我怎么知道 A[L-1]的变化？</span><span class="ts">02:53</span></p>
+<figure class="shot"><img src="img/P040/kf016.jpg" alt="画面 02:55" loading="lazy"><figcaption>画面 02:55</figcaption></figure>
+<p><span class="tx">这要计算上一层激励向量的导数。</span><span class="ts">02:57</span></p>
+<figure class="shot"><img src="img/P040/kf017.jpg" alt="画面 02:59" loading="lazy"><figcaption>画面 02:59</figcaption></figure>
+<p><span class="tx">日这个方框里，你要使用 WL 和 BL。</span><span class="ts">03:01</span></p>
+<p><span class="tx">[一你会发现沿着这个方向。</span><span class="ts">03:06</span></p>
+<p><span class="tx">你要计算 DZL。</span><span class="ts">03:10</span></p>
+<figure class="shot"><img src="img/P040/kf018.jpg" alt="画面 03:12" loading="lazy"><figcaption>画面 03:12</figcaption></figure>
+<figure class="shot"><img src="img/P040/kf019.jpg" alt="画面 03:15" loading="lazy"><figcaption>画面 03:15</figcaption></figure>
+<p><span class="tx">但是我现在有时用红色箭头表示反向。</span><span class="ts">03:20</span></p>
+<figure class="shot"><img src="img/P040/kf020.jpg" alt="画面 03:22" loading="lazy"><figcaption>画面 03:22</figcaption></figure>
+<p><span class="tx">要是乐意，你可以将箭头填成红色。</span><span class="ts">03:25</span></p>
+<figure class="shot"><img src="img/P040/kf021.jpg" alt="画面 03:27" loading="lazy"><figcaption>画面 03:27</figcaption></figure>
+<p><span class="tx">那么神经网络的基本计算将是如下这样的。</span><span class="ts">03:29</span></p>
+<figure class="shot"><img src="img/P040/kf022.jpg" alt="画面 03:31" loading="lazy"><figcaption>画面 03:31</figcaption></figure>
+<figure class="shot"><img src="img/P040/kf023.jpg" alt="画面 03:36" loading="lazy"><figcaption>画面 03:36</figcaption></figure>
+<p><span class="tx">你将用特征向量 AO。</span><span class="ts">03:38</span></p>
+<figure class="shot"><img src="img/P040/kf024.jpg" alt="画面 03:40" loading="lazy"><figcaption>画面 03:40</figcaption></figure>
+<p><span class="tx">输入进来，接着算出第一层的激励向量。</span><span class="ts">03:42</span></p>
+<figure class="shot"><img src="img/P040/kf025.jpg" alt="画面 03:44" loading="lazy"><figcaption>画面 03:44</figcaption></figure>
+<p><span class="tx">我们称之 A1。</span><span class="ts">03:49</span></p>
+<figure class="shot"><img src="img/P040/kf026.jpg" alt="画面 03:51" loading="lazy"><figcaption>画面 03:51</figcaption></figure>
+<p><span class="tx">算的时候，你需要 W1和 B1。</span><span class="ts">03:52</span></p>
+<p><span class="tx">同时也要缓存 Z1。</span><span class="ts">03:57</span></p>
+<p><span class="tx">好，做完这些之后。</span><span class="ts">04:04</span></p>
+<p><span class="tx">我们把它们输入第二层。</span><span class="ts">04:07</span></p>
+<figure class="shot"><img src="img/P040/kf027.jpg" alt="画面 04:09" loading="lazy"><figcaption>画面 04:09</figcaption></figure>
+<p><span class="tx">接着使用 W2和 B2。</span><span class="ts">04:10</span></p>
+<p><span class="tx">计算第二层的激励向量 A2。</span><span class="ts">04:15</span></p>
+<figure class="shot"><img src="img/P040/kf028.jpg" alt="画面 04:17" loading="lazy"><figcaption>画面 04:17</figcaption></figure>
+<p><span class="tx">不断重复，直到最终。</span><span class="ts">04:21</span></p>
+<figure class="shot"><img src="img/P040/kf029.jpg" alt="画面 04:23" loading="lazy"><figcaption>画面 04:23</figcaption></figure>
+<p><span class="tx">沿着这个方向，我们缓存了所有的乙值。</span><span class="ts">04:41</span></p>
+<p><span class="tx">这就是前向传播步。</span><span class="ts">04:43</span></p>
+<figure class="shot"><img src="img/P040/kf030.jpg" alt="画面 04:43" loading="lazy"><figcaption>画面 04:43</figcaption></figure>
+<p><span class="tx">现在来看后向传播步。</span><span class="ts">04:45</span></p>
+<p><span class="tx">我们将要做的是一系列的后向。</span><span class="ts">04:49</span></p>
+<p><span class="tx">送代，从中后向传播和计算梯度。</span><span class="ts">04:51</span></p>
+<figure class="shot"><img src="img/P040/kf031.jpg" alt="画面 04:51" loading="lazy"><figcaption>画面 04:51</figcaption></figure>
+<p><span class="tx">我们这么输入 DA[L1,。</span><span class="ts">04:56</span></p>
+<p><span class="tx">接着这个方框里算出 DA[L-1]。</span><span class="ts">05:00</span></p>
+<figure class="shot"><img src="img/P040/kf032.jpg" alt="画面 05:08" loading="lazy"><figcaption>画面 05:08</figcaption></figure>
+<p><span class="tx">不断重复，直到得出 DA2，DA1。</span><span class="ts">05:09</span></p>
+<figure class="shot"><img src="img/P040/kf033.jpg" alt="画面 05:11" loading="lazy"><figcaption>画面 05:11</figcaption></figure>
+<p><span class="tx">你还会得到 DAO。</span><span class="ts">05:14</span></p>
+<figure class="shot"><img src="img/P040/kf034.jpg" alt="画面 05:16" loading="lazy"><figcaption>画面 05:16</figcaption></figure>
+<p><span class="tx">但是这个输入特征向量的导数没有什么用。</span><span class="ts">05:18</span></p>
+<figure class="shot"><img src="img/P040/kf035.jpg" alt="画面 05:20" loading="lazy"><figcaption>画面 05:20</figcaption></figure>
+<p><span class="tx">至少对训练有监督的神经网络的权重是这样的。</span><span class="ts">05:22</span></p>
+<figure class="shot"><img src="img/P040/kf036.jpg" alt="画面 05:24" loading="lazy"><figcaption>画面 05:24</figcaption></figure>
+<p><span class="tx">所以你可以就此停止。</span><span class="ts">05:27</span></p>
+<figure class="shot"><img src="img/P040/kf037.jpg" alt="画面 05:29" loading="lazy"><figcaption>画面 05:29</figcaption></figure>
+<p><span class="tx">沿着这个方向，后向传播也输出 DWL，DBL。</span><span class="ts">05:32</span></p>
+<figure class="shot"><img src="img/P040/kf038.jpg" alt="画面 05:34" loading="lazy"><figcaption>画面 05:34</figcaption></figure>
+<p><span class="tx">使用参数 WL 和 BL。</span><span class="ts">05:36</span></p>
+<figure class="shot"><img src="img/P040/kf039.jpg" alt="画面 05:38" loading="lazy"><figcaption>画面 05:38</figcaption></figure>
+<p><span class="tx">这将输出 DW3。</span><span class="ts">05:40</span></p>
+<p><span class="tx">最后你计算出你需要所有的导数。</span><span class="ts">05:48</span></p>
+<p><span class="tx">也许这个结构还要填入更多参数。</span><span class="ts">05:52</span></p>
+<p><span class="tx">这个方框还需要使用参数 WL。</span><span class="ts">05:56</span></p>
+<figure class="shot"><img src="img/P040/kf040.jpg" alt="画面 05:58" loading="lazy"><figcaption>画面 05:58</figcaption></figure>
+<p><span class="tx">BL。最后等会我们会发现这些方框里面。</span><span class="ts">06:02</span></p>
+<p><span class="tx">我最后还要计算 DZ。</span><span class="ts">06:05</span></p>
+<p><span class="tx">训练神经网络的一步送代从 A0也就是 X 开始。</span><span class="ts">06:09</span></p>
+<p><span class="tx">完成接下来的前向传播。</span><span class="ts">06:12</span></p>
+<p><span class="tx">计算 Y^并用之计算这个。</span><span class="ts">06:16</span></p>
+<p><span class="tx">接着后向传播，这样做[后向]。</span><span class="ts">06:19</span></p>
+<p><span class="tx">好了，你得到了所有导数项。</span><span class="ts">06:21</span></p>
+<p><span class="tx">接着你可以用 W 减去学习速率乘以每层的 DW 来更新 W。</span><span class="ts">06:24</span></p>
+<p><span class="tx">B 也是类似的。</span><span class="ts">06:27</span></p>
+<p><span class="tx">现在，计算了后向传播和其所有的导数。</span><span class="ts">06:29</span></p>
+<p><span class="tx">这就是神经网络的梯度下降的一步迭代。</span><span class="ts">06:33</span></p>
+<p><span class="tx">在继续之前，还有一个细节。</span><span class="ts">06:40</span></p>
+<p><span class="tx">从概念上讲，将这里的缓存理解为存储。</span><span class="ts">06:44</span></p>
+<p><span class="tx">反向函数 Z 的值是很有用的。</span><span class="ts">06:48</span></p>
+<p><span class="tx">但是当你使用的时候。</span><span class="ts">06:50</span></p>
+<p><span class="tx">你在之前的练习中会发现，当你使用的时候。</span><span class="ts">06:53</span></p>
+<p><span class="tx">你发现使用缓存也许是。</span><span class="ts">06:55</span></p>
+<p><span class="tx">获得参数 W1，B1。</span><span class="ts">06:57</span></p>
+<figure class="shot"><img src="img/P040/kf041.jpg" alt="画面 06:57" loading="lazy"><figcaption>画面 06:57</figcaption></figure>
+<p><span class="tx">在反向传播函数的数值一种方便的方法。</span><span class="ts">06:59</span></p>
+<figure class="shot"><img src="img/P040/kf042.jpg" alt="画面 07:01" loading="lazy"><figcaption>画面 07:01</figcaption></figure>
+<p><span class="tx">我将讨论怎么实际地使用这些基本框架。</span><span class="ts">07:04</span></p>
+<figure class="shot"><img src="img/P040/kf043.jpg" alt="画面 07:06" loading="lazy"><figcaption>画面 07:06</figcaption></figure>
+<p><span class="tx">让我们来看下一个视频。</span><span class="ts">07:07</span></p>
+<figure class="shot"><img src="img/P040/kf044.jpg" alt="画面 07:10" loading="lazy"><figcaption>画面 07:10</figcaption></figure>
+</main>
+<nav class="pager"><a href="P039.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P041.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 95 个带时间戳的段落、44 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P039.html" title="上一讲">↑</a><a href="P041.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

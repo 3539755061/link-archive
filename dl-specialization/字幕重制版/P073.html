@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 73 讲 3.7 测试时的 Batch Norm · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 改善深层神经网络</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 73 讲 3.7 测试时的 Batch Norm</h1>
+<p class="lead"><span>课程二 改善深层神经网络</span><span>第三周</span><span>5:46</span><span>分 P 73</span><span>64 段</span><span>62 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P072.html">← 上一讲</a><span class="mid">第 73 / 184 讲</span><a class="next" href="P074.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">但是在测试时你大概会需要一个一个实例来处理。</span><span class="ts">00:04</span></p>
+<p><span class="tx">我们来看一下你如何修改神经网络来实现这一功能。</span><span class="ts">00:08</span></p>
+<p><span class="tx">回忆一下在训练时。</span><span class="ts">00:11</span></p>
+<figure class="shot"><img src="img/P073/kf001.jpg" alt="画面 00:15" loading="lazy"><figcaption>画面 00:15</figcaption></figure>
+<p><span class="tx">我们会把 mini-batch 中的 zi 值加和来得到平均值。</span><span class="ts">00:17</span></p>
+<figure class="shot"><img src="img/P073/kf002.jpg" alt="画面 00:19" loading="lazy"><figcaption>画面 00:19</figcaption></figure>
+<p><span class="tx">在这里我们就把 mini-batch 里所有的实例加和。</span><span class="ts">00:23</span></p>
+<figure class="shot"><img src="img/P073/kf003.jpg" alt="画面 00:25" loading="lazy"><figcaption>画面 00:25</figcaption></figure>
+<p><span class="tx">我这里用 M 来表示。</span><span class="ts">00:26</span></p>
+<figure class="shot"><img src="img/P073/kf004.jpg" alt="画面 00:28" loading="lazy"><figcaption>画面 00:28</figcaption></figure>
+<p><span class="tx">normmini-batch 里面而不是所有训练集里面实例的个数。</span><span class="ts">00:29</span></p>
+<figure class="shot"><img src="img/P073/kf005.jpg" alt="画面 00:31" loading="lazy"><figcaption>画面 00:31</figcaption></figure>
+<p><span class="tx">接下来我们来计算方差然后再。</span><span class="ts">00:32</span></p>
+<figure class="shot"><img src="img/P073/kf006.jpg" alt="画面 00:34" loading="lazy"><figcaption>画面 00:34</figcaption></figure>
+<p><span class="tx">通过比例缩放平均数和标准差来计算 Znorm 注意我们加上 epsilon 是为了数值稳定性。</span><span class="ts">00:36</span></p>
+<figure class="shot"><img src="img/P073/kf007.jpg" alt="画面 00:38" loading="lazy"><figcaption>画面 00:38</figcaption></figure>
+<figure class="shot"><img src="img/P073/kf008.jpg" alt="画面 00:44" loading="lazy"><figcaption>画面 00:44</figcaption></figure>
+<figure class="shot"><img src="img/P073/kf009.jpg" alt="画面 00:50" loading="lazy"><figcaption>画面 00:50</figcaption></figure>
+<figure class="shot"><img src="img/P073/kf010.jpg" alt="画面 00:54" loading="lazy"><figcaption>画面 00:54</figcaption></figure>
+<p><span class="tx">但是在测试时你可能并没有一个 mini-batch 的。</span><span class="ts">00:58</span></p>
+<figure class="shot"><img src="img/P073/kf011.jpg" alt="画面 01:00" loading="lazy"><figcaption>画面 01:00</figcaption></figure>
+<p><span class="tx">64128或者256个实例来同时处理。</span><span class="ts">01:01</span></p>
+<figure class="shot"><img src="img/P073/kf012.jpg" alt="画面 01:03" loading="lazy"><figcaption>画面 01:03</figcaption></figure>
+<p><span class="tx">如果你只有一个实例。</span><span class="ts">01:08</span></p>
+<figure class="shot"><img src="img/P073/kf013.jpg" alt="画面 01:10" loading="lazy"><figcaption>画面 01:10</figcaption></figure>
+<figure class="shot"><img src="img/P073/kf014.jpg" alt="画面 01:13" loading="lazy"><figcaption>画面 01:13</figcaption></figure>
+<p><span class="tx">所以实际上该如何做呢？</span><span class="ts">01:16</span></p>
+<p><span class="tx">为了在测试时使用我们的神经网络。</span><span class="ts">01:17</span></p>
+<figure class="shot"><img src="img/P073/kf015.jpg" alt="画面 01:18" loading="lazy"><figcaption>画面 01:18</figcaption></figure>
+<p><span class="tx">我们需要一种单独的方式来估算 mu 和 sigma 平方。</span><span class="ts">01:22</span></p>
+<figure class="shot"><img src="img/P073/kf016.jpg" alt="画面 01:24" loading="lazy"><figcaption>画面 01:24</figcaption></figure>
+<p><span class="tx">在 batchnorm 的通常实现中。</span><span class="ts">01:26</span></p>
+<p><span class="tx">我们是通过。</span><span class="ts">01:28</span></p>
+<figure class="shot"><img src="img/P073/kf017.jpg" alt="画面 01:28" loading="lazy"><figcaption>画面 01:28</figcaption></figure>
+<p><span class="tx">指数加权平均数来估算的。</span><span class="ts">01:33</span></p>
+<figure class="shot"><img src="img/P073/kf018.jpg" alt="画面 01:39" loading="lazy"><figcaption>画面 01:39</figcaption></figure>
+<p><span class="tx">让我们来具体地看一下我的意思。</span><span class="ts">01:43</span></p>
+<figure class="shot"><img src="img/P073/kf019.jpg" alt="画面 01:45" loading="lazy"><figcaption>画面 01:45</figcaption></figure>
+<p><span class="tx">—俄们来选取一层 L 亻。</span><span class="ts">01:46</span></p>
+<figure class="shot"><img src="img/P073/kf020.jpg" alt="画面 01:48" loading="lazy"><figcaption>画面 01:48</figcaption></figure>
+<p><span class="tx">以及它们相对应的 Y 值。</span><span class="ts">01:52</span></p>
+<figure class="shot"><img src="img/P073/kf021.jpg" alt="画面 01:54" loading="lazy"><figcaption>画面 01:54</figcaption></figure>
+<p><span class="tx">在用 X^{1}训练 L 层时。</span><span class="ts">01:58</span></p>
+<p><span class="tx">我们得到一个 mu 个[11（如图示。</span><span class="ts">02:03</span></p>
+<p><span class="tx">注意我会把这个写作 mu 个{1}[（如图示。</span><span class="ts">02:07</span></p>
+<figure class="shot"><img src="img/P073/kf022.jpg" alt="画面 02:09" loading="lazy"><figcaption>画面 02:09</figcaption></figure>
+<p><span class="tx">然后当我们用第二个 mini-batch 来训练这一层时。</span><span class="ts">02:13</span></p>
+<figure class="shot"><img src="img/P073/kf023.jpg" alt="画面 02:15" loading="lazy"><figcaption>画面 02:15</figcaption></figure>
+<p><span class="tx">我们得到第二个 mu 值（如图示 mu 个{2}[1)。</span><span class="ts">02:16</span></p>
+<figure class="shot"><img src="img/P073/kf024.jpg" alt="画面 02:18" loading="lazy"><figcaption>画面 02:18</figcaption></figure>
+<figure class="shot"><img src="img/P073/kf025.jpg" alt="画面 02:22" loading="lazy"><figcaption>画面 02:22</figcaption></figure>
+<figure class="shot"><img src="img/P073/kf026.jpg" alt="画面 02:26" loading="lazy"><figcaption>画面 02:26</figcaption></figure>
+<p><span class="tx">所以就像我们之前看到的。</span><span class="ts">02:30</span></p>
+<figure class="shot"><img src="img/P073/kf027.jpg" alt="画面 02:34" loading="lazy"><figcaption>画面 02:34</figcaption></figure>
+<p><span class="tx">我们是如何用指数加权平均数来计算。</span><span class="ts">02:38</span></p>
+<figure class="shot"><img src="img/P073/kf028.jpg" alt="画面 02:42" loading="lazy"><figcaption>画面 02:42</figcaption></figure>
+<p><span class="tx">我们会这样做来记住。</span><span class="ts">02:45</span></p>
+<figure class="shot"><img src="img/P073/kf029.jpg" alt="画面 02:47" loading="lazy"><figcaption>画面 02:47</figcaption></figure>
+<p><span class="tx">我们看到的这个均值矢量的最新平均值。</span><span class="ts">02:48</span></p>
+<figure class="shot"><img src="img/P073/kf030.jpg" alt="画面 02:50" loading="lazy"><figcaption>画面 02:50</figcaption></figure>
+<p><span class="tx">十手是这个指数加权平均数会被我们用来估算。</span><span class="ts">02:51</span></p>
+<figure class="shot"><img src="img/P073/kf031.jpg" alt="画面 02:53" loading="lazy"><figcaption>画面 02:53</figcaption></figure>
+<p><span class="tx">这个隐藏层的 Z 的平均值相似得来说。</span><span class="ts">02:55</span></p>
+<figure class="shot"><img src="img/P073/kf032.jpg" alt="画面 02:57" loading="lazy"><figcaption>画面 02:57</figcaption></figure>
+<p><span class="tx">我们用一个指数加权平均数来记住。</span><span class="ts">03:01</span></p>
+<figure class="shot"><img src="img/P073/kf033.jpg" alt="画面 03:03" loading="lazy"><figcaption>画面 03:03</figcaption></figure>
+<p><span class="tx">我们得到的第一个 mini-batch 的 sigma 平方的值。</span><span class="ts">03:04</span></p>
+<figure class="shot"><img src="img/P073/kf034.jpg" alt="画面 03:06" loading="lazy"><figcaption>画面 03:06</figcaption></figure>
+<figure class="shot"><img src="img/P073/kf035.jpg" alt="画面 03:11" loading="lazy"><figcaption>画面 03:11</figcaption></figure>
+<figure class="shot"><img src="img/P073/kf036.jpg" alt="画面 03:16" loading="lazy"><figcaption>画面 03:16</figcaption></figure>
+<figure class="shot"><img src="img/P073/kf037.jpg" alt="画面 03:21" loading="lazy"><figcaption>画面 03:21</figcaption></figure>
+<p><span class="tx">最后在测试时。</span><span class="ts">03:25</span></p>
+<p><span class="tx">我们不用这些公式来计算乙。</span><span class="ts">03:27</span></p>
+<figure class="shot"><img src="img/P073/kf038.jpg" alt="画面 03:27" loading="lazy"><figcaption>画面 03:27</figcaption></figure>
+<p><span class="tx">而是用我们当前的乙值。</span><span class="ts">03:31</span></p>
+<figure class="shot"><img src="img/P073/kf039.jpg" alt="画面 03:33" loading="lazy"><figcaption>画面 03:33</figcaption></figure>
+<figure class="shot"><img src="img/P073/kf040.jpg" alt="画面 03:38" loading="lazy"><figcaption>画面 03:38</figcaption></figure>
+<p><span class="tx">来进行这个比例缩放。</span><span class="ts">03:40</span></p>
+<figure class="shot"><img src="img/P073/kf041.jpg" alt="画面 03:42" loading="lazy"><figcaption>画面 03:42</figcaption></figure>
+<figure class="shot"><img src="img/P073/kf042.jpg" alt="画面 03:48" loading="lazy"><figcaption>画面 03:48</figcaption></figure>
+<p><span class="tx">以及之前训练神经网络时学到的。</span><span class="ts">03:49</span></p>
+<figure class="shot"><img src="img/P073/kf043.jpg" alt="画面 03:51" loading="lazy"><figcaption>画面 03:51</figcaption></figure>
+<figure class="shot"><img src="img/P073/kf044.jpg" alt="画面 03:56" loading="lazy"><figcaption>画面 03:56</figcaption></figure>
+<p><span class="tx">来计算一个测试实例的 ztilde。</span><span class="ts">03:58</span></p>
+<p><span class="tx">所以重点就是在训练时我们是用整个 mini-batch。</span><span class="ts">04:03</span></p>
+<figure class="shot"><img src="img/P073/kf045.jpg" alt="画面 04:05" loading="lazy"><figcaption>画面 04:05</figcaption></figure>
+<p><span class="tx">比如说64个或者128个或者其他数量的训练实例。</span><span class="ts">04:07</span></p>
+<figure class="shot"><img src="img/P073/kf046.jpg" alt="画面 04:09" loading="lazy"><figcaption>画面 04:09</figcaption></figure>
+<p><span class="tx">来计算 mu 和 sigma 平方。</span><span class="ts">04:12</span></p>
+<figure class="shot"><img src="img/P073/kf047.jpg" alt="画面 04:14" loading="lazy"><figcaption>画面 04:14</figcaption></figure>
+<p><span class="tx">但是在测试时我们可能会需要处理单个测试实例。</span><span class="ts">04:15</span></p>
+<figure class="shot"><img src="img/P073/kf048.jpg" alt="画面 04:17" loading="lazy"><figcaption>画面 04:17</figcaption></figure>
+<figure class="shot"><img src="img/P073/kf049.jpg" alt="画面 04:21" loading="lazy"><figcaption>画面 04:21</figcaption></figure>
+<p><span class="tx">我们有很多方式来做估算。</span><span class="ts">04:22</span></p>
+<figure class="shot"><img src="img/P073/kf050.jpg" alt="画面 04:24" loading="lazy"><figcaption>画面 04:24</figcaption></figure>
+<p><span class="tx">我们可以用我们最后的网络运行整个训练集十。</span><span class="ts">04:26</span></p>
+<p><span class="tx">来得到 mu 和 sigma 平方。</span><span class="ts">04:28</span></p>
+<figure class="shot"><img src="img/P073/kf051.jpg" alt="画面 04:30" loading="lazy"><figcaption>画面 04:30</figcaption></figure>
+<p><span class="tx">但是实际上十。</span><span class="ts">04:31</span></p>
+<p><span class="tx">人们通常会实现某种指数加权平均。</span><span class="ts">04:34</span></p>
+<figure class="shot"><img src="img/P073/kf052.jpg" alt="画面 04:36" loading="lazy"><figcaption>画面 04:36</figcaption></figure>
+<p><span class="tx">十来记住在训练时见到的 mu 和 sigma 平方的值。</span><span class="ts">04:37</span></p>
+<p><span class="tx">然后用这个指数加权平均数。</span><span class="ts">04:39</span></p>
+<figure class="shot"><img src="img/P073/kf053.jpg" alt="画面 04:41" loading="lazy"><figcaption>画面 04:41</figcaption></figure>
+<p><span class="tx">有时也被称作移动均值。</span><span class="ts">04:43</span></p>
+<p><span class="tx">来得到 mu 和 sigma 平方的粗略的估算。</span><span class="ts">04:45</span></p>
+<figure class="shot"><img src="img/P073/kf054.jpg" alt="画面 04:49" loading="lazy"><figcaption>画面 04:49</figcaption></figure>
+<p><span class="tx">在测试时进行比例缩放来获取隐藏神经元的 Z 值。</span><span class="ts">04:50</span></p>
+<figure class="shot"><img src="img/P073/kf055.jpg" alt="画面 04:52" loading="lazy"><figcaption>画面 04:52</figcaption></figure>
+<figure class="shot"><img src="img/P073/kf056.jpg" alt="画面 04:58" loading="lazy"><figcaption>画面 04:58</figcaption></figure>
+<p><span class="tx">这个过程是比较稳定的八。</span><span class="ts">04:59</span></p>
+<figure class="shot"><img src="img/P073/kf057.jpg" alt="画面 05:01" loading="lazy"><figcaption>画面 05:01</figcaption></figure>
+<p><span class="tx">所以我不会太担心你具体怎么做。</span><span class="ts">05:04</span></p>
+<p><span class="tx">而且如果你在用一个深度学习框架。</span><span class="ts">05:07</span></p>
+<figure class="shot"><img src="img/P073/kf058.jpg" alt="画面 05:09" loading="lazy"><figcaption>画面 05:09</figcaption></figure>
+<figure class="shot"><img src="img/P073/kf059.jpg" alt="画面 05:12" loading="lazy"><figcaption>画面 05:12</figcaption></figure>
+<p><span class="tx">这些方式一般效果也会比较好。</span><span class="ts">05:14</span></p>
+<figure class="shot"><img src="img/P073/kf060.jpg" alt="画面 05:16" loading="lazy"><figcaption>画面 05:16</figcaption></figure>
+<p><span class="tx">任何合理的方式来估算隐藏神经元的均值和方差。</span><span class="ts">05:18</span></p>
+<figure class="shot"><img src="img/P073/kf061.jpg" alt="画面 05:20" loading="lazy"><figcaption>画面 05:20</figcaption></figure>
+<p><span class="tx">应该在测试时的效果都是可以的。</span><span class="ts">05:22</span></p>
+<figure class="shot"><img src="img/P073/kf062.jpg" alt="画面 05:24" loading="lazy"><figcaption>画面 05:24</figcaption></figure>
+<p><span class="tx">应用 batchnorm 我相信你们可以训练更深的神经网络。</span><span class="ts">05:32</span></p>
+<p><span class="tx">并且让你们的学习算法运行的更快。</span><span class="ts">05:34</span></p>
+<p><span class="tx">在我们结束这周前。</span><span class="ts">05:38</span></p>
+<p><span class="tx">我想和你们分享一些我对于深度学习框架的想法。</span><span class="ts">05:39</span></p>
+</main>
+<nav class="pager"><a href="P072.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P074.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 64 个带时间戳的段落、62 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P072.html" title="上一讲">↑</a><a href="P074.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

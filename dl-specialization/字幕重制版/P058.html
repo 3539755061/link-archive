@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 58 讲 2.1 Mini-batch 梯度下降法 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 改善深层神经网络</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 58 讲 2.1 Mini-batch 梯度下降法</h1>
+<p class="lead"><span>课程二 改善深层神经网络</span><span>第二周</span><span>11:29</span><span>分 P 58</span><span>138 段</span><span>89 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P057.html">← 上一讲</a><span class="mid">第 58 / 184 讲</span><a class="next" href="P059.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">欢迎回来。</span><span class="ts">00:00</span></p>
+<p><span class="tx">本周我们要学习。</span><span class="ts">00:02</span></p>
+<p><span class="tx">加快神经网络训练速度的优化算法。</span><span class="ts">00:05</span></p>
+<p><span class="tx">我之前说过机器学习的应用是一个高度依赖经验的。</span><span class="ts">00:09</span></p>
+<p><span class="tx">不断重复的过程。</span><span class="ts">00:13</span></p>
+<p><span class="tx">你需要训练很多模型才能找到一个确实好用的。</span><span class="ts">00:15</span></p>
+<p><span class="tx">所以能够快速的训练模型的确是个优势。</span><span class="ts">00:19</span></p>
+<p><span class="tx">令情况更艰难的是。</span><span class="ts">00:22</span></p>
+<p><span class="tx">深度学习往往在大数据领域中才表现得最好。</span><span class="ts">00:24</span></p>
+<p><span class="tx">我们能够训练基于大量数据的神经网络。</span><span class="ts">00:27</span></p>
+<p><span class="tx">而用大量数据训练就会很慢。</span><span class="ts">00:30</span></p>
+<p><span class="tx">所以你会发现快速的优化算法。</span><span class="ts">00:33</span></p>
+<p><span class="tx">好的优化算法。</span><span class="ts">00:37</span></p>
+<p><span class="tx">的确能大幅提高你和你的团队的效率。</span><span class="ts">00:39</span></p>
+<p><span class="tx">那么让我们从小批量梯度下降算法。</span><span class="ts">00:42</span></p>
+<p><span class="tx">我们之前学过矢量化（vectorization）可以。</span><span class="ts">00:46</span></p>
+<p><span class="tx">让你有效地计算所有 m 个样例。</span><span class="ts">00:49</span></p>
+<figure class="shot"><img src="img/P058/kf001.jpg" alt="画面 00:51" loading="lazy"><figcaption>画面 00:51</figcaption></figure>
+<p><span class="tx">而不需要一个具体的 for 循环就能处理整个训练集。</span><span class="ts">00:52</span></p>
+<figure class="shot"><img src="img/P058/kf002.jpg" alt="画面 00:54" loading="lazy"><figcaption>画面 00:54</figcaption></figure>
+<p><span class="tx">这就是为什么我们要将所有的训练样例集中到。</span><span class="ts">00:57</span></p>
+<figure class="shot"><img src="img/P058/kf003.jpg" alt="画面 00:59" loading="lazy"><figcaption>画面 00:59</figcaption></figure>
+<p><span class="tx">这些巨型的矩阵 X 中去。</span><span class="ts">01:01</span></p>
+<figure class="shot"><img src="img/P058/kf004.jpg" alt="画面 01:03" loading="lazy"><figcaption>画面 01:03</figcaption></figure>
+<p><span class="tx">就是 x1x2直到 xm 的 m 个训 l 练样例。</span><span class="ts">01:05</span></p>
+<figure class="shot"><img src="img/P058/kf005.jpg" alt="画面 01:07" loading="lazy"><figcaption>画面 01:07</figcaption></figure>
+<p><span class="tx">Y 也做类似处理 y1y2。</span><span class="ts">01:13</span></p>
+<figure class="shot"><img src="img/P058/kf006.jpg" alt="画面 01:15" loading="lazy"><figcaption>画面 01:15</figcaption></figure>
+<p><span class="tx">所以 X 为 nx*m 维矩阵，Y 为1*m 维矩阵。</span><span class="ts">01:23</span></p>
+<figure class="shot"><img src="img/P058/kf007.jpg" alt="画面 01:25" loading="lazy"><figcaption>画面 01:25</figcaption></figure>
+<p><span class="tx">矢量化运算能够相对快地处理 M 个样例。</span><span class="ts">01:31</span></p>
+<figure class="shot"><img src="img/P058/kf008.jpg" alt="画面 01:33" loading="lazy"><figcaption>画面 01:33</figcaption></figure>
+<p><span class="tx">如果 M 非常大速度依然会慢。</span><span class="ts">01:34</span></p>
+<figure class="shot"><img src="img/P058/kf009.jpg" alt="画面 01:36" loading="lazy"><figcaption>画面 01:36</figcaption></figure>
+<p><span class="tx">例如如果 M 是5百万或者5千万或者更大。</span><span class="ts">01:38</span></p>
+<figure class="shot"><img src="img/P058/kf010.jpg" alt="画面 01:40" loading="lazy"><figcaption>画面 01:40</figcaption></figure>
+<p><span class="tx">对你的整个训练集运用梯度下降法。</span><span class="ts">01:45</span></p>
+<figure class="shot"><img src="img/P058/kf011.jpg" alt="画面 01:47" loading="lazy"><figcaption>画面 01:47</figcaption></figure>
+<p><span class="tx">你必须。</span><span class="ts">01:48</span></p>
+<p><span class="tx">先处理你的整个训练集。</span><span class="ts">01:50</span></p>
+<p><span class="tx">才能在梯度下降中往前一小步。</span><span class="ts">01:52</span></p>
+<p><span class="tx">然后再处理一次。</span><span class="ts">01:55</span></p>
+<p><span class="tx">整个5百万样本的训练集。</span><span class="ts">01:57</span></p>
+<figure class="shot"><img src="img/P058/kf012.jpg" alt="画面 01:57" loading="lazy"><figcaption>画面 01:57</figcaption></figure>
+<p><span class="tx">才能再往前一小步。</span><span class="ts">01:59</span></p>
+<p><span class="tx">所以实际上如果你让梯度下降算法是可以加快的。</span><span class="ts">02:01</span></p>
+<figure class="shot"><img src="img/P058/kf013.jpg" alt="画面 02:03" loading="lazy"><figcaption>画面 02:03</figcaption></figure>
+<p><span class="tx">甚至在处理完整个巨型的5百万训练集之前。</span><span class="ts">02:05</span></p>
+<figure class="shot"><img src="img/P058/kf014.jpg" alt="画面 02:07" loading="lazy"><figcaption>画面 02:07</figcaption></figure>
+<p><span class="tx">就会开始有所成效。</span><span class="ts">02:11</span></p>
+<figure class="shot"><img src="img/P058/kf015.jpg" alt="画面 02:13" loading="lazy"><figcaption>画面 02:13</figcaption></figure>
+<p><span class="tx">具体来说你可以这样做。</span><span class="ts">02:15</span></p>
+<p><span class="tx">首先将你的训练集拆分成更小的。</span><span class="ts">02:17</span></p>
+<figure class="shot"><img src="img/P058/kf016.jpg" alt="画面 02:19" loading="lazy"><figcaption>画面 02:19</figcaption></figure>
+<p><span class="tx">微小的训 l 练集即小批量训 l 练集（mini-batch。</span><span class="ts">02:20</span></p>
+<figure class="shot"><img src="img/P058/kf017.jpg" alt="画面 02:22" loading="lazy"><figcaption>画面 02:22</figcaption></figure>
+<p><span class="tx">比如说每一个微型训练集只有1000个训练样例。</span><span class="ts">02:28</span></p>
+<figure class="shot"><img src="img/P058/kf018.jpg" alt="画面 02:30" loading="lazy"><figcaption>画面 02:30</figcaption></figure>
+<p><span class="tx">也就是说取×1至×1000作为第一个微训练集。</span><span class="ts">02:36</span></p>
+<figure class="shot"><img src="img/P058/kf019.jpg" alt="画面 02:38" loading="lazy"><figcaption>画面 02:38</figcaption></figure>
+<p><span class="tx">也叫做小批量训练集。</span><span class="ts">02:43</span></p>
+<figure class="shot"><img src="img/P058/kf020.jpg" alt="画面 02:45" loading="lazy"><figcaption>画面 02:45</figcaption></figure>
+<figure class="shot"><img src="img/P058/kf021.jpg" alt="画面 02:50" loading="lazy"><figcaption>画面 02:50</figcaption></figure>
+<p><span class="tx">我要引入一个新的符号。</span><span class="ts">02:57</span></p>
+<figure class="shot"><img src="img/P058/kf022.jpg" alt="画面 02:59" loading="lazy"><figcaption>画面 02:59</figcaption></figure>
+<p><span class="tx">把这些表示为 X{1}。</span><span class="ts">03:00</span></p>
+<p><span class="tx">这些表示为小。</span><span class="ts">03:04</span></p>
+<p><span class="tx">现在如果你总共有5百万个训练样例。</span><span class="ts">03:12</span></p>
+<p><span class="tx">每个小批量样例有1000个样例。</span><span class="ts">03:16</span></p>
+<figure class="shot"><img src="img/P058/kf023.jpg" alt="画面 03:18" loading="lazy"><figcaption>画面 03:18</figcaption></figure>
+<p><span class="tx">则你有5000个这样的小批量样例因为5000乘1000是5百万。</span><span class="ts">03:19</span></p>
+<figure class="shot"><img src="img/P058/kf024.jpg" alt="画面 03:21" loading="lazy"><figcaption>画面 03:21</figcaption></figure>
+<p><span class="tx">即总共有5000个小批量样例。</span><span class="ts">03:25</span></p>
+<figure class="shot"><img src="img/P058/kf025.jpg" alt="画面 03:27" loading="lazy"><figcaption>画面 03:27</figcaption></figure>
+<p><span class="tx">所以最后。</span><span class="ts">03:32</span></p>
+<p><span class="tx">Y 也作类似处理。</span><span class="ts">03:34</span></p>
+<p><span class="tx">做相应的拆分处理。</span><span class="ts">03:38</span></p>
+<p><span class="tx">这个命名为 Y{1}接下来这个包含 y1001至 y2000。</span><span class="ts">03:42</span></p>
+<figure class="shot"><img src="img/P058/kf026.jpg" alt="画面 03:44" loading="lazy"><figcaption>画面 03:44</figcaption></figure>
+<p><span class="tx">命名为 Y12依次拆分。</span><span class="ts">03:51</span></p>
+<figure class="shot"><img src="img/P058/kf027.jpg" alt="画面 03:53" loading="lazy"><figcaption>画面 03:53</figcaption></figure>
+<p><span class="tx">第 T 个小批量样例。</span><span class="ts">04:01</span></p>
+<figure class="shot"><img src="img/P058/kf028.jpg" alt="画面 04:03" loading="lazy"><figcaption>画面 04:03</figcaption></figure>
+<p><span class="tx">七3十。</span><span class="ts">04:09</span></p>
+<p><span class="tx">即对应1000个训练样例的输入输出对。</span><span class="ts">04:13</span></p>
+<figure class="shot"><img src="img/P058/kf029.jpg" alt="画面 04:15" loading="lazy"><figcaption>画面 04:15</figcaption></figure>
+<p><span class="tx">在进行下一步之前先再明确一下我用的标记符号。</span><span class="ts">04:19</span></p>
+<figure class="shot"><img src="img/P058/kf030.jpg" alt="画面 04:21" loading="lazy"><figcaption>画面 04:21</figcaption></figure>
+<p><span class="tx">我们之前用小括号上标×（表示训练集中的。</span><span class="ts">04:23</span></p>
+<figure class="shot"><img src="img/P058/kf031.jpg" alt="画面 04:25" loading="lazy"><figcaption>画面 04:25</figcaption></figure>
+<p><span class="tx">第 i 个样例七。</span><span class="ts">04:28</span></p>
+<p><span class="tx">用上标中括号心。</span><span class="ts">04:30</span></p>
+<figure class="shot"><img src="img/P058/kf032.jpg" alt="画面 04:30" loading="lazy"><figcaption>画面 04:30</figcaption></figure>
+<p><span class="tx">索引神经网络的不同层。</span><span class="ts">04:32</span></p>
+<figure class="shot"><img src="img/P058/kf033.jpg" alt="画面 04:37" loading="lazy"><figcaption>画面 04:37</figcaption></figure>
+<p><span class="tx">神经网络第 L 层的 z 值。</span><span class="ts">04:40</span></p>
+<figure class="shot"><img src="img/P058/kf034.jpg" alt="画面 04:42" loading="lazy"><figcaption>画面 04:42</figcaption></figure>
+<p><span class="tx">这里我们引入大括号 t 代表不同的小批量样例。</span><span class="ts">04:43</span></p>
+<figure class="shot"><img src="img/P058/kf035.jpg" alt="画面 04:45" loading="lazy"><figcaption>画面 04:45</figcaption></figure>
+<p><span class="tx">为了检验你对这些内容的理解那么你就有了 X{tYt。</span><span class="ts">04:48</span></p>
+<figure class="shot"><img src="img/P058/kf036.jpg" alt="画面 04:50" loading="lazy"><figcaption>画面 04:50</figcaption></figure>
+<p><span class="tx">请问 Xt 和 Yt 的维度分别是多少?E 七了。</span><span class="ts">04:54</span></p>
+<figure class="shot"><img src="img/P058/kf037.jpg" alt="画面 04:56" loading="lazy"><figcaption>画面 04:56</figcaption></figure>
+<p><span class="tx">X 的维度是 nx*m 七。</span><span class="ts">05:02</span></p>
+<p><span class="tx">如果 X1代表1000个样例一或者说1000个样例的×值。</span><span class="ts">05:05</span></p>
+<figure class="shot"><img src="img/P058/kf038.jpg" alt="画面 05:07" loading="lazy"><figcaption>画面 05:07</figcaption></figure>
+<p><span class="tx">那么它的维度应该是 nx*1000X{2}的也是 nx*1000依此类推。</span><span class="ts">05:11</span></p>
+<figure class="shot"><img src="img/P058/kf039.jpg" alt="画面 05:13" loading="lazy"><figcaption>画面 05:13</figcaption></figure>
+<p><span class="tx">即所有都是 nx*1000维的。</span><span class="ts">05:20</span></p>
+<figure class="shot"><img src="img/P058/kf040.jpg" alt="画面 05:22" loading="lazy"><figcaption>画面 05:22</figcaption></figure>
+<p><span class="tx">要解释这个算法的名字。</span><span class="ts">05:30</span></p>
+<figure class="shot"><img src="img/P058/kf041.jpg" alt="画面 05:32" loading="lazy"><figcaption>画面 05:32</figcaption></figure>
+<p><span class="tx">t 了七。</span><span class="ts">05:35</span></p>
+<figure class="shot"><img src="img/P058/kf042.jpg" alt="画面 05:37" loading="lazy"><figcaption>画面 05:37</figcaption></figure>
+<p><span class="tx">Mni-可以先参考之前学习过的梯度下降法。</span><span class="ts">05:38</span></p>
+<figure class="shot"><img src="img/P058/kf043.jpg" alt="画面 05:40" loading="lazy"><figcaption>画面 05:40</figcaption></figure>
+<figure class="shot"><img src="img/P058/kf044.jpg" alt="画面 05:43" loading="lazy"><figcaption>画面 05:43</figcaption></figure>
+<p><span class="tx">这个名字的由来就是。</span><span class="ts">05:44</span></p>
+<p><span class="tx">我知道这不是一个特厉害的名字但是它就是这样叫的。</span><span class="ts">05:50</span></p>
+<figure class="shot"><img src="img/P058/kf045.jpg" alt="画面 05:52" loading="lazy"><figcaption>画面 05:52</figcaption></figure>
+<p><span class="tx">小批量梯度下降相对地。</span><span class="ts">05:54</span></p>
+<p><span class="tx">是指下一页将要介绍到的算法。</span><span class="ts">05:56</span></p>
+<figure class="shot"><img src="img/P058/kf046.jpg" alt="画面 05:58" loading="lazy"><figcaption>画面 05:58</figcaption></figure>
+<p><span class="tx">M 该算法每次只处理一个小批量样例 XtYt}。</span><span class="ts">05:59</span></p>
+<figure class="shot"><img src="img/P058/kf047.jpg" alt="画面 06:01" loading="lazy"><figcaption>画面 06:01</figcaption></figure>
+<p><span class="tx">而不是一次处理完整的训练集 XY2。</span><span class="ts">06:03</span></p>
+<figure class="shot"><img src="img/P058/kf048.jpg" alt="画面 06:05" loading="lazy"><figcaption>画面 06:05</figcaption></figure>
+<p><span class="tx">我们来看看小批量梯度下降是怎么做的。</span><span class="ts">06:10</span></p>
+<p><span class="tx">在训练集上运行小批量梯度下降法的时候。</span><span class="ts">06:12</span></p>
+<figure class="shot"><img src="img/P058/kf049.jpg" alt="画面 06:14" loading="lazy"><figcaption>画面 06:14</figcaption></figure>
+<p><span class="tx">t=1到5000都要运行一遍因为我们有5000个子集每个子集1000个样例。</span><span class="ts">06:18</span></p>
+<figure class="shot"><img src="img/P058/kf050.jpg" alt="画面 06:20" loading="lazy"><figcaption>画面 06:20</figcaption></figure>
+<p><span class="tx">for 循环里要做的基本上就是。</span><span class="ts">06:25</span></p>
+<figure class="shot"><img src="img/P058/kf051.jpg" alt="画面 06:27" loading="lazy"><figcaption>画面 06:27</figcaption></figure>
+<p><span class="tx">用（X{t，Y{t）做一次梯度下降。</span><span class="ts">06:30</span></p>
+<figure class="shot"><img src="img/P058/kf052.jpg" alt="画面 06:32" loading="lazy"><figcaption>画面 06:32</figcaption></figure>
+<p><span class="tx">就好像你有一个规模为1000的训练集。</span><span class="ts">06:39</span></p>
+<figure class="shot"><img src="img/P058/kf053.jpg" alt="画面 06:41" loading="lazy"><figcaption>画面 06:41</figcaption></figure>
+<p><span class="tx">而你只是要实现你已熟知的算法。</span><span class="ts">06:49</span></p>
+<figure class="shot"><img src="img/P058/kf054.jpg" alt="画面 06:51" loading="lazy"><figcaption>画面 06:51</figcaption></figure>
+<p><span class="tx">只不过现在在你的 m 为1000的子训练集上。</span><span class="ts">06:52</span></p>
+<figure class="shot"><img src="img/P058/kf055.jpg" alt="画面 06:54" loading="lazy"><figcaption>画面 06:54</figcaption></figure>
+<p><span class="tx">而不是为全部1000个样例写一个 for 循环。</span><span class="ts">06:55</span></p>
+<figure class="shot"><img src="img/P058/kf056.jpg" alt="画面 06:57" loading="lazy"><figcaption>画面 06:57</figcaption></figure>
+<p><span class="tx">也就是说用矢量化的方法同时处理1000个样例。</span><span class="ts">07:01</span></p>
+<figure class="shot"><img src="img/P058/kf057.jpg" alt="画面 07:03" loading="lazy"><figcaption>画面 07:03</figcaption></figure>
+<p><span class="tx">让我们把这个写出来。</span><span class="ts">07:07</span></p>
+<p><span class="tx">首先对输入值运用前向传播（ForwardProp。</span><span class="ts">07:09</span></p>
+<figure class="shot"><img src="img/P058/kf058.jpg" alt="画面 07:09" loading="lazy"><figcaption>画面 07:09</figcaption></figure>
+<p><span class="tx">也就是对 X{t 计算 z[1]等于 W（1。</span><span class="ts">07:16</span></p>
+<figure class="shot"><img src="img/P058/kf059.jpg" alt="画面 07:18" loading="lazy"><figcaption>画面 07:18</figcaption></figure>
+<p><span class="tx">之前这里只有 X 对吧。</span><span class="ts">07:25</span></p>
+<figure class="shot"><img src="img/P058/kf060.jpg" alt="画面 07:27" loading="lazy"><figcaption>画面 07:27</figcaption></figure>
+<p><span class="tx">但是现在你不是在处理整个训练集。</span><span class="ts">07:28</span></p>
+<figure class="shot"><img src="img/P058/kf061.jpg" alt="画面 07:30" loading="lazy"><figcaption>画面 07:30</figcaption></figure>
+<p><span class="tx">只是处理第一个小批量训练集。</span><span class="ts">07:31</span></p>
+<p><span class="tx">所以当你处理第 T 个小批量训练集时对应的 X 为 Xt。</span><span class="ts">07:33</span></p>
+<figure class="shot"><img src="img/P058/kf062.jpg" alt="画面 07:35" loading="lazy"><figcaption>画面 07:35</figcaption></figure>
+<figure class="shot"><img src="img/P058/kf063.jpg" alt="画面 07:39" loading="lazy"><figcaption>画面 07:39</figcaption></figure>
+<p><span class="tx">这个 Z 是大写的。</span><span class="ts">07:46</span></p>
+<p><span class="tx">因为这里要表达一个矢量含义依次继续直到 A[1]=g[1]（Z[1)。</span><span class="ts">07:49</span></p>
+<figure class="shot"><img src="img/P058/kf064.jpg" alt="画面 07:51" loading="lazy"><figcaption>画面 07:51</figcaption></figure>
+<p><span class="tx">这就是你的预测值。</span><span class="ts">07:58</span></p>
+<figure class="shot"><img src="img/P058/kf065.jpg" alt="画面 08:00" loading="lazy"><figcaption>画面 08:00</figcaption></figure>
+<p><span class="tx">你应该已经注意到了这些都是矢量化运算。</span><span class="ts">08:04</span></p>
+<figure class="shot"><img src="img/P058/kf066.jpg" alt="画面 08:06" loading="lazy"><figcaption>画面 08:06</figcaption></figure>
+<p><span class="tx">只不过这个矢量化的算法。</span><span class="ts">08:09</span></p>
+<figure class="shot"><img src="img/P058/kf067.jpg" alt="画面 08:11" loading="lazy"><figcaption>画面 08:11</figcaption></figure>
+<p><span class="tx">每次只处理1000个样例而不是5百万个。</span><span class="ts">08:15</span></p>
+<figure class="shot"><img src="img/P058/kf068.jpg" alt="画面 08:17" loading="lazy"><figcaption>画面 08:17</figcaption></figure>
+<p><span class="tx">然后你要计算代价函数这里要除以1000。</span><span class="ts">08:19</span></p>
+<figure class="shot"><img src="img/P058/kf069.jpg" alt="画面 08:21" loading="lazy"><figcaption>画面 08:21</figcaption></figure>
+<p><span class="tx">1000是你的子训练集的规模。</span><span class="ts">08:26</span></p>
+<figure class="shot"><img src="img/P058/kf070.jpg" alt="画面 08:28" loading="lazy"><figcaption>画面 08:28</figcaption></figure>
+<figure class="shot"><img src="img/P058/kf071.jpg" alt="画面 08:35" loading="lazy"><figcaption>画面 08:35</figcaption></figure>
+<p><span class="tx">说明一下这个是指。</span><span class="ts">08:39</span></p>
+<p><span class="tx">子训练集（X{t，Y{t）中的样例。</span><span class="ts">08:46</span></p>
+<p><span class="tx">如果你要正则化。</span><span class="ts">08:54</span></p>
+<p><span class="tx">可以加入这个正则化项。</span><span class="ts">08:56</span></p>
+<p><span class="tx">将2移至分母然后乘以。</span><span class="ts">09:00</span></p>
+<p><span class="tx">I 次求和的弗罗贝尼乌斯范数（Frobeniusnorm)的平方。</span><span class="ts">09:04</span></p>
+<figure class="shot"><img src="img/P058/kf072.jpg" alt="画面 09:06" loading="lazy"><figcaption>画面 09:06</figcaption></figure>
+<p><span class="tx">因为这只是一个小型训练集的代价函数值。</span><span class="ts">09:08</span></p>
+<figure class="shot"><img src="img/P058/kf073.jpg" alt="画面 09:10" loading="lazy"><figcaption>画面 09:10</figcaption></figure>
+<p><span class="tx">我用上标大括号 t 标识 J。</span><span class="ts">09:13</span></p>
+<figure class="shot"><img src="img/P058/kf074.jpg" alt="画面 09:15" loading="lazy"><figcaption>画面 09:15</figcaption></figure>
+<p><span class="tx">你应该已经注意到我们正在做的与。</span><span class="ts">09:19</span></p>
+<figure class="shot"><img src="img/P058/kf075.jpg" alt="画面 09:21" loading="lazy"><figcaption>画面 09:21</figcaption></figure>
+<p><span class="tx">之前的梯度下降法的实现一模一样只不过之前是训练 XY。</span><span class="ts">09:24</span></p>
+<figure class="shot"><img src="img/P058/kf076.jpg" alt="画面 09:26" loading="lazy"><figcaption>画面 09:26</figcaption></figure>
+<p><span class="tx">而不是×t 和 Yt。</span><span class="ts">09:30</span></p>
+<p><span class="tx">接下来运用反向传播（BackProp。</span><span class="ts">09:32</span></p>
+<figure class="shot"><img src="img/P058/kf077.jpg" alt="画面 09:32" loading="lazy"><figcaption>画面 09:32</figcaption></figure>
+<p><span class="tx">以计算 t 的梯度。</span><span class="ts">09:37</span></p>
+<p><span class="tx">仍然只使用 Xt 和 Yt 然后再更新权重 W。</span><span class="ts">09:45</span></p>
+<figure class="shot"><img src="img/P058/kf078.jpg" alt="画面 09:47" loading="lazy"><figcaption>画面 09:47</figcaption></figure>
+<p><span class="tx">实际上是 W[。</span><span class="ts">09:55</span></p>
+<figure class="shot"><img src="img/P058/kf079.jpg" alt="画面 09:57" loading="lazy"><figcaption>画面 09:57</figcaption></figure>
+<p><span class="tx">减 adW[l]b 也做类似操作。</span><span class="ts">10:00</span></p>
+<p><span class="tx">人这是小批量梯度下降算法处理训练集一轮的过程。</span><span class="ts">10:09</span></p>
+<figure class="shot"><img src="img/P058/kf080.jpg" alt="画面 10:11" loading="lazy"><figcaption>画面 10:11</figcaption></figure>
+<p><span class="tx">人刚刚我写的代码也叫做训 l 练集的一次遍历（epoch。</span><span class="ts">10:18</span></p>
+<figure class="shot"><img src="img/P058/kf081.jpg" alt="画面 10:20" loading="lazy"><figcaption>画面 10:20</figcaption></figure>
+<p><span class="tx">遍历是指过一遍训练集。</span><span class="ts">10:26</span></p>
+<figure class="shot"><img src="img/P058/kf082.jpg" alt="画面 10:28" loading="lazy"><figcaption>画面 10:28</figcaption></figure>
+<p><span class="tx">只不过在批量梯度下降法中。</span><span class="ts">10:34</span></p>
+<p><span class="tx">人对训练集的一轮处理只能得到一步梯度逼近。</span><span class="ts">10:39</span></p>
+<figure class="shot"><img src="img/P058/kf083.jpg" alt="画面 10:41" loading="lazy"><figcaption>画面 10:41</figcaption></figure>
+<p><span class="tx">人·而小批量梯度下降法中对训练集的一轮处理。</span><span class="ts">10:45</span></p>
+<figure class="shot"><img src="img/P058/kf084.jpg" alt="画面 10:47" loading="lazy"><figcaption>画面 10:47</figcaption></figure>
+<p><span class="tx">人：也就是一次遍历可以得到5000步梯度逼近。</span><span class="ts">10:49</span></p>
+<figure class="shot"><img src="img/P058/kf085.jpg" alt="画面 10:51" loading="lazy"><figcaption>画面 10:51</figcaption></figure>
+<p><span class="tx">当然你会一如既往地想对。</span><span class="ts">10:53</span></p>
+<figure class="shot"><img src="img/P058/kf086.jpg" alt="画面 10:55" loading="lazy"><figcaption>画面 10:55</figcaption></figure>
+<p><span class="tx">训练集进行多轮遍历。</span><span class="ts">10:56</span></p>
+<p><span class="tx">你可以用另一个 for 循环或者 while 循环实现。</span><span class="ts">10:59</span></p>
+<figure class="shot"><img src="img/P058/kf087.jpg" alt="画面 11:01" loading="lazy"><figcaption>画面 11:01</figcaption></figure>
+<p><span class="tx">所以你不断地训练训练集。</span><span class="ts">11:03</span></p>
+<figure class="shot"><img src="img/P058/kf088.jpg" alt="画面 11:05" loading="lazy"><figcaption>画面 11:05</figcaption></figure>
+<p><span class="tx">直到它收敛或者至少近似收敛在一个值。</span><span class="ts">11:06</span></p>
+<figure class="shot"><img src="img/P058/kf089.jpg" alt="画面 11:08" loading="lazy"><figcaption>画面 11:08</figcaption></figure>
+<p><span class="tx">当你有一个大型训练集时。</span><span class="ts">11:09</span></p>
+<p><span class="tx">小批量梯度下降法比梯度下降法要快得多。</span><span class="ts">11:11</span></p>
+<p><span class="tx">这几乎是每个从事深度学习的人。</span><span class="ts">11:16</span></p>
+<p><span class="tx">在处理一个大型数据集时会采用的算法。</span><span class="ts">11:18</span></p>
+<p><span class="tx">下一节我们将继续深入小型梯度下降算法。</span><span class="ts">11:21</span></p>
+<p><span class="tx">来进一步理解它在做什么和它为什么会奏效。</span><span class="ts">11:25</span></p>
+</main>
+<nav class="pager"><a href="P057.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P059.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 138 个带时间戳的段落、89 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P057.html" title="上一讲">↑</a><a href="P059.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

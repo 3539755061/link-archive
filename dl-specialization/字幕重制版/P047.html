@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 47 讲 1.4 正则化 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 改善深层神经网络</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 47 讲 1.4 正则化</h1>
+<p class="lead"><span>课程二 改善深层神经网络</span><span>第一周</span><span>9:42</span><span>分 P 47</span><span>139 段</span><span>84 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P046.html">← 上一讲</a><span class="mid">第 47 / 184 讲</span><a class="next" href="P048.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">如果你怀疑你的神经网络在数据上发生了过拟合。</span><span class="ts">00:01</span></p>
+<figure class="shot"><img src="img/P047/kf001.jpg" alt="画面 00:03" loading="lazy"><figcaption>画面 00:03</figcaption></figure>
+<p><span class="tx">也就是存在高方差问题。</span><span class="ts">00:04</span></p>
+<p><span class="tx">你也许需要首先尝试使用正则化。</span><span class="ts">00:06</span></p>
+<p><span class="tx">获取更多数据也是解决高方差问题的。</span><span class="ts">00:10</span></p>
+<p><span class="tx">一个很可靠的方法。</span><span class="ts">00:12</span></p>
+<p><span class="tx">但你并不是总能获取到更多的训练数据。</span><span class="ts">00:14</span></p>
+<p><span class="tx">或者获取更多数据的代价太大。</span><span class="ts">00:16</span></p>
+<p><span class="tx">但使用正则化通常有助于防止过拟合。</span><span class="ts">00:18</span></p>
+<p><span class="tx">并降低网络的误差。</span><span class="ts">00:22</span></p>
+<p><span class="tx">下面我们来看看正则化是如何生效的。</span><span class="ts">00:24</span></p>
+<p><span class="tx">我们以逻辑回归为例进行阐述。</span><span class="ts">00:26</span></p>
+<figure class="shot"><img src="img/P047/kf002.jpg" alt="画面 00:28" loading="lazy"><figcaption>画面 00:28</figcaption></figure>
+<p><span class="tx">在逻辑回归中你会尝试最小化代价函数。</span><span class="ts">00:29</span></p>
+<figure class="shot"><img src="img/P047/kf003.jpg" alt="画面 00:31" loading="lazy"><figcaption>画面 00:31</figcaption></figure>
+<p><span class="tx">该代价函数定义为。</span><span class="ts">00:34</span></p>
+<figure class="shot"><img src="img/P047/kf004.jpg" alt="画面 00:36" loading="lazy"><figcaption>画面 00:36</figcaption></figure>
+<p><span class="tx">每一个训练样本的预测的损失之和。</span><span class="ts">00:38</span></p>
+<figure class="shot"><img src="img/P047/kf005.jpg" alt="画面 00:40" loading="lazy"><figcaption>画面 00:40</figcaption></figure>
+<p><span class="tx">其中 w 和 b 是。</span><span class="ts">00:42</span></p>
+<figure class="shot"><img src="img/P047/kf006.jpg" alt="画面 00:44" loading="lazy"><figcaption>画面 00:44</figcaption></figure>
+<p><span class="tx">逻辑回归的参数。</span><span class="ts">00:46</span></p>
+<p><span class="tx">因此 w 是一个 x 维的参数向量 b 是一个实数。</span><span class="ts">00:49</span></p>
+<p><span class="tx">要为逻辑回归正则化你需要。</span><span class="ts">00:55</span></p>
+<figure class="shot"><img src="img/P047/kf007.jpg" alt="画面 00:57" loading="lazy"><figcaption>画面 00:57</figcaption></figure>
+<p><span class="tx">加上这个入它称为正则化参数。</span><span class="ts">00:59</span></p>
+<figure class="shot"><img src="img/P047/kf008.jpg" alt="画面 01:01" loading="lazy"><figcaption>画面 01:01</figcaption></figure>
+<p><span class="tx">我稍后会详细介绍。</span><span class="ts">01:04</span></p>
+<p><span class="tx">入2m 再乘以 w 范数的平方。</span><span class="ts">01:05</span></p>
+<p><span class="tx">这里 w 的范数的平方等于。</span><span class="ts">01:11</span></p>
+<p><span class="tx">对于 i 从1到 n×求 wj 的平方和。</span><span class="ts">01:16</span></p>
+<figure class="shot"><img src="img/P047/kf009.jpg" alt="画面 01:18" loading="lazy"><figcaption>画面 01:18</figcaption></figure>
+<p><span class="tx">也可以写成 w 的转置乘以 w 即参数矢量 w 的欧几里得范数的平方。</span><span class="ts">01:23</span></p>
+<figure class="shot"><img src="img/P047/kf010.jpg" alt="画面 01:25" loading="lazy"><figcaption>画面 01:25</figcaption></figure>
+<p><span class="tx">这称为 L2正则化。</span><span class="ts">01:28</span></p>
+<figure class="shot"><img src="img/P047/kf011.jpg" alt="画面 01:30" loading="lazy"><figcaption>画面 01:30</figcaption></figure>
+<p><span class="tx">因为这里使用的是参数矢量 w 的。</span><span class="ts">01:34</span></p>
+<figure class="shot"><img src="img/P047/kf012.jpg" alt="画面 01:36" loading="lazy"><figcaption>画面 01:36</figcaption></figure>
+<p><span class="tx">欧几里得范数也称为 L2范数。</span><span class="ts">01:37</span></p>
+<p><span class="tx">为什么只对参数 w 进行正则化呢？</span><span class="ts">01:39</span></p>
+<p><span class="tx">为什么我们不把 b 的相关项也加进去呢？</span><span class="ts">01:42</span></p>
+<figure class="shot"><img src="img/P047/kf013.jpg" alt="画面 01:44" loading="lazy"><figcaption>画面 01:44</figcaption></figure>
+<p><span class="tx">实际上你可以这样做但我通常会把它省略掉。</span><span class="ts">01:48</span></p>
+<figure class="shot"><img src="img/P047/kf014.jpg" alt="画面 01:50" loading="lazy"><figcaption>画面 01:50</figcaption></figure>
+<p><span class="tx">因为你可以看一下你的参数 W 往往是一个非常高维的参数矢量。</span><span class="ts">01:52</span></p>
+<figure class="shot"><img src="img/P047/kf015.jpg" alt="画面 01:54" loading="lazy"><figcaption>画面 01:54</figcaption></figure>
+<p><span class="tx">尤其是在发生高方差问题的情况下。</span><span class="ts">01:57</span></p>
+<figure class="shot"><img src="img/P047/kf016.jpg" alt="画面 01:59" loading="lazy"><figcaption>画面 01:59</figcaption></figure>
+<p><span class="tx">可能 w 有非常多的参数。</span><span class="ts">02:01</span></p>
+<p><span class="tx">你没能很好地拟合所有的参数而 b 只是单个数字。</span><span class="ts">02:03</span></p>
+<figure class="shot"><img src="img/P047/kf017.jpg" alt="画面 02:05" loading="lazy"><figcaption>画面 02:05</figcaption></figure>
+<p><span class="tx">几乎所有的参数都集中在 w 中而不是 b 中。</span><span class="ts">02:07</span></p>
+<figure class="shot"><img src="img/P047/kf018.jpg" alt="画面 02:09" loading="lazy"><figcaption>画面 02:09</figcaption></figure>
+<p><span class="tx">即使你加上了最后这一项。</span><span class="ts">02:11</span></p>
+<p><span class="tx">实际上也不会起到太大的作用。</span><span class="ts">02:13</span></p>
+<p><span class="tx">因为 b 只是大量参数中的一个参数。</span><span class="ts">02:15</span></p>
+<figure class="shot"><img src="img/P047/kf019.jpg" alt="画面 02:17" loading="lazy"><figcaption>画面 02:17</figcaption></figure>
+<p><span class="tx">在实践中我通常就不费力气去包含它了。</span><span class="ts">02:18</span></p>
+<figure class="shot"><img src="img/P047/kf020.jpg" alt="画面 02:20" loading="lazy"><figcaption>画面 02:20</figcaption></figure>
+<p><span class="tx">但如果你想的话也可以（包含 b。</span><span class="ts">02:22</span></p>
+<p><span class="tx">L2正则化是最常见的一种正则化方式。</span><span class="ts">02:23</span></p>
+<figure class="shot"><img src="img/P047/kf021.jpg" alt="画面 02:25" loading="lazy"><figcaption>画面 02:25</figcaption></figure>
+<p><span class="tx">你可能也听说过 L1正则化。</span><span class="ts">02:28</span></p>
+<figure class="shot"><img src="img/P047/kf022.jpg" alt="画面 02:30" loading="lazy"><figcaption>画面 02:30</figcaption></figure>
+<p><span class="tx">即不使用 L2范数。</span><span class="ts">02:33</span></p>
+<figure class="shot"><img src="img/P047/kf023.jpg" alt="画面 02:35" loading="lazy"><figcaption>画面 02:35</figcaption></figure>
+<p><span class="tx">而是使用入/m 乘以这一项的和。</span><span class="ts">02:39</span></p>
+<p><span class="tx">这称为参数矢量 W 的 L1范数。</span><span class="ts">02:46</span></p>
+<figure class="shot"><img src="img/P047/kf024.jpg" alt="画面 02:48" loading="lazy"><figcaption>画面 02:48</figcaption></figure>
+<p><span class="tx">这里有一个数字1的小角标。</span><span class="ts">02:50</span></p>
+<figure class="shot"><img src="img/P047/kf025.jpg" alt="画面 02:52" loading="lazy"><figcaption>画面 02:52</figcaption></figure>
+<p><span class="tx">无论你在分母中使用 m 还是2m 它只是一个缩放常量。</span><span class="ts">02:53</span></p>
+<figure class="shot"><img src="img/P047/kf026.jpg" alt="画面 02:55" loading="lazy"><figcaption>画面 02:55</figcaption></figure>
+<p><span class="tx">如果你使用 L1正则化 W 最后会变得稀疏。</span><span class="ts">02:59</span></p>
+<figure class="shot"><img src="img/P047/kf027.jpg" alt="画面 03:01" loading="lazy"><figcaption>画面 03:01</figcaption></figure>
+<p><span class="tx">这意味着 w 矢量中有很多0。</span><span class="ts">03:03</span></p>
+<figure class="shot"><img src="img/P047/kf028.jpg" alt="画面 03:05" loading="lazy"><figcaption>画面 03:05</figcaption></figure>
+<p><span class="tx">有些人认为这有助于压缩模型。</span><span class="ts">03:09</span></p>
+<figure class="shot"><img src="img/P047/kf029.jpg" alt="画面 03:11" loading="lazy"><figcaption>画面 03:11</figcaption></figure>
+<p><span class="tx">因为有一部分参数是0只需较少的内存来存储模型。</span><span class="ts">03:12</span></p>
+<figure class="shot"><img src="img/P047/kf030.jpg" alt="画面 03:14" loading="lazy"><figcaption>画面 03:14</figcaption></figure>
+<p><span class="tx">然而我在实践中发现通过 L1正则化让模型变得稀疏。</span><span class="ts">03:17</span></p>
+<figure class="shot"><img src="img/P047/kf031.jpg" alt="画面 03:19" loading="lazy"><figcaption>画面 03:19</figcaption></figure>
+<p><span class="tx">带来的收效甚微。</span><span class="ts">03:20</span></p>
+<p><span class="tx">所以我觉得至少在压缩模型的目标上。</span><span class="ts">03:21</span></p>
+<figure class="shot"><img src="img/P047/kf032.jpg" alt="画面 03:22" loading="lazy"><figcaption>画面 03:22</figcaption></figure>
+<p><span class="tx">它的作用不大。</span><span class="ts">03:24</span></p>
+<figure class="shot"><img src="img/P047/kf033.jpg" alt="画面 03:26" loading="lazy"><figcaption>画面 03:26</figcaption></figure>
+<p><span class="tx">在训练网络时。</span><span class="ts">03:27</span></p>
+<p><span class="tx">L2正则化使用得频繁得多。</span><span class="ts">03:29</span></p>
+<p><span class="tx">抱歉修改一下这里的标记。</span><span class="ts">03:32</span></p>
+<p><span class="tx">最后要说明的是。</span><span class="ts">03:35</span></p>
+<p><span class="tx">这里的入称为正则化参数。</span><span class="ts">03:36</span></p>
+<figure class="shot"><img src="img/P047/kf034.jpg" alt="画面 03:45" loading="lazy"><figcaption>画面 03:45</figcaption></figure>
+<p><span class="tx">通常使用开发集或留出法交叉验证。</span><span class="ts">03:46</span></p>
+<figure class="shot"><img src="img/P047/kf035.jpg" alt="画面 03:48" loading="lazy"><figcaption>画面 03:48</figcaption></figure>
+<p><span class="tx">来配置这个参数。</span><span class="ts">03:49</span></p>
+<p><span class="tx">通过尝试一系列的值找出最好的那个。</span><span class="ts">03:50</span></p>
+<figure class="shot"><img src="img/P047/kf036.jpg" alt="画面 03:52" loading="lazy"><figcaption>画面 03:52</figcaption></figure>
+<p><span class="tx">即在训练集上得到较好的结果。</span><span class="ts">03:54</span></p>
+<figure class="shot"><img src="img/P047/kf037.jpg" alt="画面 03:56" loading="lazy"><figcaption>画面 03:56</figcaption></figure>
+<p><span class="tx">和保持参数的 L2范数较小以避免过拟合。</span><span class="ts">03:58</span></p>
+<figure class="shot"><img src="img/P047/kf038.jpg" alt="画面 04:00" loading="lazy"><figcaption>画面 04:00</figcaption></figure>
+<p><span class="tx">之间进行取舍。</span><span class="ts">04:01</span></p>
+<figure class="shot"><img src="img/P047/kf039.jpg" alt="画面 04:03" loading="lazy"><figcaption>画面 04:03</figcaption></figure>
+<p><span class="tx">入是你需要调优的另一个超参数。</span><span class="ts">04:04</span></p>
+<p><span class="tx">顺便一提在编程练习中。</span><span class="ts">04:08</span></p>
+<p><span class="tx">入（lambda）是 Python 编程语言的保留关键字。</span><span class="ts">04:10</span></p>
+<figure class="shot"><img src="img/P047/kf040.jpg" alt="画面 04:12" loading="lazy"><figcaption>画面 04:12</figcaption></figure>
+<p><span class="tx">所以在编程练习中我们把它写为 lambd。</span><span class="ts">04:15</span></p>
+<figure class="shot"><img src="img/P047/kf041.jpg" alt="画面 04:17" loading="lazy"><figcaption>画面 04:17</figcaption></figure>
+<p><span class="tx">不写 a 以避免和 Python 的保留关键字冲突。</span><span class="ts">04:20</span></p>
+<figure class="shot"><img src="img/P047/kf042.jpg" alt="画面 04:22" loading="lazy"><figcaption>画面 04:22</figcaption></figure>
+<p><span class="tx">我们使用 lambd 表示正则化参数入（lambda。</span><span class="ts">04:24</span></p>
+<figure class="shot"><img src="img/P047/kf043.jpg" alt="画面 04:26" loading="lazy"><figcaption>画面 04:26</figcaption></figure>
+<p><span class="tx">以上是在逻辑回归中实现 L2正则化的方法。</span><span class="ts">04:30</span></p>
+<figure class="shot"><img src="img/P047/kf044.jpg" alt="画面 04:32" loading="lazy"><figcaption>画面 04:32</figcaption></figure>
+<p><span class="tx">那么在神经网络中呢？</span><span class="ts">04:34</span></p>
+<p><span class="tx">在神经网络中你有一个代价函数。</span><span class="ts">04:36</span></p>
+<figure class="shot"><img src="img/P047/kf045.jpg" alt="画面 04:38" loading="lazy"><figcaption>画面 04:38</figcaption></figure>
+<p><span class="tx">它是你所有参数的函数包括 w[1]b[1]到 w[L1b[L]。</span><span class="ts">04:40</span></p>
+<figure class="shot"><img src="img/P047/kf046.jpg" alt="画面 04:42" loading="lazy"><figcaption>画面 04:42</figcaption></figure>
+<p><span class="tx">这里大写的 L 是神经网络的层数。</span><span class="ts">04:45</span></p>
+<figure class="shot"><img src="img/P047/kf047.jpg" alt="画面 04:47" loading="lazy"><figcaption>画面 04:47</figcaption></figure>
+<p><span class="tx">因此代价函数是 m 个训练样本上。</span><span class="ts">04:49</span></p>
+<figure class="shot"><img src="img/P047/kf048.jpg" alt="画面 04:51" loading="lazy"><figcaption>画面 04:51</figcaption></figure>
+<p><span class="tx">的损失之和。</span><span class="ts">04:55</span></p>
+<p><span class="tx">至于正则化再加上入2m。</span><span class="ts">04:59</span></p>
+<p><span class="tx">乘以所有参数 W 的范数的平方之和。</span><span class="ts">05:04</span></p>
+<figure class="shot"><img src="img/P047/kf049.jpg" alt="画面 05:06" loading="lazy"><figcaption>画面 05:06</figcaption></figure>
+<p><span class="tx">这里 W 是你的参数矩阵。</span><span class="ts">05:11</span></p>
+<figure class="shot"><img src="img/P047/kf050.jpg" alt="画面 05:13" loading="lazy"><figcaption>画面 05:13</figcaption></figure>
+<p><span class="tx">这里矩阵范数的平方定义为。</span><span class="ts">05:15</span></p>
+<p><span class="tx">对于 i 和 j。</span><span class="ts">05:20</span></p>
+<p><span class="tx">对矩阵中每一个元素的平方求和。</span><span class="ts">05:24</span></p>
+<p><span class="tx">如果你想为这个求和加上索引。</span><span class="ts">05:30</span></p>
+<p><span class="tx">这个求和是 i 从1到 n[l-1]。</span><span class="ts">05:32</span></p>
+<p><span class="tx">因为 w 是一个 n[l-1]列 n[l]行的矩阵。</span><span class="ts">05:39</span></p>
+<p><span class="tx">这些是第1-1层和第 l 层的隐藏单元数量。</span><span class="ts">05:45</span></p>
+<figure class="shot"><img src="img/P047/kf051.jpg" alt="画面 05:47" loading="lazy"><figcaption>画面 05:47</figcaption></figure>
+<p><span class="tx">这个矩阵的范数称为矩阵的弗罗贝尼乌斯范数。</span><span class="ts">05:52</span></p>
+<figure class="shot"><img src="img/P047/kf052.jpg" alt="画面 05:54" loading="lazy"><figcaption>画面 05:54</figcaption></figure>
+<p><span class="tx">使用角标 F 标记。</span><span class="ts">05:58</span></p>
+<figure class="shot"><img src="img/P047/kf053.jpg" alt="画面 06:00" loading="lazy"><figcaption>画面 06:00</figcaption></figure>
+<p><span class="tx">由于线性代数中某些神秘的技术原因。</span><span class="ts">06:04</span></p>
+<figure class="shot"><img src="img/P047/kf054.jpg" alt="画面 06:06" loading="lazy"><figcaption>画面 06:06</figcaption></figure>
+<p><span class="tx">这不叫矩阵的 L2范数。</span><span class="ts">06:08</span></p>
+<p><span class="tx">而是称为矩阵的弗罗贝尼乌斯范数。</span><span class="ts">06:11</span></p>
+<p><span class="tx">我知道把它称为矩阵的 L2范数会更加自然。</span><span class="ts">06:15</span></p>
+<p><span class="tx">但由于某些你不需要了解的神秘原因。</span><span class="ts">06:17</span></p>
+<figure class="shot"><img src="img/P047/kf055.jpg" alt="画面 06:19" loading="lazy"><figcaption>画面 06:19</figcaption></figure>
+<p><span class="tx">习惯上把它称为弗罗贝尼乌斯范数。</span><span class="ts">06:22</span></p>
+<figure class="shot"><img src="img/P047/kf056.jpg" alt="画面 06:24" loading="lazy"><figcaption>画面 06:24</figcaption></figure>
+<p><span class="tx">它表示矩阵中元素的平方和。</span><span class="ts">06:25</span></p>
+<figure class="shot"><img src="img/P047/kf057.jpg" alt="画面 06:27" loading="lazy"><figcaption>画面 06:27</figcaption></figure>
+<p><span class="tx">有了它现在要如何实现梯度下降呢？</span><span class="ts">06:28</span></p>
+<figure class="shot"><img src="img/P047/kf058.jpg" alt="画面 06:30" loading="lazy"><figcaption>画面 06:30</figcaption></figure>
+<p><span class="tx">之前我们使用反向传播计算 dw。</span><span class="ts">06:31</span></p>
+<figure class="shot"><img src="img/P047/kf059.jpg" alt="画面 06:33" loading="lazy"><figcaption>画面 06:33</figcaption></figure>
+<p><span class="tx">通过反向传播我们能得到关于 w 的偏导数。</span><span class="ts">06:36</span></p>
+<figure class="shot"><img src="img/P047/kf060.jpg" alt="画面 06:38" loading="lazy"><figcaption>画面 06:38</figcaption></figure>
+<p><span class="tx">准确来说是任意给定 l 的 W。</span><span class="ts">06:41</span></p>
+<figure class="shot"><img src="img/P047/kf061.jpg" alt="画面 06:43" loading="lazy"><figcaption>画面 06:43</figcaption></figure>
+<p><span class="tx">之后更新 w 心]为 w[山]减去学习速率乘以 dw。</span><span class="ts">06:47</span></p>
+<figure class="shot"><img src="img/P047/kf062.jpg" alt="画面 06:49" loading="lazy"><figcaption>画面 06:49</figcaption></figure>
+<p><span class="tx">这是为目标函数添加正则化项之前的步骤。</span><span class="ts">06:53</span></p>
+<figure class="shot"><img src="img/P047/kf063.jpg" alt="画面 06:55" loading="lazy"><figcaption>画面 06:55</figcaption></figure>
+<p><span class="tx">现在我们为目标函数添加了这个正则化项。</span><span class="ts">06:58</span></p>
+<figure class="shot"><img src="img/P047/kf064.jpg" alt="画面 07:00" loading="lazy"><figcaption>画面 07:00</figcaption></figure>
+<p><span class="tx">就需要为这个 dw 加上入/m*w[l]。</span><span class="ts">07:03</span></p>
+<figure class="shot"><img src="img/P047/kf065.jpg" alt="画面 07:05" loading="lazy"><figcaption>画面 07:05</figcaption></figure>
+<p><span class="tx">然后就可以像之前一样计算这个更新。</span><span class="ts">07:08</span></p>
+<figure class="shot"><img src="img/P047/kf066.jpg" alt="画面 07:10" loading="lazy"><figcaption>画面 07:10</figcaption></figure>
+<p><span class="tx">可以证明这个新的 dw[山]。</span><span class="ts">07:11</span></p>
+<figure class="shot"><img src="img/P047/kf067.jpg" alt="画面 07:13" loading="lazy"><figcaption>画面 07:13</figcaption></figure>
+<p><span class="tx">仍然是成本函数的导数的正确地定义。</span><span class="ts">07:15</span></p>
+<figure class="shot"><img src="img/P047/kf068.jpg" alt="画面 07:17" loading="lazy"><figcaption>画面 07:17</figcaption></figure>
+<p><span class="tx">关于你的参数。</span><span class="ts">07:20</span></p>
+<figure class="shot"><img src="img/P047/kf069.jpg" alt="画面 07:22" loading="lazy"><figcaption>画面 07:22</figcaption></figure>
+<p><span class="tx">现在你已经在最后添加了额外的正则化项。</span><span class="ts">07:24</span></p>
+<figure class="shot"><img src="img/P047/kf070.jpg" alt="画面 07:26" loading="lazy"><figcaption>画面 07:26</figcaption></figure>
+<p><span class="tx">出于这个原因 L2正则化有时也被称为。</span><span class="ts">07:30</span></p>
+<figure class="shot"><img src="img/P047/kf071.jpg" alt="画面 07:32" loading="lazy"><figcaption>画面 07:32</figcaption></figure>
+<p><span class="tx">权重衰减。</span><span class="ts">07:34</span></p>
+<p><span class="tx">如果我把这个 dw 山的定义代入这里。</span><span class="ts">07:37</span></p>
+<p><span class="tx">你会发现 w[山]的更新是 w[山乘以学习速率 alpha。</span><span class="ts">07:43</span></p>
+<figure class="shot"><img src="img/P047/kf072.jpg" alt="画面 07:45" loading="lazy"><figcaption>画面 07:45</figcaption></figure>
+<p><span class="tx">乘以由反向传播得到的这一项。</span><span class="ts">07:47</span></p>
+<figure class="shot"><img src="img/P047/kf073.jpg" alt="画面 07:49" loading="lazy"><figcaption>画面 07:49</figcaption></figure>
+<figure class="shot"><img src="img/P047/kf074.jpg" alt="画面 07:54" loading="lazy"><figcaption>画面 07:54</figcaption></figure>
+<figure class="shot"><img src="img/P047/kf075.jpg" alt="画面 07:57" loading="lazy"><figcaption>画面 07:57</figcaption></figure>
+<p><span class="tx">在这里加上减号七。</span><span class="ts">08:03</span></p>
+<p><span class="tx">这等于。</span><span class="ts">08:05</span></p>
+<p><span class="tx">[如图所示]。</span><span class="ts">08:11</span></p>
+<p><span class="tx">这一项表示无论矩阵 w[是多少。</span><span class="ts">08:19</span></p>
+<p><span class="tx">你都会让它变得稍小一点。</span><span class="ts">08:23</span></p>
+<figure class="shot"><img src="img/P047/kf076.jpg" alt="画面 08:25" loading="lazy"><figcaption>画面 08:25</figcaption></figure>
+<p><span class="tx">实际上这相当于在矩阵 w 上乘以。</span><span class="ts">08:26</span></p>
+<p><span class="tx">你实际上是让矩阵 w 减去 alpha*入/m 乘以它本身(一一。</span><span class="ts">08:33</span></p>
+<figure class="shot"><img src="img/P047/kf077.jpg" alt="画面 08:35" loading="lazy"><figcaption>画面 08:35</figcaption></figure>
+<p><span class="tx">就像让矩阵 w 乘以这个。</span><span class="ts">08:39</span></p>
+<figure class="shot"><img src="img/P047/kf078.jpg" alt="画面 08:41" loading="lazy"><figcaption>画面 08:41</figcaption></figure>
+<p><span class="tx">略小于1的数字。</span><span class="ts">08:42</span></p>
+<p><span class="tx">这就是 L2范数正则化又被称为权重衰减的原因一一一。</span><span class="ts">08:44</span></p>
+<figure class="shot"><img src="img/P047/kf079.jpg" alt="画面 08:46" loading="lazy"><figcaption>画面 08:46</figcaption></figure>
+<p><span class="tx">因为它就像普通的梯度下降[一一。</span><span class="ts">08:49</span></p>
+<figure class="shot"><img src="img/P047/kf080.jpg" alt="画面 08:51" loading="lazy"><figcaption>画面 08:51</figcaption></figure>
+<p><span class="tx">J.更新 w 为 w 减去 alpha 乘以从反向传播得到的原梯度。</span><span class="ts">08:54</span></p>
+<figure class="shot"><img src="img/P047/kf081.jpg" alt="画面 08:56" loading="lazy"><figcaption>画面 08:56</figcaption></figure>
+<p><span class="tx">但现在你还会让 w 乘以这个。</span><span class="ts">09:00</span></p>
+<figure class="shot"><img src="img/P047/kf082.jpg" alt="画面 09:02" loading="lazy"><figcaption>画面 09:02</figcaption></figure>
+<p><span class="tx">略小于1的项。</span><span class="ts">09:05</span></p>
+<p><span class="tx">因此 L2正则化又称为权重衰减。</span><span class="ts">09:09</span></p>
+<p><span class="tx">我不会使用那个名称。</span><span class="ts">09:12</span></p>
+<p><span class="tx">它被称为权重衰减的原因是第一项等于这个。</span><span class="ts">09:16</span></p>
+<figure class="shot"><img src="img/P047/kf083.jpg" alt="画面 09:18" loading="lazy"><figcaption>画面 09:18</figcaption></figure>
+<p><span class="tx">你只是让权重矩阵乘以了一个略小于1的数字。</span><span class="ts">09:21</span></p>
+<figure class="shot"><img src="img/P047/kf084.jpg" alt="画面 09:23" loading="lazy"><figcaption>画面 09:23</figcaption></figure>
+<p><span class="tx">以上就是在神经网络中实现 L2正则化的方式。</span><span class="ts">09:26</span></p>
+<p><span class="tx">可能有人会问嘿 Andrew。</span><span class="ts">09:30</span></p>
+<p><span class="tx">为什么正则化能够防止过拟合？</span><span class="ts">09:33</span></p>
+<p><span class="tx">让我们继续看下一个视频。</span><span class="ts">09:36</span></p>
+<p><span class="tx">从而对正则化如何防止过拟合有一些新的认识。</span><span class="ts">09:38</span></p>
+</main>
+<nav class="pager"><a href="P046.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P048.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 139 个带时间戳的段落、84 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P046.html" title="上一讲">↑</a><a href="P048.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

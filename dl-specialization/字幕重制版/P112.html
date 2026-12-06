@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 112 讲 2.2 经典网络 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程四 卷积神经网络</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 112 讲 2.2 经典网络</h1>
+<p class="lead"><span>课程四 卷积神经网络</span><span>第二周</span><span>18:19</span><span>分 P 112</span><span>275 段</span><span>183 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P111.html">← 上一讲</a><span class="mid">第 112 / 184 讲</span><a class="next" href="P113.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">这节课中你会学到一些。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P112/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">经典神经网络结构如 LeNet-5。</span><span class="ts">00:03</span></p>
+<p><span class="tx">这是 LeNet-5的网络结构。</span><span class="ts">00:11</span></p>
+<p><span class="tx">你以一幅图像开始即。</span><span class="ts">00:13</span></p>
+<figure class="shot"><img src="img/P112/kf002.jpg" alt="画面 00:13" loading="lazy"><figcaption>画面 00:13</figcaption></figure>
+<p><span class="tx">而 LeNet-5的任务是识别手写数字。</span><span class="ts">00:18</span></p>
+<p><span class="tx">可能就像这幅数字图像。</span><span class="ts">00:22</span></p>
+<figure class="shot"><img src="img/P112/kf003.jpg" alt="画面 00:24" loading="lazy"><figcaption>画面 00:24</figcaption></figure>
+<p><span class="tx">LeNet-5就在灰度图像上训练。</span><span class="ts">00:26</span></p>
+<p><span class="tx">这就是为什么它是32乘32乘1。</span><span class="ts">00:29</span></p>
+<p><span class="tx">该神经网络实际上。</span><span class="ts">00:33</span></p>
+<p><span class="tx">（这些灰度图像）与你上周所见的样本类似。</span><span class="ts">00:35</span></p>
+<figure class="shot"><img src="img/P112/kf004.jpg" alt="画面 00:37" loading="lazy"><figcaption>画面 00:37</figcaption></figure>
+<p><span class="tx">第一步。</span><span class="ts">00:39</span></p>
+<p><span class="tx">你用一组6个5乘5步长为1的滤波器因为用。</span><span class="ts">00:42</span></p>
+<figure class="shot"><img src="img/P112/kf005.jpg" alt="画面 00:45" loading="lazy"><figcaption>画面 00:45</figcaption></figure>
+<p><span class="tx">因为用6个滤波器可以生成28乘28乘6的结果。</span><span class="ts">00:46</span></p>
+<figure class="shot"><img src="img/P112/kf006.jpg" alt="画面 00:48" loading="lazy"><figcaption>画面 00:48</figcaption></figure>
+<p><span class="tx">同时步长为1零填充。</span><span class="ts">00:51</span></p>
+<p><span class="tx">图像的尺寸将从32x32降低到28×28。</span><span class="ts">00:53</span></p>
+<figure class="shot"><img src="img/P112/kf007.jpg" alt="画面 00:55" loading="lazy"><figcaption>画面 00:55</figcaption></figure>
+<p><span class="tx">然后 LeNet 用了一个池化层。</span><span class="ts">00:59</span></p>
+<figure class="shot"><img src="img/P112/kf008.jpg" alt="画面 01:01" loading="lazy"><figcaption>画面 01:01</figcaption></figure>
+<p><span class="tx">而写这篇文章那时。</span><span class="ts">01:03</span></p>
+<p><span class="tx">人们更常用均值池化。</span><span class="ts">01:05</span></p>
+<p><span class="tx">如果你正在构建一个现代化的变体。</span><span class="ts">01:08</span></p>
+<p><span class="tx">你可能会改用最大池化。</span><span class="ts">01:10</span></p>
+<p><span class="tx">但在这个例子中。</span><span class="ts">01:13</span></p>
+<p><span class="tx">你用宽为2步长为2的滤波器做均值池化。</span><span class="ts">01:14</span></p>
+<figure class="shot"><img src="img/P112/kf009.jpg" alt="画面 01:16" loading="lazy"><figcaption>画面 01:16</figcaption></figure>
+<p><span class="tx">结果是降维。</span><span class="ts">01:18</span></p>
+<figure class="shot"><img src="img/P112/kf010.jpg" alt="画面 01:20" loading="lazy"><figcaption>画面 01:20</figcaption></figure>
+<p><span class="tx">即高和宽都以2的因子降维。</span><span class="ts">01:21</span></p>
+<p><span class="tx">因此我们得到14乘14乘6的体积结果。</span><span class="ts">01:23</span></p>
+<figure class="shot"><img src="img/P112/kf011.jpg" alt="画面 01:25" loading="lazy"><figcaption>画面 01:25</figcaption></figure>
+<p><span class="tx">我猜这些体积的高度和宽度并不是完全按比例绘制的。</span><span class="ts">01:29</span></p>
+<figure class="shot"><img src="img/P112/kf012.jpg" alt="画面 01:31" loading="lazy"><figcaption>画面 01:31</figcaption></figure>
+<p><span class="tx">从技术上讲，如果我将这些体积绘制成比例。</span><span class="ts">01:33</span></p>
+<figure class="shot"><img src="img/P112/kf013.jpg" alt="画面 01:35" loading="lazy"><figcaption>画面 01:35</figcaption></figure>
+<p><span class="tx">高度和宽度会增加一倍。</span><span class="ts">01:36</span></p>
+<figure class="shot"><img src="img/P112/kf014.jpg" alt="画面 01:38" loading="lazy"><figcaption>画面 01:38</figcaption></figure>
+<p><span class="tx">接着你用另一层卷积层。</span><span class="ts">01:39</span></p>
+<p><span class="tx">这次你用一组16个滤波器。</span><span class="ts">01:42</span></p>
+<p><span class="tx">16个滤波器尺寸为5乘5因此得到16通道的体积结果。</span><span class="ts">01:45</span></p>
+<figure class="shot"><img src="img/P112/kf015.jpg" alt="画面 01:47" loading="lazy"><figcaption>画面 01:47</figcaption></figure>
+<p><span class="tx">而在这篇文章完成的1998年。</span><span class="ts">01:49</span></p>
+<figure class="shot"><img src="img/P112/kf016.jpg" alt="画面 01:51" loading="lazy"><figcaption>画面 01:51</figcaption></figure>
+<p><span class="tx">人们不怎么用填充或你总用有效卷积计算。</span><span class="ts">01:53</span></p>
+<figure class="shot"><img src="img/P112/kf017.jpg" alt="画面 01:55" loading="lazy"><figcaption>画面 01:55</figcaption></figure>
+<p><span class="tx">这也就是为什么每次你用卷积层。</span><span class="ts">01:58</span></p>
+<p><span class="tx">结果的尺寸都会缩小。</span><span class="ts">02:00</span></p>
+<p><span class="tx">所以这就是为什么这里。</span><span class="ts">02:02</span></p>
+<figure class="shot"><img src="img/P112/kf018.jpg" alt="画面 02:02" loading="lazy"><figcaption>画面 02:02</figcaption></figure>
+<p><span class="tx">你会得到从14乘14降到10乘10的结果。</span><span class="ts">02:04</span></p>
+<p><span class="tx">然后接着另一池化层。</span><span class="ts">02:07</span></p>
+<p><span class="tx">因此高和宽都以2的因子降低。</span><span class="ts">02:09</span></p>
+<figure class="shot"><img src="img/P112/kf019.jpg" alt="画面 02:09" loading="lazy"><figcaption>画面 02:09</figcaption></figure>
+<p><span class="tx">然后得到5乘5的结果。</span><span class="ts">02:12</span></p>
+<p><span class="tx">如果你将这些数字相乘即5乘5乘16。</span><span class="ts">02:14</span></p>
+<figure class="shot"><img src="img/P112/kf020.jpg" alt="画面 02:16" loading="lazy"><figcaption>画面 02:16</figcaption></figure>
+<p><span class="tx">等于400。</span><span class="ts">02:17</span></p>
+<p><span class="tx">也就是25乘16等于400。</span><span class="ts">02:21</span></p>
+<p><span class="tx">然后接下来一层是全连接层其完全连接了。</span><span class="ts">02:24</span></p>
+<figure class="shot"><img src="img/P112/kf021.jpg" alt="画面 02:26" loading="lazy"><figcaption>画面 02:26</figcaption></figure>
+<p><span class="tx">其自身120个神经元中每个都全连接了这400个节点。</span><span class="ts">02:30</span></p>
+<figure class="shot"><img src="img/P112/kf022.jpg" alt="画面 02:32" loading="lazy"><figcaption>画面 02:32</figcaption></figure>
+<p><span class="tx">因此叫做全连接层。</span><span class="ts">02:37</span></p>
+<p><span class="tx">有时这里会专门画出。</span><span class="ts">02:39</span></p>
+<figure class="shot"><img src="img/P112/kf023.jpg" alt="画面 02:39" loading="lazy"><figcaption>画面 02:39</figcaption></figure>
+<p><span class="tx">一个有400个节点的图层，我在这里跳过。</span><span class="ts">02:42</span></p>
+<figure class="shot"><img src="img/P112/kf024.jpg" alt="画面 02:44" loading="lazy"><figcaption>画面 02:44</figcaption></figure>
+<p><span class="tx">这是一层全连接层接着是另一层全连接层。</span><span class="ts">02:47</span></p>
+<figure class="shot"><img src="img/P112/kf025.jpg" alt="画面 02:49" loading="lazy"><figcaption>画面 02:49</figcaption></figure>
+<p><span class="tx">然后最后一步是用。</span><span class="ts">02:50</span></p>
+<p><span class="tx">这84维特征生成一个最终结果。</span><span class="ts">02:52</span></p>
+<figure class="shot"><img src="img/P112/kf026.jpg" alt="画面 02:52" loading="lazy"><figcaption>画面 02:52</figcaption></figure>
+<p><span class="tx">我想你可在这里再画一个节点来预测 y 即？</span><span class="ts">02:58</span></p>
+<figure class="shot"><img src="img/P112/kf027.jpg" alt="画面 03:00" loading="lazy"><figcaption>画面 03:00</figcaption></figure>
+<p><span class="tx">而？包括10个预测值。</span><span class="ts">03:02</span></p>
+<figure class="shot"><img src="img/P112/kf028.jpg" alt="画面 03:04" loading="lazy"><figcaption>画面 03:04</figcaption></figure>
+<p><span class="tx">与从0到9的10个数字相对应。</span><span class="ts">03:05</span></p>
+<figure class="shot"><img src="img/P112/kf029.jpg" alt="画面 03:07" loading="lazy"><figcaption>画面 03:07</figcaption></figure>
+<p><span class="tx">作为该网络结构的现代版。</span><span class="ts">03:10</span></p>
+<p><span class="tx">我们用 softmax 层来生成10个分类结果。</span><span class="ts">03:12</span></p>
+<figure class="shot"><img src="img/P112/kf030.jpg" alt="画面 03:14" loading="lazy"><figcaption>画面 03:14</figcaption></figure>
+<p><span class="tx">尽管 LeNet-5原先是用别的分类器做输出层。</span><span class="ts">03:18</span></p>
+<figure class="shot"><img src="img/P112/kf031.jpg" alt="画面 03:20" loading="lazy"><figcaption>画面 03:20</figcaption></figure>
+<p><span class="tx">而这个分类器现在已经不用了。</span><span class="ts">03:24</span></p>
+<p><span class="tx">因此用现在标准来看这是个小型神经网络。</span><span class="ts">03:26</span></p>
+<figure class="shot"><img src="img/P112/kf032.jpg" alt="画面 03:28" loading="lazy"><figcaption>画面 03:28</figcaption></figure>
+<p><span class="tx">有大概60.000个参数。</span><span class="ts">03:30</span></p>
+<figure class="shot"><img src="img/P112/kf033.jpg" alt="画面 03:32" loading="lazy"><figcaption>画面 03:32</figcaption></figure>
+<p><span class="tx">而如今你经常会见到。</span><span class="ts">03:33</span></p>
+<p><span class="tx">包含干万到亿量级参数的神经网络。</span><span class="ts">03:36</span></p>
+<figure class="shot"><img src="img/P112/kf034.jpg" alt="画面 03:38" loading="lazy"><figcaption>画面 03:38</figcaption></figure>
+<p><span class="tx">现在见这些网络已经很正常了。</span><span class="ts">03:40</span></p>
+<p><span class="tx">这些字面上比 LeNet-5大干倍的神经网络。</span><span class="ts">03:42</span></p>
+<figure class="shot"><img src="img/P112/kf035.jpg" alt="画面 03:44" loading="lazy"><figcaption>画面 03:44</figcaption></figure>
+<p><span class="tx">但当你深入研究网络值得注意的一个模式是。</span><span class="ts">03:46</span></p>
+<figure class="shot"><img src="img/P112/kf036.jpg" alt="画面 03:48" loading="lazy"><figcaption>画面 03:48</figcaption></figure>
+<p><span class="tx">从左到右。</span><span class="ts">03:50</span></p>
+<p><span class="tx">高度和宽度往往会下降。</span><span class="ts">03:52</span></p>
+<figure class="shot"><img src="img/P112/kf037.jpg" alt="画面 03:52" loading="lazy"><figcaption>画面 03:52</figcaption></figure>
+<p><span class="tx">随着尺寸从32乘32降到28到14。</span><span class="ts">03:56</span></p>
+<p><span class="tx">到10和到5通道数是增加的。</span><span class="ts">03:58</span></p>
+<figure class="shot"><img src="img/P112/kf038.jpg" alt="画面 04:00" loading="lazy"><figcaption>画面 04:00</figcaption></figure>
+<p><span class="tx">随着网络层数的增加通道数人1增到6到16。</span><span class="ts">04:04</span></p>
+<figure class="shot"><img src="img/P112/kf039.jpg" alt="画面 04:06" loading="lazy"><figcaption>画面 04:06</figcaption></figure>
+<p><span class="tx">另一个神经网络至今依然使用的模式是。</span><span class="ts">04:12</span></p>
+<figure class="shot"><img src="img/P112/kf040.jpg" alt="画面 04:14" loading="lazy"><figcaption>画面 04:14</figcaption></figure>
+<p><span class="tx">你会用一层或多层卷积层随后是池化层。</span><span class="ts">04:16</span></p>
+<figure class="shot"><img src="img/P112/kf041.jpg" alt="画面 04:18" loading="lazy"><figcaption>画面 04:18</figcaption></figure>
+<p><span class="tx">然后再是一层或多层卷积层随后池化层。</span><span class="ts">04:21</span></p>
+<figure class="shot"><img src="img/P112/kf042.jpg" alt="画面 04:23" loading="lazy"><figcaption>画面 04:23</figcaption></figure>
+<p><span class="tx">然后是几层全连接层然后输出。</span><span class="ts">04:26</span></p>
+<figure class="shot"><img src="img/P112/kf043.jpg" alt="画面 04:28" loading="lazy"><figcaption>画面 04:28</figcaption></figure>
+<p><span class="tx">这种层次排列很常见。</span><span class="ts">04:30</span></p>
+<figure class="shot"><img src="img/P112/kf044.jpg" alt="画面 04:32" loading="lazy"><figcaption>画面 04:32</figcaption></figure>
+<p><span class="tx">最后针对你们中想读这篇论文的人。</span><span class="ts">04:35</span></p>
+<figure class="shot"><img src="img/P112/kf045.jpg" alt="画面 04:37" loading="lazy"><figcaption>画面 04:37</figcaption></figure>
+<p><span class="tx">这里有些不同的变化。</span><span class="ts">04:40</span></p>
+<p><span class="tx">在这张幻灯片的利余部分。</span><span class="ts">04:42</span></p>
+<figure class="shot"><img src="img/P112/kf046.jpg" alt="画面 04:42" loading="lazy"><figcaption>画面 04:42</figcaption></figure>
+<p><span class="tx">我要多做一些说明。</span><span class="ts">04:44</span></p>
+<p><span class="tx">只针对你们中那些想读这篇经典文章的人来说。</span><span class="ts">04:48</span></p>
+<figure class="shot"><img src="img/P112/kf047.jpg" alt="画面 04:50" loading="lazy"><figcaption>画面 04:50</figcaption></figure>
+<p><span class="tx">因此我用红色来标记要说的话。</span><span class="ts">04:53</span></p>
+<p><span class="tx">（不读的）你可以稳妥地跳过这些。</span><span class="ts">04:55</span></p>
+<figure class="shot"><img src="img/P112/kf048.jpg" alt="画面 04:57" loading="lazy"><figcaption>画面 04:57</figcaption></figure>
+<p><span class="tx">这可能是个有趣的历史相关的脚注。</span><span class="ts">04:58</span></p>
+<p><span class="tx">如果你没完全理解也没关系。</span><span class="ts">05:01</span></p>
+<figure class="shot"><img src="img/P112/kf049.jpg" alt="画面 05:03" loading="lazy"><figcaption>画面 05:03</figcaption></figure>
+<p><span class="tx">所以如果你读了原始文献那时候。</span><span class="ts">05:05</span></p>
+<figure class="shot"><img src="img/P112/kf050.jpg" alt="画面 05:07" loading="lazy"><figcaption>画面 05:07</figcaption></figure>
+<p><span class="tx">人们用 sigmoid 和 tanh 非线性函数。</span><span class="ts">05:08</span></p>
+<figure class="shot"><img src="img/P112/kf051.jpg" alt="画面 05:10" loading="lazy"><figcaption>画面 05:10</figcaption></figure>
+<p><span class="tx">而不用 ReLU 非线性函数。</span><span class="ts">05:13</span></p>
+<figure class="shot"><img src="img/P112/kf052.jpg" alt="画面 05:15" loading="lazy"><figcaption>画面 05:15</figcaption></figure>
+<p><span class="tx">因此你读文章会发现提及的 sigmoid 和 tanh。</span><span class="ts">05:17</span></p>
+<figure class="shot"><img src="img/P112/kf053.jpg" alt="画面 05:19" loading="lazy"><figcaption>画面 05:19</figcaption></figure>
+<p><span class="tx">此外还有些有趣的方式。</span><span class="ts">05:21</span></p>
+<figure class="shot"><img src="img/P112/kf054.jpg" alt="画面 05:23" loading="lazy"><figcaption>画面 05:23</figcaption></figure>
+<p><span class="tx">即以现代标准来看这个网络级联的方式很有趣。</span><span class="ts">05:24</span></p>
+<figure class="shot"><img src="img/P112/kf055.jpg" alt="画面 05:26" loading="lazy"><figcaption>画面 05:26</figcaption></figure>
+<p><span class="tx">例如你会发现如果有一个 nh 乘 nw 乘 nc 的网络结构。</span><span class="ts">05:27</span></p>
+<figure class="shot"><img src="img/P112/kf056.jpg" alt="画面 05:29" loading="lazy"><figcaption>画面 05:29</figcaption></figure>
+<p><span class="tx">其中 nc 是通道数然后用 ffnc 维的滤波器。</span><span class="ts">05:34</span></p>
+<figure class="shot"><img src="img/P112/kf057.jpg" alt="画面 05:36" loading="lazy"><figcaption>画面 05:36</figcaption></figure>
+<p><span class="tx">其中每个滤波器是处理了每一维通道。</span><span class="ts">05:41</span></p>
+<figure class="shot"><img src="img/P112/kf058.jpg" alt="画面 05:43" loading="lazy"><figcaption>画面 05:43</figcaption></figure>
+<p><span class="tx">但那时计算机非常慢。</span><span class="ts">05:45</span></p>
+<figure class="shot"><img src="img/P112/kf059.jpg" alt="画面 05:47" loading="lazy"><figcaption>画面 05:47</figcaption></figure>
+<p><span class="tx">为了节省计算量和参数数量。</span><span class="ts">05:48</span></p>
+<p><span class="tx">原始 LeNet-5有种比较疯狂的计算方法。</span><span class="ts">05:51</span></p>
+<figure class="shot"><img src="img/P112/kf060.jpg" alt="画面 05:53" loading="lazy"><figcaption>画面 05:53</figcaption></figure>
+<p><span class="tx">其中不同滤波器会处理输入块的不同通道。</span><span class="ts">05:54</span></p>
+<figure class="shot"><img src="img/P112/kf061.jpg" alt="画面 05:56" loading="lazy"><figcaption>画面 05:56</figcaption></figure>
+<p><span class="tx">这篇文章会讲到这些细节。</span><span class="ts">05:59</span></p>
+<p><span class="tx">而现在先进些的应用则不会有这种复杂方法。</span><span class="ts">06:01</span></p>
+<figure class="shot"><img src="img/P112/kf062.jpg" alt="画面 06:03" loading="lazy"><figcaption>画面 06:03</figcaption></figure>
+<p><span class="tx">最后一件以前做现在没有再做的事是。</span><span class="ts">06:08</span></p>
+<figure class="shot"><img src="img/P112/kf063.jpg" alt="画面 06:10" loading="lazy"><figcaption>画面 06:10</figcaption></figure>
+<p><span class="tx">原始 LeNet-5在池化后有非线性处理。</span><span class="ts">06:13</span></p>
+<figure class="shot"><img src="img/P112/kf064.jpg" alt="画面 06:15" loading="lazy"><figcaption>画面 06:15</figcaption></figure>
+<p><span class="tx">我想应是池化层后用了 sigmoid 非线性。</span><span class="ts">06:20</span></p>
+<figure class="shot"><img src="img/P112/kf065.jpg" alt="画面 06:22" loading="lazy"><figcaption>画面 06:22</figcaption></figure>
+<p><span class="tx">所以如果你读了这篇论文。</span><span class="ts">06:25</span></p>
+<figure class="shot"><img src="img/P112/kf066.jpg" alt="画面 06:27" loading="lazy"><figcaption>画面 06:27</figcaption></figure>
+<p><span class="tx">这是一篇较难的论文。</span><span class="ts">06:28</span></p>
+<p><span class="tx">与随后一些视频中讲的论文相比。</span><span class="ts">06:30</span></p>
+<figure class="shot"><img src="img/P112/kf067.jpg" alt="画面 06:32" loading="lazy"><figcaption>画面 06:32</figcaption></figure>
+<p><span class="tx">随后这篇论文更容易开始。</span><span class="ts">06:33</span></p>
+<p><span class="tx">这张幻灯片中大部分算法属于论文第二三章。</span><span class="ts">06:35</span></p>
+<figure class="shot"><img src="img/P112/kf068.jpg" alt="画面 06:37" loading="lazy"><figcaption>画面 06:37</figcaption></figure>
+<p><span class="tx">后面几章讨论了其他想法。</span><span class="ts">06:41</span></p>
+<figure class="shot"><img src="img/P112/kf069.jpg" alt="画面 06:43" loading="lazy"><figcaption>画面 06:43</figcaption></figure>
+<p><span class="tx">即图转换网络（GTN）。</span><span class="ts">06:45</span></p>
+<figure class="shot"><img src="img/P112/kf070.jpg" alt="画面 06:47" loading="lazy"><figcaption>画面 06:47</figcaption></figure>
+<p><span class="tx">该网络现在已不再广泛使用。</span><span class="ts">06:48</span></p>
+<p><span class="tx">所以如果你想读这篇论文。</span><span class="ts">06:50</span></p>
+<p><span class="tx">我推荐多关注讨论 LeNet-5结构的第二章。</span><span class="ts">06:51</span></p>
+<figure class="shot"><img src="img/P112/kf071.jpg" alt="画面 06:53" loading="lazy"><figcaption>画面 06:53</figcaption></figure>
+<p><span class="tx">也可以快速看下第三章。</span><span class="ts">06:56</span></p>
+<figure class="shot"><img src="img/P112/kf072.jpg" alt="画面 06:58" loading="lazy"><figcaption>画面 06:58</figcaption></figure>
+<p><span class="tx">第三章很有趣讲了实验和结果。</span><span class="ts">06:59</span></p>
+<figure class="shot"><img src="img/P112/kf073.jpg" alt="画面 07:01" loading="lazy"><figcaption>画面 07:01</figcaption></figure>
+<p><span class="tx">第二个我想讲的是 AlexNet。</span><span class="ts">07:02</span></p>
+<figure class="shot"><img src="img/P112/kf074.jpg" alt="画面 07:04" loading="lazy"><figcaption>画面 07:04</figcaption></figure>
+<figure class="shot"><img src="img/P112/kf075.jpg" alt="画面 07:09" loading="lazy"><figcaption>画面 07:09</figcaption></figure>
+<figure class="shot"><img src="img/P112/kf076.jpg" alt="画面 07:18" loading="lazy"><figcaption>画面 07:18</figcaption></figure>
+<p><span class="tx">如果你读了这篇论文。</span><span class="ts">07:22</span></p>
+<p><span class="tx">本文提及的是224乘224乘3的图像。</span><span class="ts">07:23</span></p>
+<figure class="shot"><img src="img/P112/kf077.jpg" alt="画面 07:24" loading="lazy"><figcaption>画面 07:24</figcaption></figure>
+<p><span class="tx">但如果你检查数字。</span><span class="ts">07:27</span></p>
+<p><span class="tx">我想227乘227才合理。</span><span class="ts">07:29</span></p>
+<p><span class="tx">第一层用一组96个11乘11步长4的滤波器。</span><span class="ts">07:34</span></p>
+<figure class="shot"><img src="img/P112/kf078.jpg" alt="画面 07:38" loading="lazy"><figcaption>画面 07:38</figcaption></figure>
+<p><span class="tx">而因为用了大的步长4。</span><span class="ts">07:41</span></p>
+<p><span class="tx">图像尺寸缩到55乘55。</span><span class="ts">07:43</span></p>
+<figure class="shot"><img src="img/P112/kf079.jpg" alt="画面 07:43" loading="lazy"><figcaption>画面 07:43</figcaption></figure>
+<p><span class="tx">因为步长大维度以4的因子快速降低。</span><span class="ts">07:46</span></p>
+<figure class="shot"><img src="img/P112/kf080.jpg" alt="画面 07:48" loading="lazy"><figcaption>画面 07:48</figcaption></figure>
+<p><span class="tx">随后的最大池化层用了3乘3的滤波器。</span><span class="ts">07:51</span></p>
+<figure class="shot"><img src="img/P112/kf081.jpg" alt="画面 07:53" loading="lazy"><figcaption>画面 07:53</figcaption></figure>
+<p><span class="tx">所以 f 等于3步长为2。</span><span class="ts">07:56</span></p>
+<p><span class="tx">结果体积降到27乘27乘96。</span><span class="ts">07:58</span></p>
+<figure class="shot"><img src="img/P112/kf082.jpg" alt="画面 07:58" loading="lazy"><figcaption>画面 07:58</figcaption></figure>
+<p><span class="tx">然后用相同的5乘5卷积。</span><span class="ts">08:05</span></p>
+<figure class="shot"><img src="img/P112/kf083.jpg" alt="画面 08:07" loading="lazy"><figcaption>画面 08:07</figcaption></figure>
+<p><span class="tx">相同填充得到27乘27乘256。</span><span class="ts">08:09</span></p>
+<figure class="shot"><img src="img/P112/kf084.jpg" alt="画面 08:11" loading="lazy"><figcaption>画面 08:11</figcaption></figure>
+<p><span class="tx">再次做最大池化高和宽降到13。</span><span class="ts">08:15</span></p>
+<figure class="shot"><img src="img/P112/kf085.jpg" alt="画面 08:17" loading="lazy"><figcaption>画面 08:17</figcaption></figure>
+<p><span class="tx">然后相同的卷积相同填充。</span><span class="ts">08:20</span></p>
+<figure class="shot"><img src="img/P112/kf086.jpg" alt="画面 08:22" loading="lazy"><figcaption>画面 08:22</figcaption></figure>
+<p><span class="tx">然后再次3乘3相同卷积。</span><span class="ts">08:30</span></p>
+<p><span class="tx">随后最大池化结果降到6乘6乘256。</span><span class="ts">08:40</span></p>
+<figure class="shot"><img src="img/P112/kf087.jpg" alt="画面 08:42" loading="lazy"><figcaption>画面 08:42</figcaption></figure>
+<p><span class="tx">如果你把所有数字相乘6乘6乘256等于9216。</span><span class="ts">08:46</span></p>
+<figure class="shot"><img src="img/P112/kf088.jpg" alt="画面 08:48" loading="lazy"><figcaption>画面 08:48</figcaption></figure>
+<p><span class="tx">因此我们把其展开成9216个节点。</span><span class="ts">08:52</span></p>
+<figure class="shot"><img src="img/P112/kf089.jpg" alt="画面 08:54" loading="lazy"><figcaption>画面 08:54</figcaption></figure>
+<p><span class="tx">然后有几层全连接层。</span><span class="ts">08:57</span></p>
+<figure class="shot"><img src="img/P112/kf090.jpg" alt="画面 08:59" loading="lazy"><figcaption>画面 08:59</figcaption></figure>
+<p><span class="tx">最后用 softmax 输出结果。</span><span class="ts">09:01</span></p>
+<figure class="shot"><img src="img/P112/kf091.jpg" alt="画面 09:03" loading="lazy"><figcaption>画面 09:03</figcaption></figure>
+<p><span class="tx">即目标可能是1000类中的哪一类。</span><span class="ts">09:05</span></p>
+<figure class="shot"><img src="img/P112/kf092.jpg" alt="画面 09:07" loading="lazy"><figcaption>画面 09:07</figcaption></figure>
+<p><span class="tx">所以这个网络结构实际上很像 LeNet。</span><span class="ts">09:10</span></p>
+<figure class="shot"><img src="img/P112/kf093.jpg" alt="画面 09:12" loading="lazy"><figcaption>画面 09:12</figcaption></figure>
+<p><span class="tx">但更大。</span><span class="ts">09:17</span></p>
+<figure class="shot"><img src="img/P112/kf094.jpg" alt="画面 09:19" loading="lazy"><figcaption>画面 09:19</figcaption></figure>
+<p><span class="tx">鉴于之前幻灯片中 LeNet-5有60.000个参数。</span><span class="ts">09:21</span></p>
+<figure class="shot"><img src="img/P112/kf095.jpg" alt="画面 09:23" loading="lazy"><figcaption>画面 09:23</figcaption></figure>
+<p><span class="tx">AlexNet 大概有6千万参数。</span><span class="ts">09:28</span></p>
+<figure class="shot"><img src="img/P112/kf096.jpg" alt="画面 09:30" loading="lazy"><figcaption>画面 09:30</figcaption></figure>
+<p><span class="tx">非常相似的构造版块。</span><span class="ts">09:34</span></p>
+<p><span class="tx">拥有更多隐藏神经元在更多数据上训练。</span><span class="ts">09:37</span></p>
+<figure class="shot"><img src="img/P112/kf097.jpg" alt="画面 09:39" loading="lazy"><figcaption>画面 09:39</figcaption></figure>
+<p><span class="tx">（大数据库）使它能有优秀的性能。</span><span class="ts">09:43</span></p>
+<figure class="shot"><img src="img/P112/kf098.jpg" alt="画面 09:45" loading="lazy"><figcaption>画面 09:45</figcaption></figure>
+<p><span class="tx">使 AlexNett 比 LeNet 更好的另一因素。</span><span class="ts">09:47</span></p>
+<figure class="shot"><img src="img/P112/kf099.jpg" alt="画面 09:49" loading="lazy"><figcaption>画面 09:49</figcaption></figure>
+<p><span class="tx">是 ReLU 激活函数的使用。</span><span class="ts">09:50</span></p>
+<figure class="shot"><img src="img/P112/kf100.jpg" alt="画面 09:52" loading="lazy"><figcaption>画面 09:52</figcaption></figure>
+<p><span class="tx">然后如果你读了这篇文章。</span><span class="ts">09:54</span></p>
+<p><span class="tx">文中有些你不需担忧的较难方法。</span><span class="ts">09:57</span></p>
+<p><span class="tx">如果你没读文章其中一个是。</span><span class="ts">09:59</span></p>
+<figure class="shot"><img src="img/P112/kf101.jpg" alt="画面 09:59" loading="lazy"><figcaption>画面 09:59</figcaption></figure>
+<p><span class="tx">写这篇文章的时候。</span><span class="ts">10:02</span></p>
+<p><span class="tx">GPU 还比较慢。</span><span class="ts">10:04</span></p>
+<p><span class="tx">因此该文有在两块 GPU 上训练的复杂方法。</span><span class="ts">10:07</span></p>
+<figure class="shot"><img src="img/P112/kf102.jpg" alt="画面 10:09" loading="lazy"><figcaption>画面 10:09</figcaption></figure>
+<p><span class="tx">其中基本思想是。</span><span class="ts">10:12</span></p>
+<p><span class="tx">网络中很多层被分割到两块不同 GPU 上。</span><span class="ts">10:14</span></p>
+<figure class="shot"><img src="img/P112/kf103.jpg" alt="画面 10:16" loading="lazy"><figcaption>画面 10:16</figcaption></figure>
+<p><span class="tx">两块 GPU 可以互相通讯。</span><span class="ts">10:19</span></p>
+<figure class="shot"><img src="img/P112/kf104.jpg" alt="画面 10:21" loading="lazy"><figcaption>画面 10:21</figcaption></figure>
+<p><span class="tx">而且这篇文章也。</span><span class="ts">10:24</span></p>
+<p><span class="tx">原始的 AlexNet 结构还有另一种层。</span><span class="ts">10:26</span></p>
+<p><span class="tx">叫做局部响应归一层（LRN）。</span><span class="ts">10:30</span></p>
+<figure class="shot"><img src="img/P112/kf105.jpg" alt="画面 10:32" loading="lazy"><figcaption>画面 10:32</figcaption></figure>
+<p><span class="tx">这种层实际上用得很少。</span><span class="ts">10:35</span></p>
+<p><span class="tx">因此我不讲它。</span><span class="ts">10:37</span></p>
+<figure class="shot"><img src="img/P112/kf106.jpg" alt="画面 10:37" loading="lazy"><figcaption>画面 10:37</figcaption></figure>
+<p><span class="tx">但局部响应归一（LRN）的基本思想是。</span><span class="ts">10:39</span></p>
+<p><span class="tx">如果你观察这些块。</span><span class="ts">10:43</span></p>
+<p><span class="tx">顶上这些体积块中之。</span><span class="ts">10:45</span></p>
+<p><span class="tx">为讨论方便这块。</span><span class="ts">10:47</span></p>
+<figure class="shot"><img src="img/P112/kf107.jpg" alt="画面 10:47" loading="lazy"><figcaption>画面 10:47</figcaption></figure>
+<p><span class="tx">局部响应归。</span><span class="ts">10:53</span></p>
+<p><span class="tx">个位置局部响应归一（LRN）做的就是当你看。</span><span class="ts">10:55</span></p>
+<figure class="shot"><img src="img/P112/kf108.jpg" alt="画面 10:57" loading="lazy"><figcaption>画面 10:57</figcaption></figure>
+<p><span class="tx">一个位置的高和宽。</span><span class="ts">10:58</span></p>
+<p><span class="tx">然后看跨越通道的这个位置。</span><span class="ts">11:00</span></p>
+<figure class="shot"><img src="img/P112/kf109.jpg" alt="画面 11:02" loading="lazy"><figcaption>画面 11:02</figcaption></figure>
+<p><span class="tx">（这个位置）跨越整个256通道然后归一化。</span><span class="ts">11:03</span></p>
+<figure class="shot"><img src="img/P112/kf110.jpg" alt="画面 11:05" loading="lazy"><figcaption>画面 11:05</figcaption></figure>
+<p><span class="tx">这个局部响应归一（LRN）操作是针对处理。</span><span class="ts">11:08</span></p>
+<figure class="shot"><img src="img/P112/kf111.jpg" alt="画面 11:10" loading="lazy"><figcaption>画面 11:10</figcaption></figure>
+<p><span class="tx">该13乘13图像中的每一个位置。</span><span class="ts">11:11</span></p>
+<figure class="shot"><img src="img/P112/kf112.jpg" alt="画面 11:13" loading="lazy"><figcaption>画面 11:13</figcaption></figure>
+<p><span class="tx">但也许你不想要太多高激活率的神经元。</span><span class="ts">11:15</span></p>
+<figure class="shot"><img src="img/P112/kf113.jpg" alt="画面 11:17" loading="lazy"><figcaption>画面 11:17</figcaption></figure>
+<p><span class="tx">随后许多研究者发现该层并不太管用。</span><span class="ts">11:21</span></p>
+<figure class="shot"><img src="img/P112/kf114.jpg" alt="画面 11:23" loading="lazy"><figcaption>画面 11:23</figcaption></figure>
+<p><span class="tx">所以我用红色把这些内容标出来。</span><span class="ts">11:26</span></p>
+<p><span class="tx">因为能香理解这个不太重要。</span><span class="ts">11:28</span></p>
+<figure class="shot"><img src="img/P112/kf115.jpg" alt="画面 11:28" loading="lazy"><figcaption>画面 11:28</figcaption></figure>
+<p><span class="tx">实际中在我训练的网络结构中我不会用。</span><span class="ts">11:32</span></p>
+<p><span class="tx">局部响应归。</span><span class="ts">11:34</span></p>
+<figure class="shot"><img src="img/P112/kf116.jpg" alt="画面 11:36" loading="lazy"><figcaption>画面 11:36</figcaption></figure>
+<p><span class="tx">如果你对深度学习的历史感兴趣。</span><span class="ts">11:39</span></p>
+<figure class="shot"><img src="img/P112/kf117.jpg" alt="画面 11:41" loading="lazy"><figcaption>画面 11:41</figcaption></figure>
+<p><span class="tx">我想在 AlexNet 之前。</span><span class="ts">11:42</span></p>
+<p><span class="tx">深度学习开始在语音识别和其他一些领域获得关注。</span><span class="ts">11:44</span></p>
+<figure class="shot"><img src="img/P112/kf118.jpg" alt="画面 11:46" loading="lazy"><figcaption>画面 11:46</figcaption></figure>
+<p><span class="tx">但这篇文章让大部分。</span><span class="ts">11:49</span></p>
+<figure class="shot"><img src="img/P112/kf119.jpg" alt="画面 11:51" loading="lazy"><figcaption>画面 11:51</figcaption></figure>
+<p><span class="tx">计算机视觉领域的研究者开始认真对待深度学习。</span><span class="ts">11:53</span></p>
+<figure class="shot"><img src="img/P112/kf120.jpg" alt="画面 11:55" loading="lazy"><figcaption>画面 11:55</figcaption></figure>
+<p><span class="tx">确信深度学习对计算机视觉有用。</span><span class="ts">11:57</span></p>
+<figure class="shot"><img src="img/P112/kf121.jpg" alt="画面 11:59" loading="lazy"><figcaption>画面 11:59</figcaption></figure>
+<p><span class="tx">随后深度学习产生了巨大的影响力。</span><span class="ts">12:01</span></p>
+<p><span class="tx">对计算机视觉和其他领域产生了巨大影响。</span><span class="ts">12:03</span></p>
+<figure class="shot"><img src="img/P112/kf122.jpg" alt="画面 12:05" loading="lazy"><figcaption>画面 12:05</figcaption></figure>
+<p><span class="tx">些这方面文章如果你自己想读。</span><span class="ts">12:06</span></p>
+<figure class="shot"><img src="img/P112/kf123.jpg" alt="画面 12:08" loading="lazy"><figcaption>画面 12:08</figcaption></figure>
+<p><span class="tx">其实你不需为这门课专门读文章。</span><span class="ts">12:09</span></p>
+<p><span class="tx">但如果你确实想读文章。</span><span class="ts">12:12</span></p>
+<p><span class="tx">这篇文章比较易懂值得一读。</span><span class="ts">12:15</span></p>
+<figure class="shot"><img src="img/P112/kf124.jpg" alt="画面 12:17" loading="lazy"><figcaption>画面 12:17</figcaption></figure>
+<p><span class="tx">所以鉴于 AlexNet 有个比较复杂的结构。</span><span class="ts">12:20</span></p>
+<figure class="shot"><img src="img/P112/kf125.jpg" alt="画面 12:22" loading="lazy"><figcaption>画面 12:22</figcaption></figure>
+<p><span class="tx">有许多超参数是吧。</span><span class="ts">12:24</span></p>
+<p><span class="tx">在哪放置这些参数。</span><span class="ts">12:26</span></p>
+<figure class="shot"><img src="img/P112/kf126.jpg" alt="画面 12:26" loading="lazy"><figcaption>画面 12:26</figcaption></figure>
+<p><span class="tx">是 AlexKrizhevsky 和搭档必须考虑的问题。</span><span class="ts">12:29</span></p>
+<figure class="shot"><img src="img/P112/kf127.jpg" alt="画面 12:31" loading="lazy"><figcaption>画面 12:31</figcaption></figure>
+<p><span class="tx">下面介绍第三个也是最后。</span><span class="ts">12:34</span></p>
+<p><span class="tx">下面介绍第三个也是最后一个 VGG 或叫 VGG-16网络。</span><span class="ts">12:35</span></p>
+<figure class="shot"><img src="img/P112/kf128.jpg" alt="画面 12:37" loading="lazy"><figcaption>画面 12:37</figcaption></figure>
+<p><span class="tx">按作者所说关于 VGG-16非常值得注意的一点是。</span><span class="ts">12:40</span></p>
+<figure class="shot"><img src="img/P112/kf129.jpg" alt="画面 12:42" loading="lazy"><figcaption>画面 12:42</figcaption></figure>
+<p><span class="tx">与大量的超参数不同。</span><span class="ts">12:45</span></p>
+<p><span class="tx">VGG-16结构更简单更能关注卷积层。</span><span class="ts">12:47</span></p>
+<figure class="shot"><img src="img/P112/kf130.jpg" alt="画面 12:49" loading="lazy"><figcaption>画面 12:49</figcaption></figure>
+<p><span class="tx">即3乘3步长为1用相同填充的卷积滤波器。</span><span class="ts">12:53</span></p>
+<figure class="shot"><img src="img/P112/kf131.jpg" alt="画面 12:55" loading="lazy"><figcaption>画面 12:55</figcaption></figure>
+<p><span class="tx">所有最大池化层滤波器都是2乘2步长为2。</span><span class="ts">12:59</span></p>
+<figure class="shot"><img src="img/P112/kf132.jpg" alt="画面 13:01" loading="lazy"><figcaption>画面 13:01</figcaption></figure>
+<p><span class="tx">VGG 有个优点。</span><span class="ts">13:04</span></p>
+<figure class="shot"><img src="img/P112/kf133.jpg" alt="画面 13:06" loading="lazy"><figcaption>画面 13:06</figcaption></figure>
+<p><span class="tx">VGG 有个优点是真正简化了神经网络结构。</span><span class="ts">13:07</span></p>
+<figure class="shot"><img src="img/P112/kf134.jpg" alt="画面 13:09" loading="lazy"><figcaption>画面 13:09</figcaption></figure>
+<p><span class="tx">所以我们来认真分析下这个结构。</span><span class="ts">13:13</span></p>
+<p><span class="tx">以图像开始前两层是卷积层。</span><span class="ts">13:15</span></p>
+<figure class="shot"><img src="img/P112/kf135.jpg" alt="画面 13:17" loading="lazy"><figcaption>画面 13:17</figcaption></figure>
+<p><span class="tx">即3乘3的滤波器。</span><span class="ts">13:20</span></p>
+<figure class="shot"><img src="img/P112/kf136.jpg" alt="画面 13:22" loading="lazy"><figcaption>画面 13:22</figcaption></figure>
+<p><span class="tx">且前两层用64个滤波器。</span><span class="ts">13:25</span></p>
+<p><span class="tx">得到224乘224乘64的结果因为用了相同卷积。</span><span class="ts">13:28</span></p>
+<figure class="shot"><img src="img/P112/kf137.jpg" alt="画面 13:30" loading="lazy"><figcaption>画面 13:30</figcaption></figure>
+<p><span class="tx">所以因为 VGG-16是个相对深的网络。</span><span class="ts">13:36</span></p>
+<figure class="shot"><img src="img/P112/kf138.jpg" alt="画面 13:38" loading="lazy"><figcaption>画面 13:38</figcaption></figure>
+<p><span class="tx">我不打算把所有体积块画出来。</span><span class="ts">13:40</span></p>
+<figure class="shot"><img src="img/P112/kf139.jpg" alt="画面 13:42" loading="lazy"><figcaption>画面 13:42</figcaption></figure>
+<p><span class="tx">所以这块小图像表示我们曾经。</span><span class="ts">13:43</span></p>
+<figure class="shot"><img src="img/P112/kf140.jpg" alt="画面 13:45" loading="lazy"><figcaption>画面 13:45</figcaption></figure>
+<p><span class="tx">（我们曾经）画过的224乘224乘3的体积。</span><span class="ts">13:47</span></p>
+<figure class="shot"><img src="img/P112/kf141.jpg" alt="画面 13:49" loading="lazy"><figcaption>画面 13:49</figcaption></figure>
+<p><span class="tx">然后是一个卷积生成。</span><span class="ts">13:51</span></p>
+<figure class="shot"><img src="img/P112/kf142.jpg" alt="画面 13:53" loading="lazy"><figcaption>画面 13:53</figcaption></figure>
+<p><span class="tx">224乘224乘64的更深体积。</span><span class="ts">13:56</span></p>
+<p><span class="tx">然后是另一层生成224乘224乘64。</span><span class="ts">14:01</span></p>
+<figure class="shot"><img src="img/P112/kf143.jpg" alt="画面 14:03" loading="lazy"><figcaption>画面 14:03</figcaption></figure>
+<p><span class="tx">这里 conv64乘2表示用两层64个滤波器的卷积层。</span><span class="ts">14:08</span></p>
+<figure class="shot"><img src="img/P112/kf144.jpg" alt="画面 14:10" loading="lazy"><figcaption>画面 14:10</figcaption></figure>
+<p><span class="tx">如我之前所说。</span><span class="ts">14:16</span></p>
+<p><span class="tx">滤波器通常是3乘3。</span><span class="ts">14:18</span></p>
+<figure class="shot"><img src="img/P112/kf145.jpg" alt="画面 14:18" loading="lazy"><figcaption>画面 14:18</figcaption></figure>
+<p><span class="tx">步长为1因此是相同卷积。</span><span class="ts">14:21</span></p>
+<p><span class="tx">不同于画出所有的体积块。</span><span class="ts">14:25</span></p>
+<p><span class="tx">我会用文字表示该网络。</span><span class="ts">14:27</span></p>
+<figure class="shot"><img src="img/P112/kf146.jpg" alt="画面 14:27" loading="lazy"><figcaption>画面 14:27</figcaption></figure>
+<p><span class="tx">接下来是池化层。</span><span class="ts">14:29</span></p>
+<figure class="shot"><img src="img/P112/kf147.jpg" alt="画面 14:31" loading="lazy"><figcaption>画面 14:31</figcaption></figure>
+<p><span class="tx">这样池化层会降低。</span><span class="ts">14:32</span></p>
+<p><span class="tx">我想把224乘224降低到多少？</span><span class="ts">14:34</span></p>
+<p><span class="tx">然后又是一对卷积层。</span><span class="ts">14:41</span></p>
+<p><span class="tx">这表示128个滤波器因为是相同卷积。</span><span class="ts">14:45</span></p>
+<figure class="shot"><img src="img/P112/kf148.jpg" alt="画面 14:47" loading="lazy"><figcaption>画面 14:47</figcaption></figure>
+<p><span class="tx">我们看下新维度是多少。</span><span class="ts">14:51</span></p>
+<p><span class="tx">对结果是112乘112乘128。</span><span class="ts">14:53</span></p>
+<figure class="shot"><img src="img/P112/kf149.jpg" alt="画面 14:53" loading="lazy"><figcaption>画面 14:53</figcaption></figure>
+<p><span class="tx">随后是池化层所以你可以算出新维度是多少。</span><span class="ts">14:57</span></p>
+<figure class="shot"><img src="img/P112/kf150.jpg" alt="画面 14:59" loading="lazy"><figcaption>画面 14:59</figcaption></figure>
+<p><span class="tx">现在再三层卷积层。</span><span class="ts">15:03</span></p>
+<figure class="shot"><img src="img/P112/kf151.jpg" alt="画面 15:05" loading="lazy"><figcaption>画面 15:05</figcaption></figure>
+<p><span class="tx">256个卷积滤波器然后池化层然后又一组卷积层。</span><span class="ts">15:08</span></p>
+<figure class="shot"><img src="img/P112/kf152.jpg" alt="画面 15:10" loading="lazy"><figcaption>画面 15:10</figcaption></figure>
+<p><span class="tx">池化层卷积层池化层。</span><span class="ts">15:15</span></p>
+<figure class="shot"><img src="img/P112/kf153.jpg" alt="画面 15:17" loading="lazy"><figcaption>画面 15:17</figcaption></figure>
+<p><span class="tx">最后得到7乘7乘512的结果输入全连接层。</span><span class="ts">15:19</span></p>
+<figure class="shot"><img src="img/P112/kf154.jpg" alt="画面 15:21" loading="lazy"><figcaption>画面 15:21</figcaption></figure>
+<p><span class="tx">两层4096个神经元的全连接层。</span><span class="ts">15:27</span></p>
+<figure class="shot"><img src="img/P112/kf155.jpg" alt="画面 15:29" loading="lazy"><figcaption>画面 15:29</figcaption></figure>
+<p><span class="tx">然后是 softmax 函数输出1000类结果。</span><span class="ts">15:31</span></p>
+<figure class="shot"><img src="img/P112/kf156.jpg" alt="画面 15:33" loading="lazy"><figcaption>画面 15:33</figcaption></figure>
+<figure class="shot"><img src="img/P112/kf157.jpg" alt="画面 15:39" loading="lazy"><figcaption>画面 15:39</figcaption></figure>
+<p><span class="tx">指该网络有16层带权重的层。</span><span class="ts">15:40</span></p>
+<figure class="shot"><img src="img/P112/kf158.jpg" alt="画面 15:42" loading="lazy"><figcaption>画面 15:42</figcaption></figure>
+<p><span class="tx">这是个相当大的网络。</span><span class="ts">15:46</span></p>
+<p><span class="tx">该网络总共有1亿3干8百万个参数。</span><span class="ts">15:48</span></p>
+<figure class="shot"><img src="img/P112/kf159.jpg" alt="画面 15:50" loading="lazy"><figcaption>画面 15:50</figcaption></figure>
+<p><span class="tx">即使以现在标准衡量也是很大了。</span><span class="ts">15:53</span></p>
+<figure class="shot"><img src="img/P112/kf160.jpg" alt="画面 15:55" loading="lazy"><figcaption>画面 15:55</figcaption></figure>
+<p><span class="tx">但 VGG-16结构的简洁性也非常吸引1人。</span><span class="ts">15:56</span></p>
+<figure class="shot"><img src="img/P112/kf161.jpg" alt="画面 15:58" loading="lazy"><figcaption>画面 15:58</figcaption></figure>
+<p><span class="tx">看得出该结构相当统。</span><span class="ts">16:01</span></p>
+<figure class="shot"><img src="img/P112/kf162.jpg" alt="画面 16:03" loading="lazy"><figcaption>画面 16:03</figcaption></figure>
+<p><span class="tx">有几组卷积层随后是池化层。</span><span class="ts">16:04</span></p>
+<figure class="shot"><img src="img/P112/kf163.jpg" alt="画面 16:06" loading="lazy"><figcaption>画面 16:06</figcaption></figure>
+<p><span class="tx">以降低高和宽对吧？</span><span class="ts">16:08</span></p>
+<p><span class="tx">所以池化层来减少高和宽。</span><span class="ts">16:10</span></p>
+<figure class="shot"><img src="img/P112/kf164.jpg" alt="画面 16:12" loading="lazy"><figcaption>画面 16:12</figcaption></figure>
+<p><span class="tx">这样的模式有好几组。</span><span class="ts">16:14</span></p>
+<p><span class="tx">而另一方面如果你看卷积层的滤波器数量。</span><span class="ts">16:16</span></p>
+<figure class="shot"><img src="img/P112/kf165.jpg" alt="画面 16:18" loading="lazy"><figcaption>画面 16:18</figcaption></figure>
+<p><span class="tx">你有64个滤波器然后两倍到128到256到512。</span><span class="ts">16:21</span></p>
+<figure class="shot"><img src="img/P112/kf166.jpg" alt="画面 16:23" loading="lazy"><figcaption>画面 16:23</figcaption></figure>
+<p><span class="tx">这里我想作者认为512够大所以没再两倍增加。</span><span class="ts">16:29</span></p>
+<figure class="shot"><img src="img/P112/kf167.jpg" alt="画面 16:31" loading="lazy"><figcaption>画面 16:31</figcaption></figure>
+<p><span class="tx">但这种在每步粗略地双倍增加。</span><span class="ts">16:34</span></p>
+<figure class="shot"><img src="img/P112/kf168.jpg" alt="画面 16:36" loading="lazy"><figcaption>画面 16:36</figcaption></figure>
+<p><span class="tx">或在每组卷积层双倍增加的方式。</span><span class="ts">16:37</span></p>
+<figure class="shot"><img src="img/P112/kf169.jpg" alt="画面 16:39" loading="lazy"><figcaption>画面 16:39</figcaption></figure>
+<p><span class="tx">个简单原则是设计这个网络时用的另一。</span><span class="ts">16:40</span></p>
+<figure class="shot"><img src="img/P112/kf170.jpg" alt="画面 16:42" loading="lazy"><figcaption>画面 16:42</figcaption></figure>
+<p><span class="tx">所以我认为这种相对统一性。</span><span class="ts">16:46</span></p>
+<figure class="shot"><img src="img/P112/kf171.jpg" alt="画面 16:48" loading="lazy"><figcaption>画面 16:48</figcaption></figure>
+<p><span class="tx">这种结构的相对统一性对研究者来说很有趣。</span><span class="ts">16:49</span></p>
+<figure class="shot"><img src="img/P112/kf172.jpg" alt="画面 16:51" loading="lazy"><figcaption>画面 16:51</figcaption></figure>
+<p><span class="tx">而该结构的主要缺点是。</span><span class="ts">16:53</span></p>
+<p><span class="tx">以训练参数的数量来看是个非常大的网络。</span><span class="ts">16:55</span></p>
+<figure class="shot"><img src="img/P112/kf173.jpg" alt="画面 16:57" loading="lazy"><figcaption>画面 16:57</figcaption></figure>
+<p><span class="tx">如果你读过文献。</span><span class="ts">16:59</span></p>
+<p><span class="tx">有时会看到提及 VGG-19。</span><span class="ts">17:01</span></p>
+<figure class="shot"><img src="img/P112/kf174.jpg" alt="画面 17:01" loading="lazy"><figcaption>画面 17:01</figcaption></figure>
+<p><span class="tx">那是 VGG-16的更大版本。</span><span class="ts">17:05</span></p>
+<figure class="shot"><img src="img/P112/kf175.jpg" alt="画面 17:07" loading="lazy"><figcaption>画面 17:07</figcaption></figure>
+<p><span class="tx">你可以看论文中的技术细节。</span><span class="ts">17:09</span></p>
+<figure class="shot"><img src="img/P112/kf176.jpg" alt="画面 17:14" loading="lazy"><figcaption>画面 17:14</figcaption></figure>
+<p><span class="tx">然而由于 VGG-16跟 VGG-19的性能差不多。</span><span class="ts">17:17</span></p>
+<figure class="shot"><img src="img/P112/kf177.jpg" alt="画面 17:19" loading="lazy"><figcaption>画面 17:19</figcaption></figure>
+<p><span class="tx">很多人会用 VGG-16。</span><span class="ts">17:21</span></p>
+<figure class="shot"><img src="img/P112/kf178.jpg" alt="画面 17:23" loading="lazy"><figcaption>画面 17:23</figcaption></figure>
+<p><span class="tx">但我最喜欢的是。</span><span class="ts">17:24</span></p>
+<p><span class="tx">这种模式。</span><span class="ts">17:27</span></p>
+<p><span class="tx">这种高和宽随着网络深入而减少的模式。</span><span class="ts">17:29</span></p>
+<figure class="shot"><img src="img/P112/kf179.jpg" alt="画面 17:31" loading="lazy"><figcaption>画面 17:31</figcaption></figure>
+<p><span class="tx">尺寸每次会（因为池化层）按因子2减少。</span><span class="ts">17:32</span></p>
+<p><span class="tx">因为池化层与此同时通道数量增加。</span><span class="ts">17:34</span></p>
+<figure class="shot"><img src="img/P112/kf180.jpg" alt="画面 17:36" loading="lazy"><figcaption>画面 17:36</figcaption></figure>
+<p><span class="tx">每次用一组卷积层时（通道数）会按因子2增加。</span><span class="ts">17:37</span></p>
+<figure class="shot"><img src="img/P112/kf181.jpg" alt="画面 17:39" loading="lazy"><figcaption>画面 17:39</figcaption></figure>
+<p><span class="tx">所以按这种比率（网络）减少或增加是非常有条理性的。</span><span class="ts">17:43</span></p>
+<figure class="shot"><img src="img/P112/kf182.jpg" alt="画面 17:45" loading="lazy"><figcaption>画面 17:45</figcaption></figure>
+<p><span class="tx">从这个角度看这篇文章是非常吸引1人的。</span><span class="ts">17:50</span></p>
+<figure class="shot"><img src="img/P112/kf183.jpg" alt="画面 17:52" loading="lazy"><figcaption>画面 17:52</figcaption></figure>
+<p><span class="tx">所以这就是三种经典网络结构。</span><span class="ts">17:55</span></p>
+<p><span class="tx">如果愿意你可以读其中一些论文。</span><span class="ts">17:58</span></p>
+<p><span class="tx">个人推荐先从 AlexNet 论文开始然后 VGGNet。</span><span class="ts">18:01</span></p>
+<p><span class="tx">然后 LeNet 论文有点难懂。</span><span class="ts">18:06</span></p>
+<p><span class="tx">但一旦读懂它是非常经典的。</span><span class="ts">18:08</span></p>
+<p><span class="tx">接下来除了这些经典网络我们会学一些更先进。</span><span class="ts">18:10</span></p>
+<p><span class="tx">更有力的神经网络结构那么我们来看下一个视频。</span><span class="ts">18:15</span></p>
+</main>
+<nav class="pager"><a href="P111.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P113.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 275 个带时间戳的段落、183 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P111.html" title="上一讲">↑</a><a href="P113.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

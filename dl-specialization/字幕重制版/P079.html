@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 79 讲 1.2 正交化 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程三 结构化机器学习项目</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 79 讲 1.2 正交化</h1>
+<p class="lead"><span>课程三 结构化机器学习项目</span><span>第一周</span><span>10:39</span><span>分 P 79</span><span>157 段</span><span>114 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P078.html">← 上一讲</a><span class="mid">第 79 / 184 讲</span><a class="next" href="P080.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">建立机器学习系统的挑战之一是。</span><span class="ts">00:01</span></p>
+<p><span class="tx">有太多可以尝试和改变的东西。</span><span class="ts">00:04</span></p>
+<p><span class="tx">包括例如很多需要调整的超参数。</span><span class="ts">00:07</span></p>
+<p><span class="tx">我注意到最高效的机器学习人员。</span><span class="ts">00:11</span></p>
+<p><span class="tx">都非常清楚需要调整什么。</span><span class="ts">00:15</span></p>
+<p><span class="tx">来实习一个预期效果。</span><span class="ts">00:18</span></p>
+<p><span class="tx">我们称这一过程为正交化。</span><span class="ts">00:21</span></p>
+<p><span class="tx">接下来我来详细讲解下。</span><span class="ts">00:23</span></p>
+<p><span class="tx">这里有一张老式电视机的图片。</span><span class="ts">00:26</span></p>
+<figure class="shot"><img src="img/P079/kf001.jpg" alt="画面 00:28" loading="lazy"><figcaption>画面 00:28</figcaption></figure>
+<p><span class="tx">上面有很多用于调整图像的旋钮。</span><span class="ts">00:29</span></p>
+<figure class="shot"><img src="img/P079/kf002.jpg" alt="画面 00:31" loading="lazy"><figcaption>画面 00:31</figcaption></figure>
+<p><span class="tx">因此有可能某个旋钮可以调整。</span><span class="ts">00:36</span></p>
+<figure class="shot"><img src="img/P079/kf003.jpg" alt="画面 00:38" loading="lazy"><figcaption>画面 00:38</figcaption></figure>
+<p><span class="tx">图像的垂直高度另一个可以调整图像的宽度。</span><span class="ts">00:40</span></p>
+<figure class="shot"><img src="img/P079/kf004.jpg" alt="画面 00:42" loading="lazy"><figcaption>画面 00:42</figcaption></figure>
+<p><span class="tx">也许一个旋钮能调整梯形化程度。</span><span class="ts">00:46</span></p>
+<figure class="shot"><img src="img/P079/kf005.jpg" alt="画面 00:48" loading="lazy"><figcaption>画面 00:48</figcaption></figure>
+<p><span class="tx">另一个可以左右移动图像。</span><span class="ts">00:50</span></p>
+<figure class="shot"><img src="img/P079/kf006.jpg" alt="画面 00:52" loading="lazy"><figcaption>画面 00:52</figcaption></figure>
+<p><span class="tx">还有一个可以调整图像的旋转程度等等。</span><span class="ts">00:53</span></p>
+<figure class="shot"><img src="img/P079/kf007.jpg" alt="画面 00:55" loading="lazy"><figcaption>画面 00:55</figcaption></figure>
+<p><span class="tx">而实际上电视设计者将大量的时间花在了电路系统的设计上。</span><span class="ts">00:59</span></p>
+<figure class="shot"><img src="img/P079/kf008.jpg" alt="画面 01:01" loading="lazy"><figcaption>画面 01:01</figcaption></figure>
+<p><span class="tx">其实与当时的电路系统类似。</span><span class="ts">01:04</span></p>
+<figure class="shot"><img src="img/P079/kf009.jpg" alt="画面 01:06" loading="lazy"><figcaption>画面 01:06</figcaption></figure>
+<p><span class="tx">就是为了确保每个旋钮都有一个实际的功能。</span><span class="ts">01:07</span></p>
+<figure class="shot"><img src="img/P079/kf010.jpg" alt="画面 01:09" loading="lazy"><figcaption>画面 01:09</figcaption></figure>
+<figure class="shot"><img src="img/P079/kf011.jpg" alt="画面 01:14" loading="lazy"><figcaption>画面 01:14</figcaption></figure>
+<p><span class="tx">相反想象一下如果你有一个旋钮可以控制0.1倍的图像高度。</span><span class="ts">01:18</span></p>
+<figure class="shot"><img src="img/P079/kf012.jpg" alt="画面 01:20" loading="lazy"><figcaption>画面 01:20</figcaption></figure>
+<p><span class="tx">加上0.3倍的图像宽度减去1.7倍的图像梯形化程度。</span><span class="ts">01:25</span></p>
+<figure class="shot"><img src="img/P079/kf013.jpg" alt="画面 01:27" loading="lazy"><figcaption>画面 01:27</figcaption></figure>
+<p><span class="tx">再加上0.8倍的图像在横坐标上的位置诸如此类。</span><span class="ts">01:32</span></p>
+<figure class="shot"><img src="img/P079/kf014.jpg" alt="画面 01:34" loading="lazy"><figcaption>画面 01:34</figcaption></figure>
+<p><span class="tx">如果你对这个旋钮进行调整那么这个图像的高度宽度。</span><span class="ts">01:39</span></p>
+<figure class="shot"><img src="img/P079/kf015.jpg" alt="画面 01:41" loading="lazy"><figcaption>画面 01:41</figcaption></figure>
+<p><span class="tx">（这些变量）都会同时发生改变梯形化程度和它横移的位置。</span><span class="ts">01:43</span></p>
+<figure class="shot"><img src="img/P079/kf016.jpg" alt="画面 01:45" loading="lazy"><figcaption>画面 01:45</figcaption></figure>
+<p><span class="tx">如果你真的有这样的一个旋钮那用户几乎不可能通过对电视荧幕进行调整。</span><span class="ts">01:47</span></p>
+<figure class="shot"><img src="img/P079/kf017.jpg" alt="画面 01:49" loading="lazy"><figcaption>画面 01:49</figcaption></figure>
+<p><span class="tx">来实现将画面在电视屏幕位置居中的功能。</span><span class="ts">01:52</span></p>
+<figure class="shot"><img src="img/P079/kf018.jpg" alt="画面 01:54" loading="lazy"><figcaption>画面 01:54</figcaption></figure>
+<p><span class="tx">所以在这个情境中正交化就是指电视设计师。</span><span class="ts">01:55</span></p>
+<figure class="shot"><img src="img/P079/kf019.jpg" alt="画面 01:57" loading="lazy"><figcaption>画面 01:57</figcaption></figure>
+<p><span class="tx">在进行设计的时候确保每个旋钮只能进行一个参数的调整。</span><span class="ts">02:01</span></p>
+<figure class="shot"><img src="img/P079/kf020.jpg" alt="画面 02:03" loading="lazy"><figcaption>画面 02:03</figcaption></figure>
+<p><span class="tx">而这让电视屏幕的调整变得更加容易。</span><span class="ts">02:07</span></p>
+<figure class="shot"><img src="img/P079/kf021.jpg" alt="画面 02:09" loading="lazy"><figcaption>画面 02:09</figcaption></figure>
+<p><span class="tx">使得电视画面能够显示在你希望的位置上。</span><span class="ts">02:10</span></p>
+<figure class="shot"><img src="img/P079/kf022.jpg" alt="画面 02:12" loading="lazy"><figcaption>画面 02:12</figcaption></figure>
+<p><span class="tx">再来讲另一个正交化的例子。</span><span class="ts">02:14</span></p>
+<figure class="shot"><img src="img/P079/kf023.jpg" alt="画面 02:16" loading="lazy"><figcaption>画面 02:16</figcaption></figure>
+<p><span class="tx">比如说想象一个学习开车的过程一辆车主要有三个可控制的主体。</span><span class="ts">02:18</span></p>
+<figure class="shot"><img src="img/P079/kf024.jpg" alt="画面 02:20" loading="lazy"><figcaption>画面 02:20</figcaption></figure>
+<p><span class="tx">分别是方向盘方向盘可以决定你向左或者向右转的程度。</span><span class="ts">02:23</span></p>
+<figure class="shot"><img src="img/P079/kf025.jpg" alt="画面 02:25" loading="lazy"><figcaption>画面 02:25</figcaption></figure>
+<p><span class="tx">（另外两个操作是）加速和减速。</span><span class="ts">02:29</span></p>
+<figure class="shot"><img src="img/P079/kf026.jpg" alt="画面 02:31" loading="lazy"><figcaption>画面 02:31</figcaption></figure>
+<p><span class="tx">所以有三个操控或者说。</span><span class="ts">02:32</span></p>
+<p><span class="tx">一个对方向盘的操控和另外两个对速度的操控。</span><span class="ts">02:36</span></p>
+<figure class="shot"><img src="img/P079/kf027.jpg" alt="画面 02:38" loading="lazy"><figcaption>画面 02:38</figcaption></figure>
+<p><span class="tx">这让指令相对可以解读。</span><span class="ts">02:39</span></p>
+<figure class="shot"><img src="img/P079/kf028.jpg" alt="画面 02:41" loading="lazy"><figcaption>画面 02:41</figcaption></figure>
+<p><span class="tx">你的不同动作能对车子产生不同的操控。</span><span class="ts">02:43</span></p>
+<figure class="shot"><img src="img/P079/kf029.jpg" alt="画面 02:45" loading="lazy"><figcaption>画面 02:45</figcaption></figure>
+<p><span class="tx">现在试想下有人想设计一辆带有操纵杆的汽车。</span><span class="ts">02:47</span></p>
+<figure class="shot"><img src="img/P079/kf030.jpg" alt="画面 02:49" loading="lazy"><figcaption>画面 02:49</figcaption></figure>
+<p><span class="tx">操纵杆的一个轴只控制。</span><span class="ts">02:52</span></p>
+<figure class="shot"><img src="img/P079/kf031.jpg" alt="画面 02:54" loading="lazy"><figcaption>画面 02:54</figcaption></figure>
+<p><span class="tx">0.3*转向角-0.8*汽车时速。</span><span class="ts">02:57</span></p>
+<p><span class="tx">另一个不同的控制杆控制。</span><span class="ts">03:01</span></p>
+<p><span class="tx">2*转向角+0.9*汽车时速。</span><span class="ts">03:06</span></p>
+<p><span class="tx">理论上转动这两个旋钮。</span><span class="ts">03:13</span></p>
+<p><span class="tx">可以让汽车转到既定方向达到既定时速。</span><span class="ts">03:16</span></p>
+<figure class="shot"><img src="img/P079/kf032.jpg" alt="画面 03:18" loading="lazy"><figcaption>画面 03:18</figcaption></figure>
+<p><span class="tx">但比起一个操纵杆控制转向角。</span><span class="ts">03:20</span></p>
+<figure class="shot"><img src="img/P079/kf033.jpg" alt="画面 03:22" loading="lazy"><figcaption>画面 03:22</figcaption></figure>
+<p><span class="tx">另一个单独的控制杆控制速度。</span><span class="ts">03:23</span></p>
+<figure class="shot"><img src="img/P079/kf034.jpg" alt="画面 03:25" loading="lazy"><figcaption>画面 03:25</figcaption></figure>
+<p><span class="tx">这样的设计想要达成目的更困难。</span><span class="ts">03:27</span></p>
+<p><span class="tx">因此正交化的概念在这个例子中指。</span><span class="ts">03:29</span></p>
+<figure class="shot"><img src="img/P079/kf035.jpg" alt="画面 03:31" loading="lazy"><figcaption>画面 03:31</figcaption></figure>
+<p><span class="tx">把一个维度看作控制转向角。</span><span class="ts">03:32</span></p>
+<figure class="shot"><img src="img/P079/kf036.jpg" alt="画面 03:34" loading="lazy"><figcaption>画面 03:34</figcaption></figure>
+<p><span class="tx">把另一个维度看作控制车速。</span><span class="ts">03:36</span></p>
+<figure class="shot"><img src="img/P079/kf037.jpg" alt="画面 03:38" loading="lazy"><figcaption>画面 03:38</figcaption></figure>
+<p><span class="tx">那么你需要一个只影响转向角的旋钮?。</span><span class="ts">03:40</span></p>
+<figure class="shot"><img src="img/P079/kf038.jpg" alt="画面 03:42" loading="lazy"><figcaption>画面 03:42</figcaption></figure>
+<p><span class="tx">另一个旋钮在汽车的例子中指油门和刹车。</span><span class="ts">03:45</span></p>
+<figure class="shot"><img src="img/P079/kf039.jpg" alt="画面 03:47" loading="lazy"><figcaption>画面 03:47</figcaption></figure>
+<p><span class="tx">以控制车速。</span><span class="ts">03:50</span></p>
+<p><span class="tx">但是如果你有一个能同时影响这两者的操纵杆。</span><span class="ts">03:52</span></p>
+<figure class="shot"><img src="img/P079/kf040.jpg" alt="画面 03:54" loading="lazy"><figcaption>画面 03:54</figcaption></figure>
+<p><span class="tx">像这个可以同时影响转向角和速度的操纵杆。</span><span class="ts">03:55</span></p>
+<figure class="shot"><img src="img/P079/kf041.jpg" alt="画面 03:57" loading="lazy"><figcaption>画面 03:57</figcaption></figure>
+<p><span class="tx">能使两者同时变化。</span><span class="ts">04:00</span></p>
+<p><span class="tx">那么汽车在转向和变速时会很困难。</span><span class="ts">04:02</span></p>
+<figure class="shot"><img src="img/P079/kf042.jpg" alt="画面 04:04" loading="lazy"><figcaption>画面 04:04</figcaption></figure>
+<p><span class="tx">通过使用正交化正交化指（两个变量）成90度角。</span><span class="ts">04:07</span></p>
+<figure class="shot"><img src="img/P079/kf043.jpg" alt="画面 04:09" loading="lazy"><figcaption>画面 04:09</figcaption></figure>
+<p><span class="tx">通过正交控制能与你真正想要控制的事物保持一致。</span><span class="ts">04:12</span></p>
+<figure class="shot"><img src="img/P079/kf044.jpg" alt="画面 04:14" loading="lazy"><figcaption>画面 04:14</figcaption></figure>
+<p><span class="tx">它使调整相应旋钮变得更简便。</span><span class="ts">04:17</span></p>
+<figure class="shot"><img src="img/P079/kf045.jpg" alt="画面 04:19" loading="lazy"><figcaption>画面 04:19</figcaption></figure>
+<p><span class="tx">改变方向盘角度。</span><span class="ts">04:22</span></p>
+<p><span class="tx">（控制）油门刹车让汽车完成你的各项指令。</span><span class="ts">04:24</span></p>
+<figure class="shot"><img src="img/P079/kf046.jpg" alt="画面 04:26" loading="lazy"><figcaption>画面 04:26</figcaption></figure>
+<p><span class="tx">这与机器学习又有什么关系呢。</span><span class="ts">04:29</span></p>
+<figure class="shot"><img src="img/P079/kf047.jpg" alt="画面 04:31" loading="lazy"><figcaption>画面 04:31</figcaption></figure>
+<p><span class="tx">为保证有监督机制的的学习系统良好地运行通常你需要。</span><span class="ts">04:33</span></p>
+<figure class="shot"><img src="img/P079/kf048.jpg" alt="画面 04:35" loading="lazy"><figcaption>画面 04:35</figcaption></figure>
+<p><span class="tx">调整系统旋钮保证四件事准确无误。</span><span class="ts">04:36</span></p>
+<figure class="shot"><img src="img/P079/kf049.jpg" alt="画面 04:38" loading="lazy"><figcaption>画面 04:38</figcaption></figure>
+<p><span class="tx">第一通常确保至少训练集。</span><span class="ts">04:41</span></p>
+<figure class="shot"><img src="img/P079/kf050.jpg" alt="画面 04:43" loading="lazy"><figcaption>画面 04:43</figcaption></figure>
+<p><span class="tx">运行良好。</span><span class="ts">04:44</span></p>
+<p><span class="tx">因此训练集的运行情况需要进行一些可行性评估。</span><span class="ts">04:46</span></p>
+<figure class="shot"><img src="img/P079/kf051.jpg" alt="画面 04:48" loading="lazy"><figcaption>画面 04:48</figcaption></figure>
+<p><span class="tx">对于一些应用。</span><span class="ts">04:51</span></p>
+<p><span class="tx">这个需要与人类的一些性能进行比较。</span><span class="ts">04:53</span></p>
+<figure class="shot"><img src="img/P079/kf052.jpg" alt="画面 04:55" loading="lazy"><figcaption>画面 04:55</figcaption></figure>
+<p><span class="tx">但这取决于你的应用。</span><span class="ts">04:58</span></p>
+<p><span class="tx">下周我们将讨论更多关于与人类性能比较的内容。</span><span class="ts">05:00</span></p>
+<figure class="shot"><img src="img/P079/kf053.jpg" alt="画面 05:02" loading="lazy"><figcaption>画面 05:02</figcaption></figure>
+<p><span class="tx">如果训练集表现良好。</span><span class="ts">05:05</span></p>
+<figure class="shot"><img src="img/P079/kf054.jpg" alt="画面 05:07" loading="lazy"><figcaption>画面 05:07</figcaption></figure>
+<p><span class="tx">你将希望这能使开发集运行良好。</span><span class="ts">05:08</span></p>
+<figure class="shot"><img src="img/P079/kf055.jpg" alt="画面 05:10" loading="lazy"><figcaption>画面 05:10</figcaption></figure>
+<p><span class="tx">同时你也会希望测试集运行良好。</span><span class="ts">05:13</span></p>
+<figure class="shot"><img src="img/P079/kf056.jpg" alt="画面 05:15" loading="lazy"><figcaption>画面 05:15</figcaption></figure>
+<p><span class="tx">最终你希望能在代价函数的测试集里运行良好。</span><span class="ts">05:17</span></p>
+<figure class="shot"><img src="img/P079/kf057.jpg" alt="画面 05:19" loading="lazy"><figcaption>画面 05:19</figcaption></figure>
+<p><span class="tx">因为结果会影响系统在实际情况中的表现。</span><span class="ts">05:20</span></p>
+<figure class="shot"><img src="img/P079/kf058.jpg" alt="画面 05:22" loading="lazy"><figcaption>画面 05:22</figcaption></figure>
+<p><span class="tx">因此希望这能顺利地实现。</span><span class="ts">05:24</span></p>
+<figure class="shot"><img src="img/P079/kf059.jpg" alt="画面 05:26" loading="lazy"><figcaption>画面 05:26</figcaption></figure>
+<p><span class="tx">举个例子图片应用程序的使用者。</span><span class="ts">05:29</span></p>
+<figure class="shot"><img src="img/P079/kf060.jpg" alt="画面 05:31" loading="lazy"><figcaption>画面 05:31</figcaption></figure>
+<p><span class="tx">回到电视图像调整的例子如果图像。</span><span class="ts">05:33</span></p>
+<figure class="shot"><img src="img/P079/kf061.jpg" alt="画面 05:35" loading="lazy"><figcaption>画面 05:35</figcaption></figure>
+<p><span class="tx">过宽或过窄你需要一个旋钮来调整它。</span><span class="ts">05:38</span></p>
+<figure class="shot"><img src="img/P079/kf062.jpg" alt="画面 05:40" loading="lazy"><figcaption>画面 05:40</figcaption></figure>
+<p><span class="tx">你应该不希望仔细调整五个不同的旋钮。</span><span class="ts">05:44</span></p>
+<p><span class="tx">而他们又会影响不同的参数。</span><span class="ts">05:46</span></p>
+<p><span class="tx">你只需要一个控制电视画面宽度的旋钮。</span><span class="ts">05:48</span></p>
+<figure class="shot"><img src="img/P079/kf063.jpg" alt="画面 05:50" loading="lazy"><figcaption>画面 05:50</figcaption></figure>
+<p><span class="tx">同理如果你的算法不适合训练集的代价函数。</span><span class="ts">05:53</span></p>
+<figure class="shot"><img src="img/P079/kf064.jpg" alt="画面 05:55" loading="lazy"><figcaption>画面 05:55</figcaption></figure>
+<p><span class="tx">你需要一个旋钮是的这是我画的一个旋钮。</span><span class="ts">05:58</span></p>
+<figure class="shot"><img src="img/P079/kf065.jpg" alt="画面 06:00" loading="lazy"><figcaption>画面 06:00</figcaption></figure>
+<p><span class="tx">或一组可以使用的旋钮。</span><span class="ts">06:03</span></p>
+<figure class="shot"><img src="img/P079/kf066.jpg" alt="画面 06:05" loading="lazy"><figcaption>画面 06:05</figcaption></figure>
+<p><span class="tx">以确保你可以优化算法使其适用于训练集。</span><span class="ts">06:06</span></p>
+<figure class="shot"><img src="img/P079/kf067.jpg" alt="画面 06:08" loading="lazy"><figcaption>画面 06:08</figcaption></figure>
+<p><span class="tx">这些旋钮，可能用来训练一个更大的网络。</span><span class="ts">06:11</span></p>
+<figure class="shot"><img src="img/P079/kf068.jpg" alt="画面 06:13" loading="lazy"><figcaption>画面 06:13</figcaption></figure>
+<p><span class="tx">或者，你可能需要换一种更好的优化算法。</span><span class="ts">06:17</span></p>
+<figure class="shot"><img src="img/P079/kf069.jpg" alt="画面 06:19" loading="lazy"><figcaption>画面 06:19</figcaption></figure>
+<p><span class="tx">比如 Adam 优化算法等。</span><span class="ts">06:21</span></p>
+<figure class="shot"><img src="img/P079/kf070.jpg" alt="画面 06:23" loading="lazy"><figcaption>画面 06:23</figcaption></figure>
+<p><span class="tx">其他选择，我们本周后半节和下周继续讨论。</span><span class="ts">06:25</span></p>
+<figure class="shot"><img src="img/P079/kf071.jpg" alt="画面 06:27" loading="lazy"><figcaption>画面 06:27</figcaption></figure>
+<p><span class="tx">相反，如果你发现算法对开发集的拟合结果不太好。</span><span class="ts">06:29</span></p>
+<figure class="shot"><img src="img/P079/kf072.jpg" alt="画面 06:31" loading="lazy"><figcaption>画面 06:31</figcaption></figure>
+<p><span class="tx">那么就需要另一套独立的旋钮。</span><span class="ts">06:34</span></p>
+<figure class="shot"><img src="img/P079/kf073.jpg" alt="画面 06:36" loading="lazy"><figcaption>画面 06:36</figcaption></figure>
+<p><span class="tx">是的，这就是我画的不太好的，另一套旋钮。</span><span class="ts">06:37</span></p>
+<figure class="shot"><img src="img/P079/kf074.jpg" alt="画面 06:39" loading="lazy"><figcaption>画面 06:39</figcaption></figure>
+<p><span class="tx">你需要有一套不同的旋钮来调整（开发集的拟合结果。</span><span class="ts">06:41</span></p>
+<figure class="shot"><img src="img/P079/kf075.jpg" alt="画面 06:43" loading="lazy"><figcaption>画面 06:43</figcaption></figure>
+<p><span class="tx">举例来说如果你的算法在开发集上拟合效果不好。</span><span class="ts">06:45</span></p>
+<figure class="shot"><img src="img/P079/kf076.jpg" alt="画面 06:47" loading="lazy"><figcaption>画面 06:47</figcaption></figure>
+<p><span class="tx">但是在训练集上效果很好那么你需要一套旋钮。</span><span class="ts">06:50</span></p>
+<figure class="shot"><img src="img/P079/kf077.jpg" alt="画面 06:52" loading="lazy"><figcaption>画面 06:52</figcaption></figure>
+<p><span class="tx">使用（这个旋钮）调整，使结果满足第二个条件。</span><span class="ts">06:54</span></p>
+<figure class="shot"><img src="img/P079/kf078.jpg" alt="画面 06:56" loading="lazy"><figcaption>画面 06:56</figcaption></figure>
+<p><span class="tx">类比（电视的例子），既然你已经适配了电视的宽度。</span><span class="ts">06:58</span></p>
+<figure class="shot"><img src="img/P079/kf079.jpg" alt="画面 07:00" loading="lazy"><figcaption>画面 07:00</figcaption></figure>
+<p><span class="tx">如果图像的高度不太对。</span><span class="ts">07:02</span></p>
+<figure class="shot"><img src="img/P079/kf080.jpg" alt="画面 07:04" loading="lazy"><figcaption>画面 07:04</figcaption></figure>
+<p><span class="tx">那么你需要一个不同的旋钮去调整图像的高度。</span><span class="ts">07:05</span></p>
+<figure class="shot"><img src="img/P079/kf081.jpg" alt="画面 07:07" loading="lazy"><figcaption>画面 07:07</figcaption></figure>
+<p><span class="tx">你希望这个调整，对图像的宽度。</span><span class="ts">07:09</span></p>
+<figure class="shot"><img src="img/P079/kf082.jpg" alt="画面 07:11" loading="lazy"><figcaption>画面 07:11</figcaption></figure>
+<p><span class="tx">不要产生太大的影响。</span><span class="ts">07:14</span></p>
+<p><span class="tx">用一个更大的训练集，是另一个可以用的旋钮。</span><span class="ts">07:15</span></p>
+<figure class="shot"><img src="img/P079/kf083.jpg" alt="画面 07:17" loading="lazy"><figcaption>画面 07:17</figcaption></figure>
+<p><span class="tx">来帮助你的学习算法，在开发集上普及得更好。</span><span class="ts">07:21</span></p>
+<figure class="shot"><img src="img/P079/kf084.jpg" alt="画面 07:23" loading="lazy"><figcaption>画面 07:23</figcaption></figure>
+<p><span class="tx">现在，我们已经调整了图像的宽度和高度。</span><span class="ts">07:27</span></p>
+<figure class="shot"><img src="img/P079/kf085.jpg" alt="画面 07:29" loading="lazy"><figcaption>画面 07:29</figcaption></figure>
+<p><span class="tx">如果图像不满足第三个标准呢？</span><span class="ts">07:31</span></p>
+<p><span class="tx">如果（算法）在开发集上表现很好但是在测试集上不行呢？</span><span class="ts">07:33</span></p>
+<figure class="shot"><img src="img/P079/kf086.jpg" alt="画面 07:35" loading="lazy"><figcaption>画面 07:35</figcaption></figure>
+<p><span class="tx">如果这样。</span><span class="ts">07:37</span></p>
+<p><span class="tx">你可能想要一个调整的旋钮用来获取一个更大的开发集。</span><span class="ts">07:38</span></p>
+<figure class="shot"><img src="img/P079/kf087.jpg" alt="画面 07:40" loading="lazy"><figcaption>画面 07:40</figcaption></figure>
+<p><span class="tx">因为如果（算法）在开发集上表现很好但测试集上不行，这可能意味着。</span><span class="ts">07:43</span></p>
+<figure class="shot"><img src="img/P079/kf088.jpg" alt="画面 07:45" loading="lazy"><figcaption>画面 07:45</figcaption></figure>
+<p><span class="tx">你过度调节了开发集你需要返回去，寻找一个更大的开发集。</span><span class="ts">07:48</span></p>
+<figure class="shot"><img src="img/P079/kf089.jpg" alt="画面 07:50" loading="lazy"><figcaption>画面 07:50</figcaption></figure>
+<p><span class="tx">最后，如果（算法）在测试集上表现也很好但是依然不能给你。</span><span class="ts">07:53</span></p>
+<figure class="shot"><img src="img/P079/kf090.jpg" alt="画面 07:55" loading="lazy"><figcaption>画面 07:55</figcaption></figure>
+<p><span class="tx">愉快的用户体验，这意味着你需要返回去。</span><span class="ts">07:58</span></p>
+<figure class="shot"><img src="img/P079/kf091.jpg" alt="画面 08:00" loading="lazy"><figcaption>画面 08:00</figcaption></figure>
+<p><span class="tx">调整你的开发集或者代价函数。</span><span class="ts">08:04</span></p>
+<figure class="shot"><img src="img/P079/kf092.jpg" alt="画面 08:06" loading="lazy"><figcaption>画面 08:06</figcaption></figure>
+<figure class="shot"><img src="img/P079/kf093.jpg" alt="画面 08:13" loading="lazy"><figcaption>画面 08:13</figcaption></figure>
+<p><span class="tx">因为如果在测试中代价函数上的优异表现。</span><span class="ts">08:14</span></p>
+<figure class="shot"><img src="img/P079/kf094.jpg" alt="画面 08:16" loading="lazy"><figcaption>画面 08:16</figcaption></figure>
+<p><span class="tx">并不符合现实世界对算法的需求。</span><span class="ts">08:19</span></p>
+<figure class="shot"><img src="img/P079/kf095.jpg" alt="画面 08:21" loading="lazy"><figcaption>画面 08:21</figcaption></figure>
+<p><span class="tx">就意味着你的验证数据或者测试数据有错误。</span><span class="ts">08:22</span></p>
+<figure class="shot"><img src="img/P079/kf096.jpg" alt="画面 08:24" loading="lazy"><figcaption>画面 08:24</figcaption></figure>
+<p><span class="tx">或者你的代价函数所衡量的东西不正确。</span><span class="ts">08:28</span></p>
+<figure class="shot"><img src="img/P079/kf097.jpg" alt="画面 08:30" loading="lazy"><figcaption>画面 08:30</figcaption></figure>
+<p><span class="tx">我知道我现在对这些例子讲得比较快，不过我们会。</span><span class="ts">08:31</span></p>
+<figure class="shot"><img src="img/P079/kf098.jpg" alt="画面 08:33" loading="lazy"><figcaption>画面 08:33</figcaption></figure>
+<p><span class="tx">在这周和下周的课里细讲这些调整方式。</span><span class="ts">08:35</span></p>
+<figure class="shot"><img src="img/P079/kf099.jpg" alt="画面 08:37" loading="lazy"><figcaption>画面 08:37</figcaption></figure>
+<p><span class="tx">因此，如果你感觉现在对具体操作还不清楚不要担心。</span><span class="ts">08:40</span></p>
+<figure class="shot"><img src="img/P079/kf100.jpg" alt="画面 08:42" loading="lazy"><figcaption>画面 08:42</figcaption></figure>
+<p><span class="tx">但我想给你一个正交过程的基本认识。</span><span class="ts">08:43</span></p>
+<figure class="shot"><img src="img/P079/kf101.jpg" alt="画面 08:45" loading="lazy"><figcaption>画面 08:45</figcaption></figure>
+<p><span class="tx">就是你要清楚的知道大概这四个结果中。</span><span class="ts">08:47</span></p>
+<figure class="shot"><img src="img/P079/kf102.jpg" alt="画面 08:49" loading="lazy"><figcaption>画面 08:49</figcaption></figure>
+<p><span class="tx">你可以调整的这些不同的东西，哪些在试图解决问题。</span><span class="ts">08:51</span></p>
+<figure class="shot"><img src="img/P079/kf103.jpg" alt="画面 08:53" loading="lazy"><figcaption>画面 08:53</figcaption></figure>
+<p><span class="tx">当我训练神经网络的时候，我倾向于不提前停止训练。</span><span class="ts">08:54</span></p>
+<figure class="shot"><img src="img/P079/kf104.jpg" alt="画面 08:56" loading="lazy"><figcaption>画面 08:56</figcaption></figure>
+<p><span class="tx">这不是一个不好的技巧，不有很多人都在用这个技巧。</span><span class="ts">08:58</span></p>
+<figure class="shot"><img src="img/P079/kf105.jpg" alt="画面 09:00" loading="lazy"><figcaption>画面 09:00</figcaption></figure>
+<p><span class="tx">但我个人发现提前停止训练很难想象。</span><span class="ts">09:01</span></p>
+<figure class="shot"><img src="img/P079/kf106.jpg" alt="画面 09:03" loading="lazy"><figcaption>画面 09:03</figcaption></figure>
+<p><span class="tx">因为这是一个同时会影响你拟合训练集的效果的操作。</span><span class="ts">09:05</span></p>
+<figure class="shot"><img src="img/P079/kf107.jpg" alt="画面 09:07" loading="lazy"><figcaption>画面 09:07</figcaption></figure>
+<p><span class="tx">因为如果你提前停止训练，你就不能很好的拟合训练集。</span><span class="ts">09:10</span></p>
+<figure class="shot"><img src="img/P079/kf108.jpg" alt="画面 09:12" loading="lazy"><figcaption>画面 09:12</figcaption></figure>
+<p><span class="tx">它也同时经常被用来提高你的开发集的执行效果。</span><span class="ts">09:14</span></p>
+<figure class="shot"><img src="img/P079/kf109.jpg" alt="画面 09:16" loading="lazy"><figcaption>画面 09:16</figcaption></figure>
+<p><span class="tx">所以这是一个更少正交化的旋钮。</span><span class="ts">09:19</span></p>
+<figure class="shot"><img src="img/P079/kf110.jpg" alt="画面 09:21" loading="lazy"><figcaption>画面 09:21</figcaption></figure>
+<p><span class="tx">因为它同时影响了两件事情。</span><span class="ts">09:22</span></p>
+<p><span class="tx">它就像是一个旋钮，同时影响了你的电视图像的宽度和。</span><span class="ts">09:26</span></p>
+<figure class="shot"><img src="img/P079/kf111.jpg" alt="画面 09:28" loading="lazy"><figcaption>画面 09:28</figcaption></figure>
+<p><span class="tx">电视图像的高度。</span><span class="ts">09:29</span></p>
+<p><span class="tx">这不意味着这不好，不能用，如果你想的话你可以用它。</span><span class="ts">09:31</span></p>
+<figure class="shot"><img src="img/P079/kf112.jpg" alt="画面 09:33" loading="lazy"><figcaption>画面 09:33</figcaption></figure>
+<p><span class="tx">但你有更多正则化控制时。</span><span class="ts">09:35</span></p>
+<figure class="shot"><img src="img/P079/kf113.jpg" alt="画面 09:37" loading="lazy"><figcaption>画面 09:37</figcaption></figure>
+<p><span class="tx">像是我写在这里的其他的这些（正则化控制。</span><span class="ts">09:38</span></p>
+<p><span class="tx">那么它只是使调整网络的过程更容易。</span><span class="ts">09:40</span></p>
+<figure class="shot"><img src="img/P079/kf114.jpg" alt="画面 09:42" loading="lazy"><figcaption>画面 09:42</figcaption></figure>
+<p><span class="tx">所以我希望这部分的讲解可以给你一个正则化含义的大致认识。</span><span class="ts">09:45</span></p>
+<p><span class="tx">就像是你看电视图像时你可以说我的电视图像。</span><span class="ts">09:48</span></p>
+<p><span class="tx">太宽以我要去调整这个旋钮或者它太高所以我要。</span><span class="ts">09:52</span></p>
+<p><span class="tx">调整那个旋钮或者它太像梯形所以我必须要去调整那个旋钮。</span><span class="ts">09:56</span></p>
+<p><span class="tx">在机器学习中很不错的是如果你能看着你的系统。</span><span class="ts">10:00</span></p>
+<p><span class="tx">然后说它的这部分错了。</span><span class="ts">10:02</span></p>
+<p><span class="tx">它在训练集上表现的不是很好，在开发集里也表现的不是很好。</span><span class="ts">10:04</span></p>
+<p><span class="tx">它在测试集上也表现的不太好，或者说它在某些特定的测试集上表现的好一些。</span><span class="ts">10:07</span></p>
+<p><span class="tx">但是这些表现的好的特定测试集都不是在现实中的。</span><span class="ts">10:09</span></p>
+<p><span class="tx">但找出究竟是什么错了，然后有完全一个旋钮，或。</span><span class="ts">10:10</span></p>
+<p><span class="tx">一组特定的旋钮，有助于解决这个问题。</span><span class="ts">10:14</span></p>
+<p><span class="tx">但这限制着整个机器学期系统的性能。</span><span class="ts">10:18</span></p>
+<p><span class="tx">所以我们这周要做的和之后要学的就是如何诊断。</span><span class="ts">10:21</span></p>
+<p><span class="tx">到底是遇到了什么瓶颈限制了系统的性能。</span><span class="ts">10:25</span></p>
+<p><span class="tx">同时也找到控着这些特定方面的旋钮，以通过调节他们来调整个系统。</span><span class="ts">10:28</span></p>
+<p><span class="tx">从而提升这个方面的性能。</span><span class="ts">10:33</span></p>
+<p><span class="tx">那么让我们开始更细致地了解这个调参的过程吧。</span><span class="ts">10:35</span></p>
+</main>
+<nav class="pager"><a href="P078.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P080.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 157 个带时间戳的段落、114 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P078.html" title="上一讲">↑</a><a href="P080.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

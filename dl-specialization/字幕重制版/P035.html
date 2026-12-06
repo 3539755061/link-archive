@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 35 讲 3.12 （选修）Ian Goodfellow 访谈 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程一 神经网络和深度学习</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 35 讲 3.12 （选修）Ian Goodfellow 访谈</h1>
+<p class="lead"><span>课程一 神经网络和深度学习</span><span>第三周</span><span>14:56</span><span>分 P 35</span><span>253 段</span><span>15 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P034.html">← 上一讲</a><span class="mid">第 35 / 184 讲</span><a class="next" href="P036.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">您好 lan 感谢您接受采访。</span><span class="ts">00:03</span></p>
+<figure class="shot"><img src="img/P035/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">您好 Andrew 感谢您的邀请。</span><span class="ts">00:06</span></p>
+<p><span class="tx">我很高兴能来到这里。</span><span class="ts">00:07</span></p>
+<p><span class="tx">现在你是世界上最炙手可热的深度学习研究者之一。</span><span class="ts">00:09</span></p>
+<p><span class="tx">请和我们一起来分享一下你的个人故事。</span><span class="ts">00:12</span></p>
+<p><span class="tx">你是怎样决定进入这个领域的呢。</span><span class="ts">00:15</span></p>
+<p><span class="tx">好的。</span><span class="ts">00:17</span></p>
+<p><span class="tx">我想我最开始对机器学习感兴趣是在认识你以前。</span><span class="ts">00:20</span></p>
+<p><span class="tx">之前我一直致力于研究神经系统科学。</span><span class="ts">00:25</span></p>
+<p><span class="tx">而我斯坦福的本科导师 JerryCain 鼓励我选修你的 Al 入门课程。</span><span class="ts">00:30</span></p>
+<p><span class="tx">哈哈我现在刚知道这事。</span><span class="ts">00:35</span></p>
+<p><span class="tx">所以在此之前我一直都认为 AI 是一个很好的概念。</span><span class="ts">00:36</span></p>
+<p><span class="tx">但谈到在实际生活中的应用我理解为。</span><span class="ts">00:40</span></p>
+<p><span class="tx">主要体现在游戏中。</span><span class="ts">00:43</span></p>
+<p><span class="tx">有很多事先编码的规则。</span><span class="ts">00:45</span></p>
+<p><span class="tx">让一些非玩家控制的角色。</span><span class="ts">00:48</span></p>
+<p><span class="tx">在不同的时间点按脚本说出不同的话。</span><span class="ts">00:50</span></p>
+<p><span class="tx">然后在你的 AI 入门的课程上。</span><span class="ts">00:53</span></p>
+<p><span class="tx">你讲解了诸如线性回归和线性回归误差的偏差和方差分解。</span><span class="ts">00:57</span></p>
+<p><span class="tx">我才开始意识到这是真正的科学。</span><span class="ts">01:03</span></p>
+<p><span class="tx">和神经科学相比，不如在人工智能方面开启一段科学职业生涯。</span><span class="ts">01:07</span></p>
+<p><span class="tx">我明白了很棒那之后呢。</span><span class="ts">01:11</span></p>
+<p><span class="tx">之后我回到学校成为你的课程的助教。</span><span class="ts">01:13</span></p>
+<p><span class="tx">噢是的助教。</span><span class="ts">01:16</span></p>
+<p><span class="tx">其实对我来说成为这门课的助教是我生命中一个非常大的转折点。</span><span class="ts">01:18</span></p>
+<p><span class="tx">其中的一个学生。</span><span class="ts">01:23</span></p>
+<p><span class="tx">对 GeoffHinton 的深度信念网络论文很感兴趣。</span><span class="ts">01:26</span></p>
+<p><span class="tx">最后在斯坦福我们两个利用寒假的课余时间一起搭建了第一台。</span><span class="ts">01:29</span></p>
+<p><span class="tx">以 GPUCUDA 为基础的机器并用它来运行玻尔兹曼机。</span><span class="ts">01:36</span></p>
+<p><span class="tx">在那时我的直觉告诉我。</span><span class="ts">01:44</span></p>
+<p><span class="tx">深度学习是未来的主要发展方向。</span><span class="ts">01:47</span></p>
+<p><span class="tx">我也曾使用过许多其它的算法。</span><span class="ts">01:51</span></p>
+<p><span class="tx">比如支持向量机。</span><span class="ts">01:54</span></p>
+<p><span class="tx">但结果并不理想。</span><span class="ts">01:57</span></p>
+<p><span class="tx">训练集越多算法计算得越慢。</span><span class="ts">01:59</span></p>
+<p><span class="tx">或者对于相同数量的训练集。</span><span class="ts">02:02</span></p>
+<p><span class="tx">很难在改变其他参数的情况下获得很大的性能提升。</span><span class="ts">02:04</span></p>
+<p><span class="tx">从那时开始我就全力以赴投入深度学习中了。</span><span class="ts">02:09</span></p>
+<p><span class="tx">我记得 RichardReyna 有一篇很古老的 GPU 论文。</span><span class="ts">02:14</span></p>
+<p><span class="tx">他在论文中的致谢部分感谢你做了大量的前期工作。</span><span class="ts">02:19</span></p>
+<p><span class="tx">是的那篇论文用到了我们搭建的一些机器。</span><span class="ts">02:22</span></p>
+<p><span class="tx">我搭建的第一台机器是 Ethan 和我用我们自己的钱。</span><span class="ts">02:27</span></p>
+<p><span class="tx">在他妈妈家里组装的。</span><span class="ts">02:31</span></p>
+<p><span class="tx">在那之后我们拿实验经费为斯坦福搭建了第二和第三台机器。</span><span class="ts">02:36</span></p>
+<p><span class="tx">太棒了我从未听说这个故事实在是太棒了。</span><span class="ts">02:40</span></p>
+<p><span class="tx">如今基于之前你发明的。</span><span class="ts">02:43</span></p>
+<p><span class="tx">生成对抗网络（Gans。</span><span class="ts">02:46</span></p>
+<p><span class="tx">产生了一场席卷深度学习领域的风暴。</span><span class="ts">02:49</span></p>
+<p><span class="tx">你是怎么产生这个想法的呢。</span><span class="ts">02:52</span></p>
+<p><span class="tx">我研究生成模型有很长一段时间了。</span><span class="ts">02:55</span></p>
+<p><span class="tx">生成对抗网络是一种。</span><span class="ts">02:57</span></p>
+<p><span class="tx">生成模型当你有很多训练数据。</span><span class="ts">02:59</span></p>
+<p><span class="tx">并且你希望生成更多的虚构数据来加入训练集。</span><span class="ts">03:03</span></p>
+<p><span class="tx">在过去并没有出现过这种形式。</span><span class="ts">03:09</span></p>
+<p><span class="tx">在我产生生成对抗网络这个想法之前。</span><span class="ts">03:14</span></p>
+<p><span class="tx">曾有一些生成模型的知名方法。</span><span class="ts">03:17</span></p>
+<p><span class="tx">在我攻读博士期间我尝试过其它所有的方法。</span><span class="ts">03:20</span></p>
+<p><span class="tx">比如玻尔兹曼机和稀疏编码。</span><span class="ts">03:25</span></p>
+<p><span class="tx">还有其它著名方法。</span><span class="ts">03:29</span></p>
+<p><span class="tx">我非常了解这些方法的优势和劣势。</span><span class="ts">03:33</span></p>
+<p><span class="tx">同时我也在寻找能避免所有劣势的机制。</span><span class="ts">03:36</span></p>
+<p><span class="tx">最后当我在酒吧和我的朋友争论生成模型的时候。</span><span class="ts">03:41</span></p>
+<p><span class="tx">灵光一现。</span><span class="ts">03:45</span></p>
+<p><span class="tx">我告诉朋友们你们需要做这个这个这个。</span><span class="ts">03:46</span></p>
+<p><span class="tx">和这个并且我用人格担保这一定成功。</span><span class="ts">03:48</span></p>
+<p><span class="tx">但是他们没有相信我。</span><span class="ts">03:50</span></p>
+<p><span class="tx">我本来准备写一本关于深度学习的教科书。</span><span class="ts">03:53</span></p>
+<p><span class="tx">但是我有强烈的自信一定能成功。</span><span class="ts">03:56</span></p>
+<p><span class="tx">我赶紧回家写出了算法模型并且真的成功了。</span><span class="ts">03:58</span></p>
+<p><span class="tx">所以你只用了一晚上就完成了生成对抗网络的第一个版本？</span><span class="ts">04:00</span></p>
+<p><span class="tx">我离开朋友在酒吧举办的欢送会回到家后。</span><span class="ts">04:03</span></p>
+<p><span class="tx">差不多在凌晨这个算法模型诞生了。</span><span class="ts">04:07</span></p>
+<p><span class="tx">我懂了我懂了。</span><span class="ts">04:10</span></p>
+<p><span class="tx">第一版就能完美运行。</span><span class="ts">04:11</span></p>
+<p><span class="tx">非常非常幸运。</span><span class="ts">04:12</span></p>
+<p><span class="tx">我不用再去查找超参数或者其他东西。</span><span class="ts">04:14</span></p>
+<p><span class="tx">我之前在某个地方读到一个故事。</span><span class="ts">04:16</span></p>
+<p><span class="tx">你曾有一次湖临死亡而这让你更为执着地从事人工智能研究。</span><span class="ts">04:18</span></p>
+<p><span class="tx">能不能和我们分享一下。</span><span class="ts">04:22</span></p>
+<p><span class="tx">好其实当时我并没有垂死但以为自己命不久矣。</span><span class="ts">04:25</span></p>
+<p><span class="tx">我当时头痛欲裂感觉要炸了。</span><span class="ts">04:31</span></p>
+<p><span class="tx">医生说我可能有脑出血。</span><span class="ts">04:34</span></p>
+<p><span class="tx">当我等待 MRI 结果。</span><span class="ts">04:38</span></p>
+<p><span class="tx">想看看情况到底有多糟糕的时候。</span><span class="ts">04:40</span></p>
+<p><span class="tx">我突然意识到当时我主要考虑的是。</span><span class="ts">04:44</span></p>
+<p><span class="tx">要确保能够有人能够。</span><span class="ts">04:48</span></p>
+<p><span class="tx">接手我的研究方向并继续下去。</span><span class="ts">04:50</span></p>
+<p><span class="tx">我懂了我懂了我懂了我懂了。</span><span class="ts">04:53</span></p>
+<p><span class="tx">然而回想起来那是一些非常可笑的研究方向。</span><span class="ts">04:54</span></p>
+<p><span class="tx">我懂了我懂了。</span><span class="ts">04:56</span></p>
+<p><span class="tx">但这个经历让我意识到。</span><span class="ts">04:57</span></p>
+<p><span class="tx">实际上我人生中最重要的事情之一。</span><span class="ts">04:59</span></p>
+<p><span class="tx">是从事机器学习研究的工作。</span><span class="ts">05:03</span></p>
+<p><span class="tx">我了解了非常好。</span><span class="ts">05:06</span></p>
+<p><span class="tx">当你以为自己快要死去的时候。</span><span class="ts">05:08</span></p>
+<p><span class="tx">你只是关心不要让研究半途而废。</span><span class="ts">05:11</span></p>
+<p><span class="tx">看来你已经找到了生命的真谛。</span><span class="ts">05:13</span></p>
+<p><span class="tx">现在你仍然活跃在很多。</span><span class="ts">05:18</span></p>
+<p><span class="tx">关于生成对抗网络研究的活动中。</span><span class="ts">05:22</span></p>
+<p><span class="tx">能不能给我们讲讲你怎么看待生成对抗网络的未来。</span><span class="ts">05:25</span></p>
+<p><span class="tx">现在生成对抗网络被用在很多不同的领域比如半监督学习。</span><span class="ts">05:28</span></p>
+<p><span class="tx">为其它模型生成训练数据甚至是模拟科学实验。</span><span class="ts">05:33</span></p>
+<p><span class="tx">理论上这些事情都可以用其他的生成模型来完成。</span><span class="ts">05:40</span></p>
+<p><span class="tx">因此我认为生成对抗网络正处于一个很重要的抉择关头。</span><span class="ts">05:44</span></p>
+<p><span class="tx">现在它们在很多时候能取得不错的效果。</span><span class="ts">05:48</span></p>
+<p><span class="tx">但是如果要真正发挥出它们的性能更象是一门艺术而非科学。</span><span class="ts">05:51</span></p>
+<p><span class="tx">这有点象10年前人们对深度学习的感受。</span><span class="ts">05:56</span></p>
+<p><span class="tx">当时我们使用。</span><span class="ts">06:00</span></p>
+<p><span class="tx">以玻尔兹曼机为基础的深度信念网络。</span><span class="ts">06:02</span></p>
+<p><span class="tx">但它们非常非常挑剔。</span><span class="ts">06:06</span></p>
+<p><span class="tx">我们逐渐开始使用 Relu 函数和批标准化。</span><span class="ts">06:08</span></p>
+<p><span class="tx">这使深度学习变得更加可靠了。</span><span class="ts">06:12</span></p>
+<p><span class="tx">如果我们能够将生成对抗网络变得和深度学习一样可靠。</span><span class="ts">06:15</span></p>
+<p><span class="tx">我想我们就能持续发现生成对抗网络在今天这些应用领域。</span><span class="ts">06:19</span></p>
+<p><span class="tx">拥有比现在更成功的应用表现。</span><span class="ts">06:21</span></p>
+<p><span class="tx">如果无法找出让生成对抗网络更为稳定的方法。</span><span class="ts">06:25</span></p>
+<p><span class="tx">那么我想它对深度学习的主要贡献。</span><span class="ts">06:30</span></p>
+<p><span class="tx">就是展示给人们。</span><span class="ts">06:33</span></p>
+<p><span class="tx">怎样使用生成模型来完成这些任务。</span><span class="ts">06:36</span></p>
+<p><span class="tx">最后我们会用其它形式的生成模型来取代生成对抗模型。</span><span class="ts">06:38</span></p>
+<figure class="shot"><img src="img/P035/kf002.jpg" alt="画面 06:40" loading="lazy"><figcaption>画面 06:40</figcaption></figure>
+<p><span class="tx">所以现在我大约用了40%的时间来让生成对抗网络变得更稳定。</span><span class="ts">06:42</span></p>
+<figure class="shot"><img src="img/P035/kf003.jpg" alt="画面 06:44" loading="lazy"><figcaption>画面 06:44</figcaption></figure>
+<p><span class="tx">我明白了很赞那么就像10年前。</span><span class="ts">06:48</span></p>
+<p><span class="tx">有很多人投身于深度学习领域一样比如你。</span><span class="ts">06:51</span></p>
+<p><span class="tx">最终会成为行业先锋。</span><span class="ts">06:54</span></p>
+<p><span class="tx">也许如今加入研究或使用生成对抗网络的人。</span><span class="ts">06:55</span></p>
+<p><span class="tx">如果能成功的话最终也会开拓一片新天地。</span><span class="ts">06:58</span></p>
+<p><span class="tx">是的很多人已经成为生成对抗网络的前期领航人。</span><span class="ts">07:01</span></p>
+<p><span class="tx">我觉得假如你想给生成对抗网络勾勒出一些历史故事的话。</span><span class="ts">07:05</span></p>
+<p><span class="tx">不得不提到一些团队比如 lndico。</span><span class="ts">07:10</span></p>
+<figure class="shot"><img src="img/P035/kf004.jpg" alt="画面 07:12" loading="lazy"><figcaption>画面 07:12</figcaption></figure>
+<p><span class="tx">和 Facebook 以及伯克利实验室做出的各种贡献。</span><span class="ts">07:13</span></p>
+<p><span class="tx">那么除了你的研究。</span><span class="ts">07:18</span></p>
+<p><span class="tx">你还合著了一本关于深度学习的书能不能和我们分享一下。</span><span class="ts">07:20</span></p>
+<p><span class="tx">他们是我的博导。</span><span class="ts">07:27</span></p>
+<p><span class="tx">我们编写了第一本关于现代深度学习的教科书。</span><span class="ts">07:30</span></p>
+<p><span class="tx">有英文和中文两个版本。</span><span class="ts">07:36</span></p>
+<p><span class="tx">这本书获得了大家的肯定。</span><span class="ts">07:39</span></p>
+<p><span class="tx">两个版本加起来一共售出了大约有7万本。</span><span class="ts">07:43</span></p>
+<p><span class="tx">很多学生反馈这本书让他们获益匪浅。</span><span class="ts">07:49</span></p>
+<p><span class="tx">在编写这本书时与其他书有一点不一样的是我们最开始强调。</span><span class="ts">07:55</span></p>
+<p><span class="tx">在涉足深度学习领域时所需要用到的数学基础知识。</span><span class="ts">07:59</span></p>
+<p><span class="tx">你在斯坦福的课程中提到线性代数和概率论。</span><span class="ts">08:04</span></p>
+<p><span class="tx">是非常重要的数学基础这让我记忆深刻。</span><span class="ts">08:08</span></p>
+<p><span class="tx">大家听到机器学习的算法都会非常兴奋。</span><span class="ts">08:12</span></p>
+<p><span class="tx">但是如果真的想成为一个杰出的从业者。</span><span class="ts">08:16</span></p>
+<p><span class="tx">必须精通这些基础数学否则无异于建造空中楼阁。</span><span class="ts">08:19</span></p>
+<p><span class="tx">所以我们在这本书的开始部分。</span><span class="ts">08:27</span></p>
+<p><span class="tx">就集中列出了所需的数学基础知识。</span><span class="ts">08:28</span></p>
+<p><span class="tx">这样你就不用去学习所有的线性代数的知识。</span><span class="ts">08:32</span></p>
+<p><span class="tx">而是可以迅速了解。</span><span class="ts">08:35</span></p>
+<p><span class="tx">那些对于深度学习来说非常重要的。</span><span class="ts">08:36</span></p>
+<p><span class="tx">学习算法所需要用到的线性代数方面的基础。</span><span class="ts">08:38</span></p>
+<p><span class="tx">因此对于一些数学并不是很好或者很多年都没有接触过数学的人来说。</span><span class="ts">08:41</span></p>
+<p><span class="tx">这个部分可以让他们无需其他教材从这本书中直接学习所需要的知识。</span><span class="ts">08:45</span></p>
+<p><span class="tx">再开始深度学习的学习是这样吗。</span><span class="ts">08:47</span></p>
+<p><span class="tx">所有你需要知道的知识都在那里。</span><span class="ts">08:50</span></p>
+<p><span class="tx">这必然也需要花一些精力去学习和实践。</span><span class="ts">08:53</span></p>
+<p><span class="tx">如果有的人确实很害怕数学。</span><span class="ts">09:00</span></p>
+<p><span class="tx">这可能会有一点痛苦。</span><span class="ts">09:02</span></p>
+<p><span class="tx">但是如果你已经下定决心去学一些东西并且坚信可以掌握它。</span><span class="ts">09:04</span></p>
+<p><span class="tx">我想所有你需要的东西都在书里了。</span><span class="ts">09:09</span></p>
+<p><span class="tx">对于像你这样在深度学习领域沉浸了很长时间的人来说。</span><span class="ts">09:12</span></p>
+<p><span class="tx">我比较好奇如果你现在回首过去。</span><span class="ts">09:16</span></p>
+<p><span class="tx">能不能和我们分享一下你觉得人工智能和深度学习。</span><span class="ts">09:19</span></p>
+<p><span class="tx">这些年都发生了怎样的演变。</span><span class="ts">09:22</span></p>
+<p><span class="tx">十年前我觉得机器学习领域像是一个社区。</span><span class="ts">09:25</span></p>
+<p><span class="tx">在机器学习里最大的挑战是如何。</span><span class="ts">09:29</span></p>
+<p><span class="tx">利用深度学习来完成人工智能相关的任务。</span><span class="ts">09:32</span></p>
+<p><span class="tx">在一些很简单的任务上其实我们有一些非常好的工具。</span><span class="ts">09:35</span></p>
+<p><span class="tx">比如识别提取特征的规律。</span><span class="ts">09:40</span></p>
+<p><span class="tx">人类的设计师可以做许多工作。</span><span class="ts">09:45</span></p>
+<p><span class="tx">来创造一些特征然后提交给计算机。</span><span class="ts">09:47</span></p>
+<p><span class="tx">而现在这同样适用于很多不同的领域。</span><span class="ts">09:52</span></p>
+<p><span class="tx">比如预测某一个用户可能会点击广告。</span><span class="ts">09:55</span></p>
+<p><span class="tx">比如做一些基础的科学研究分析。</span><span class="ts">09:57</span></p>
+<figure class="shot"><img src="img/P035/kf005.jpg" alt="画面 09:59" loading="lazy"><figcaption>画面 09:59</figcaption></figure>
+<p><span class="tx">但真正困难的是分析一个图像里上百万的像素。</span><span class="ts">10:02</span></p>
+<p><span class="tx">或者一段音频波形文件。</span><span class="ts">10:08</span></p>
+<figure class="shot"><img src="img/P035/kf006.jpg" alt="画面 10:10" loading="lazy"><figcaption>画面 10:10</figcaption></figure>
+<p><span class="tx">这需要系统从无到有建立学习体系。</span><span class="ts">10:11</span></p>
+<p><span class="tx">大约5年前我们解决了这个障碍。</span><span class="ts">10:14</span></p>
+<p><span class="tx">现在我们所处的时代。</span><span class="ts">10:19</span></p>
+<p><span class="tx">愿意加入人工智能领域的研究者可以选择许多不同的方向。</span><span class="ts">10:23</span></p>
+<p><span class="tx">或许现在最难的部分是让他们决定该走哪一个方向。</span><span class="ts">10:27</span></p>
+<p><span class="tx">你想让无监督学习和监督学习一样成功吗。</span><span class="ts">10:32</span></p>
+<p><span class="tx">你想要确保机器学习的算法很均衡。</span><span class="ts">10:41</span></p>
+<p><span class="tx">避免我们想要杜绝的偏差吗。</span><span class="ts">10:45</span></p>
+<figure class="shot"><img src="img/P035/kf007.jpg" alt="画面 10:47" loading="lazy"><figcaption>画面 10:47</figcaption></figure>
+<p><span class="tx">如果能确保人工智能在社会上不会引发问题。</span><span class="ts">10:49</span></p>
+<p><span class="tx">例如引起社会动荡和造成大量人类失业。</span><span class="ts">10:55</span></p>
+<p><span class="tx">那我们就能保证每个人都可以受惠于人工智能。</span><span class="ts">10:59</span></p>
+<figure class="shot"><img src="img/P035/kf008.jpg" alt="画面 11:01" loading="lazy"><figcaption>画面 11:01</figcaption></figure>
+<p><span class="tx">我想现在。</span><span class="ts">11:04</span></p>
+<p><span class="tx">的确有很多非比寻常的事情我们可以做。</span><span class="ts">11:05</span></p>
+<figure class="shot"><img src="img/P035/kf009.jpg" alt="画面 11:07" loading="lazy"><figcaption>画面 11:07</figcaption></figure>
+<p><span class="tx">在预防人工智能带来负面影响的同时。</span><span class="ts">11:08</span></p>
+<p><span class="tx">确保我们能利用它带给我们的好处。</span><span class="ts">11:12</span></p>
+<p><span class="tx">现在有很多人想参与 AI 工作。</span><span class="ts">11:15</span></p>
+<p><span class="tx">你能给他们分享下你的建议吗？</span><span class="ts">11:20</span></p>
+<p><span class="tx">我想很多想从事 AI 工作的人开始会想。</span><span class="ts">11:24</span></p>
+<p><span class="tx">他们绝对需要获得博士学位或者其它类似的证书。</span><span class="ts">11:27</span></p>
+<p><span class="tx">我觉得这实际上不是一个硬性要求。</span><span class="ts">11:33</span></p>
+<p><span class="tx">有一种获得大量关注的方式是写点好代码然后放到 GitHub 上。</span><span class="ts">11:36</span></p>
+<p><span class="tx">如果你有一个有趣的项目。</span><span class="ts">11:41</span></p>
+<p><span class="tx">解决了在顶级水平工作的人员想要解决的问题。</span><span class="ts">11:44</span></p>
+<p><span class="tx">一旦他们发现你的 GitHub 库。</span><span class="ts">11:48</span></p>
+<p><span class="tx">他们会去找你邀请你一起工作。</span><span class="ts">11:50</span></p>
+<p><span class="tx">去年我在 OpenAil 以及。</span><span class="ts">11:54</span></p>
+<p><span class="tx">今年我在谷歌招聘的很多人员都是这种类型。</span><span class="ts">11:57</span></p>
+<p><span class="tx">我第一次对与他们共事感兴趣是因为。</span><span class="ts">12:00</span></p>
+<p><span class="tx">我看到了他们在互联网上的开源论坛上发布的一些代码。</span><span class="ts">12:03</span></p>
+<figure class="shot"><img src="img/P035/kf010.jpg" alt="画面 12:05" loading="lazy"><figcaption>画面 12:05</figcaption></figure>
+<p><span class="tx">另外通过写论文并且把论文发布到 arxiv.org 也很好。</span><span class="ts">12:07</span></p>
+<p><span class="tx">有时候在反复锤炼某个理念之后。</span><span class="ts">12:12</span></p>
+<p><span class="tx">足以真正在学术界做出新的学术贡献。</span><span class="ts">12:13</span></p>
+<p><span class="tx">但很多时候达到这一点比较难。</span><span class="ts">12:17</span></p>
+<figure class="shot"><img src="img/P035/kf011.jpg" alt="画面 12:19" loading="lazy"><figcaption>画面 12:19</figcaption></figure>
+<p><span class="tx">相比之下通常创造出有用的软件产品到达这一高度的时间要短的多。</span><span class="ts">12:21</span></p>
+<figure class="shot"><img src="img/P035/kf012.jpg" alt="画面 12:23" loading="lazy"><figcaption>画面 12:23</figcaption></figure>
+<p><span class="tx">所以认真读书。</span><span class="ts">12:28</span></p>
+<p><span class="tx">练习相关材料把它放到 GitHub 或者 arxiv.org 上。</span><span class="ts">12:30</span></p>
+<p><span class="tx">我觉得如果你通过看书学习。</span><span class="ts">12:34</span></p>
+<p><span class="tx">那么同时做项目也真的很重要。</span><span class="ts">12:37</span></p>
+<p><span class="tx">或者选择一种合适的方式。</span><span class="ts">12:40</span></p>
+<p><span class="tx">把机器学习的知识应用到你已经感兴趣的领域中。</span><span class="ts">12:43</span></p>
+<p><span class="tx">比如如果你是一个野外生物学家你希望进入深度学习领域。</span><span class="ts">12:47</span></p>
+<p><span class="tx">或许你可以使用深度学习来鉴别鸟类。</span><span class="ts">12:51</span></p>
+<p><span class="tx">或者如果你不知道在你的生活中如何应用机器学习。</span><span class="ts">12:54</span></p>
+<p><span class="tx">你可以挑选一些东西来实践比如创造一个街景门牌号分类器。</span><span class="ts">12:57</span></p>
+<figure class="shot"><img src="img/P035/kf013.jpg" alt="画面 12:59" loading="lazy"><figcaption>画面 12:59</figcaption></figure>
+<p><span class="tx">其中所有的数据集已经有了对你来说相当简单。</span><span class="ts">13:02</span></p>
+<p><span class="tx">采用这种方式你可以。</span><span class="ts">13:06</span></p>
+<p><span class="tx">在阅读课本或。</span><span class="ts">13:08</span></p>
+<p><span class="tx">观看 Coursera 讲解概念的视频时练习所有的基本技能。</span><span class="ts">13:10</span></p>
+<p><span class="tx">那么最近几年。</span><span class="ts">13:15</span></p>
+<p><span class="tx">我看到你在对抗样本方面做了许多工作。</span><span class="ts">13:16</span></p>
+<p><span class="tx">能跟我们谈一谈吗？</span><span class="ts">13:21</span></p>
+<p><span class="tx">当然可以我认为对抗样本。</span><span class="ts">13:22</span></p>
+<p><span class="tx">开启了一个新的领域我把它称为机器学习安全。</span><span class="ts">13:25</span></p>
+<p><span class="tx">过去我们见过一些计算机安全问题。</span><span class="ts">13:30</span></p>
+<p><span class="tx">其中攻击者可以愚弄计算机让它执行错误的代码。</span><span class="ts">13:34</span></p>
+<p><span class="tx">这被称为应用级安全。</span><span class="ts">13:39</span></p>
+<p><span class="tx">还有一种假冒身份的攻击人们可以愚弄计算机让它相信。</span><span class="ts">13:41</span></p>
+<figure class="shot"><img src="img/P035/kf014.jpg" alt="画面 13:43" loading="lazy"><figcaption>画面 13:43</figcaption></figure>
+<p><span class="tx">网络中的消息来源于某个人但实际上并不是它们说的那个人。</span><span class="ts">13:47</span></p>
+<p><span class="tx">这被称为网络级安全。</span><span class="ts">13:53</span></p>
+<p><span class="tx">现在我们可以看到你也可以愚弄。</span><span class="ts">13:55</span></p>
+<p><span class="tx">机器学习算法让它们做它们不应该做的事情。</span><span class="ts">13:58</span></p>
+<p><span class="tx">即使运行机器学习算法的程序执行了正确的代码。</span><span class="ts">14:00</span></p>
+<p><span class="tx">即使运行机器学习算法。</span><span class="ts">14:06</span></p>
+<p><span class="tx">的程序知道。</span><span class="ts">14:08</span></p>
+<p><span class="tx">所有这些信息是来自于谁。</span><span class="ts">14:10</span></p>
+<p><span class="tx">所以我觉得在开发一项新技术的起步阶段。</span><span class="ts">14:14</span></p>
+<p><span class="tx">就要把构筑安全性放在重要位置。</span><span class="ts">14:18</span></p>
+<p><span class="tx">我们发现先构建一个可以运行的系统再添加安全这是非常困难的。</span><span class="ts">14:21</span></p>
+<figure class="shot"><img src="img/P035/kf015.jpg" alt="画面 14:23" loading="lazy"><figcaption>画面 14:23</figcaption></figure>
+<p><span class="tx">所以当我听到如果我们现在深入进去开始预测机器学习面临的安全问题这一理念时。</span><span class="ts">14:28</span></p>
+<p><span class="tx">真的非常激动。</span><span class="ts">14:31</span></p>
+<p><span class="tx">我们可以确保这些算法一开始就很安全。</span><span class="ts">14:35</span></p>
+<p><span class="tx">而不是若干年后想方设法从头开始打补丁。</span><span class="ts">14:38</span></p>
+<p><span class="tx">谢谢太棒了。</span><span class="ts">14:42</span></p>
+<p><span class="tx">我觉得你的故事里面有很多迷人的地方。</span><span class="ts">14:44</span></p>
+<p><span class="tx">虽然我们已经认识了很多年。</span><span class="ts">14:47</span></p>
+<p><span class="tx">但是我实际上并没有真正了解你所以谢谢您今天的分享。</span><span class="ts">14:48</span></p>
+<p><span class="tx">不客气谢谢您邀请我这是个很好的机会。</span><span class="ts">14:50</span></p>
+</main>
+<nav class="pager"><a href="P034.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P036.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 253 个带时间戳的段落、15 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P034.html" title="上一讲">↑</a><a href="P036.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

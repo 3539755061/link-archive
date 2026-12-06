@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 63 讲 2.6 动量梯度下降法 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 改善深层神经网络</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 63 讲 2.6 动量梯度下降法</h1>
+<p class="lead"><span>课程二 改善深层神经网络</span><span>第二周</span><span>9:20</span><span>分 P 63</span><span>120 段</span><span>93 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P062.html">← 上一讲</a><span class="mid">第 63 / 184 讲</span><a class="next" href="P064.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">有一种算法叫做动量（Momentum）或者叫动量梯度下降算法。</span><span class="ts">00:01</span></p>
+<p><span class="tx">它总是会比标准的梯度下降算法更快。</span><span class="ts">00:05</span></p>
+<p><span class="tx">用一包话概括算法的主要思想是计算梯度的指数加权平均。</span><span class="ts">00:10</span></p>
+<p><span class="tx">然后使用这个梯度来更新权重。</span><span class="ts">00:15</span></p>
+<p><span class="tx">在本视频中我们会详细解释这句话。</span><span class="ts">00:19</span></p>
+<p><span class="tx">并教你如何实现它。</span><span class="ts">00:22</span></p>
+<p><span class="tx">举例来说假设你想要优化一个代价函数。</span><span class="ts">00:24</span></p>
+<figure class="shot"><img src="img/P063/kf001.jpg" alt="画面 00:27" loading="lazy"><figcaption>画面 00:27</figcaption></figure>
+<p><span class="tx">它的轮廓是这样的。</span><span class="ts">00:29</span></p>
+<p><span class="tx">红色的点表示最小值的位置。</span><span class="ts">00:31</span></p>
+<figure class="shot"><img src="img/P063/kf002.jpg" alt="画面 00:31" loading="lazy"><figcaption>画面 00:31</figcaption></figure>
+<p><span class="tx">假设从这里开始执行梯度下降经过梯度下降的一次送代后。</span><span class="ts">00:35</span></p>
+<figure class="shot"><img src="img/P063/kf003.jpg" alt="画面 00:37" loading="lazy"><figcaption>画面 00:37</figcaption></figure>
+<p><span class="tx">无论是批量或小批量下降结果可能会朝向这里。</span><span class="ts">00:40</span></p>
+<figure class="shot"><img src="img/P063/kf004.jpg" alt="画面 00:42" loading="lazy"><figcaption>画面 00:42</figcaption></figure>
+<p><span class="tx">现在到了椭圆的另一边。</span><span class="ts">00:45</span></p>
+<figure class="shot"><img src="img/P063/kf005.jpg" alt="画面 00:47" loading="lazy"><figcaption>画面 00:47</figcaption></figure>
+<p><span class="tx">如果你再进行一步梯度下降可能就到了这里。</span><span class="ts">00:48</span></p>
+<figure class="shot"><img src="img/P063/kf006.jpg" alt="画面 00:50" loading="lazy"><figcaption>画面 00:50</figcaption></figure>
+<p><span class="tx">一步又一步以此类推。</span><span class="ts">00:52</span></p>
+<figure class="shot"><img src="img/P063/kf007.jpg" alt="画面 00:54" loading="lazy"><figcaption>画面 00:54</figcaption></figure>
+<p><span class="tx">你会发现梯度下降算法会计算很多步是吧？</span><span class="ts">00:56</span></p>
+<figure class="shot"><img src="img/P063/kf008.jpg" alt="画面 00:58" loading="lazy"><figcaption>画面 00:58</figcaption></figure>
+<p><span class="tx">向着最小值缓慢地振荡前进。</span><span class="ts">01:01</span></p>
+<figure class="shot"><img src="img/P063/kf009.jpg" alt="画面 01:03" loading="lazy"><figcaption>画面 01:03</figcaption></figure>
+<p><span class="tx">这种上下的振荡会减慢梯度下降的速度。</span><span class="ts">01:08</span></p>
+<figure class="shot"><img src="img/P063/kf010.jpg" alt="画面 01:10" loading="lazy"><figcaption>画面 01:10</figcaption></figure>
+<p><span class="tx">同时也让你无法使用较大的学习率。</span><span class="ts">01:12</span></p>
+<figure class="shot"><img src="img/P063/kf011.jpg" alt="画面 01:14" loading="lazy"><figcaption>画面 01:14</figcaption></figure>
+<p><span class="tx">如果你使用的学习率很大可能会超调。</span><span class="ts">01:15</span></p>
+<figure class="shot"><img src="img/P063/kf012.jpg" alt="画面 01:17" loading="lazy"><figcaption>画面 01:17</figcaption></figure>
+<p><span class="tx">像这样发散出去。</span><span class="ts">01:20</span></p>
+<p><span class="tx">因此为了避免振荡过大。</span><span class="ts">01:22</span></p>
+<figure class="shot"><img src="img/P063/kf013.jpg" alt="画面 01:22" loading="lazy"><figcaption>画面 01:22</figcaption></figure>
+<p><span class="tx">你只能使用比较小的学习率。</span><span class="ts">01:26</span></p>
+<p><span class="tx">换一个角度来看这个问题在纵轴上。</span><span class="ts">01:30</span></p>
+<figure class="shot"><img src="img/P063/kf014.jpg" alt="画面 01:32" loading="lazy"><figcaption>画面 01:32</figcaption></figure>
+<p><span class="tx">你希望学习慢一点因为你不希望有这些振荡。</span><span class="ts">01:35</span></p>
+<figure class="shot"><img src="img/P063/kf015.jpg" alt="画面 01:37" loading="lazy"><figcaption>画面 01:37</figcaption></figure>
+<p><span class="tx">但是在横轴上你希望加快学习速度。</span><span class="ts">01:39</span></p>
+<figure class="shot"><img src="img/P063/kf016.jpg" alt="画面 01:41" loading="lazy"><figcaption>画面 01:41</figcaption></figure>
+<p><span class="tx">因为你希望快速地从左向右。</span><span class="ts">01:46</span></p>
+<figure class="shot"><img src="img/P063/kf017.jpg" alt="画面 01:48" loading="lazy"><figcaption>画面 01:48</figcaption></figure>
+<p><span class="tx">朝最小值移动也就是那个红点。</span><span class="ts">01:49</span></p>
+<figure class="shot"><img src="img/P063/kf018.jpg" alt="画面 01:51" loading="lazy"><figcaption>画面 01:51</figcaption></figure>
+<p><span class="tx">下面是实现动量梯度下降的步骤。</span><span class="ts">01:52</span></p>
+<figure class="shot"><img src="img/P063/kf019.jpg" alt="画面 01:54" loading="lazy"><figcaption>画面 01:54</figcaption></figure>
+<figure class="shot"><img src="img/P063/kf020.jpg" alt="画面 01:58" loading="lazy"><figcaption>画面 01:58</figcaption></figure>
+<p><span class="tx">对每一次送代具体来说。</span><span class="ts">01:59</span></p>
+<figure class="shot"><img src="img/P063/kf021.jpg" alt="画面 02:01" loading="lazy"><figcaption>画面 02:01</figcaption></figure>
+<p><span class="tx">在第 t 次选代中你需要计算导数 dWdb。</span><span class="ts">02:04</span></p>
+<figure class="shot"><img src="img/P063/kf022.jpg" alt="画面 02:06" loading="lazy"><figcaption>画面 02:06</figcaption></figure>
+<p><span class="tx">这里我省略了上角标心]。</span><span class="ts">02:12</span></p>
+<figure class="shot"><img src="img/P063/kf023.jpg" alt="画面 02:14" loading="lazy"><figcaption>画面 02:14</figcaption></figure>
+<p><span class="tx">但你需要计算当前的小批量的 dWdb。</span><span class="ts">02:16</span></p>
+<figure class="shot"><img src="img/P063/kf024.jpg" alt="画面 02:18" loading="lazy"><figcaption>画面 02:18</figcaption></figure>
+<p><span class="tx">如果你使用的是批量梯度下降算法。</span><span class="ts">02:20</span></p>
+<p><span class="tx">则当前的小批量就是你的整个批量。</span><span class="ts">02:22</span></p>
+<figure class="shot"><img src="img/P063/kf025.jpg" alt="画面 02:22" loading="lazy"><figcaption>画面 02:22</figcaption></figure>
+<p><span class="tx">这同样适用于批量梯度下降。</span><span class="ts">02:25</span></p>
+<p><span class="tx">如果当前的小批量是整个训练集。</span><span class="ts">02:27</span></p>
+<figure class="shot"><img src="img/P063/kf026.jpg" alt="画面 02:29" loading="lazy"><figcaption>画面 02:29</figcaption></figure>
+<p><span class="tx">也同样适用。</span><span class="ts">02:30</span></p>
+<figure class="shot"><img src="img/P063/kf027.jpg" alt="画面 02:32" loading="lazy"><figcaption>画面 02:32</figcaption></figure>
+<p><span class="tx">这和我们之前计算过的。</span><span class="ts">02:46</span></p>
+<figure class="shot"><img src="img/P063/kf028.jpg" alt="画面 02:53" loading="lazy"><figcaption>画面 02:53</figcaption></figure>
+<p><span class="tx">也就是计算 W 导数的滑动平均值。</span><span class="ts">02:58</span></p>
+<figure class="shot"><img src="img/P063/kf029.jpg" alt="画面 03:00" loading="lazy"><figcaption>画面 03:00</figcaption></figure>
+<p><span class="tx">然后对 vdb 做同样的计算。</span><span class="ts">03:03</span></p>
+<figure class="shot"><img src="img/P063/kf030.jpg" alt="画面 03:05" loading="lazy"><figcaption>画面 03:05</figcaption></figure>
+<p><span class="tx">然后更新权重新的权重是。</span><span class="ts">03:14</span></p>
+<p><span class="tx">使用 v_dW 更新权重而不是 dW。</span><span class="ts">03:24</span></p>
+<p><span class="tx">这样做可以让梯度下降的每一步变得平滑。</span><span class="ts">03:36</span></p>
+<figure class="shot"><img src="img/P063/kf031.jpg" alt="画面 03:38" loading="lazy"><figcaption>画面 03:38</figcaption></figure>
+<p><span class="tx">举例来说假设你计算的前几个导数分别是人一。</span><span class="ts">03:42</span></p>
+<figure class="shot"><img src="img/P063/kf032.jpg" alt="画面 03:44" loading="lazy"><figcaption>画面 03:44</figcaption></figure>
+<p><span class="tx">匀一下你会发现这些震荡如果把这些梯度平均。</span><span class="ts">03:49</span></p>
+<figure class="shot"><img src="img/P063/kf033.jpg" alt="画面 03:51" loading="lazy"><figcaption>画面 03:51</figcaption></figure>
+<p><span class="tx">在纵轴上的平均值趋近于0。</span><span class="ts">03:53</span></p>
+<figure class="shot"><img src="img/P063/kf034.jpg" alt="画面 03:55" loading="lazy"><figcaption>画面 03:55</figcaption></figure>
+<p><span class="tx">所以在垂直方向上你会希望减慢速度人一。</span><span class="ts">03:56</span></p>
+<figure class="shot"><img src="img/P063/kf035.jpg" alt="画面 03:58" loading="lazy"><figcaption>画面 03:58</figcaption></figure>
+<figure class="shot"><img src="img/P063/kf036.jpg" alt="画面 04:03" loading="lazy"><figcaption>画面 04:03</figcaption></figure>
+<p><span class="tx">然而在水平方向上。</span><span class="ts">04:06</span></p>
+<p><span class="tx">所有导数都指向水平方向的右边。</span><span class="ts">04:08</span></p>
+<figure class="shot"><img src="img/P063/kf037.jpg" alt="画面 04:10" loading="lazy"><figcaption>画面 04:10</figcaption></figure>
+<p><span class="tx">所以水平方向的平均值仍然较大人一。</span><span class="ts">04:12</span></p>
+<figure class="shot"><img src="img/P063/kf038.jpg" alt="画面 04:14" loading="lazy"><figcaption>画面 04:14</figcaption></figure>
+<p><span class="tx">因此在数次迭代之后。</span><span class="ts">04:15</span></p>
+<figure class="shot"><img src="img/P063/kf039.jpg" alt="画面 04:17" loading="lazy"><figcaption>画面 04:17</figcaption></figure>
+<p><span class="tx">你会发现动量梯度下降算法的每一步。</span><span class="ts">04:19</span></p>
+<figure class="shot"><img src="img/P063/kf040.jpg" alt="画面 04:21" loading="lazy"><figcaption>画面 04:21</figcaption></figure>
+<p><span class="tx">在垂直方向上的振荡非常小。</span><span class="ts">04:23</span></p>
+<figure class="shot"><img src="img/P063/kf041.jpg" alt="画面 04:25" loading="lazy"><figcaption>画面 04:25</figcaption></figure>
+<p><span class="tx">且在水平方向上运动得更快。</span><span class="ts">04:29</span></p>
+<figure class="shot"><img src="img/P063/kf042.jpg" alt="画面 04:31" loading="lazy"><figcaption>画面 04:31</figcaption></figure>
+<p><span class="tx">一 V 这会让你的算法选择更加直接的路径。</span><span class="ts">04:34</span></p>
+<figure class="shot"><img src="img/P063/kf043.jpg" alt="画面 04:36" loading="lazy"><figcaption>画面 04:36</figcaption></figure>
+<p><span class="tx">或者说减弱了前往最小值的路径上的振荡。</span><span class="ts">04:38</span></p>
+<figure class="shot"><img src="img/P063/kf044.jpg" alt="画面 04:40" loading="lazy"><figcaption>画面 04:40</figcaption></figure>
+<p><span class="tx">对动量有这样一种直观的解释可能有助于部分人理解。</span><span class="ts">04:43</span></p>
+<figure class="shot"><img src="img/P063/kf045.jpg" alt="画面 04:45" loading="lazy"><figcaption>画面 04:45</figcaption></figure>
+<p><span class="tx">就是如果你想最小化一个碗型函数。</span><span class="ts">04:48</span></p>
+<figure class="shot"><img src="img/P063/kf046.jpg" alt="画面 04:50" loading="lazy"><figcaption>画面 04:50</figcaption></figure>
+<p><span class="tx">这是一个碗的轮廊。</span><span class="ts">04:54</span></p>
+<p><span class="tx">我可能不太擅长画画。</span><span class="ts">04:56</span></p>
+<figure class="shot"><img src="img/P063/kf047.jpg" alt="画面 04:56" loading="lazy"><figcaption>画面 04:56</figcaption></figure>
+<p><span class="tx">在最小化这个碗型函数时。</span><span class="ts">04:58</span></p>
+<p><span class="tx">你可以把这两个导数项看成。</span><span class="ts">05:03</span></p>
+<figure class="shot"><img src="img/P063/kf048.jpg" alt="画面 05:05" loading="lazy"><figcaption>画面 05:05</figcaption></figure>
+<p><span class="tx">一个球滚下坡时的加速度。</span><span class="ts">05:07</span></p>
+<p><span class="tx">把这些动量项看成是球的速度人一。</span><span class="ts">05:12</span></p>
+<figure class="shot"><img src="img/P063/kf049.jpg" alt="画面 05:14" loading="lazy"><figcaption>画面 05:14</figcaption></figure>
+<p><span class="tx">所以想象一下你有一个碗和一个球。</span><span class="ts">05:21</span></p>
+<figure class="shot"><img src="img/P063/kf050.jpg" alt="画面 05:23" loading="lazy"><figcaption>画面 05:23</figcaption></figure>
+<p><span class="tx">导数项给球了一个加速度。</span><span class="ts">05:25</span></p>
+<figure class="shot"><img src="img/P063/kf051.jpg" alt="画面 05:27" loading="lazy"><figcaption>画面 05:27</figcaption></figure>
+<p><span class="tx">然后球就向下滚。</span><span class="ts">05:29</span></p>
+<p><span class="tx">因为有加速度所以它滚得越来越快。</span><span class="ts">05:33</span></p>
+<figure class="shot"><img src="img/P063/kf052.jpg" alt="画面 05:35" loading="lazy"><figcaption>画面 05:35</figcaption></figure>
+<p><span class="tx">因为是一个略小于1的数。</span><span class="ts">05:37</span></p>
+<figure class="shot"><img src="img/P063/kf053.jpg" alt="画面 05:39" loading="lazy"><figcaption>画面 05:39</figcaption></figure>
+<p><span class="tx">可以把它看作摩擦力让球不至于无限加速下去。</span><span class="ts">05:43</span></p>
+<figure class="shot"><img src="img/P063/kf054.jpg" alt="画面 05:45" loading="lazy"><figcaption>画面 05:45</figcaption></figure>
+<p><span class="tx">与梯度下降中。</span><span class="ts">05:47</span></p>
+<figure class="shot"><img src="img/P063/kf055.jpg" alt="画面 05:49" loading="lazy"><figcaption>画面 05:49</figcaption></figure>
+<p><span class="tx">-V 每一步都独立于之前步骤所不同的是。</span><span class="ts">05:51</span></p>
+<figure class="shot"><img src="img/P063/kf056.jpg" alt="画面 05:53" loading="lazy"><figcaption>画面 05:53</figcaption></figure>
+<p><span class="tx">现在你的球可以向下滚并获得动量。</span><span class="ts">05:55</span></p>
+<p><span class="tx">沿碗向下加速并获得动量。</span><span class="ts">05:57</span></p>
+<figure class="shot"><img src="img/P063/kf057.jpg" alt="画面 05:59" loading="lazy"><figcaption>画面 05:59</figcaption></figure>
+<p><span class="tx">我觉得这个球沿碗滚下的比喻江。</span><span class="ts">06:02</span></p>
+<figure class="shot"><img src="img/P063/kf058.jpg" alt="画面 06:04" loading="lazy"><figcaption>画面 06:04</figcaption></figure>
+<p><span class="tx">对那些喜欢物理的人比较容易理解。</span><span class="ts">06:06</span></p>
+<p><span class="tx">-但并不是每个人都能接受这个球沿碗滚下的比喻。</span><span class="ts">06:08</span></p>
+<figure class="shot"><img src="img/P063/kf059.jpg" alt="画面 06:10" loading="lazy"><figcaption>画面 06:10</figcaption></figure>
+<p><span class="tx">如果你不能理解也不用在意。</span><span class="ts">06:13</span></p>
+<p><span class="tx">最后让我们进一步学习如何实现它。</span><span class="ts">06:15</span></p>
+<figure class="shot"><img src="img/P063/kf060.jpg" alt="画面 06:17" loading="lazy"><figcaption>画面 06:17</figcaption></figure>
+<p><span class="tx">算法如下现在你有2个超参数。</span><span class="ts">06:19</span></p>
+<figure class="shot"><img src="img/P063/kf061.jpg" alt="画面 06:21" loading="lazy"><figcaption>画面 06:21</figcaption></figure>
+<p><span class="tx">学习率α和这个参数。</span><span class="ts">06:23</span></p>
+<figure class="shot"><img src="img/P063/kf062.jpg" alt="画面 06:25" loading="lazy"><figcaption>画面 06:25</figcaption></figure>
+<p><span class="tx">控制指数加权平均9。</span><span class="ts">06:28</span></p>
+<figure class="shot"><img src="img/P063/kf063.jpg" alt="画面 06:30" loading="lazy"><figcaption>画面 06:30</figcaption></figure>
+<p><span class="tx">β最常用的取值是0.9。</span><span class="ts">06:31</span></p>
+<p><span class="tx">就像我们之前计算最近10天气温的平均值。</span><span class="ts">06:34</span></p>
+<p><span class="tx">这里就是计算前10次送代的梯度的平均值。</span><span class="ts">06:36</span></p>
+<figure class="shot"><img src="img/P063/kf064.jpg" alt="画面 06:38" loading="lazy"><figcaption>画面 06:38</figcaption></figure>
+<p><span class="tx">在实践中使用β=0.9效果很好。</span><span class="ts">06:40</span></p>
+<figure class="shot"><img src="img/P063/kf065.jpg" alt="画面 06:42" loading="lazy"><figcaption>画面 06:42</figcaption></figure>
+<p><span class="tx">你也可以尝试不同的值。</span><span class="ts">06:43</span></p>
+<p><span class="tx">些超参数搜素但是0.9是非常稳健的参数值。</span><span class="ts">06:46</span></p>
+<figure class="shot"><img src="img/P063/kf066.jpg" alt="画面 06:48" loading="lazy"><figcaption>画面 06:48</figcaption></figure>
+<p><span class="tx">至于偏差修正0.9。</span><span class="ts">06:51</span></p>
+<p><span class="tx">是否需要让 v_dW 或 y_db 除以1-BΛt 呢。</span><span class="ts">06:52</span></p>
+<figure class="shot"><img src="img/P063/kf067.jpg" alt="画面 06:54" loading="lazy"><figcaption>画面 06:54</figcaption></figure>
+<p><span class="tx">Hyperparamete 实际上通常人们不会这么做因为在10次选代之后。</span><span class="ts">06:59</span></p>
+<figure class="shot"><img src="img/P063/kf068.jpg" alt="画面 07:01" loading="lazy"><figcaption>画面 07:01</figcaption></figure>
+<p><span class="tx">Hyperparameter 你的滑动平均值已经就绪不再是个偏差估计。</span><span class="ts">07:03</span></p>
+<figure class="shot"><img src="img/P063/kf069.jpg" alt="画面 07:05" loading="lazy"><figcaption>画面 07:05</figcaption></figure>
+<figure class="shot"><img src="img/P063/kf070.jpg" alt="画面 07:09" loading="lazy"><figcaption>画面 07:09</figcaption></figure>
+<p><span class="tx">我没见过有人会做偏差修正。</span><span class="ts">07:12</span></p>
+<figure class="shot"><img src="img/P063/kf071.jpg" alt="画面 07:14" loading="lazy"><figcaption>画面 07:14</figcaption></figure>
+<figure class="shot"><img src="img/P063/kf072.jpg" alt="画面 07:17" loading="lazy"><figcaption>画面 07:17</figcaption></figure>
+<p><span class="tx">注意这是一个零矩阵维数和 dW 相同。</span><span class="ts">07:19</span></p>
+<figure class="shot"><img src="img/P063/kf073.jpg" alt="画面 07:21" loading="lazy"><figcaption>画面 07:21</figcaption></figure>
+<p><span class="tx">也就是和 W 具有相同的维数。</span><span class="ts">07:24</span></p>
+<figure class="shot"><img src="img/P063/kf074.jpg" alt="画面 07:26" loading="lazy"><figcaption>画面 07:26</figcaption></figure>
+<p><span class="tx">Ydb 也要初始化为一个零向量。</span><span class="ts">07:27</span></p>
+<p><span class="tx">维数和 db 相同也就是和 b 有相同的维数。</span><span class="ts">07:31</span></p>
+<figure class="shot"><img src="img/P063/kf075.jpg" alt="画面 07:33" loading="lazy"><figcaption>画面 07:33</figcaption></figure>
+<p><span class="tx">最后我想提一点当你在阅读关于。</span><span class="ts">07:36</span></p>
+<figure class="shot"><img src="img/P063/kf076.jpg" alt="画面 07:38" loading="lazy"><figcaption>画面 07:38</figcaption></figure>
+<p><span class="tx">动量梯度下降的文献时会发现。</span><span class="ts">07:41</span></p>
+<figure class="shot"><img src="img/P063/kf077.jpg" alt="画面 07:43" loading="lazy"><figcaption>画面 07:43</figcaption></figure>
+<p><span class="tx">（1-）这一项常常被省略。</span><span class="ts">07:46</span></p>
+<figure class="shot"><img src="img/P063/kf078.jpg" alt="画面 07:48" loading="lazy"><figcaption>画面 07:48</figcaption></figure>
+<figure class="shot"><img src="img/P063/kf079.jpg" alt="画面 07:51" loading="lazy"><figcaption>画面 07:51</figcaption></figure>
+<p><span class="tx">使用紫色版本的结果是。</span><span class="ts">07:58</span></p>
+<figure class="shot"><img src="img/P063/kf080.jpg" alt="画面 08:00" loading="lazy"><figcaption>画面 08:00</figcaption></figure>
+<figure class="shot"><img src="img/P063/kf081.jpg" alt="画面 08:05" loading="lazy"><figcaption>画面 08:05</figcaption></figure>
+<p><span class="tx">所以在进行梯度下降的更新时。</span><span class="ts">08:08</span></p>
+<figure class="shot"><img src="img/P063/kf082.jpg" alt="画面 08:10" loading="lazy"><figcaption>画面 08:10</figcaption></figure>
+<p><span class="tx">a 也要根据1/（1-进行调整。</span><span class="ts">08:12</span></p>
+<figure class="shot"><img src="img/P063/kf083.jpg" alt="画面 08:14" loading="lazy"><figcaption>画面 08:14</figcaption></figure>
+<p><span class="tx">实际上这两种写法都可以。</span><span class="ts">08:17</span></p>
+<p><span class="tx">β只会影响学习率α的最佳值。</span><span class="ts">08:19</span></p>
+<figure class="shot"><img src="img/P063/kf084.jpg" alt="画面 08:21" loading="lazy"><figcaption>画面 08:21</figcaption></figure>
+<p><span class="tx">但是我觉得这个公式不够直观。</span><span class="ts">08:24</span></p>
+<figure class="shot"><img src="img/P063/kf085.jpg" alt="画面 08:26" loading="lazy"><figcaption>画面 08:26</figcaption></figure>
+<p><span class="tx">个影响是如果你调整了超参数的值。</span><span class="ts">08:29</span></p>
+<figure class="shot"><img src="img/P063/kf086.jpg" alt="画面 08:31" loading="lazy"><figcaption>画面 08:31</figcaption></figure>
+<p><span class="tx">就会同时影响 v_dW 和 vrdb 的缩放。</span><span class="ts">08:34</span></p>
+<figure class="shot"><img src="img/P063/kf087.jpg" alt="画面 08:36" loading="lazy"><figcaption>画面 08:36</figcaption></figure>
+<p><span class="tx">然后你可能又需要重新调整学习率α。</span><span class="ts">08:38</span></p>
+<figure class="shot"><img src="img/P063/kf088.jpg" alt="画面 08:40" loading="lazy"><figcaption>画面 08:40</figcaption></figure>
+<figure class="shot"><img src="img/P063/kf089.jpg" alt="画面 08:45" loading="lazy"><figcaption>画面 08:45</figcaption></figure>
+<p><span class="tx">而不是省去（1-）项9。</span><span class="ts">08:47</span></p>
+<figure class="shot"><img src="img/P063/kf090.jpg" alt="画面 08:49" loading="lazy"><figcaption>画面 08:49</figcaption></figure>
+<p><span class="tx">我倾向于使用左侧的公式。</span><span class="ts">08:50</span></p>
+<figure class="shot"><img src="img/P063/kf091.jpg" alt="画面 08:52" loading="lazy"><figcaption>画面 08:52</figcaption></figure>
+<p><span class="tx">即有（1-）项的公式9。</span><span class="ts">08:53</span></p>
+<p><span class="tx">Hyperparamet 不过对于这两种版本将设置为 o9都是普遍的选择。</span><span class="ts">08:56</span></p>
+<figure class="shot"><img src="img/P063/kf092.jpg" alt="画面 08:58" loading="lazy"><figcaption>画面 08:58</figcaption></figure>
+<p><span class="tx">只是这两个版本对学习率α的调整会。</span><span class="ts">09:01</span></p>
+<figure class="shot"><img src="img/P063/kf093.jpg" alt="画面 09:03" loading="lazy"><figcaption>画面 09:03</figcaption></figure>
+<p><span class="tx">有所不同。</span><span class="ts">09:04</span></p>
+<p><span class="tx">以上就是动量梯度下降算法。</span><span class="ts">09:05</span></p>
+<p><span class="tx">它几乎总是优于。</span><span class="ts">09:08</span></p>
+<p><span class="tx">不使用动量的梯度下降算法。</span><span class="ts">09:12</span></p>
+<p><span class="tx">还有一些方法也可以加速你的学习算法。</span><span class="ts">09:14</span></p>
+<p><span class="tx">我们会在接下来的几个视频中进行讨论。</span><span class="ts">09:17</span></p>
+</main>
+<nav class="pager"><a href="P062.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P064.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 120 个带时间戳的段落、93 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P062.html" title="上一讲">↑</a><a href="P064.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

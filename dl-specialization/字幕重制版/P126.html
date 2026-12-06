@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 126 讲 3.3 目标检测 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程四 卷积神经网络</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 126 讲 3.3 目标检测</h1>
+<p class="lead"><span>课程四 卷积神经网络</span><span>第三周</span><span>5:49</span><span>分 P 126</span><span>88 段</span><span>61 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P125.html">← 上一讲</a><span class="mid">第 126 / 184 讲</span><a class="next" href="P127.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">你已经了解了目标定位和地标（特征点）检测。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P126/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">现在让我们来开始搭建一个目标检测算法。</span><span class="ts">00:06</span></p>
+<p><span class="tx">在这节视频中，你将会学习如何用一个卷积神经网络（ConvNet）。</span><span class="ts">00:10</span></p>
+<p><span class="tx">和滑动窗口（slidingwindows）检测的算法进行目标检测。</span><span class="ts">00:13</span></p>
+<p><span class="tx">假设你想搭建一个汽车检测算法。</span><span class="ts">00:19</span></p>
+<figure class="shot"><img src="img/P126/kf002.jpg" alt="画面 00:21" loading="lazy"><figcaption>画面 00:21</figcaption></figure>
+<p><span class="tx">你可以这样做。</span><span class="ts">00:22</span></p>
+<p><span class="tx">你可以先创建一个有标记的训练数据集，X 和对应的 y。</span><span class="ts">00:23</span></p>
+<p><span class="tx">训练集中包含紧密剪裁的汽车样例。</span><span class="ts">00:25</span></p>
+<figure class="shot"><img src="img/P126/kf003.jpg" alt="画面 00:27" loading="lazy"><figcaption>画面 00:27</figcaption></figure>
+<p><span class="tx">比如说，这张图像 X 是一个正类（是汽车）的样例。</span><span class="ts">00:30</span></p>
+<figure class="shot"><img src="img/P126/kf004.jpg" alt="画面 00:32" loading="lazy"><figcaption>画面 00:32</figcaption></figure>
+<p><span class="tx">这不是一辆车，这也不是一辆车。</span><span class="ts">00:33</span></p>
+<p><span class="tx">考虑到我们这个训练集的目的。</span><span class="ts">00:38</span></p>
+<figure class="shot"><img src="img/P126/kf005.jpg" alt="画面 00:38" loading="lazy"><figcaption>画面 00:38</figcaption></figure>
+<p><span class="tx">你可以用紧密剪裁的汽车图像。</span><span class="ts">00:40</span></p>
+<figure class="shot"><img src="img/P126/kf006.jpg" alt="画面 00:42" loading="lazy"><figcaption>画面 00:42</figcaption></figure>
+<p><span class="tx">也就是说 X（图像中）基本上只包含车。</span><span class="ts">00:44</span></p>
+<figure class="shot"><img src="img/P126/kf007.jpg" alt="画面 00:46" loading="lazy"><figcaption>画面 00:46</figcaption></figure>
+<p><span class="tx">你可以拍一张照片。</span><span class="ts">00:48</span></p>
+<p><span class="tx">把其余不是车的部分全部剪裁掉。</span><span class="ts">00:50</span></p>
+<figure class="shot"><img src="img/P126/kf008.jpg" alt="画面 00:52" loading="lazy"><figcaption>画面 00:52</figcaption></figure>
+<p><span class="tx">然后得到一张汽车居中并占几乎全部画面的图像。</span><span class="ts">00:53</span></p>
+<figure class="shot"><img src="img/P126/kf009.jpg" alt="画面 00:55" loading="lazy"><figcaption>画面 00:55</figcaption></figure>
+<p><span class="tx">有了这个有标记的训练数据集。</span><span class="ts">00:58</span></p>
+<figure class="shot"><img src="img/P126/kf010.jpg" alt="画面 01:00" loading="lazy"><figcaption>画面 01:00</figcaption></figure>
+<p><span class="tx">你就可以训练一个卷积神经网络。</span><span class="ts">01:02</span></p>
+<figure class="shot"><img src="img/P126/kf011.jpg" alt="画面 01:04" loading="lazy"><figcaption>画面 01:04</figcaption></figure>
+<p><span class="tx">输入一张紧密剪裁的图像。</span><span class="ts">01:06</span></p>
+<p><span class="tx">然后卷积神经网络负责输出 y。</span><span class="ts">01:08</span></p>
+<figure class="shot"><img src="img/P126/kf012.jpg" alt="画面 01:08" loading="lazy"><figcaption>画面 01:08</figcaption></figure>
+<p><span class="tx">1或0，是或不是车。</span><span class="ts">01:13</span></p>
+<p><span class="tx">当你训练好了这个卷积神经网络之后。</span><span class="ts">01:16</span></p>
+<p><span class="tx">你就可以把它用在滑动窗口检测中了。</span><span class="ts">01:18</span></p>
+<figure class="shot"><img src="img/P126/kf013.jpg" alt="画面 01:20" loading="lazy"><figcaption>画面 01:20</figcaption></figure>
+<p><span class="tx">具体方法是。</span><span class="ts">01:21</span></p>
+<p><span class="tx">如果你有一张这样的测试图像，你要做的是。</span><span class="ts">01:22</span></p>
+<figure class="shot"><img src="img/P126/kf014.jpg" alt="画面 01:24" loading="lazy"><figcaption>画面 01:24</figcaption></figure>
+<p><span class="tx">先选择一个如图所示的窗口尺寸。</span><span class="ts">01:26</span></p>
+<figure class="shot"><img src="img/P126/kf015.jpg" alt="画面 01:28" loading="lazy"><figcaption>画面 01:28</figcaption></figure>
+<p><span class="tx">然后将一个小的矩形窗口（的图像）输入到这个卷积神经网络中。</span><span class="ts">01:30</span></p>
+<figure class="shot"><img src="img/P126/kf016.jpg" alt="画面 01:32" loading="lazy"><figcaption>画面 01:32</figcaption></figure>
+<p><span class="tx">也就是说，只取这个小的红色框内（的图像。</span><span class="ts">01:36</span></p>
+<figure class="shot"><img src="img/P126/kf017.jpg" alt="画面 01:38" loading="lazy"><figcaption>画面 01:38</figcaption></figure>
+<p><span class="tx">把它输入到卷积神经网络中。</span><span class="ts">01:39</span></p>
+<figure class="shot"><img src="img/P126/kf018.jpg" alt="画面 01:41" loading="lazy"><figcaption>画面 01:41</figcaption></figure>
+<p><span class="tx">然后让卷积神经网络做一个预测。</span><span class="ts">01:42</span></p>
+<p><span class="tx">假设对于（图中左上角）那个红色小框的区域。</span><span class="ts">01:43</span></p>
+<figure class="shot"><img src="img/P126/kf019.jpg" alt="画面 01:45" loading="lazy"><figcaption>画面 01:45</figcaption></figure>
+<p><span class="tx">它会说那个红色小框里没有车。</span><span class="ts">01:48</span></p>
+<figure class="shot"><img src="img/P126/kf020.jpg" alt="画面 01:50" loading="lazy"><figcaption>画面 01:50</figcaption></figure>
+<p><span class="tx">在滑动窗口检测算法中。</span><span class="ts">01:51</span></p>
+<p><span class="tx">你然后要做的是输入。</span><span class="ts">01:53</span></p>
+<p><span class="tx">传递第二个图像作为输入。</span><span class="ts">01:57</span></p>
+<p><span class="tx">把这个移动了一点的红色小框范围内的图像输入卷积神经网络。</span><span class="ts">02:00</span></p>
+<figure class="shot"><img src="img/P126/kf021.jpg" alt="画面 02:02" loading="lazy"><figcaption>画面 02:02</figcaption></figure>
+<p><span class="tx">也就是说你只输入这个红色框区域内的图像。</span><span class="ts">02:04</span></p>
+<figure class="shot"><img src="img/P126/kf022.jpg" alt="画面 02:06" loading="lazy"><figcaption>画面 02:06</figcaption></figure>
+<p><span class="tx">到卷积神经网络中，再运行一遍卷积神经网络。</span><span class="ts">02:07</span></p>
+<figure class="shot"><img src="img/P126/kf023.jpg" alt="画面 02:09" loading="lazy"><figcaption>画面 02:09</figcaption></figure>
+<p><span class="tx">然后再用第三个图像做同样的工作。</span><span class="ts">02:11</span></p>
+<figure class="shot"><img src="img/P126/kf024.jpg" alt="画面 02:13" loading="lazy"><figcaption>画面 02:13</figcaption></figure>
+<p><span class="tx">一直继续，直到你滑动窗口遍历了图像中的所有位置。</span><span class="ts">02:17</span></p>
+<figure class="shot"><img src="img/P126/kf025.jpg" alt="画面 02:19" loading="lazy"><figcaption>画面 02:19</figcaption></figure>
+<p><span class="tx">我这里用了一个比较大的滑动步长（stride）只为了让来让动画更快。</span><span class="ts">02:24</span></p>
+<figure class="shot"><img src="img/P126/kf026.jpg" alt="画面 02:26" loading="lazy"><figcaption>画面 02:26</figcaption></figure>
+<p><span class="tx">但是基本思路是遍历所有这个（红色窗口）尺寸的图像区域。</span><span class="ts">02:29</span></p>
+<figure class="shot"><img src="img/P126/kf027.jpg" alt="画面 02:31" loading="lazy"><figcaption>画面 02:31</figcaption></figure>
+<p><span class="tx">将这些小的裁剪出来的图像。</span><span class="ts">02:35</span></p>
+<figure class="shot"><img src="img/P126/kf028.jpg" alt="画面 02:37" loading="lazy"><figcaption>画面 02:37</figcaption></figure>
+<p><span class="tx">然后将一定步长下每个位置（的图像）分类为0或1传递到卷积神经网络中。</span><span class="ts">02:39</span></p>
+<figure class="shot"><img src="img/P126/kf029.jpg" alt="画面 02:41" loading="lazy"><figcaption>画面 02:41</figcaption></figure>
+<p><span class="tx">现在，遍历完一次。</span><span class="ts">02:46</span></p>
+<p><span class="tx">用这个称为“滑动窗口”，遍历完图像之后。</span><span class="ts">02:48</span></p>
+<figure class="shot"><img src="img/P126/kf030.jpg" alt="画面 02:50" loading="lazy"><figcaption>画面 02:50</figcaption></figure>
+<p><span class="tx">你再重复一次。</span><span class="ts">02:55</span></p>
+<p><span class="tx">不过这次用更大的窗口口。</span><span class="ts">02:56</span></p>
+<p><span class="tx">也就是说现在你取一个稍微大一点的区域。</span><span class="ts">02:58</span></p>
+<figure class="shot"><img src="img/P126/kf031.jpg" alt="画面 03:00" loading="lazy"><figcaption>画面 03:00</figcaption></figure>
+<p><span class="tx">根据卷积神经网络的要求调整这个区域的大小。</span><span class="ts">03:03</span></p>
+<figure class="shot"><img src="img/P126/kf032.jpg" alt="画面 03:05" loading="lazy"><figcaption>画面 03:05</figcaption></figure>
+<p><span class="tx">然后把它输入到卷积神经网络中。</span><span class="ts">03:07</span></p>
+<figure class="shot"><img src="img/P126/kf033.jpg" alt="画面 03:09" loading="lazy"><figcaption>画面 03:09</figcaption></figure>
+<p><span class="tx">把这个窗口在一定步长下继续滑动。</span><span class="ts">03:11</span></p>
+<figure class="shot"><img src="img/P126/kf034.jpg" alt="画面 03:13" loading="lazy"><figcaption>画面 03:13</figcaption></figure>
+<p><span class="tx">遍历整个图像。</span><span class="ts">03:16</span></p>
+<figure class="shot"><img src="img/P126/kf035.jpg" alt="画面 03:18" loading="lazy"><figcaption>画面 03:18</figcaption></figure>
+<p><span class="tx">然后你可以用更大的窗口再执行第三次。</span><span class="ts">03:21</span></p>
+<figure class="shot"><img src="img/P126/kf036.jpg" alt="画面 03:23" loading="lazy"><figcaption>画面 03:23</figcaption></figure>
+<p><span class="tx">我们的期望是，如果这么做。</span><span class="ts">03:27</span></p>
+<figure class="shot"><img src="img/P126/kf037.jpg" alt="画面 03:29" loading="lazy"><figcaption>画面 03:29</figcaption></figure>
+<p><span class="tx">只要图像中某处有一辆车，就会有某个窗口。</span><span class="ts">03:30</span></p>
+<figure class="shot"><img src="img/P126/kf038.jpg" alt="画面 03:32" loading="lazy"><figcaption>画面 03:32</figcaption></figure>
+<p><span class="tx">比如说你输入这个窗口区域里的图像。</span><span class="ts">03:37</span></p>
+<figure class="shot"><img src="img/P126/kf039.jpg" alt="画面 03:39" loading="lazy"><figcaption>画面 03:39</figcaption></figure>
+<p><span class="tx">我们希望卷积神经网络会输出1。</span><span class="ts">03:41</span></p>
+<figure class="shot"><img src="img/P126/kf040.jpg" alt="画面 03:43" loading="lazy"><figcaption>画面 03:43</figcaption></figure>
+<p><span class="tx">这样你就检测到了这里有一辆车。</span><span class="ts">03:45</span></p>
+<figure class="shot"><img src="img/P126/kf041.jpg" alt="画面 03:47" loading="lazy"><figcaption>画面 03:47</figcaption></figure>
+<p><span class="tx">这个算法之所以被称为滑动窗口检测，是因为你把这些窗口。</span><span class="ts">03:48</span></p>
+<figure class="shot"><img src="img/P126/kf042.jpg" alt="画面 03:50" loading="lazy"><figcaption>画面 03:50</figcaption></figure>
+<p><span class="tx">这些正方形边框，在一定步长下滑过整个图像。</span><span class="ts">03:53</span></p>
+<figure class="shot"><img src="img/P126/kf043.jpg" alt="画面 03:55" loading="lazy"><figcaption>画面 03:55</figcaption></figure>
+<p><span class="tx">然后判定每个方框内的区域是否含有车。</span><span class="ts">03:59</span></p>
+<figure class="shot"><img src="img/P126/kf044.jpg" alt="画面 04:01" loading="lazy"><figcaption>画面 04:01</figcaption></figure>
+<p><span class="tx">不过，滑动窗口检测有一个很大的缺点。</span><span class="ts">04:06</span></p>
+<figure class="shot"><img src="img/P126/kf045.jpg" alt="画面 04:08" loading="lazy"><figcaption>画面 04:08</figcaption></figure>
+<p><span class="tx">就是它的计算成本。</span><span class="ts">04:11</span></p>
+<p><span class="tx">因为你裁剪出了很多不同的正方形的图像。</span><span class="ts">04:13</span></p>
+<figure class="shot"><img src="img/P126/kf046.jpg" alt="画面 04:15" loading="lazy"><figcaption>画面 04:15</figcaption></figure>
+<p><span class="tx">并让每个图像都单独通过卷积神经网络的运算。</span><span class="ts">04:17</span></p>
+<figure class="shot"><img src="img/P126/kf047.jpg" alt="画面 04:19" loading="lazy"><figcaption>画面 04:19</figcaption></figure>
+<p><span class="tx">如果你使用了一个不密集的步长。</span><span class="ts">04:22</span></p>
+<figure class="shot"><img src="img/P126/kf048.jpg" alt="画面 04:24" loading="lazy"><figcaption>画面 04:24</figcaption></figure>
+<p><span class="tx">一个很大的步长，一个很大的步幅。</span><span class="ts">04:25</span></p>
+<p><span class="tx">那么通过卷积神经网络的窗口数量会减少。</span><span class="ts">04:27</span></p>
+<figure class="shot"><img src="img/P126/kf049.jpg" alt="画面 04:29" loading="lazy"><figcaption>画面 04:29</figcaption></figure>
+<p><span class="tx">但是比较粗糙的颗粒度会影响算法表现。</span><span class="ts">04:32</span></p>
+<figure class="shot"><img src="img/P126/kf050.jpg" alt="画面 04:34" loading="lazy"><figcaption>画面 04:34</figcaption></figure>
+<p><span class="tx">而如果你用了比较精细的颗粒度，也就是很小的步长。</span><span class="ts">04:36</span></p>
+<figure class="shot"><img src="img/P126/kf051.jpg" alt="画面 04:38" loading="lazy"><figcaption>画面 04:38</figcaption></figure>
+<p><span class="tx">那么这些小区域的数量会巨大。</span><span class="ts">04:40</span></p>
+<figure class="shot"><img src="img/P126/kf052.jpg" alt="画面 04:42" loading="lazy"><figcaption>画面 04:42</figcaption></figure>
+<p><span class="tx">将他们全部通过卷积神经网络意味着很高的计算成本。</span><span class="ts">04:44</span></p>
+<figure class="shot"><img src="img/P126/kf053.jpg" alt="画面 04:46" loading="lazy"><figcaption>画面 04:46</figcaption></figure>
+<p><span class="tx">因此，在神经网络兴起之前，人们常用更简单的分类器。</span><span class="ts">04:49</span></p>
+<figure class="shot"><img src="img/P126/kf054.jpg" alt="画面 04:51" loading="lazy"><figcaption>画面 04:51</figcaption></figure>
+<p><span class="tx">把一个简单的线性分类器。</span><span class="ts">04:55</span></p>
+<p><span class="tx">运用在手动设计的特征上进行目标检测。</span><span class="ts">04:57</span></p>
+<figure class="shot"><img src="img/P126/kf055.jpg" alt="画面 04:59" loading="lazy"><figcaption>画面 04:59</figcaption></figure>
+<p><span class="tx">而且在那个时代，因为每个分类器的计算成本都相对较低。</span><span class="ts">05:01</span></p>
+<figure class="shot"><img src="img/P126/kf056.jpg" alt="画面 05:03" loading="lazy"><figcaption>画面 05:03</figcaption></figure>
+<p><span class="tx">只是个线性方程。</span><span class="ts">05:05</span></p>
+<p><span class="tx">滑动窗口检测是可行的。</span><span class="ts">05:07</span></p>
+<figure class="shot"><img src="img/P126/kf057.jpg" alt="画面 05:07" loading="lazy"><figcaption>画面 05:07</figcaption></figure>
+<p><span class="tx">不是一个差方法。</span><span class="ts">05:09</span></p>
+<p><span class="tx">但是卷积神经网络运行一次分类任务的代价更高。</span><span class="ts">05:11</span></p>
+<figure class="shot"><img src="img/P126/kf058.jpg" alt="画面 05:13" loading="lazy"><figcaption>画面 05:13</figcaption></figure>
+<p><span class="tx">这样的滑动窗口检测慢得不可行。</span><span class="ts">05:16</span></p>
+<figure class="shot"><img src="img/P126/kf059.jpg" alt="画面 05:18" loading="lazy"><figcaption>画面 05:18</figcaption></figure>
+<p><span class="tx">而且除非你用很精细的颗粒度，也就是很小的步长。</span><span class="ts">05:22</span></p>
+<figure class="shot"><img src="img/P126/kf060.jpg" alt="画面 05:24" loading="lazy"><figcaption>画面 05:24</figcaption></figure>
+<p><span class="tx">你最终很难在图像中精确地定位到目标。</span><span class="ts">05:27</span></p>
+<figure class="shot"><img src="img/P126/kf061.jpg" alt="画面 05:29" loading="lazy"><figcaption>画面 05:29</figcaption></figure>
+<p><span class="tx">幸运的是，这个计算成本的问题有一个很好的解决方案。</span><span class="ts">05:33</span></p>
+<p><span class="tx">更确切地说，滑动窗口目标检测器。</span><span class="ts">05:39</span></p>
+<p><span class="tx">可以用卷积的形式（convolutionally）来更高效地实现。</span><span class="ts">05:42</span></p>
+<p><span class="tx">让我们在下一节视频中看看操作方法。</span><span class="ts">05:46</span></p>
+</main>
+<nav class="pager"><a href="P125.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P127.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 88 个带时间戳的段落、61 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P125.html" title="上一讲">↑</a><a href="P127.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

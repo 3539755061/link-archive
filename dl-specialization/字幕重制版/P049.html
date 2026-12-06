@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 49 讲 1.6 Dropout 正则化 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 改善深层神经网络</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 49 讲 1.6 Dropout 正则化</h1>
+<p class="lead"><span>课程二 改善深层神经网络</span><span>第一周</span><span>9:25</span><span>分 P 49</span><span>156 段</span><span>82 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P048.html">← 上一讲</a><span class="mid">第 49 / 184 讲</span><a class="next" href="P050.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">除了 L2正则化。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P049/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">另一种非常强大的正则化技术是 dropout 正则化（随机失活。</span><span class="ts">00:03</span></p>
+<p><span class="tx">让我们来看看是如何工作的。</span><span class="ts">00:07</span></p>
+<p><span class="tx">假设你训练左图所示的神经网络并发现过拟合现象。</span><span class="ts">00:09</span></p>
+<figure class="shot"><img src="img/P049/kf002.jpg" alt="画面 00:11" loading="lazy"><figcaption>画面 00:11</figcaption></figure>
+<p><span class="tx">你可以用随机失活技术来处理它。</span><span class="ts">00:13</span></p>
+<p><span class="tx">让我先拷贝这个神经网络图。</span><span class="ts">00:15</span></p>
+<figure class="shot"><img src="img/P049/kf003.jpg" alt="画面 00:15" loading="lazy"><figcaption>画面 00:15</figcaption></figure>
+<p><span class="tx">使用随机失活技术我们要遍历这个网络的每一层。</span><span class="ts">00:17</span></p>
+<figure class="shot"><img src="img/P049/kf004.jpg" alt="画面 00:19" loading="lazy"><figcaption>画面 00:19</figcaption></figure>
+<p><span class="tx">并且为丢弃（drop）网络中的某个节点置一个概率值。</span><span class="ts">00:22</span></p>
+<figure class="shot"><img src="img/P049/kf005.jpg" alt="画面 00:24" loading="lazy"><figcaption>画面 00:24</figcaption></figure>
+<p><span class="tx">即对于网络中的每一层。</span><span class="ts">00:27</span></p>
+<figure class="shot"><img src="img/P049/kf006.jpg" alt="画面 00:29" loading="lazy"><figcaption>画面 00:29</figcaption></figure>
+<p><span class="tx">我们将对每一个结点作一次公平投币。</span><span class="ts">00:30</span></p>
+<p><span class="tx">使这个节点有50%的几率被保留。</span><span class="ts">00:31</span></p>
+<figure class="shot"><img src="img/P049/kf007.jpg" alt="画面 00:32" loading="lazy"><figcaption>画面 00:32</figcaption></figure>
+<p><span class="tx">50%的的几率被丢弃。</span><span class="ts">00:35</span></p>
+<figure class="shot"><img src="img/P049/kf008.jpg" alt="画面 00:37" loading="lazy"><figcaption>画面 00:37</figcaption></figure>
+<p><span class="tx">抛完这些硬币。</span><span class="ts">00:38</span></p>
+<p><span class="tx">我们会决定消除哪些节点。</span><span class="ts">00:40</span></p>
+<p><span class="tx">然后清除那些节点上所有正在进行的运算。</span><span class="ts">00:43</span></p>
+<figure class="shot"><img src="img/P049/kf009.jpg" alt="画面 00:45" loading="lazy"><figcaption>画面 00:45</figcaption></figure>
+<p><span class="tx">所以你最后得到的是一个小得多的。</span><span class="ts">00:50</span></p>
+<p><span class="tx">被简化了很多的网络。</span><span class="ts">00:52</span></p>
+<figure class="shot"><img src="img/P049/kf010.jpg" alt="画面 00:52" loading="lazy"><figcaption>画面 00:52</figcaption></figure>
+<p><span class="tx">然后再做反向传播训练。</span><span class="ts">00:54</span></p>
+<p><span class="tx">这是一个被简化的神经网络的例子。</span><span class="ts">00:57</span></p>
+<p><span class="tx">对于不同的训练样例。</span><span class="ts">01:00</span></p>
+<p><span class="tx">你可以为所有的节点重新进行若干轮投币。</span><span class="ts">01:02</span></p>
+<p><span class="tx">保留和消除不同的节点。</span><span class="ts">01:04</span></p>
+<figure class="shot"><img src="img/P049/kf011.jpg" alt="画面 01:06" loading="lazy"><figcaption>画面 01:06</figcaption></figure>
+<p><span class="tx">对每一个训练样例。</span><span class="ts">01:08</span></p>
+<p><span class="tx">你可以选择其中任意一个网络进行训练。</span><span class="ts">01:10</span></p>
+<figure class="shot"><img src="img/P049/kf012.jpg" alt="画面 01:12" loading="lazy"><figcaption>画面 01:12</figcaption></figure>
+<p><span class="tx">也许这个技术看起来有点疯狂。</span><span class="ts">01:15</span></p>
+<p><span class="tx">他们只是按照随机的编码决定这些节点的去留。</span><span class="ts">01:17</span></p>
+<figure class="shot"><img src="img/P049/kf013.jpg" alt="画面 01:19" loading="lazy"><figcaption>画面 01:19</figcaption></figure>
+<p><span class="tx">但是这个技术确实是有效的。</span><span class="ts">01:21</span></p>
+<p><span class="tx">因为对于每一个训练样例你都在训练一个小得多的网络。</span><span class="ts">01:23</span></p>
+<figure class="shot"><img src="img/P049/kf014.jpg" alt="画面 01:25" loading="lazy"><figcaption>画面 01:25</figcaption></figure>
+<p><span class="tx">这样或许能让你理解为什么你能正则化整个网络。</span><span class="ts">01:29</span></p>
+<figure class="shot"><img src="img/P049/kf015.jpg" alt="画面 01:31" loading="lazy"><figcaption>画面 01:31</figcaption></figure>
+<p><span class="tx">因为被训练的是一些小得多的网络。</span><span class="ts">01:35</span></p>
+<figure class="shot"><img src="img/P049/kf016.jpg" alt="画面 01:37" loading="lazy"><figcaption>画面 01:37</figcaption></figure>
+<p><span class="tx">让我们看看如何实现随机失活算法。</span><span class="ts">01:39</span></p>
+<figure class="shot"><img src="img/P049/kf017.jpg" alt="画面 01:41" loading="lazy"><figcaption>画面 01:41</figcaption></figure>
+<p><span class="tx">有几种方法可以实现随机失活算法。</span><span class="ts">01:42</span></p>
+<p><span class="tx">我将展示最常用的一种。</span><span class="ts">01:44</span></p>
+<figure class="shot"><img src="img/P049/kf018.jpg" alt="画面 01:44" loading="lazy"><figcaption>画面 01:44</figcaption></figure>
+<p><span class="tx">完整起见。</span><span class="ts">01:48</span></p>
+<p><span class="tx">我们在 l=3的层上演示这个技术。</span><span class="ts">01:50</span></p>
+<p><span class="tx">在我准备写的代码中这里有一堆的3。</span><span class="ts">01:59</span></p>
+<figure class="shot"><img src="img/P049/kf019.jpg" alt="画面 02:01" loading="lazy"><figcaption>画面 02:01</figcaption></figure>
+<p><span class="tx">我将演示如何实现单层的随机失活技术。</span><span class="ts">02:03</span></p>
+<figure class="shot"><img src="img/P049/kf020.jpg" alt="画面 02:05" loading="lazy"><figcaption>画面 02:05</figcaption></figure>
+<p><span class="tx">设置一个矢量 d。</span><span class="ts">02:09</span></p>
+<figure class="shot"><img src="img/P049/kf021.jpg" alt="画面 02:11" loading="lazy"><figcaption>画面 02:11</figcaption></figure>
+<p><span class="tx">d3表示层3的失活向量。</span><span class="ts">02:13</span></p>
+<figure class="shot"><img src="img/P049/kf022.jpg" alt="画面 02:19" loading="lazy"><figcaption>画面 02:19</figcaption></figure>
+<p><span class="tx">d3将获得和 a3一样的形状。</span><span class="ts">02:22</span></p>
+<figure class="shot"><img src="img/P049/kf023.jpg" alt="画面 02:24" loading="lazy"><figcaption>画面 02:24</figcaption></figure>
+<p><span class="tx">当 d3中的某个元素小于某个值。</span><span class="ts">02:28</span></p>
+<p><span class="tx">这个值命名为 keep.prob。</span><span class="ts">02:32</span></p>
+<p><span class="tx">即 keep.prob 是一个数值。</span><span class="ts">02:35</span></p>
+<p><span class="tx">之前我将它赋值为0.5。</span><span class="ts">02:38</span></p>
+<p><span class="tx">在这个样例中它赋值为0.8。</span><span class="ts">02:40</span></p>
+<p><span class="tx">这是给定隐藏单元将被保留的概率值。</span><span class="ts">02:43</span></p>
+<figure class="shot"><img src="img/P049/kf024.jpg" alt="画面 02:45" loading="lazy"><figcaption>画面 02:45</figcaption></figure>
+<p><span class="tx">意味着这个隐藏单元有0.2的几率被丢弃。</span><span class="ts">02:50</span></p>
+<figure class="shot"><img src="img/P049/kf025.jpg" alt="画面 02:52" loading="lazy"><figcaption>画面 02:52</figcaption></figure>
+<p><span class="tx">因此它将生成一个随机矩阵。</span><span class="ts">02:55</span></p>
+<figure class="shot"><img src="img/P049/kf026.jpg" alt="画面 02:57" loading="lazy"><figcaption>画面 02:57</figcaption></figure>
+<p><span class="tx">这个方法也适用与矢量化运算。</span><span class="ts">02:59</span></p>
+<p><span class="tx">这种情况下 d3将是一个矩阵。</span><span class="ts">03:01</span></p>
+<p><span class="tx">因此任意一个训练样例及隐藏单元的组合。</span><span class="ts">03:04</span></p>
+<figure class="shot"><img src="img/P049/kf027.jpg" alt="画面 03:06" loading="lazy"><figcaption>画面 03:06</figcaption></figure>
+<p><span class="tx">其对应的 d3中的元素都有0.8的几率取值为1。</span><span class="ts">03:07</span></p>
+<figure class="shot"><img src="img/P049/kf028.jpg" alt="画面 03:09" loading="lazy"><figcaption>画面 03:09</figcaption></figure>
+<p><span class="tx">0.2的几率取值为0。</span><span class="ts">03:11</span></p>
+<p><span class="tx">这个表达式表示这个随机数有0.8的几率取值为1或为真（True。</span><span class="ts">03:13</span></p>
+<figure class="shot"><img src="img/P049/kf029.jpg" alt="画面 03:15" loading="lazy"><figcaption>画面 03:15</figcaption></figure>
+<figure class="shot"><img src="img/P049/kf030.jpg" alt="画面 03:23" loading="lazy"><figcaption>画面 03:23</figcaption></figure>
+<p><span class="tx">然后取层3的激活矩阵。</span><span class="ts">03:25</span></p>
+<figure class="shot"><img src="img/P049/kf031.jpg" alt="画面 03:27" loading="lazy"><figcaption>画面 03:27</figcaption></figure>
+<p><span class="tx">用 a3来表示。</span><span class="ts">03:28</span></p>
+<p><span class="tx">a3为刚才计算的激活矩阵。</span><span class="ts">03:31</span></p>
+<p><span class="tx">它是用原来的 a3与 d3相乘得到的矩阵。</span><span class="ts">03:34</span></p>
+<figure class="shot"><img src="img/P049/kf032.jpg" alt="画面 03:36" loading="lazy"><figcaption>画面 03:36</figcaption></figure>
+<p><span class="tx">这里的相乘是逐元素相乘。</span><span class="ts">03:38</span></p>
+<p><span class="tx">也可以写成 a3*=d3。</span><span class="ts">03:42</span></p>
+<p><span class="tx">这样做的作用是对于 d3中值为0的元素。</span><span class="ts">03:45</span></p>
+<figure class="shot"><img src="img/P049/kf033.jpg" alt="画面 03:47" loading="lazy"><figcaption>画面 03:47</figcaption></figure>
+<p><span class="tx">每个元素有20%的几率取值为0。</span><span class="ts">03:51</span></p>
+<figure class="shot"><img src="img/P049/kf034.jpg" alt="画面 03:53" loading="lazy"><figcaption>画面 03:53</figcaption></figure>
+<p><span class="tx">通过点乘将 a3中0值对应位置的元素。</span><span class="ts">03:54</span></p>
+<figure class="shot"><img src="img/P049/kf035.jpg" alt="画面 03:56" loading="lazy"><figcaption>画面 03:56</figcaption></figure>
+<p><span class="tx">一一清零。</span><span class="ts">03:58</span></p>
+<p><span class="tx">技术上来说 d3是一个值为真（True）或（False）的布尔值数组。</span><span class="ts">04:03</span></p>
+<figure class="shot"><img src="img/P049/kf036.jpg" alt="画面 04:05" loading="lazy"><figcaption>画面 04:05</figcaption></figure>
+<p><span class="tx">而不是1或0。</span><span class="ts">04:06</span></p>
+<figure class="shot"><img src="img/P049/kf037.jpg" alt="画面 04:08" loading="lazy"><figcaption>画面 04:08</figcaption></figure>
+<p><span class="tx">做点乘运算确实能达到效果。</span><span class="ts">04:11</span></p>
+<p><span class="tx">你可以自己用 python 验证一下。</span><span class="ts">04:14</span></p>
+<p><span class="tx">最后我们要放大 a3。</span><span class="ts">04:17</span></p>
+<p><span class="tx">将 a3除以0.8实际上是除以 keep.prob 参数。</span><span class="ts">04:23</span></p>
+<figure class="shot"><img src="img/P049/kf038.jpg" alt="画面 04:25" loading="lazy"><figcaption>画面 04:25</figcaption></figure>
+<p><span class="tx">我来解释以下最后一步。</span><span class="ts">04:30</span></p>
+<figure class="shot"><img src="img/P049/kf039.jpg" alt="画面 04:32" loading="lazy"><figcaption>画面 04:32</figcaption></figure>
+<p><span class="tx">方便起见假设层3有50个单元。</span><span class="ts">04:33</span></p>
+<p><span class="tx">或者说50个神经元。</span><span class="ts">04:37</span></p>
+<p><span class="tx">所以 a3的维数是50x1。</span><span class="ts">04:40</span></p>
+<p><span class="tx">如果你做矢量化的运算它的维数是50xm。</span><span class="ts">04:44</span></p>
+<figure class="shot"><img src="img/P049/kf040.jpg" alt="画面 04:46" loading="lazy"><figcaption>画面 04:46</figcaption></figure>
+<p><span class="tx">所以每个神经元有80%的几率被20%的几率被丢弃。</span><span class="ts">04:47</span></p>
+<figure class="shot"><img src="img/P049/kf041.jpg" alt="画面 04:49" loading="lazy"><figcaption>画面 04:49</figcaption></figure>
+<p><span class="tx">这意味着平均起来。</span><span class="ts">04:52</span></p>
+<p><span class="tx">将有10个单元失活或者被清零。</span><span class="ts">04:54</span></p>
+<figure class="shot"><img src="img/P049/kf042.jpg" alt="画面 04:54" loading="lazy"><figcaption>画面 04:54</figcaption></figure>
+<p><span class="tx">现在再看看 z4的值。</span><span class="ts">04:59</span></p>
+<p><span class="tx">它的期望值。</span><span class="ts">05:09</span></p>
+<p><span class="tx">也就是说 a3中20%的元素都被清零了。</span><span class="ts">05:15</span></p>
+<figure class="shot"><img src="img/P049/kf043.jpg" alt="画面 05:17" loading="lazy"><figcaption>画面 05:17</figcaption></figure>
+<p><span class="tx">为了不减少 z4的期望值。</span><span class="ts">05:19</span></p>
+<figure class="shot"><img src="img/P049/kf044.jpg" alt="画面 05:21" loading="lazy"><figcaption>画面 05:21</figcaption></figure>
+<p><span class="tx">我们需要除以0.8。</span><span class="ts">05:23</span></p>
+<p><span class="tx">因为。</span><span class="ts">05:25</span></p>
+<p><span class="tx">它能提供你所需要的大约20%的校正值。</span><span class="ts">05:29</span></p>
+<figure class="shot"><img src="img/P049/kf045.jpg" alt="画面 05:31" loading="lazy"><figcaption>画面 05:31</figcaption></figure>
+<p><span class="tx">这样 a3的期望值就不会被改变。</span><span class="ts">05:34</span></p>
+<figure class="shot"><img src="img/P049/kf046.jpg" alt="画面 05:36" loading="lazy"><figcaption>画面 05:36</figcaption></figure>
+<p><span class="tx">这就是所谓的反向随机失活技术。</span><span class="ts">05:38</span></p>
+<figure class="shot"><img src="img/P049/kf047.jpg" alt="画面 05:40" loading="lazy"><figcaption>画面 05:40</figcaption></figure>
+<p><span class="tx">它的作用在于。</span><span class="ts">05:44</span></p>
+<p><span class="tx">你可以将 keep.prob 设为任意值。</span><span class="ts">05:45</span></p>
+<figure class="shot"><img src="img/P049/kf048.jpg" alt="画面 05:47" loading="lazy"><figcaption>画面 05:47</figcaption></figure>
+<p><span class="tx">如果值为1那就没有丢弃因为它保留了所有神经元。</span><span class="ts">05:51</span></p>
+<p><span class="tx">这个值也可以是0.5或随便什么。</span><span class="ts">05:53</span></p>
+<p><span class="tx">反向随机失活技术通过除以 keep.prob。</span><span class="ts">05:55</span></p>
+<figure class="shot"><img src="img/P049/kf049.jpg" alt="画面 05:57" loading="lazy"><figcaption>画面 05:57</figcaption></figure>
+<p><span class="tx">确保 a3的期望值不变。</span><span class="ts">05:58</span></p>
+<figure class="shot"><img src="img/P049/kf050.jpg" alt="画面 06:00" loading="lazy"><figcaption>画面 06:00</figcaption></figure>
+<p><span class="tx">而且你会发现在测试阶段。</span><span class="ts">06:03</span></p>
+<p><span class="tx">也就是你要评估一个神经网络时。</span><span class="ts">06:05</span></p>
+<p><span class="tx">--这个我们将在下一页幻灯片讨论。</span><span class="ts">06:07</span></p>
+<figure class="shot"><img src="img/P049/kf051.jpg" alt="画面 06:07" loading="lazy"><figcaption>画面 06:07</figcaption></figure>
+<p><span class="tx">反向随机失活技术。</span><span class="ts">06:09</span></p>
+<p><span class="tx">就是这条线指向的随机失活正则化过程中这个绿色的框表示的部分。</span><span class="ts">06:11</span></p>
+<figure class="shot"><img src="img/P049/kf052.jpg" alt="画面 06:13" loading="lazy"><figcaption>画面 06:13</figcaption></figure>
+<p><span class="tx">它简化了神经网络的测试部分因为它减少了可能引入的缩放问题。</span><span class="ts">06:14</span></p>
+<figure class="shot"><img src="img/P049/kf053.jpg" alt="画面 06:16" loading="lazy"><figcaption>画面 06:16</figcaption></figure>
+<p><span class="tx">到目前为止随机失活正则化最普遍的实现。</span><span class="ts">06:18</span></p>
+<figure class="shot"><img src="img/P049/kf054.jpg" alt="画面 06:20" loading="lazy"><figcaption>画面 06:20</figcaption></figure>
+<p><span class="tx">据我所知就是反向随机失活。</span><span class="ts">06:21</span></p>
+<p><span class="tx">我建议你自己操作一下。</span><span class="ts">06:23</span></p>
+<figure class="shot"><img src="img/P049/kf055.jpg" alt="画面 06:23" loading="lazy"><figcaption>画面 06:23</figcaption></figure>
+<p><span class="tx">但是在一些早期的随机失活法的版本中。</span><span class="ts">06:25</span></p>
+<figure class="shot"><img src="img/P049/kf056.jpg" alt="画面 06:27" loading="lazy"><figcaption>画面 06:27</figcaption></figure>
+<p><span class="tx">并没有除以 keep.prob 这个操作。</span><span class="ts">06:28</span></p>
+<figure class="shot"><img src="img/P049/kf057.jpg" alt="画面 06:30" loading="lazy"><figcaption>画面 06:30</figcaption></figure>
+<p><span class="tx">所以在测试过程中求平均值变得越来越复杂。</span><span class="ts">06:31</span></p>
+<figure class="shot"><img src="img/P049/kf058.jpg" alt="画面 06:33" loading="lazy"><figcaption>画面 06:33</figcaption></figure>
+<p><span class="tx">但是人们已经不再使用那些版本了。</span><span class="ts">06:34</span></p>
+<figure class="shot"><img src="img/P049/kf059.jpg" alt="画面 06:36" loading="lazy"><figcaption>画面 06:36</figcaption></figure>
+<p><span class="tx">我们使用矢量 d。</span><span class="ts">06:38</span></p>
+<p><span class="tx">而且你会注意到不同的训练样例的训练。</span><span class="ts">06:41</span></p>
+<p><span class="tx">实际上对不同的隐藏单元实施了清零。</span><span class="ts">06:44</span></p>
+<figure class="shot"><img src="img/P049/kf060.jpg" alt="画面 06:46" loading="lazy"><figcaption>画面 06:46</figcaption></figure>
+<p><span class="tx">实际上如果用同一个训练集进行送代。</span><span class="ts">06:47</span></p>
+<figure class="shot"><img src="img/P049/kf061.jpg" alt="画面 06:49" loading="lazy"><figcaption>画面 06:49</figcaption></figure>
+<p><span class="tx">在不同的训练轮次中。</span><span class="ts">06:50</span></p>
+<figure class="shot"><img src="img/P049/kf062.jpg" alt="画面 06:52" loading="lazy"><figcaption>画面 06:52</figcaption></figure>
+<p><span class="tx">你应该随机地将不同的隐藏单元清零。</span><span class="ts">06:53</span></p>
+<figure class="shot"><img src="img/P049/kf063.jpg" alt="画面 06:55" loading="lazy"><figcaption>画面 06:55</figcaption></figure>
+<p><span class="tx">因此这并不意味着同一个训练样例的训练。</span><span class="ts">06:56</span></p>
+<p><span class="tx">应该保证一直丢弃相同的隐藏单元。</span><span class="ts">06:58</span></p>
+<figure class="shot"><img src="img/P049/kf064.jpg" alt="画面 07:00" loading="lazy"><figcaption>画面 07:00</figcaption></figure>
+<p><span class="tx">--在梯度下降法的一次迭代中。</span><span class="ts">07:02</span></p>
+<p><span class="tx">你把一些隐藏单元清零了。</span><span class="ts">07:04</span></p>
+<p><span class="tx">在第二次送代时。</span><span class="ts">07:06</span></p>
+<p><span class="tx">也就是第二次遍历测试集的时候。</span><span class="ts">07:08</span></p>
+<p><span class="tx">你可以用不同的模式给隐藏单元清零。</span><span class="ts">07:10</span></p>
+<figure class="shot"><img src="img/P049/kf065.jpg" alt="画面 07:12" loading="lazy"><figcaption>画面 07:12</figcaption></figure>
+<p><span class="tx">矢量 d 或者说层3对应的 d3。</span><span class="ts">07:13</span></p>
+<figure class="shot"><img src="img/P049/kf066.jpg" alt="画面 07:15" loading="lazy"><figcaption>画面 07:15</figcaption></figure>
+<p><span class="tx">将决定哪些被清零。</span><span class="ts">07:16</span></p>
+<p><span class="tx">--无论是在正向传播还是反向传播过程中。</span><span class="ts">07:19</span></p>
+<p><span class="tx">我们在这里只展示了正向传播。</span><span class="ts">07:22</span></p>
+<p><span class="tx">用这个算法完成训练后我们来看看测试阶段的算法。</span><span class="ts">07:23</span></p>
+<p><span class="tx">在测试阶段你想对一些×做预测。</span><span class="ts">07:27</span></p>
+<figure class="shot"><img src="img/P049/kf067.jpg" alt="画面 07:29" loading="lazy"><figcaption>画面 07:29</figcaption></figure>
+<p><span class="tx">使用我们的标准表示法。</span><span class="ts">07:31</span></p>
+<p><span class="tx">我用 a0。</span><span class="ts">07:33</span></p>
+<p><span class="tx">即层0的激活函数输出代表测试样例 X。</span><span class="ts">07:34</span></p>
+<figure class="shot"><img src="img/P049/kf068.jpg" alt="画面 07:36" loading="lazy"><figcaption>画面 07:36</figcaption></figure>
+<p><span class="tx">我们要做的是不在测试阶段使用随机失活算法。</span><span class="ts">07:39</span></p>
+<p><span class="tx">具体来说。</span><span class="ts">07:41</span></p>
+<figure class="shot"><img src="img/P049/kf069.jpg" alt="画面 07:43" loading="lazy"><figcaption>画面 07:43</figcaption></figure>
+<p><span class="tx">直到到达了最后一层并得到一个预测 y 人。</span><span class="ts">08:05</span></p>
+<figure class="shot"><img src="img/P049/kf070.jpg" alt="画面 08:07" loading="lazy"><figcaption>画面 08:07</figcaption></figure>
+<p><span class="tx">但请注意在测试阶段你并没有。</span><span class="ts">08:11</span></p>
+<p><span class="tx">在哪里使用随机失活算法没有抛硬币。</span><span class="ts">08:13</span></p>
+<figure class="shot"><img src="img/P049/kf071.jpg" alt="画面 08:15" loading="lazy"><figcaption>画面 08:15</figcaption></figure>
+<p><span class="tx">你不用抛硬币来决定哪些隐藏单元要被消除。</span><span class="ts">08:16</span></p>
+<figure class="shot"><img src="img/P049/kf072.jpg" alt="画面 08:18" loading="lazy"><figcaption>画面 08:18</figcaption></figure>
+<p><span class="tx">这是因为在测试阶段做预测的时候。</span><span class="ts">08:21</span></p>
+<p><span class="tx">你并不想让你的输出也是随机的。</span><span class="ts">08:23</span></p>
+<figure class="shot"><img src="img/P049/kf073.jpg" alt="画面 08:25" loading="lazy"><figcaption>画面 08:25</figcaption></figure>
+<p><span class="tx">在测试阶段也使用随机失活算法。</span><span class="ts">08:26</span></p>
+<p><span class="tx">只会为预测增加噪声。</span><span class="ts">08:28</span></p>
+<p><span class="tx">理论上来说可以做的一件事是。</span><span class="ts">08:30</span></p>
+<figure class="shot"><img src="img/P049/kf074.jpg" alt="画面 08:32" loading="lazy"><figcaption>画面 08:32</figcaption></figure>
+<p><span class="tx">用不同的随机失活的神经网络进行多次预测取并平均值。</span><span class="ts">08:35</span></p>
+<figure class="shot"><img src="img/P049/kf075.jpg" alt="画面 08:37" loading="lazy"><figcaption>画面 08:37</figcaption></figure>
+<p><span class="tx">但是这个方法运算效率不高而且会得到几乎相同的预测结果。</span><span class="ts">08:39</span></p>
+<figure class="shot"><img src="img/P049/kf076.jpg" alt="画面 08:41" loading="lazy"><figcaption>画面 08:41</figcaption></figure>
+<p><span class="tx">每次不同的预测过程将给出非常非常相似的结果。</span><span class="ts">08:44</span></p>
+<figure class="shot"><img src="img/P049/kf077.jpg" alt="画面 08:46" loading="lazy"><figcaption>画面 08:46</figcaption></figure>
+<p><span class="tx">刚才提到过的。</span><span class="ts">08:47</span></p>
+<figure class="shot"><img src="img/P049/kf078.jpg" alt="画面 08:49" loading="lazy"><figcaption>画面 08:49</figcaption></figure>
+<p><span class="tx">记得上一页我们有做除以 keep.prob 的运算。</span><span class="ts">08:50</span></p>
+<figure class="shot"><img src="img/P049/kf079.jpg" alt="画面 08:52" loading="lazy"><figcaption>画面 08:52</figcaption></figure>
+<p><span class="tx">它的作用是保证如果测试过程。</span><span class="ts">08:54</span></p>
+<figure class="shot"><img src="img/P049/kf080.jpg" alt="画面 08:56" loading="lazy"><figcaption>画面 08:56</figcaption></figure>
+<p><span class="tx">没有针对随机失活算法进行缩放。</span><span class="ts">08:57</span></p>
+<p><span class="tx">那么激活函数的期望输出也不会改变。</span><span class="ts">09:00</span></p>
+<figure class="shot"><img src="img/P049/kf081.jpg" alt="画面 09:02" loading="lazy"><figcaption>画面 09:02</figcaption></figure>
+<p><span class="tx">所以不用在测试过程中加入额外的缩放参数。</span><span class="ts">09:03</span></p>
+<figure class="shot"><img src="img/P049/kf082.jpg" alt="画面 09:05" loading="lazy"><figcaption>画面 09:05</figcaption></figure>
+<p><span class="tx">这与训练过程不同。</span><span class="ts">09:07</span></p>
+<p><span class="tx">这就是随机失活正则化算法。</span><span class="ts">09:09</span></p>
+<p><span class="tx">你会在这周的编程作业中练习它的操作。</span><span class="ts">09:11</span></p>
+<p><span class="tx">并获得更多的一手体验。</span><span class="ts">09:13</span></p>
+<p><span class="tx">但是为什么它真的有效呢？</span><span class="ts">09:17</span></p>
+<p><span class="tx">下一个视频中我将更直接地解释。</span><span class="ts">09:19</span></p>
+<p><span class="tx">随机失活的原理。</span><span class="ts">09:21</span></p>
+<p><span class="tx">我们下一节再见。</span><span class="ts">09:24</span></p>
+</main>
+<nav class="pager"><a href="P048.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P050.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 156 个带时间戳的段落、82 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P048.html" title="上一讲">↑</a><a href="P050.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

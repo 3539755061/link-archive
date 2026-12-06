@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 111 讲 2.1 为什么要进行案例研究？ · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程四 卷积神经网络</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 111 讲 2.1 为什么要进行案例研究？</h1>
+<p class="lead"><span>课程四 卷积神经网络</span><span>第二周</span><span>3:08</span><span>分 P 111</span><span>53 段</span><span>14 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P110.html">← 上一讲</a><span class="mid">第 111 / 184 讲</span><a class="next" href="P112.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">大家好欢迎回来。</span><span class="ts">00:01</span></p>
+<p><span class="tx">这周我们的第一件事是向你们展示一些。</span><span class="ts">00:02</span></p>
+<figure class="shot"><img src="img/P111/kf001.jpg" alt="画面 00:04" loading="lazy"><figcaption>画面 00:04</figcaption></figure>
+<p><span class="tx">关于卷积神经网络的实例。</span><span class="ts">00:07</span></p>
+<p><span class="tx">那为什么要看实例呢？</span><span class="ts">00:09</span></p>
+<p><span class="tx">上周我们学习了一些基本结构模块，例如卷积层。</span><span class="ts">00:11</span></p>
+<p><span class="tx">证明层和卷积网的全连接层。</span><span class="ts">00:14</span></p>
+<p><span class="tx">事实证明，过去几年的计算机视觉研究已经着手于。</span><span class="ts">00:18</span></p>
+<p><span class="tx">如何将这些基础结构模块组合起来。</span><span class="ts">00:22</span></p>
+<p><span class="tx">以形成高效的神经网络。</span><span class="ts">00:24</span></p>
+<p><span class="tx">对你来说，让你自己受到启发的。</span><span class="ts">00:27</span></p>
+<p><span class="tx">最好的方法之一，就是去看一些实例。</span><span class="ts">00:28</span></p>
+<p><span class="tx">我认为，正如你们中很多人可能通过看别人写代码而学会了写代码。</span><span class="ts">00:33</span></p>
+<p><span class="tx">我认为，一个很好的方法去了解关于如何构建。</span><span class="ts">00:37</span></p>
+<p><span class="tx">卷积网的机制就是去看别人的高效卷积网的例子。</span><span class="ts">00:42</span></p>
+<p><span class="tx">事实证明，一个神经网络结构如果在一个计算机视觉问题中表现很好。</span><span class="ts">00:47</span></p>
+<p><span class="tx">通常也会在别的问题中表现很好，例如。</span><span class="ts">00:51</span></p>
+<p><span class="tx">你的任务。</span><span class="ts">00:55</span></p>
+<p><span class="tx">所以如果有别人正在训练神经网络，并且这个神经网络模型。</span><span class="ts">00:56</span></p>
+<p><span class="tx">在识别猫、狗和人方面表现得很好。</span><span class="ts">01:00</span></p>
+<p><span class="tx">但你有一个不同的计算机视觉问题，比如也许你正在卖。</span><span class="ts">01:03</span></p>
+<p><span class="tx">自动驾驶汽车。</span><span class="ts">01:07</span></p>
+<p><span class="tx">你也许可以使用别人的神经网络模型。</span><span class="ts">01:08</span></p>
+<p><span class="tx">应用到你的问题上。</span><span class="ts">01:12</span></p>
+<p><span class="tx">最后，在接下来的几个视频之后，你将会可以读到。</span><span class="ts">01:15</span></p>
+<p><span class="tx">一些计算机视觉领域的研究论文。</span><span class="ts">01:19</span></p>
+<p><span class="tx">我希望你也会觉得他们有用。</span><span class="ts">01:22</span></p>
+<p><span class="tx">你不需要当作课程来做，但我希望这对你有用。</span><span class="ts">01:25</span></p>
+<p><span class="tx">能够读到这些计算机视觉研究的期刊论文。</span><span class="ts">01:29</span></p>
+<p><span class="tx">并且发现你可以读懂。</span><span class="ts">01:33</span></p>
+<p><span class="tx">所以让我们开始吧。</span><span class="ts">01:35</span></p>
+<p><span class="tx">作为一个接下来几个视频的总览。</span><span class="ts">01:37</span></p>
+<figure class="shot"><img src="img/P111/kf002.jpg" alt="画面 01:39" loading="lazy"><figcaption>画面 01:39</figcaption></figure>
+<p><span class="tx">我们将首先向你展示几个经典的网络模型。</span><span class="ts">01:41</span></p>
+<figure class="shot"><img src="img/P111/kf003.jpg" alt="画面 01:43" loading="lazy"><figcaption>画面 01:43</figcaption></figure>
+<p><span class="tx">这个 LeNet-5网络产生于，我猜，在1980年代。</span><span class="ts">01:45</span></p>
+<figure class="shot"><img src="img/P111/kf004.jpg" alt="画面 01:47" loading="lazy"><figcaption>画面 01:47</figcaption></figure>
+<p><span class="tx">经常被提到的 AlexNet，还有 VGG 网络。</span><span class="ts">01:49</span></p>
+<figure class="shot"><img src="img/P111/kf005.jpg" alt="画面 01:51" loading="lazy"><figcaption>画面 01:51</figcaption></figure>
+<p><span class="tx">这些都是很高效的神经网络的例子。</span><span class="ts">01:53</span></p>
+<figure class="shot"><img src="img/P111/kf006.jpg" alt="画面 01:55" loading="lazy"><figcaption>画面 01:55</figcaption></figure>
+<p><span class="tx">并且有些观点成为了现代计算机视觉的基石。</span><span class="ts">01:57</span></p>
+<figure class="shot"><img src="img/P111/kf007.jpg" alt="画面 01:59" loading="lazy"><figcaption>画面 01:59</figcaption></figure>
+<p><span class="tx">阅读这些论文中的观点可能会对自己很有帮助。</span><span class="ts">02:01</span></p>
+<figure class="shot"><img src="img/P111/kf008.jpg" alt="画面 02:03" loading="lazy"><figcaption>画面 02:03</figcaption></figure>
+<p><span class="tx">并且这些论文中的观点可能会对你的。</span><span class="ts">02:07</span></p>
+<figure class="shot"><img src="img/P111/kf009.jpg" alt="画面 02:09" loading="lazy"><figcaption>画面 02:09</figcaption></figure>
+<p><span class="tx">工作也很有帮助。</span><span class="ts">02:11</span></p>
+<p><span class="tx">接下来，我想向你展示 ResNet，或被称为卷积残差网络。</span><span class="ts">02:13</span></p>
+<figure class="shot"><img src="img/P111/kf010.jpg" alt="画面 02:15" loading="lazy"><figcaption>画面 02:15</figcaption></figure>
+<p><span class="tx">你可能听说过神经网络在变得越来越深层。</span><span class="ts">02:18</span></p>
+<figure class="shot"><img src="img/P111/kf011.jpg" alt="画面 02:20" loading="lazy"><figcaption>画面 02:20</figcaption></figure>
+<p><span class="tx">这个 ResNet 神经网络训练了一个非常非常深。</span><span class="ts">02:22</span></p>
+<p><span class="tx">深达152层的神经网络，它有一些很有趣的技巧。</span><span class="ts">02:24</span></p>
+<figure class="shot"><img src="img/P111/kf012.jpg" alt="画面 02:26" loading="lazy"><figcaption>画面 02:26</figcaption></figure>
+<p><span class="tx">和想法来使它变得高效。</span><span class="ts">02:29</span></p>
+<figure class="shot"><img src="img/P111/kf013.jpg" alt="画面 02:31" loading="lazy"><figcaption>画面 02:31</figcaption></figure>
+<p><span class="tx">最后你也会看到一个初始神经网络的实例。</span><span class="ts">02:33</span></p>
+<figure class="shot"><img src="img/P111/kf014.jpg" alt="画面 02:35" loading="lazy"><figcaption>画面 02:35</figcaption></figure>
+<p><span class="tx">看到这些神经网络后，我认为你有更好的直觉。</span><span class="ts">02:39</span></p>
+<p><span class="tx">关于如何构建高效的卷积神经网络。</span><span class="ts">02:44</span></p>
+<p><span class="tx">即使你自己最终没有在计算机视觉领域工作。</span><span class="ts">02:47</span></p>
+<p><span class="tx">我想你也从这些例子中发现了很多想法。</span><span class="ts">02:50</span></p>
+<p><span class="tx">例如 ResNet 初始网络，许多这些想法都是。</span><span class="ts">02:54</span></p>
+<p><span class="tx">在其他领域的方向上互相影响的。</span><span class="ts">02:58</span></p>
+<p><span class="tx">所以即使你最终没有构建你自己的计算机视觉应用。</span><span class="ts">03:01</span></p>
+<p><span class="tx">我想你也会发现一些很有趣，并且对你工作有帮助的想法。</span><span class="ts">03:04</span></p>
+</main>
+<nav class="pager"><a href="P110.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P112.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 53 个带时间戳的段落、14 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P110.html" title="上一讲">↑</a><a href="P112.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

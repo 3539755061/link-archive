@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 120 讲 2.10 EfficientNet · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程四 卷积神经网络</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 120 讲 2.10 EfficientNet</h1>
+<p class="lead"><span>课程四 卷积神经网络</span><span>第二周</span><span>3:40</span><span>分 P 120</span><span>76 段</span><span>24 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P119.html">← 上一讲</a><span class="mid">第 120 / 184 讲</span><a class="next" href="P121.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">为我们提供了。</span><span class="ts">00:06</span></p>
+<p><span class="tx">种高效计算的神经网络。</span><span class="ts">00:09</span></p>
+<p><span class="tx">不过，是否有一种方法。</span><span class="ts">00:11</span></p>
+<p><span class="tx">对 MobileNets 架构或其他架构进行调整。</span><span class="ts">00:14</span></p>
+<p><span class="tx">使之能适用特定设备？</span><span class="ts">00:16</span></p>
+<p><span class="tx">或许，你正在使用。</span><span class="ts">00:18</span></p>
+<p><span class="tx">种计算机视觉算法。</span><span class="ts">00:22</span></p>
+<p><span class="tx">该算法。</span><span class="ts">00:24</span></p>
+<p><span class="tx">为具有不同计算资源的不同手机品牌或不同边缘装置所采用。</span><span class="ts">00:26</span></p>
+<p><span class="tx">倘若你的计算能力比较强。</span><span class="ts">00:28</span></p>
+<p><span class="tx">你或许希望拥有一个稍微大点的神经网络。</span><span class="ts">00:30</span></p>
+<p><span class="tx">更为理想的是。</span><span class="ts">00:32</span></p>
+<p><span class="tx">该网络的精确度也相当不错。</span><span class="ts">00:34</span></p>
+<p><span class="tx">或者，倘若你的计算能力有限。</span><span class="ts">00:37</span></p>
+<p><span class="tx">也许你希望有一个以牺牲一点儿精确度为代价。</span><span class="ts">00:40</span></p>
+<p><span class="tx">但运行速度较快的小型神经网络。</span><span class="ts">00:41</span></p>
+<p><span class="tx">那么。</span><span class="ts">00:43</span></p>
+<p><span class="tx">如何针对特定设备自动地放大或缩小神经网络呢？</span><span class="ts">00:46</span></p>
+<p><span class="tx">于是，EfficientNet 应运而生，为我们指明了研究方向。</span><span class="ts">00:49</span></p>
+<p><span class="tx">倘若你有。</span><span class="ts">00:52</span></p>
+<p><span class="tx">一个基线神经网络架构。</span><span class="ts">00:54</span></p>
+<figure class="shot"><img src="img/P120/kf001.jpg" alt="画面 00:54" loading="lazy"><figcaption>画面 00:54</figcaption></figure>
+<p><span class="tx">在该架构中，输入图像具有一定分辨率 r。</span><span class="ts">00:57</span></p>
+<figure class="shot"><img src="img/P120/kf002.jpg" alt="画面 00:59" loading="lazy"><figcaption>画面 00:59</figcaption></figure>
+<p><span class="tx">新网络有一定的深度。</span><span class="ts">01:00</span></p>
+<figure class="shot"><img src="img/P120/kf003.jpg" alt="画面 01:02" loading="lazy"><figcaption>画面 01:02</figcaption></figure>
+<p><span class="tx">各种计算层也有一定的宽度。</span><span class="ts">01:04</span></p>
+<figure class="shot"><img src="img/P120/kf004.jpg" alt="画面 01:06" loading="lazy"><figcaption>画面 01:06</figcaption></figure>
+<p><span class="tx">谭明星和我的前博士生 QuOCLe。</span><span class="ts">01:08</span></p>
+<figure class="shot"><img src="img/P120/kf005.jpg" alt="画面 01:10" loading="lazy"><figcaption>画面 01:10</figcaption></figure>
+<p><span class="tx">合著了这篇关于 EfficientNet 的论文。</span><span class="ts">01:11</span></p>
+<figure class="shot"><img src="img/P120/kf006.jpg" alt="画面 01:13" loading="lazy"><figcaption>画面 01:13</figcaption></figure>
+<p><span class="tx">他们认为。</span><span class="ts">01:14</span></p>
+<figure class="shot"><img src="img/P120/kf007.jpg" alt="画面 01:16" loading="lazy"><figcaption>画面 01:16</figcaption></figure>
+<p><span class="tx">需要做三件事情便可以实现放大或缩小的目的。</span><span class="ts">01:17</span></p>
+<p><span class="tx">首先，使用一张高分辨率图像。</span><span class="ts">01:19</span></p>
+<figure class="shot"><img src="img/P120/kf008.jpg" alt="画面 01:21" loading="lazy"><figcaption>画面 01:21</figcaption></figure>
+<p><span class="tx">于是，出现一张分辨率为 r 的新图像。</span><span class="ts">01:22</span></p>
+<p><span class="tx">我不知道。</span><span class="ts">01:25</span></p>
+<p><span class="tx">在本视频中如何标识像这样的一张高分辨率图像。</span><span class="ts">01:28</span></p>
+<figure class="shot"><img src="img/P120/kf009.jpg" alt="画面 01:30" loading="lazy"><figcaption>画面 01:30</figcaption></figure>
+<p><span class="tx">在这里我使用。</span><span class="ts">01:31</span></p>
+<figure class="shot"><img src="img/P120/kf010.jpg" alt="画面 01:33" loading="lazy"><figcaption>画面 01:33</figcaption></figure>
+<p><span class="tx">蓝色微光来标识高分辨图像。</span><span class="ts">01:34</span></p>
+<p><span class="tx">其次，你可以使这个网络变得更深。</span><span class="ts">01:36</span></p>
+<p><span class="tx">你可以改变这个神经网络的深度。</span><span class="ts">01:40</span></p>
+<figure class="shot"><img src="img/P120/kf011.jpg" alt="画面 01:42" loading="lazy"><figcaption>画面 01:42</figcaption></figure>
+<p><span class="tx">再者，你可以使这些计算层变得宽些。</span><span class="ts">01:46</span></p>
+<p><span class="tx">你还可以改变这些计算层的宽度。</span><span class="ts">01:49</span></p>
+<figure class="shot"><img src="img/P120/kf012.jpg" alt="画面 01:51" loading="lazy"><figcaption>画面 01:51</figcaption></figure>
+<p><span class="tx">考虑到特定的计算成本预算。</span><span class="ts">01:56</span></p>
+<figure class="shot"><img src="img/P120/kf013.jpg" alt="画面 01:58" loading="lazy"><figcaption>画面 01:58</figcaption></figure>
+<p><span class="tx">问题是如何选择 r，d，和 w 的数值来实现最佳效果？</span><span class="ts">02:01</span></p>
+<figure class="shot"><img src="img/P120/kf014.jpg" alt="画面 02:03" loading="lazy"><figcaption>画面 02:03</figcaption></figure>
+<p><span class="tx">或者，根据你拥有的计算资源。</span><span class="ts">02:05</span></p>
+<figure class="shot"><img src="img/P120/kf015.jpg" alt="画面 02:07" loading="lazy"><figcaption>画面 02:07</figcaption></figure>
+<p><span class="tx">你还可以使用复合缩放。</span><span class="ts">02:09</span></p>
+<p><span class="tx">在这种缩放中。</span><span class="ts">02:11</span></p>
+<figure class="shot"><img src="img/P120/kf016.jpg" alt="画面 02:11" loading="lazy"><figcaption>画面 02:11</figcaption></figure>
+<p><span class="tx">你可以同时放大或缩小图像的分辨率。</span><span class="ts">02:14</span></p>
+<figure class="shot"><img src="img/P120/kf017.jpg" alt="画面 02:16" loading="lazy"><figcaption>画面 02:16</figcaption></figure>
+<p><span class="tx">以及神经网络的深度和宽度。</span><span class="ts">02:18</span></p>
+<p><span class="tx">倘若你想放大 r，d，和 w 的数值。</span><span class="ts">02:20</span></p>
+<p><span class="tx">那么棘手的问题便是。</span><span class="ts">02:22</span></p>
+<figure class="shot"><img src="img/P120/kf018.jpg" alt="画面 02:22" loading="lazy"><figcaption>画面 02:22</figcaption></figure>
+<p><span class="tx">要按多少的比例。</span><span class="ts">02:25</span></p>
+<p><span class="tx">才能同时放大 r，d，和 w 的数值？</span><span class="ts">02:27</span></p>
+<figure class="shot"><img src="img/P120/kf019.jpg" alt="画面 02:27" loading="lazy"><figcaption>画面 02:27</figcaption></figure>
+<p><span class="tx">倘若你把分辨率放大一倍。</span><span class="ts">02:28</span></p>
+<p><span class="tx">深度保持不变。</span><span class="ts">02:30</span></p>
+<p><span class="tx">或者把深度放大一倍。</span><span class="ts">02:31</span></p>
+<figure class="shot"><img src="img/P120/kf020.jpg" alt="画面 02:32" loading="lazy"><figcaption>画面 02:32</figcaption></figure>
+<p><span class="tx">其他保持不变。</span><span class="ts">02:34</span></p>
+<p><span class="tx">或者把分辨率放大10%。</span><span class="ts">02:35</span></p>
+<p><span class="tx">深度放大50%，宽度放大20%。</span><span class="ts">02:37</span></p>
+<figure class="shot"><img src="img/P120/kf021.jpg" alt="画面 02:37" loading="lazy"><figcaption>画面 02:37</figcaption></figure>
+<p><span class="tx">那么结果又如何呢？</span><span class="ts">02:38</span></p>
+<p><span class="tx">如何在计算成本预算范围内。</span><span class="ts">02:40</span></p>
+<figure class="shot"><img src="img/P120/kf022.jpg" alt="画面 02:42" loading="lazy"><figcaption>画面 02:42</figcaption></figure>
+<p><span class="tx">权衡利弊。</span><span class="ts">02:44</span></p>
+<p><span class="tx">达成 r，d，和 w 之间的最佳数值组合。</span><span class="ts">02:47</span></p>
+<p><span class="tx">以实现尽可能高效地放大或缩小神经网络的目的？</span><span class="ts">02:49</span></p>
+<p><span class="tx">倘若你着眼于。</span><span class="ts">02:51</span></p>
+<figure class="shot"><img src="img/P120/kf023.jpg" alt="画面 02:51" loading="lazy"><figcaption>画面 02:51</figcaption></figure>
+<p><span class="tx">调整某个神经网络架构。</span><span class="ts">02:53</span></p>
+<p><span class="tx">使之适用于特定设备。</span><span class="ts">02:57</span></p>
+<p><span class="tx">它将帮助你。</span><span class="ts">03:00</span></p>
+<figure class="shot"><img src="img/P120/kf024.jpg" alt="画面 03:02" loading="lazy"><figcaption>画面 03:02</figcaption></figure>
+<p><span class="tx">获得 r，d，和 w 之间的最佳数值组合。</span><span class="ts">03:04</span></p>
+<p><span class="tx">你可以学习如何构建高效的计算层。</span><span class="ts">03:09</span></p>
+<p><span class="tx">还可以。</span><span class="ts">03:13</span></p>
+<p><span class="tx">在使用设备资源的基础上。</span><span class="ts">03:17</span></p>
+<p><span class="tx">开发出一种放大或缩小这些神经网络的途径。</span><span class="ts">03:19</span></p>
+<p><span class="tx">有了这些。</span><span class="ts">03:22</span></p>
+<p><span class="tx">我希望你们能够。</span><span class="ts">03:25</span></p>
+<p><span class="tx">掌握为移动设备、嵌入设备和其他计算内存有限的设备。</span><span class="ts">03:28</span></p>
+<p><span class="tx">构建神经网络。</span><span class="ts">03:31</span></p>
+<p><span class="tx">所必需的各种技能。</span><span class="ts">03:33</span></p>
+<p><span class="tx">我希望本视频。</span><span class="ts">03:35</span></p>
+<p><span class="tx">助力你们设计出许多行之有效的应用程序。</span><span class="ts">03:37</span></p>
+</main>
+<nav class="pager"><a href="P119.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P121.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 76 个带时间戳的段落、24 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P119.html" title="上一讲">↑</a><a href="P121.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

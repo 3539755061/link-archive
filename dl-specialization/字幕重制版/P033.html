@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 33 讲 3.10 （选修）反向传播的直觉 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程一 神经网络和深度学习</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 33 讲 3.10 （选修）反向传播的直觉</h1>
+<p class="lead"><span>课程一 神经网络和深度学习</span><span>第三周</span><span>15:48</span><span>分 P 33</span><span>206 段</span><span>94 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P032.html">← 上一讲</a><span class="mid">第 33 / 184 讲</span><a class="next" href="P034.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">上个视频中。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P033/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">你已经看过了反向传播的等式。</span><span class="ts">00:02</span></p>
+<p><span class="tx">在这个视频中我们会用计算图。</span><span class="ts">00:04</span></p>
+<p><span class="tx">来更直观地学习这些式子的推导过程。</span><span class="ts">00:07</span></p>
+<p><span class="tx">这个视频不是必须要看的。</span><span class="ts">00:09</span></p>
+<p><span class="tx">所以看或者不看这个视频都可以。</span><span class="ts">00:11</span></p>
+<p><span class="tx">不看这个视频你也应该可以完成所有任务。</span><span class="ts">00:13</span></p>
+<p><span class="tx">那么回忆一下我们讨论的逻辑回归。</span><span class="ts">00:17</span></p>
+<figure class="shot"><img src="img/P033/kf002.jpg" alt="画面 00:19" loading="lazy"><figcaption>画面 00:19</figcaption></figure>
+<p><span class="tx">我们首先从这个向前的步骤算出 z。</span><span class="ts">00:22</span></p>
+<figure class="shot"><img src="img/P033/kf003.jpg" alt="画面 00:24" loading="lazy"><figcaption>画面 00:24</figcaption></figure>
+<p><span class="tx">然后算出 a 还有损失函数之后我们要计算导数。</span><span class="ts">00:28</span></p>
+<figure class="shot"><img src="img/P033/kf004.jpg" alt="画面 00:30" loading="lazy"><figcaption>画面 00:30</figcaption></figure>
+<p><span class="tx">从这个反向的步骤中我们可以先算出 da。</span><span class="ts">00:33</span></p>
+<figure class="shot"><img src="img/P033/kf005.jpg" alt="画面 00:35" loading="lazy"><figcaption>画面 00:35</figcaption></figure>
+<p><span class="tx">然后去计算 dz 然后去计算 dw 和 db。</span><span class="ts">00:36</span></p>
+<figure class="shot"><img src="img/P033/kf006.jpg" alt="画面 00:38" loading="lazy"><figcaption>画面 00:38</figcaption></figure>
+<figure class="shot"><img src="img/P033/kf007.jpg" alt="画面 00:43" loading="lazy"><figcaption>画面 00:43</figcaption></figure>
+<figure class="shot"><img src="img/P033/kf008.jpg" alt="画面 00:51" loading="lazy"><figcaption>画面 00:51</figcaption></figure>
+<p><span class="tx">如果你熟悉。</span><span class="ts">00:57</span></p>
+<p><span class="tx">微积分并对 a 进行求导的话。</span><span class="ts">01:00</span></p>
+<p><span class="tx">你就会得到 da 的表达式。</span><span class="ts">01:02</span></p>
+<p><span class="tx">所以 da 就等于这个。</span><span class="ts">01:07</span></p>
+<p><span class="tx">如果你算出这个微积分的话就会知道这个是。</span><span class="ts">01:09</span></p>
+<p><span class="tx">这就是对这个进行求导的结果。</span><span class="ts">01:13</span></p>
+<figure class="shot"><img src="img/P033/kf009.jpg" alt="画面 01:13" loading="lazy"><figcaption>画面 01:13</figcaption></figure>
+<p><span class="tx">当你再反向推导一步去计算 dz 时。</span><span class="ts">01:19</span></p>
+<p><span class="tx">我们已经弄清楚了 dz 等于 a-y 我之前解释过了为什么。</span><span class="ts">01:21</span></p>
+<p><span class="tx">但是事实证明从微积分的链式求导法则来说 dz 等于。</span><span class="ts">01:23</span></p>
+<p><span class="tx">da 乘上 g（z)的导数。</span><span class="ts">01:25</span></p>
+<figure class="shot"><img src="img/P033/kf010.jpg" alt="画面 01:27" loading="lazy"><figcaption>画面 01:27</figcaption></figure>
+<p><span class="tx">也就是对于这个输出单元的逻辑回归的激活函数对吧？</span><span class="ts">01:30</span></p>
+<figure class="shot"><img src="img/P033/kf011.jpg" alt="画面 01:32" loading="lazy"><figcaption>画面 01:32</figcaption></figure>
+<p><span class="tx">所以记住这仍然是那个输入 x1×2x3。</span><span class="ts">01:33</span></p>
+<figure class="shot"><img src="img/P033/kf012.jpg" alt="画面 01:35" loading="lazy"><figcaption>画面 01:35</figcaption></figure>
+<p><span class="tx">然后通过一个 sigmoid 单元输出 a。</span><span class="ts">01:37</span></p>
+<figure class="shot"><img src="img/P033/kf013.jpg" alt="画面 01:39" loading="lazy"><figcaption>画面 01:39</figcaption></figure>
+<p><span class="tx">也就是 y-hat 的逻辑回归。</span><span class="ts">01:45</span></p>
+<p><span class="tx">这里激活函数是个 sigmoid 函数。</span><span class="ts">01:51</span></p>
+<p><span class="tx">对于那些熟悉微积分的链式求导法则的同学这个的原因是 a 等于 sigmoid（z。</span><span class="ts">01:56</span></p>
+<figure class="shot"><img src="img/P033/kf014.jpg" alt="画面 01:58" loading="lazy"><figcaption>画面 01:58</figcaption></figure>
+<figure class="shot"><img src="img/P033/kf015.jpg" alt="画面 02:02" loading="lazy"><figcaption>画面 02:02</figcaption></figure>
+<p><span class="tx">最终得到 a,。</span><span class="ts">02:04</span></p>
+<p><span class="tx">因此此处的激活函数是 sigmoid 函数。</span><span class="ts">02:08</span></p>
+<p><span class="tx">这就是我们所熟知的。</span><span class="ts">02:12</span></p>
+<figure class="shot"><img src="img/P033/kf016.jpg" alt="画面 02:14" loading="lazy"><figcaption>画面 02:14</figcaption></figure>
+<p><span class="tx">导数链规则。</span><span class="ts">02:15</span></p>
+<p><span class="tx">z 的 sigmoid 导数与部分。</span><span class="ts">02:21</span></p>
+<p><span class="tx">关于 z 的 L 等于。</span><span class="ts">02:25</span></p>
+<p><span class="tx">那么我们现在得到了 dz1最后。</span><span class="ts">02:30</span></p>
+<p><span class="tx">大 dz 但是由于 a 等于 z 的 igmoid 导数。</span><span class="ts">02:36</span></p>
+<p><span class="tx">大等于 d。</span><span class="ts">02:40</span></p>
+<p><span class="tx">这就是为什么在表达中。</span><span class="ts">02:49</span></p>
+<p><span class="tx">大2编码为 dz,。</span><span class="ts">02:52</span></p>
+<p><span class="tx">大就是如此。</span><span class="ts">03:02</span></p>
+<p><span class="tx">Q 大你在计算中所熟知的所有合理的导数。</span><span class="ts">03:07</span></p>
+<p><span class="tx">特别是计算的链条规则。</span><span class="ts">03:12</span></p>
+<p><span class="tx">大但请不要担心。</span><span class="ts">03:14</span></p>
+<figure class="shot"><img src="img/P033/kf017.jpg" alt="画面 03:14" loading="lazy"><figcaption>画面 03:14</figcaption></figure>
+<p><span class="tx">Q 大我会尽可能解释它的意思。</span><span class="ts">03:16</span></p>
+<p><span class="tx">大最终计算了 dz。</span><span class="ts">03:19</span></p>
+<p><span class="tx">Q 大逻辑回归我们将计算 dw。</span><span class="ts">03:22</span></p>
+<p><span class="tx">?结果是 dz 乘以 x。</span><span class="ts">03:25</span></p>
+<p><span class="tx">你使用单链的例子。</span><span class="ts">03:29</span></p>
+<p><span class="tx">这就是逻辑回归。</span><span class="ts">03:32</span></p>
+<p><span class="tx">所以我们要做的是。</span><span class="ts">03:34</span></p>
+<p><span class="tx">大为神经网络计算反向传播。</span><span class="ts">03:36</span></p>
+<p><span class="tx">大2计算量很大。</span><span class="ts">03:39</span></p>
+<p><span class="tx">大但是我们要做两次因为现在我们的×不单单是一个输出单元。</span><span class="ts">03:40</span></p>
+<figure class="shot"><img src="img/P033/kf018.jpg" alt="画面 03:42" loading="lazy"><figcaption>画面 03:42</figcaption></figure>
+<p><span class="tx">它会先成为一个隐藏层之后再变成一个输出单元。</span><span class="ts">03:46</span></p>
+<figure class="shot"><img src="img/P033/kf019.jpg" alt="画面 03:50" loading="lazy"><figcaption>画面 03:50</figcaption></figure>
+<p><span class="tx">所以我们会在这个有两层的神经网络里做两步。</span><span class="ts">03:52</span></p>
+<p><span class="tx">而不是像在这里一样只计算一步。</span><span class="ts">03:54</span></p>
+<figure class="shot"><img src="img/P033/kf020.jpg" alt="画面 03:56" loading="lazy"><figcaption>画面 03:56</figcaption></figure>
+<p><span class="tx">那么在这个有一个输入层一个隐藏层。</span><span class="ts">03:58</span></p>
+<p><span class="tx">Q 大和一个输出层的两层神经网络里。</span><span class="ts">04:01</span></p>
+<figure class="shot"><img src="img/P033/kf021.jpg" alt="画面 04:03" loading="lazy"><figcaption>画面 04:03</figcaption></figure>
+<figure class="shot"><img src="img/P033/kf022.jpg" alt="画面 04:07" loading="lazy"><figcaption>画面 04:07</figcaption></figure>
+<p><span class="tx">回想一下计算步骤。</span><span class="ts">04:11</span></p>
+<p><span class="tx">首先用这个等式算出 z1。</span><span class="ts">04:13</span></p>
+<p><span class="tx">然后算出 a1再算出 z2。</span><span class="ts">04:18</span></p>
+<p><span class="tx">注意这里的 z2也取决于参数 W2和 b2。</span><span class="ts">04:22</span></p>
+<figure class="shot"><img src="img/P033/kf023.jpg" alt="画面 04:24" loading="lazy"><figcaption>画面 04:24</figcaption></figure>
+<p><span class="tx">然后根据 z2计算出 a2然后最终得到损失函数。</span><span class="ts">04:26</span></p>
+<figure class="shot"><img src="img/P033/kf024.jpg" alt="画面 04:28" loading="lazy"><figcaption>画面 04:28</figcaption></figure>
+<p><span class="tx">最终得到损失函数。</span><span class="ts">04:33</span></p>
+<figure class="shot"><img src="img/P033/kf025.jpg" alt="画面 04:35" loading="lazy"><figcaption>画面 04:35</figcaption></figure>
+<p><span class="tx">而反向传播做的事是它会从反方向计算 da2和 dz2。</span><span class="ts">04:36</span></p>
+<figure class="shot"><img src="img/P033/kf026.jpg" alt="画面 04:38" loading="lazy"><figcaption>画面 04:38</figcaption></figure>
+<p><span class="tx">然后向后去计算 dW2和 db2dz1等等。</span><span class="ts">04:49</span></p>
+<figure class="shot"><img src="img/P033/kf027.jpg" alt="画面 04:51" loading="lazy"><figcaption>画面 04:51</figcaption></figure>
+<p><span class="tx">我们不需要关于输入 x 进行求导。</span><span class="ts">04:58</span></p>
+<figure class="shot"><img src="img/P033/kf028.jpg" alt="画面 05:00" loading="lazy"><figcaption>画面 05:00</figcaption></figure>
+<p><span class="tx">因为对于监督学习来说 x 是不变的。</span><span class="ts">05:01</span></p>
+<p><span class="tx">所以我们不会去优化 x 至少对于监督学习来说。</span><span class="ts">05:02</span></p>
+<figure class="shot"><img src="img/P033/kf029.jpg" alt="画面 05:04" loading="lazy"><figcaption>画面 05:04</figcaption></figure>
+<p><span class="tx">我们不会关于×进行求导。</span><span class="ts">05:06</span></p>
+<p><span class="tx">至少对于监督学习来说。</span><span class="ts">05:08</span></p>
+<figure class="shot"><img src="img/P033/kf030.jpg" alt="画面 05:08" loading="lazy"><figcaption>画面 05:08</figcaption></figure>
+<p><span class="tx">我将会跳过具体计算 da2的步骤。</span><span class="ts">05:11</span></p>
+<p><span class="tx">如果你想的话你其实可以算出来。</span><span class="ts">05:17</span></p>
+<p><span class="tx">da2然后用它去计算 dz2但是在实际使用中。</span><span class="ts">05:18</span></p>
+<p><span class="tx">你可以把这两步合并成一步然后就会得到。</span><span class="ts">05:20</span></p>
+<figure class="shot"><img src="img/P033/kf031.jpg" alt="画面 05:22" loading="lazy"><figcaption>画面 05:22</figcaption></figure>
+<p><span class="tx">dz2等于 a2-y 就像以前一样。</span><span class="ts">05:23</span></p>
+<figure class="shot"><img src="img/P033/kf032.jpg" alt="画面 05:25" loading="lazy"><figcaption>画面 05:25</figcaption></figure>
+<p><span class="tx">而且。</span><span class="ts">05:26</span></p>
+<p><span class="tx">我先把 dw2和 db2写在这下面。</span><span class="ts">05:28</span></p>
+<p><span class="tx">你会得到 dw2等于 dz2乘以。</span><span class="ts">05:32</span></p>
+<p><span class="tx">a1的转置然后 db2等于 dz2。</span><span class="ts">05:39</span></p>
+<p><span class="tx">这步和我们在逻辑回归中计算 dw=dz*x。</span><span class="ts">05:43</span></p>
+<p><span class="tx">的步骤挺像的只是现在。</span><span class="ts">05:52</span></p>
+<p><span class="tx">a1在这里替代了 x 而且这里有个多出来的转置步骤。</span><span class="ts">05:54</span></p>
+<figure class="shot"><img src="img/P033/kf033.jpg" alt="画面 05:56" loading="lazy"><figcaption>画面 05:56</figcaption></figure>
+<p><span class="tx">因为我们的这个大写的 W 矩阵和单个的 w 参数。</span><span class="ts">05:57</span></p>
+<figure class="shot"><img src="img/P033/kf034.jpg" alt="画面 05:59" loading="lazy"><figcaption>画面 05:59</figcaption></figure>
+<p><span class="tx">之间需要进行转置对吧？</span><span class="ts">06:02</span></p>
+<p><span class="tx">因为在只有一个输出的逻辑回归的情况下 w 是一个行向量。</span><span class="ts">06:06</span></p>
+<p><span class="tx">这里的 w 是一个列向量所以这就是为什么 a1有个转置。</span><span class="ts">06:07</span></p>
+<p><span class="tx">而在逻辑回归的 x 这里没有。</span><span class="ts">06:09</span></p>
+<figure class="shot"><img src="img/P033/kf035.jpg" alt="画面 06:11" loading="lazy"><figcaption>画面 06:11</figcaption></figure>
+<p><span class="tx">这样我们就完成了一半的反向传播。</span><span class="ts">06:12</span></p>
+<p><span class="tx">然后如果你想的话你可以去计算 da1。</span><span class="ts">06:17</span></p>
+<p><span class="tx">虽然在实际操作中 da1和 dz1的计算。</span><span class="ts">06:22</span></p>
+<p><span class="tx">通常被合并到一步里。</span><span class="ts">06:24</span></p>
+<p><span class="tx">你实际上要实现的是 dz1=W2。</span><span class="ts">06:27</span></p>
+<p><span class="tx">的转置乘上 dz2然后再用它的每个元素与。</span><span class="ts">06:29</span></p>
+<figure class="shot"><img src="img/P033/kf036.jpg" alt="画面 06:31" loading="lazy"><figcaption>画面 06:31</figcaption></figure>
+<p><span class="tx">g1°（z1）的每个元素相乘。</span><span class="ts">06:33</span></p>
+<figure class="shot"><img src="img/P033/kf037.jpg" alt="画面 06:35" loading="lazy"><figcaption>画面 06:35</figcaption></figure>
+<p><span class="tx">然后检查一下维度就行了对吧？</span><span class="ts">06:37</span></p>
+<p><span class="tx">如果你有一个像这样的神经网络。</span><span class="ts">06:41</span></p>
+<p><span class="tx">输出 y 如果你有 n0个输入的特征这里 nx=n0。</span><span class="ts">06:43</span></p>
+<figure class="shot"><img src="img/P033/kf038.jpg" alt="画面 06:45" loading="lazy"><figcaption>画面 06:45</figcaption></figure>
+<p><span class="tx">n1个隐藏单元和 n2。</span><span class="ts">06:46</span></p>
+<p><span class="tx">在我们实现二元分类的时候这个的大小其实是1*1。</span><span class="ts">06:50</span></p>
+<figure class="shot"><img src="img/P033/kf039.jpg" alt="画面 06:52" loading="lazy"><figcaption>画面 06:52</figcaption></figure>
+<p><span class="tx">z1还有 dz1就是 n1*1维的对吧?。</span><span class="ts">06:57</span></p>
+<figure class="shot"><img src="img/P033/kf040.jpg" alt="画面 06:59" loading="lazy"><figcaption>画面 06:59</figcaption></figure>
+<p><span class="tx">然后检查一下维度就行了对吧？</span><span class="ts">07:11</span></p>
+<p><span class="tx">如果你有一个像这样的神经网络。</span><span class="ts">07:14</span></p>
+<p><span class="tx">输出 y。</span><span class="ts">07:21</span></p>
+<p><span class="tx">如果你有 n0个输入的特征这里 nx=n0。</span><span class="ts">07:23</span></p>
+<figure class="shot"><img src="img/P033/kf041.jpg" alt="画面 07:23" loading="lazy"><figcaption>画面 07:23</figcaption></figure>
+<p><span class="tx">n1个隐藏单元和 n2。</span><span class="ts">07:27</span></p>
+<p><span class="tx">这种情况下的 n2。</span><span class="ts">07:32</span></p>
+<p><span class="tx">然后 W2矩阵的大小就是 n2*n1。</span><span class="ts">07:41</span></p>
+<p><span class="tx">在我们实现二元分类的时候这个的大小其实是1*1。</span><span class="ts">07:53</span></p>
+<figure class="shot"><img src="img/P033/kf042.jpg" alt="画面 07:55" loading="lazy"><figcaption>画面 07:55</figcaption></figure>
+<p><span class="tx">z1还有 dz1就是 n1*1维的对吧？</span><span class="ts">07:58</span></p>
+<p><span class="tx">在我们实现二元分类的时候。</span><span class="ts">08:00</span></p>
+<figure class="shot"><img src="img/P033/kf043.jpg" alt="画面 08:02" loading="lazy"><figcaption>画面 08:02</figcaption></figure>
+<p><span class="tx">七 dz1就是 n1*1维的对吧?。</span><span class="ts">08:05</span></p>
+<p><span class="tx">注意任意的变量 foo 和 dfoo 都会有相同的维度。</span><span class="ts">08:10</span></p>
+<figure class="shot"><img src="img/P033/kf044.jpg" alt="画面 08:12" loading="lazy"><figcaption>画面 08:12</figcaption></figure>
+<p><span class="tx">这就是 W 和 dW 的维度永远相同的原因而相似地。</span><span class="ts">08:13</span></p>
+<figure class="shot"><img src="img/P033/kf045.jpg" alt="画面 08:15" loading="lazy"><figcaption>画面 08:15</figcaption></figure>
+<p><span class="tx">同样对于 b 与 db。</span><span class="ts">08:21</span></p>
+<figure class="shot"><img src="img/P033/kf046.jpg" alt="画面 08:23" loading="lazy"><figcaption>画面 08:23</figcaption></figure>
+<p><span class="tx">为了确认它们的维度相同。</span><span class="ts">08:24</span></p>
+<p><span class="tx">我们有 dz1等于 W2的转置乘以 dz2。</span><span class="ts">08:27</span></p>
+<p><span class="tx">这里是与 g1°（z1）进行一个单独元素间的乘法。</span><span class="ts">08:36</span></p>
+<figure class="shot"><img src="img/P033/kf047.jpg" alt="画面 08:38" loading="lazy"><figcaption>画面 08:38</figcaption></figure>
+<p><span class="tx">“现在与上面的维度匹配一下的话。</span><span class="ts">08:45</span></p>
+<p><span class="tx">这里就应该是 n1*1等于 W2的转置。</span><span class="ts">08:47</span></p>
+<figure class="shot"><img src="img/P033/kf048.jpg" alt="画面 08:47" loading="lazy"><figcaption>画面 08:47</figcaption></figure>
+<p><span class="tx">我们对这个矩阵进行一下转置它就会变成 n1*n2维的。</span><span class="ts">08:54</span></p>
+<figure class="shot"><img src="img/P033/kf049.jpg" alt="画面 08:56" loading="lazy"><figcaption>画面 08:56</figcaption></figure>
+<figure class="shot"><img src="img/P033/kf050.jpg" alt="画面 09:01" loading="lazy"><figcaption>画面 09:01</figcaption></figure>
+<p><span class="tx">dz2就是 n2*1维的然后这个这个东西的维度应该与 z1相同。</span><span class="ts">09:05</span></p>
+<figure class="shot"><img src="img/P033/kf051.jpg" alt="画面 09:07" loading="lazy"><figcaption>画面 09:07</figcaption></figure>
+<p><span class="tx">这个也是 n1*1维的这里有个元素间的乘法。</span><span class="ts">09:08</span></p>
+<figure class="shot"><img src="img/P033/kf052.jpg" alt="画面 09:10" loading="lazy"><figcaption>画面 09:10</figcaption></figure>
+<p><span class="tx">子现在维数就对了吧？一。</span><span class="ts">09:13</span></p>
+<p><span class="tx">n1*1维的向量可以通过一。</span><span class="ts">09:15</span></p>
+<figure class="shot"><img src="img/P033/kf053.jpg" alt="画面 09:17" loading="lazy"><figcaption>画面 09:17</figcaption></figure>
+<p><span class="tx">n1*n2维的矩阵乘以 n2*n1因为它们两个大。</span><span class="ts">09:19</span></p>
+<figure class="shot"><img src="img/P033/kf054.jpg" alt="画面 09:21" loading="lazy"><figcaption>画面 09:21</figcaption></figure>
+<p><span class="tx">的乘积是一个 m1*1维的矩阵之后这就变成了王。</span><span class="ts">09:22</span></p>
+<figure class="shot"><img src="img/P033/kf055.jpg" alt="画面 09:24" loading="lazy"><figcaption>画面 09:24</figcaption></figure>
+<p><span class="tx">两个 n1*1的向量的单独元素间的乘法大认。</span><span class="ts">09:25</span></p>
+<figure class="shot"><img src="img/P033/kf056.jpg" alt="画面 09:27" loading="lazy"><figcaption>画面 09:27</figcaption></figure>
+<p><span class="tx">子这样维度就匹配了。</span><span class="ts">09:28</span></p>
+<p><span class="tx">七就是如果你确认你的矩阵维度匹配了的话。</span><span class="ts">09:35</span></p>
+<p><span class="tx">如果你从头到尾想一想你的矩阵八大。</span><span class="ts">09:37</span></p>
+<figure class="shot"><img src="img/P033/kf057.jpg" alt="画面 09:37" loading="lazy"><figcaption>画面 09:37</figcaption></figure>
+<p><span class="tx">22a1a2等等的维度然后确认一下八大。</span><span class="ts">09:45</span></p>
+<figure class="shot"><img src="img/P033/kf058.jpg" alt="画面 09:47" loading="lazy"><figcaption>画面 09:47</figcaption></figure>
+<p><span class="tx">子这些矩阵运算结果的维度都可以相互匹配。</span><span class="ts">09:51</span></p>
+<figure class="shot"><img src="img/P033/kf059.jpg" alt="画面 09:53" loading="lazy"><figcaption>画面 09:53</figcaption></figure>
+<p><span class="tx">有时就已经可以消除许多反向传播过程中的 bug 了。</span><span class="ts">09:55</span></p>
+<p><span class="tx">那么我们现在得到了 dz1最后。</span><span class="ts">09:57</span></p>
+<p><span class="tx">总结一下 dW1和 db1。</span><span class="ts">09:59</span></p>
+<figure class="shot"><img src="img/P033/kf060.jpg" alt="画面 09:59" loading="lazy"><figcaption>画面 09:59</figcaption></figure>
+<p><span class="tx">子也许我们应该把它们写在这。</span><span class="ts">10:01</span></p>
+<p><span class="tx">七 dW1和 db1可以用以下公式表示。</span><span class="ts">10:06</span></p>
+<figure class="shot"><img src="img/P033/kf061.jpg" alt="画面 10:08" loading="lazy"><figcaption>画面 10:08</figcaption></figure>
+<figure class="shot"><img src="img/P033/kf062.jpg" alt="画面 10:14" loading="lazy"><figcaption>画面 10:14</figcaption></figure>
+<figure class="shot"><img src="img/P033/kf063.jpg" alt="画面 10:20" loading="lazy"><figcaption>画面 10:20</figcaption></figure>
+<p><span class="tx">七这个就会等于 dz1乘以 x 的转置这个等于 dz 大。</span><span class="ts">10:22</span></p>
+<figure class="shot"><img src="img/P033/kf064.jpg" alt="画面 10:24" loading="lazy"><figcaption>画面 10:24</figcaption></figure>
+<figure class="shot"><img src="img/P033/kf065.jpg" alt="画面 10:28" loading="lazy"><figcaption>画面 10:28</figcaption></figure>
+<p><span class="tx">七你也许注意到了这些等式之间的相似之处大。</span><span class="ts">10:29</span></p>
+<figure class="shot"><img src="img/P033/kf066.jpg" alt="画面 10:31" loading="lazy"><figcaption>画面 10:31</figcaption></figure>
+<p><span class="tx">其实这是必然的因为 x。</span><span class="ts">10:35</span></p>
+<p><span class="tx">在这里是 a0的角色所以 x 的转置就是 a0的转置大。</span><span class="ts">10:37</span></p>
+<figure class="shot"><img src="img/P033/kf067.jpg" alt="画面 10:39" loading="lazy"><figcaption>画面 10:39</figcaption></figure>
+<p><span class="tx">七所以这些方程实际上非常相似大。</span><span class="ts">10:40</span></p>
+<figure class="shot"><img src="img/P033/kf068.jpg" alt="画面 10:42" loading="lazy"><figcaption>画面 10:42</figcaption></figure>
+<p><span class="tx">这些给了我们一当些关于推导反向传播的理解大。</span><span class="ts">10:46</span></p>
+<figure class="shot"><img src="img/P033/kf069.jpg" alt="画面 10:48" loading="lazy"><figcaption>画面 10:48</figcaption></figure>
+<p><span class="tx">七我们一共有6个等式分别是 dz2。</span><span class="ts">10:51</span></p>
+<figure class="shot"><img src="img/P033/kf070.jpg" alt="画面 10:53" loading="lazy"><figcaption>画面 10:53</figcaption></figure>
+<figure class="shot"><img src="img/P033/kf071.jpg" alt="画面 10:57" loading="lazy"><figcaption>画面 10:57</figcaption></figure>
+<p><span class="tx">我现在要把这六个等式给放到下一页好了。</span><span class="ts">11:01</span></p>
+<p><span class="tx">子“自前为止我们已经推导出了对于。</span><span class="ts">11:03</span></p>
+<p><span class="tx">只有一个训练样本的反向传播算法。</span><span class="ts">11:06</span></p>
+<figure class="shot"><img src="img/P033/kf072.jpg" alt="画面 11:08" loading="lazy"><figcaption>画面 11:08</figcaption></figure>
+<p><span class="tx">但是不足为奇的是比起一次只能训练一个样本。</span><span class="ts">11:10</span></p>
+<figure class="shot"><img src="img/P033/kf073.jpg" alt="画面 11:12" loading="lazy"><figcaption>画面 11:12</figcaption></figure>
+<p><span class="tx">我们更想要可以向量化多个不同样本的训练模型。</span><span class="ts">11:14</span></p>
+<figure class="shot"><img src="img/P033/kf074.jpg" alt="画面 11:16" loading="lazy"><figcaption>画面 11:16</figcaption></figure>
+<figure class="shot"><img src="img/P033/kf075.jpg" alt="画面 11:20" loading="lazy"><figcaption>画面 11:20</figcaption></figure>
+<figure class="shot"><img src="img/P033/kf076.jpg" alt="画面 11:24" loading="lazy"><figcaption>画面 11:24</figcaption></figure>
+<p><span class="tx">回想一下在前向传播中。</span><span class="ts">11:28</span></p>
+<figure class="shot"><img src="img/P033/kf077.jpg" alt="画面 11:30" loading="lazy"><figcaption>画面 11:30</figcaption></figure>
+<p><span class="tx">我们一次处理一个训练样本时。</span><span class="ts">11:31</span></p>
+<p><span class="tx">我们有这样的等式 a1=g1（z1。</span><span class="ts">11:34</span></p>
+<p><span class="tx">为了进行向量化。</span><span class="ts">11:42</span></p>
+<p><span class="tx">我们取出这些 z 然后把它们以列的方式。</span><span class="ts">11:44</span></p>
+<p><span class="tx">堆在一起然后把它命名为大写的 Z。</span><span class="ts">11:53</span></p>
+<p><span class="tx">然后我们发现通过把这些以列堆叠。</span><span class="ts">12:01</span></p>
+<p><span class="tx">之后在用一个大写字母来定义它们。</span><span class="ts">12:05</span></p>
+<figure class="shot"><img src="img/P033/kf078.jpg" alt="画面 12:07" loading="lazy"><figcaption>画面 12:07</figcaption></figure>
+<p><span class="tx">我们就可以直接得到 Z1=W1X+b。</span><span class="ts">12:11</span></p>
+<p><span class="tx">我们在这节课中非常仔细地定义符号来确保。</span><span class="ts">12:26</span></p>
+<p><span class="tx">把样本以列堆叠成一个矩阵可以把所有这些解决。</span><span class="ts">12:29</span></p>
+<figure class="shot"><img src="img/P033/kf079.jpg" alt="画面 12:31" loading="lazy"><figcaption>画面 12:31</figcaption></figure>
+<p><span class="tx">事实表明如果你仔细研究一下其中的数学。</span><span class="ts">12:36</span></p>
+<figure class="shot"><img src="img/P033/kf080.jpg" alt="画面 12:38" loading="lazy"><figcaption>画面 12:38</figcaption></figure>
+<p><span class="tx">相同的技巧对于反向传播同样适用因此向量化的等式如下。</span><span class="ts">12:41</span></p>
+<figure class="shot"><img src="img/P033/kf081.jpg" alt="画面 12:43" loading="lazy"><figcaption>画面 12:43</figcaption></figure>
+<p><span class="tx">首先如果你把这些不同训练样本的 dz。</span><span class="ts">12:44</span></p>
+<figure class="shot"><img src="img/P033/kf082.jpg" alt="画面 12:46" loading="lazy"><figcaption>画面 12:46</figcaption></figure>
+<p><span class="tx">以列堆叠成一个矩阵而且对这个和这个也进行相同操作的话。</span><span class="ts">12:48</span></p>
+<figure class="shot"><img src="img/P033/kf083.jpg" alt="画面 12:50" loading="lazy"><figcaption>画面 12:50</figcaption></figure>
+<p><span class="tx">那么这就是它向量化的实现然后这里是。</span><span class="ts">12:59</span></p>
+<figure class="shot"><img src="img/P033/kf084.jpg" alt="画面 13:01" loading="lazy"><figcaption>画面 13:01</figcaption></figure>
+<p><span class="tx">计算 dW2的方式。</span><span class="ts">13:02</span></p>
+<figure class="shot"><img src="img/P033/kf085.jpg" alt="画面 13:04" loading="lazy"><figcaption>画面 13:04</figcaption></figure>
+<p><span class="tx">这里有一个1/m 因为代价函数。</span><span class="ts">13:07</span></p>
+<p><span class="tx">等于1/m 乘以损失函数从 i=1到 n 的和。</span><span class="ts">13:09</span></p>
+<p><span class="tx">在计算导数时。</span><span class="ts">13:14</span></p>
+<p><span class="tx">我们会加上1/m 就像我们在。</span><span class="ts">13:21</span></p>
+<p><span class="tx">计算逻辑回归的权重时那样。</span><span class="ts">13:24</span></p>
+<p><span class="tx">这是 db2。</span><span class="ts">13:28</span></p>
+<figure class="shot"><img src="img/P033/kf086.jpg" alt="画面 13:30" loading="lazy"><figcaption>画面 13:30</figcaption></figure>
+<p><span class="tx">就是把这里 dz 的值都加起来乘以1/m 然后 dZ1是这么算的。</span><span class="ts">13:32</span></p>
+<figure class="shot"><img src="img/P033/kf087.jpg" alt="画面 13:34" loading="lazy"><figcaption>画面 13:34</figcaption></figure>
+<figure class="shot"><img src="img/P033/kf088.jpg" alt="画面 13:37" loading="lazy"><figcaption>画面 13:37</figcaption></figure>
+<p><span class="tx">这里与以前一样是一个单独元素间的乘法。</span><span class="ts">13:40</span></p>
+<figure class="shot"><img src="img/P033/kf089.jpg" alt="画面 13:42" loading="lazy"><figcaption>画面 13:42</figcaption></figure>
+<p><span class="tx">只是之前的幻灯片上它是 n1*1维的向量。</span><span class="ts">13:46</span></p>
+<figure class="shot"><img src="img/P033/kf090.jpg" alt="画面 13:48" loading="lazy"><figcaption>画面 13:48</figcaption></figure>
+<p><span class="tx">现在它是一个 n1*m 维的矩阵。</span><span class="ts">13:57</span></p>
+<p><span class="tx">这两项都是 n1*m 维的。</span><span class="ts">14:03</span></p>
+<p><span class="tx">这就是这个星号代表着单独元素间的乘法的原因。</span><span class="ts">14:09</span></p>
+<figure class="shot"><img src="img/P033/kf091.jpg" alt="画面 14:11" loading="lazy"><figcaption>画面 14:11</figcaption></figure>
+<p><span class="tx">最后这是利下的两个。</span><span class="ts">14:18</span></p>
+<figure class="shot"><img src="img/P033/kf092.jpg" alt="画面 14:20" loading="lazy"><figcaption>画面 14:20</figcaption></figure>
+<p><span class="tx">它们看起来不太让人吃惊。</span><span class="ts">14:22</span></p>
+<p><span class="tx">我希望以上这些给你了一些关于反向传播推导过程的理解。</span><span class="ts">14:25</span></p>
+<p><span class="tx">在所有机器学习算法中。</span><span class="ts">14:31</span></p>
+<p><span class="tx">我认为反向传播算法的推导。</span><span class="ts">14:33</span></p>
+<p><span class="tx">实际上是我见过用到的数学最复杂的推导之一。</span><span class="ts">14:35</span></p>
+<p><span class="tx">你需要熟悉线性代数以及。</span><span class="ts">14:39</span></p>
+<p><span class="tx">对于矩阵的求导来从最基本的原理开始推导。</span><span class="ts">14:43</span></p>
+<p><span class="tx">如果你十分熟悉矩阵微积分的话。</span><span class="ts">14:47</span></p>
+<p><span class="tx">根据这个过程你也许可以自己推出这个算法。</span><span class="ts">14:51</span></p>
+<p><span class="tx">但是我认为实际上许多看过像视频里这个级别的。</span><span class="ts">14:55</span></p>
+<p><span class="tx">推导过程的深度学习的从业人员。</span><span class="ts">14:56</span></p>
+<p><span class="tx">已经完全有能力。</span><span class="ts">14:58</span></p>
+<p><span class="tx">对这个算法有一个直观的理解并且有效地实现它了。</span><span class="ts">15:00</span></p>
+<p><span class="tx">所以如果你特别熟悉微积分的话。</span><span class="ts">15:09</span></p>
+<p><span class="tx">看看你是否可以从头开始推导这个算法。</span><span class="ts">15:11</span></p>
+<p><span class="tx">它运用了极难的数学。</span><span class="ts">15:14</span></p>
+<p><span class="tx">是我见过在所有机器学习算法中很难推导的之一。</span><span class="ts">15:16</span></p>
+<figure class="shot"><img src="img/P033/kf093.jpg" alt="画面 15:18" loading="lazy"><figcaption>画面 15:18</figcaption></figure>
+<p><span class="tx">但是无论如何如果你要实现这个。</span><span class="ts">15:20</span></p>
+<p><span class="tx">你已经有足够的经验去调试并且让它正常工作。</span><span class="ts">15:23</span></p>
+<p><span class="tx">最后我还想在你自己写神经网络之前。</span><span class="ts">15:28</span></p>
+<p><span class="tx">与你分享最后一个细节。</span><span class="ts">15:31</span></p>
+<p><span class="tx">就是怎样去初始化你的神经网络的权重。</span><span class="ts">15:35</span></p>
+<p><span class="tx">事实表明随机初始化你的参数。</span><span class="ts">15:38</span></p>
+<figure class="shot"><img src="img/P033/kf094.jpg" alt="画面 15:40" loading="lazy"><figcaption>画面 15:40</figcaption></figure>
+<p><span class="tx">而不是直接初始为0。</span><span class="ts">15:41</span></p>
+<p><span class="tx">对于训练你的神经网络十分重要。</span><span class="ts">15:43</span></p>
+<p><span class="tx">在下一个视频中你将看到原因。</span><span class="ts">15:46</span></p>
+</main>
+<nav class="pager"><a href="P032.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P034.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 206 个带时间戳的段落、94 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P032.html" title="上一讲">↑</a><a href="P034.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

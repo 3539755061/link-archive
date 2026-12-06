@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 39 讲 4.4 为什么使用深层表示 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程一 神经网络和深度学习</span><span class="sep">›</span><span>第四周</span></p>
+<h1>第 39 讲 4.4 为什么使用深层表示</h1>
+<p class="lead"><span>课程一 神经网络和深度学习</span><span>第四周</span><span>10:34</span><span>分 P 39</span><span>149 段</span><span>44 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P038.html">← 上一讲</a><span class="mid">第 39 / 184 讲</span><a class="next" href="P040.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">我们都听说过深度神经网络对于很多问题确实很有效。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P039/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">而它们不仅仅需要是大型的神经网络。</span><span class="ts">00:04</span></p>
+<p><span class="tx">具体而言它们需要是深度的或者有很多隐藏层的。</span><span class="ts">00:08</span></p>
+<p><span class="tx">为什么会这样？</span><span class="ts">00:11</span></p>
+<p><span class="tx">些直观的感受让我们来看几个例子并试图获得。</span><span class="ts">00:13</span></p>
+<figure class="shot"><img src="img/P039/kf002.jpg" alt="画面 00:15" loading="lazy"><figcaption>画面 00:15</figcaption></figure>
+<p><span class="tx">为什么深度网络可能会很有效。</span><span class="ts">00:16</span></p>
+<p><span class="tx">那么首先什么是深度网络计算。</span><span class="ts">00:18</span></p>
+<figure class="shot"><img src="img/P039/kf003.jpg" alt="画面 00:18" loading="lazy"><figcaption>画面 00:18</figcaption></figure>
+<p><span class="tx">如果我们搭建一个系统用于面部识别。</span><span class="ts">00:23</span></p>
+<p><span class="tx">或者面部检测那么神经网络就可以在此运用。</span><span class="ts">00:26</span></p>
+<p><span class="tx">如果我们输入一张面部图片那么神经网络的第一层。</span><span class="ts">00:30</span></p>
+<p><span class="tx">可以被我们认为是一个特征检测器或边缘检测器。</span><span class="ts">00:36</span></p>
+<p><span class="tx">在这个例子中我正在绘制一个具有20个隐藏神经元的神经网络。</span><span class="ts">00:40</span></p>
+<p><span class="tx">可能是在这个图像上的某种算法。</span><span class="ts">00:46</span></p>
+<p><span class="tx">且这20个隐藏神经元通过这些小方块可视化。</span><span class="ts">00:48</span></p>
+<p><span class="tx">所以例如这个这个微型可视化图表示一个隐藏神经元正在试图找出。</span><span class="ts">00:53</span></p>
+<p><span class="tx">也许这个隐藏神经元可能试图。</span><span class="ts">01:02</span></p>
+<p><span class="tx">找出这幅图像中的水平边缘在哪里。</span><span class="ts">01:06</span></p>
+<p><span class="tx">并且当我们在稍后的课程中讨论卷积网络时。</span><span class="ts">01:10</span></p>
+<p><span class="tx">这个特殊的可视化可能会更有意义。</span><span class="ts">01:14</span></p>
+<p><span class="tx">但是形式上我们可以认为神经网络的第一层就好比。</span><span class="ts">01:17</span></p>
+<p><span class="tx">看一张图片并尝试找出这张图片的边缘。</span><span class="ts">01:20</span></p>
+<p><span class="tx">现在让我们来找出这张图片的边缘。</span><span class="ts">01:23</span></p>
+<p><span class="tx">通过将像素分组来形成边缘的方法。</span><span class="ts">01:28</span></p>
+<p><span class="tx">然后可以取消检测边缘并将边缘组合在一起以形成面部的一部分。</span><span class="ts">01:29</span></p>
+<p><span class="tx">所以例如我们可能有一个低神经元试图看看它是否发现了一个眼睛。</span><span class="ts">01:35</span></p>
+<p><span class="tx">或者一个不同的神经元试图找到鼻子的一部分。</span><span class="ts">01:41</span></p>
+<p><span class="tx">所以通过把大量的边缘放置在一起。</span><span class="ts">01:45</span></p>
+<p><span class="tx">我们可以开始检测面部的不同部位。</span><span class="ts">01:48</span></p>
+<p><span class="tx">然后最后通过将面部的不同部位。</span><span class="ts">01:51</span></p>
+<p><span class="tx">如眼睛鼻子耳朵或下巴组合在一起。</span><span class="ts">01:57</span></p>
+<p><span class="tx">然后可以尝试识别或检测不同类型的面部。</span><span class="ts">02:01</span></p>
+<p><span class="tx">所以直观地我们可以将神经网络的浅层。</span><span class="ts">02:04</span></p>
+<p><span class="tx">看作是简单的检测函数如（检测）边缘。</span><span class="ts">02:08</span></p>
+<p><span class="tx">然后在神经网络的后一层将它们组合在一起。</span><span class="ts">02:11</span></p>
+<p><span class="tx">以便它可以学习更多和更复杂的功能。</span><span class="ts">02:15</span></p>
+<p><span class="tx">当我们谈论卷积网络时这些可视化将更有意义。</span><span class="ts">02:18</span></p>
+<p><span class="tx">（值得注意的是）这种可视化的一个技术细节。</span><span class="ts">02:24</span></p>
+<p><span class="tx">边缘检测器检测图像中相对较小的区域。</span><span class="ts">02:27</span></p>
+<p><span class="tx">也许是像这样的非常小的区域。</span><span class="ts">02:30</span></p>
+<p><span class="tx">然后面部检测器可能会看到更大的图像区域。</span><span class="ts">02:32</span></p>
+<p><span class="tx">但是我们从中获取的进一步的关键信息仅仅是找到像边缘这样的简单事物。</span><span class="ts">02:37</span></p>
+<p><span class="tx">然后构建它们。</span><span class="ts">02:42</span></p>
+<p><span class="tx">将它们组合在一起，以检测更复杂的事物例如。</span><span class="ts">02:44</span></p>
+<p><span class="tx">然后（再次）将它们组合在一起，以找到更复杂的事物。</span><span class="ts">02:48</span></p>
+<p><span class="tx">这种由简单到复杂的分层表示。</span><span class="ts">02:51</span></p>
+<p><span class="tx">或组合表示。</span><span class="ts">02:56</span></p>
+<p><span class="tx">不仅适用于图像和面部识别，也适用于其它类型的数据。</span><span class="ts">02:59</span></p>
+<p><span class="tx">例如如果我们尝试建立语音识别系统。</span><span class="ts">03:05</span></p>
+<p><span class="tx">则很难形象化演说。</span><span class="ts">03:09</span></p>
+<p><span class="tx">但如果我们输入一段音频剪辑，那么神经网络的第一层。</span><span class="ts">03:15</span></p>
+<p><span class="tx">可能学会检测低级的音频波形特征，比如这个音调升高了吗。</span><span class="ts">03:16</span></p>
+<p><span class="tx">亦或是降低了。</span><span class="ts">03:21</span></p>
+<p><span class="tx">这是白噪声还是滑动声如[声音]。</span><span class="ts">03:22</span></p>
+<p><span class="tx">什么是音调。</span><span class="ts">03:27</span></p>
+<p><span class="tx">当涉及到这一点时如上所述检测低级的波形特征。</span><span class="ts">03:28</span></p>
+<p><span class="tx">然后通过组合低级波形（特征。</span><span class="ts">03:32</span></p>
+<p><span class="tx">我们就可以学到检测基本的声音单位。</span><span class="ts">03:35</span></p>
+<p><span class="tx">在语言学中他们称之为音素。</span><span class="ts">03:38</span></p>
+<p><span class="tx">但是例如在猫这个词中 C 是一个音素 A 是一个音素。</span><span class="ts">03:41</span></p>
+<p><span class="tx">T 又是另一个音素。</span><span class="ts">03:46</span></p>
+<p><span class="tx">但是学着找到可能的语音基本单元。</span><span class="ts">03:47</span></p>
+<p><span class="tx">然后把它们组合在一起可能用来识别语音中的单词。</span><span class="ts">03:50</span></p>
+<p><span class="tx">然后再把它们组合在一起。</span><span class="ts">03:55</span></p>
+<p><span class="tx">用以识别整个短语或句子。</span><span class="ts">03:59</span></p>
+<p><span class="tx">个因此拥有众多隐藏层的深度神经网络可能能够让早期的。</span><span class="ts">04:03</span></p>
+<p><span class="tx">神经层学习这些较低级别的简单特征。</span><span class="ts">04:08</span></p>
+<p><span class="tx">然后让后面更深的神经层汇聚前面所检测到的简单信息。</span><span class="ts">04:11</span></p>
+<p><span class="tx">以便检测更复杂的事物例如识别特定的单词。</span><span class="ts">04:16</span></p>
+<p><span class="tx">甚至是短语或句子。</span><span class="ts">04:20</span></p>
+<p><span class="tx">说出来才能进行语音识别。</span><span class="ts">04:22</span></p>
+<p><span class="tx">我们看到的是尽管其它神经层正在计算着。</span><span class="ts">04:25</span></p>
+<p><span class="tx">类似边缘这类似乎相对简单的输入函数。</span><span class="ts">04:31</span></p>
+<p><span class="tx">而当我们深入研究（神经）网络的时候我们实际上可以做一些令人惊讶复杂的事情。</span><span class="ts">04:36</span></p>
+<p><span class="tx">例如检测面部或是检测单词短语句子。</span><span class="ts">04:42</span></p>
+<p><span class="tx">某些人喜欢拿深度神经网络与人脑之间做类比。</span><span class="ts">04:45</span></p>
+<p><span class="tx">我们认为或神经科学家认为。</span><span class="ts">04:49</span></p>
+<p><span class="tx">人类的大脑开始也检测简单的东西如你所看到的边缘。</span><span class="ts">04:53</span></p>
+<p><span class="tx">然后（将这些信息）建立起来以检测更复杂的事物。</span><span class="ts">04:58</span></p>
+<p><span class="tx">如你所看到的面孔。</span><span class="ts">05:01</span></p>
+<p><span class="tx">我认为将深度神经网络。</span><span class="ts">05:03</span></p>
+<p><span class="tx">与人脑做类比是有点危险的。</span><span class="ts">05:06</span></p>
+<p><span class="tx">但这对我们认知人脑的工作存在着很多启迪。</span><span class="ts">05:09</span></p>
+<p><span class="tx">那就是人脑可能检测像边缘这类简单的信息。</span><span class="ts">05:14</span></p>
+<p><span class="tx">然后将它们汇聚在一起来形成愈加复杂的物体。</span><span class="ts">05:19</span></p>
+<p><span class="tx">从而成为人们学习的松散灵感形式。</span><span class="ts">05:23</span></p>
+<p><span class="tx">本周我们将在视频领域中看到更多有关人类大脑或生物大脑的内容。</span><span class="ts">05:28</span></p>
+<p><span class="tx">关于深度网络似乎有效的另一条直觉如下。</span><span class="ts">05:36</span></p>
+<figure class="shot"><img src="img/P039/kf004.jpg" alt="画面 05:38" loading="lazy"><figcaption>画面 05:38</figcaption></figure>
+<p><span class="tx">所以这个结果来自电路理论。</span><span class="ts">05:43</span></p>
+<figure class="shot"><img src="img/P039/kf005.jpg" alt="画面 05:45" loading="lazy"><figcaption>画面 05:45</figcaption></figure>
+<p><span class="tx">它涉及到什么类型的函数可以用，不同的（与或非）逻辑情况来计算。</span><span class="ts">05:48</span></p>
+<figure class="shot"><img src="img/P039/kf006.jpg" alt="画面 05:50" loading="lazy"><figcaption>画面 05:50</figcaption></figure>
+<p><span class="tx">所以非正式地我们用相对较小但具有深度的神经网络来计算这些功能。</span><span class="ts">05:54</span></p>
+<figure class="shot"><img src="img/P039/kf007.jpg" alt="画面 05:56" loading="lazy"><figcaption>画面 05:56</figcaption></figure>
+<p><span class="tx">而这里的小是说隐藏神经元的数量相对较小。</span><span class="ts">05:59</span></p>
+<figure class="shot"><img src="img/P039/kf008.jpg" alt="画面 06:01" loading="lazy"><figcaption>画面 06:01</figcaption></figure>
+<p><span class="tx">但是如果我们尝试使用浅网络计算相同的功能。</span><span class="ts">06:04</span></p>
+<figure class="shot"><img src="img/P039/kf009.jpg" alt="画面 06:06" loading="lazy"><figcaption>画面 06:06</figcaption></figure>
+<p><span class="tx">它没有足够多的隐藏层。</span><span class="ts">06:08</span></p>
+<p><span class="tx">然后我们可能需要更多的，指数级的隐藏神经元来进行计算。</span><span class="ts">06:10</span></p>
+<figure class="shot"><img src="img/P039/kf010.jpg" alt="画面 06:12" loading="lazy"><figcaption>画面 06:12</figcaption></figure>
+<p><span class="tx">所以让我们来看一个例子，来非正式的说明这一点。</span><span class="ts">06:14</span></p>
+<figure class="shot"><img src="img/P039/kf011.jpg" alt="画面 06:16" loading="lazy"><figcaption>画面 06:16</figcaption></figure>
+<p><span class="tx">假设我们尝试计算所有输入特征的异或。</span><span class="ts">06:19</span></p>
+<figure class="shot"><img src="img/P039/kf012.jpg" alt="画面 06:21" loading="lazy"><figcaption>画面 06:21</figcaption></figure>
+<p><span class="tx">或者奇偶性。</span><span class="ts">06:22</span></p>
+<p><span class="tx">所以我们尝试计算 X1异或 X2异或 X3异或...直到 Xn。</span><span class="ts">06:24</span></p>
+<figure class="shot"><img src="img/P039/kf013.jpg" alt="画面 06:26" loading="lazy"><figcaption>画面 06:26</figcaption></figure>
+<figure class="shot"><img src="img/P039/kf014.jpg" alt="画面 06:31" loading="lazy"><figcaption>画面 06:31</figcaption></figure>
+<p><span class="tx">如果我们像这样自由建立异或树，则首先计算 X1和 X2的异或。</span><span class="ts">06:34</span></p>
+<figure class="shot"><img src="img/P039/kf015.jpg" alt="画面 06:36" loading="lazy"><figcaption>画面 06:36</figcaption></figure>
+<p><span class="tx">然后是 X3和 X4的异或。</span><span class="ts">06:40</span></p>
+<figure class="shot"><img src="img/P039/kf016.jpg" alt="画面 06:42" loading="lazy"><figcaption>画面 06:42</figcaption></figure>
+<p><span class="tx">而在技术上如果我们只是使用与或非门。</span><span class="ts">06:45</span></p>
+<figure class="shot"><img src="img/P039/kf017.jpg" alt="画面 06:47" loading="lazy"><figcaption>画面 06:47</figcaption></figure>
+<p><span class="tx">我们可能需要几层来计算异或函数而不只是一层。</span><span class="ts">06:50</span></p>
+<figure class="shot"><img src="img/P039/kf018.jpg" alt="画面 06:52" loading="lazy"><figcaption>画面 06:52</figcaption></figure>
+<p><span class="tx">但是使用相对较小的电路，我们可以计算异或等等。</span><span class="ts">06:55</span></p>
+<figure class="shot"><img src="img/P039/kf019.jpg" alt="画面 06:57" loading="lazy"><figcaption>画面 06:57</figcaption></figure>
+<p><span class="tx">然后你可以建立一个真正的异或树。</span><span class="ts">06:59</span></p>
+<figure class="shot"><img src="img/P039/kf020.jpg" alt="画面 07:01" loading="lazy"><figcaption>画面 07:01</figcaption></figure>
+<p><span class="tx">直到最终你有一个电路输出，好吧让我们称之为 Y。</span><span class="ts">07:04</span></p>
+<figure class="shot"><img src="img/P039/kf021.jpg" alt="画面 07:06" loading="lazy"><figcaption>画面 07:06</figcaption></figure>
+<p><span class="tx">输出向量 Y 等于 Y。</span><span class="ts">07:13</span></p>
+<figure class="shot"><img src="img/P039/kf022.jpg" alt="画面 07:15" loading="lazy"><figcaption>画面 07:15</figcaption></figure>
+<p><span class="tx">也就是所有这些输入位的异或或奇偶性。</span><span class="ts">07:16</span></p>
+<figure class="shot"><img src="img/P039/kf023.jpg" alt="画面 07:18" loading="lazy"><figcaption>画面 07:18</figcaption></figure>
+<p><span class="tx">因此为了计算异或，左侧确定的网络将有 logN 阶的复杂度。</span><span class="ts">07:19</span></p>
+<figure class="shot"><img src="img/P039/kf024.jpg" alt="画面 07:21" loading="lazy"><figcaption>画面 07:21</figcaption></figure>
+<p><span class="tx">我们就有了一个异或树。</span><span class="ts">07:25</span></p>
+<figure class="shot"><img src="img/P039/kf025.jpg" alt="画面 07:27" loading="lazy"><figcaption>画面 07:27</figcaption></figure>
+<p><span class="tx">所以在此网络中的节点数或电路组件数人6。</span><span class="ts">07:28</span></p>
+<figure class="shot"><img src="img/P039/kf026.jpg" alt="画面 07:30" loading="lazy"><figcaption>画面 07:30</figcaption></figure>
+<p><span class="tx">或门级数并不是很多。</span><span class="ts">07:31</span></p>
+<figure class="shot"><img src="img/P039/kf027.jpg" alt="画面 07:33" loading="lazy"><figcaption>画面 07:33</figcaption></figure>
+<p><span class="tx">我们并不需要很多门去计算异或。</span><span class="ts">07:34</span></p>
+<figure class="shot"><img src="img/P039/kf028.jpg" alt="画面 07:36" loading="lazy"><figcaption>画面 07:36</figcaption></figure>
+<p><span class="tx">但现在如果我们不能使用具有多层隐藏层的神经网络。</span><span class="ts">07:39</span></p>
+<figure class="shot"><img src="img/P039/kf029.jpg" alt="画面 07:41" loading="lazy"><figcaption>画面 07:41</figcaption></figure>
+<p><span class="tx">如本例对数阶的隐藏层人6。</span><span class="ts">07:44</span></p>
+<figure class="shot"><img src="img/P039/kf030.jpg" alt="画面 07:46" loading="lazy"><figcaption>画面 07:46</figcaption></figure>
+<p><span class="tx">如果我们强制采用一层隐藏层来计算该函数。</span><span class="ts">07:49</span></p>
+<figure class="shot"><img src="img/P039/kf031.jpg" alt="画面 07:51" loading="lazy"><figcaption>画面 07:51</figcaption></figure>
+<p><span class="tx">就像这样那么通过隐藏层。</span><span class="ts">07:54</span></p>
+<figure class="shot"><img src="img/P039/kf032.jpg" alt="画面 07:56" loading="lazy"><figcaption>画面 07:56</figcaption></figure>
+<p><span class="tx">将输出 Y。</span><span class="ts">07:58</span></p>
+<p><span class="tx">那么为了计算出奇偶性或异或函数人6。</span><span class="ts">08:03</span></p>
+<p><span class="tx">因为必然地这些隐藏层将会呈指数级的扩大。</span><span class="ts">08:08</span></p>
+<figure class="shot"><img src="img/P039/kf033.jpg" alt="画面 08:10" loading="lazy"><figcaption>画面 08:10</figcaption></figure>
+<p><span class="tx">我们需要穷举2到 N 种可能性。</span><span class="ts">08:13</span></p>
+<figure class="shot"><img src="img/P039/kf034.jpg" alt="画面 08:15" loading="lazy"><figcaption>画面 08:15</figcaption></figure>
+<p><span class="tx">也就是从2到 N。</span><span class="ts">08:19</span></p>
+<figure class="shot"><img src="img/P039/kf035.jpg" alt="画面 08:21" loading="lazy"><figcaption>画面 08:21</figcaption></figure>
+<p><span class="tx">异或为1或0的输入位的所有可能性。</span><span class="ts">08:24</span></p>
+<figure class="shot"><img src="img/P039/kf036.jpg" alt="画面 08:26" loading="lazy"><figcaption>画面 08:26</figcaption></figure>
+<p><span class="tx">所以我们最终需要一个位数是指数级的隐藏层。</span><span class="ts">08:28</span></p>
+<figure class="shot"><img src="img/P039/kf037.jpg" alt="画面 08:30" loading="lazy"><figcaption>画面 08:30</figcaption></figure>
+<p><span class="tx">我认为技术上你可以用2到 N-1个隐藏单元来做到这点。</span><span class="ts">08:34</span></p>
+<figure class="shot"><img src="img/P039/kf038.jpg" alt="画面 08:36" loading="lazy"><figcaption>画面 08:36</figcaption></figure>
+<p><span class="tx">但2的指数阶显然比常数阶大得多。</span><span class="ts">08:39</span></p>
+<figure class="shot"><img src="img/P039/kf039.jpg" alt="画面 08:41" loading="lazy"><figcaption>画面 08:41</figcaption></figure>
+<p><span class="tx">所以我希望这个例子告诉我们对一些数学函数十。</span><span class="ts">08:44</span></p>
+<figure class="shot"><img src="img/P039/kf040.jpg" alt="画面 08:46" loading="lazy"><figcaption>画面 08:46</figcaption></figure>
+<p><span class="tx">八使用深层网络进行计算比使用浅层网络更容易。</span><span class="ts">08:50</span></p>
+<figure class="shot"><img src="img/P039/kf041.jpg" alt="画面 08:52" loading="lazy"><figcaption>画面 08:52</figcaption></figure>
+<p><span class="tx">实际上我个人发现电路理论很难理解。</span><span class="ts">08:56</span></p>
+<figure class="shot"><img src="img/P039/kf042.jpg" alt="画面 08:58" loading="lazy"><figcaption>画面 08:58</figcaption></figure>
+<p><span class="tx">但它是人们在解释深度学习网络的价值时，经常引用的例子之一。</span><span class="ts">09:01</span></p>
+<figure class="shot"><img src="img/P039/kf043.jpg" alt="画面 09:03" loading="lazy"><figcaption>画面 09:03</figcaption></figure>
+<figure class="shot"><img src="img/P039/kf044.jpg" alt="画面 09:08" loading="lazy"><figcaption>画面 09:08</figcaption></figure>
+<p><span class="tx">除了这个原因之外我认为深度学习这个词。</span><span class="ts">09:12</span></p>
+<p><span class="tx">已经被滥用被炒作了。</span><span class="ts">09:17</span></p>
+<p><span class="tx">神经网络原指有很多的隐藏层的网络。</span><span class="ts">09:23</span></p>
+<p><span class="tx">但深度学习已经是一个很大的概念了，它包罗万象人6。</span><span class="ts">09:27</span></p>
+<p><span class="tx">所以我认为我们应该给原来的神经网络。</span><span class="ts">09:32</span></p>
+<p><span class="tx">就是有很多隐藏层的神经网络，再取一个名字。</span><span class="ts">09:37</span></p>
+<p><span class="tx">还给他本来的面目。</span><span class="ts">09:40</span></p>
+<p><span class="tx">大家都形成了这样一个概念，那就是深度网络确实很有效人6。</span><span class="ts">09:43</span></p>
+<p><span class="tx">有时候人们滥用神经网络弄太多隐藏层了。</span><span class="ts">09:48</span></p>
+<p><span class="tx">但是当我开始解决一个新的问题时，我经常会首先采用甚至是逻辑回。</span><span class="ts">09:52</span></p>
+<p><span class="tx">然后尝试一个或两个的隐藏层。</span><span class="ts">09:56</span></p>
+<p><span class="tx">把它当作超参数。</span><span class="ts">09:59</span></p>
+<p><span class="tx">将其用作我们调整的参数或超参数。</span><span class="ts">10:02</span></p>
+<p><span class="tx">来为我们的神经网络找到合适的深度。</span><span class="ts">10:06</span></p>
+<p><span class="tx">但是在过去的几年中人们发现。</span><span class="ts">10:08</span></p>
+<p><span class="tx">对于某些应用来说，超深的深度神经网络。</span><span class="ts">10:13</span></p>
+<p><span class="tx">有时是（解决）问题的最佳模型。</span><span class="ts">10:18</span></p>
+<p><span class="tx">这就是为什么深度学习看起来管用的原因。</span><span class="ts">10:23</span></p>
+<p><span class="tx">现在让我们看看如何实现正向传播机制。</span><span class="ts">10:28</span></p>
+<p><span class="tx">以及反向传播机制。</span><span class="ts">10:32</span></p>
+</main>
+<nav class="pager"><a href="P038.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P040.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 149 个带时间戳的段落、44 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P038.html" title="上一讲">↑</a><a href="P040.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

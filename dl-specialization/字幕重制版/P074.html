@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 74 讲 3.8 Softmax 回归 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 改善深层神经网络</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 74 讲 3.8 Softmax 回归</h1>
+<p class="lead"><span>课程二 改善深层神经网络</span><span>第三周</span><span>11:47</span><span>分 P 74</span><span>156 段</span><span>114 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P073.html">← 上一讲</a><span class="mid">第 74 / 184 讲</span><a class="next" href="P075.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">到目前为止，我们已经讨论过的分类示例使用了。</span><span class="ts">00:01</span></p>
+<figure class="shot"><img src="img/P074/kf001.jpg" alt="画面 00:03" loading="lazy"><figcaption>画面 00:03</figcaption></figure>
+<p><span class="tx">二分类方法，也就是当你只有两类标签的情况。</span><span class="ts">00:05</span></p>
+<p><span class="tx">这是猫，或者不是猫。</span><span class="ts">00:09</span></p>
+<p><span class="tx">如果我们有多种可能的分类目标呢？</span><span class="ts">00:11</span></p>
+<p><span class="tx">有一种更普遍的逻辑回归的方法叫做 softmax 回归。</span><span class="ts">00:14</span></p>
+<p><span class="tx">这种方法能够让你试图预测一个。</span><span class="ts">00:18</span></p>
+<p><span class="tx">多种分类中的类别时做出预测，而不是识别两类中的类别。</span><span class="ts">00:22</span></p>
+<figure class="shot"><img src="img/P074/kf002.jpg" alt="画面 00:24" loading="lazy"><figcaption>画面 00:24</figcaption></figure>
+<p><span class="tx">假设你不单需要识别猫，你还需要识别狗。</span><span class="ts">00:27</span></p>
+<figure class="shot"><img src="img/P074/kf003.jpg" alt="画面 00:29" loading="lazy"><figcaption>画面 00:29</figcaption></figure>
+<p><span class="tx">因此我将会把这个猫叫做类别1，狗就是类别2，小鸡就是类别3。</span><span class="ts">00:32</span></p>
+<figure class="shot"><img src="img/P074/kf004.jpg" alt="画面 00:34" loading="lazy"><figcaption>画面 00:34</figcaption></figure>
+<p><span class="tx">并且如果一个类别不属于上面这三种。</span><span class="ts">00:39</span></p>
+<p><span class="tx">那么我们把它们分类成类别0。</span><span class="ts">00:41</span></p>
+<figure class="shot"><img src="img/P074/kf005.jpg" alt="画面 00:43" loading="lazy"><figcaption>画面 00:43</figcaption></figure>
+<p><span class="tx">这里显示的图片和他们对应的分类就是一个例子。</span><span class="ts">00:45</span></p>
+<figure class="shot"><img src="img/P074/kf006.jpg" alt="画面 00:47" loading="lazy"><figcaption>画面 00:47</figcaption></figure>
+<p><span class="tx">这一张是小鸡因此它属于类别3。</span><span class="ts">00:50</span></p>
+<figure class="shot"><img src="img/P074/kf007.jpg" alt="画面 00:52" loading="lazy"><figcaption>画面 00:52</figcaption></figure>
+<p><span class="tx">猫是类别1，狗是类别2，而这个就是一只考拉。</span><span class="ts">00:53</span></p>
+<figure class="shot"><img src="img/P074/kf008.jpg" alt="画面 00:55" loading="lazy"><figcaption>画面 00:55</figcaption></figure>
+<p><span class="tx">它不属于任何一类所以分为类别0这是类别3依次类推。</span><span class="ts">00:58</span></p>
+<figure class="shot"><img src="img/P074/kf009.jpg" alt="画面 01:00" loading="lazy"><figcaption>画面 01:00</figcaption></figure>
+<p><span class="tx">些缩写我们将使用·。</span><span class="ts">01:03</span></p>
+<figure class="shot"><img src="img/P074/kf010.jpg" alt="画面 01:05" loading="lazy"><figcaption>画面 01:05</figcaption></figure>
+<p><span class="tx">大写的 C 表示你将要预测的总的类别数。</span><span class="ts">01:08</span></p>
+<figure class="shot"><img src="img/P074/kf011.jpg" alt="画面 01:10" loading="lazy"><figcaption>画面 01:10</figcaption></figure>
+<p><span class="tx">这种情况下你共有4个类别其中包括了一类。</span><span class="ts">01:14</span></p>
+<figure class="shot"><img src="img/P074/kf012.jpg" alt="画面 01:16" loading="lazy"><figcaption>画面 01:16</figcaption></figure>
+<p><span class="tx">不属于3类的任何一类。</span><span class="ts">01:18</span></p>
+<p><span class="tx">那么当你有4个类别时类别序号就是。</span><span class="ts">01:20</span></p>
+<figure class="shot"><img src="img/P074/kf013.jpg" alt="画面 01:22" loading="lazy"><figcaption>画面 01:22</figcaption></figure>
+<figure class="shot"><img src="img/P074/kf014.jpg" alt="画面 01:26" loading="lazy"><figcaption>画面 01:26</figcaption></figure>
+<p><span class="tx">换包话说，就是0，1.2，3。</span><span class="ts">01:29</span></p>
+<p><span class="tx">这种情况下我们就需要构建一个新的神经网络其中输出层是4个。</span><span class="ts">01:32</span></p>
+<figure class="shot"><img src="img/P074/kf015.jpg" alt="画面 01:35" loading="lazy"><figcaption>画面 01:35</figcaption></figure>
+<p><span class="tx">或者说有 C 个输出单元。</span><span class="ts">01:37</span></p>
+<figure class="shot"><img src="img/P074/kf016.jpg" alt="画面 01:39" loading="lazy"><figcaption>画面 01:39</figcaption></figure>
+<figure class="shot"><img src="img/P074/kf017.jpg" alt="画面 01:43" loading="lazy"><figcaption>画面 01:43</figcaption></figure>
+<p><span class="tx">因此输出层 L 的单元数 N 等于4。</span><span class="ts">01:44</span></p>
+<figure class="shot"><img src="img/P074/kf018.jpg" alt="画面 01:46" loading="lazy"><figcaption>画面 01:46</figcaption></figure>
+<p><span class="tx">或者说等于 C。</span><span class="ts">01:49</span></p>
+<figure class="shot"><img src="img/P074/kf019.jpg" alt="画面 01:51" loading="lazy"><figcaption>画面 01:51</figcaption></figure>
+<p><span class="tx">我们想得到的是输出层的单元告诉我们。</span><span class="ts">01:52</span></p>
+<figure class="shot"><img src="img/P074/kf020.jpg" alt="画面 01:54" loading="lazy"><figcaption>画面 01:54</figcaption></figure>
+<p><span class="tx">每个类别的概率。</span><span class="ts">01:57</span></p>
+<figure class="shot"><img src="img/P074/kf021.jpg" alt="画面 01:59" loading="lazy"><figcaption>画面 01:59</figcaption></figure>
+<p><span class="tx">因此这里的第一个单元应该输出的=十。</span><span class="ts">02:01</span></p>
+<figure class="shot"><img src="img/P074/kf022.jpg" alt="画面 02:03" loading="lazy"><figcaption>画面 02:03</figcaption></figure>
+<p><span class="tx">概率就是?其他?类别的概率。</span><span class="ts">02:05</span></p>
+<figure class="shot"><img src="img/P074/kf023.jpg" alt="画面 02:07" loading="lazy"><figcaption>画面 02:07</figcaption></figure>
+<p><span class="tx">给定输入×网络这个节点就会输出概率为猫的概率。</span><span class="ts">02:09</span></p>
+<figure class="shot"><img src="img/P074/kf024.jpg" alt="画面 02:11" loading="lazy"><figcaption>画面 02:11</figcaption></figure>
+<p><span class="tx">这个就会输出 x 是狗的概率二十。</span><span class="ts">02:13</span></p>
+<figure class="shot"><img src="img/P074/kf025.jpg" alt="画面 02:15" loading="lazy"><figcaption>画面 02:15</figcaption></figure>
+<figure class="shot"><img src="img/P074/kf026.jpg" alt="画面 02:19" loading="lazy"><figcaption>画面 02:19</figcaption></figure>
+<p><span class="tx">这里我把小鸡简写为 bc。</span><span class="ts">02:21</span></p>
+<figure class="shot"><img src="img/P074/kf027.jpg" alt="画面 02:23" loading="lazy"><figcaption>画面 02:23</figcaption></figure>
+<p><span class="tx">所以这里输出的层 y 个就是一个4*1维度的向量。</span><span class="ts">02:30</span></p>
+<figure class="shot"><img src="img/P074/kf028.jpg" alt="画面 02:32" loading="lazy"><figcaption>画面 02:32</figcaption></figure>
+<p><span class="tx">因为他有四个输出，代表四个概率。</span><span class="ts">02:37</span></p>
+<figure class="shot"><img src="img/P074/kf029.jpg" alt="画面 02:39" loading="lazy"><figcaption>画面 02:39</figcaption></figure>
+<p><span class="tx">由于输出的概率加和应该是1。</span><span class="ts">02:43</span></p>
+<figure class="shot"><img src="img/P074/kf030.jpg" alt="画面 02:45" loading="lazy"><figcaption>画面 02:45</figcaption></figure>
+<p><span class="tx">标准化的做法就是使你的网络使用。</span><span class="ts">02:51</span></p>
+<figure class="shot"><img src="img/P074/kf031.jpg" alt="画面 02:53" loading="lazy"><figcaption>画面 02:53</figcaption></figure>
+<p><span class="tx">这里的 softmax 层，以及生成这些输出的层。</span><span class="ts">02:56</span></p>
+<figure class="shot"><img src="img/P074/kf032.jpg" alt="画面 02:58" loading="lazy"><figcaption>画面 02:58</figcaption></figure>
+<p><span class="tx">我们先把网络画下来等下回来再看的时候。</span><span class="ts">03:01</span></p>
+<p><span class="tx">就会对 softmax 的作用有一个直观的理解了。</span><span class="ts">03:03</span></p>
+<p><span class="tx">在网络的最后一层。</span><span class="ts">03:07</span></p>
+<p><span class="tx">你需要像往常那样计算每层的线性部分。</span><span class="ts">03:09</span></p>
+<figure class="shot"><img src="img/P074/kf033.jpg" alt="画面 03:11" loading="lazy"><figcaption>画面 03:11</figcaption></figure>
+<p><span class="tx">因此这个就是最后一层的变量。</span><span class="ts">03:14</span></p>
+<figure class="shot"><img src="img/P074/kf034.jpg" alt="画面 03:16" loading="lazy"><figcaption>画面 03:16</figcaption></figure>
+<p><span class="tx">请记住这个大写的 L 层。</span><span class="ts">03:18</span></p>
+<p><span class="tx">像往常一样你计算 w*L 再乘以。</span><span class="ts">03:22</span></p>
+<p><span class="tx">上一层输出的激活层加上一个偏差。</span><span class="ts">03:27</span></p>
+<figure class="shot"><img src="img/P074/kf035.jpg" alt="画面 03:29" loading="lazy"><figcaption>画面 03:29</figcaption></figure>
+<p><span class="tx">现在有了 z。</span><span class="ts">03:33</span></p>
+<p><span class="tx">现在你需要把这个 softmax 激活函数用起来。</span><span class="ts">03:34</span></p>
+<figure class="shot"><img src="img/P074/kf036.jpg" alt="画面 03:36" loading="lazy"><figcaption>画面 03:36</figcaption></figure>
+<p><span class="tx">这个激活函数和 softmax 层有一点不同。</span><span class="ts">03:39</span></p>
+<figure class="shot"><img src="img/P074/kf037.jpg" alt="画面 03:41" loading="lazy"><figcaption>画面 03:41</figcaption></figure>
+<p><span class="tx">但它就是这样。</span><span class="ts">03:44</span></p>
+<p><span class="tx">首先我们计算一个临时的值。</span><span class="ts">03:46</span></p>
+<figure class="shot"><img src="img/P074/kf038.jpg" alt="画面 03:48" loading="lazy"><figcaption>画面 03:48</figcaption></figure>
+<p><span class="tx">这里我们把它叫做 t 就是 e 的 zL 次方。</span><span class="ts">03:51</span></p>
+<figure class="shot"><img src="img/P074/kf039.jpg" alt="画面 03:53" loading="lazy"><figcaption>画面 03:53</figcaption></figure>
+<p><span class="tx">这适用于每个元素。</span><span class="ts">03:55</span></p>
+<p><span class="tx">所以这里的 zL 就是4*1维度的。</span><span class="ts">03:57</span></p>
+<figure class="shot"><img src="img/P074/kf040.jpg" alt="画面 03:57" loading="lazy"><figcaption>画面 03:57</figcaption></figure>
+<p><span class="tx">这里是一个4维的向量。</span><span class="ts">04:01</span></p>
+<p><span class="tx">所以这个的公式就是对所有元素求幂。</span><span class="ts">04:04</span></p>
+<figure class="shot"><img src="img/P074/kf041.jpg" alt="画面 04:06" loading="lazy"><figcaption>画面 04:06</figcaption></figure>
+<p><span class="tx">t 就是一个4*1的向量。</span><span class="ts">04:09</span></p>
+<figure class="shot"><img src="img/P074/kf042.jpg" alt="画面 04:11" loading="lazy"><figcaption>画面 04:11</figcaption></figure>
+<p><span class="tx">这个输出层 a 个[L]。</span><span class="ts">04:14</span></p>
+<p><span class="tx">基本上就是向量 t 但是需要归一化到1。</span><span class="ts">04:15</span></p>
+<figure class="shot"><img src="img/P074/kf043.jpg" alt="画面 04:17" loading="lazy"><figcaption>画面 04:17</figcaption></figure>
+<p><span class="tx">于是 al 就是 e 的 zL 次方除以 J 从1到4的和。</span><span class="ts">04:21</span></p>
+<figure class="shot"><img src="img/P074/kf044.jpg" alt="画面 04:23" loading="lazy"><figcaption>画面 04:23</figcaption></figure>
+<p><span class="tx">由于我们有四个 t 代入的类别。</span><span class="ts">04:29</span></p>
+<figure class="shot"><img src="img/P074/kf045.jpg" alt="画面 04:31" loading="lazy"><figcaption>画面 04:31</figcaption></figure>
+<p><span class="tx">七 i 也就是说我们想要 aL 层也是一个4*1层的向量。</span><span class="ts">04:34</span></p>
+<figure class="shot"><img src="img/P074/kf046.jpg" alt="画面 04:36" loading="lazy"><figcaption>画面 04:36</figcaption></figure>
+<p><span class="tx">七 i 第 i 个元素的向量。</span><span class="ts">04:41</span></p>
+<figure class="shot"><img src="img/P074/kf047.jpg" alt="画面 04:43" loading="lazy"><figcaption>画面 04:43</figcaption></figure>
+<p><span class="tx">七;写出来就是 aL 代入 i。</span><span class="ts">04:45</span></p>
+<p><span class="tx">七就等于 ti 除以 ti 的和。</span><span class="ts">04:51</span></p>
+<p><span class="tx">七;为了避免数学公式不够清晰。</span><span class="ts">04:57</span></p>
+<p><span class="tx">七 i 一个例子来解除大家的疑惑我们接下来将展示。</span><span class="ts">04:59</span></p>
+<figure class="shot"><img src="img/P074/kf048.jpg" alt="画面 05:01" loading="lazy"><figcaption>画面 05:01</figcaption></figure>
+<p><span class="tx">七;为了避免大家不明白。</span><span class="ts">05:03</span></p>
+<p><span class="tx">七现在让我们来看一个特殊的例子。</span><span class="ts">05:04</span></p>
+<figure class="shot"><img src="img/P074/kf049.jpg" alt="画面 05:06" loading="lazy"><figcaption>画面 05:06</figcaption></figure>
+<p><span class="tx">七;假设你计算出了 zL。</span><span class="ts">05:07</span></p>
+<figure class="shot"><img src="img/P074/kf050.jpg" alt="画面 05:09" loading="lazy"><figcaption>画面 05:09</figcaption></figure>
+<p><span class="tx">七 i 而 zL 是一个4维的向量假设是5，2，-1，3。</span><span class="ts">05:11</span></p>
+<p><span class="tx">七 i 我们将要使用这个针对每个元素计算的幂。</span><span class="ts">05:19</span></p>
+<figure class="shot"><img src="img/P074/kf051.jpg" alt="画面 05:21" loading="lazy"><figcaption>画面 05:21</figcaption></figure>
+<p><span class="tx">七 i 计算这个向量 t。</span><span class="ts">05:23</span></p>
+<p><span class="tx">七所以 t 就是这几个 e 的指数形式。</span><span class="ts">05:24</span></p>
+<figure class="shot"><img src="img/P074/kf052.jpg" alt="画面 05:25" loading="lazy"><figcaption>画面 05:25</figcaption></figure>
+<p><span class="tx">七如果你使用计算器计算一下，你就得到了想要的值。</span><span class="ts">05:30</span></p>
+<figure class="shot"><img src="img/P074/kf053.jpg" alt="画面 05:32" loading="lazy"><figcaption>画面 05:32</figcaption></figure>
+<figure class="shot"><img src="img/P074/kf054.jpg" alt="画面 05:35" loading="lazy"><figcaption>画面 05:35</figcaption></figure>
+<p><span class="tx">七于是根据向量 t 得到 aL 的方法就是。</span><span class="ts">05:45</span></p>
+<figure class="shot"><img src="img/P074/kf055.jpg" alt="画面 05:47" loading="lazy"><figcaption>画面 05:47</figcaption></figure>
+<p><span class="tx">七 i 把输入的归一化到1。</span><span class="ts">05:50</span></p>
+<figure class="shot"><img src="img/P074/kf056.jpg" alt="画面 05:52" loading="lazy"><figcaption>画面 05:52</figcaption></figure>
+<p><span class="tx">七 i 如果你把的值加起来。</span><span class="ts">05:53</span></p>
+<p><span class="tx">七 i 这4个数的和大概就是176.3。</span><span class="ts">05:57</span></p>
+<p><span class="tx">七 i 最后 aL 就是这个向量 t。</span><span class="ts">06:04</span></p>
+<p><span class="tx">整体除以176.3。</span><span class="ts">06:10</span></p>
+<p><span class="tx">举个例子，这里的第一个数就是。</span><span class="ts">06:15</span></p>
+<p><span class="tx">结果就是0.842。</span><span class="ts">06:24</span></p>
+<p><span class="tx">也就是说加入这个是 z 的值。</span><span class="ts">06:28</span></p>
+<p><span class="tx">七 i 那么也就是说图片属于类别0的概率是84.2%3。</span><span class="ts">06:33</span></p>
+<figure class="shot"><img src="img/P074/kf057.jpg" alt="画面 06:35" loading="lazy"><figcaption>画面 06:35</figcaption></figure>
+<p><span class="tx">下一个节点就是 e^2除以176.3。</span><span class="ts">06:37</span></p>
+<figure class="shot"><img src="img/P074/kf058.jpg" alt="画面 06:39" loading="lazy"><figcaption>画面 06:39</figcaption></figure>
+<p><span class="tx">结果就是0.042所以就是4.2%的概率。</span><span class="ts">06:43</span></p>
+<figure class="shot"><img src="img/P074/kf059.jpg" alt="画面 06:45" loading="lazy"><figcaption>画面 06:45</figcaption></figure>
+<p><span class="tx">下一个就是 e 个-1除以这个数。</span><span class="ts">06:49</span></p>
+<figure class="shot"><img src="img/P074/kf060.jpg" alt="画面 06:51" loading="lazy"><figcaption>画面 06:51</figcaption></figure>
+<p><span class="tx">最后一个就是 e^3除以这个数就是0.0.1143。</span><span class="ts">06:57</span></p>
+<p><span class="tx">也就是11.4%的概率是类别3。</span><span class="ts">07:05</span></p>
+<figure class="shot"><img src="img/P074/kf061.jpg" alt="画面 07:07" loading="lazy"><figcaption>画面 07:07</figcaption></figure>
+<p><span class="tx">也就是小鸡的概率。</span><span class="ts">07:09</span></p>
+<p><span class="tx">所以我们就得到了类别0，1.2，3的概率。</span><span class="ts">07:11</span></p>
+<figure class="shot"><img src="img/P074/kf062.jpg" alt="画面 07:13" loading="lazy"><figcaption>画面 07:13</figcaption></figure>
+<p><span class="tx">神经网络 aL 的输出也就是 yhat。</span><span class="ts">07:16</span></p>
+<figure class="shot"><img src="img/P074/kf063.jpg" alt="画面 07:18" loading="lazy"><figcaption>画面 07:18</figcaption></figure>
+<p><span class="tx">就是4*1维的向量。</span><span class="ts">07:22</span></p>
+<figure class="shot"><img src="img/P074/kf064.jpg" alt="画面 07:24" loading="lazy"><figcaption>画面 07:24</figcaption></figure>
+<p><span class="tx">其中的元素就是这里的4个数。</span><span class="ts">07:26</span></p>
+<p><span class="tx">然后我们来计算它。</span><span class="ts">07:30</span></p>
+<p><span class="tx">七 i 这个算法通过向量 zL 计算出总和为1的四个概率。</span><span class="ts">07:32</span></p>
+<figure class="shot"><img src="img/P074/kf065.jpg" alt="画面 07:34" loading="lazy"><figcaption>画面 07:34</figcaption></figure>
+<p><span class="tx">七 i 并且如果我们总结一下从 zL 到 aL 的计算过程3。</span><span class="ts">07:39</span></p>
+<figure class="shot"><img src="img/P074/kf066.jpg" alt="画面 07:41" loading="lazy"><figcaption>画面 07:41</figcaption></figure>
+<p><span class="tx">这整个的计算过程从计算幂。</span><span class="ts">07:43</span></p>
+<figure class="shot"><img src="img/P074/kf067.jpg" alt="画面 07:45" loading="lazy"><figcaption>画面 07:45</figcaption></figure>
+<p><span class="tx">到得出临时变量再做归一化。</span><span class="ts">07:48</span></p>
+<p><span class="tx">七 i 我们可以把这个过程总结为一个 softmax 激活函数。</span><span class="ts">07:53</span></p>
+<figure class="shot"><img src="img/P074/kf068.jpg" alt="画面 07:55" loading="lazy"><figcaption>画面 07:55</figcaption></figure>
+<p><span class="tx">假设 aL 等于向量 zL 的激活函数 g。</span><span class="ts">07:58</span></p>
+<figure class="shot"><img src="img/P074/kf069.jpg" alt="画面 08:00" loading="lazy"><figcaption>画面 08:00</figcaption></figure>
+<p><span class="tx">这个激活函数不同之处在于。</span><span class="ts">08:04</span></p>
+<figure class="shot"><img src="img/P074/kf070.jpg" alt="画面 08:06" loading="lazy"><figcaption>画面 08:06</figcaption></figure>
+<p><span class="tx">这个函数 g 需要输入一个4*1的向量。</span><span class="ts">08:09</span></p>
+<figure class="shot"><img src="img/P074/kf071.jpg" alt="画面 08:11" loading="lazy"><figcaption>画面 08:11</figcaption></figure>
+<p><span class="tx">也会输出一个4*1的向量。</span><span class="ts">08:13</span></p>
+<p><span class="tx">以前我们的激活通常是接收单行输入1子6·了。</span><span class="ts">08:16</span></p>
+<figure class="shot"><img src="img/P074/kf072.jpg" alt="画面 08:18" loading="lazy"><figcaption>画面 08:18</figcaption></figure>
+<p><span class="tx">七 i 就是输入一个实数然后输出一个实数1子6了。</span><span class="ts">08:21</span></p>
+<figure class="shot"><img src="img/P074/kf073.jpg" alt="画面 08:23" loading="lazy"><figcaption>画面 08:23</figcaption></figure>
+<p><span class="tx">softmax 函数的不同之处就是。</span><span class="ts">08:25</span></p>
+<figure class="shot"><img src="img/P074/kf074.jpg" alt="画面 08:27" loading="lazy"><figcaption>画面 08:27</figcaption></figure>
+<p><span class="tx">化由于它需要把输出归。</span><span class="ts">08:29</span></p>
+<figure class="shot"><img src="img/P074/kf075.jpg" alt="画面 08:31" loading="lazy"><figcaption>画面 08:31</figcaption></figure>
+<p><span class="tx">以及输入输出都是向量。</span><span class="ts">08:33</span></p>
+<figure class="shot"><img src="img/P074/kf076.jpg" alt="画面 08:35" loading="lazy"><figcaption>画面 08:35</figcaption></figure>
+<p><span class="tx">因此 softmax 分类器还能代表什么呢？</span><span class="ts">08:36</span></p>
+<figure class="shot"><img src="img/P074/kf077.jpg" alt="画面 08:39" loading="lazy"><figcaption>画面 08:39</figcaption></figure>
+<p><span class="tx">现在我将向你们展示一些例子其中输入是×1和 x2。</span><span class="ts">08:40</span></p>
+<figure class="shot"><img src="img/P074/kf078.jpg" alt="画面 08:42" loading="lazy"><figcaption>画面 08:42</figcaption></figure>
+<p><span class="tx">这些输入直接送入一个 softmax 层。</span><span class="ts">08:44</span></p>
+<figure class="shot"><img src="img/P074/kf079.jpg" alt="画面 08:46" loading="lazy"><figcaption>画面 08:46</figcaption></figure>
+<p><span class="tx">它相比输出 yhat 有三四个或者更多的输出节点。</span><span class="ts">08:49</span></p>
+<figure class="shot"><img src="img/P074/kf080.jpg" alt="画面 08:51" loading="lazy"><figcaption>画面 08:51</figcaption></figure>
+<p><span class="tx">所以我将会向你展示一个没有隐藏层的网络。</span><span class="ts">08:54</span></p>
+<figure class="shot"><img src="img/P074/kf081.jpg" alt="画面 08:56" loading="lazy"><figcaption>画面 08:56</figcaption></figure>
+<p><span class="tx">他的作用就是计算 z1=w1*x+b。</span><span class="ts">08:59</span></p>
+<figure class="shot"><img src="img/P074/kf082.jpg" alt="画面 09:01" loading="lazy"><figcaption>画面 09:01</figcaption></figure>
+<p><span class="tx">输出的 a1。</span><span class="ts">09:05</span></p>
+<p><span class="tx">或者说 y_hat 就是在 z1上使用 softmax 激活函数。</span><span class="ts">09:08</span></p>
+<figure class="shot"><img src="img/P074/kf083.jpg" alt="画面 09:10" loading="lazy"><figcaption>画面 09:10</figcaption></figure>
+<p><span class="tx">所以这个没有隐藏层的神经网络。</span><span class="ts">09:14</span></p>
+<p><span class="tx">立该可以让你有一个关于 softmax 函数意义的直观感觉。</span><span class="ts">09:16</span></p>
+<figure class="shot"><img src="img/P074/kf084.jpg" alt="画面 09:18" loading="lazy"><figcaption>画面 09:18</figcaption></figure>
+<p><span class="tx">这里是一个例子：输入×1和 x2。</span><span class="ts">09:21</span></p>
+<figure class="shot"><img src="img/P074/kf085.jpg" alt="画面 09:23" loading="lazy"><figcaption>画面 09:23</figcaption></figure>
+<p><span class="tx">一个输出类别 C=3的 softmax 层可以代表。</span><span class="ts">09:24</span></p>
+<figure class="shot"><img src="img/P074/kf086.jpg" alt="画面 09:26" loading="lazy"><figcaption>画面 09:26</figcaption></figure>
+<p><span class="tx">这种形式的决策边界。</span><span class="ts">09:29</span></p>
+<figure class="shot"><img src="img/P074/kf087.jpg" alt="画面 09:31" loading="lazy"><figcaption>画面 09:31</figcaption></figure>
+<p><span class="tx">请注意这是一种线性决策边界。</span><span class="ts">09:32</span></p>
+<p><span class="tx">但是它可以把我们的数据区分为三类。</span><span class="ts">09:36</span></p>
+<figure class="shot"><img src="img/P074/kf088.jpg" alt="画面 09:38" loading="lazy"><figcaption>画面 09:38</figcaption></figure>
+<p><span class="tx">这个图中我们所做的就是。</span><span class="ts">09:40</span></p>
+<figure class="shot"><img src="img/P074/kf089.jpg" alt="画面 09:42" loading="lazy"><figcaption>画面 09:42</figcaption></figure>
+<p><span class="tx">选择图中展示的训练数据。</span><span class="ts">09:45</span></p>
+<figure class="shot"><img src="img/P074/kf090.jpg" alt="画面 09:47" loading="lazy"><figcaption>画面 09:47</figcaption></figure>
+<p><span class="tx">使用数据的三种标签训练这个 softmax 分类器。</span><span class="ts">09:48</span></p>
+<figure class="shot"><img src="img/P074/kf091.jpg" alt="画面 09:50" loading="lazy"><figcaption>画面 09:50</figcaption></figure>
+<p><span class="tx">图中的颜色显示了。</span><span class="ts">09:53</span></p>
+<p><span class="tx">分类器输出的闯值输入的颜色。</span><span class="ts">09:55</span></p>
+<figure class="shot"><img src="img/P074/kf092.jpg" alt="画面 09:57" loading="lazy"><figcaption>画面 09:57</figcaption></figure>
+<p><span class="tx">是基于三种输出中概率最高的那种。</span><span class="ts">10:00</span></p>
+<figure class="shot"><img src="img/P074/kf093.jpg" alt="画面 10:02" loading="lazy"><figcaption>画面 10:02</figcaption></figure>
+<p><span class="tx">这就是一种泛化的逻辑回归。</span><span class="ts">10:04</span></p>
+<figure class="shot"><img src="img/P074/kf094.jpg" alt="画面 10:06" loading="lazy"><figcaption>画面 10:06</figcaption></figure>
+<p><span class="tx">它使用一种类似线性的决策边界。</span><span class="ts">10:08</span></p>
+<figure class="shot"><img src="img/P074/kf095.jpg" alt="画面 10:10" loading="lazy"><figcaption>画面 10:10</figcaption></figure>
+<p><span class="tx">分类结果不只是只有0和1的两类结果还可以是0，1，2。</span><span class="ts">10:12</span></p>
+<figure class="shot"><img src="img/P074/kf096.jpg" alt="画面 10:14" loading="lazy"><figcaption>画面 10:14</figcaption></figure>
+<p><span class="tx">这是 softmax 可以代表决策边界的另一个例子。</span><span class="ts">10:17</span></p>
+<figure class="shot"><img src="img/P074/kf097.jpg" alt="画面 10:20" loading="lazy"><figcaption>画面 10:20</figcaption></figure>
+<p><span class="tx">使用三个分类。</span><span class="ts">10:21</span></p>
+<figure class="shot"><img src="img/P074/kf098.jpg" alt="画面 10:23" loading="lazy"><figcaption>画面 10:23</figcaption></figure>
+<p><span class="tx">这里还有另一种但是直觉告诉我们。</span><span class="ts">10:24</span></p>
+<figure class="shot"><img src="img/P074/kf099.jpg" alt="画面 10:27" loading="lazy"><figcaption>画面 10:27</figcaption></figure>
+<p><span class="tx">两类之间的决策边界是线性的。</span><span class="ts">10:29</span></p>
+<figure class="shot"><img src="img/P074/kf100.jpg" alt="画面 10:31" loading="lazy"><figcaption>画面 10:31</figcaption></figure>
+<p><span class="tx">这就是为什么你看的例子中。</span><span class="ts">10:35</span></p>
+<figure class="shot"><img src="img/P074/kf101.jpg" alt="画面 10:37" loading="lazy"><figcaption>画面 10:37</figcaption></figure>
+<p><span class="tx">黄色和其他分类之间的分类界面是线性的。</span><span class="ts">10:39</span></p>
+<figure class="shot"><img src="img/P074/kf102.jpg" alt="画面 10:41" loading="lazy"><figcaption>画面 10:41</figcaption></figure>
+<p><span class="tx">紫色和红色直接也是线性的黄色和紫色之间也是线性的。</span><span class="ts">10:43</span></p>
+<figure class="shot"><img src="img/P074/kf103.jpg" alt="画面 10:45" loading="lazy"><figcaption>画面 10:45</figcaption></figure>
+<p><span class="tx">但是它能使用这照片不同的线性函数。</span><span class="ts">10:47</span></p>
+<figure class="shot"><img src="img/P074/kf104.jpg" alt="画面 10:49" loading="lazy"><figcaption>画面 10:49</figcaption></figure>
+<p><span class="tx">来把数据区分为不同类别。</span><span class="ts">10:50</span></p>
+<figure class="shot"><img src="img/P074/kf105.jpg" alt="画面 10:52" loading="lazy"><figcaption>画面 10:52</figcaption></figure>
+<p><span class="tx">我们来看一个有更多分类的例子。</span><span class="ts">10:53</span></p>
+<p><span class="tx">这是一个有分类数 C=4的例子。</span><span class="ts">10:56</span></p>
+<figure class="shot"><img src="img/P074/kf106.jpg" alt="画面 10:57" loading="lazy"><figcaption>画面 10:57</figcaption></figure>
+<p><span class="tx">其中绿色的类别和 softmax 仍然可以代表。</span><span class="ts">10:59</span></p>
+<figure class="shot"><img src="img/P074/kf107.jpg" alt="画面 11:01" loading="lazy"><figcaption>画面 11:01</figcaption></figure>
+<p><span class="tx">不同类别直接的线性决策平面品。</span><span class="ts">11:04</span></p>
+<figure class="shot"><img src="img/P074/kf108.jpg" alt="画面 11:06" loading="lazy"><figcaption>画面 11:06</figcaption></figure>
+<p><span class="tx">这是另一个例子其中 C=6品。</span><span class="ts">11:08</span></p>
+<figure class="shot"><img src="img/P074/kf109.jpg" alt="画面 11:10" loading="lazy"><figcaption>画面 11:10</figcaption></figure>
+<figure class="shot"><img src="img/P074/kf110.jpg" alt="画面 11:15" loading="lazy"><figcaption>画面 11:15</figcaption></figure>
+<p><span class="tx">这些图展示了 softmax 分类器在没有隐藏层的时候。</span><span class="ts">11:16</span></p>
+<figure class="shot"><img src="img/P074/kf111.jpg" alt="画面 11:18" loading="lazy"><figcaption>画面 11:18</figcaption></figure>
+<p><span class="tx">可以做什么当然有的网络会更深。</span><span class="ts">11:21</span></p>
+<figure class="shot"><img src="img/P074/kf112.jpg" alt="画面 11:23" loading="lazy"><figcaption>画面 11:23</figcaption></figure>
+<p><span class="tx">有更多的隐藏层以及更多的隐藏单元。</span><span class="ts">11:25</span></p>
+<figure class="shot"><img src="img/P074/kf113.jpg" alt="画面 11:27" loading="lazy"><figcaption>画面 11:27</figcaption></figure>
+<p><span class="tx">然后你就可以发现更复杂的非线性决策平面来区分。</span><span class="ts">11:29</span></p>
+<figure class="shot"><img src="img/P074/kf114.jpg" alt="画面 11:31" loading="lazy"><figcaption>画面 11:31</figcaption></figure>
+<p><span class="tx">这些不同的类别。</span><span class="ts">11:33</span></p>
+<p><span class="tx">我希望这部分的讲解可以让你直观的理解在网络中的。</span><span class="ts">11:36</span></p>
+<p><span class="tx">softmax 激活函数的工作原理。</span><span class="ts">11:38</span></p>
+<p><span class="tx">下个视频。</span><span class="ts">11:42</span></p>
+<p><span class="tx">让我们来看一下如何训练一个带有 softmax 层的神经网络。</span><span class="ts">11:43</span></p>
+</main>
+<nav class="pager"><a href="P073.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P075.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 156 个带时间戳的段落、114 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P073.html" title="上一讲">↑</a><a href="P075.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

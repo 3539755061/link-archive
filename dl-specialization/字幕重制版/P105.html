@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 105 讲 1.5 卷积步长 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程四 卷积神经网络</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 105 讲 1.5 卷积步长</h1>
+<p class="lead"><span>课程四 卷积神经网络</span><span>第一周</span><span>9:02</span><span>分 P 105</span><span>119 段</span><span>82 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P104.html">← 上一讲</a><span class="mid">第 105 / 184 讲</span><a class="next" href="P106.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">Strided（带步长的）卷积是在卷积神经网络中。</span><span class="ts">00:01</span></p>
+<p><span class="tx">组成基础卷积模块的另一部分。</span><span class="ts">00:05</span></p>
+<p><span class="tx">请看这个例子。</span><span class="ts">00:10</span></p>
+<p><span class="tx">假设你想用3X3过滤器对这个7X7的图片进行卷积。</span><span class="ts">00:12</span></p>
+<figure class="shot"><img src="img/P105/kf001.jpg" alt="画面 00:14" loading="lazy"><figcaption>画面 00:14</figcaption></figure>
+<p><span class="tx">除了使用平常的方式。</span><span class="ts">00:17</span></p>
+<figure class="shot"><img src="img/P105/kf002.jpg" alt="画面 00:19" loading="lazy"><figcaption>画面 00:19</figcaption></figure>
+<p><span class="tx">我们这次用2为步长的方式进行卷积。</span><span class="ts">00:20</span></p>
+<figure class="shot"><img src="img/P105/kf003.jpg" alt="画面 00:22" loading="lazy"><figcaption>画面 00:22</figcaption></figure>
+<p><span class="tx">这意味着，在左上角3X3的区域进行元素间相乘是不变的。</span><span class="ts">00:24</span></p>
+<figure class="shot"><img src="img/P105/kf004.jpg" alt="画面 00:28" loading="lazy"><figcaption>画面 00:28</figcaption></figure>
+<p><span class="tx">之后把这些乘积相加得到91。</span><span class="ts">00:30</span></p>
+<figure class="shot"><img src="img/P105/kf005.jpg" alt="画面 00:32" loading="lazy"><figcaption>画面 00:32</figcaption></figure>
+<p><span class="tx">但是，这次不把蓝色区域移动一个步长。</span><span class="ts">00:36</span></p>
+<figure class="shot"><img src="img/P105/kf006.jpg" alt="画面 00:38" loading="lazy"><figcaption>画面 00:38</figcaption></figure>
+<p><span class="tx">而是将蓝色区域移动两个步长。</span><span class="ts">00:39</span></p>
+<figure class="shot"><img src="img/P105/kf007.jpg" alt="画面 00:41" loading="lazy"><figcaption>画面 00:41</figcaption></figure>
+<p><span class="tx">这样，我们移动两步到了新的位置。</span><span class="ts">00:42</span></p>
+<p><span class="tx">注意到蓝色区域的左上角从这个位置到这个位置。</span><span class="ts">00:46</span></p>
+<figure class="shot"><img src="img/P105/kf008.jpg" alt="画面 00:48" loading="lazy"><figcaption>画面 00:48</figcaption></figure>
+<p><span class="tx">跳过了一个元素。</span><span class="ts">00:52</span></p>
+<p><span class="tx">之后进行和平常一样，进行元素间相乘，并把结果相加得到100。</span><span class="ts">00:53</span></p>
+<figure class="shot"><img src="img/P105/kf009.jpg" alt="画面 00:55" loading="lazy"><figcaption>画面 00:55</figcaption></figure>
+<p><span class="tx">现在我们要重复进行刚才的操作。</span><span class="ts">01:00</span></p>
+<p><span class="tx">确保蓝色区域跳过两个步长。</span><span class="ts">01:01</span></p>
+<figure class="shot"><img src="img/P105/kf010.jpg" alt="画面 01:02" loading="lazy"><figcaption>画面 01:02</figcaption></figure>
+<p><span class="tx">移到这里，得到83。</span><span class="ts">01:05</span></p>
+<figure class="shot"><img src="img/P105/kf011.jpg" alt="画面 01:07" loading="lazy"><figcaption>画面 01:07</figcaption></figure>
+<p><span class="tx">现在，我要将蓝色区域移到下一行。</span><span class="ts">01:09</span></p>
+<p><span class="tx">再一次移动两个步长。</span><span class="ts">01:12</span></p>
+<p><span class="tx">而不是移动一个步长。这样，蓝色区域被移到这里。</span><span class="ts">01:14</span></p>
+<p><span class="tx">注意我们是跳过了一个步长的。这样，这部分卷积值为69。</span><span class="ts">01:18</span></p>
+<figure class="shot"><img src="img/P105/kf012.jpg" alt="画面 01:20" loading="lazy"><figcaption>画面 01:20</figcaption></figure>
+<p><span class="tx">现在，再一次跳过两个步长。</span><span class="ts">01:25</span></p>
+<p><span class="tx">这个结果为91，下一个为127。</span><span class="ts">01:28</span></p>
+<figure class="shot"><img src="img/P105/kf013.jpg" alt="画面 01:29" loading="lazy"><figcaption>画面 01:29</figcaption></figure>
+<p><span class="tx">最后一行的三个结果为44，72，74。</span><span class="ts">01:32</span></p>
+<figure class="shot"><img src="img/P105/kf014.jpg" alt="画面 01:38" loading="lazy"><figcaption>画面 01:38</figcaption></figure>
+<p><span class="tx">这样，我们用3X3的过滤器对7X7的矩阵进行卷积。</span><span class="ts">01:39</span></p>
+<figure class="shot"><img src="img/P105/kf015.jpg" alt="画面 01:41" loading="lazy"><figcaption>画面 01:41</figcaption></figure>
+<p><span class="tx">得到了一个3X3的输出。</span><span class="ts">01:44</span></p>
+<figure class="shot"><img src="img/P105/kf016.jpg" alt="画面 01:46" loading="lazy"><figcaption>画面 01:46</figcaption></figure>
+<p><span class="tx">输入和输出的维度间的关系可以用以下的方程进行表示。</span><span class="ts">01:50</span></p>
+<figure class="shot"><img src="img/P105/kf017.jpg" alt="画面 01:52" loading="lazy"><figcaption>画面 01:52</figcaption></figure>
+<p><span class="tx">如果你有一个 NxN 大小的图像。</span><span class="ts">01:55</span></p>
+<p><span class="tx">用一个 FxF 大小的过滤器对这个图像进行卷积。</span><span class="ts">01:57</span></p>
+<figure class="shot"><img src="img/P105/kf018.jpg" alt="画面 01:59" loading="lazy"><figcaption>画面 01:59</figcaption></figure>
+<p><span class="tx">对图像使用 p 层填充，并假设步长为 S。在这个例子中。</span><span class="ts">02:01</span></p>
+<figure class="shot"><img src="img/P105/kf019.jpg" alt="画面 02:03" loading="lazy"><figcaption>画面 02:03</figcaption></figure>
+<p><span class="tx">S 为2。此时，得到的结果的维度为 N+2P-F。</span><span class="ts">02:10</span></p>
+<figure class="shot"><img src="img/P105/kf020.jpg" alt="画面 02:12" loading="lazy"><figcaption>画面 02:12</figcaption></figure>
+<p><span class="tx">由于每次要移动 S 步长。</span><span class="ts">02:18</span></p>
+<figure class="shot"><img src="img/P105/kf021.jpg" alt="画面 02:20" loading="lazy"><figcaption>画面 02:20</figcaption></figure>
+<p><span class="tx">而不是一步步进行。</span><span class="ts">02:21</span></p>
+<p><span class="tx">所以要除以 S，再加上1后得到这个公式。现在可以应用这个公式。</span><span class="ts">02:23</span></p>
+<figure class="shot"><img src="img/P105/kf022.jpg" alt="画面 02:25" loading="lazy"><figcaption>画面 02:25</figcaption></figure>
+<p><span class="tx">在我们的例子中，7+0-3。</span><span class="ts">02:30</span></p>
+<figure class="shot"><img src="img/P105/kf023.jpg" alt="画面 02:32" loading="lazy"><figcaption>画面 02:32</figcaption></figure>
+<p><span class="tx">得4，再除以2，再加上1，等于。</span><span class="ts">02:38</span></p>
+<p><span class="tx">这就是为什么我们得到这个3X3的输出矩阵。</span><span class="ts">02:50</span></p>
+<figure class="shot"><img src="img/P105/kf024.jpg" alt="画面 02:52" loading="lazy"><figcaption>画面 02:52</figcaption></figure>
+<p><span class="tx">还有一个细节，如果这个分数中，分子不能被分母整除得到整数怎么办？=一十。</span><span class="ts">02:55</span></p>
+<figure class="shot"><img src="img/P105/kf025.jpg" alt="画面 02:57" loading="lazy"><figcaption>画面 02:57</figcaption></figure>
+<p><span class="tx">这时，我们可以向下取整。</span><span class="ts">03:03</span></p>
+<p><span class="tx">St 人：用这个标志表示对于某个值向下取整。</span><span class="ts">03:05</span></p>
+<figure class="shot"><img src="img/P105/kf026.jpg" alt="画面 03:07" loading="lazy"><figcaption>画面 03:07</figcaption></figure>
+<figure class="shot"><img src="img/P105/kf027.jpg" alt="画面 03:13" loading="lazy"><figcaption>画面 03:13</figcaption></figure>
+<p><span class="tx">它表示最接近 z 的小于 z 的整数。</span><span class="ts">03:15</span></p>
+<figure class="shot"><img src="img/P105/kf028.jpg" alt="画面 03:17" loading="lazy"><figcaption>画面 03:17</figcaption></figure>
+<p><span class="tx">之所以这样，是因为=一十。</span><span class="ts">03:19</span></p>
+<p><span class="tx">蓝色区域被像素或补充的元素填满时，得到的是正数七一=2七。</span><span class="ts">03:22</span></p>
+<figure class="shot"><img src="img/P105/kf029.jpg" alt="画面 03:24" loading="lazy"><figcaption>画面 03:24</figcaption></figure>
+<p><span class="tx">如果蓝色区域七一=2。</span><span class="ts">03:27</span></p>
+<figure class="shot"><img src="img/P105/kf030.jpg" alt="画面 03:29" loading="lazy"><figcaption>画面 03:29</figcaption></figure>
+<p><span class="tx">Ste 部分没有被图像或图像加填充部分覆盖二一十。</span><span class="ts">03:30</span></p>
+<figure class="shot"><img src="img/P105/kf031.jpg" alt="画面 03:32" loading="lazy"><figcaption>画面 03:32</figcaption></figure>
+<p><span class="tx">就这样落在外部的时候，我们不能进行计算二一十。</span><span class="ts">03:33</span></p>
+<figure class="shot"><img src="img/P105/kf032.jpg" alt="画面 03:35" loading="lazy"><figcaption>画面 03:35</figcaption></figure>
+<p><span class="tx">这说明，3X3的过滤器二一十。</span><span class="ts">03:36</span></p>
+<figure class="shot"><img src="img/P105/kf033.jpg" alt="画面 03:38" loading="lazy"><figcaption>画面 03:38</figcaption></figure>
+<p><span class="tx">必须全部落在原图像七。</span><span class="ts">03:42</span></p>
+<figure class="shot"><img src="img/P105/kf034.jpg" alt="画面 03:44" loading="lazy"><figcaption>画面 03:44</figcaption></figure>
+<p><span class="tx">或原图像加上填充的范围之内=一十七。</span><span class="ts">03:45</span></p>
+<figure class="shot"><img src="img/P105/kf035.jpg" alt="画面 03:47" loading="lazy"><figcaption>画面 03:47</figcaption></figure>
+<p><span class="tx">就形成了这样的约定。</span><span class="ts">03:48</span></p>
+<p><span class="tx">SteS 之后，计算输出维度的正确做法是。</span><span class="ts">03:50</span></p>
+<figure class="shot"><img src="img/P105/kf036.jpg" alt="画面 03:52" loading="lazy"><figcaption>画面 03:52</figcaption></figure>
+<p><span class="tx">S 如果(N+2P-F)/S 不是整数的话，则将其向下取整。二。</span><span class="ts">03:56</span></p>
+<figure class="shot"><img src="img/P105/kf037.jpg" alt="画面 03:58" loading="lazy"><figcaption>画面 03:58</figcaption></figure>
+<p><span class="tx">总结一下维度的计算。</span><span class="ts">04:02</span></p>
+<figure class="shot"><img src="img/P105/kf038.jpg" alt="画面 04:04" loading="lazy"><figcaption>画面 04:04</figcaption></figure>
+<p><span class="tx">如果你有一个 NxN 的图像或矩阵。</span><span class="ts">04:05</span></p>
+<figure class="shot"><img src="img/P105/kf039.jpg" alt="画面 04:07" loading="lazy"><figcaption>画面 04:07</figcaption></figure>
+<p><span class="tx">将其填充 P 层元素后，用 FxF 大小的过滤器，以步长为 S 的方式。</span><span class="ts">04:08</span></p>
+<figure class="shot"><img src="img/P105/kf040.jpg" alt="画面 04:10" loading="lazy"><figcaption>画面 04:10</figcaption></figure>
+<p><span class="tx">进行卷积。输出的矩阵大小为（N+2P-F)/S+1）。</span><span class="ts">04:13</span></p>
+<figure class="shot"><img src="img/P105/kf041.jpg" alt="画面 04:15" loading="lazy"><figcaption>画面 04:15</figcaption></figure>
+<p><span class="tx">我们可以选择这些数的数值，使结果为整数。</span><span class="ts">04:17</span></p>
+<figure class="shot"><img src="img/P105/kf042.jpg" alt="画面 04:19" loading="lazy"><figcaption>画面 04:19</figcaption></figure>
+<p><span class="tx">尽管你不必考虑这些。使用向下取整也是很正常的。</span><span class="ts">04:21</span></p>
+<figure class="shot"><img src="img/P105/kf043.jpg" alt="画面 04:23" loading="lazy"><figcaption>画面 04:23</figcaption></figure>
+<p><span class="tx">但是如果你想的话，你尝试一些 N，F，P，S 的值。</span><span class="ts">04:28</span></p>
+<figure class="shot"><img src="img/P105/kf044.jpg" alt="画面 04:30" loading="lazy"><figcaption>画面 04:30</figcaption></figure>
+<p><span class="tx">来说服自己。</span><span class="ts">04:33</span></p>
+<figure class="shot"><img src="img/P105/kf045.jpg" alt="画面 04:35" loading="lazy"><figcaption>画面 04:35</figcaption></figure>
+<p><span class="tx">这个公式可以得到正确的维度。</span><span class="ts">04:36</span></p>
+<p><span class="tx">现在，在继续之前。</span><span class="ts">04:42</span></p>
+<p><span class="tx">因为你们要自己实现卷积神经网络，所以。</span><span class="ts">04:46</span></p>
+<figure class="shot"><img src="img/P105/kf046.jpg" alt="画面 04:48" loading="lazy"><figcaption>画面 04:48</figcaption></figure>
+<p><span class="tx">我要做点关于交叉相关与卷积的说明。</span><span class="ts">04:50</span></p>
+<figure class="shot"><img src="img/P105/kf047.jpg" alt="画面 04:52" loading="lazy"><figcaption>画面 04:52</figcaption></figure>
+<p><span class="tx">如果你读不同的数学课本或是信号处理的课本。</span><span class="ts">04:54</span></p>
+<figure class="shot"><img src="img/P105/kf048.jpg" alt="画面 04:56" loading="lazy"><figcaption>画面 04:56</figcaption></figure>
+<p><span class="tx">在符号表示上，本课程可能与其有不一致的情况。</span><span class="ts">05:00</span></p>
+<figure class="shot"><img src="img/P105/kf049.jpg" alt="画面 05:02" loading="lazy"><figcaption>画面 05:02</figcaption></figure>
+<p><span class="tx">如果你看标准的数学课本。</span><span class="ts">05:06</span></p>
+<p><span class="tx">对于卷积的定义，其实在做元素间相乘并求和的之前。</span><span class="ts">05:08</span></p>
+<figure class="shot"><img src="img/P105/kf050.jpg" alt="画面 05:10" loading="lazy"><figcaption>画面 05:10</figcaption></figure>
+<p><span class="tx">例如在用这个3x3的过滤器对6x6矩阵进行卷积之前。</span><span class="ts">05:13</span></p>
+<figure class="shot"><img src="img/P105/kf051.jpg" alt="画面 05:15" loading="lazy"><figcaption>画面 05:15</figcaption></figure>
+<p><span class="tx">你其实需要做另外一个步奏。</span><span class="ts">05:17</span></p>
+<figure class="shot"><img src="img/P105/kf052.jpg" alt="画面 05:19" loading="lazy"><figcaption>画面 05:19</figcaption></figure>
+<p><span class="tx">你先将3x3过滤器沿水平轴进行翻转。</span><span class="ts">05:21</span></p>
+<figure class="shot"><img src="img/P105/kf053.jpg" alt="画面 05:23" loading="lazy"><figcaption>画面 05:23</figcaption></figure>
+<p><span class="tx">同样对竖直轴进行翻转。这样3，4，5，1，0，2，-1，9，7会。</span><span class="ts">05:25</span></p>
+<figure class="shot"><img src="img/P105/kf054.jpg" alt="画面 05:27" loading="lazy"><figcaption>画面 05:27</figcaption></figure>
+<p><span class="tx">变成，3到这，4到这。</span><span class="ts">05:31</span></p>
+<figure class="shot"><img src="img/P105/kf055.jpg" alt="画面 05:33" loading="lazy"><figcaption>画面 05:33</figcaption></figure>
+<p><span class="tx">5到这。之后是第二行。</span><span class="ts">05:39</span></p>
+<p><span class="tx">q 这样就将3x3过滤器。</span><span class="ts">05:50</span></p>
+<figure class="shot"><img src="img/P105/kf056.jpg" alt="画面 05:52" loading="lazy"><figcaption>画面 05:52</figcaption></figure>
+<p><span class="tx">对水平和竖直轴进行镜像映射一。</span><span class="ts">05:54</span></p>
+<p><span class="tx">之后，·将其放进矩阵中，放到这。</span><span class="ts">05:59</span></p>
+<figure class="shot"><img src="img/P105/kf057.jpg" alt="画面 06:01" loading="lazy"><figcaption>画面 06:01</figcaption></figure>
+<p><span class="tx">计算结果。</span><span class="ts">06:05</span></p>
+<figure class="shot"><img src="img/P105/kf058.jpg" alt="画面 06:07" loading="lazy"><figcaption>画面 06:07</figcaption></figure>
+<p><span class="tx">加上7乘以5，以此类推。</span><span class="ts">06:11</span></p>
+<p><span class="tx">计算出这些值是为了。</span><span class="ts">06:16</span></p>
+<p><span class="tx">计算4×4输出矩阵中的左上角元素。</span><span class="ts">06:20</span></p>
+<figure class="shot"><img src="img/P105/kf059.jpg" alt="画面 06:22" loading="lazy"><figcaption>画面 06:22</figcaption></figure>
+<p><span class="tx">之后将这九个值。</span><span class="ts">06:26</span></p>
+<figure class="shot"><img src="img/P105/kf060.jpg" alt="画面 06:28" loading="lazy"><figcaption>画面 06:28</figcaption></figure>
+<p><span class="tx">右移一个步长，以此类推。</span><span class="ts">06:32</span></p>
+<p><span class="tx">我们在本视频中定义的卷积操作。</span><span class="ts">06:36</span></p>
+<p><span class="tx">9将翻转操作省略了。</span><span class="ts">06:39</span></p>
+<figure class="shot"><img src="img/P105/kf061.jpg" alt="画面 06:41" loading="lazy"><figcaption>画面 06:41</figcaption></figure>
+<p><span class="tx">技术层面来说，实际上。</span><span class="ts">06:44</span></p>
+<p><span class="tx">我们在之前的视频中进行的操作。</span><span class="ts">06:46</span></p>
+<p><span class="tx">应该是叫交叉相关，而不是卷积。一。</span><span class="ts">06:50</span></p>
+<figure class="shot"><img src="img/P105/kf062.jpg" alt="画面 06:52" loading="lazy"><figcaption>画面 06:52</figcaption></figure>
+<p><span class="tx">但是在深度学习文献中，由于约定。</span><span class="ts">06:55</span></p>
+<figure class="shot"><img src="img/P105/kf063.jpg" alt="画面 06:57" loading="lazy"><figcaption>画面 06:57</figcaption></figure>
+<p><span class="tx">我们只不过将其称为卷积。</span><span class="ts">06:58</span></p>
+<p><span class="tx">总结一下，在机器学习的约定中。</span><span class="ts">07:02</span></p>
+<figure class="shot"><img src="img/P105/kf064.jpg" alt="画面 07:04" loading="lazy"><figcaption>画面 07:04</figcaption></figure>
+<p><span class="tx">我们通常忽略掉翻转的操作。</span><span class="ts">07:07</span></p>
+<p><span class="tx">技术上，我们进行的操作最好称之为交叉相关。</span><span class="ts">07:11</span></p>
+<figure class="shot"><img src="img/P105/kf065.jpg" alt="画面 07:13" loading="lazy"><figcaption>画面 07:13</figcaption></figure>
+<p><span class="tx">但是，大多数深度学习的文献都叫它卷积操作。</span><span class="ts">07:16</span></p>
+<figure class="shot"><img src="img/P105/kf066.jpg" alt="画面 07:18" loading="lazy"><figcaption>画面 07:18</figcaption></figure>
+<p><span class="tx">所以，在本课程的视频中，我将延续这一约定。</span><span class="ts">07:21</span></p>
+<figure class="shot"><img src="img/P105/kf067.jpg" alt="画面 07:23" loading="lazy"><figcaption>画面 07:23</figcaption></figure>
+<p><span class="tx">如果你读过许多机器学习的相关文献。</span><span class="ts">07:24</span></p>
+<figure class="shot"><img src="img/P105/kf068.jpg" alt="画面 07:26" loading="lazy"><figcaption>画面 07:26</figcaption></figure>
+<p><span class="tx">你就会发现。</span><span class="ts">07:29</span></p>
+<p><span class="tx">大多数人叫这个卷积，并不需要做翻转。</span><span class="ts">07:31</span></p>
+<figure class="shot"><img src="img/P105/kf069.jpg" alt="画面 07:33" loading="lazy"><figcaption>画面 07:33</figcaption></figure>
+<p><span class="tx">事实上，在信号处理或其他数学分支领域。</span><span class="ts">07:36</span></p>
+<figure class="shot"><img src="img/P105/kf070.jpg" alt="画面 07:38" loading="lazy"><figcaption>画面 07:38</figcaption></figure>
+<p><span class="tx">对卷积核进行翻转。</span><span class="ts">07:41</span></p>
+<figure class="shot"><img src="img/P105/kf071.jpg" alt="画面 07:43" loading="lazy"><figcaption>画面 07:43</figcaption></figure>
+<p><span class="tx">会使卷积核保持。</span><span class="ts">07:44</span></p>
+<p><span class="tx">卷积 C 等于 A 卷积（B 卷积 C。</span><span class="ts">07:50</span></p>
+<figure class="shot"><img src="img/P105/kf072.jpg" alt="画面 07:52" loading="lazy"><figcaption>画面 07:52</figcaption></figure>
+<p><span class="tx">这一性质在数学上叫结合率。</span><span class="ts">07:54</span></p>
+<figure class="shot"><img src="img/P105/kf073.jpg" alt="画面 07:56" loading="lazy"><figcaption>画面 07:56</figcaption></figure>
+<p><span class="tx">这一性质在信号处理领域很有用。</span><span class="ts">07:59</span></p>
+<figure class="shot"><img src="img/P105/kf074.jpg" alt="画面 08:01" loading="lazy"><figcaption>画面 08:01</figcaption></figure>
+<p><span class="tx">但对深度神经网络而言，它并不重要。</span><span class="ts">08:03</span></p>
+<figure class="shot"><img src="img/P105/kf075.jpg" alt="画面 08:05" loading="lazy"><figcaption>画面 08:05</figcaption></figure>
+<p><span class="tx">所以元素间相乘并求和简化了代码。</span><span class="ts">08:06</span></p>
+<figure class="shot"><img src="img/P105/kf076.jpg" alt="画面 08:08" loading="lazy"><figcaption>画面 08:08</figcaption></figure>
+<p><span class="tx">而且这一改变后，神经网络照常工作。</span><span class="ts">08:09</span></p>
+<figure class="shot"><img src="img/P105/kf077.jpg" alt="画面 08:11" loading="lazy"><figcaption>画面 08:11</figcaption></figure>
+<p><span class="tx">为了方便，我们大部分人叫这个卷积。</span><span class="ts">08:15</span></p>
+<figure class="shot"><img src="img/P105/kf078.jpg" alt="画面 08:17" loading="lazy"><figcaption>画面 08:17</figcaption></figure>
+<p><span class="tx">即使有时数学家更喜欢管它叫交叉相关。</span><span class="ts">08:19</span></p>
+<figure class="shot"><img src="img/P105/kf079.jpg" alt="画面 08:21" loading="lazy"><figcaption>画面 08:21</figcaption></figure>
+<p><span class="tx">但是叫法对你在练习中写的代码没有影响。</span><span class="ts">08:25</span></p>
+<figure class="shot"><img src="img/P105/kf080.jpg" alt="画面 08:27" loading="lazy"><figcaption>画面 08:27</figcaption></figure>
+<p><span class="tx">并且对你。</span><span class="ts">08:29</span></p>
+<figure class="shot"><img src="img/P105/kf081.jpg" alt="画面 08:31" loading="lazy"><figcaption>画面 08:31</figcaption></figure>
+<p><span class="tx">阅读理解深度学习文献的能力没有影响。</span><span class="ts">08:32</span></p>
+<figure class="shot"><img src="img/P105/kf082.jpg" alt="画面 08:34" loading="lazy"><figcaption>画面 08:34</figcaption></figure>
+<p><span class="tx">你现在已经看到了如何进行卷积。</span><span class="ts">08:39</span></p>
+<p><span class="tx">也看到了如何进行通过填充和跨步长进行卷积。</span><span class="ts">08:42</span></p>
+<p><span class="tx">但是现在，我们看到的都是对矩阵进行卷积。</span><span class="ts">08:46</span></p>
+<p><span class="tx">比如对6×6矩阵。</span><span class="ts">08:50</span></p>
+<p><span class="tx">在下个视频中，倘若在3维体积中进行卷积。</span><span class="ts">08:52</span></p>
+<p><span class="tx">这会使卷积操作具有更加强大的魔力。</span><span class="ts">08:56</span></p>
+<p><span class="tx">我们下一节再见。</span><span class="ts">09:00</span></p>
+</main>
+<nav class="pager"><a href="P104.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P106.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 119 个带时间戳的段落、82 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P104.html" title="上一讲">↑</a><a href="P106.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

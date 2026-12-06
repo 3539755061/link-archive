@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 3 讲 1.3 用神经网络进行监督学习 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程一 神经网络和深度学习</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 3 讲 1.3 用神经网络进行监督学习</h1>
+<p class="lead"><span>课程一 神经网络和深度学习</span><span>第一周</span><span>8:29</span><span>分 P 3</span><span>125 段</span><span>96 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P002.html">← 上一讲</a><span class="mid">第 3 / 184 讲</span><a class="next" href="P004.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">目前有大量的关于神经网络很夸张的宣传。</span><span class="ts">00:04</span></p>
+<figure class="shot"><img src="img/P003/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">并且其中有些宣传也合理地说明了他们究竟有多奏效。</span><span class="ts">00:06</span></p>
+<p><span class="tx">但是事实上到目前为止。</span><span class="ts">00:11</span></p>
+<p><span class="tx">几乎所有通过神经网络创造的经济价值。</span><span class="ts">00:12</span></p>
+<p><span class="tx">都是利用了其中一种机器学习方式一监督学习。</span><span class="ts">00:16</span></p>
+<p><span class="tx">让我们来看看其意义并且举一些例子来帮助理解。</span><span class="ts">00:19</span></p>
+<p><span class="tx">在监督学习中你有一些输入 X。</span><span class="ts">00:23</span></p>
+<figure class="shot"><img src="img/P003/kf002.jpg" alt="画面 00:25" loading="lazy"><figcaption>画面 00:25</figcaption></figure>
+<p><span class="tx">并且你想通过 x 学习到一个函数这个函数能够将 x 映射到输出 y。</span><span class="ts">00:26</span></p>
+<figure class="shot"><img src="img/P003/kf003.jpg" alt="画面 00:28" loading="lazy"><figcaption>画面 00:28</figcaption></figure>
+<p><span class="tx">比如说现在我们有一个预测房价的应用软件。</span><span class="ts">00:31</span></p>
+<figure class="shot"><img src="img/P003/kf004.jpg" alt="画面 00:33" loading="lazy"><figcaption>画面 00:33</figcaption></figure>
+<p><span class="tx">它可以根据你输入的房屋特征 x 去估计房屋的售价 y。</span><span class="ts">00:35</span></p>
+<figure class="shot"><img src="img/P003/kf005.jpg" alt="画面 00:37" loading="lazy"><figcaption>画面 00:37</figcaption></figure>
+<p><span class="tx">这里还有一些其他的例子来说明神经网络是多么的有效。</span><span class="ts">00:41</span></p>
+<figure class="shot"><img src="img/P003/kf006.jpg" alt="画面 00:43" loading="lazy"><figcaption>画面 00:43</figcaption></figure>
+<p><span class="tx">或许在当前最有利可图的深度学习应用就是在线广告。</span><span class="ts">00:47</span></p>
+<figure class="shot"><img src="img/P003/kf007.jpg" alt="画面 00:49" loading="lazy"><figcaption>画面 00:49</figcaption></figure>
+<p><span class="tx">也许并不是最鼓舞人心的但确实是非常有利可图的。</span><span class="ts">00:52</span></p>
+<figure class="shot"><img src="img/P003/kf008.jpg" alt="画面 00:54" loading="lazy"><figcaption>画面 00:54</figcaption></figure>
+<p><span class="tx">在在线广告应用当中根据你在网站上的输入信息。</span><span class="ts">00:57</span></p>
+<figure class="shot"><img src="img/P003/kf009.jpg" alt="画面 00:59" loading="lazy"><figcaption>画面 00:59</figcaption></figure>
+<p><span class="tx">及用户的一些其他信息向你展示与你信息相关的广告。</span><span class="ts">01:03</span></p>
+<figure class="shot"><img src="img/P003/kf010.jpg" alt="画面 01:05" loading="lazy"><figcaption>画面 01:05</figcaption></figure>
+<p><span class="tx">神经网络已经能够很好地预测你是否会点击某一个广告。</span><span class="ts">01:07</span></p>
+<figure class="shot"><img src="img/P003/kf011.jpg" alt="画面 01:09" loading="lazy"><figcaption>画面 01:09</figcaption></figure>
+<p><span class="tx">对于许多公司而言向你和用户展示你们。</span><span class="ts">01:11</span></p>
+<p><span class="tx">最有可能点击的广告。</span><span class="ts">01:12</span></p>
+<figure class="shot"><img src="img/P003/kf012.jpg" alt="画面 01:14" loading="lazy"><figcaption>画面 01:14</figcaption></figure>
+<p><span class="tx">是一个非常有利可图的神经网络应用。</span><span class="ts">01:16</span></p>
+<figure class="shot"><img src="img/P003/kf013.jpg" alt="画面 01:18" loading="lazy"><figcaption>画面 01:18</figcaption></figure>
+<p><span class="tx">因为一旦拥有了向用户推荐他们可能会点击的广告的能力。</span><span class="ts">01:21</span></p>
+<figure class="shot"><img src="img/P003/kf014.jpg" alt="画面 01:23" loading="lazy"><figcaption>画面 01:23</figcaption></figure>
+<p><span class="tx">这将会直接冲击。</span><span class="ts">01:25</span></p>
+<p><span class="tx">些大型在线广告商的利益底线。</span><span class="ts">01:27</span></p>
+<figure class="shot"><img src="img/P003/kf015.jpg" alt="画面 01:29" loading="lazy"><figcaption>画面 01:29</figcaption></figure>
+<p><span class="tx">机器视觉在过去的几年里飞速发展。</span><span class="ts">01:31</span></p>
+<figure class="shot"><img src="img/P003/kf016.jpg" alt="画面 01:33" loading="lazy"><figcaption>画面 01:33</figcaption></figure>
+<p><span class="tx">这几乎都归功于深度学习技术。</span><span class="ts">01:36</span></p>
+<p><span class="tx">你也许会输入一张图片并且想得到一个索引。</span><span class="ts">01:38</span></p>
+<figure class="shot"><img src="img/P003/kf017.jpg" alt="画面 01:40" loading="lazy"><figcaption>画面 01:40</figcaption></figure>
+<p><span class="tx">例如说索引1范围为1到1000每个索引1都代表了一种图片。</span><span class="ts">01:42</span></p>
+<figure class="shot"><img src="img/P003/kf018.jpg" alt="画面 01:44" loading="lazy"><figcaption>画面 01:44</figcaption></figure>
+<p><span class="tx">共有1000种不同的图片。</span><span class="ts">01:46</span></p>
+<p><span class="tx">你也许会用它来标记照片类别以便分类管理。</span><span class="ts">01:48</span></p>
+<figure class="shot"><img src="img/P003/kf019.jpg" alt="画面 01:50" loading="lazy"><figcaption>画面 01:50</figcaption></figure>
+<p><span class="tx">我认为语音识别目前的进展情况也是非常令人兴奋的。</span><span class="ts">01:51</span></p>
+<figure class="shot"><img src="img/P003/kf020.jpg" alt="画面 01:53" loading="lazy"><figcaption>画面 01:53</figcaption></figure>
+<p><span class="tx">当你输入一段语音给神经网络时。</span><span class="ts">01:55</span></p>
+<figure class="shot"><img src="img/P003/kf021.jpg" alt="画面 01:57" loading="lazy"><figcaption>画面 01:57</figcaption></figure>
+<p><span class="tx">它能将语音转化为文本。</span><span class="ts">01:58</span></p>
+<figure class="shot"><img src="img/P003/kf022.jpg" alt="画面 02:00" loading="lazy"><figcaption>画面 02:00</figcaption></figure>
+<p><span class="tx">由于深度学习技术的发展机器翻译也向前迈出了一大步。</span><span class="ts">02:01</span></p>
+<figure class="shot"><img src="img/P003/kf023.jpg" alt="画面 02:03" loading="lazy"><figcaption>画面 02:03</figcaption></figure>
+<p><span class="tx">你可以给神经网络输入一个英文句子并且直接输出英文段落的翻译结果。</span><span class="ts">02:06</span></p>
+<figure class="shot"><img src="img/P003/kf024.jpg" alt="画面 02:08" loading="lazy"><figcaption>画面 02:08</figcaption></figure>
+<p><span class="tx">例如输出对应的中文段落。</span><span class="ts">02:10</span></p>
+<p><span class="tx">在自动驾驶技术中你可能可以输入一幅包含了。</span><span class="ts">02:11</span></p>
+<figure class="shot"><img src="img/P003/kf025.jpg" alt="画面 02:13" loading="lazy"><figcaption>画面 02:13</figcaption></figure>
+<p><span class="tx">车辆前方的信息的图像又或再加上一些雷达扫描信息。</span><span class="ts">02:16</span></p>
+<figure class="shot"><img src="img/P003/kf026.jpg" alt="画面 02:18" loading="lazy"><figcaption>画面 02:18</figcaption></figure>
+<p><span class="tx">基于这些信息神经网络经过训练后就能够告诉你。</span><span class="ts">02:21</span></p>
+<figure class="shot"><img src="img/P003/kf027.jpg" alt="画面 02:23" loading="lazy"><figcaption>画面 02:23</figcaption></figure>
+<p><span class="tx">路面上其他汽车的位置信息。</span><span class="ts">02:26</span></p>
+<p><span class="tx">所以神经网络成为了自动驾驶技术的关键组成部分。</span><span class="ts">02:27</span></p>
+<figure class="shot"><img src="img/P003/kf028.jpg" alt="画面 02:29" loading="lazy"><figcaption>画面 02:29</figcaption></figure>
+<p><span class="tx">很多有价值的发明都是通过神经网络。</span><span class="ts">02:31</span></p>
+<figure class="shot"><img src="img/P003/kf029.jpg" alt="画面 02:33" loading="lazy"><figcaption>画面 02:33</figcaption></figure>
+<p><span class="tx">在特定问题下来巧妙地建立对应 y 的函数映射关系。</span><span class="ts">02:36</span></p>
+<figure class="shot"><img src="img/P003/kf030.jpg" alt="画面 02:38" loading="lazy"><figcaption>画面 02:38</figcaption></figure>
+<p><span class="tx">并且通过监督学习拟合数据。</span><span class="ts">02:40</span></p>
+<figure class="shot"><img src="img/P003/kf031.jpg" alt="画面 02:42" loading="lazy"><figcaption>画面 02:42</figcaption></figure>
+<p><span class="tx">成为某个复杂系统的一部分例如自动行驶的交通工具。</span><span class="ts">02:45</span></p>
+<figure class="shot"><img src="img/P003/kf032.jpg" alt="画面 02:47" loading="lazy"><figcaption>画面 02:47</figcaption></figure>
+<p><span class="tx">事实证明（结构）稍有不同的神经网络在不同的应用领域都非常的有用。</span><span class="ts">02:49</span></p>
+<figure class="shot"><img src="img/P003/kf033.jpg" alt="画面 02:51" loading="lazy"><figcaption>画面 02:51</figcaption></figure>
+<p><span class="tx">例如在之前的视频中房屋售价预测应用里。</span><span class="ts">02:55</span></p>
+<figure class="shot"><img src="img/P003/kf034.jpg" alt="画面 02:57" loading="lazy"><figcaption>画面 02:57</figcaption></figure>
+<p><span class="tx">我们用了非常标准的神经网络结构对吧？</span><span class="ts">03:01</span></p>
+<figure class="shot"><img src="img/P003/kf035.jpg" alt="画面 03:03" loading="lazy"><figcaption>画面 03:03</figcaption></figure>
+<p><span class="tx">也许在预测房价和在线广告里。</span><span class="ts">03:05</span></p>
+<figure class="shot"><img src="img/P003/kf036.jpg" alt="画面 03:07" loading="lazy"><figcaption>画面 03:07</figcaption></figure>
+<p><span class="tx">用的都是相对标准的神经网络结构就像我们之前看到过的那样。</span><span class="ts">03:09</span></p>
+<figure class="shot"><img src="img/P003/kf037.jpg" alt="画面 03:11" loading="lazy"><figcaption>画面 03:11</figcaption></figure>
+<p><span class="tx">在图像应用中我们常常将卷积结构放在神经网络结构当中。</span><span class="ts">03:14</span></p>
+<figure class="shot"><img src="img/P003/kf038.jpg" alt="画面 03:16" loading="lazy"><figcaption>画面 03:16</figcaption></figure>
+<p><span class="tx">简称为 CNN。</span><span class="ts">03:20</span></p>
+<p><span class="tx">而在序列化数据中。</span><span class="ts">03:22</span></p>
+<p><span class="tx">比如说音频是时序组成的数据对吧？</span><span class="ts">03:24</span></p>
+<figure class="shot"><img src="img/P003/kf039.jpg" alt="画面 03:24" loading="lazy"><figcaption>画面 03:24</figcaption></figure>
+<p><span class="tx">音频需要完整的播放才能表达其意所以一维时间序列或一维时序序列。</span><span class="ts">03:28</span></p>
+<figure class="shot"><img src="img/P003/kf040.jpg" alt="画面 03:30" loading="lazy"><figcaption>画面 03:30</figcaption></figure>
+<p><span class="tx">最能自然而然地代表音频的数据结构。</span><span class="ts">03:33</span></p>
+<figure class="shot"><img src="img/P003/kf041.jpg" alt="画面 03:35" loading="lazy"><figcaption>画面 03:35</figcaption></figure>
+<p><span class="tx">在这种序列化数据中常常用到 RNN。</span><span class="ts">03:39</span></p>
+<figure class="shot"><img src="img/P003/kf042.jpg" alt="画面 03:41" loading="lazy"><figcaption>画面 03:41</figcaption></figure>
+<p><span class="tx">即所谓的循环神经网络。</span><span class="ts">03:43</span></p>
+<p><span class="tx">语言比如英语和中文字母或汉字都在序列化数据中有自己出现的时序。</span><span class="ts">03:46</span></p>
+<figure class="shot"><img src="img/P003/kf043.jpg" alt="画面 03:48" loading="lazy"><figcaption>画面 03:48</figcaption></figure>
+<p><span class="tx">所以语言也是能够被自然而然地表现为序列化数据。</span><span class="ts">03:51</span></p>
+<figure class="shot"><img src="img/P003/kf044.jpg" alt="画面 03:53" loading="lazy"><figcaption>画面 03:53</figcaption></figure>
+<p><span class="tx">并且更复杂版本的 RNNs 经常用到上述的应用当中。</span><span class="ts">03:55</span></p>
+<figure class="shot"><img src="img/P003/kf045.jpg" alt="画面 03:57" loading="lazy"><figcaption>画面 03:57</figcaption></figure>
+<p><span class="tx">更复杂的应用像自动驾驶技术当你有一个图像时。</span><span class="ts">04:01</span></p>
+<figure class="shot"><img src="img/P003/kf046.jpg" alt="画面 04:03" loading="lazy"><figcaption>画面 04:03</figcaption></figure>
+<p><span class="tx">这可能意味着更多的 CNN 卷积神经网络结构和雷达信息。</span><span class="ts">04:05</span></p>
+<figure class="shot"><img src="img/P003/kf047.jpg" alt="画面 04:07" loading="lazy"><figcaption>画面 04:07</figcaption></figure>
+<p><span class="tx">这是完全不同的。</span><span class="ts">04:10</span></p>
+<figure class="shot"><img src="img/P003/kf048.jpg" alt="画面 04:12" loading="lazy"><figcaption>画面 04:12</figcaption></figure>
+<p><span class="tx">你所需要的结构也许更加定制化。</span><span class="ts">04:13</span></p>
+<p><span class="tx">更加复杂混合着其他结构的神经网络结构。</span><span class="ts">04:16</span></p>
+<figure class="shot"><img src="img/P003/kf049.jpg" alt="画面 04:18" loading="lazy"><figcaption>画面 04:18</figcaption></figure>
+<p><span class="tx">所以这些应用只是将标准的 CNN 和。</span><span class="ts">04:21</span></p>
+<figure class="shot"><img src="img/P003/kf050.jpg" alt="画面 04:23" loading="lazy"><figcaption>画面 04:23</figcaption></figure>
+<p><span class="tx">RNN 结构更加的具体化。</span><span class="ts">04:27</span></p>
+<p><span class="tx">所以从字面意思上看你可能会看到这样的图像如最左边的图片所示。</span><span class="ts">04:28</span></p>
+<figure class="shot"><img src="img/P003/kf051.jpg" alt="画面 04:32" loading="lazy"><figcaption>画面 04:32</figcaption></figure>
+<p><span class="tx">这是标准的神经网络结构。</span><span class="ts">04:33</span></p>
+<p><span class="tx">如中间的图片所示。</span><span class="ts">04:35</span></p>
+<figure class="shot"><img src="img/P003/kf052.jpg" alt="画面 04:35" loading="lazy"><figcaption>画面 04:35</figcaption></figure>
+<p><span class="tx">这是一个卷积神经网络的例子并且在之后的课程中。</span><span class="ts">04:37</span></p>
+<figure class="shot"><img src="img/P003/kf053.jpg" alt="画面 04:39" loading="lazy"><figcaption>画面 04:39</figcaption></figure>
+<figure class="shot"><img src="img/P003/kf054.jpg" alt="画面 04:44" loading="lazy"><figcaption>画面 04:44</figcaption></figure>
+<p><span class="tx">但是卷积神经网络经常用于图像数据。</span><span class="ts">04:46</span></p>
+<figure class="shot"><img src="img/P003/kf055.jpg" alt="画面 04:48" loading="lazy"><figcaption>画面 04:48</figcaption></figure>
+<p><span class="tx">如最右边的图片所示。</span><span class="ts">04:52</span></p>
+<figure class="shot"><img src="img/P003/kf056.jpg" alt="画面 04:54" loading="lazy"><figcaption>画面 04:54</figcaption></figure>
+<p><span class="tx">你将会在之后的课程中学习如何实现并部署循环神经网络。</span><span class="ts">04:55</span></p>
+<figure class="shot"><img src="img/P003/kf057.jpg" alt="画面 04:57" loading="lazy"><figcaption>画面 04:57</figcaption></figure>
+<p><span class="tx">循环神经网络对于一维序列化数据有着很好的表现。</span><span class="ts">04:58</span></p>
+<figure class="shot"><img src="img/P003/kf058.jpg" alt="画面 05:00" loading="lazy"><figcaption>画面 05:00</figcaption></figure>
+<p><span class="tx">一维序列化数据也许就是时序数据。</span><span class="ts">05:01</span></p>
+<figure class="shot"><img src="img/P003/kf059.jpg" alt="画面 05:03" loading="lazy"><figcaption>画面 05:03</figcaption></figure>
+<p><span class="tx">你也许听说过机器学习能够应用在。</span><span class="ts">05:07</span></p>
+<figure class="shot"><img src="img/P003/kf060.jpg" alt="画面 05:09" loading="lazy"><figcaption>画面 05:09</figcaption></figure>
+<p><span class="tx">结构化和非结构化数据中。</span><span class="ts">05:11</span></p>
+<figure class="shot"><img src="img/P003/kf061.jpg" alt="画面 05:13" loading="lazy"><figcaption>画面 05:13</figcaption></figure>
+<p><span class="tx">这些术语的意思是。</span><span class="ts">05:14</span></p>
+<p><span class="tx">结构化数据是基于数据库的数据。</span><span class="ts">05:15</span></p>
+<p><span class="tx">举个例子在房价预测中你也许会有一个数据库或列表。</span><span class="ts">05:20</span></p>
+<figure class="shot"><img src="img/P003/kf062.jpg" alt="画面 05:22" loading="lazy"><figcaption>画面 05:22</figcaption></figure>
+<p><span class="tx">它将告诉你房屋面积和卧室数量等信息。</span><span class="ts">05:25</span></p>
+<figure class="shot"><img src="img/P003/kf063.jpg" alt="画面 05:27" loading="lazy"><figcaption>画面 05:27</figcaption></figure>
+<p><span class="tx">这就是结构化数据又或预测用户是否会点击某一个广告时。</span><span class="ts">05:29</span></p>
+<figure class="shot"><img src="img/P003/kf064.jpg" alt="画面 05:31" loading="lazy"><figcaption>画面 05:31</figcaption></figure>
+<p><span class="tx">你也许会有关于这个用户的信息例如年龄。</span><span class="ts">05:34</span></p>
+<figure class="shot"><img src="img/P003/kf065.jpg" alt="画面 05:36" loading="lazy"><figcaption>画面 05:36</figcaption></figure>
+<p><span class="tx">会有关于这则广告的信息和一些标签来帮助你进行预测。</span><span class="ts">05:38</span></p>
+<figure class="shot"><img src="img/P003/kf066.jpg" alt="画面 05:40" loading="lazy"><figcaption>画面 05:40</figcaption></figure>
+<p><span class="tx">这也是结构化数据意思是每一个特征。</span><span class="ts">05:42</span></p>
+<figure class="shot"><img src="img/P003/kf067.jpg" alt="画面 05:44" loading="lazy"><figcaption>画面 05:44</figcaption></figure>
+<p><span class="tx">例如房屋面积、卧室数量。</span><span class="ts">05:47</span></p>
+<figure class="shot"><img src="img/P003/kf068.jpg" alt="画面 05:49" loading="lazy"><figcaption>画面 05:49</figcaption></figure>
+<p><span class="tx">用户年龄它们都有清晰的定义。</span><span class="ts">05:50</span></p>
+<figure class="shot"><img src="img/P003/kf069.jpg" alt="画面 05:52" loading="lazy"><figcaption>画面 05:52</figcaption></figure>
+<p><span class="tx">相对来说非结构化数据则是类似于音频原始音频。</span><span class="ts">05:55</span></p>
+<figure class="shot"><img src="img/P003/kf070.jpg" alt="画面 05:57" loading="lazy"><figcaption>画面 05:57</figcaption></figure>
+<figure class="shot"><img src="img/P003/kf071.jpg" alt="画面 06:00" loading="lazy"><figcaption>画面 06:00</figcaption></figure>
+<p><span class="tx">图片或文本这种数据。</span><span class="ts">06:01</span></p>
+<figure class="shot"><img src="img/P003/kf072.jpg" alt="画面 06:03" loading="lazy"><figcaption>画面 06:03</figcaption></figure>
+<p><span class="tx">这里特征也许是图片中的像素值或。</span><span class="ts">06:06</span></p>
+<figure class="shot"><img src="img/P003/kf073.jpg" alt="画面 06:08" loading="lazy"><figcaption>画面 06:08</figcaption></figure>
+<p><span class="tx">段文本中的独立单词。</span><span class="ts">06:10</span></p>
+<figure class="shot"><img src="img/P003/kf074.jpg" alt="画面 06:12" loading="lazy"><figcaption>画面 06:12</figcaption></figure>
+<p><span class="tx">历史上对于非结构化数据的学习。</span><span class="ts">06:13</span></p>
+<p><span class="tx">常常比对结构化数据的学习要困难得多。</span><span class="ts">06:15</span></p>
+<figure class="shot"><img src="img/P003/kf075.jpg" alt="画面 06:17" loading="lazy"><figcaption>画面 06:17</figcaption></figure>
+<p><span class="tx">实际上，人类可以很好地理解。</span><span class="ts">06:20</span></p>
+<figure class="shot"><img src="img/P003/kf076.jpg" alt="画面 06:22" loading="lazy"><figcaption>画面 06:22</figcaption></figure>
+<p><span class="tx">语音和图像。</span><span class="ts">06:25</span></p>
+<p><span class="tx">并且文字相对于人类的历史来说是很晚才被发明出来的。</span><span class="ts">06:27</span></p>
+<p><span class="tx">但是人类可以很好地解释这种非结构化数据。</span><span class="ts">06:29</span></p>
+<figure class="shot"><img src="img/P003/kf077.jpg" alt="画面 06:31" loading="lazy"><figcaption>画面 06:31</figcaption></figure>
+<p><span class="tx">在神经网络崛起后最令人兴奋的事情之一就是。</span><span class="ts">06:32</span></p>
+<figure class="shot"><img src="img/P003/kf078.jpg" alt="画面 06:34" loading="lazy"><figcaption>画面 06:34</figcaption></figure>
+<p><span class="tx">它以及它所带来的深度学习使得计算机能够比前些年。</span><span class="ts">06:37</span></p>
+<figure class="shot"><img src="img/P003/kf079.jpg" alt="画面 06:39" loading="lazy"><figcaption>画面 06:39</figcaption></figure>
+<p><span class="tx">更好地解释非结构化数据。</span><span class="ts">06:42</span></p>
+<figure class="shot"><img src="img/P003/kf080.jpg" alt="画面 06:44" loading="lazy"><figcaption>画面 06:44</figcaption></figure>
+<p><span class="tx">并且深度学习技术创造了很多机会去实现许多新的令人激动的应用。</span><span class="ts">06:47</span></p>
+<figure class="shot"><img src="img/P003/kf081.jpg" alt="画面 06:49" loading="lazy"><figcaption>画面 06:49</figcaption></figure>
+<p><span class="tx">例如语音识别图像识别在文本上的自然语言处理技术。</span><span class="ts">06:52</span></p>
+<figure class="shot"><img src="img/P003/kf082.jpg" alt="画面 06:54" loading="lazy"><figcaption>画面 06:54</figcaption></figure>
+<p><span class="tx">其应用数量远远超过两到三年前。</span><span class="ts">06:57</span></p>
+<figure class="shot"><img src="img/P003/kf083.jpg" alt="画面 06:59" loading="lazy"><figcaption>画面 06:59</figcaption></figure>
+<p><span class="tx">我认为因为人们对理解非结构化数据有着与生俱来的直觉。</span><span class="ts">07:01</span></p>
+<figure class="shot"><img src="img/P003/kf084.jpg" alt="画面 07:03" loading="lazy"><figcaption>画面 07:03</figcaption></figure>
+<p><span class="tx">你也许从媒体上听说过神经网络在非结构数据中取得成功。</span><span class="ts">07:04</span></p>
+<figure class="shot"><img src="img/P003/kf085.jpg" alt="画面 07:06" loading="lazy"><figcaption>画面 07:06</figcaption></figure>
+<p><span class="tx">是因为神经网络从图片中识别猫是一件很酷的事情。</span><span class="ts">07:09</span></p>
+<figure class="shot"><img src="img/P003/kf086.jpg" alt="画面 07:11" loading="lazy"><figcaption>画面 07:11</figcaption></figure>
+<p><span class="tx">我们都认为这是一件很酷的事我们都知道这意味着什么。</span><span class="ts">07:14</span></p>
+<p><span class="tx">但是神经网络所创造出的许多短期经济价值。</span><span class="ts">07:16</span></p>
+<figure class="shot"><img src="img/P003/kf087.jpg" alt="画面 07:18" loading="lazy"><figcaption>画面 07:18</figcaption></figure>
+<p><span class="tx">仍然聚焦在结构化数据上。</span><span class="ts">07:20</span></p>
+<figure class="shot"><img src="img/P003/kf088.jpg" alt="画面 07:22" loading="lazy"><figcaption>画面 07:22</figcaption></figure>
+<p><span class="tx">例如更好的广告系统更好的利润推荐系统。</span><span class="ts">07:25</span></p>
+<figure class="shot"><img src="img/P003/kf089.jpg" alt="画面 07:27" loading="lazy"><figcaption>画面 07:27</figcaption></figure>
+<p><span class="tx">在海量的数据库上有更好的处理数据的能力。</span><span class="ts">07:29</span></p>
+<figure class="shot"><img src="img/P003/kf090.jpg" alt="画面 07:31" loading="lazy"><figcaption>画面 07:31</figcaption></figure>
+<p><span class="tx">很多公司都基于这些做出更加精确的预测。</span><span class="ts">07:34</span></p>
+<figure class="shot"><img src="img/P003/kf091.jpg" alt="画面 07:36" loading="lazy"><figcaption>画面 07:36</figcaption></figure>
+<p><span class="tx">所以在这门课中我们学习的很多技术都将用于。</span><span class="ts">07:38</span></p>
+<figure class="shot"><img src="img/P003/kf092.jpg" alt="画面 07:40" loading="lazy"><figcaption>画面 07:40</figcaption></figure>
+<p><span class="tx">结构化和非结构化数据。</span><span class="ts">07:42</span></p>
+<figure class="shot"><img src="img/P003/kf093.jpg" alt="画面 07:44" loading="lazy"><figcaption>画面 07:44</figcaption></figure>
+<p><span class="tx">为了解释这些算法。</span><span class="ts">07:45</span></p>
+<p><span class="tx">我们将会举出再多一点点的例子这些例子都是基于非结构化数据的。</span><span class="ts">07:47</span></p>
+<figure class="shot"><img src="img/P003/kf094.jpg" alt="画面 07:49" loading="lazy"><figcaption>画面 07:49</figcaption></figure>
+<p><span class="tx">不过当你的团队想应用神经网络时。</span><span class="ts">07:53</span></p>
+<figure class="shot"><img src="img/P003/kf095.jpg" alt="画面 07:55" loading="lazy"><figcaption>画面 07:55</figcaption></figure>
+<p><span class="tx">我希望你们能够同时在这两种数据上找到应用点。</span><span class="ts">07:57</span></p>
+<figure class="shot"><img src="img/P003/kf096.jpg" alt="画面 07:59" loading="lazy"><figcaption>画面 07:59</figcaption></figure>
+<p><span class="tx">所以神经网络已经变革了监督学习方式。</span><span class="ts">08:03</span></p>
+<p><span class="tx">并且正在创造出巨大的经济价值。</span><span class="ts">08:07</span></p>
+<p><span class="tx">不过神经网络背后基础的技术原理。</span><span class="ts">08:10</span></p>
+<p><span class="tx">发展了几十年。</span><span class="ts">08:13</span></p>
+<p><span class="tx">为什么神经网络直到现在表现的如此之好？</span><span class="ts">08:17</span></p>
+<p><span class="tx">在下一段视频里我们将讨论原因。</span><span class="ts">08:21</span></p>
+<p><span class="tx">神经网络在非常近的这几年里变成你手里非常有力的工具。</span><span class="ts">08:25</span></p>
+</main>
+<nav class="pager"><a href="P002.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P004.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 125 个带时间戳的段落、96 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P002.html" title="上一讲">↑</a><a href="P004.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

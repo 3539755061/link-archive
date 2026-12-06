@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 55 讲 1.12 梯度的数值逼近 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 改善深层神经网络</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 55 讲 1.12 梯度的数值逼近</h1>
+<p class="lead"><span>课程二 改善深层神经网络</span><span>第一周</span><span>6:35</span><span>分 P 55</span><span>95 段</span><span>64 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P054.html">← 上一讲</a><span class="mid">第 55 / 184 讲</span><a class="next" href="P056.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">当你实现梯度逆传播时你会发现一个测试。</span><span class="ts">00:01</span></p>
+<p><span class="tx">名叫梯度检验可以帮助你确保。</span><span class="ts">00:05</span></p>
+<p><span class="tx">你的梯度逆传播的实现是正确的。</span><span class="ts">00:08</span></p>
+<p><span class="tx">因为有时写下这些方程后你无法百分百确定。</span><span class="ts">00:11</span></p>
+<p><span class="tx">你的所有细节都做对了实现了正确的逆传播。</span><span class="ts">00:15</span></p>
+<p><span class="tx">所以为了之后能介绍梯度检验。</span><span class="ts">00:18</span></p>
+<p><span class="tx">我们先谈谈如何在数值上近似计算梯度。</span><span class="ts">00:21</span></p>
+<p><span class="tx">在下一个视频中我们再讨论如何实现。</span><span class="ts">00:26</span></p>
+<p><span class="tx">梯度检验从而确保逆传播的实现是正确的。</span><span class="ts">00:29</span></p>
+<p><span class="tx">我们来看一下函数 f 我把它画在了这里。</span><span class="ts">00:32</span></p>
+<figure class="shot"><img src="img/P055/kf001.jpg" alt="画面 00:35" loading="lazy"><figcaption>画面 00:35</figcaption></figure>
+<p><span class="tx">立方我们从某些取值出发这个 f（）等于。</span><span class="ts">00:38</span></p>
+<figure class="shot"><img src="img/P055/kf002.jpg" alt="画面 00:40" loading="lazy"><figcaption>画面 00:40</figcaption></figure>
+<p><span class="tx">比如。</span><span class="ts">00:44</span></p>
+<p><span class="tx">这次我们不再将向有扰动到。</span><span class="ts">00:45</span></p>
+<figure class="shot"><img src="img/P055/kf003.jpg" alt="画面 00:47" loading="lazy"><figcaption>画面 00:47</figcaption></figure>
+<p><span class="tx">我们将同时向左右扰动。</span><span class="ts">00:51</span></p>
+<p><span class="tx">得到一和。</span><span class="ts">00:53</span></p>
+<figure class="shot"><img src="img/P055/kf004.jpg" alt="画面 00:53" loading="lazy"><figcaption>画面 00:53</figcaption></figure>
+<p><span class="tx">所以这里是1这里是1.01这里是0.99。</span><span class="ts">00:59</span></p>
+<figure class="shot"><img src="img/P055/kf005.jpg" alt="画面 01:01" loading="lazy"><figcaption>画面 01:01</figcaption></figure>
+<p><span class="tx">与之前一样是0.01。</span><span class="ts">01:03</span></p>
+<figure class="shot"><img src="img/P055/kf006.jpg" alt="画面 01:05" loading="lazy"><figcaption>画面 01:05</figcaption></figure>
+<p><span class="tx">事实上相比于取这个小三角形。</span><span class="ts">01:07</span></p>
+<p><span class="tx">并计算高和宽你还能得到更好的估计值。</span><span class="ts">01:11</span></p>
+<figure class="shot"><img src="img/P055/kf007.jpg" alt="画面 01:13" loading="lazy"><figcaption>画面 01:13</figcaption></figure>
+<p><span class="tx">）和这个点如果你选取这个点 f（。</span><span class="ts">01:16</span></p>
+<figure class="shot"><img src="img/P055/kf008.jpg" alt="画面 01:18" loading="lazy"><figcaption>画面 01:18</figcaption></figure>
+<p><span class="tx">然后计算这个大三角形的高和宽。</span><span class="ts">01:21</span></p>
+<figure class="shot"><img src="img/P055/kf009.jpg" alt="画面 01:23" loading="lazy"><figcaption>画面 01:23</figcaption></figure>
+<p><span class="tx">由于一些技术原因我在此不作解释这个大三角形的。</span><span class="ts">01:27</span></p>
+<figure class="shot"><img src="img/P055/kf010.jpg" alt="画面 01:29" loading="lazy"><figcaption>画面 01:29</figcaption></figure>
+<p><span class="tx">高和宽会给你一个点处梯度更好的近似值。</span><span class="ts">01:32</span></p>
+<figure class="shot"><img src="img/P055/kf011.jpg" alt="画面 01:34" loading="lazy"><figcaption>画面 01:34</figcaption></figure>
+<p><span class="tx">很容易发现如果不取右上的这个小三角形。</span><span class="ts">01:38</span></p>
+<figure class="shot"><img src="img/P055/kf012.jpg" alt="画面 01:40" loading="lazy"><figcaption>画面 01:40</figcaption></figure>
+<p><span class="tx">你可以认为你有两个小三角形。</span><span class="ts">01:42</span></p>
+<p><span class="tx">右上的这个和左下的这个。</span><span class="ts">01:44</span></p>
+<figure class="shot"><img src="img/P055/kf013.jpg" alt="画面 01:44" loading="lazy"><figcaption>画面 01:44</figcaption></figure>
+<p><span class="tx">你相当于同时考虑这两个三角形。</span><span class="ts">01:48</span></p>
+<p><span class="tx">通过使用这个大的绿三角形。</span><span class="ts">01:50</span></p>
+<figure class="shot"><img src="img/P055/kf014.jpg" alt="画面 01:52" loading="lazy"><figcaption>画面 01:52</figcaption></figure>
+<p><span class="tx">所以你这次取了双侧的差值而不是单侧的差值。</span><span class="ts">01:55</span></p>
+<figure class="shot"><img src="img/P055/kf015.jpg" alt="画面 01:57" loading="lazy"><figcaption>画面 01:57</figcaption></figure>
+<p><span class="tx">我们来写成数学形式。</span><span class="ts">01:58</span></p>
+<p><span class="tx">这个点是 f（十。</span><span class="ts">01:59</span></p>
+<figure class="shot"><img src="img/P055/kf016.jpg" alt="画面 02:00" loading="lazy"><figcaption>画面 02:00</figcaption></figure>
+<p><span class="tx">而这个点是 f。</span><span class="ts">02:04</span></p>
+<p><span class="tx">所以这个大的绿三角形的高是 f（。</span><span class="ts">02:08</span></p>
+<figure class="shot"><img src="img/P055/kf017.jpg" alt="画面 02:10" loading="lazy"><figcaption>画面 02:10</figcaption></figure>
+<figure class="shot"><img src="img/P055/kf018.jpg" alt="画面 02:15" loading="lazy"><figcaption>画面 02:15</figcaption></figure>
+<p><span class="tx">至于宽度这里是1个这里是第2个。</span><span class="ts">02:16</span></p>
+<figure class="shot"><img src="img/P055/kf019.jpg" alt="画面 02:18" loading="lazy"><figcaption>画面 02:18</figcaption></figure>
+<p><span class="tx">所以这个绿色三角形的宽就是2。</span><span class="ts">02:22</span></p>
+<figure class="shot"><img src="img/P055/kf020.jpg" alt="画面 02:24" loading="lazy"><figcaption>画面 02:24</figcaption></figure>
+<p><span class="tx">那么这里的高宽比是高度。</span><span class="ts">02:25</span></p>
+<figure class="shot"><img src="img/P055/kf021.jpg" alt="画面 02:27" loading="lazy"><figcaption>画面 02:27</figcaption></figure>
+<p><span class="tx">也就是 f（）除以宽度。</span><span class="ts">02:29</span></p>
+<figure class="shot"><img src="img/P055/kf022.jpg" alt="画面 02:31" loading="lazy"><figcaption>画面 02:31</figcaption></figure>
+<p><span class="tx">也就是2我写在这里了。</span><span class="ts">02:36</span></p>
+<p><span class="tx">这个很可能与 g（））很接近。</span><span class="ts">02:39</span></p>
+<figure class="shot"><img src="img/P055/kf023.jpg" alt="画面 02:41" loading="lazy"><figcaption>画面 02:41</figcaption></figure>
+<p><span class="tx">代入这些值记住 f（）是立方。</span><span class="ts">02:44</span></p>
+<figure class="shot"><img src="img/P055/kf024.jpg" alt="画面 02:46" loading="lazy"><figcaption>画面 02:46</figcaption></figure>
+<p><span class="tx">这里也就是1.01。</span><span class="ts">02:47</span></p>
+<p><span class="tx">我取它的立方然后减去0.99的立方再除以2*0.01。</span><span class="ts">02:50</span></p>
+<figure class="shot"><img src="img/P055/kf025.jpg" alt="画面 02:52" loading="lazy"><figcaption>画面 02:52</figcaption></figure>
+<p><span class="tx">你可以暂停视频并在计算器上算一下。</span><span class="ts">02:59</span></p>
+<figure class="shot"><img src="img/P055/kf026.jpg" alt="画面 03:01" loading="lazy"><figcaption>画面 03:01</figcaption></figure>
+<p><span class="tx">你会得到结果是3.0001。</span><span class="ts">03:04</span></p>
+<figure class="shot"><img src="img/P055/kf027.jpg" alt="画面 03:06" loading="lazy"><figcaption>画面 03:06</figcaption></figure>
+<p><span class="tx">前一个幻灯片中我们知道 g（。</span><span class="ts">03:07</span></p>
+<figure class="shot"><img src="img/P055/kf028.jpg" alt="画面 03:09" loading="lazy"><figcaption>画面 03:09</figcaption></figure>
+<p><span class="tx">人2而是1也就是3。</span><span class="ts">03:11</span></p>
+<p><span class="tx">所以这两个值十分接近。</span><span class="ts">03:15</span></p>
+<figure class="shot"><img src="img/P055/kf029.jpg" alt="画面 03:17" loading="lazy"><figcaption>画面 03:17</figcaption></figure>
+<p><span class="tx">近似误差是0.0001。</span><span class="ts">03:19</span></p>
+<p><span class="tx">在上一个幻灯片中我们取过单侧的差值。</span><span class="ts">03:23</span></p>
+<figure class="shot"><img src="img/P055/kf030.jpg" alt="画面 03:25" loading="lazy"><figcaption>画面 03:25</figcaption></figure>
+<p><span class="tx">和+之之间的结果是3.0301。</span><span class="ts">03:28</span></p>
+<figure class="shot"><img src="img/P055/kf031.jpg" alt="画面 03:30" loading="lazy"><figcaption>画面 03:30</figcaption></figure>
+<p><span class="tx">所以近似误差就是0.03而不是0.0001。</span><span class="ts">03:35</span></p>
+<figure class="shot"><img src="img/P055/kf032.jpg" alt="画面 03:37" loading="lazy"><figcaption>画面 03:37</figcaption></figure>
+<p><span class="tx">所以用这个取双侧差值的方法。</span><span class="ts">03:41</span></p>
+<figure class="shot"><img src="img/P055/kf033.jpg" alt="画面 03:43" loading="lazy"><figcaption>画面 03:43</figcaption></figure>
+<p><span class="tx">来近似导数你会发现结果非常接近3。</span><span class="ts">03:45</span></p>
+<figure class="shot"><img src="img/P055/kf034.jpg" alt="画面 03:47" loading="lazy"><figcaption>画面 03:47</figcaption></figure>
+<p><span class="tx">所以这将让你更加确信。</span><span class="ts">03:49</span></p>
+<figure class="shot"><img src="img/P055/kf035.jpg" alt="画面 03:51" loading="lazy"><figcaption>画面 03:51</figcaption></figure>
+<p><span class="tx">）很可能就是求 f 导数的正确实现。</span><span class="ts">03:54</span></p>
+<figure class="shot"><img src="img/P055/kf036.jpg" alt="画面 03:56" loading="lazy"><figcaption>画面 03:56</figcaption></figure>
+<p><span class="tx">当你把这个方法用于梯度检验和逆传播时。</span><span class="ts">03:59</span></p>
+<figure class="shot"><img src="img/P055/kf037.jpg" alt="画面 04:01" loading="lazy"><figcaption>画面 04:01</figcaption></figure>
+<p><span class="tx">它运行起来很可能比用单侧差值要慢两倍。</span><span class="ts">04:02</span></p>
+<figure class="shot"><img src="img/P055/kf038.jpg" alt="画面 04:04" loading="lazy"><figcaption>画面 04:04</figcaption></figure>
+<p><span class="tx">但从实践的角度我认为这个方法值得一用。</span><span class="ts">04:07</span></p>
+<figure class="shot"><img src="img/P055/kf039.jpg" alt="画面 04:09" loading="lazy"><figcaption>画面 04:09</figcaption></figure>
+<p><span class="tx">因为它精确很多。</span><span class="ts">04:11</span></p>
+<p><span class="tx">我再说些选修的理论知识。</span><span class="ts">04:12</span></p>
+<figure class="shot"><img src="img/P055/kf040.jpg" alt="画面 04:13" loading="lazy"><figcaption>画面 04:13</figcaption></figure>
+<p><span class="tx">给你们之中比较熟悉微积分的人。</span><span class="ts">04:14</span></p>
+<figure class="shot"><img src="img/P055/kf041.jpg" alt="画面 04:16" loading="lazy"><figcaption>画面 04:16</figcaption></figure>
+<p><span class="tx">如果你听不懂我即将说到的内容也没有关系。</span><span class="ts">04:19</span></p>
+<figure class="shot"><img src="img/P055/kf042.jpg" alt="画面 04:21" loading="lazy"><figcaption>画面 04:21</figcaption></figure>
+<p><span class="tx">事实上导数的正式定义。</span><span class="ts">04:23</span></p>
+<figure class="shot"><img src="img/P055/kf043.jpg" alt="画面 04:25" loading="lazy"><figcaption>画面 04:25</figcaption></figure>
+<p><span class="tx">计算[f(就是对于很小的冏十。</span><span class="ts">04:27</span></p>
+<figure class="shot"><img src="img/P055/kf044.jpg" alt="画面 04:29" loading="lazy"><figcaption>画面 04:29</figcaption></figure>
+<p><span class="tx">计算[f（fe+c）就是对于很小的。</span><span class="ts">04:32</span></p>
+<p><span class="tx">而导数的正式定义就是右边这个公式。</span><span class="ts">04:34</span></p>
+<figure class="shot"><img src="img/P055/kf045.jpg" alt="画面 04:36" loading="lazy"><figcaption>画面 04:36</figcaption></figure>
+<p><span class="tx">趋近于0时的极限。</span><span class="ts">04:39</span></p>
+<figure class="shot"><img src="img/P055/kf046.jpg" alt="画面 04:41" loading="lazy"><figcaption>画面 04:41</figcaption></figure>
+<p><span class="tx">极限的定义就是微积分课上学的那样。</span><span class="ts">04:43</span></p>
+<figure class="shot"><img src="img/P055/kf047.jpg" alt="画面 04:45" loading="lazy"><figcaption>画面 04:45</figcaption></figure>
+<p><span class="tx">但我这里不再详述。</span><span class="ts">04:47</span></p>
+<p><span class="tx">对于一个非零的值。</span><span class="ts">04:49</span></p>
+<figure class="shot"><img src="img/P055/kf048.jpg" alt="画面 04:49" loading="lazy"><figcaption>画面 04:49</figcaption></figure>
+<p><span class="tx">你可以证明这个近似的误差。</span><span class="ts">04:53</span></p>
+<figure class="shot"><img src="img/P055/kf049.jpg" alt="画面 04:55" loading="lazy"><figcaption>画面 04:55</figcaption></figure>
+<p><span class="tx">平方这个阶上是个很小的数。</span><span class="ts">04:57</span></p>
+<figure class="shot"><img src="img/P055/kf050.jpg" alt="画面 04:59" loading="lazy"><figcaption>画面 04:59</figcaption></figure>
+<p><span class="tx">是0.01就像这里那么平方就是0.0001。</span><span class="ts">05:01</span></p>
+<figure class="shot"><img src="img/P055/kf051.jpg" alt="画面 05:03" loading="lazy"><figcaption>画面 05:03</figcaption></figure>
+<p><span class="tx">e+）-（这个大0记号就表示误差就是某个常数乘以这个。</span><span class="ts">05:09</span></p>
+<figure class="shot"><img src="img/P055/kf052.jpg" alt="画面 05:11" loading="lazy"><figcaption>画面 05:11</figcaption></figure>
+<p><span class="tx">这就是我们的近似误差。</span><span class="ts">05:13</span></p>
+<figure class="shot"><img src="img/P055/kf053.jpg" alt="画面 05:15" loading="lazy"><figcaption>画面 05:15</figcaption></figure>
+<p><span class="tx">这个例子中的大0的常数恰好就是1。</span><span class="ts">05:16</span></p>
+<p><span class="tx">e+c）o-相比而言如果我们用这边的另一个公式。</span><span class="ts">05:18</span></p>
+<figure class="shot"><img src="img/P055/kf054.jpg" alt="画面 05:20" loading="lazy"><figcaption>画面 05:20</figcaption></figure>
+<p><span class="tx">这个阶上0七）-（0）误差就在。</span><span class="ts">05:23</span></p>
+<figure class="shot"><img src="img/P055/kf055.jpg" alt="画面 05:25" loading="lazy"><figcaption>画面 05:25</figcaption></figure>
+<p><span class="tx">当（是一个小于1的数时+）-o。</span><span class="ts">05:26</span></p>
+<p><span class="tx">就比平方大很多这也就是为什么（。</span><span class="ts">05:30</span></p>
+<figure class="shot"><img src="img/P055/kf056.jpg" alt="画面 05:32" loading="lazy"><figcaption>画面 05:32</figcaption></figure>
+<p><span class="tx">这个公式不如左边这个公式精确一0。</span><span class="ts">05:35</span></p>
+<figure class="shot"><img src="img/P055/kf057.jpg" alt="画面 05:37" loading="lazy"><figcaption>画面 05:37</figcaption></figure>
+<p><span class="tx">e+）（（这也就是为什么我们做梯度检验时采用双侧差值。</span><span class="ts">05:39</span></p>
+<figure class="shot"><img src="img/P055/kf058.jpg" alt="画面 05:41" loading="lazy"><figcaption>画面 05:41</figcaption></figure>
+<figure class="shot"><img src="img/P055/kf059.jpg" alt="画面 05:46" loading="lazy"><figcaption>画面 05:46</figcaption></figure>
+<p><span class="tx">而不使用这个不够精确的单侧差值0。</span><span class="ts">05:49</span></p>
+<figure class="shot"><img src="img/P055/kf060.jpg" alt="画面 05:51" loading="lazy"><figcaption>画面 05:51</figcaption></figure>
+<p><span class="tx">e+c）如果你不理解我最后说的两点所有东西都写在这儿了 e。</span><span class="ts">05:54</span></p>
+<figure class="shot"><img src="img/P055/kf061.jpg" alt="画面 05:56" loading="lazy"><figcaption>画面 05:56</figcaption></figure>
+<p><span class="tx">不用担心。</span><span class="ts">05:58</span></p>
+<p><span class="tx">对微积分和数值近似比较熟悉的人 o&gt;八。</span><span class="ts">05:59</span></p>
+<figure class="shot"><img src="img/P055/kf062.jpg" alt="画面 06:01" loading="lazy"><figcaption>画面 06:01</figcaption></figure>
+<p><span class="tx">些（可以多学。</span><span class="ts">06:03</span></p>
+<p><span class="tx">fe+c）-（-简单来说就是双侧差值的公式更加精确。</span><span class="ts">06:05</span></p>
+<figure class="shot"><img src="img/P055/kf063.jpg" alt="画面 06:07" loading="lazy"><figcaption>画面 06:07</figcaption></figure>
+<p><span class="tx">e+c）（（o-我们在下一个梯度检验视频中就会用到这个八。</span><span class="ts">06:09</span></p>
+<figure class="shot"><img src="img/P055/kf064.jpg" alt="画面 06:11" loading="lazy"><figcaption>画面 06:11</figcaption></figure>
+<p><span class="tx">所以你们学习了如何取双侧差值。</span><span class="ts">06:14</span></p>
+<p><span class="tx">来在数值上验证是否给定的函数 g（。</span><span class="ts">06:17</span></p>
+<p><span class="tx">是函数 f 的导数的正确实现。</span><span class="ts">06:21</span></p>
+<p><span class="tx">我们来看看如何使用这个来验证。</span><span class="ts">06:26</span></p>
+<p><span class="tx">你的逆传播的实现是否是正确的。</span><span class="ts">06:29</span></p>
+<p><span class="tx">还是说里面有一些错误需要找出并调整。</span><span class="ts">06:32</span></p>
+</main>
+<nav class="pager"><a href="P054.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P056.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 95 个带时间戳的段落、64 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P054.html" title="上一讲">↑</a><a href="P056.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

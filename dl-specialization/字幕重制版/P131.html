@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 131 讲 3.8 锚框 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程四 卷积神经网络</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 131 讲 3.8 锚框</h1>
+<p class="lead"><span>课程四 卷积神经网络</span><span>第三周</span><span>9:43</span><span>分 P 131</span><span>154 段</span><span>68 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P130.html">← 上一讲</a><span class="mid">第 131 / 184 讲</span><a class="next" href="P132.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">目前，对象检测的问题之一是。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P131/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">每个网格单元只能检测一个对象。</span><span class="ts">00:05</span></p>
+<p><span class="tx">那如果一个网格单元要检测多个对象怎么办呢？</span><span class="ts">00:09</span></p>
+<p><span class="tx">你可以用这个办法。</span><span class="ts">00:13</span></p>
+<p><span class="tx">利用“锚框”（。</span><span class="ts">00:15</span></p>
+<p><span class="tx">让我们从一个例子开始。</span><span class="ts">00:17</span></p>
+<p><span class="tx">比方说你有这样一张图片。</span><span class="ts">00:18</span></p>
+<p><span class="tx">在这个例子中。</span><span class="ts">00:21</span></p>
+<figure class="shot"><img src="img/P131/kf002.jpg" alt="画面 00:21" loading="lazy"><figcaption>画面 00:21</figcaption></figure>
+<p><span class="tx">我会继续使用33的网格。</span><span class="ts">00:23</span></p>
+<p><span class="tx">注意看，行人的中点和车的中点。</span><span class="ts">00:27</span></p>
+<figure class="shot"><img src="img/P131/kf003.jpg" alt="画面 00:29" loading="lazy"><figcaption>画面 00:29</figcaption></figure>
+<p><span class="tx">几乎处在相同的位置，即两者都落在同一个网格单元里。</span><span class="ts">00:32</span></p>
+<figure class="shot"><img src="img/P131/kf004.jpg" alt="画面 00:34" loading="lazy"><figcaption>画面 00:34</figcaption></figure>
+<p><span class="tx">所以，对于这个网格单元。</span><span class="ts">00:38</span></p>
+<p><span class="tx">如果 Y 输出这个向量的位置检测到三个因素。</span><span class="ts">00:39</span></p>
+<figure class="shot"><img src="img/P131/kf005.jpg" alt="画面 00:41" loading="lazy"><figcaption>画面 00:41</figcaption></figure>
+<p><span class="tx">三行人、汽车和摩托车。</span><span class="ts">00:45</span></p>
+<figure class="shot"><img src="img/P131/kf006.jpg" alt="画面 00:47" loading="lazy"><figcaption>画面 00:47</figcaption></figure>
+<p><span class="tx">三它没有办法输出两个检测结果。</span><span class="ts">00:49</span></p>
+<p><span class="tx">所以我只能在两个检测结果中选一个输出。</span><span class="ts">00:52</span></p>
+<figure class="shot"><img src="img/P131/kf007.jpg" alt="画面 00:54" loading="lazy"><figcaption>画面 00:54</figcaption></figure>
+<p><span class="tx">而利用“锚框”。</span><span class="ts">00:56</span></p>
+<p><span class="tx">你要做的就是。</span><span class="ts">00:58</span></p>
+<figure class="shot"><img src="img/P131/kf008.jpg" alt="画面 00:58" loading="lazy"><figcaption>画面 00:58</figcaption></figure>
+<p><span class="tx">二预先定义两个不同的形状，称作“锚框”。</span><span class="ts">01:00</span></p>
+<figure class="shot"><img src="img/P131/kf009.jpg" alt="画面 01:02" loading="lazy"><figcaption>画面 01:02</figcaption></figure>
+<p><span class="tx">然后你要做的。</span><span class="ts">01:04</span></p>
+<figure class="shot"><img src="img/P131/kf010.jpg" alt="画面 01:06" loading="lazy"><figcaption>画面 01:06</figcaption></figure>
+<p><span class="tx">就是要能将两个预测跟两个“锚框”。</span><span class="ts">01:08</span></p>
+<figure class="shot"><img src="img/P131/kf011.jpg" alt="画面 01:10" loading="lazy"><figcaption>画面 01:10</figcaption></figure>
+<p><span class="tx">般来说你可以使用更多的“锚框”。</span><span class="ts">01:14</span></p>
+<p><span class="tx">可以用5个甚至更多。</span><span class="ts">01:16</span></p>
+<p><span class="tx">三但在这个视频里，我只会用。</span><span class="ts">01:18</span></p>
+<figure class="shot"><img src="img/P131/kf012.jpg" alt="画面 01:18" loading="lazy"><figcaption>画面 01:18</figcaption></figure>
+<p><span class="tx">二一些两个“锚框”。</span><span class="ts">01:21</span></p>
+<figure class="shot"><img src="img/P131/kf013.jpg" alt="画面 01:23" loading="lazy"><figcaption>画面 01:23</figcaption></figure>
+<p><span class="tx">三所以你要做的就是定义交叉标签。</span><span class="ts">01:24</span></p>
+<figure class="shot"><img src="img/P131/kf014.jpg" alt="画面 01:26" loading="lazy"><figcaption>画面 01:26</figcaption></figure>
+<p><span class="tx">不用左侧的这个向量。</span><span class="ts">01:28</span></p>
+<figure class="shot"><img src="img/P131/kf015.jpg" alt="画面 01:30" loading="lazy"><figcaption>画面 01:30</figcaption></figure>
+<p><span class="tx">基本上你就是重复这个过程两次。</span><span class="ts">01:31</span></p>
+<p><span class="tx">这样就会有 PC。</span><span class="ts">01:34</span></p>
+<p><span class="tx">二关联的8个输出。</span><span class="ts">01:40</span></p>
+<figure class="shot"><img src="img/P131/kf016.jpg" alt="画面 01:42" loading="lazy"><figcaption>画面 01:42</figcaption></figure>
+<p><span class="tx">然后你重复 PC。</span><span class="ts">01:47</span></p>
+<figure class="shot"><img src="img/P131/kf017.jpg" alt="画面 01:49" loading="lazy"><figcaption>画面 01:49</figcaption></figure>
+<p><span class="tx">还有其他8个跟2号“锚框”。</span><span class="ts">01:52</span></p>
+<figure class="shot"><img src="img/P131/kf018.jpg" alt="画面 01:54" loading="lazy"><figcaption>画面 01:54</figcaption></figure>
+<p><span class="tx">那么，由于行人的形状。</span><span class="ts">02:00</span></p>
+<p><span class="tx">二跟1号“锚盒”比起跟2号“锚框”。</span><span class="ts">02:02</span></p>
+<figure class="shot"><img src="img/P131/kf019.jpg" alt="画面 02:04" loading="lazy"><figcaption>画面 02:04</figcaption></figure>
+<p><span class="tx">二你可以用这8个数字进行编码，像 PC 就是1。</span><span class="ts">02:06</span></p>
+<figure class="shot"><img src="img/P131/kf020.jpg" alt="画面 02:08" loading="lazy"><figcaption>画面 02:08</figcaption></figure>
+<p><span class="tx">是的，那里有一个行人。</span><span class="ts">02:14</span></p>
+<p><span class="tx">二用这个来编码围绕着行人的包围盒。</span><span class="ts">02:15</span></p>
+<figure class="shot"><img src="img/P131/kf021.jpg" alt="画面 02:17" loading="lazy"><figcaption>画面 02:17</figcaption></figure>
+<p><span class="tx">二然后用这个来编码说明那个对象是一个行人。</span><span class="ts">02:21</span></p>
+<figure class="shot"><img src="img/P131/kf022.jpg" alt="画面 02:23" loading="lazy"><figcaption>画面 02:23</figcaption></figure>
+<p><span class="tx">二然后因为围绕着。</span><span class="ts">02:27</span></p>
+<figure class="shot"><img src="img/P131/kf023.jpg" alt="画面 02:29" loading="lazy"><figcaption>画面 02:29</figcaption></figure>
+<p><span class="tx">汽车的方框形状更接近于2号“锚框”而不是1号。</span><span class="ts">02:30</span></p>
+<figure class="shot"><img src="img/P131/kf024.jpg" alt="画面 02:32" loading="lazy"><figcaption>画面 02:32</figcaption></figure>
+<p><span class="tx">你可以用这个来编码说明这里的第二个对象是汽车。</span><span class="ts">02:33</span></p>
+<figure class="shot"><img src="img/P131/kf025.jpg" alt="画面 02:35" loading="lazy"><figcaption>画面 02:35</figcaption></figure>
+<p><span class="tx">编码围绕汽车的包围盒。</span><span class="ts">02:40</span></p>
+<figure class="shot"><img src="img/P131/kf026.jpg" alt="画面 02:42" loading="lazy"><figcaption>画面 02:42</figcaption></figure>
+<p><span class="tx">以及所有跟检测到的汽车关联的参数。</span><span class="ts">02:43</span></p>
+<p><span class="tx">大 a 总的来说，过往。</span><span class="ts">02:46</span></p>
+<figure class="shot"><img src="img/P131/kf027.jpg" alt="画面 02:50" loading="lazy"><figcaption>画面 02:50</figcaption></figure>
+<p><span class="tx">在使用“锚框”。</span><span class="ts">02:51</span></p>
+<p><span class="tx">你要做的工作是这些。</span><span class="ts">02:52</span></p>
+<p><span class="tx">对训练集的每一个对象以及训练集图像都要做一遍。</span><span class="ts">02:54</span></p>
+<figure class="shot"><img src="img/P131/kf028.jpg" alt="画面 02:56" loading="lazy"><figcaption>画面 02:56</figcaption></figure>
+<p><span class="tx">把训练图像上的对象指定给对应目标中心点的网格单元。</span><span class="ts">02:58</span></p>
+<figure class="shot"><img src="img/P131/kf029.jpg" alt="画面 03:00" loading="lazy"><figcaption>画面 03:00</figcaption></figure>
+<p><span class="tx">所以输出 Y 是338，因为网格是33。</span><span class="ts">03:04</span></p>
+<figure class="shot"><img src="img/P131/kf030.jpg" alt="画面 03:06" loading="lazy"><figcaption>画面 03:06</figcaption></figure>
+<p><span class="tx">对于每一个网格位置。</span><span class="ts">03:12</span></p>
+<p><span class="tx">我们有输出向量 PC，然后是包围盒，然后是 C1、C2、C3。</span><span class="ts">03:14</span></p>
+<figure class="shot"><img src="img/P131/kf031.jpg" alt="画面 03:16" loading="lazy"><figcaption>画面 03:16</figcaption></figure>
+<p><span class="tx">用“锚框”。</span><span class="ts">03:18</span></p>
+<p><span class="tx">你要做的就是以下这些。</span><span class="ts">03:19</span></p>
+<p><span class="tx">现在，每个对象都被指定给跟之前一样的网格单元。</span><span class="ts">03:22</span></p>
+<figure class="shot"><img src="img/P131/kf032.jpg" alt="画面 03:24" loading="lazy"><figcaption>画面 03:24</figcaption></figure>
+<p><span class="tx">被指定给含有对象中间点的网格单元。</span><span class="ts">03:28</span></p>
+<p><span class="tx">但现在它被指定给一个网格单元和。</span><span class="ts">03:30</span></p>
+<figure class="shot"><img src="img/P131/kf033.jpg" alt="画面 03:32" loading="lazy"><figcaption>画面 03:32</figcaption></figure>
+<p><span class="tx">一个 loU 值最高、具有对象形状的“锚框”。</span><span class="ts">03:34</span></p>
+<figure class="shot"><img src="img/P131/kf034.jpg" alt="画面 03:36" loading="lazy"><figcaption>画面 03:36</figcaption></figure>
+<p><span class="tx">所以现在，你有两个“锚框”。</span><span class="ts">03:41</span></p>
+<figure class="shot"><img src="img/P131/kf035.jpg" alt="画面 03:43" loading="lazy"><figcaption>画面 03:43</figcaption></figure>
+<p><span class="tx">你选一个对象，看一下。</span><span class="ts">03:44</span></p>
+<p><span class="tx">如果你有一个形状是这样的对象。</span><span class="ts">03:46</span></p>
+<p><span class="tx">你要做的就是拿手上的两个“锚框”。</span><span class="ts">03:51</span></p>
+<figure class="shot"><img src="img/P131/kf036.jpg" alt="画面 03:53" loading="lazy"><figcaption>画面 03:53</figcaption></figure>
+<p><span class="tx">也许其中一个“锚框”。</span><span class="ts">03:54</span></p>
+<figure class="shot"><img src="img/P131/kf037.jpg" alt="画面 03:58" loading="lazy"><figcaption>画面 03:58</figcaption></figure>
+<p><span class="tx">然后你看这两个锚框哪一个 loU 值更高。</span><span class="ts">03:59</span></p>
+<figure class="shot"><img src="img/P131/kf038.jpg" alt="画面 04:01" loading="lazy"><figcaption>画面 04:01</figcaption></figure>
+<p><span class="tx">与物体的边界框。</span><span class="ts">04:02</span></p>
+<figure class="shot"><img src="img/P131/kf039.jpg" alt="画面 04:04" loading="lazy"><figcaption>画面 04:04</figcaption></figure>
+<p><span class="tx">不管是哪个锚框。</span><span class="ts">04:05</span></p>
+<p><span class="tx">物体不仅会分配给格子。</span><span class="ts">04:06</span></p>
+<p><span class="tx">它会被分配给（格子，锚框）这个组合。</span><span class="ts">04:12</span></p>
+<figure class="shot"><img src="img/P131/kf040.jpg" alt="画面 04:14" loading="lazy"><figcaption>画面 04:14</figcaption></figure>
+<p><span class="tx">这就是这对象转换成目标标签的方法。</span><span class="ts">04:19</span></p>
+<figure class="shot"><img src="img/P131/kf041.jpg" alt="画面 04:21" loading="lazy"><figcaption>画面 04:21</figcaption></figure>
+<p><span class="tx">所以现在呢，输出的 y 会是3316。</span><span class="ts">04:23</span></p>
+<figure class="shot"><img src="img/P131/kf042.jpg" alt="画面 04:25" loading="lazy"><figcaption>画面 04:25</figcaption></figure>
+<p><span class="tx">因为就像你在之上一页看到的。</span><span class="ts">04:32</span></p>
+<p><span class="tx">y 现在是16维了。</span><span class="ts">04:35</span></p>
+<figure class="shot"><img src="img/P131/kf043.jpg" alt="画面 04:37" loading="lazy"><figcaption>画面 04:37</figcaption></figure>
+<p><span class="tx">你也可以看成3328。</span><span class="ts">04:38</span></p>
+<p><span class="tx">因为有两个锚盒，而 y 是8维。</span><span class="ts">04:43</span></p>
+<p><span class="tx">而 y 的维数为8是因为我们有3个对象的类别。</span><span class="ts">04:49</span></p>
+<figure class="shot"><img src="img/P131/kf044.jpg" alt="画面 04:51" loading="lazy"><figcaption>画面 04:51</figcaption></figure>
+<p><span class="tx">如果你的对象种类更多，那么 y 的维度会更高。</span><span class="ts">04:55</span></p>
+<figure class="shot"><img src="img/P131/kf045.jpg" alt="画面 04:57" loading="lazy"><figcaption>画面 04:57</figcaption></figure>
+<p><span class="tx">让我们跑个实际的例子2。</span><span class="ts">05:02</span></p>
+<p><span class="tx">对于这一个格子。</span><span class="ts">05:05</span></p>
+<figure class="shot"><img src="img/P131/kf046.jpg" alt="画面 05:07" loading="lazy"><figcaption>画面 05:07</figcaption></figure>
+<p><span class="tx">让我们写出 y 是什么。</span><span class="ts">05:10</span></p>
+<p><span class="tx">行人的形状与锚框1更相似。</span><span class="ts">05:13</span></p>
+<p><span class="tx">所以对于这个行人。</span><span class="ts">05:22</span></p>
+<p><span class="tx">我们会把它指定给这个向量的上半部分。</span><span class="ts">05:23</span></p>
+<figure class="shot"><img src="img/P131/kf047.jpg" alt="画面 05:25" loading="lazy"><figcaption>画面 05:25</figcaption></figure>
+<p><span class="tx">是的，这里有一个对象。</span><span class="ts">05:26</span></p>
+<p><span class="tx">这路人有某个边界框。</span><span class="ts">05:28</span></p>
+<figure class="shot"><img src="img/P131/kf048.jpg" alt="画面 05:28" loading="lazy"><figcaption>画面 05:28</figcaption></figure>
+<p><span class="tx">如果行人是类别1。</span><span class="ts">05:32</span></p>
+<p><span class="tx">那么我有第一个值1，然后0和0。</span><span class="ts">05:34</span></p>
+<p><span class="tx">而汽车的形状与锚框2更相似。</span><span class="ts">05:37</span></p>
+<figure class="shot"><img src="img/P131/kf049.jpg" alt="画面 05:39" loading="lazy"><figcaption>画面 05:39</figcaption></figure>
+<p><span class="tx">所以这个向量利下的部分就是。</span><span class="ts">05:42</span></p>
+<p><span class="tx">然后汽车的边界框。</span><span class="ts">05:44</span></p>
+<figure class="shot"><img src="img/P131/kf050.jpg" alt="画面 05:44" loading="lazy"><figcaption>画面 05:44</figcaption></figure>
+<p><span class="tx">然后汽车是 C2。</span><span class="ts">05:48</span></p>
+<p><span class="tx">这里就是0，1，0。</span><span class="ts">05:52</span></p>
+<p><span class="tx">所以这就是标签 y。</span><span class="ts">05:55</span></p>
+<p><span class="tx">这边箭头所指的下层中间格子的 y。</span><span class="ts">05:57</span></p>
+<figure class="shot"><img src="img/P131/kf051.jpg" alt="画面 05:59" loading="lazy"><figcaption>画面 05:59</figcaption></figure>
+<p><span class="tx">那么如果这个格子只有汽车而没有行人呢。</span><span class="ts">06:03</span></p>
+<figure class="shot"><img src="img/P131/kf052.jpg" alt="画面 06:05" loading="lazy"><figcaption>画面 06:05</figcaption></figure>
+<p><span class="tx">如果它只有汽车。</span><span class="ts">06:10</span></p>
+<p><span class="tx">那么假设汽车边界框的形状。</span><span class="ts">06:12</span></p>
+<figure class="shot"><img src="img/P131/kf053.jpg" alt="画面 06:12" loading="lazy"><figcaption>画面 06:12</figcaption></figure>
+<p><span class="tx">仍旧跟锚框2更相似。</span><span class="ts">06:15</span></p>
+<figure class="shot"><img src="img/P131/kf054.jpg" alt="画面 06:17" loading="lazy"><figcaption>画面 06:17</figcaption></figure>
+<p><span class="tx">那么目标标签 y。</span><span class="ts">06:19</span></p>
+<p><span class="tx">如果只有汽车而人不见了。</span><span class="ts">06:21</span></p>
+<figure class="shot"><img src="img/P131/kf055.jpg" alt="画面 06:23" loading="lazy"><figcaption>画面 06:23</figcaption></figure>
+<p><span class="tx">锚框2的这部分还是相同。</span><span class="ts">06:25</span></p>
+<figure class="shot"><img src="img/P131/kf056.jpg" alt="画面 06:27" loading="lazy"><figcaption>画面 06:27</figcaption></figure>
+<p><span class="tx">还记得向量的这一部分是对应到锚框2。</span><span class="ts">06:31</span></p>
+<figure class="shot"><img src="img/P131/kf057.jpg" alt="画面 06:33" loading="lazy"><figcaption>画面 06:33</figcaption></figure>
+<p><span class="tx">而对于锚框1对应到的向量部分。</span><span class="ts">06:38</span></p>
+<figure class="shot"><img src="img/P131/kf058.jpg" alt="画面 06:40" loading="lazy"><figcaption>画面 06:40</figcaption></figure>
+<p><span class="tx">你只需要说那边没有对象?。</span><span class="ts">06:43</span></p>
+<figure class="shot"><img src="img/P131/kf059.jpg" alt="画面 06:45" loading="lazy"><figcaption>画面 06:45</figcaption></figure>
+<p><span class="tx">所以 p_c 是0。</span><span class="ts">06:46</span></p>
+<p><span class="tx">然后其余的是?无关。</span><span class="ts">06:48</span></p>
+<p><span class="tx">现在，再说一点额外的细节。</span><span class="ts">06:53</span></p>
+<p><span class="tx">要是你只有两个锚框，而同一格子里有三个对象该怎么办？</span><span class="ts">06:56</span></p>
+<figure class="shot"><img src="img/P131/kf060.jpg" alt="画面 06:58" loading="lazy"><figcaption>画面 06:58</figcaption></figure>
+<p><span class="tx">算法对这个例子没办法处理好。</span><span class="ts">07:00</span></p>
+<figure class="shot"><img src="img/P131/kf061.jpg" alt="画面 07:02" loading="lazy"><figcaption>画面 07:02</figcaption></figure>
+<p><span class="tx">但愿不会有这种情况发生。</span><span class="ts">07:04</span></p>
+<p><span class="tx">但如果发生了，对这种情况，这个算法没有很好的应对方法。</span><span class="ts">07:07</span></p>
+<figure class="shot"><img src="img/P131/kf062.jpg" alt="画面 07:09" loading="lazy"><figcaption>画面 07:09</figcaption></figure>
+<p><span class="tx">那种情况，我会写某种挑选的机制。</span><span class="ts">07:12</span></p>
+<p><span class="tx">或者，万一有两个对象在同一个格子里。</span><span class="ts">07:15</span></p>
+<figure class="shot"><img src="img/P131/kf063.jpg" alt="画面 07:17" loading="lazy"><figcaption>画面 07:17</figcaption></figure>
+<p><span class="tx">但是两个都和同一个锚框的形状一样呢？</span><span class="ts">07:18</span></p>
+<figure class="shot"><img src="img/P131/kf064.jpg" alt="画面 07:20" loading="lazy"><figcaption>画面 07:20</figcaption></figure>
+<p><span class="tx">这又是这个算法无法处理好的一个情况。</span><span class="ts">07:22</span></p>
+<figure class="shot"><img src="img/P131/kf065.jpg" alt="画面 07:24" loading="lazy"><figcaption>画面 07:24</figcaption></figure>
+<p><span class="tx">如果发生了这种情况，你写一些挑选的机制（tiebreaking）。</span><span class="ts">07:25</span></p>
+<figure class="shot"><img src="img/P131/kf066.jpg" alt="画面 07:27" loading="lazy"><figcaption>画面 07:27</figcaption></figure>
+<p><span class="tx">但愿这种情况不会发生在你的数据集上。</span><span class="ts">07:29</span></p>
+<figure class="shot"><img src="img/P131/kf067.jpg" alt="画面 07:31" loading="lazy"><figcaption>画面 07:31</figcaption></figure>
+<p><span class="tx">其实这种情况发生的并不多。</span><span class="ts">07:32</span></p>
+<p><span class="tx">所以，它对成效影响应该不大。</span><span class="ts">07:33</span></p>
+<figure class="shot"><img src="img/P131/kf068.jpg" alt="画面 07:34" loading="lazy"><figcaption>画面 07:34</figcaption></figure>
+<p><span class="tx">虽然我把锚盒视为一种。</span><span class="ts">07:39</span></p>
+<p><span class="tx">处理两个对象出现在同一格子的这一情况的手段。</span><span class="ts">07:43</span></p>
+<p><span class="tx">在实践中，这种情况很少会发生。</span><span class="ts">07:47</span></p>
+<p><span class="tx">特别是当你使用1919而不是33格子的时候。</span><span class="ts">07:50</span></p>
+<p><span class="tx">在361个格子有两个对象中心点在同一个格子。</span><span class="ts">07:55</span></p>
+<p><span class="tx">的确有机会，但不会经常发生。</span><span class="ts">08:00</span></p>
+<p><span class="tx">也许使用锚盒的更好理由，锚框有更好结果的情况。</span><span class="ts">08:03</span></p>
+<p><span class="tx">是它让你的算法更能应付特殊情况。</span><span class="ts">08:07</span></p>
+<p><span class="tx">特别当你的数据集有一些高高的。</span><span class="ts">08:13</span></p>
+<p><span class="tx">瘦瘦的对象，例如行人。</span><span class="ts">08:16</span></p>
+<p><span class="tx">还有一些宽宽的对象，如汽车。</span><span class="ts">08:18</span></p>
+<p><span class="tx">这样的话，锚框就能让你的算法特殊化。</span><span class="ts">08:21</span></p>
+<p><span class="tx">让一些输出特别能侦测出宽的。</span><span class="ts">08:24</span></p>
+<p><span class="tx">胖的物体，如车子。</span><span class="ts">08:28</span></p>
+<p><span class="tx">以及有些输出单元能特殊化，侦测出高的。</span><span class="ts">08:29</span></p>
+<p><span class="tx">瘦的对象，如行人。</span><span class="ts">08:33</span></p>
+<p><span class="tx">最后，你要怎么选择锚框呢？</span><span class="ts">08:35</span></p>
+<p><span class="tx">大家曾经是手动挑选，可能涉及五或十个锚框。</span><span class="ts">08:38</span></p>
+<p><span class="tx">让它们有各种不同形状。</span><span class="ts">08:44</span></p>
+<p><span class="tx">看起来能涵盖你想侦测的物件种类。</span><span class="ts">08:47</span></p>
+<p><span class="tx">而更进阶的版本。</span><span class="ts">08:50</span></p>
+<p><span class="tx">如果你有其他一些机器学习的知识。</span><span class="ts">08:52</span></p>
+<p><span class="tx">在后面会讲到的 YOLO 论文里会提到一个更好的方法。</span><span class="ts">08:56</span></p>
+<p><span class="tx">就是用一个 K-means 算法。</span><span class="ts">09:01</span></p>
+<p><span class="tx">把两种像侦测的物体的形状集合起来。</span><span class="ts">09:03</span></p>
+<p><span class="tx">然后利用那个算法，挑选出一些锚框。</span><span class="ts">09:06</span></p>
+<p><span class="tx">最具代表性的，让它们能展现出想侦测的。</span><span class="ts">09:10</span></p>
+<p><span class="tx">多种各个类别的物体。</span><span class="ts">09:14</span></p>
+<p><span class="tx">不过这种方法比较进阶。</span><span class="ts">09:17</span></p>
+<p><span class="tx">如果你手动挑选各式各样的形状。</span><span class="ts">09:21</span></p>
+<p><span class="tx">这些形状合理地覆盖了对象的形状。</span><span class="ts">09:25</span></p>
+<p><span class="tx">你预期会检测到一些高瘦的对象。</span><span class="ts">09:28</span></p>
+<p><span class="tx">一些宽胖的对象。</span><span class="ts">09:30</span></p>
+<p><span class="tx">应该也能表现不错。</span><span class="ts">09:32</span></p>
+<p><span class="tx">所以“锚框”的内容就到这。</span><span class="ts">09:34</span></p>
+<p><span class="tx">在下一节课中。</span><span class="ts">09:35</span></p>
+<p><span class="tx">让我们把之前学过的东西，组合到 YOLO 算法上去。</span><span class="ts">09:38</span></p>
+</main>
+<nav class="pager"><a href="P130.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P132.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 154 个带时间戳的段落、68 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P130.html" title="上一讲">↑</a><a href="P132.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

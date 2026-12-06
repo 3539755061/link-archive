@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 119 讲 2.9 MobileNet 架构 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程四 卷积神经网络</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 119 讲 2.9 MobileNet 架构</h1>
+<p class="lead"><span>课程四 卷积神经网络</span><span>第二周</span><span>8:32</span><span>分 P 119</span><span>159 段</span><span>85 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P118.html">← 上一讲</a><span class="mid">第 119 / 184 讲</span><a class="next" href="P120.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">欢迎归来。在上一集视频中。</span><span class="ts">00:03</span></p>
+<figure class="shot"><img src="img/P119/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">大家学习了深度可分离卷积。</span><span class="ts">00:07</span></p>
+<p><span class="tx">今天，我们需要把所学知识运用到神经网络中。</span><span class="ts">00:10</span></p>
+<p><span class="tx">关于 MobileNets 的想法无处不在。</span><span class="ts">00:15</span></p>
+<figure class="shot"><img src="img/P119/kf002.jpg" alt="画面 00:17" loading="lazy"><figcaption>画面 00:17</figcaption></figure>
+<p><span class="tx">过去，你们使用了。</span><span class="ts">00:18</span></p>
+<p><span class="tx">种成本高昂的卷积运算。</span><span class="ts">00:20</span></p>
+<figure class="shot"><img src="img/P119/kf003.jpg" alt="画面 00:20" loading="lazy"><figcaption>画面 00:20</figcaption></figure>
+<p><span class="tx">现在你们可以采用。</span><span class="ts">00:22</span></p>
+<p><span class="tx">种运算成本低得多的。</span><span class="ts">00:24</span></p>
+<p><span class="tx">深度可分离卷积运算。</span><span class="ts">00:26</span></p>
+<p><span class="tx">它包括深度卷积运算。</span><span class="ts">00:29</span></p>
+<figure class="shot"><img src="img/P119/kf004.jpg" alt="画面 00:31" loading="lazy"><figcaption>画面 00:31</figcaption></figure>
+<p><span class="tx">和逐点卷积运算。</span><span class="ts">00:34</span></p>
+<figure class="shot"><img src="img/P119/kf005.jpg" alt="画面 00:36" loading="lazy"><figcaption>画面 00:36</figcaption></figure>
+<p><span class="tx">根据 MobileNetsv1的相关论文，我们得知它具有一种特定架构。</span><span class="ts">00:37</span></p>
+<figure class="shot"><img src="img/P119/kf006.jpg" alt="画面 00:39" loading="lazy"><figcaption>画面 00:39</figcaption></figure>
+<p><span class="tx">即使用13次类似于的方块。</span><span class="ts">00:42</span></p>
+<figure class="shot"><img src="img/P119/kf007.jpg" alt="画面 00:44" loading="lazy"><figcaption>画面 00:44</figcaption></figure>
+<p><span class="tx">它先通过深度卷积运算。</span><span class="ts">00:46</span></p>
+<figure class="shot"><img src="img/P119/kf008.jpg" alt="画面 00:48" loading="lazy"><figcaption>画面 00:48</figcaption></figure>
+<p><span class="tx">得出真实输出值。</span><span class="ts">00:50</span></p>
+<figure class="shot"><img src="img/P119/kf009.jpg" alt="画面 00:52" loading="lazy"><figcaption>画面 00:52</figcaption></figure>
+<p><span class="tx">然后对这些层进行13次堆栈。</span><span class="ts">00:54</span></p>
+<p><span class="tx">再从原始输入图像着手。</span><span class="ts">00:57</span></p>
+<p><span class="tx">最后进行分类预测。</span><span class="ts">00:59</span></p>
+<p><span class="tx">补充一下。</span><span class="ts">01:03</span></p>
+<figure class="shot"><img src="img/P119/kf010.jpg" alt="画面 01:05" loading="lazy"><figcaption>画面 01:05</figcaption></figure>
+<p><span class="tx">在进行13次堆栈后。</span><span class="ts">01:08</span></p>
+<figure class="shot"><img src="img/P119/kf011.jpg" alt="画面 01:10" loading="lazy"><figcaption>画面 01:10</figcaption></figure>
+<p><span class="tx">神经网络的最后几层还需包括。</span><span class="ts">01:11</span></p>
+<p><span class="tx">池化层、后接全连接层。</span><span class="ts">01:13</span></p>
+<figure class="shot"><img src="img/P119/kf012.jpg" alt="画面 01:13" loading="lazy"><figcaption>画面 01:13</figcaption></figure>
+<p><span class="tx">以便进行分类预测。</span><span class="ts">01:18</span></p>
+<p><span class="tx">事实表明。</span><span class="ts">01:21</span></p>
+<p><span class="tx">与早期采用的普通卷积算法相比。</span><span class="ts">01:24</span></p>
+<p><span class="tx">这种算法在保证性能的同时。</span><span class="ts">01:26</span></p>
+<p><span class="tx">计算成本也低很多。</span><span class="ts">01:29</span></p>
+<p><span class="tx">在本视频中。</span><span class="ts">01:32</span></p>
+<p><span class="tx">我想与大家一起分享。</span><span class="ts">01:35</span></p>
+<p><span class="tx">这种基本 MobileNets 架构的改进版本。</span><span class="ts">01:37</span></p>
+<p><span class="tx">我将快速讲述相关知识要点。</span><span class="ts">01:43</span></p>
+<figure class="shot"><img src="img/P119/kf013.jpg" alt="画面 01:43" loading="lazy"><figcaption>画面 01:43</figcaption></figure>
+<p><span class="tx">这样你们可以大致了解一下。</span><span class="ts">01:44</span></p>
+<p><span class="tx">这种算法的工作原理。</span><span class="ts">01:46</span></p>
+<p><span class="tx">而无需深入研究所有细节。</span><span class="ts">01:47</span></p>
+<p><span class="tx">MobileNetsv2架构的论文是由马克桑德勒及其同事合著。</span><span class="ts">01:50</span></p>
+<figure class="shot"><img src="img/P119/kf014.jpg" alt="画面 01:52" loading="lazy"><figcaption>画面 01:52</figcaption></figure>
+<p><span class="tx">它的发表大大促进了 MobileNets 的发展。</span><span class="ts">01:53</span></p>
+<figure class="shot"><img src="img/P119/kf015.jpg" alt="画面 01:55" loading="lazy"><figcaption>画面 01:55</figcaption></figure>
+<p><span class="tx">在 MobileNetsv2架构中，存在两个主要变化。</span><span class="ts">01:56</span></p>
+<figure class="shot"><img src="img/P119/kf016.jpg" alt="画面 01:58" loading="lazy"><figcaption>画面 01:58</figcaption></figure>
+<p><span class="tx">一个就是在架构中添加残差连接。</span><span class="ts">02:00</span></p>
+<figure class="shot"><img src="img/P119/kf017.jpg" alt="画面 02:02" loading="lazy"><figcaption>画面 02:02</figcaption></figure>
+<p><span class="tx">即你们在讲解 ResNet 的视频中。</span><span class="ts">02:04</span></p>
+<p><span class="tx">学过的残差连接。</span><span class="ts">02:06</span></p>
+<figure class="shot"><img src="img/P119/kf018.jpg" alt="画面 02:08" loading="lazy"><figcaption>画面 02:08</figcaption></figure>
+<p><span class="tx">这个残差连接或跳跃连接。</span><span class="ts">02:09</span></p>
+<figure class="shot"><img src="img/P119/kf019.jpg" alt="画面 02:11" loading="lazy"><figcaption>画面 02:11</figcaption></figure>
+<p><span class="tx">会从上一层获取输入值。</span><span class="ts">02:12</span></p>
+<figure class="shot"><img src="img/P119/kf020.jpg" alt="画面 02:14" loading="lazy"><figcaption>画面 02:14</figcaption></figure>
+<p><span class="tx">并将其相加或直接传递给下一层。</span><span class="ts">02:15</span></p>
+<figure class="shot"><img src="img/P119/kf021.jpg" alt="画面 02:17" loading="lazy"><figcaption>画面 02:17</figcaption></figure>
+<p><span class="tx">这样做确实。</span><span class="ts">02:19</span></p>
+<p><span class="tx">有助于将成分更为高效地向后传播。</span><span class="ts">02:20</span></p>
+<figure class="shot"><img src="img/P119/kf022.jpg" alt="画面 02:22" loading="lazy"><figcaption>画面 02:22</figcaption></figure>
+<p><span class="tx">第二个变化就是。</span><span class="ts">02:23</span></p>
+<figure class="shot"><img src="img/P119/kf023.jpg" alt="画面 02:25" loading="lazy"><figcaption>画面 02:25</figcaption></figure>
+<p><span class="tx">在进行深度卷积和逐点卷积之前。</span><span class="ts">02:28</span></p>
+<figure class="shot"><img src="img/P119/kf024.jpg" alt="画面 02:30" loading="lazy"><figcaption>画面 02:30</figcaption></figure>
+<p><span class="tx">添加一个扩展层。</span><span class="ts">02:31</span></p>
+<p><span class="tx">关于扩展层。</span><span class="ts">02:34</span></p>
+<p><span class="tx">我们将在下一张幻灯片中讲述。</span><span class="ts">02:36</span></p>
+<p><span class="tx">我们在逐点卷积中称之为投射。</span><span class="ts">02:38</span></p>
+<figure class="shot"><img src="img/P119/kf025.jpg" alt="画面 02:38" loading="lazy"><figcaption>画面 02:38</figcaption></figure>
+<p><span class="tx">样的操作但其实两者是。</span><span class="ts">02:40</span></p>
+<p><span class="tx">只是我们赋予了不同的名字。</span><span class="ts">02:41</span></p>
+<figure class="shot"><img src="img/P119/kf026.jpg" alt="画面 02:42" loading="lazy"><figcaption>画面 02:42</figcaption></figure>
+<p><span class="tx">其原因将在下一张幻灯片中讲述。</span><span class="ts">02:43</span></p>
+<p><span class="tx">我们将扩展层+深度卷积+投影称为区块2。</span><span class="ts">02:47</span></p>
+<figure class="shot"><img src="img/P119/kf027.jpg" alt="画面 02:47" loading="lazy"><figcaption>画面 02:47</figcaption></figure>
+<p><span class="tx">并重复多次运用区块2。</span><span class="ts">02:49</span></p>
+<p><span class="tx">就像对上面的区块进行13次堆栈（区块1）一样。</span><span class="ts">02:51</span></p>
+<figure class="shot"><img src="img/P119/kf028.jpg" alt="画面 02:53" loading="lazy"><figcaption>画面 02:53</figcaption></figure>
+<p><span class="tx">在此。</span><span class="ts">02:54</span></p>
+<p><span class="tx">我们需要运行17次区块2。</span><span class="ts">02:56</span></p>
+<p><span class="tx">然后得出输入值。</span><span class="ts">02:58</span></p>
+<figure class="shot"><img src="img/P119/kf029.jpg" alt="画面 02:58" loading="lazy"><figcaption>画面 02:58</figcaption></figure>
+<p><span class="tx">最后形成。</span><span class="ts">03:02</span></p>
+<p><span class="tx">池化层、全连接层和 Softmax 层。</span><span class="ts">03:04</span></p>
+<figure class="shot"><img src="img/P119/kf030.jpg" alt="画面 03:06" loading="lazy"><figcaption>画面 03:06</figcaption></figure>
+<p><span class="tx">才能进行分类预测。</span><span class="ts">03:07</span></p>
+<figure class="shot"><img src="img/P119/kf031.jpg" alt="画面 03:09" loading="lazy"><figcaption>画面 03:09</figcaption></figure>
+<p><span class="tx">不过，一关键在于。</span><span class="ts">03:10</span></p>
+<figure class="shot"><img src="img/P119/kf032.jpg" alt="画面 03:12" loading="lazy"><figcaption>画面 03:12</figcaption></figure>
+<p><span class="tx">区块1（即3×3层的13次堆栈）或区块2是如何降低计算成本的。</span><span class="ts">03:14</span></p>
+<figure class="shot"><img src="img/P119/kf033.jpg" alt="画面 03:16" loading="lazy"><figcaption>画面 03:16</figcaption></figure>
+<p><span class="tx">区块2也就是瓶颈区块。</span><span class="ts">03:18</span></p>
+<figure class="shot"><img src="img/P119/kf034.jpg" alt="画面 03:20" loading="lazy"><figcaption>画面 03:20</figcaption></figure>
+<p><span class="tx">让我们深入了解一下。</span><span class="ts">03:25</span></p>
+<p><span class="tx">MobileNetv2瓶颈区块的工作原理。</span><span class="ts">03:27</span></p>
+<figure class="shot"><img src="img/P119/kf035.jpg" alt="画面 03:27" loading="lazy"><figcaption>画面 03:27</figcaption></figure>
+<p><span class="tx">鉴于输入为。</span><span class="ts">03:30</span></p>
+<figure class="shot"><img src="img/P119/kf036.jpg" alt="画面 03:32" loading="lazy"><figcaption>画面 03:32</figcaption></figure>
+<p><span class="tx">通过残差连接。</span><span class="ts">03:39</span></p>
+<figure class="shot"><img src="img/P119/kf037.jpg" alt="画面 03:41" loading="lazy"><figcaption>画面 03:41</figcaption></figure>
+<p><span class="tx">直接将这个输入送到输出。</span><span class="ts">03:42</span></p>
+<p><span class="tx">就像在残差网络中一样。</span><span class="ts">03:44</span></p>
+<p><span class="tx">然后在瓶颈区块中。</span><span class="ts">03:46</span></p>
+<p><span class="tx">非残差连接部分。</span><span class="ts">03:48</span></p>
+<p><span class="tx">要首先应用一个扩展运算符。</span><span class="ts">03:51</span></p>
+<figure class="shot"><img src="img/P119/kf038.jpg" alt="画面 03:53" loading="lazy"><figcaption>画面 03:53</figcaption></figure>
+<p><span class="tx">这意味着要应用。</span><span class="ts">03:55</span></p>
+<p><span class="tx">一个1*1*n_c 的三维滤波器。</span><span class="ts">03:57</span></p>
+<figure class="shot"><img src="img/P119/kf039.jpg" alt="画面 03:57" loading="lazy"><figcaption>画面 03:57</figcaption></figure>
+<p><span class="tx">即1×1×3的滤波器。</span><span class="ts">04:00</span></p>
+<figure class="shot"><img src="img/P119/kf040.jpg" alt="画面 04:02" loading="lazy"><figcaption>画面 04:02</figcaption></figure>
+<p><span class="tx">不过。</span><span class="ts">04:03</span></p>
+<p><span class="tx">还需要应用一个更大的三维滤波器。</span><span class="ts">04:05</span></p>
+<p><span class="tx">即18滤波器。</span><span class="ts">04:07</span></p>
+<figure class="shot"><img src="img/P119/kf041.jpg" alt="画面 04:07" loading="lazy"><figcaption>画面 04:07</figcaption></figure>
+<p><span class="tx">这样就会在这里得到一个 nxnx18的区块。</span><span class="ts">04:10</span></p>
+<figure class="shot"><img src="img/P119/kf042.jpg" alt="画面 04:12" loading="lazy"><figcaption>画面 04:12</figcaption></figure>
+<p><span class="tx">六倍的扩展是非常典型的。</span><span class="ts">04:17</span></p>
+<p><span class="tx">这是为什么输入值。</span><span class="ts">04:20</span></p>
+<figure class="shot"><img src="img/P119/kf043.jpg" alt="画面 04:22" loading="lazy"><figcaption>画面 04:22</figcaption></figure>
+<p><span class="tx">同时考虑到它将滤波器的维度扩大了六倍。</span><span class="ts">04:26</span></p>
+<p><span class="tx">于是我们将它称为扩展过程。</span><span class="ts">04:28</span></p>
+<figure class="shot"><img src="img/P119/kf044.jpg" alt="画面 04:30" loading="lazy"><figcaption>画面 04:30</figcaption></figure>
+<p><span class="tx">下一步我们将讲述深度可分离卷积。</span><span class="ts">04:32</span></p>
+<figure class="shot"><img src="img/P119/kf045.jpg" alt="画面 04:34" loading="lazy"><figcaption>画面 04:34</figcaption></figure>
+<p><span class="tx">同样的，通过一点一点地填充。</span><span class="ts">04:38</span></p>
+<figure class="shot"><img src="img/P119/kf046.jpg" alt="画面 04:40" loading="lazy"><figcaption>画面 04:40</figcaption></figure>
+<p><span class="tx">我们可以保持 n*n*18滤波器的大小。</span><span class="ts">04:41</span></p>
+<figure class="shot"><img src="img/P119/kf047.jpg" alt="画面 04:43" loading="lazy"><figcaption>画面 04:43</figcaption></figure>
+<p><span class="tx">在上一个视频中，我们的6*6*3滤波器变成了4*4*3滤波器。</span><span class="ts">04:46</span></p>
+<figure class="shot"><img src="img/P119/kf048.jpg" alt="画面 04:48" loading="lazy"><figcaption>画面 04:48</figcaption></figure>
+<p><span class="tx">因为我们没有使用填充方法。</span><span class="ts">04:50</span></p>
+<figure class="shot"><img src="img/P119/kf049.jpg" alt="画面 04:52" loading="lazy"><figcaption>画面 04:52</figcaption></figure>
+<p><span class="tx">但是通过填充方法。</span><span class="ts">04:53</span></p>
+<p><span class="tx">就可以保持 n*n*18滤波器的大小。</span><span class="ts">04:55</span></p>
+<figure class="shot"><img src="img/P119/kf050.jpg" alt="画面 04:57" loading="lazy"><figcaption>画面 04:57</figcaption></figure>
+<p><span class="tx">这样当我们使用深度卷积时。</span><span class="ts">04:58</span></p>
+<p><span class="tx">它不会出现缩水。</span><span class="ts">04:59</span></p>
+<p><span class="tx">最后，要使用逐点卷积。</span><span class="ts">05:02</span></p>
+<figure class="shot"><img src="img/P119/kf051.jpg" alt="画面 05:07" loading="lazy"><figcaption>画面 05:07</figcaption></figure>
+<p><span class="tx">在本例中意味着。</span><span class="ts">05:08</span></p>
+<figure class="shot"><img src="img/P119/kf052.jpg" alt="画面 05:10" loading="lazy"><figcaption>画面 05:10</figcaption></figure>
+<p><span class="tx">要使用维度为1*1*18的滤波器进行卷积。</span><span class="ts">05:11</span></p>
+<figure class="shot"><img src="img/P119/kf053.jpg" alt="画面 05:13" loading="lazy"><figcaption>画面 05:13</figcaption></figure>
+<p><span class="tx">比方说。</span><span class="ts">05:15</span></p>
+<p><span class="tx">倘若你有3个滤波器和 c 滤波器。</span><span class="ts">05:17</span></p>
+<figure class="shot"><img src="img/P119/kf054.jpg" alt="画面 05:17" loading="lazy"><figcaption>画面 05:17</figcaption></figure>
+<p><span class="tx">那么你最终的输出值为 n*n*3。</span><span class="ts">05:22</span></p>
+<figure class="shot"><img src="img/P119/kf055.jpg" alt="画面 05:24" loading="lazy"><figcaption>画面 05:24</figcaption></figure>
+<p><span class="tx">因为你有三个这样的滤波器。</span><span class="ts">05:26</span></p>
+<figure class="shot"><img src="img/P119/kf056.jpg" alt="画面 05:28" loading="lazy"><figcaption>画面 05:28</figcaption></figure>
+<p><span class="tx">最后一步就是。</span><span class="ts">05:33</span></p>
+<figure class="shot"><img src="img/P119/kf057.jpg" alt="画面 05:35" loading="lazy"><figcaption>画面 05:35</figcaption></figure>
+<p><span class="tx">将滤波器从 n*n*18缩小到 n*n*3。</span><span class="ts">05:38</span></p>
+<figure class="shot"><img src="img/P119/kf058.jpg" alt="画面 05:40" loading="lazy"><figcaption>画面 05:40</figcaption></figure>
+<p><span class="tx">这一步也就是前面提到的投射步骤。</span><span class="ts">05:41</span></p>
+<figure class="shot"><img src="img/P119/kf059.jpg" alt="画面 05:43" loading="lazy"><figcaption>画面 05:43</figcaption></figure>
+<p><span class="tx">因为我们将滤波器。</span><span class="ts">05:45</span></p>
+<figure class="shot"><img src="img/P119/kf060.jpg" alt="画面 05:47" loading="lazy"><figcaption>画面 05:47</figcaption></figure>
+<p><span class="tx">你也许会纳闷。</span><span class="ts">05:52</span></p>
+<p><span class="tx">为啥我们会遇到这种瓶颈区块？</span><span class="ts">05:54</span></p>
+<p><span class="tx">事实证明。</span><span class="ts">05:57</span></p>
+<figure class="shot"><img src="img/P119/kf061.jpg" alt="画面 05:59" loading="lazy"><figcaption>画面 05:59</figcaption></figure>
+<p><span class="tx">瓶颈区块可以解决两个问题。</span><span class="ts">06:00</span></p>
+<figure class="shot"><img src="img/P119/kf062.jpg" alt="画面 06:02" loading="lazy"><figcaption>画面 06:02</figcaption></figure>
+<p><span class="tx">一则，通过采用扩展过程。</span><span class="ts">06:03</span></p>
+<p><span class="tx">可以在瓶颈区块中。</span><span class="ts">06:05</span></p>
+<p><span class="tx">增加需要表现的大小。</span><span class="ts">06:07</span></p>
+<figure class="shot"><img src="img/P119/kf063.jpg" alt="画面 06:09" loading="lazy"><figcaption>画面 06:09</figcaption></figure>
+<p><span class="tx">这样做。</span><span class="ts">06:10</span></p>
+<p><span class="tx">可以使神经网络具有更丰富的功能。</span><span class="ts">06:12</span></p>
+<figure class="shot"><img src="img/P119/kf064.jpg" alt="画面 06:12" loading="lazy"><figcaption>画面 06:12</figcaption></figure>
+<p><span class="tx">同时，也可以使神经网络进行更多的计算。</span><span class="ts">06:14</span></p>
+<figure class="shot"><img src="img/P119/kf065.jpg" alt="画面 06:16" loading="lazy"><figcaption>画面 06:16</figcaption></figure>
+<p><span class="tx">不过，倘若在移动社会或边缘设备上。</span><span class="ts">06:17</span></p>
+<figure class="shot"><img src="img/P119/kf066.jpg" alt="画面 06:19" loading="lazy"><figcaption>画面 06:19</figcaption></figure>
+<p><span class="tx">部署神经网络。</span><span class="ts">06:21</span></p>
+<p><span class="tx">则会经常遭遇内存严重不足的情况。</span><span class="ts">06:23</span></p>
+<p><span class="tx">瓶颈区块使用。</span><span class="ts">06:25</span></p>
+<figure class="shot"><img src="img/P119/kf067.jpg" alt="画面 06:27" loading="lazy"><figcaption>画面 06:27</figcaption></figure>
+<p><span class="tx">逐点卷积或投射操作。</span><span class="ts">06:30</span></p>
+<figure class="shot"><img src="img/P119/kf068.jpg" alt="画面 06:32" loading="lazy"><figcaption>画面 06:32</figcaption></figure>
+<p><span class="tx">为的就是将输入值投射成较小的数值集。</span><span class="ts">06:33</span></p>
+<figure class="shot"><img src="img/P119/kf069.jpg" alt="画面 06:35" loading="lazy"><figcaption>画面 06:35</figcaption></figure>
+<p><span class="tx">这样倘若把输入值传递给下一个区块。</span><span class="ts">06:37</span></p>
+<figure class="shot"><img src="img/P119/kf070.jpg" alt="画面 06:39" loading="lazy"><figcaption>画面 06:39</figcaption></figure>
+<p><span class="tx">那么存储这些值所需要的内存大小。</span><span class="ts">06:40</span></p>
+<p><span class="tx">也会相应地减少。</span><span class="ts">06:42</span></p>
+<figure class="shot"><img src="img/P119/kf071.jpg" alt="画面 06:42" loading="lazy"><figcaption>画面 06:42</figcaption></figure>
+<p><span class="tx">由此可见。</span><span class="ts">06:44</span></p>
+<p><span class="tx">瓶颈区块是一个聪明的构想。</span><span class="ts">06:47</span></p>
+<p><span class="tx">其奇妙之处在于。</span><span class="ts">06:49</span></p>
+<p><span class="tx">可以实现更多的计算。</span><span class="ts">06:51</span></p>
+<p><span class="tx">使神经网络具备更丰富、更复杂的功能。</span><span class="ts">06:53</span></p>
+<p><span class="tx">与此同时。</span><span class="ts">06:55</span></p>
+<figure class="shot"><img src="img/P119/kf072.jpg" alt="画面 06:57" loading="lazy"><figcaption>画面 06:57</figcaption></figure>
+<p><span class="tx">保持内存容量。</span><span class="ts">06:59</span></p>
+<p><span class="tx">相对较小。（即需要人一层传递到另一层的激活量。</span><span class="ts">07:01</span></p>
+<p><span class="tx">这也是为什么。</span><span class="ts">07:03</span></p>
+<figure class="shot"><img src="img/P119/kf073.jpg" alt="画面 07:07" loading="lazy"><figcaption>画面 07:07</figcaption></figure>
+<p><span class="tx">且同时只占用。</span><span class="ts">07:08</span></p>
+<figure class="shot"><img src="img/P119/kf074.jpg" alt="画面 07:10" loading="lazy"><figcaption>画面 07:10</figcaption></figure>
+<p><span class="tx">适量计算和内存容量的原因。</span><span class="ts">07:11</span></p>
+<figure class="shot"><img src="img/P119/kf075.jpg" alt="画面 07:13" loading="lazy"><figcaption>画面 07:13</figcaption></figure>
+<p><span class="tx">将所有这一切归纳起来。</span><span class="ts">07:15</span></p>
+<figure class="shot"><img src="img/P119/kf076.jpg" alt="画面 07:17" loading="lazy"><figcaption>画面 07:17</figcaption></figure>
+<p><span class="tx">这是我们最早描述 MobileNetsv1和 v2架构的一张幻灯片。</span><span class="ts">07:18</span></p>
+<figure class="shot"><img src="img/P119/kf077.jpg" alt="画面 07:20" loading="lazy"><figcaption>画面 07:20</figcaption></figure>
+<figure class="shot"><img src="img/P119/kf078.jpg" alt="画面 07:24" loading="lazy"><figcaption>画面 07:24</figcaption></figure>
+<p><span class="tx">需要重复17次瓶颈区块操作。</span><span class="ts">07:25</span></p>
+<figure class="shot"><img src="img/P119/kf079.jpg" alt="画面 07:27" loading="lazy"><figcaption>画面 07:27</figcaption></figure>
+<p><span class="tx">倘若你的目的是进行分类。</span><span class="ts">07:29</span></p>
+<figure class="shot"><img src="img/P119/kf080.jpg" alt="画面 07:31" loading="lazy"><figcaption>画面 07:31</figcaption></figure>
+<p><span class="tx">则照例需要。</span><span class="ts">07:34</span></p>
+<p><span class="tx">有池化层、全连接层和 Softmax 层。</span><span class="ts">07:36</span></p>
+<figure class="shot"><img src="img/P119/kf081.jpg" alt="画面 07:38" loading="lazy"><figcaption>画面 07:38</figcaption></figure>
+<p><span class="tx">才能产生分类的输出值。</span><span class="ts">07:41</span></p>
+<figure class="shot"><img src="img/P119/kf082.jpg" alt="画面 07:43" loading="lazy"><figcaption>画面 07:43</figcaption></figure>
+<p><span class="tx">现在你了解了有关 MobileNetsv1和 v2架构的主要内容。</span><span class="ts">07:45</span></p>
+<figure class="shot"><img src="img/P119/kf083.jpg" alt="画面 07:47" loading="lazy"><figcaption>画面 07:47</figcaption></figure>
+<p><span class="tx">倘如你希望了解更多的细节。</span><span class="ts">07:49</span></p>
+<figure class="shot"><img src="img/P119/kf084.jpg" alt="画面 07:51" loading="lazy"><figcaption>画面 07:51</figcaption></figure>
+<p><span class="tx">例如从左到右传输数据时。</span><span class="ts">07:53</span></p>
+<figure class="shot"><img src="img/P119/kf085.jpg" alt="画面 07:55" loading="lazy"><figcaption>画面 07:55</figcaption></figure>
+<p><span class="tx">不同层的确切尺寸。</span><span class="ts">07:56</span></p>
+<p><span class="tx">可进一步参阅。</span><span class="ts">07:58</span></p>
+<p><span class="tx">由马克桑德勒与他人合著的论文。</span><span class="ts">08:01</span></p>
+<p><span class="tx">大家坚持看完了这段视频，可喜可贺。</span><span class="ts">08:04</span></p>
+<p><span class="tx">现在你们了解了 MobileNetsv1和 v2架构。</span><span class="ts">08:06</span></p>
+<p><span class="tx">如何在深度可分离卷积和（本视频所讲述的）瓶颈区块的帮助下。</span><span class="ts">08:11</span></p>
+<p><span class="tx">发挥作用。</span><span class="ts">08:13</span></p>
+<p><span class="tx">倘若你们在考虑。</span><span class="ts">08:17</span></p>
+<p><span class="tx">构建高效的神经网络。</span><span class="ts">08:19</span></p>
+<p><span class="tx">还有一个非常有用的概念。</span><span class="ts">08:21</span></p>
+<p><span class="tx">我希望你们也能学到。</span><span class="ts">08:25</span></p>
+<p><span class="tx">那就是高效网络。</span><span class="ts">08:28</span></p>
+<p><span class="tx">在下一集视频中，我们将简要地讨论这个问题。</span><span class="ts">08:29</span></p>
+</main>
+<nav class="pager"><a href="P118.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P120.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 159 个带时间戳的段落、85 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P118.html" title="上一讲">↑</a><a href="P120.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

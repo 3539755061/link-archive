@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 121 讲 2.11 使用开源的实现方案 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程四 卷积神经网络</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 121 讲 2.11 使用开源的实现方案</h1>
+<p class="lead"><span>课程四 卷积神经网络</span><span>第二周</span><span>4:57</span><span>分 P 121</span><span>71 段</span><span>26 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P120.html">← 上一讲</a><span class="mid">第 121 / 184 讲</span><a class="next" href="P122.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">大家现在已经学习了几种高效的神经网络。</span><span class="ts">00:02</span></p>
+<figure class="shot"><img src="img/P121/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<figure class="shot"><img src="img/P121/kf002.jpg" alt="画面 00:04" loading="lazy"><figcaption>画面 00:04</figcaption></figure>
+<p><span class="tx">在接下来的几个小节中，我想给大家分享关于如何。</span><span class="ts">00:08</span></p>
+<p><span class="tx">使用它们的实用的建议，让我们先看看如何使用开源的实现。</span><span class="ts">00:13</span></p>
+<p><span class="tx">事实证明许多神经网络都很难复现。</span><span class="ts">00:18</span></p>
+<p><span class="tx">因为许多关于调整 hyperparameters 的细节。</span><span class="ts">00:22</span></p>
+<p><span class="tx">例如学习率衰减还有其他许多细节都会给最终效果带来影响。</span><span class="ts">00:27</span></p>
+<p><span class="tx">此外我还发现对于博士生甚至在顶尖大学就读的博士生来说。</span><span class="ts">00:32</span></p>
+<p><span class="tx">有时候仅仅通过阅读论文来复现其他人的成果。</span><span class="ts">00:35</span></p>
+<p><span class="tx">还是有难度的。</span><span class="ts">00:41</span></p>
+<p><span class="tx">幸运的是，许多深度学习的研究人员。</span><span class="ts">00:46</span></p>
+<p><span class="tx">都会习惯地将他们的成果开源并且放在网上，例如 GitHub。</span><span class="ts">00:48</span></p>
+<p><span class="tx">同时对于你自己的成果，我当然也鼓励你。</span><span class="ts">00:53</span></p>
+<p><span class="tx">考虑将你自己的代码贡献给开源社区。</span><span class="ts">00:56</span></p>
+<p><span class="tx">如果你看到一篇论文并想实现它。</span><span class="ts">01:01</span></p>
+<p><span class="tx">你需要考虑的是。</span><span class="ts">01:05</span></p>
+<p><span class="tx">我也经常会这样做的是，去上网寻找一个开源的实现。</span><span class="ts">01:07</span></p>
+<p><span class="tx">因为如果你可以得到作者的实现，你通常可以。</span><span class="ts">01:12</span></p>
+<p><span class="tx">比你从头实现更节省时间。</span><span class="ts">01:17</span></p>
+<p><span class="tx">尽管有时候从头实现一次。</span><span class="ts">01:20</span></p>
+<p><span class="tx">也是很好的锻炼。</span><span class="ts">01:24</span></p>
+<p><span class="tx">如果你对于如何使用 Github 已经很熟悉。</span><span class="ts">01:25</span></p>
+<figure class="shot"><img src="img/P121/kf003.jpg" alt="画面 01:27" loading="lazy"><figcaption>画面 01:27</figcaption></figure>
+<p><span class="tx">这段视频也许就没这么重要。</span><span class="ts">01:28</span></p>
+<figure class="shot"><img src="img/P121/kf004.jpg" alt="画面 01:30" loading="lazy"><figcaption>画面 01:30</figcaption></figure>
+<p><span class="tx">但如果你对于如何从 Github 下载开放的源代码并不熟练。</span><span class="ts">01:33</span></p>
+<figure class="shot"><img src="img/P121/kf005.jpg" alt="画面 01:35" loading="lazy"><figcaption>画面 01:35</figcaption></figure>
+<p><span class="tx">让我快速演示一遍怎么使用。</span><span class="ts">01:36</span></p>
+<figure class="shot"><img src="img/P121/kf006.jpg" alt="画面 01:38" loading="lazy"><figcaption>画面 01:38</figcaption></figure>
+<figure class="shot"><img src="img/P121/kf007.jpg" alt="画面 01:41" loading="lazy"><figcaption>画面 01:41</figcaption></figure>
+<p><span class="tx">加入你对残差网络很感兴趣想要使用它。</span><span class="ts">01:43</span></p>
+<figure class="shot"><img src="img/P121/kf008.jpg" alt="画面 01:45" loading="lazy"><figcaption>画面 01:45</figcaption></figure>
+<p><span class="tx">我们首先输入 resnetsgithub 这对关键词进行搜索。</span><span class="ts">01:47</span></p>
+<figure class="shot"><img src="img/P121/kf009.jpg" alt="画面 01:49" loading="lazy"><figcaption>画面 01:49</figcaption></figure>
+<p><span class="tx">你可以看到关于残差网络的很多不同的实现。</span><span class="ts">01:51</span></p>
+<figure class="shot"><img src="img/P121/kf010.jpg" alt="画面 01:53" loading="lazy"><figcaption>画面 01:53</figcaption></figure>
+<p><span class="tx">我们可以看一下第一个链接。</span><span class="ts">01:56</span></p>
+<p><span class="tx">这是一个关于残差网络的实现。</span><span class="ts">01:59</span></p>
+<figure class="shot"><img src="img/P121/kf011.jpg" alt="画面 02:01" loading="lazy"><figcaption>画面 02:01</figcaption></figure>
+<p><span class="tx">往下翻页面你可以看到。</span><span class="ts">02:03</span></p>
+<p><span class="tx">关于代码实现的一些描述。</span><span class="ts">02:07</span></p>
+<p><span class="tx">这个库的作者是。</span><span class="ts">02:10</span></p>
+<p><span class="tx">ResNet 的论文原作者。</span><span class="ts">02:14</span></p>
+<figure class="shot"><img src="img/P121/kf012.jpg" alt="画面 02:16" loading="lazy"><figcaption>画面 02:16</figcaption></figure>
+<p><span class="tx">这个代码是按照 MIT 开源许可协议开发的。</span><span class="ts">02:20</span></p>
+<p><span class="tx">可以通过点击这个按钮来快速浏览一下许可。</span><span class="ts">02:23</span></p>
+<figure class="shot"><img src="img/P121/kf013.jpg" alt="画面 02:26" loading="lazy"><figcaption>画面 02:26</figcaption></figure>
+<p><span class="tx">MIT 开发许可协议是最宽松的。</span><span class="ts">02:28</span></p>
+<p><span class="tx">开源协议之一。</span><span class="ts">02:30</span></p>
+<p><span class="tx">现在我要下载这些代码点击这个链接。</span><span class="ts">02:33</span></p>
+<figure class="shot"><img src="img/P121/kf014.jpg" alt="画面 02:35" loading="lazy"><figcaption>画面 02:35</figcaption></figure>
+<p><span class="tx">这是下载代码的链接。</span><span class="ts">02:38</span></p>
+<figure class="shot"><img src="img/P121/kf015.jpg" alt="画面 02:40" loading="lazy"><figcaption>画面 02:40</figcaption></figure>
+<p><span class="tx">这个按钮可以复制下载链接。</span><span class="ts">02:42</span></p>
+<figure class="shot"><img src="img/P121/kf016.jpg" alt="画面 02:44" loading="lazy"><figcaption>画面 02:44</figcaption></figure>
+<p><span class="tx">然后在现在这个界面。</span><span class="ts">02:46</span></p>
+<p><span class="tx">你只需要输入 gitclone 然后粘贴刚才复制的链接然后点击回车。</span><span class="ts">02:47</span></p>
+<figure class="shot"><img src="img/P121/kf017.jpg" alt="画面 02:49" loading="lazy"><figcaption>画面 02:49</figcaption></figure>
+<p><span class="tx">几秒钟代码就可以下载好。</span><span class="ts">02:54</span></p>
+<p><span class="tx">这样我们把上面的代码库克隆到了本地电脑硬盘。</span><span class="ts">02:56</span></p>
+<figure class="shot"><img src="img/P121/kf018.jpg" alt="画面 02:58" loading="lazy"><figcaption>画面 02:58</figcaption></figure>
+<p><span class="tx">下面我们去具体目录下看一看。</span><span class="ts">02:59</span></p>
+<figure class="shot"><img src="img/P121/kf019.jpg" alt="画面 03:01" loading="lazy"><figcaption>画面 03:01</figcaption></figure>
+<p><span class="tx">我一般用 mac 系统比 window 系统多我们来看看 prototxt。</span><span class="ts">03:04</span></p>
+<figure class="shot"><img src="img/P121/kf020.jpg" alt="画面 03:06" loading="lazy"><figcaption>画面 03:06</figcaption></figure>
+<p><span class="tx">这个应该是关于实现残差网络的一些相关文件。</span><span class="ts">03:10</span></p>
+<figure class="shot"><img src="img/P121/kf021.jpg" alt="画面 03:12" loading="lazy"><figcaption>画面 03:12</figcaption></figure>
+<p><span class="tx">这个文件很长包含了很多细节。</span><span class="ts">03:16</span></p>
+<figure class="shot"><img src="img/P121/kf022.jpg" alt="画面 03:18" loading="lazy"><figcaption>画面 03:18</figcaption></figure>
+<p><span class="tx">有很多关于 ResNet 的详细配置有101层对吧。</span><span class="ts">03:22</span></p>
+<p><span class="tx">如果我没有记错的话这个实现看起来。</span><span class="ts">03:28</span></p>
+<p><span class="tx">应用了开源架构 Caffe 的框架。</span><span class="ts">03:33</span></p>
+<figure class="shot"><img src="img/P121/kf023.jpg" alt="画面 03:39" loading="lazy"><figcaption>画面 03:39</figcaption></figure>
+<p><span class="tx">如果你想要使用其他代码框架的代码实现的话。</span><span class="ts">03:40</span></p>
+<figure class="shot"><img src="img/P121/kf024.jpg" alt="画面 03:42" loading="lazy"><figcaption>画面 03:42</figcaption></figure>
+<p><span class="tx">你也可以找到相应的代码。</span><span class="ts">03:43</span></p>
+<figure class="shot"><img src="img/P121/kf025.jpg" alt="画面 03:45" loading="lazy"><figcaption>画面 03:45</figcaption></figure>
+<figure class="shot"><img src="img/P121/kf026.jpg" alt="画面 03:48" loading="lazy"><figcaption>画面 03:48</figcaption></figure>
+<p><span class="tx">现在你已经开始开发一个计算机视觉图像应用。</span><span class="ts">03:49</span></p>
+<p><span class="tx">在这个过程中最常见的流程从选取一个你喜欢的框架开始。</span><span class="ts">03:52</span></p>
+<p><span class="tx">比如一些我们在这个课程中学到的框架。</span><span class="ts">03:56</span></p>
+<p><span class="tx">或者你从其他地方听到见到的框架。</span><span class="ts">04:00</span></p>
+<p><span class="tx">然后去找一个开源的代码实现。</span><span class="ts">04:04</span></p>
+<p><span class="tx">去 github 上下载好然后可以在下载好的代码上开发。</span><span class="ts">04:06</span></p>
+<p><span class="tx">这样做的好处之一是。</span><span class="ts">04:10</span></p>
+<p><span class="tx">这些网络可能需要很长的时间来训练也许有人已经用多个 GPU。</span><span class="ts">04:15</span></p>
+<p><span class="tx">和大数据集训练好了。</span><span class="ts">04:19</span></p>
+<p><span class="tx">这样你就可以直接对这些网络使用迁移学习。</span><span class="ts">04:23</span></p>
+<p><span class="tx">关于迁移学习我们在下一个视频中会讲。</span><span class="ts">04:26</span></p>
+<p><span class="tx">当然如果你是一个计算机视觉的研究者你可能需要。</span><span class="ts">04:29</span></p>
+<p><span class="tx">从头开始构建这个神经网络框架这样的话工作流程就会不同。</span><span class="ts">04:34</span></p>
+<p><span class="tx">如果你从头构建的话。</span><span class="ts">04:37</span></p>
+<p><span class="tx">不要忘记了把你的代码贡献到开源社区。</span><span class="ts">04:38</span></p>
+<p><span class="tx">因为很多的计算机视觉研究者都做了很多的工作来实现这些。</span><span class="ts">04:41</span></p>
+<p><span class="tx">架构我个人认为对一个项目来说。</span><span class="ts">04:46</span></p>
+<p><span class="tx">找一个适合的开源代码是一个比较好也比较块的开始。</span><span class="ts">04:52</span></p>
+</main>
+<nav class="pager"><a href="P120.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P122.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 71 个带时间戳的段落、26 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P120.html" title="上一讲">↑</a><a href="P122.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

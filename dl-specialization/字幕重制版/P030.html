@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 30 讲 3.5 向量化实现的解释 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程一 神经网络和深度学习</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 30 讲 3.5 向量化实现的解释</h1>
+<p class="lead"><span>课程一 神经网络和深度学习</span><span>第三周</span><span>7:38</span><span>分 P 30</span><span>97 段</span><span>51 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P029.html">← 上一讲</a><span class="mid">第 30 / 184 讲</span><a class="next" href="P031.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">在上节课里。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P030/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">我们看到通过将你的训练样本水平地堆叠进矩阵 tation。</span><span class="ts">00:02</span></p>
+<p><span class="tx">能为神经网络中的传播过程推导出向量化的执行。</span><span class="ts">00:07</span></p>
+<p><span class="tx">接下来我们将给出更多的解释说明。</span><span class="ts">00:12</span></p>
+<p><span class="tx">确保我们所写下的公式是对多个样本向量化的正确执行 atiOn。</span><span class="ts">00:15</span></p>
+<figure class="shot"><img src="img/P030/kf002.jpg" alt="画面 00:18" loading="lazy"><figcaption>画面 00:18</figcaption></figure>
+<p><span class="tx">让我们看一下对于几个样本（前向）传播计算过程的一部分。</span><span class="ts">00:20</span></p>
+<figure class="shot"><img src="img/P030/kf003.jpg" alt="画面 00:22" loading="lazy"><figcaption>画面 00:22</figcaption></figure>
+<p><span class="tx">对于第一个训练样本。</span><span class="ts">00:26</span></p>
+<p><span class="tx">你最后会计算得到。</span><span class="ts">00:28</span></p>
+<figure class="shot"><img src="img/P030/kf004.jpg" alt="画面 00:28" loading="lazy"><figcaption>画面 00:28</figcaption></figure>
+<p><span class="tx">（w1）x1加上 b1然后对于第二个训练样本。</span><span class="ts">00:30</span></p>
+<figure class="shot"><img src="img/P030/kf005.jpg" alt="画面 00:32" loading="lazy"><figcaption>画面 00:32</figcaption></figure>
+<p><span class="tx">最终计算得到（w1）x2加上 b1。</span><span class="ts">00:39</span></p>
+<figure class="shot"><img src="img/P030/kf006.jpg" alt="画面 00:41" loading="lazy"><figcaption>画面 00:41</figcaption></figure>
+<p><span class="tx">接下来对于第三个训练样本。</span><span class="ts">00:50</span></p>
+<p><span class="tx">最终计算得到（w1）x3加上 b1。</span><span class="ts">00:51</span></p>
+<p><span class="tx">为了简要说明问题，接下来在幻灯片上我将省略 b。</span><span class="ts">00:57</span></p>
+<figure class="shot"><img src="img/P030/kf007.jpg" alt="画面 00:59" loading="lazy"><figcaption>画面 00:59</figcaption></figure>
+<p><span class="tx">也就是说通过令 b 等于0来做一点简化。</span><span class="ts">01:01</span></p>
+<figure class="shot"><img src="img/P030/kf008.jpg" alt="画面 01:03" loading="lazy"><figcaption>画面 01:03</figcaption></figure>
+<p><span class="tx">但只需对我们将要给出的讨论做一些小的修改。</span><span class="ts">01:09</span></p>
+<figure class="shot"><img src="img/P030/kf009.jpg" alt="画面 01:11" loading="lazy"><figcaption>画面 01:11</figcaption></figure>
+<p><span class="tx">就能在 b 是非0的情况下适用。</span><span class="ts">01:12</span></p>
+<figure class="shot"><img src="img/P030/kf010.jpg" alt="画面 01:14" loading="lazy"><figcaption>画面 01:14</figcaption></figure>
+<p><span class="tx">这些改动只是为了简化在幻灯片上的描述。</span><span class="ts">01:15</span></p>
+<figure class="shot"><img src="img/P030/kf011.jpg" alt="画面 01:17" loading="lazy"><figcaption>画面 01:17</figcaption></figure>
+<p><span class="tx">那么 W1会是一个矩阵。</span><span class="ts">01:18</span></p>
+<figure class="shot"><img src="img/P030/kf012.jpg" alt="画面 01:20" loading="lazy"><figcaption>画面 01:20</figcaption></figure>
+<p><span class="tx">所以在这个矩阵中会有一定数量的行。</span><span class="ts">01:22</span></p>
+<p><span class="tx">观察这个对于×1的运算。</span><span class="ts">01:26</span></p>
+<figure class="shot"><img src="img/P030/kf013.jpg" alt="画面 01:28" loading="lazy"><figcaption>画面 01:28</figcaption></figure>
+<p><span class="tx">你会得到的是。</span><span class="ts">01:29</span></p>
+<p><span class="tx">W1乘以×1得到的某个列向量就像画出来的这样。</span><span class="ts">01:31</span></p>
+<figure class="shot"><img src="img/P030/kf014.jpg" alt="画面 01:33" loading="lazy"><figcaption>画面 01:33</figcaption></figure>
+<p><span class="tx">相似地如果你看 x2这个向量。</span><span class="ts">01:40</span></p>
+<figure class="shot"><img src="img/P030/kf015.jpg" alt="画面 01:42" loading="lazy"><figcaption>画面 01:42</figcaption></figure>
+<p><span class="tx">你会有 w1乘以。</span><span class="ts">01:48</span></p>
+<p><span class="tx">X2得到另一个列向量。</span><span class="ts">01:55</span></p>
+<p><span class="tx">也就是得到这个 z12。</span><span class="ts">02:01</span></p>
+<p><span class="tx">最后如果你看 x3。</span><span class="ts">02:04</span></p>
+<p><span class="tx">你会得到 w1乘以 x3。</span><span class="ts">02:07</span></p>
+<p><span class="tx">得到第三个列向量也就是这个 z13。</span><span class="ts">02:13</span></p>
+<figure class="shot"><img src="img/P030/kf016.jpg" alt="画面 02:15" loading="lazy"><figcaption>画面 02:15</figcaption></figure>
+<p><span class="tx">现在如果你将训练集记成大写的 X。</span><span class="ts">02:20</span></p>
+<figure class="shot"><img src="img/P030/kf017.jpg" alt="画面 02:22" loading="lazy"><figcaption>画面 02:22</figcaption></figure>
+<p><span class="tx">它是通过将所有的训练样本堆叠在一起得到的。</span><span class="ts">02:26</span></p>
+<figure class="shot"><img src="img/P030/kf018.jpg" alt="画面 02:28" loading="lazy"><figcaption>画面 02:28</figcaption></figure>
+<p><span class="tx">矩阵 X 的构成是在向量×1之上。</span><span class="ts">02:32</span></p>
+<figure class="shot"><img src="img/P030/kf019.jpg" alt="画面 02:34" loading="lazy"><figcaption>画面 02:34</figcaption></figure>
+<p><span class="tx">水平堆叠×2然后再水平堆叠 x3。</span><span class="ts">02:37</span></p>
+<figure class="shot"><img src="img/P030/kf020.jpg" alt="画面 02:39" loading="lazy"><figcaption>画面 02:39</figcaption></figure>
+<p><span class="tx">这是只有三个训练样本的情况。</span><span class="ts">02:44</span></p>
+<figure class="shot"><img src="img/P030/kf021.jpg" alt="画面 02:46" loading="lazy"><figcaption>画面 02:46</figcaption></figure>
+<p><span class="tx">如果有更多的样本会像这样一直水平堆叠下去。</span><span class="ts">02:47</span></p>
+<figure class="shot"><img src="img/P030/kf022.jpg" alt="画面 02:49" loading="lazy"><figcaption>画面 02:49</figcaption></figure>
+<p><span class="tx">将 w 与这个矩阵 x 相乘。</span><span class="ts">02:51</span></p>
+<figure class="shot"><img src="img/P030/kf023.jpg" alt="画面 02:53" loading="lazy"><figcaption>画面 02:53</figcaption></figure>
+<p><span class="tx">如果考虑下矩阵乘法的工作原理。</span><span class="ts">02:58</span></p>
+<figure class="shot"><img src="img/P030/kf024.jpg" alt="画面 03:00" loading="lazy"><figcaption>画面 03:00</figcaption></figure>
+<p><span class="tx">你最终得到的第一列会是。</span><span class="ts">03:01</span></p>
+<p><span class="tx">这些我画在这里的紫色的数值。</span><span class="ts">03:03</span></p>
+<p><span class="tx">第二列会是这四个数值。</span><span class="ts">03:07</span></p>
+<p><span class="tx">第三列会是这些橙色的数值。</span><span class="ts">03:11</span></p>
+<p><span class="tx">它们最终会是这样。</span><span class="ts">03:17</span></p>
+<p><span class="tx">当然这等于是表示为列向量的 z11。</span><span class="ts">03:20</span></p>
+<figure class="shot"><img src="img/P030/kf025.jpg" alt="画面 03:22" loading="lazy"><figcaption>画面 03:22</figcaption></figure>
+<p><span class="tx">后面跟着表示为列向量的 z12。</span><span class="ts">03:28</span></p>
+<figure class="shot"><img src="img/P030/kf026.jpg" alt="画面 03:30" loading="lazy"><figcaption>画面 03:30</figcaption></figure>
+<p><span class="tx">后面跟着同样被表示为列向量 z13。</span><span class="ts">03:38</span></p>
+<p><span class="tx">这是当你有三个训练样本的情况。</span><span class="ts">03:40</span></p>
+<p><span class="tx">当有更多的样本时矩阵中会有更多的列。</span><span class="ts">03:42</span></p>
+<figure class="shot"><img src="img/P030/kf027.jpg" alt="画面 03:44" loading="lazy"><figcaption>画面 03:44</figcaption></figure>
+<p><span class="tx">因此这个就是我们的矩阵大写的 Z1。</span><span class="ts">03:45</span></p>
+<figure class="shot"><img src="img/P030/kf028.jpg" alt="画面 03:47" loading="lazy"><figcaption>画面 03:47</figcaption></figure>
+<p><span class="tx">我希望这解释了为什么我们先前使用。</span><span class="ts">03:52</span></p>
+<figure class="shot"><img src="img/P030/kf029.jpg" alt="画面 03:54" loading="lazy"><figcaption>画面 03:54</figcaption></figure>
+<figure class="shot"><img src="img/P030/kf030.jpg" alt="画面 03:58" loading="lazy"><figcaption>画面 03:58</figcaption></figure>
+<p><span class="tx">这是当我们只考虑一个训练样本的时候。</span><span class="ts">04:03</span></p>
+<figure class="shot"><img src="img/P030/kf031.jpg" alt="画面 04:05" loading="lazy"><figcaption>画面 04:05</figcaption></figure>
+<p><span class="tx">当使用不同训练样本并把它们堆叠到不同列的时候。</span><span class="ts">04:09</span></p>
+<figure class="shot"><img src="img/P030/kf032.jpg" alt="画面 04:11" loading="lazy"><figcaption>画面 04:11</figcaption></figure>
+<p><span class="tx">对应的结果也变成了。</span><span class="ts">04:13</span></p>
+<figure class="shot"><img src="img/P030/kf033.jpg" alt="画面 04:15" loading="lazy"><figcaption>画面 04:15</figcaption></figure>
+<p><span class="tx">向量 z 的按列堆叠。</span><span class="ts">04:16</span></p>
+<p><span class="tx">我将不再展示但是你可以利用 Python 广播机制自己验证。</span><span class="ts">04:19</span></p>
+<figure class="shot"><img src="img/P030/kf034.jpg" alt="画面 04:21" loading="lazy"><figcaption>画面 04:21</figcaption></figure>
+<p><span class="tx">如果把 b 加进来。</span><span class="ts">04:25</span></p>
+<p><span class="tx">这些 b 的数值仍然是正确的。</span><span class="ts">04:27</span></p>
+<figure class="shot"><img src="img/P030/kf035.jpg" alt="画面 04:27" loading="lazy"><figcaption>画面 04:27</figcaption></figure>
+<p><span class="tx">实际上会发生的是通过 Python 的广播机制。</span><span class="ts">04:31</span></p>
+<figure class="shot"><img src="img/P030/kf036.jpg" alt="画面 04:33" loading="lazy"><figcaption>画面 04:33</figcaption></figure>
+<p><span class="tx">bi 被分别地加到这个矩阵的每一列上。</span><span class="ts">04:35</span></p>
+<figure class="shot"><img src="img/P030/kf037.jpg" alt="画面 04:37" loading="lazy"><figcaption>画面 04:37</figcaption></figure>
+<p><span class="tx">所以在这个幻灯片上我只证明了 Z1等于。</span><span class="ts">04:42</span></p>
+<figure class="shot"><img src="img/P030/kf038.jpg" alt="画面 04:44" loading="lazy"><figcaption>画面 04:44</figcaption></figure>
+<p><span class="tx">前面幻灯片中四步中的第一步。</span><span class="ts">04:52</span></p>
+<p><span class="tx">是一个正确的向量化。</span><span class="ts">04:54</span></p>
+<p><span class="tx">但实际上相似的分析方法可以让你。</span><span class="ts">04:58</span></p>
+<p><span class="tx">证明其他步骤同样正确。</span><span class="ts">05:00</span></p>
+<figure class="shot"><img src="img/P030/kf039.jpg" alt="画面 05:02" loading="lazy"><figcaption>画面 05:02</figcaption></figure>
+<p><span class="tx">使用非常相似的逻辑如果你将输入按列进行堆叠经过计算后。</span><span class="ts">05:03</span></p>
+<figure class="shot"><img src="img/P030/kf040.jpg" alt="画面 05:05" loading="lazy"><figcaption>画面 05:05</figcaption></figure>
+<p><span class="tx">你会得到对应的同样按列堆叠的结果。</span><span class="ts">05:09</span></p>
+<figure class="shot"><img src="img/P030/kf041.jpg" alt="画面 05:11" loading="lazy"><figcaption>画面 05:11</figcaption></figure>
+<p><span class="tx">最后总结一下我们在这个视频中所谈到的内容。</span><span class="ts">05:12</span></p>
+<figure class="shot"><img src="img/P030/kf042.jpg" alt="画面 05:14" loading="lazy"><figcaption>画面 05:14</figcaption></figure>
+<p><span class="tx">如果这是你的神经网络。</span><span class="ts">05:15</span></p>
+<p><span class="tx">a[1］（2）如果你想实现前向传播那么你将要做的事情是。</span><span class="ts">05:17</span></p>
+<figure class="shot"><img src="img/P030/kf043.jpg" alt="画面 05:19" loading="lazy"><figcaption>画面 05:19</figcaption></figure>
+<p><span class="tx">a[1]（2）…a[从等于1倒 m 每次输入一个训练样本。</span><span class="ts">05:22</span></p>
+<figure class="shot"><img src="img/P030/kf044.jpg" alt="画面 05:24" loading="lazy"><figcaption>画面 05:24</figcaption></figure>
+<p><span class="tx">a[1]（2然后我们像这样把训练样本按列堆叠对于这些数值。</span><span class="ts">05:28</span></p>
+<figure class="shot"><img src="img/P030/kf045.jpg" alt="画面 05:30" loading="lazy"><figcaption>画面 05:30</figcaption></figure>
+<p><span class="tx">q[1](2）.z1al1z2a2像下面这样进行对应列的堆叠。</span><span class="ts">05:35</span></p>
+<figure class="shot"><img src="img/P030/kf046.jpg" alt="画面 05:37" loading="lazy"><figcaption>画面 05:37</figcaption></figure>
+<p><span class="tx">“a【这是一个对于 A1的例子但是对于之1。</span><span class="ts">05:39</span></p>
+<figure class="shot"><img src="img/P030/kf047.jpg" alt="画面 05:41" loading="lazy"><figcaption>画面 05:41</figcaption></figure>
+<p><span class="tx">样的一。</span><span class="ts">05:44</span></p>
+<p><span class="tx">α[1]（我们之前幻灯片所展示的是。</span><span class="ts">05:47</span></p>
+<p><span class="tx">a[1]（2）..这一行向量化操作让你能同时处理 m 个样本。</span><span class="ts">05:52</span></p>
+<figure class="shot"><img src="img/P030/kf048.jpg" alt="画面 05:54" loading="lazy"><figcaption>画面 05:54</figcaption></figure>
+<p><span class="tx">用类似的方法。</span><span class="ts">05:59</span></p>
+<p><span class="tx">你会发现所有其他行。</span><span class="ts">06:01</span></p>
+<figure class="shot"><img src="img/P030/kf049.jpg" alt="画面 06:01" loading="lazy"><figcaption>画面 06:01</figcaption></figure>
+<p><span class="tx">）.a 都是所有这四行代码的正确向量化形式。</span><span class="ts">06:04</span></p>
+<figure class="shot"><img src="img/P030/kf050.jpg" alt="画面 06:06" loading="lazy"><figcaption>画面 06:06</figcaption></figure>
+<p><span class="tx">再提醒下。</span><span class="ts">06:09</span></p>
+<p><span class="tx">因为 X 也等于 AO。</span><span class="ts">06:11</span></p>
+<figure class="shot"><img src="img/P030/kf051.jpg" alt="画面 06:11" loading="lazy"><figcaption>画面 06:11</figcaption></figure>
+<p><span class="tx">a[1]（2）.因为输入的特征向量 x 等于 a0所以 xi 等于 a0i。</span><span class="ts">06:19</span></p>
+<p><span class="tx">al1这些公式实际上具有一定的对称性。</span><span class="ts">06:28</span></p>
+<p><span class="tx">“a[1]（其中第一个公式也可以被写作。</span><span class="ts">06:31</span></p>
+<p><span class="tx">）…a1可以看到这一对公式和这一对公式。</span><span class="ts">06:42</span></p>
+<p><span class="tx">a[1]（2）.实际上看起来十分相似只有上标之间相差1。</span><span class="ts">06:46</span></p>
+<p><span class="tx">这实际上说明了一个神经网络中的不同层。</span><span class="ts">06:52</span></p>
+<p><span class="tx">大致上都在做着相同的事情或者说一遍又一遍地做着相同的计算。</span><span class="ts">06:56</span></p>
+<p><span class="tx">“a[1]（m）这里我们有两层神经网络。</span><span class="ts">07:01</span></p>
+<p><span class="tx">a[1]（2）.下一周的课程中我们会接触更深的神经网络。</span><span class="ts">07:05</span></p>
+<p><span class="tx">α[1]（2）.你会看到即使是更深的神经网络本质上来说。</span><span class="ts">07:09</span></p>
+<p><span class="tx">a[也只是在进行这两个步骤仅仅比在这里看到的进行了更多次一。</span><span class="ts">07:12</span></p>
+<p><span class="tx">一这就是基于多个训练样本向量化你的神经网络的方法。</span><span class="ts">07:17</span></p>
+<p><span class="tx">二到目前为止我们的神经网络中一直在使用 sigmoid 函数。</span><span class="ts">07:22</span></p>
+<p><span class="tx">这实际上并不是最好的选择。</span><span class="ts">07:26</span></p>
+<p><span class="tx">在下个视频中让我们进一步研究二。</span><span class="ts">07:28</span></p>
+<p><span class="tx">你该如何使用不同的所谓的激活函数一。</span><span class="ts">07:30</span></p>
+<p><span class="tx">sigmoid 函数只是其中的一个可能选择。</span><span class="ts">07:33</span></p>
+</main>
+<nav class="pager"><a href="P029.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P031.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 97 个带时间戳的段落、51 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P029.html" title="上一讲">↑</a><a href="P031.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

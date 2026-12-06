@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 27 讲 3.2 神经网络表示 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程一 神经网络和深度学习</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 27 讲 3.2 神经网络表示</h1>
+<p class="lead"><span>课程一 神经网络和深度学习</span><span>第三周</span><span>5:14</span><span>分 P 27</span><span>89 段</span><span>57 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P026.html">← 上一讲</a><span class="mid">第 27 / 184 讲</span><a class="next" href="P028.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">之前大家见过我画的一些神经网络的图。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P027/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">在这个视频中让我们具体讨论这些图的内容。</span><span class="ts">00:04</span></p>
+<p><span class="tx">换句话说。</span><span class="ts">00:06</span></p>
+<p><span class="tx">就是那些神经网络究竟代表着什么。</span><span class="ts">00:07</span></p>
+<p><span class="tx">我们从集中于神经网络的。</span><span class="ts">00:12</span></p>
+<p><span class="tx">单隐藏层案例开始。</span><span class="ts">00:15</span></p>
+<p><span class="tx">这是一个神经网络的图。</span><span class="ts">00:18</span></p>
+<figure class="shot"><img src="img/P027/kf002.jpg" alt="画面 00:19" loading="lazy"><figcaption>画面 00:19</figcaption></figure>
+<p><span class="tx">让我们给这图里的几个构件起几个名字。</span><span class="ts">00:20</span></p>
+<figure class="shot"><img src="img/P027/kf003.jpg" alt="画面 00:22" loading="lazy"><figcaption>画面 00:22</figcaption></figure>
+<p><span class="tx">这里有输入功能×1、x2、x3垂直堆叠。</span><span class="ts">00:23</span></p>
+<figure class="shot"><img src="img/P027/kf004.jpg" alt="画面 00:25" loading="lazy"><figcaption>画面 00:25</figcaption></figure>
+<p><span class="tx">也就是神经网络输入层。</span><span class="ts">00:28</span></p>
+<figure class="shot"><img src="img/P027/kf005.jpg" alt="画面 00:30" loading="lazy"><figcaption>画面 00:30</figcaption></figure>
+<p><span class="tx">所以不足为奇的，这包含了神经网络的输入。</span><span class="ts">00:31</span></p>
+<figure class="shot"><img src="img/P027/kf006.jpg" alt="画面 00:33" loading="lazy"><figcaption>画面 00:33</figcaption></figure>
+<p><span class="tx">然后这里是另一层的圈子。</span><span class="ts">00:36</span></p>
+<p><span class="tx">也就是神经网络隐藏层。</span><span class="ts">00:38</span></p>
+<figure class="shot"><img src="img/P027/kf007.jpg" alt="画面 00:38" loading="lazy"><figcaption>画面 00:38</figcaption></figure>
+<p><span class="tx">“隐藏”的意思我待回会解释。</span><span class="ts">00:42</span></p>
+<figure class="shot"><img src="img/P027/kf008.jpg" alt="画面 00:44" loading="lazy"><figcaption>画面 00:44</figcaption></figure>
+<p><span class="tx">人而这里的最后一层，就只是一个节点。</span><span class="ts">00:46</span></p>
+<figure class="shot"><img src="img/P027/kf009.jpg" alt="画面 00:48" loading="lazy"><figcaption>画面 00:48</figcaption></figure>
+<p><span class="tx">这一节点层称为输出层。</span><span class="ts">00:50</span></p>
+<figure class="shot"><img src="img/P027/kf010.jpg" alt="画面 00:52" loading="lazy"><figcaption>画面 00:52</figcaption></figure>
+<p><span class="tx">并负责生成的估計值？</span><span class="ts">00:54</span></p>
+<p><span class="tx">在神经网络中，带有监督学习的。</span><span class="ts">00:57</span></p>
+<p><span class="tx">人训练集包含输入的×值，以及输出 y 值。</span><span class="ts">01:00</span></p>
+<figure class="shot"><img src="img/P027/kf011.jpg" alt="画面 01:02" loading="lazy"><figcaption>画面 01:02</figcaption></figure>
+<p><span class="tx">人心所以术语 C 隐藏层是是指在训练集中。</span><span class="ts">01:06</span></p>
+<figure class="shot"><img src="img/P027/kf012.jpg" alt="画面 01:08" loading="lazy"><figcaption>画面 01:08</figcaption></figure>
+<p><span class="tx">人中间这一层节点的真实值并没有所观察。</span><span class="ts">01:10</span></p>
+<figure class="shot"><img src="img/P027/kf013.jpg" alt="画面 01:12" loading="lazy"><figcaption>画面 01:12</figcaption></figure>
+<p><span class="tx">→人：这就是你看不到他们为什么应该在训练集里。</span><span class="ts">01:13</span></p>
+<figure class="shot"><img src="img/P027/kf014.jpg" alt="画面 01:15" loading="lazy"><figcaption>画面 01:15</figcaption></figure>
+<p><span class="tx">你看到的输入是什么。</span><span class="ts">01:16</span></p>
+<figure class="shot"><img src="img/P027/kf015.jpg" alt="画面 01:18" loading="lazy"><figcaption>画面 01:18</figcaption></figure>
+<p><span class="tx">→人心但训练集中间隐藏层的东西是看不见的。</span><span class="ts">01:19</span></p>
+<p><span class="tx">所以这解释“隐藏”的意思。</span><span class="ts">01:21</span></p>
+<figure class="shot"><img src="img/P027/kf016.jpg" alt="画面 01:23" loading="lazy"><figcaption>画面 01:23</figcaption></figure>
+<p><span class="tx">因为你训练集中看不见这些。</span><span class="ts">01:26</span></p>
+<p><span class="tx">让我们进一步了解下这些符号。</span><span class="ts">01:29</span></p>
+<figure class="shot"><img src="img/P027/kf017.jpg" alt="画面 01:33" loading="lazy"><figcaption>画面 01:33</figcaption></figure>
+<p><span class="tx">之前说过，我们用向量×来表示输入功能和。</span><span class="ts">01:35</span></p>
+<p><span class="tx">0替代符号。</span><span class="ts">01:36</span></p>
+<p><span class="tx">的输入值就是 A 上标方括号。</span><span class="ts">01:38</span></p>
+<figure class="shot"><img src="img/P027/kf018.jpg" alt="画面 01:38" loading="lazy"><figcaption>画面 01:38</figcaption></figure>
+<p><span class="tx">A 这个词也代表激活。</span><span class="ts">01:42</span></p>
+<figure class="shot"><img src="img/P027/kf019.jpg" alt="画面 01:44" loading="lazy"><figcaption>画面 01:44</figcaption></figure>
+<p><span class="tx">它指的是不同层次的值。</span><span class="ts">01:45</span></p>
+<p><span class="tx">从神经网络的各层传递到下一层。</span><span class="ts">01:48</span></p>
+<figure class="shot"><img src="img/P027/kf020.jpg" alt="画面 01:50" loading="lazy"><figcaption>画面 01:50</figcaption></figure>
+<p><span class="tx">→人所以，一输入层把×值传递到隐藏层。</span><span class="ts">01:52</span></p>
+<figure class="shot"><img src="img/P027/kf021.jpg" alt="画面 01:54" loading="lazy"><figcaption>画面 01:54</figcaption></figure>
+<p><span class="tx">这就是输入层 A 上标方0的激活。</span><span class="ts">01:56</span></p>
+<figure class="shot"><img src="img/P027/kf022.jpg" alt="画面 01:58" loading="lazy"><figcaption>画面 01:58</figcaption></figure>
+<p><span class="tx">一些激活下一层的隐藏层将生成。</span><span class="ts">02:02</span></p>
+<figure class="shot"><img src="img/P027/kf023.jpg" alt="画面 02:04" loading="lazy"><figcaption>画面 02:04</figcaption></figure>
+<p><span class="tx">我把它称为 A 上标方括号1。</span><span class="ts">02:06</span></p>
+<figure class="shot"><img src="img/P027/kf024.jpg" alt="画面 02:08" loading="lazy"><figcaption>画面 02:08</figcaption></figure>
+<p><span class="tx">所以是这第一个单位或节点。</span><span class="ts">02:10</span></p>
+<figure class="shot"><img src="img/P027/kf025.jpg" alt="画面 02:12" loading="lazy"><figcaption>画面 02:12</figcaption></figure>
+<p><span class="tx">&gt;人生成一个 A 值上标方括号1下标1。</span><span class="ts">02:14</span></p>
+<figure class="shot"><img src="img/P027/kf026.jpg" alt="画面 02:16" loading="lazy"><figcaption>画面 02:16</figcaption></figure>
+<p><span class="tx">第三个节点我们生成一个值。</span><span class="ts">02:18</span></p>
+<p><span class="tx">一是下标2如此类推。</span><span class="ts">02:21</span></p>
+<p><span class="tx">一所以上标方括号1。</span><span class="ts">02:24</span></p>
+<p><span class="tx">这是个四维向量的或如你想的。</span><span class="ts">02:27</span></p>
+<p><span class="tx">人 Python 因为4.1的矩阵是普通向量，像这样。</span><span class="ts">02:31</span></p>
+<figure class="shot"><img src="img/P027/kf027.jpg" alt="画面 02:33" loading="lazy"><figcaption>画面 02:33</figcaption></figure>
+<p><span class="tx">人它是四维的因为在这种情况下我们有四个节点。</span><span class="ts">02:35</span></p>
+<figure class="shot"><img src="img/P027/kf028.jpg" alt="画面 02:37" loading="lazy"><figcaption>画面 02:37</figcaption></figure>
+<p><span class="tx">或在这个隐藏层里的四个隐藏单位。</span><span class="ts">02:40</span></p>
+<figure class="shot"><img src="img/P027/kf029.jpg" alt="画面 02:42" loading="lazy"><figcaption>画面 02:42</figcaption></figure>
+<p><span class="tx">最后，在输出层再生成一些 A2值。</span><span class="ts">02:43</span></p>
+<figure class="shot"><img src="img/P027/kf030.jpg" alt="画面 02:45" loading="lazy"><figcaption>画面 02:45</figcaption></figure>
+<p><span class="tx">C 这是一个实数。</span><span class="ts">02:47</span></p>
+<p><span class="tx">所以?就承接了 A2的值。</span><span class="ts">02:48</span></p>
+<p><span class="tx">所以这里的回归我们有？等于 a。</span><span class="ts">02:52</span></p>
+<figure class="shot"><img src="img/P027/kf031.jpg" alt="画面 02:54" loading="lazy"><figcaption>画面 02:54</figcaption></figure>
+<p><span class="tx">而立法回归我们只有一个输出层。</span><span class="ts">02:56</span></p>
+<figure class="shot"><img src="img/P027/kf032.jpg" alt="画面 02:58" loading="lazy"><figcaption>画面 02:58</figcaption></figure>
+<p><span class="tx">所以我们不使用上标方括号。</span><span class="ts">03:03</span></p>
+<p><span class="tx">&gt;人但在新网络，我们现在要使用上标方括号。</span><span class="ts">03:04</span></p>
+<figure class="shot"><img src="img/P027/kf033.jpg" alt="画面 03:06" loading="lazy"><figcaption>画面 03:06</figcaption></figure>
+<p><span class="tx">来明确指出其来自哪一层。</span><span class="ts">03:08</span></p>
+<figure class="shot"><img src="img/P027/kf034.jpg" alt="画面 03:10" loading="lazy"><figcaption>画面 03:10</figcaption></figure>
+<p><span class="tx">关于符号约定有个趣的事情。</span><span class="ts">03:12</span></p>
+<figure class="shot"><img src="img/P027/kf035.jpg" alt="画面 03:14" loading="lazy"><figcaption>画面 03:14</figcaption></figure>
+<p><span class="tx">&gt;人就是这儿看到这个网络是一个两层的神经网络。</span><span class="ts">03:16</span></p>
+<figure class="shot"><img src="img/P027/kf036.jpg" alt="画面 03:18" loading="lazy"><figcaption>画面 03:18</figcaption></figure>
+<p><span class="tx">原因就是在神经网络计算分层时。</span><span class="ts">03:21</span></p>
+<figure class="shot"><img src="img/P027/kf037.jpg" alt="画面 03:23" loading="lazy"><figcaption>画面 03:23</figcaption></figure>
+<p><span class="tx">一我们不包刮输入层。</span><span class="ts">03:24</span></p>
+<p><span class="tx">→人所以隐藏层是第一层而输出层是第二层。</span><span class="ts">03:26</span></p>
+<figure class="shot"><img src="img/P027/kf038.jpg" alt="画面 03:28" loading="lazy"><figcaption>画面 03:28</figcaption></figure>
+<p><span class="tx">在我们的符号约定中，输入层是零。</span><span class="ts">03:29</span></p>
+<figure class="shot"><img src="img/P027/kf039.jpg" alt="画面 03:31" loading="lazy"><figcaption>画面 03:31</figcaption></figure>
+<p><span class="tx">所以就算这个神经网络有三层。</span><span class="ts">03:35</span></p>
+<p><span class="tx">输入层、隐藏层、和输出层。</span><span class="ts">03:36</span></p>
+<figure class="shot"><img src="img/P027/kf040.jpg" alt="画面 03:38" loading="lazy"><figcaption>画面 03:38</figcaption></figure>
+<p><span class="tx">在惯例上，如果你读研究论文或。</span><span class="ts">03:41</span></p>
+<figure class="shot"><img src="img/P027/kf041.jpg" alt="画面 03:43" loading="lazy"><figcaption>画面 03:43</figcaption></figure>
+<p><span class="tx">&gt;人在这课其它地方你会发现这个神经网络是。</span><span class="ts">03:44</span></p>
+<figure class="shot"><img src="img/P027/kf042.jpg" alt="画面 03:46" loading="lazy"><figcaption>画面 03:46</figcaption></figure>
+<p><span class="tx">两层神经网络，因为我们不包刮输入层为正式层。</span><span class="ts">03:48</span></p>
+<figure class="shot"><img src="img/P027/kf043.jpg" alt="画面 03:50" loading="lazy"><figcaption>画面 03:50</figcaption></figure>
+<p><span class="tx">最后，我们去了解隐藏层和。</span><span class="ts">03:52</span></p>
+<figure class="shot"><img src="img/P027/kf044.jpg" alt="画面 03:54" loading="lazy"><figcaption>画面 03:54</figcaption></figure>
+<p><span class="tx">一输出层的相关参数。</span><span class="ts">03:56</span></p>
+<figure class="shot"><img src="img/P027/kf045.jpg" alt="画面 03:58" loading="lazy"><figcaption>画面 03:58</figcaption></figure>
+<p><span class="tx">所以隐藏层会有相关参数 w 和 b 八。</span><span class="ts">04:00</span></p>
+<figure class="shot"><img src="img/P027/kf046.jpg" alt="画面 04:02" loading="lazy"><figcaption>画面 04:02</figcaption></figure>
+<p><span class="tx">人那我要写上标方括号1来表示这些。</span><span class="ts">04:04</span></p>
+<figure class="shot"><img src="img/P027/kf047.jpg" alt="画面 04:06" loading="lazy"><figcaption>画面 04:06</figcaption></figure>
+<p><span class="tx">是隐藏层的相关参数。</span><span class="ts">04:09</span></p>
+<figure class="shot"><img src="img/P027/kf048.jpg" alt="画面 04:11" loading="lazy"><figcaption>画面 04:11</figcaption></figure>
+<p><span class="tx">稍后会看到 w 将是一个4乘3矩阵。</span><span class="ts">04:13</span></p>
+<figure class="shot"><img src="img/P027/kf049.jpg" alt="画面 04:15" loading="lazy"><figcaption>画面 04:15</figcaption></figure>
+<p><span class="tx">以而在这个例子中 b 将是一个4乘1向量。</span><span class="ts">04:16</span></p>
+<p><span class="tx">这里的第个坐标四来自于。</span><span class="ts">04:18</span></p>
+<figure class="shot"><img src="img/P027/kf050.jpg" alt="画面 04:20" loading="lazy"><figcaption>画面 04:20</figcaption></figure>
+<p><span class="tx">隐藏层的四个节点和一个层。</span><span class="ts">04:23</span></p>
+<p><span class="tx">而三个来自三个输入功能。</span><span class="ts">04:25</span></p>
+<figure class="shot"><img src="img/P027/kf051.jpg" alt="画面 04:27" loading="lazy"><figcaption>画面 04:27</figcaption></figure>
+<p><span class="tx">稍后我们再谈谈这些矩阵的维数人。</span><span class="ts">04:29</span></p>
+<figure class="shot"><img src="img/P027/kf052.jpg" alt="画面 04:31" loading="lazy"><figcaption>画面 04:31</figcaption></figure>
+<p><span class="tx">那时可能比较容易了解。</span><span class="ts">04:32</span></p>
+<p><span class="tx">但是在输出层的一些相关参数。</span><span class="ts">04:34</span></p>
+<figure class="shot"><img src="img/P027/kf053.jpg" alt="画面 04:36" loading="lazy"><figcaption>画面 04:36</figcaption></figure>
+<p><span class="tx">HW 上标方括号2和 b 上标方括号2。</span><span class="ts">04:38</span></p>
+<figure class="shot"><img src="img/P027/kf054.jpg" alt="画面 04:40" loading="lazy"><figcaption>画面 04:40</figcaption></figure>
+<p><span class="tx">→而它们的维数各别是1乘4和1乘1。</span><span class="ts">04:42</span></p>
+<figure class="shot"><img src="img/P027/kf055.jpg" alt="画面 04:44" loading="lazy"><figcaption>画面 04:44</figcaption></figure>
+<p><span class="tx">→人而这个1乘4是因为隐藏层有四个隐藏单位八。</span><span class="ts">04:46</span></p>
+<figure class="shot"><img src="img/P027/kf056.jpg" alt="画面 04:48" loading="lazy"><figcaption>画面 04:48</figcaption></figure>
+<p><span class="tx">输出层已经只是一个单位。</span><span class="ts">04:50</span></p>
+<p><span class="tx">&gt;在后面的视频中我们会复习这些矩阵和向量的维数。</span><span class="ts">04:52</span></p>
+<figure class="shot"><img src="img/P027/kf057.jpg" alt="画面 04:54" loading="lazy"><figcaption>画面 04:54</figcaption></figure>
+<p><span class="tx">刚才看到神经网络的两个分层。</span><span class="ts">04:57</span></p>
+<p><span class="tx">那是一个隐藏层的神经网络。</span><span class="ts">05:00</span></p>
+<p><span class="tx">在下一个视频中。</span><span class="ts">05:04</span></p>
+<p><span class="tx">八 U 我们将深入了解神经网络的运算方式。</span><span class="ts">05:05</span></p>
+<p><span class="tx">即神经网络的输入 X。</span><span class="ts">05:09</span></p>
+<p><span class="tx">及通过运算方式而得到输出的？</span><span class="ts">05:12</span></p>
+</main>
+<nav class="pager"><a href="P026.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P028.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 89 个带时间戳的段落、57 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P026.html" title="上一讲">↑</a><a href="P028.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

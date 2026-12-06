@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 53 讲 1.10 梯度消失与梯度爆炸 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 改善深层神经网络</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 53 讲 1.10 梯度消失与梯度爆炸</h1>
+<p class="lead"><span>课程二 改善深层神经网络</span><span>第一周</span><span>6:07</span><span>分 P 53</span><span>79 段</span><span>43 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P052.html">← 上一讲</a><span class="mid">第 53 / 184 讲</span><a class="next" href="P054.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">当训练神经网络时我们会遇到一个问题。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P053/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">尤其是当训练层数非常多的神经网络时。</span><span class="ts">00:03</span></p>
+<p><span class="tx">这个问题就是梯度的消失和爆炸。</span><span class="ts">00:05</span></p>
+<p><span class="tx">它的意思是当你在训练一个深度神经网络的时候。</span><span class="ts">00:08</span></p>
+<p><span class="tx">损失函数的导数或者说斜率。</span><span class="ts">00:10</span></p>
+<p><span class="tx">有时会变得非常大。</span><span class="ts">00:14</span></p>
+<p><span class="tx">或者非常小甚至是呈指数级减小。</span><span class="ts">00:16</span></p>
+<p><span class="tx">这使训练变得很困难。</span><span class="ts">00:18</span></p>
+<p><span class="tx">在这个视频中你将看到。</span><span class="ts">00:20</span></p>
+<p><span class="tx">梯度的爆炸和消失是什么含义。</span><span class="ts">00:22</span></p>
+<p><span class="tx">以及如何谨慎的选择随机初始化的权重。</span><span class="ts">00:26</span></p>
+<p><span class="tx">来显著的减少这种问题的发生。</span><span class="ts">00:29</span></p>
+<figure class="shot"><img src="img/P053/kf002.jpg" alt="画面 00:31" loading="lazy"><figcaption>画面 00:31</figcaption></figure>
+<p><span class="tx">假设你在训练一个层数很多的神经网络。</span><span class="ts">00:33</span></p>
+<figure class="shot"><img src="img/P053/kf003.jpg" alt="画面 00:35" loading="lazy"><figcaption>画面 00:35</figcaption></figure>
+<p><span class="tx">为了在幻灯片上节省空间。</span><span class="ts">00:36</span></p>
+<p><span class="tx">我在每层上只画了两个隐藏神经元。</span><span class="ts">00:38</span></p>
+<figure class="shot"><img src="img/P053/kf004.jpg" alt="画面 00:38" loading="lazy"><figcaption>画面 00:38</figcaption></figure>
+<p><span class="tx">但是实际情况也可能会更多。</span><span class="ts">00:41</span></p>
+<p><span class="tx">这个神经网络将会有参数 w[1]w[2]w[3]等等。</span><span class="ts">00:43</span></p>
+<figure class="shot"><img src="img/P053/kf005.jpg" alt="画面 00:45" loading="lazy"><figcaption>画面 00:45</figcaption></figure>
+<figure class="shot"><img src="img/P053/kf006.jpg" alt="画面 00:48" loading="lazy"><figcaption>画面 00:48</figcaption></figure>
+<p><span class="tx">为了简单起见。</span><span class="ts">00:52</span></p>
+<p><span class="tx">假设我们使用的激活函数是 g（z）=z。</span><span class="ts">00:53</span></p>
+<figure class="shot"><img src="img/P053/kf007.jpg" alt="画面 00:55" loading="lazy"><figcaption>画面 00:55</figcaption></figure>
+<p><span class="tx">一个线性的激活函数。</span><span class="ts">00:57</span></p>
+<p><span class="tx">我们忽略 b 假设 b[L]=0。</span><span class="ts">00:59</span></p>
+<p><span class="tx">那么在这种设定下。</span><span class="ts">01:03</span></p>
+<figure class="shot"><img src="img/P053/kf008.jpg" alt="画面 01:10" loading="lazy"><figcaption>画面 01:10</figcaption></figure>
+<p><span class="tx">但是如果要进一步计算一下。</span><span class="ts">01:22</span></p>
+<figure class="shot"><img src="img/P053/kf009.jpg" alt="画面 01:24" loading="lazy"><figcaption>画面 01:24</figcaption></figure>
+<p><span class="tx">因为我们用的是线性激活函数。</span><span class="ts">01:43</span></p>
+<p><span class="tx">所以这一项 w[1]*x 就等于 a[1]。</span><span class="ts">01:48</span></p>
+<figure class="shot"><img src="img/P053/kf010.jpg" alt="画面 01:53" loading="lazy"><figcaption>画面 01:53</figcaption></figure>
+<figure class="shot"><img src="img/P053/kf011.jpg" alt="画面 02:00" loading="lazy"><figcaption>画面 02:00</figcaption></figure>
+<p><span class="tx">以此类推直到所有矩阵相乘得到 y-hat 注意不是 y。</span><span class="ts">02:22</span></p>
+<figure class="shot"><img src="img/P053/kf012.jpg" alt="画面 02:24" loading="lazy"><figcaption>画面 02:24</figcaption></figure>
+<p><span class="tx">现在我们假设每一个权重矩阵 W[L]。</span><span class="ts">02:30</span></p>
+<figure class="shot"><img src="img/P053/kf013.jpg" alt="画面 02:32" loading="lazy"><figcaption>画面 02:32</figcaption></figure>
+<p><span class="tx">些都只是比单位矩阵稍微大。</span><span class="ts">02:34</span></p>
+<figure class="shot"><img src="img/P053/kf014.jpg" alt="画面 02:36" loading="lazy"><figcaption>画面 02:36</figcaption></figure>
+<figure class="shot"><img src="img/P053/kf015.jpg" alt="画面 02:42" loading="lazy"><figcaption>画面 02:42</figcaption></figure>
+<p><span class="tx">理论上来讲最后一项的维数与前面不一样。</span><span class="ts">02:44</span></p>
+<p><span class="tx">所以我们只假设是×前面这些矩阵。</span><span class="ts">02:46</span></p>
+<figure class="shot"><img src="img/P053/kf016.jpg" alt="画面 02:48" loading="lazy"><figcaption>画面 02:48</figcaption></figure>
+<p><span class="tx">那么忽略掉最后维数不同的这项。</span><span class="ts">02:50</span></p>
+<p><span class="tx">y-hat 就会等于。</span><span class="ts">02:52</span></p>
+<figure class="shot"><img src="img/P053/kf017.jpg" alt="画面 02:52" loading="lazy"><figcaption>画面 02:52</figcaption></figure>
+<figure class="shot"><img src="img/P053/kf018.jpg" alt="画面 02:57" loading="lazy"><figcaption>画面 02:57</figcaption></figure>
+<p><span class="tx">因为我们假设每个权重矩阵都等于这个。</span><span class="ts">03:02</span></p>
+<figure class="shot"><img src="img/P053/kf019.jpg" alt="画面 03:04" loading="lazy"><figcaption>画面 03:04</figcaption></figure>
+<p><span class="tx">其实是1.5倍的单位矩阵最终就会得到这个结果。</span><span class="ts">03:09</span></p>
+<figure class="shot"><img src="img/P053/kf020.jpg" alt="画面 03:11" loading="lazy"><figcaption>画面 03:11</figcaption></figure>
+<p><span class="tx">所以 y-hat 其实就等于。</span><span class="ts">03:13</span></p>
+<figure class="shot"><img src="img/P053/kf021.jpg" alt="画面 03:15" loading="lazy"><figcaption>画面 03:15</figcaption></figure>
+<p><span class="tx">如果对于很深的神经网络 L 会变得很大。</span><span class="ts">03:22</span></p>
+<figure class="shot"><img src="img/P053/kf022.jpg" alt="画面 03:24" loading="lazy"><figcaption>画面 03:24</figcaption></figure>
+<p><span class="tx">Y-hat 会变得非常大。</span><span class="ts">03:25</span></p>
+<p><span class="tx">事实上它会呈指数速度增大。</span><span class="ts">03:27</span></p>
+<figure class="shot"><img src="img/P053/kf023.jpg" alt="画面 03:27" loading="lazy"><figcaption>画面 03:27</figcaption></figure>
+<p><span class="tx">以1.5的层数次方的速度增大。</span><span class="ts">03:29</span></p>
+<p><span class="tx">所以如果你的神经网络层数很多。</span><span class="ts">03:33</span></p>
+<p><span class="tx">y 的值就会爆炸。</span><span class="ts">03:35</span></p>
+<p><span class="tx">相反的，如果我们用0.5来替换。</span><span class="ts">03:37</span></p>
+<figure class="shot"><img src="img/P053/kf024.jpg" alt="画面 03:37" loading="lazy"><figcaption>画面 03:37</figcaption></figure>
+<p><span class="tx">这就变成了0.5的 L 次方。</span><span class="ts">03:43</span></p>
+<p><span class="tx">这个矩阵变成0.5个 L 减去1乘 X 我们忽略 WLS。</span><span class="ts">03:46</span></p>
+<figure class="shot"><img src="img/P053/kf025.jpg" alt="画面 03:48" loading="lazy"><figcaption>画面 03:48</figcaption></figure>
+<p><span class="tx">所以每个矩阵都小于1。</span><span class="ts">03:52</span></p>
+<figure class="shot"><img src="img/P053/kf026.jpg" alt="画面 03:54" loading="lazy"><figcaption>画面 03:54</figcaption></figure>
+<p><span class="tx">我们假设 X1和 X2是1。</span><span class="ts">03:58</span></p>
+<p><span class="tx">激活函数就是1/2。</span><span class="ts">04:01</span></p>
+<p><span class="tx">会变成1/2的 L 次人。</span><span class="ts">04:08</span></p>
+<p><span class="tx">激活函数的值会指数级下降。</span><span class="ts">04:12</span></p>
+<figure class="shot"><img src="img/P053/kf027.jpg" alt="画面 04:14" loading="lazy"><figcaption>画面 04:14</figcaption></figure>
+<p><span class="tx">作为网络层数 L 的函数人。</span><span class="ts">04:17</span></p>
+<figure class="shot"><img src="img/P053/kf028.jpg" alt="画面 04:19" loading="lazy"><figcaption>画面 04:19</figcaption></figure>
+<p><span class="tx">所以在很深的网络中，激活函数就会指数级的减少。</span><span class="ts">04:20</span></p>
+<figure class="shot"><img src="img/P053/kf029.jpg" alt="画面 04:22" loading="lazy"><figcaption>画面 04:22</figcaption></figure>
+<p><span class="tx">所以我希望你从这儿能理解到的就是对于权重系数 W。</span><span class="ts">04:27</span></p>
+<figure class="shot"><img src="img/P053/kf030.jpg" alt="画面 04:29" loading="lazy"><figcaption>画面 04:29</figcaption></figure>
+<p><span class="tx">如果他们只比1大一点点。</span><span class="ts">04:31</span></p>
+<figure class="shot"><img src="img/P053/kf031.jpg" alt="画面 04:33" loading="lazy"><figcaption>画面 04:33</figcaption></figure>
+<p><span class="tx">或只比单位矩阵大一点点。</span><span class="ts">04:34</span></p>
+<p><span class="tx">那在一个非常深的网络，激活函数就会爆炸。</span><span class="ts">04:37</span></p>
+<figure class="shot"><img src="img/P053/kf032.jpg" alt="画面 04:39" loading="lazy"><figcaption>画面 04:39</figcaption></figure>
+<p><span class="tx">另外如果 W 只比单位矩阵小一点点人。</span><span class="ts">04:42</span></p>
+<figure class="shot"><img src="img/P053/kf033.jpg" alt="画面 04:44" loading="lazy"><figcaption>画面 04:44</figcaption></figure>
+<p><span class="tx">而你有一个很深的网络。</span><span class="ts">04:49</span></p>
+<p><span class="tx">激活函数就会指数级的减少。</span><span class="ts">04:51</span></p>
+<p><span class="tx">虽然我这个论证是关于。</span><span class="ts">04:54</span></p>
+<p><span class="tx">激活函数随着 L 指数级的增加或减少。</span><span class="ts">04:57</span></p>
+<figure class="shot"><img src="img/P053/kf034.jpg" alt="画面 04:59" loading="lazy"><figcaption>画面 04:59</figcaption></figure>
+<p><span class="tx">同样的论证可以用来表明。</span><span class="ts">05:01</span></p>
+<figure class="shot"><img src="img/P053/kf035.jpg" alt="画面 05:03" loading="lazy"><figcaption>画面 05:03</figcaption></figure>
+<p><span class="tx">计算机算出的倒数或梯度。</span><span class="ts">05:04</span></p>
+<p><span class="tx">也会指数级增加。</span><span class="ts">05:06</span></p>
+<figure class="shot"><img src="img/P053/kf036.jpg" alt="画面 05:06" loading="lazy"><figcaption>画面 05:06</figcaption></figure>
+<p><span class="tx">或指数级减少。</span><span class="ts">05:09</span></p>
+<p><span class="tx">在一些现代的神经网络里，L 等于150。</span><span class="ts">05:12</span></p>
+<figure class="shot"><img src="img/P053/kf037.jpg" alt="画面 05:14" loading="lazy"><figcaption>画面 05:14</figcaption></figure>
+<p><span class="tx">但是在这么深的神经网络里。</span><span class="ts">05:19</span></p>
+<figure class="shot"><img src="img/P053/kf038.jpg" alt="画面 05:21" loading="lazy"><figcaption>画面 05:21</figcaption></figure>
+<p><span class="tx">如果你的激活函数或梯度作为的函数指数级的增加或减少。</span><span class="ts">05:23</span></p>
+<figure class="shot"><img src="img/P053/kf039.jpg" alt="画面 05:25" loading="lazy"><figcaption>画面 05:25</figcaption></figure>
+<p><span class="tx">这些值会变得非常大或非常小。</span><span class="ts">05:28</span></p>
+<figure class="shot"><img src="img/P053/kf040.jpg" alt="画面 05:30" loading="lazy"><figcaption>画面 05:30</figcaption></figure>
+<p><span class="tx">这会让训练变得非常困难。</span><span class="ts">05:32</span></p>
+<p><span class="tx">尤其是如果你的梯度比 L 要小指数级别的数量。</span><span class="ts">05:34</span></p>
+<figure class="shot"><img src="img/P053/kf041.jpg" alt="画面 05:36" loading="lazy"><figcaption>画面 05:36</figcaption></figure>
+<p><span class="tx">那么梯度下降会很小很小步的走。</span><span class="ts">05:37</span></p>
+<figure class="shot"><img src="img/P053/kf042.jpg" alt="画面 05:39" loading="lazy"><figcaption>画面 05:39</figcaption></figure>
+<figure class="shot"><img src="img/P053/kf043.jpg" alt="画面 05:43" loading="lazy"><figcaption>画面 05:43</figcaption></figure>
+<p><span class="tx">作为总结，你到现在理解了深层的网络会受制于。</span><span class="ts">05:45</span></p>
+<p><span class="tx">梯度逐渐消失或爆炸的问题。</span><span class="ts">05:48</span></p>
+<p><span class="tx">事实上，这个问题很长时间以来。</span><span class="ts">05:51</span></p>
+<p><span class="tx">都是一个训练深层神经网络的巨大的壁垒。</span><span class="ts">05:53</span></p>
+<p><span class="tx">虽然有针对止问题的部分解决方法虽然不能完全解决问题。</span><span class="ts">05:57</span></p>
+<p><span class="tx">但它对于如何谨慎选择初始化权重方法。</span><span class="ts">06:00</span></p>
+<p><span class="tx">提供了不少帮助。</span><span class="ts">06:02</span></p>
+<p><span class="tx">我们将在下一堂课中介绍。</span><span class="ts">06:05</span></p>
+</main>
+<nav class="pager"><a href="P052.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P054.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 79 个带时间戳的段落、43 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P052.html" title="上一讲">↑</a><a href="P054.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

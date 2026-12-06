@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 45 讲 1.2 偏差、方差 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 改善深层神经网络</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 45 讲 1.2 偏差、方差</h1>
+<p class="lead"><span>课程二 改善深层神经网络</span><span>第一周</span><span>8:46</span><span>分 P 45</span><span>165 段</span><span>89 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P044.html">← 上一讲</a><span class="mid">第 45 / 184 讲</span><a class="next" href="P046.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">我注意到，几乎所有真正优秀的机器学习参与者。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P045/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">对偏差和方差的处理都是非常有经验的。</span><span class="ts">00:04</span></p>
+<figure class="shot"><img src="img/P045/kf002.jpg" alt="画面 00:06" loading="lazy"><figcaption>画面 00:06</figcaption></figure>
+<p><span class="tx">偏差和方差的处理往往非常容易入门，但是非常难以精通。</span><span class="ts">00:08</span></p>
+<p><span class="tx">即使你认为你已经看完了偏差和方差的基础理论。</span><span class="ts">00:13</span></p>
+<p><span class="tx">也常常会发现总会有一些出乎你意料的东西。</span><span class="ts">00:17</span></p>
+<p><span class="tx">在深度学习领域。</span><span class="ts">00:19</span></p>
+<p><span class="tx">另一个现象是有关。</span><span class="ts">00:21</span></p>
+<p><span class="tx">偏差-方差困境（或偏差-方差权衡）的讨论很少。</span><span class="ts">00:23</span></p>
+<p><span class="tx">你可能之前已经听说过这个被称为“偏差-方差困境”的东西。</span><span class="ts">00:27</span></p>
+<p><span class="tx">但是在深度学习领域，这不仅仅是两者间的权衡问题。</span><span class="ts">00:29</span></p>
+<p><span class="tx">我们仍然讨论偏差。</span><span class="ts">00:32</span></p>
+<p><span class="tx">也仍然讨论方差。</span><span class="ts">00:33</span></p>
+<p><span class="tx">但是我们对偏差-方差困境讨论的不多。</span><span class="ts">00:34</span></p>
+<p><span class="tx">让我们一起来看看为什么这么说。</span><span class="ts">00:38</span></p>
+<p><span class="tx">大家应该看到了屏幕上这些训练集。</span><span class="ts">00:40</span></p>
+<figure class="shot"><img src="img/P045/kf003.jpg" alt="画面 00:42" loading="lazy"><figcaption>画面 00:42</figcaption></figure>
+<p><span class="tx">如果你用一条直线来区分样本数据。</span><span class="ts">00:43</span></p>
+<p><span class="tx">那么用逻辑回归可能画出图上的这条直线。</span><span class="ts">00:45</span></p>
+<figure class="shot"><img src="img/P045/kf004.jpg" alt="画面 00:47" loading="lazy"><figcaption>画面 00:47</figcaption></figure>
+<p><span class="tx">这和训练数据的拟合度并不高。</span><span class="ts">00:49</span></p>
+<p><span class="tx">这样的分类我们称之为高偏差。</span><span class="ts">00:51</span></p>
+<figure class="shot"><img src="img/P045/kf005.jpg" alt="画面 00:51" loading="lazy"><figcaption>画面 00:51</figcaption></figure>
+<p><span class="tx">或者换一种说法，这是欠拟合。</span><span class="ts">00:53</span></p>
+<p><span class="tx">相对的。</span><span class="ts">00:57</span></p>
+<p><span class="tx">如果你使用一个极为复杂的分类器。</span><span class="ts">00:58</span></p>
+<p><span class="tx">例如深度神经网络。</span><span class="ts">01:01</span></p>
+<p><span class="tx">或者含有所有隐藏神经元的神经网络。</span><span class="ts">01:03</span></p>
+<p><span class="tx">或许你可以像图上画的这样完美区分训练数据。</span><span class="ts">01:06</span></p>
+<figure class="shot"><img src="img/P045/kf006.jpg" alt="画面 01:08" loading="lazy"><figcaption>画面 01:08</figcaption></figure>
+<p><span class="tx">但那看上去也并不是一个非常好的分类算法。</span><span class="ts">01:11</span></p>
+<p><span class="tx">这个高方差的分类器，我们也称之为过拟合。</span><span class="ts">01:13</span></p>
+<figure class="shot"><img src="img/P045/kf007.jpg" alt="画面 01:15" loading="lazy"><figcaption>画面 01:15</figcaption></figure>
+<p><span class="tx">在这两种分类器之间。</span><span class="ts">01:18</span></p>
+<p><span class="tx">我们应该能找到一种不那么复杂的。</span><span class="ts">01:20</span></p>
+<figure class="shot"><img src="img/P045/kf008.jpg" alt="画面 01:22" loading="lazy"><figcaption>画面 01:22</figcaption></figure>
+<p><span class="tx">但是能正确分类的算法，像图上这样。</span><span class="ts">01:23</span></p>
+<p><span class="tx">这看起来对数据的区分非常合理。</span><span class="ts">01:25</span></p>
+<figure class="shot"><img src="img/P045/kf009.jpg" alt="画面 01:27" loading="lazy"><figcaption>画面 01:27</figcaption></figure>
+<p><span class="tx">我们认为这才是完美匹配的算法，结果居于欠拟合与过拟合之间。</span><span class="ts">01:28</span></p>
+<figure class="shot"><img src="img/P045/kf010.jpg" alt="画面 01:30" loading="lazy"><figcaption>画面 01:30</figcaption></figure>
+<p><span class="tx">像图上的这个有两个特征值。</span><span class="ts">01:32</span></p>
+<figure class="shot"><img src="img/P045/kf011.jpg" alt="画面 01:34" loading="lazy"><figcaption>画面 01:34</figcaption></figure>
+<p><span class="tx">的2D 样例。</span><span class="ts">01:35</span></p>
+<p><span class="tx">我们把横轴标为 x1，纵轴标为 x2，你可以绘制数据，把偏差和方差可视化。</span><span class="ts">01:36</span></p>
+<figure class="shot"><img src="img/P045/kf012.jpg" alt="画面 01:38" loading="lazy"><figcaption>画面 01:38</figcaption></figure>
+<p><span class="tx">在高维度问题中。</span><span class="ts">01:40</span></p>
+<p><span class="tx">你无法将数据绘制在图上，并可视化决策边界。</span><span class="ts">01:42</span></p>
+<figure class="shot"><img src="img/P045/kf013.jpg" alt="画面 01:44" loading="lazy"><figcaption>画面 01:44</figcaption></figure>
+<p><span class="tx">然而，对应这样的情况我们将探讨几个不同的方法。</span><span class="ts">01:45</span></p>
+<p><span class="tx">从而试着去理解偏差和方差的含义。</span><span class="ts">01:47</span></p>
+<figure class="shot"><img src="img/P045/kf014.jpg" alt="画面 01:49" loading="lazy"><figcaption>画面 01:49</figcaption></figure>
+<p><span class="tx">让我们接着讲猫的图片分类的例子。</span><span class="ts">01:50</span></p>
+<p><span class="tx">这里有一个正确的样本和一个错误的样本。</span><span class="ts">01:52</span></p>
+<figure class="shot"><img src="img/P045/kf015.jpg" alt="画面 01:54" loading="lazy"><figcaption>画面 01:54</figcaption></figure>
+<p><span class="tx">理解偏差和方差的两个关键数据是。</span><span class="ts">01:58</span></p>
+<figure class="shot"><img src="img/P045/kf016.jpg" alt="画面 02:00" loading="lazy"><figcaption>画面 02:00</figcaption></figure>
+<p><span class="tx">训练集误差和开发集误差。</span><span class="ts">02:02</span></p>
+<figure class="shot"><img src="img/P045/kf017.jpg" alt="画面 02:04" loading="lazy"><figcaption>画面 02:04</figcaption></figure>
+<p><span class="tx">为了便于讨论。</span><span class="ts">02:07</span></p>
+<p><span class="tx">我们假设你已经在图片中识别出了猫。</span><span class="ts">02:08</span></p>
+<p><span class="tx">这几乎每个人都能完美做到的，对吧？</span><span class="ts">02:11</span></p>
+<figure class="shot"><img src="img/P045/kf018.jpg" alt="画面 02:13" loading="lazy"><figcaption>画面 02:13</figcaption></figure>
+<p><span class="tx">所以我们可以理解为，你的训练集误差是1%，而对于开发集误差。</span><span class="ts">02:14</span></p>
+<figure class="shot"><img src="img/P045/kf019.jpg" alt="画面 02:16" loading="lazy"><figcaption>画面 02:16</figcaption></figure>
+<p><span class="tx">为了便于讨论。</span><span class="ts">02:23</span></p>
+<figure class="shot"><img src="img/P045/kf020.jpg" alt="画面 02:25" loading="lazy"><figcaption>画面 02:25</figcaption></figure>
+<p><span class="tx">你的模型对训练集处理得非常好。</span><span class="ts">02:27</span></p>
+<p><span class="tx">但是相对来说，开发集处理得就有些不尽如人意。</span><span class="ts">02:30</span></p>
+<figure class="shot"><img src="img/P045/kf021.jpg" alt="画面 02:32" loading="lazy"><figcaption>画面 02:32</figcaption></figure>
+<p><span class="tx">所以这可能是在处理训练集时过拟合了。</span><span class="ts">02:35</span></p>
+<figure class="shot"><img src="img/P045/kf022.jpg" alt="画面 02:37" loading="lazy"><figcaption>画面 02:37</figcaption></figure>
+<p><span class="tx">模型在某种程度上对于交叉验证集合。</span><span class="ts">02:39</span></p>
+<p><span class="tx">（开发集）泛化性不够好。</span><span class="ts">02:41</span></p>
+<figure class="shot"><img src="img/P045/kf023.jpg" alt="画面 02:43" loading="lazy"><figcaption>画面 02:43</figcaption></figure>
+<p><span class="tx">如果你得到的结果和这个例子一样。</span><span class="ts">02:44</span></p>
+<figure class="shot"><img src="img/P045/kf024.jpg" alt="画面 02:46" loading="lazy"><figcaption>画面 02:46</figcaption></figure>
+<p><span class="tx">我们将它定义成高方差。</span><span class="ts">02:47</span></p>
+<p><span class="tx">通过观察训练集误差和开发集误差。</span><span class="ts">02:51</span></p>
+<figure class="shot"><img src="img/P045/kf025.jpg" alt="画面 02:53" loading="lazy"><figcaption>画面 02:53</figcaption></figure>
+<p><span class="tx">你将能判断出你的模型算法是否有高方差的问题。</span><span class="ts">02:55</span></p>
+<figure class="shot"><img src="img/P045/kf026.jpg" alt="画面 02:57" loading="lazy"><figcaption>画面 02:57</figcaption></figure>
+<p><span class="tx">现在，让我们再来看第二个例子，假设你得到了训练集和开发集的误差。</span><span class="ts">03:00</span></p>
+<figure class="shot"><img src="img/P045/kf027.jpg" alt="画面 03:02" loading="lazy"><figcaption>画面 03:02</figcaption></figure>
+<p><span class="tx">有了与第一个例子不一样的结果。</span><span class="ts">03:05</span></p>
+<p><span class="tx">假设训练集的误差是15%。</span><span class="ts">03:07</span></p>
+<figure class="shot"><img src="img/P045/kf028.jpg" alt="画面 03:07" loading="lazy"><figcaption>画面 03:07</figcaption></figure>
+<p><span class="tx">我把这个训练集误差写在第一行。</span><span class="ts">03:10</span></p>
+<figure class="shot"><img src="img/P045/kf029.jpg" alt="画面 03:12" loading="lazy"><figcaption>画面 03:12</figcaption></figure>
+<p><span class="tx">假设你的开发集误差是16%。</span><span class="ts">03:13</span></p>
+<p><span class="tx">在这种情况下，我们假设人工识别误差大致是0%。</span><span class="ts">03:16</span></p>
+<figure class="shot"><img src="img/P045/kf030.jpg" alt="画面 03:18" loading="lazy"><figcaption>画面 03:18</figcaption></figure>
+<p><span class="tx">因为人可以直接看到这些图片，并判断出这是否是一只猫。</span><span class="ts">03:23</span></p>
+<figure class="shot"><img src="img/P045/kf031.jpg" alt="画面 03:25" loading="lazy"><figcaption>画面 03:25</figcaption></figure>
+<p><span class="tx">所以看上去，这个算法在训练集上的表现并不尽如人意。</span><span class="ts">03:28</span></p>
+<figure class="shot"><img src="img/P045/kf032.jpg" alt="画面 03:30" loading="lazy"><figcaption>画面 03:30</figcaption></figure>
+<p><span class="tx">如果它并未将训练集数据处理得很好。</span><span class="ts">03:32</span></p>
+<figure class="shot"><img src="img/P045/kf033.jpg" alt="画面 03:34" loading="lazy"><figcaption>画面 03:34</figcaption></figure>
+<p><span class="tx">这就是欠拟合。</span><span class="ts">03:36</span></p>
+<figure class="shot"><img src="img/P045/kf034.jpg" alt="画面 03:38" loading="lazy"><figcaption>画面 03:38</figcaption></figure>
+<p><span class="tx">我们认为这个算法是高偏差的。</span><span class="ts">03:39</span></p>
+<p><span class="tx">但相比之下，这个算法应用在开发集时还处于一个可接受的水准。</span><span class="ts">03:41</span></p>
+<figure class="shot"><img src="img/P045/kf035.jpg" alt="画面 03:43" loading="lazy"><figcaption>画面 03:43</figcaption></figure>
+<p><span class="tx">和应用在训练集时的表现相比，误差只多了1%。</span><span class="ts">03:46</span></p>
+<figure class="shot"><img src="img/P045/kf036.jpg" alt="画面 03:48" loading="lazy"><figcaption>画面 03:48</figcaption></figure>
+<p><span class="tx">所以这个算法的问题是高偏差。</span><span class="ts">03:50</span></p>
+<figure class="shot"><img src="img/P045/kf037.jpg" alt="画面 03:52" loading="lazy"><figcaption>画面 03:52</figcaption></figure>
+<p><span class="tx">因为它并不能在训练集上对样本进行很好的识别。</span><span class="ts">03:53</span></p>
+<figure class="shot"><img src="img/P045/kf038.jpg" alt="画面 03:55" loading="lazy"><figcaption>画面 03:55</figcaption></figure>
+<p><span class="tx">这种情况和我们在上一页 PPT 中最左边的图极为相似。</span><span class="ts">03:57</span></p>
+<figure class="shot"><img src="img/P045/kf039.jpg" alt="画面 03:59" loading="lazy"><figcaption>画面 03:59</figcaption></figure>
+<p><span class="tx">好了，我们来讲下一个例子。</span><span class="ts">04:01</span></p>
+<figure class="shot"><img src="img/P045/kf040.jpg" alt="画面 04:03" loading="lazy"><figcaption>画面 04:03</figcaption></figure>
+<p><span class="tx">假设你的算法在训练集上的误差是15%。</span><span class="ts">04:04</span></p>
+<p><span class="tx">这是相当高的偏差。</span><span class="ts">04:07</span></p>
+<p><span class="tx">但当你将该算法应用在开发集时，情况变得更糟。</span><span class="ts">04:09</span></p>
+<figure class="shot"><img src="img/P045/kf041.jpg" alt="画面 04:11" loading="lazy"><figcaption>画面 04:11</figcaption></figure>
+<p><span class="tx">可能有30%的误差。</span><span class="ts">04:12</span></p>
+<p><span class="tx">在这种情况下，我可以判断出这个算法是高偏差的。</span><span class="ts">04:14</span></p>
+<figure class="shot"><img src="img/P045/kf042.jpg" alt="画面 04:16" loading="lazy"><figcaption>画面 04:16</figcaption></figure>
+<p><span class="tx">它并没有将训练集处理好，并且还是高方差的。</span><span class="ts">04:19</span></p>
+<figure class="shot"><img src="img/P045/kf043.jpg" alt="画面 04:21" loading="lazy"><figcaption>画面 04:21</figcaption></figure>
+<p><span class="tx">这是一种非常、十分、极其糟糕的算法。</span><span class="ts">04:24</span></p>
+<figure class="shot"><img src="img/P045/kf044.jpg" alt="画面 04:26" loading="lazy"><figcaption>画面 04:26</figcaption></figure>
+<p><span class="tx">让我们看看最后一个例子。</span><span class="ts">04:28</span></p>
+<p><span class="tx">假设你有0.5%的训练集误差。</span><span class="ts">04:30</span></p>
+<figure class="shot"><img src="img/P045/kf045.jpg" alt="画面 04:32" loading="lazy"><figcaption>画面 04:32</figcaption></figure>
+<p><span class="tx">以及1%的开发集误差。</span><span class="ts">04:33</span></p>
+<p><span class="tx">这是让大家都喜闻乐见的算法。</span><span class="ts">04:36</span></p>
+<p><span class="tx">对猫的分类仅有1%的误差。</span><span class="ts">04:38</span></p>
+<p><span class="tx">所以这个算法是低偏差和低方差的。</span><span class="ts">04:40</span></p>
+<figure class="shot"><img src="img/P045/kf046.jpg" alt="画面 04:42" loading="lazy"><figcaption>画面 04:42</figcaption></figure>
+<p><span class="tx">有一点要注意，我简单地提一下。</span><span class="ts">04:45</span></p>
+<figure class="shot"><img src="img/P045/kf047.jpg" alt="画面 04:47" loading="lazy"><figcaption>画面 04:47</figcaption></figure>
+<p><span class="tx">我们会在之后的视频教程中详细讨论。</span><span class="ts">04:48</span></p>
+<figure class="shot"><img src="img/P045/kf048.jpg" alt="画面 04:50" loading="lazy"><figcaption>画面 04:50</figcaption></figure>
+<p><span class="tx">这种分析方法的前提基于真人识别的。</span><span class="ts">04:51</span></p>
+<figure class="shot"><img src="img/P045/kf049.jpg" alt="画面 04:53" loading="lazy"><figcaption>画面 04:53</figcaption></figure>
+<p><span class="tx">误差为0%的假设。</span><span class="ts">04:55</span></p>
+<figure class="shot"><img src="img/P045/kf050.jpg" alt="画面 04:57" loading="lazy"><figcaption>画面 04:57</figcaption></figure>
+<p><span class="tx">一般来说，我们称之为理想误差。</span><span class="ts">05:00</span></p>
+<p><span class="tx">或者有时我们叫它基误差。</span><span class="ts">05:02</span></p>
+<figure class="shot"><img src="img/P045/kf051.jpg" alt="画面 05:02" loading="lazy"><figcaption>画面 05:02</figcaption></figure>
+<p><span class="tx">所以理想误差接近0%。</span><span class="ts">05:05</span></p>
+<p><span class="tx">在这期视频中我就不展开来说这个问题了。</span><span class="ts">05:11</span></p>
+<figure class="shot"><img src="img/P045/kf052.jpg" alt="画面 05:13" loading="lazy"><figcaption>画面 05:13</figcaption></figure>
+<p><span class="tx">但是如果理想误差或基误差比较高，假设。</span><span class="ts">05:14</span></p>
+<figure class="shot"><img src="img/P045/kf053.jpg" alt="画面 05:16" loading="lazy"><figcaption>画面 05:16</figcaption></figure>
+<p><span class="tx">是15%，那么如果我们继续来看这个分类算法。</span><span class="ts">05:19</span></p>
+<figure class="shot"><img src="img/P045/kf054.jpg" alt="画面 05:21" loading="lazy"><figcaption>画面 05:21</figcaption></figure>
+<p><span class="tx">15%误差实际上对训练集来说是一个近乎完美的结果了。</span><span class="ts">05:23</span></p>
+<figure class="shot"><img src="img/P045/kf055.jpg" alt="画面 05:25" loading="lazy"><figcaption>画面 05:25</figcaption></figure>
+<p><span class="tx">你不应该认为它是高偏差的、低方差的算法。</span><span class="ts">05:26</span></p>
+<figure class="shot"><img src="img/P045/kf056.jpg" alt="画面 05:28" loading="lazy"><figcaption>画面 05:28</figcaption></figure>
+<p><span class="tx">所以如果没有好的分类器存在，八。</span><span class="ts">05:31</span></p>
+<figure class="shot"><img src="img/P045/kf057.jpg" alt="画面 05:33" loading="lazy"><figcaption>画面 05:33</figcaption></figure>
+<p><span class="tx">如何来分析偏差和方差呢？假设。</span><span class="ts">05:34</span></p>
+<figure class="shot"><img src="img/P045/kf058.jpg" alt="画面 05:36" loading="lazy"><figcaption>画面 05:36</figcaption></figure>
+<p><span class="tx">如果你的图像真的很模糊。</span><span class="ts">05:38</span></p>
+<figure class="shot"><img src="img/P045/kf059.jpg" alt="画面 05:40" loading="lazy"><figcaption>画面 05:40</figcaption></figure>
+<p><span class="tx">哪怕是真人或者任何系统都不能进行分类。</span><span class="ts">05:41</span></p>
+<figure class="shot"><img src="img/P045/kf060.jpg" alt="画面 05:43" loading="lazy"><figcaption>画面 05:43</figcaption></figure>
+<p><span class="tx">那基误差就会非常高。</span><span class="ts">05:47</span></p>
+<figure class="shot"><img src="img/P045/kf061.jpg" alt="画面 05:49" loading="lazy"><figcaption>画面 05:49</figcaption></figure>
+<p><span class="tx">然后会有一些不同的手段来改变分析方法。</span><span class="ts">05:50</span></p>
+<figure class="shot"><img src="img/P045/kf062.jpg" alt="画面 05:52" loading="lazy"><figcaption>画面 05:52</figcaption></figure>
+<p><span class="tx">但是我们现在先不讨论这个问题。</span><span class="ts">05:53</span></p>
+<p><span class="tx">我们可以发现，通过观察。</span><span class="ts">05:55</span></p>
+<figure class="shot"><img src="img/P045/kf063.jpg" alt="画面 05:57" loading="lazy"><figcaption>画面 05:57</figcaption></figure>
+<p><span class="tx">训练集的误差，至少可以知道你的算法是否可以。</span><span class="ts">05:58</span></p>
+<figure class="shot"><img src="img/P045/kf064.jpg" alt="画面 06:00" loading="lazy"><figcaption>画面 06:00</figcaption></figure>
+<p><span class="tx">很好的拟合训练集数据。</span><span class="ts">06:03</span></p>
+<p><span class="tx">然后总结出是否属于高偏差问题。</span><span class="ts">06:05</span></p>
+<p><span class="tx">然后通过观察同一个算法。</span><span class="ts">06:07</span></p>
+<figure class="shot"><img src="img/P045/kf065.jpg" alt="画面 06:09" loading="lazy"><figcaption>画面 06:09</figcaption></figure>
+<p><span class="tx">在开发集上的误差了多少。</span><span class="ts">06:11</span></p>
+<p><span class="tx">可以知道这个算法是否有高方差问题。</span><span class="ts">06:13</span></p>
+<figure class="shot"><img src="img/P045/kf066.jpg" alt="画面 06:15" loading="lazy"><figcaption>画面 06:15</figcaption></figure>
+<p><span class="tx">这样你就能判断训练集上的算法是香在开发集上同样适用。</span><span class="ts">06:18</span></p>
+<figure class="shot"><img src="img/P045/kf067.jpg" alt="画面 06:20" loading="lazy"><figcaption>画面 06:20</figcaption></figure>
+<p><span class="tx">这会让你意识到方差问题。</span><span class="ts">06:21</span></p>
+<p><span class="tx">上述结果都基于基误差非常低并且。</span><span class="ts">06:23</span></p>
+<figure class="shot"><img src="img/P045/kf068.jpg" alt="画面 06:25" loading="lazy"><figcaption>画面 06:25</figcaption></figure>
+<p><span class="tx">你的训练集和开发集都来自与同一个分布中认人。</span><span class="ts">06:27</span></p>
+<figure class="shot"><img src="img/P045/kf069.jpg" alt="画面 06:29" loading="lazy"><figcaption>画面 06:29</figcaption></figure>
+<p><span class="tx">如果不满足这些假设。</span><span class="ts">06:31</span></p>
+<p><span class="tx">那么你需要做一个更复杂的分析。</span><span class="ts">06:33</span></p>
+<figure class="shot"><img src="img/P045/kf070.jpg" alt="画面 06:33" loading="lazy"><figcaption>画面 06:33</figcaption></figure>
+<p><span class="tx">我们将在之后几期视频教程中讨论。</span><span class="ts">06:35</span></p>
+<p><span class="tx">好了，在上一张 PPT 中。</span><span class="ts">06:37</span></p>
+<figure class="shot"><img src="img/P045/kf071.jpg" alt="画面 06:37" loading="lazy"><figcaption>画面 06:37</figcaption></figure>
+<p><span class="tx">我们展示了高偏差。</span><span class="ts">06:39</span></p>
+<p><span class="tx">和高方差的形态。</span><span class="ts">06:41</span></p>
+<p><span class="tx">我猜你已经意识到一个优秀的分类器看上去是什么样的了。</span><span class="ts">06:43</span></p>
+<p><span class="tx">高偏差和高方差的算法看上去如何呢？</span><span class="ts">06:45</span></p>
+<figure class="shot"><img src="img/P045/kf072.jpg" alt="画面 06:47" loading="lazy"><figcaption>画面 06:47</figcaption></figure>
+<p><span class="tx">这是一种无比糟糕的情况。</span><span class="ts">06:49</span></p>
+<p><span class="tx">你应该还记得，我们说过一个像这样的。</span><span class="ts">06:51</span></p>
+<figure class="shot"><img src="img/P045/kf073.jpg" alt="画面 06:53" loading="lazy"><figcaption>画面 06:53</figcaption></figure>
+<p><span class="tx">线性分类器是高偏差的。</span><span class="ts">06:54</span></p>
+<p><span class="tx">因为欠拟合（没有很好的拟合数据。</span><span class="ts">06:56</span></p>
+<figure class="shot"><img src="img/P045/kf074.jpg" alt="画面 06:56" loading="lazy"><figcaption>画面 06:56</figcaption></figure>
+<p><span class="tx">所以可以说，由于这几乎是个线性分类算法因此欠拟合了。</span><span class="ts">06:59</span></p>
+<figure class="shot"><img src="img/P045/kf075.jpg" alt="画面 07:01" loading="lazy"><figcaption>画面 07:01</figcaption></figure>
+<p><span class="tx">我们用紫色来标一下。</span><span class="ts">07:04</span></p>
+<p><span class="tx">但是如果在某些情况下你的分类算法做了些诡异的事情。</span><span class="ts">07:06</span></p>
+<figure class="shot"><img src="img/P045/kf076.jpg" alt="画面 07:08" loading="lazy"><figcaption>画面 07:08</figcaption></figure>
+<p><span class="tx">那么实际上这部分在部分数据上过拟合了。</span><span class="ts">07:10</span></p>
+<figure class="shot"><img src="img/P045/kf077.jpg" alt="画面 07:12" loading="lazy"><figcaption>画面 07:12</figcaption></figure>
+<p><span class="tx">所以我在紫色部分标示的分类器。</span><span class="ts">07:15</span></p>
+<p><span class="tx">同时具有高偏差和高方差的问题。</span><span class="ts">07:17</span></p>
+<figure class="shot"><img src="img/P045/kf078.jpg" alt="画面 07:17" loading="lazy"><figcaption>画面 07:17</figcaption></figure>
+<p><span class="tx">从图上看，这里的偏差很高。</span><span class="ts">07:20</span></p>
+<p><span class="tx">因为这几乎是一个线性分类器。</span><span class="ts">07:22</span></p>
+<p><span class="tx">而它无法拟合分类。</span><span class="ts">07:24</span></p>
+<p><span class="tx">你看，就像图上这个曲线形状的类别。</span><span class="ts">07:25</span></p>
+<figure class="shot"><img src="img/P045/kf079.jpg" alt="画面 07:27" loading="lazy"><figcaption>画面 07:27</figcaption></figure>
+<p><span class="tx">但是这个分类算法中间，又变得十分扭曲。</span><span class="ts">07:29</span></p>
+<figure class="shot"><img src="img/P045/kf080.jpg" alt="画面 07:31" loading="lazy"><figcaption>画面 07:31</figcaption></figure>
+<p><span class="tx">虽然某种程度上来说它正确地区分了这个样本。</span><span class="ts">07:32</span></p>
+<p><span class="tx">并且过拟合了这两个孤立的样本。</span><span class="ts">07:33</span></p>
+<figure class="shot"><img src="img/P045/kf081.jpg" alt="画面 07:35" loading="lazy"><figcaption>画面 07:35</figcaption></figure>
+<p><span class="tx">我们称这个分类算法是高偏差的，因为它几乎是直线。</span><span class="ts">07:37</span></p>
+<figure class="shot"><img src="img/P045/kf082.jpg" alt="画面 07:39" loading="lazy"><figcaption>画面 07:39</figcaption></figure>
+<p><span class="tx">但你需要的可能是一个曲线函数或二次函数。</span><span class="ts">07:41</span></p>
+<figure class="shot"><img src="img/P045/kf083.jpg" alt="画面 07:43" loading="lazy"><figcaption>画面 07:43</figcaption></figure>
+<p><span class="tx">同时它也是高方差的。</span><span class="ts">07:44</span></p>
+<p><span class="tx">因为它在中间用极为扭曲的算法，对两个孤立的。</span><span class="ts">07:46</span></p>
+<figure class="shot"><img src="img/P045/kf084.jpg" alt="画面 07:48" loading="lazy"><figcaption>画面 07:48</figcaption></figure>
+<p><span class="tx">甚至可能是错误的样本进行了拟合。</span><span class="ts">07:50</span></p>
+<figure class="shot"><img src="img/P045/kf085.jpg" alt="画面 07:52" loading="lazy"><figcaption>画面 07:52</figcaption></figure>
+<p><span class="tx">看上去这比较像人为的。</span><span class="ts">07:53</span></p>
+<p><span class="tx">这个样例在二维中看上去不太自然。</span><span class="ts">07:55</span></p>
+<figure class="shot"><img src="img/P045/kf086.jpg" alt="画面 07:57" loading="lazy"><figcaption>画面 07:57</figcaption></figure>
+<p><span class="tx">但是当你有相当高维度的输入特征。</span><span class="ts">07:58</span></p>
+<p><span class="tx">你可能在获取特征的过程中。</span><span class="ts">08:00</span></p>
+<p><span class="tx">在一些地方遇到了高偏差的问题，一些地方遇到了高方差的问题。</span><span class="ts">08:02</span></p>
+<figure class="shot"><img src="img/P045/kf087.jpg" alt="画面 08:04" loading="lazy"><figcaption>画面 08:04</figcaption></figure>
+<p><span class="tx">所以很可能最终在高维度特征输入情况下。</span><span class="ts">08:05</span></p>
+<figure class="shot"><img src="img/P045/kf088.jpg" alt="画面 08:07" loading="lazy"><figcaption>画面 08:07</figcaption></figure>
+<p><span class="tx">产生了这样不自然的分类。</span><span class="ts">08:08</span></p>
+<figure class="shot"><img src="img/P045/kf089.jpg" alt="画面 08:10" loading="lazy"><figcaption>画面 08:10</figcaption></figure>
+<p><span class="tx">让我们总结一下，这节课我们学习了如何通过观察算法。</span><span class="ts">08:12</span></p>
+<p><span class="tx">在训练集和开发集的误差来诊断。</span><span class="ts">08:16</span></p>
+<p><span class="tx">它是否有高偏差或者高方差的问题。</span><span class="ts">08:21</span></p>
+<p><span class="tx">或许两者都有，或许都没有。</span><span class="ts">08:24</span></p>
+<p><span class="tx">基于算法遇到高偏差或高方差问题的不同情况。</span><span class="ts">08:26</span></p>
+<p><span class="tx">我们可以尝试不同的方法来进行改进。</span><span class="ts">08:29</span></p>
+<p><span class="tx">在下一个视频教程中，我想要给你介绍一种方法。</span><span class="ts">08:32</span></p>
+<p><span class="tx">我称之为机器学习的基本准则。</span><span class="ts">08:34</span></p>
+<p><span class="tx">那会让你在遇到高偏差或者高方差问题时。</span><span class="ts">08:38</span></p>
+<p><span class="tx">能够更系统地去尝试改进你的算法。</span><span class="ts">08:41</span></p>
+<p><span class="tx">让我们继续下一节课程。</span><span class="ts">08:45</span></p>
+</main>
+<nav class="pager"><a href="P044.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P046.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 165 个带时间戳的段落、89 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P044.html" title="上一讲">↑</a><a href="P046.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

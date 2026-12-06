@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 61 讲 2.4 理解指数加权平均 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 改善深层神经网络</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 61 讲 2.4 理解指数加权平均</h1>
+<p class="lead"><span>课程二 改善深层神经网络</span><span>第二周</span><span>9:42</span><span>分 P 61</span><span>141 段</span><span>64 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P060.html">← 上一讲</a><span class="mid">第 61 / 184 讲</span><a class="next" href="P062.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">上一节课中我们学习了指数加权平均。</span><span class="ts">00:00</span></p>
+<p><span class="tx">这将是几个训练神经网络的优化算法的。</span><span class="ts">00:04</span></p>
+<p><span class="tx">关键组成部分。</span><span class="ts">00:07</span></p>
+<p><span class="tx">所以在这个视频中我将详细讲解。</span><span class="ts">00:10</span></p>
+<p><span class="tx">这一算法的具体作用。</span><span class="ts">00:13</span></p>
+<p><span class="tx">先回顾一下这是实现指数加权平均的关键等式。</span><span class="ts">00:16</span></p>
+<figure class="shot"><img src="img/P061/kf001.jpg" alt="画面 00:18" loading="lazy"><figcaption>画面 00:18</figcaption></figure>
+<p><span class="tx">如果β=0.9-你可以得到红色曲线。</span><span class="ts">00:22</span></p>
+<figure class="shot"><img src="img/P061/kf002.jpg" alt="画面 00:24" loading="lazy"><figcaption>画面 00:24</figcaption></figure>
+<p><span class="tx">如果β值趋向于1。</span><span class="ts">00:25</span></p>
+<p><span class="tx">比如β-0.98-你可以得到绿色曲线。</span><span class="ts">00:27</span></p>
+<figure class="shot"><img src="img/P061/kf003.jpg" alt="画面 00:27" loading="lazy"><figcaption>画面 00:27</figcaption></figure>
+<p><span class="tx">如果数值更小。</span><span class="ts">00:30</span></p>
+<p><span class="tx">比如0.5你可以得到黄色曲线。</span><span class="ts">00:32</span></p>
+<figure class="shot"><img src="img/P061/kf004.jpg" alt="画面 00:32" loading="lazy"><figcaption>画面 00:32</figcaption></figure>
+<p><span class="tx">接下来我们来了解下。</span><span class="ts">00:35</span></p>
+<figure class="shot"><img src="img/P061/kf005.jpg" alt="画面 00:37" loading="lazy"><figcaption>画面 00:37</figcaption></figure>
+<p><span class="tx">它是如何计算每目气温的。</span><span class="ts">00:38</span></p>
+<p><span class="tx">这是运算等式。</span><span class="ts">00:41</span></p>
+<p><span class="tx">假设β=0.9我们来列出相应的等式。</span><span class="ts">00:42</span></p>
+<figure class="shot"><img src="img/P061/kf006.jpg" alt="画面 00:44" loading="lazy"><figcaption>画面 00:44</figcaption></figure>
+<p><span class="tx">因此当运算时你的 T 值。</span><span class="ts">00:49</span></p>
+<p><span class="tx">从0到1到2到3。</span><span class="ts">00:51</span></p>
+<figure class="shot"><img src="img/P061/kf007.jpg" alt="画面 00:51" loading="lazy"><figcaption>画面 00:51</figcaption></figure>
+<p><span class="tx">T 值逐渐增大为了方便分析。</span><span class="ts">00:55</span></p>
+<p><span class="tx">我将 T 值按降序排列这里只列出一部分。</span><span class="ts">00:57</span></p>
+<figure class="shot"><img src="img/P061/kf008.jpg" alt="画面 00:59" loading="lazy"><figcaption>画面 00:59</figcaption></figure>
+<p><span class="tx">我们先以第一个等式为例。</span><span class="ts">01:01</span></p>
+<figure class="shot"><img src="img/P061/kf009.jpg" alt="画面 01:03" loading="lazy"><figcaption>画面 01:03</figcaption></figure>
+<p><span class="tx">了解下 V100到底是什么。</span><span class="ts">01:04</span></p>
+<p><span class="tx">让我先将这两项互换一下。</span><span class="ts">01:10</span></p>
+<p><span class="tx">加上0.9乘以前一天的数值。</span><span class="ts">01:16</span></p>
+<p><span class="tx">那么 V99又是什么。</span><span class="ts">01:20</span></p>
+<p><span class="tx">我们把它代入这个等式。</span><span class="ts">01:22</span></p>
+<p><span class="tx">当然这两项也被互换了。</span><span class="ts">01:31</span></p>
+<p><span class="tx">你可以从这个等式中得知。</span><span class="ts">01:40</span></p>
+<p><span class="tx">你可以代入这里。</span><span class="ts">01:42</span></p>
+<p><span class="tx">加上0.9*V97.以此类推。</span><span class="ts">01:48</span></p>
+<p><span class="tx">如果将这些项全部相乘。</span><span class="ts">01:53</span></p>
+<figure class="shot"><img src="img/P061/kf010.jpg" alt="画面 01:57" loading="lazy"><figcaption>画面 01:57</figcaption></figure>
+<p><span class="tx">现在我们看下099的系数。</span><span class="ts">02:01</span></p>
+<figure class="shot"><img src="img/P061/kf011.jpg" alt="画面 02:03" loading="lazy"><figcaption>画面 02:03</figcaption></figure>
+<figure class="shot"><img src="img/P061/kf012.jpg" alt="画面 02:15" loading="lazy"><figcaption>画面 02:15</figcaption></figure>
+<p><span class="tx">所以如果我们展开代数。</span><span class="ts">02:17</span></p>
+<figure class="shot"><img src="img/P061/kf013.jpg" alt="画面 02:19" loading="lazy"><figcaption>画面 02:19</figcaption></figure>
+<p><span class="tx">如果你继续展开。</span><span class="ts">02:27</span></p>
+<p><span class="tx">这一项将变成0.1*0.93。</span><span class="ts">02:29</span></p>
+<p><span class="tx">这是一种求和方式也是0_100的加权平均值。</span><span class="ts">02:42</span></p>
+<figure class="shot"><img src="img/P061/kf014.jpg" alt="画面 02:44" loading="lazy"><figcaption>画面 02:44</figcaption></figure>
+<p><span class="tx">是目前的每目气温。</span><span class="ts">02:47</span></p>
+<figure class="shot"><img src="img/P061/kf015.jpg" alt="画面 02:49" loading="lazy"><figcaption>画面 02:49</figcaption></figure>
+<p><span class="tx">也是我们对第一百天的气温的预估。</span><span class="ts">02:50</span></p>
+<figure class="shot"><img src="img/P061/kf016.jpg" alt="画面 02:52" loading="lazy"><figcaption>画面 02:52</figcaption></figure>
+<p><span class="tx">但这些是0100。</span><span class="ts">02:54</span></p>
+<figure class="shot"><img src="img/P061/kf017.jpg" alt="画面 02:56" loading="lazy"><figcaption>画面 02:56</figcaption></figure>
+<p><span class="tx">）97096等等的总和。</span><span class="ts">02:59</span></p>
+<p><span class="tx">所以一种画图方法可以是。</span><span class="ts">03:03</span></p>
+<p><span class="tx">假设我们有几天的气温值。</span><span class="ts">03:06</span></p>
+<p><span class="tx">这是0这是 T0_100是一个总和值。</span><span class="ts">03:09</span></p>
+<figure class="shot"><img src="img/P061/kf018.jpg" alt="画面 03:11" loading="lazy"><figcaption>画面 03:11</figcaption></figure>
+<p><span class="tx">99也是一个总和值。</span><span class="ts">03:15</span></p>
+<figure class="shot"><img src="img/P061/kf019.jpg" alt="画面 03:17" loading="lazy"><figcaption>画面 03:17</figcaption></figure>
+<p><span class="tx">098以及这些。</span><span class="ts">03:18</span></p>
+<p><span class="tx">每日气温和总和之间的比率。</span><span class="ts">03:24</span></p>
+<p><span class="tx">接着我们能得到一个指数衰减函数。</span><span class="ts">03:27</span></p>
+<figure class="shot"><img src="img/P061/kf020.jpg" alt="画面 03:29" loading="lazy"><figcaption>画面 03:29</figcaption></figure>
+<p><span class="tx">起止点为0.1和0.9。</span><span class="ts">03:31</span></p>
+<figure class="shot"><img src="img/P061/kf021.jpg" alt="画面 03:33" loading="lazy"><figcaption>画面 03:33</figcaption></figure>
+<p><span class="tx">乘以0.1然后依次类推。</span><span class="ts">03:42</span></p>
+<p><span class="tx">这就是指数衰减函数。</span><span class="ts">03:45</span></p>
+<figure class="shot"><img src="img/P061/kf022.jpg" alt="画面 03:47" loading="lazy"><figcaption>画面 03:47</figcaption></figure>
+<p><span class="tx">你计算 V100的方式。</span><span class="ts">03:48</span></p>
+<p><span class="tx">就是选择两个函数间的元素然后求和。</span><span class="ts">03:51</span></p>
+<figure class="shot"><img src="img/P061/kf023.jpg" alt="画面 03:53" loading="lazy"><figcaption>画面 03:53</figcaption></figure>
+<p><span class="tx">例如选这个值。</span><span class="ts">03:56</span></p>
+<figure class="shot"><img src="img/P061/kf024.jpg" alt="画面 03:58" loading="lazy"><figcaption>画面 03:58</figcaption></figure>
+<p><span class="tx">这是第二项依次类推。</span><span class="ts">04:06</span></p>
+<p><span class="tx">这将每日气温值。</span><span class="ts">04:08</span></p>
+<p><span class="tx">乘以这个指数衰减函数然后求和。</span><span class="ts">04:11</span></p>
+<figure class="shot"><img src="img/P061/kf025.jpg" alt="画面 04:13" loading="lazy"><figcaption>画面 04:13</figcaption></figure>
+<p><span class="tx">这就是你的 V100值。</span><span class="ts">04:15</span></p>
+<figure class="shot"><img src="img/P061/kf026.jpg" alt="画面 04:17" loading="lazy"><figcaption>画面 04:17</figcaption></figure>
+<p><span class="tx">你可以发现。</span><span class="ts">04:18</span></p>
+<p><span class="tx">具体细节我们稍后再讲。</span><span class="ts">04:20</span></p>
+<p><span class="tx">但这里的所有系数。</span><span class="ts">04:22</span></p>
+<p><span class="tx">加起来等于1或接近1。</span><span class="ts">04:23</span></p>
+<p><span class="tx">将涉及我们下一讲中的偏差修正。</span><span class="ts">04:28</span></p>
+<figure class="shot"><img src="img/P061/kf027.jpg" alt="画面 04:30" loading="lazy"><figcaption>画面 04:30</figcaption></figure>
+<p><span class="tx">但正因为如此这的确是一个指数加权平均值。</span><span class="ts">04:32</span></p>
+<figure class="shot"><img src="img/P061/kf028.jpg" alt="画面 04:34" loading="lazy"><figcaption>画面 04:34</figcaption></figure>
+<p><span class="tx">最后你可能会想。</span><span class="ts">04:36</span></p>
+<p><span class="tx">这是几天的平均气温值。</span><span class="ts">04:38</span></p>
+<figure class="shot"><img src="img/P061/kf029.jpg" alt="画面 04:38" loading="lazy"><figcaption>画面 04:38</figcaption></figure>
+<p><span class="tx">结果是0.9的十次方。</span><span class="ts">04:42</span></p>
+<p><span class="tx">大约0.35也就是大约1/E。</span><span class="ts">04:47</span></p>
+<p><span class="tx">一个自然算法的基础值。</span><span class="ts">04:53</span></p>
+<p><span class="tx">通常如果有1-ε。</span><span class="ts">04:55</span></p>
+<p><span class="tx">以此为例。</span><span class="ts">04:59</span></p>
+<p><span class="tx">大约是1/E。</span><span class="ts">05:08</span></p>
+<p><span class="tx">大约需要10天。</span><span class="ts">05:15</span></p>
+<p><span class="tx">这一值能降到峰值1/E 的1/3。</span><span class="ts">05:20</span></p>
+<figure class="shot"><img src="img/P061/kf030.jpg" alt="画面 05:22" loading="lazy"><figcaption>画面 05:22</figcaption></figure>
+<p><span class="tx">正因为此。</span><span class="ts">05:25</span></p>
+<p><span class="tx">当β=0.9我们说。</span><span class="ts">05:26</span></p>
+<figure class="shot"><img src="img/P061/kf031.jpg" alt="画面 05:27" loading="lazy"><figcaption>画面 05:27</figcaption></figure>
+<p><span class="tx">就好像你在计算时。</span><span class="ts">05:32</span></p>
+<p><span class="tx">指数加权平均值只关注最近十天的气温值。</span><span class="ts">05:36</span></p>
+<figure class="shot"><img src="img/P061/kf032.jpg" alt="画面 05:38" loading="lazy"><figcaption>画面 05:38</figcaption></figure>
+<p><span class="tx">因为十天后气温值将降至。</span><span class="ts">05:41</span></p>
+<figure class="shot"><img src="img/P061/kf033.jpg" alt="画面 05:43" loading="lazy"><figcaption>画面 05:43</figcaption></figure>
+<p><span class="tx">不到目前气温值的三分之一人八。</span><span class="ts">05:44</span></p>
+<figure class="shot"><img src="img/P061/kf034.jpg" alt="画面 05:46" loading="lazy"><figcaption>画面 05:46</figcaption></figure>
+<p><span class="tx">相反如果β=0.98。</span><span class="ts">05:49</span></p>
+<p><span class="tx">那0.98的几次方才能使这个值足够小?。</span><span class="ts">05:54</span></p>
+<figure class="shot"><img src="img/P061/kf035.jpg" alt="画面 05:56" loading="lazy"><figcaption>画面 05:56</figcaption></figure>
+<p><span class="tx">结果0.98的50次方大约。</span><span class="ts">06:00</span></p>
+<figure class="shot"><img src="img/P061/kf036.jpg" alt="画面 06:02" loading="lazy"><figcaption>画面 06:02</figcaption></figure>
+<p><span class="tx">等于1/E 所以要使数值足够大。</span><span class="ts">06:05</span></p>
+<p><span class="tx">头五十天的数值必须远大于1/E。</span><span class="ts">06:07</span></p>
+<figure class="shot"><img src="img/P061/kf037.jpg" alt="画面 06:09" loading="lazy"><figcaption>画面 06:09</figcaption></figure>
+<p><span class="tx">之后它们将会很快衰减。</span><span class="ts">06:10</span></p>
+<p><span class="tx">所以感觉上这是一件困难又迅速的事。</span><span class="ts">06:12</span></p>
+<figure class="shot"><img src="img/P061/kf038.jpg" alt="画面 06:12" loading="lazy"><figcaption>画面 06:12</figcaption></figure>
+<p><span class="tx">你可以把它看作50天的平均气温。</span><span class="ts">06:15</span></p>
+<figure class="shot"><img src="img/P061/kf039.jpg" alt="画面 06:17" loading="lazy"><figcaption>画面 06:17</figcaption></figure>
+<p><span class="tx">⊥因为在这个例子中。</span><span class="ts">06:19</span></p>
+<p><span class="tx">要使用等式左边的这一项。</span><span class="ts">06:21</span></p>
+<figure class="shot"><img src="img/P061/kf040.jpg" alt="画面 06:21" loading="lazy"><figcaption>画面 06:21</figcaption></figure>
+<p><span class="tx">e 需要等于0.02。</span><span class="ts">06:23</span></p>
+<p><span class="tx">顺便说一下我们也就是这样获得这个公式的。</span><span class="ts">06:28</span></p>
+<p><span class="tx">我们获得1/（1-）或相应天数的平均值。</span><span class="ts">06:31</span></p>
+<figure class="shot"><img src="img/P061/kf041.jpg" alt="画面 06:33" loading="lazy"><figcaption>画面 06:33</figcaption></figure>
+<p><span class="tx">在这里ε可替换1。</span><span class="ts">06:36</span></p>
+<figure class="shot"><img src="img/P061/kf042.jpg" alt="画面 06:38" loading="lazy"><figcaption>画面 06:38</figcaption></figure>
+<p><span class="tx">它能告诉你大概多少天的气温值。</span><span class="ts">06:40</span></p>
+<figure class="shot"><img src="img/P061/kf043.jpg" alt="画面 06:42" loading="lazy"><figcaption>画面 06:42</figcaption></figure>
+<p><span class="tx">1可以作为气温均值。</span><span class="ts">06:43</span></p>
+<figure class="shot"><img src="img/P061/kf044.jpg" alt="画面 06:45" loading="lazy"><figcaption>画面 06:45</figcaption></figure>
+<p><span class="tx">但这只是一种经验之谈 B。</span><span class="ts">06:46</span></p>
+<p><span class="tx">并非正式的数学表述方式。</span><span class="ts">06:49</span></p>
+<p><span class="tx">最后我们来了解下如何在实际情况中使用它。</span><span class="ts">06:52</span></p>
+<p><span class="tx">回顾下我们先将 V0设为0。</span><span class="ts">06:55</span></p>
+<figure class="shot"><img src="img/P061/kf045.jpg" alt="画面 06:57" loading="lazy"><figcaption>画面 06:57</figcaption></figure>
+<p><span class="tx">然后计算第一天的值 V1。</span><span class="ts">06:58</span></p>
+<figure class="shot"><img src="img/P061/kf046.jpg" alt="画面 07:02" loading="lazy"><figcaption>画面 07:02</figcaption></figure>
+<p><span class="tx">V1V2及其他数值作为不同的变量。</span><span class="ts">07:06</span></p>
+<p><span class="tx">但实际使用这一运算时。</span><span class="ts">07:10</span></p>
+<p><span class="tx">这是你需要做的：使初始化 V 值为0。</span><span class="ts">07:12</span></p>
+<figure class="shot"><img src="img/P061/kf047.jpg" alt="画面 07:14" loading="lazy"><figcaption>画面 07:14</figcaption></figure>
+<p><span class="tx">第一天。</span><span class="ts">07:16</span></p>
+<p><span class="tx">第二天更新 V 值。</span><span class="ts">07:26</span></p>
+<p><span class="tx">使它为。</span><span class="ts">07:28</span></p>
+<p><span class="tx">有时我们用 V 下标 e 来表示。</span><span class="ts">07:36</span></p>
+<p><span class="tx">V 在计算指数加权平均值 e。</span><span class="ts">07:42</span></p>
+<figure class="shot"><img src="img/P061/kf048.jpg" alt="画面 07:44" loading="lazy"><figcaption>画面 07:44</figcaption></figure>
+<p><span class="tx">用四个新表达式再讲一遍。</span><span class="ts">07:48</span></p>
+<figure class="shot"><img src="img/P061/kf049.jpg" alt="画面 07:50" loading="lazy"><figcaption>画面 07:50</figcaption></figure>
+<p><span class="tx">接着不间断地给每一天设置一个值。</span><span class="ts">07:53</span></p>
+<p><span class="tx">你会得到 eT 将它代入 ve。</span><span class="ts">07:56</span></p>
+<p><span class="tx">七得到。</span><span class="ts">08:03</span></p>
+<p><span class="tx">七β乘以 Ve 的 I 旧值。</span><span class="ts">08:06</span></p>
+<p><span class="tx">七乘以 VO 的当前值。</span><span class="ts">08:11</span></p>
+<p><span class="tx">这个指数加权平均公式的优点之一是=。</span><span class="ts">08:13</span></p>
+<figure class="shot"><img src="img/P061/kf050.jpg" alt="画面 08:15" loading="lazy"><figcaption>画面 08:15</figcaption></figure>
+<p><span class="tx">不需要太多存储空间。</span><span class="ts">08:16</span></p>
+<p><span class="tx">只需在计算机内存中保留一行数字：=。</span><span class="ts">08:18</span></p>
+<figure class="shot"><img src="img/P061/kf051.jpg" alt="画面 08:18" loading="lazy"><figcaption>画面 08:18</figcaption></figure>
+<p><span class="tx">基于新数值你用这个公式不断重写运算即可。</span><span class="ts">08:22</span></p>
+<figure class="shot"><img src="img/P061/kf052.jpg" alt="画面 08:24" loading="lazy"><figcaption>画面 08:24</figcaption></figure>
+<p><span class="tx">主要是因为高效。</span><span class="ts">08:27</span></p>
+<figure class="shot"><img src="img/P061/kf053.jpg" alt="画面 08:29" loading="lazy"><figcaption>画面 08:29</figcaption></figure>
+<p><span class="tx">它基本只占一行代码。</span><span class="ts">08:30</span></p>
+<p><span class="tx">一个单一初始值的储存和内存空间。</span><span class="ts">08:34</span></p>
+<p><span class="tx">来计算指数加权平均值七。</span><span class="ts">08:35</span></p>
+<figure class="shot"><img src="img/P061/kf054.jpg" alt="画面 08:37" loading="lazy"><figcaption>画面 08:37</figcaption></figure>
+<p><span class="tx">七这并不是最好的方法。</span><span class="ts">08:39</span></p>
+<p><span class="tx">不是计算均值最准确的方法。</span><span class="ts">08:41</span></p>
+<p><span class="tx">如果你需要计算一个移动窗口。</span><span class="ts">08:43</span></p>
+<p><span class="tx">例如直接算出近十天或五十天的气温总和。</span><span class="ts">08:45</span></p>
+<figure class="shot"><img src="img/P061/kf055.jpg" alt="画面 08:47" loading="lazy"><figcaption>画面 08:47</figcaption></figure>
+<p><span class="tx">直接除以10或者50。</span><span class="ts">08:48</span></p>
+<figure class="shot"><img src="img/P061/kf056.jpg" alt="画面 08:50" loading="lazy"><figcaption>画面 08:50</figcaption></figure>
+<p><span class="tx">这通常会给你一个更好的估计值。</span><span class="ts">08:52</span></p>
+<p><span class="tx">但缺点是。</span><span class="ts">08:54</span></p>
+<figure class="shot"><img src="img/P061/kf057.jpg" alt="画面 08:54" loading="lazy"><figcaption>画面 08:54</figcaption></figure>
+<p><span class="tx">保存所有气温值。</span><span class="ts">08:56</span></p>
+<p><span class="tx">以及近十天气温的总和需要更多内存=。</span><span class="ts">08:58</span></p>
+<figure class="shot"><img src="img/P061/kf058.jpg" alt="画面 09:00" loading="lazy"><figcaption>画面 09:00</figcaption></figure>
+<p><span class="tx">这更难实现花费也更高。</span><span class="ts">09:01</span></p>
+<figure class="shot"><img src="img/P061/kf059.jpg" alt="画面 09:03" loading="lazy"><figcaption>画面 09:03</figcaption></figure>
+<p><span class="tx">些例子在接下来的视频中我们会看到。</span><span class="ts">09:04</span></p>
+<figure class="shot"><img src="img/P061/kf060.jpg" alt="画面 09:06" loading="lazy"><figcaption>画面 09:06</figcaption></figure>
+<p><span class="tx">需要你计算很多变量的平均值。</span><span class="ts">09:08</span></p>
+<figure class="shot"><img src="img/P061/kf061.jpg" alt="画面 09:10" loading="lazy"><figcaption>画面 09:10</figcaption></figure>
+<figure class="shot"><img src="img/P061/kf062.jpg" alt="画面 09:15" loading="lazy"><figcaption>画面 09:15</figcaption></figure>
+<p><span class="tx">这也是为什么它在机器学习中被广泛应用。</span><span class="ts">09:16</span></p>
+<figure class="shot"><img src="img/P061/kf063.jpg" alt="画面 09:18" loading="lazy"><figcaption>画面 09:18</figcaption></figure>
+<p><span class="tx">更不用说它的另一个优势就是只需一行代码。</span><span class="ts">09:20</span></p>
+<figure class="shot"><img src="img/P061/kf064.jpg" alt="画面 09:22" loading="lazy"><figcaption>画面 09:22</figcaption></figure>
+<p><span class="tx">现在你知道了如何实现指数加权平均运算。</span><span class="ts">09:25</span></p>
+<p><span class="tx">另一个值得你了解的技术细节是。</span><span class="ts">09:29</span></p>
+<p><span class="tx">偏差修正。</span><span class="ts">09:31</span></p>
+<p><span class="tx">我们将在下一讲中介绍那之后。</span><span class="ts">09:33</span></p>
+<p><span class="tx">你就能用这些方法去建立。</span><span class="ts">09:36</span></p>
+<p><span class="tx">一个更好的优化算法。</span><span class="ts">09:38</span></p>
+</main>
+<nav class="pager"><a href="P060.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P062.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 141 个带时间戳的段落、64 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P060.html" title="上一讲">↑</a><a href="P062.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

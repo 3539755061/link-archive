@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 100 讲 2.11 （选修）Ruslan Salakhutdinov 访谈 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程三 结构化机器学习项目</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 100 讲 2.11 （选修）Ruslan Salakhutdinov 访谈</h1>
+<p class="lead"><span>课程三 结构化机器学习项目</span><span>第二周</span><span>17:09</span><span>分 P 100</span><span>256 段</span><span>1 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P099.html">← 上一讲</a><span class="mid">第 100 / 184 讲</span><a class="next" href="P101.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">欢迎 Rus！很高兴今天你可以来。</span><span class="ts">00:04</span></p>
+<figure class="shot"><img src="img/P100/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">你现在是苹果研究院的一个总监。</span><span class="ts">00:09</span></p>
+<p><span class="tx">同时你也是卡耐基梅隆大学（CMU）的教授。</span><span class="ts">00:12</span></p>
+<p><span class="tx">我想听你讲一下你的个人经历。</span><span class="ts">00:17</span></p>
+<p><span class="tx">你是如何最终走上了现在的道路的呢？</span><span class="ts">00:21</span></p>
+<p><span class="tx">噢，这，从某种程度上。</span><span class="ts">00:25</span></p>
+<p><span class="tx">我开始从事深度学习工作是比较偶然的。</span><span class="ts">00:28</span></p>
+<p><span class="tx">在多伦多大学完成了硕土学位后我离开学校了一年。</span><span class="ts">00:33</span></p>
+<p><span class="tx">那一年里，我在金融行业工作。</span><span class="ts">00:36</span></p>
+<p><span class="tx">我自己想起来也有点惊讶。</span><span class="ts">00:38</span></p>
+<p><span class="tx">在那个时候，我不太确定是否要去攻读博士学位或者做点什么其他的。</span><span class="ts">00:41</span></p>
+<p><span class="tx">然后发生了一件事情，一年意外的事情。</span><span class="ts">00:45</span></p>
+<p><span class="tx">一天早上我要去上班，我碰见了 GeoffHinton。</span><span class="ts">00:47</span></p>
+<p><span class="tx">“我有一个很好的点子”。</span><span class="ts">00:51</span></p>
+<p><span class="tx">到我办公室来，我给你讲讲。</span><span class="ts">00:56</span></p>
+<p><span class="tx">然后，我们就一边走一边聊他开始跟我聊起。</span><span class="ts">00:57</span></p>
+<p><span class="tx">波尔兹曼机，对比分歧。</span><span class="ts">01:02</span></p>
+<p><span class="tx">还有一些我当时不太明白的技术。</span><span class="ts">01:07</span></p>
+<p><span class="tx">但是我听了后，对那些东西非常感兴趣。</span><span class="ts">01:11</span></p>
+<p><span class="tx">然后，基本上，在三个月之内我开始跟 Geoff 攻读博士学位。</span><span class="ts">01:16</span></p>
+<p><span class="tx">就是那样开始的那是在2005，2006年前后。</span><span class="ts">01:22</span></p>
+<p><span class="tx">就是那个时候，好些最初的深度学习的算法。</span><span class="ts">01:29</span></p>
+<p><span class="tx">例如受限波尔兹曼机（RBM）无监督的预训练等开始出现了。</span><span class="ts">01:33</span></p>
+<p><span class="tx">我就是这样开始进入深度学习这个领域的。</span><span class="ts">01:38</span></p>
+<p><span class="tx">那个偶遇 Geoff 的早上。</span><span class="ts">01:42</span></p>
+<p><span class="tx">完完全全地改变了我未来的事业方向。</span><span class="ts">01:47</span></p>
+<p><span class="tx">然后事实上你是。</span><span class="ts">01:49</span></p>
+<p><span class="tx">最早的使得神经网络和深度学习。</span><span class="ts">01:53</span></p>
+<p><span class="tx">重新受到关注的关于受限玻尔兹曼机的论文的一个作者。</span><span class="ts">01:56</span></p>
+<p><span class="tx">请多告诉我一点从事那个有深远影响的研究是什么样的感觉。</span><span class="ts">02:01</span></p>
+<p><span class="tx">对，这确实是。</span><span class="ts">02:04</span></p>
+<p><span class="tx">非常令人兴奋的那是我的读博的第一年。</span><span class="ts">02:07</span></p>
+<p><span class="tx">尝试去探索使用受限玻尔兹曼机和预训练技巧。</span><span class="ts">02:12</span></p>
+<p><span class="tx">来训练多层网络的一些想法。</span><span class="ts">02:18</span></p>
+<p><span class="tx">特别是我们试图集中精力研究自编码器。</span><span class="ts">02:22</span></p>
+<p><span class="tx">还有如何有效的对 PCA 做非线性的扩展。</span><span class="ts">02:26</span></p>
+<p><span class="tx">这很令人兴奋因为有了这些系统我们可以工作了。</span><span class="ts">02:30</span></p>
+<p><span class="tx">这是令人兴奋的，但接下来我们需要做的是。</span><span class="ts">02:35</span></p>
+<p><span class="tx">我们是否真的可以将这些模型扩展到处理人脸。</span><span class="ts">02:38</span></p>
+<p><span class="tx">我记得我们有一个 olivetti 人脸数据集。</span><span class="ts">02:43</span></p>
+<p><span class="tx">然后我们又开始看我们是否能做图像压缩。</span><span class="ts">02:46</span></p>
+<p><span class="tx">我们开始看各种不同的数据。</span><span class="ts">02:48</span></p>
+<p><span class="tx">实数、正整数、二进制，这些都是。</span><span class="ts">02:53</span></p>
+<p><span class="tx">在我的读博第一年之内做的对我而言确实是一个很重要的学习经验。</span><span class="ts">02:58</span></p>
+<p><span class="tx">但是其实就在6、7个月的时间内。</span><span class="ts">03:04</span></p>
+<p><span class="tx">我们就已经取得了很有趣的结果我的意思是，很好的结果。</span><span class="ts">03:07</span></p>
+<p><span class="tx">我们可以训练这些非常多层的自编码器。</span><span class="ts">03:12</span></p>
+<p><span class="tx">而那些是当时你用传统的。</span><span class="ts">03:15</span></p>
+<p><span class="tx">优化技术所无法做到的。</span><span class="ts">03:20</span></p>
+<p><span class="tx">那一段时间最后被证实确实是我们的一段非常辉煌的时期。</span><span class="ts">03:23</span></p>
+<p><span class="tx">那是非常让我兴奋的时光，因为我学到很多。</span><span class="ts">03:28</span></p>
+<p><span class="tx">同时，对于是我们想要达到的结果而言。</span><span class="ts">03:34</span></p>
+<p><span class="tx">研究结果也是非常让人瞩目。</span><span class="ts">03:39</span></p>
+<p><span class="tx">就是说，在深度学习的早期。</span><span class="ts">03:43</span></p>
+<p><span class="tx">很多的研究活动是以受限波尔兹曼机为中心的。</span><span class="ts">03:46</span></p>
+<p><span class="tx">然后就是深度波尔兹曼机。</span><span class="ts">03:50</span></p>
+<p><span class="tx">当然，还有很多其他让人振奋的研究。</span><span class="ts">03:53</span></p>
+<p><span class="tx">包括你们小组的一些研究但是，到底后来波尔兹曼机。</span><span class="ts">03:55</span></p>
+<p><span class="tx">和受限波尔兹曼机出现了什么情况呢？</span><span class="ts">03:59</span></p>
+<p><span class="tx">这是一个很好的问题。</span><span class="ts">04:00</span></p>
+<p><span class="tx">我想。</span><span class="ts">04:01</span></p>
+<p><span class="tx">在深度学习的早期，我们使用受限波尔兹曼机的方式是。</span><span class="ts">04:02</span></p>
+<p><span class="tx">你基本生可以想象就是训练多层的受限波尔兹曼机。</span><span class="ts">04:07</span></p>
+<p><span class="tx">那可以使你有效的一层一层的学习。</span><span class="ts">04:11</span></p>
+<p><span class="tx">这背后有一个很好的理论证明当你添加一个特定的层时。</span><span class="ts">04:15</span></p>
+<p><span class="tx">在一定条件下，它可以被证明是具有变分上限的，等等。</span><span class="ts">04:18</span></p>
+<p><span class="tx">因此，这后面是有很好的理论根据的，并且这些模型。</span><span class="ts">04:21</span></p>
+<p><span class="tx">可以用来预训练深度学习系统，在当时是相当好用的。</span><span class="ts">04:25</span></p>
+<p><span class="tx">但是，在大约2009，2010年左右，当以 GPU 引 I 入的计算能力开始突然发展。</span><span class="ts">04:29</span></p>
+<p><span class="tx">我们很多人开始认识到，事实上直接优化。</span><span class="ts">04:35</span></p>
+<p><span class="tx">这些深度神经网络可以得到相似甚至更好的结果。</span><span class="ts">04:42</span></p>
+<p><span class="tx">那就是说可以不需要做预训练或者使用受限波尔兹曼机。</span><span class="ts">04:48</span></p>
+<p><span class="tx">直接做标准的反向传播。</span><span class="ts">04:51</span></p>
+<p><span class="tx">你说的没错。</span><span class="ts">04:52</span></p>
+<p><span class="tx">而且那只经过了3到4年到时间那就是为什么。</span><span class="ts">04:53</span></p>
+<p><span class="tx">整个学界都感到很兴奋因为人们感觉到：Wow。</span><span class="ts">04:57</span></p>
+<p><span class="tx">你原来可以用那些预训练机制来训练深度模型。</span><span class="ts">04:59</span></p>
+<p><span class="tx">然后随着计算能力的增强，人们开始认识到。</span><span class="ts">05:03</span></p>
+<p><span class="tx">那是在2005或者2004年所无法做到的你基本上可以直接做基本的反向传播，拜。</span><span class="ts">05:07</span></p>
+<p><span class="tx">你基本上可以直接做基本的反向传播，那是在2005或者2004年所无法做到的。</span><span class="ts">05:08</span></p>
+<p><span class="tx">因为如果使用传统 CPU 来做，会需要数月的时间。</span><span class="ts">05:12</span></p>
+<p><span class="tx">所以那是一个巨大的变化。</span><span class="ts">05:18</span></p>
+<p><span class="tx">另外，我认为我们还没有真的想出。</span><span class="ts">05:21</span></p>
+<p><span class="tx">如何去用好波尔兹曼机和深度波尔兹曼机。</span><span class="ts">05:25</span></p>
+<p><span class="tx">我相信他们是非常强大的模型。</span><span class="ts">05:29</span></p>
+<p><span class="tx">因为你可以把他们想象是一种生成模型。</span><span class="ts">05:30</span></p>
+<p><span class="tx">他们试图对数据的耦合分布建模，但。</span><span class="ts">05:32</span></p>
+<p><span class="tx">当我们开始看学习算法的时候，现在的学习算法。</span><span class="ts">05:37</span></p>
+<p><span class="tx">他们需要使用马尔可夫链蒙特卡罗方法和变分学习等。</span><span class="ts">05:41</span></p>
+<p><span class="tx">这些方法并没有反向传播算法那样的可扩展性。</span><span class="ts">05:45</span></p>
+<p><span class="tx">因此，我们还需要找出更有效的方法来训练这些模型。</span><span class="ts">05:51</span></p>
+<p><span class="tx">还有卷积的使用。</span><span class="ts">05:56</span></p>
+<p><span class="tx">这是相当难以整合到这些模型的东西。</span><span class="ts">05:58</span></p>
+<p><span class="tx">我记得你的一些使用概率最大池化。</span><span class="ts">06:03</span></p>
+<p><span class="tx">来构建不同对象的生成模型的研究工作。</span><span class="ts">06:08</span></p>
+<p><span class="tx">和使用这些卷积的思想也非常令人兴奋。</span><span class="ts">06:12</span></p>
+<p><span class="tx">但是，同样的，训练这些模型仍然非常困难。</span><span class="ts">06:17</span></p>
+<p><span class="tx">所以这些东西行得通的可能性是多大？</span><span class="ts">06:21</span></p>
+<p><span class="tx">是的，行得通的可能性是多大，对吧？</span><span class="ts">06:22</span></p>
+<p><span class="tx">所以我们还得继续弄清楚。</span><span class="ts">06:23</span></p>
+<p><span class="tx">在另一方面，例如一些最近的研究工作使用变分自编码。</span><span class="ts">06:28</span></p>
+<p><span class="tx">可以将其视为玻尔兹曼机的交互式版本。</span><span class="ts">06:32</span></p>
+<p><span class="tx">我们已经找到了训练这些模块的方法那是 MaxWelling 和。</span><span class="ts">06:36</span></p>
+<p><span class="tx">现在我们可以在随机系统中使用反向算法。</span><span class="ts">06:45</span></p>
+<p><span class="tx">这正推动着很多研究进步。</span><span class="ts">06:51</span></p>
+<p><span class="tx">但是，在玻尔兹曼机的情况下，我们还没有想到如何那样做。</span><span class="ts">06:54</span></p>
+<p><span class="tx">所以这实际上是一个我以前不了解的非常有趣的观点。</span><span class="ts">07:00</span></p>
+<p><span class="tx">那就是，在早期的计算机速度较慢的时代，RBM。</span><span class="ts">07:05</span></p>
+<p><span class="tx">预训练等技术对于深度学习系统是非常的重要。</span><span class="ts">07:10</span></p>
+<p><span class="tx">只有更快的计算能驱动我们切换到标准的反向传播。</span><span class="ts">07:12</span></p>
+<p><span class="tx">至于深度学习社区的思维的演变和。</span><span class="ts">07:18</span></p>
+<p><span class="tx">其他话题，我知道你花了很多时间思考这个问题。</span><span class="ts">07:22</span></p>
+<p><span class="tx">生成的、无监督的与监督的方法的对比。</span><span class="ts">07:25</span></p>
+<p><span class="tx">你是否可以分享一下你对此的想法是如何随着时间演变的？</span><span class="ts">07:29</span></p>
+<p><span class="tx">我觉得这是一个非常重要的话题。</span><span class="ts">07:33</span></p>
+<p><span class="tx">特别是如果我们考虑无监督，半监督或。</span><span class="ts">07:38</span></p>
+<p><span class="tx">生成模型，因为在某种程度上最近我们已经看到了很多的成功。</span><span class="ts">07:42</span></p>
+<p><span class="tx">是来自于有监督的学习，而在早期的时候。</span><span class="ts">07:47</span></p>
+<p><span class="tx">无监督学习主要被视为无监督的预训练。</span><span class="ts">07:51</span></p>
+<p><span class="tx">因为我们不知道怎样训练这些多层系统。</span><span class="ts">07:56</span></p>
+<p><span class="tx">即使在今天，如果你要解决的问题中有。</span><span class="ts">08:00</span></p>
+<p><span class="tx">大量未标记的数据和一小部分标记的样例。</span><span class="ts">08:05</span></p>
+<p><span class="tx">这些无监督的预训练模型。</span><span class="ts">08:09</span></p>
+<p><span class="tx">建立这些生成模型，可以对有监督学习有所帮助。</span><span class="ts">08:12</span></p>
+<p><span class="tx">所以我认为，当我开始读博士的时候我们社区中的很多人。</span><span class="ts">08:16</span></p>
+<p><span class="tx">都深信生成模型，并试图学习。</span><span class="ts">08:21</span></p>
+<p><span class="tx">一系列的这些模型，因为这是我们训练这些系统的唯一途径。</span><span class="ts">08:26</span></p>
+<p><span class="tx">如今，有很多关于生成建模的研究工作。</span><span class="ts">08:31</span></p>
+<p><span class="tx">如果你看一下生成对抗网络（GAN）。</span><span class="ts">08:36</span></p>
+<p><span class="tx">如果你看一下变分自编码。</span><span class="ts">08:39</span></p>
+<p><span class="tx">深度能量模型，这也是我的实验室正在研究的。</span><span class="ts">08:41</span></p>
+<p><span class="tx">我认为这是非常令人兴奋的研究但也许我们还没有完全搞通。</span><span class="ts">08:46</span></p>
+<p><span class="tx">同样，对于你们中的许多正在考虑进入深入的学习领域的人而言。</span><span class="ts">08:51</span></p>
+<p><span class="tx">我希望，在不久的将来，这是一个。</span><span class="ts">08:56</span></p>
+<p><span class="tx">我们会取得很大的进展的领域。</span><span class="ts">09:00</span></p>
+<p><span class="tx">对，无监督学习。</span><span class="ts">09:02</span></p>
+<p><span class="tx">或者你可以把它看成是这样的无监督的学习，或者。</span><span class="ts">09:05</span></p>
+<p><span class="tx">半监督学习，你有一些提示或者大概表示不同含义的样本。</span><span class="ts">09:08</span></p>
+<p><span class="tx">然后还有大量的无标记的样例。</span><span class="ts">09:13</span></p>
+<p><span class="tx">实际上，在深度学习较早期，计算机还没有现在这么快的时候。</span><span class="ts">09:19</span></p>
+<p><span class="tx">一个非常重要的观察是。</span><span class="ts">09:22</span></p>
+<p><span class="tx">我们需要通过受限玻尔兹曼机和深度玻尔兹曼机。</span><span class="ts">09:24</span></p>
+<p><span class="tx">来初始化神经网络的权重，然后计算机变得越来越快。</span><span class="ts">09:28</span></p>
+<p><span class="tx">直接使用反向传播开始得到更好的效果。</span><span class="ts">09:32</span></p>
+<p><span class="tx">我知道你花了很多时间思考的另外一个课题是。</span><span class="ts">09:35</span></p>
+<p><span class="tx">监督学习和生成模型、无监督学习方法的比较。</span><span class="ts">09:40</span></p>
+<p><span class="tx">那你可不可以。</span><span class="ts">09:46</span></p>
+<p><span class="tx">告诉我们你对于这个辩论的看法。</span><span class="ts">09:47</span></p>
+<p><span class="tx">我想我们都相信我们应该能够在那里取得进展。</span><span class="ts">09:52</span></p>
+<p><span class="tx">那些玻尔兹曼机，变分自编码，GAN。</span><span class="ts">09:57</span></p>
+<p><span class="tx">这些大都被人们认为是生成模型，但是。</span><span class="ts">10:04</span></p>
+<p><span class="tx">我们还没有弄清楚如何有效的运用它们。</span><span class="ts">10:09</span></p>
+<p><span class="tx">如何使用大的矩。</span><span class="ts">10:14</span></p>
+<p><span class="tx">甚至我在 IT 行业中经常看到，很多公司有很多。</span><span class="ts">10:17</span></p>
+<p><span class="tx">很多的数据，无标签的数据，这些公司很多的。</span><span class="ts">10:22</span></p>
+<p><span class="tx">做法是通过给数据加标注，因为这是现在唯一的。</span><span class="ts">10:27</span></p>
+<p><span class="tx">可以让我们往前推进的办法。</span><span class="ts">10:31</span></p>
+<p><span class="tx">并且因为我们有大量的无标注的数据。</span><span class="ts">10:34</span></p>
+<p><span class="tx">看起来我们应该能够利用它们，但是。</span><span class="ts">10:37</span></p>
+<p><span class="tx">事实上我们还没有搞清楚如何可以很好地使用这些数据。</span><span class="ts">10:41</span></p>
+<p><span class="tx">你提到，对于想进入深度学习研究的人。</span><span class="ts">10:44</span></p>
+<p><span class="tx">无监督学习是令人兴奋的领域。</span><span class="ts">10:49</span></p>
+<p><span class="tx">今天有很多人想进入深度学习领域。</span><span class="ts">10:51</span></p>
+<p><span class="tx">做研究或者应用性的工作，那对于这样的一个全球性的社区。</span><span class="ts">10:55</span></p>
+<p><span class="tx">无论是研究还是应用工作，你会有什么建议？</span><span class="ts">10:58</span></p>
+<p><span class="tx">我认为其中一个关键的建议。</span><span class="ts">11:02</span></p>
+<p><span class="tx">我应该对想要进入这个领域的人说的。</span><span class="ts">11:07</span></p>
+<p><span class="tx">我会鼓励他们尝试不同的东西。</span><span class="ts">11:11</span></p>
+<p><span class="tx">不要害怕尝试新事物，也不要害怕尝试创新。</span><span class="ts">11:15</span></p>
+<p><span class="tx">我可以举一个例子。</span><span class="ts">11:19</span></p>
+<p><span class="tx">当我还是个研究生的时候，我们正在研究神经网络。</span><span class="ts">11:21</span></p>
+<p><span class="tx">这些都是高度的非凸（non-convex）的系统，很难优化。</span><span class="ts">11:25</span></p>
+<p><span class="tx">这些都是高度的非凸（non-convex）的系统，很难优化。</span><span class="ts">11:27</span></p>
+<p><span class="tx">我记得和我在优化领域中的朋友聊天。</span><span class="ts">11:30</span></p>
+<p><span class="tx">我听到的总是，啊，你无法解决这些问题。</span><span class="ts">11:34</span></p>
+<p><span class="tx">因为这些都不是凸问题，我们也不太懂优化。</span><span class="ts">11:39</span></p>
+<p><span class="tx">不像是做凸优化，你怎么可以优化这些非凸的问题呢？</span><span class="ts">11:42</span></p>
+<p><span class="tx">但令人惊讶的是，因为在我们的实验室，我们从来没有真正。</span><span class="ts">11:47</span></p>
+<p><span class="tx">关注那些具体的问题是不是凸问题。</span><span class="ts">11:52</span></p>
+<p><span class="tx">我们只是思考如何才能优化和。</span><span class="ts">11:56</span></p>
+<p><span class="tx">我们是否能得到有趣的结果。</span><span class="ts">11:58</span></p>
+<p><span class="tx">真是那样的精神在有效地推动社区的进步。</span><span class="ts">12:00</span></p>
+<p><span class="tx">我们不害怕，也许在某种程度上是因为我们。</span><span class="ts">12:05</span></p>
+<p><span class="tx">缺乏对优化背后的理论的知识。</span><span class="ts">12:09</span></p>
+<p><span class="tx">但我会鼓励人们勇敢地尝试。</span><span class="ts">12:14</span></p>
+<p><span class="tx">不要害怕去尝试解决困难的问题。</span><span class="ts">12:17</span></p>
+<p><span class="tx">是的，我记得你曾经说过，不要只是学习如何写深度学习框架层面上的代码。</span><span class="ts">12:20</span></p>
+<p><span class="tx">而要实际上了解深度学习的理论。</span><span class="ts">12:23</span></p>
+<p><span class="tx">是，对的。</span><span class="ts">12:26</span></p>
+<p><span class="tx">我尝试做的一件事情是，当我教深度学习的课程的时候。</span><span class="ts">12:27</span></p>
+<p><span class="tx">其中的一个作业，我要求学生去写代码实现。</span><span class="ts">12:31</span></p>
+<p><span class="tx">卷积神经网络中的反向传播算法。</span><span class="ts">12:36</span></p>
+<p><span class="tx">它是痛苦的，但同时，如果你做过一次。</span><span class="ts">12:40</span></p>
+<p><span class="tx">你将真正了解这些系统的工作方式。</span><span class="ts">12:44</span></p>
+<p><span class="tx">以及如何有效地在 GPU 上实现它们。</span><span class="ts">12:50</span></p>
+<p><span class="tx">我想，这对你进入研究或工业应用来说，都是重要的。</span><span class="ts">12:54</span></p>
+<p><span class="tx">你对这些系统是如何工作将会有很好的理解。</span><span class="ts">12:59</span></p>
+<p><span class="tx">所以我认为这很重要。</span><span class="ts">13:03</span></p>
+<p><span class="tx">因为你既有教授的学术经验，同时。</span><span class="ts">13:06</span></p>
+<p><span class="tx">也有公司工作的经验，我很好奇，如果有人想进入深入学习。</span><span class="ts">13:10</span></p>
+<p><span class="tx">做博士与加入公司有什么优缺点？</span><span class="ts">13:14</span></p>
+<p><span class="tx">这其实是一个很好的问题。</span><span class="ts">13:19</span></p>
+<p><span class="tx">在我的实验室里，我有很多不同的学生。</span><span class="ts">13:23</span></p>
+<p><span class="tx">有些学生想去走学术路线。</span><span class="ts">13:26</span></p>
+<p><span class="tx">一些学生想去企业工作。</span><span class="ts">13:29</span></p>
+<p><span class="tx">它变得非常有挑战性，因为你可以在企业里做很好的研究。</span><span class="ts">13:33</span></p>
+<p><span class="tx">你也可以在学术界做很好的研究。</span><span class="ts">13:39</span></p>
+<p><span class="tx">至于利弊，在学术界。</span><span class="ts">13:42</span></p>
+<p><span class="tx">我觉得你有更多的自由可以投入到长期的研究，或者你。</span><span class="ts">13:47</span></p>
+<p><span class="tx">可以投入到一个疯狂的想法的研究中，所以说你选择研究方向的自由度更高。</span><span class="ts">13:54</span></p>
+<p><span class="tx">同时，你在工业界做的研究也很令人兴奋。</span><span class="ts">14:00</span></p>
+<p><span class="tx">因为在许多情况下，如果你开发出一个核心的 AI 技术。</span><span class="ts">14:04</span></p>
+<p><span class="tx">你的研究可以影响数以百万计的用户。</span><span class="ts">14:09</span></p>
+<p><span class="tx">显然，在工业界内，你有很多。</span><span class="ts">14:15</span></p>
+<p><span class="tx">在计算方面的资源，并能够做真正惊人的事情。</span><span class="ts">14:20</span></p>
+<p><span class="tx">所以两者都有优缺点，怎么选择主要取决于你想做什么。</span><span class="ts">14:27</span></p>
+<p><span class="tx">现在是一个很有趣环境。</span><span class="ts">14:31</span></p>
+<p><span class="tx">很多人从学术界转向工业届。</span><span class="ts">14:33</span></p>
+<p><span class="tx">然后，也有少数人从工业界转移到学术界。</span><span class="ts">14:37</span></p>
+<p><span class="tx">因此，这是非常激动人心的时期。</span><span class="ts">14:41</span></p>
+<p><span class="tx">听起来好像学术届的机器学习也好，工业界的机器学习也好。</span><span class="ts">14:46</span></p>
+<p><span class="tx">最重要的事情只是去做，对吧。</span><span class="ts">14:50</span></p>
+<p><span class="tx">学术研究也好，工业研发也好，只管去做。</span><span class="ts">14:53</span></p>
+<p><span class="tx">它真的取决于你的喜好，因为在哪你都可以。</span><span class="ts">14:55</span></p>
+<p><span class="tx">做惊人的研究。</span><span class="ts">14:59</span></p>
+<p><span class="tx">你提到无监督学习是一个激动人心的。</span><span class="ts">15:00</span></p>
+<p><span class="tx">研究前沿。</span><span class="ts">15:04</span></p>
+<p><span class="tx">是否有其他领域，你认为令人兴奋的研究前沿？</span><span class="ts">15:05</span></p>
+<p><span class="tx">当然。</span><span class="ts">15:09</span></p>
+<p><span class="tx">我想现在在社区里看到的。</span><span class="ts">15:10</span></p>
+<p><span class="tx">尤其是在深度学习的领域中，有几个趋势。</span><span class="ts">15:13</span></p>
+<p><span class="tx">一个我认为是非常令人兴奋的方向是。</span><span class="ts">15:18</span></p>
+<p><span class="tx">是深度强化学习的领域。</span><span class="ts">15:21</span></p>
+<p><span class="tx">因为我们能够搞懂如何在虚拟世界中训练智能主体。</span><span class="ts">15:25</span></p>
+<p><span class="tx">这是在短短的几年里，你看到了很多。</span><span class="ts">15:29</span></p>
+<p><span class="tx">很多进步，我们如何扩展这些系统，我们如何能开发。</span><span class="ts">15:34</span></p>
+<p><span class="tx">新的算法，如何可以使得智能主体可以相互沟通。</span><span class="ts">15:39</span></p>
+<p><span class="tx">我认为总的来说，在这个领域。</span><span class="ts">15:43</span></p>
+<p><span class="tx">与环境交互的问题是超级激动人心的。</span><span class="ts">15:47</span></p>
+<p><span class="tx">另外一个我认为是真正令人兴奋的领域。</span><span class="ts">15:52</span></p>
+<p><span class="tx">是推理和自然语言理解。</span><span class="ts">15:56</span></p>
+<p><span class="tx">我们能建立对话系统吗？</span><span class="ts">16:01</span></p>
+<p><span class="tx">我们可以建立可以推理的系统吗？可以读取文本和。</span><span class="ts">16:04</span></p>
+<p><span class="tx">能够智能地回答问题吗？</span><span class="ts">16:10</span></p>
+<p><span class="tx">我认为这是目前很多研究的重点。</span><span class="ts">16:13</span></p>
+<p><span class="tx">然后还有另外一些子领域。</span><span class="ts">16:18</span></p>
+<p><span class="tx">是关于可以从少量的例子中学习。</span><span class="ts">16:22</span></p>
+<p><span class="tx">一般人认为它是一次（one-shot）学习或迁移学习。</span><span class="ts">16:27</span></p>
+<p><span class="tx">这种学习方式学习到一些关于这个世界的东西。</span><span class="ts">16:32</span></p>
+<p><span class="tx">然后我给你一个新的任务的时候，你可以很快地解决这个任务。</span><span class="ts">16:37</span></p>
+<p><span class="tx">就像人类的学习一样，不需要大量的有标签的样例。</span><span class="ts">16:42</span></p>
+<p><span class="tx">这些就是我们这个社区里很多人都在试图。</span><span class="ts">16:47</span></p>
+<p><span class="tx">找出如何可以做到的事情，如何可以使机器学习更加接近人类的学习能力。</span><span class="ts">16:53</span></p>
+<p><span class="tx">谢谢你，RuS，分享所有的评论和见解。</span><span class="ts">16:58</span></p>
+<p><span class="tx">听到你的故事。</span><span class="ts">17:01</span></p>
+<p><span class="tx">以及你早期的深度学习工作，真是非常有意思。</span><span class="ts">17:03</span></p>
+</main>
+<nav class="pager"><a href="P099.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P101.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 256 个带时间戳的段落、1 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P099.html" title="上一讲">↑</a><a href="P101.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 142 讲 4.5 人脸验证和二分类 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程四 卷积神经网络</span><span class="sep">›</span><span>第四周</span></p>
+<h1>第 142 讲 4.5 人脸验证和二分类</h1>
+<p class="lead"><span>课程四 卷积神经网络</span><span>第四周</span><span>6:05</span><span>分 P 142</span><span>87 段</span><span>52 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P141.html">← 上一讲</a><span class="mid">第 142 / 184 讲</span><a class="next" href="P143.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">用于人脸识别的 ConvNet 的参数的好办法。</span><span class="ts">00:03</span></p>
+<figure class="shot"><img src="img/P142/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">还有一种方法可以用来学习这些参数。</span><span class="ts">00:06</span></p>
+<p><span class="tx">让我来给你们展示下如何将人脸识别。</span><span class="ts">00:09</span></p>
+<p><span class="tx">当做一种直接的二元分类问题。</span><span class="ts">00:12</span></p>
+<p><span class="tx">另一种训练神经网络的方法。</span><span class="ts">00:16</span></p>
+<figure class="shot"><img src="img/P142/kf002.jpg" alt="画面 00:17" loading="lazy"><figcaption>画面 00:17</figcaption></figure>
+<p><span class="tx">是利用这一对神经网络。</span><span class="ts">00:18</span></p>
+<p><span class="tx">这个 Siamese 网络让他们都计算这些 embeddings。</span><span class="ts">00:20</span></p>
+<figure class="shot"><img src="img/P142/kf003.jpg" alt="画面 00:22" loading="lazy"><figcaption>画面 00:22</figcaption></figure>
+<p><span class="tx">也许有更高的维度。</span><span class="ts">00:28</span></p>
+<figure class="shot"><img src="img/P142/kf004.jpg" alt="画面 00:28" loading="lazy"><figcaption>画面 00:28</figcaption></figure>
+<p><span class="tx">然后将这些输入到。</span><span class="ts">00:29</span></p>
+<p><span class="tx">一个逻辑回归单元后做出预测。</span><span class="ts">00:32</span></p>
+<p><span class="tx">如果这两个是同一个人，目标结果将会输出1。</span><span class="ts">00:37</span></p>
+<figure class="shot"><img src="img/P142/kf005.jpg" alt="画面 00:39" loading="lazy"><figcaption>画面 00:39</figcaption></figure>
+<p><span class="tx">如果是两个不同的人，结果将会输出0。</span><span class="ts">00:43</span></p>
+<figure class="shot"><img src="img/P142/kf006.jpg" alt="画面 00:45" loading="lazy"><figcaption>画面 00:45</figcaption></figure>
+<p><span class="tx">所以，这是一种将人脸识别当做二元分类的方法。</span><span class="ts">00:47</span></p>
+<figure class="shot"><img src="img/P142/kf007.jpg" alt="画面 00:49" loading="lazy"><figcaption>画面 00:49</figcaption></figure>
+<p><span class="tx">训练一个这样的系统是 tripletloss 的替代方案。</span><span class="ts">00:53</span></p>
+<figure class="shot"><img src="img/P142/kf008.jpg" alt="画面 00:55" loading="lazy"><figcaption>画面 00:55</figcaption></figure>
+<p><span class="tx">那么，什么是这个最终的逻辑回归单元真正在做的呢？</span><span class="ts">00:59</span></p>
+<figure class="shot"><img src="img/P142/kf009.jpg" alt="画面 01:01" loading="lazy"><figcaption>画面 01:01</figcaption></figure>
+<p><span class="tx">这个输出 y 帽，假设是一个。</span><span class="ts">01:04</span></p>
+<figure class="shot"><img src="img/P142/kf010.jpg" alt="画面 01:06" loading="lazy"><figcaption>画面 01:06</figcaption></figure>
+<p><span class="tx">被用于一系列的特征的 sigmoidfunction。</span><span class="ts">01:09</span></p>
+<figure class="shot"><img src="img/P142/kf011.jpg" alt="画面 01:11" loading="lazy"><figcaption>画面 01:11</figcaption></figure>
+<p><span class="tx">这里，我们并不是要将数据直接输入，你所能做的是计算这些编码之间的不同。</span><span class="ts">01:13</span></p>
+<figure class="shot"><img src="img/P142/kf012.jpg" alt="画面 01:15" loading="lazy"><figcaption>画面 01:15</figcaption></figure>
+<p><span class="tx">让我来告诉你，我是什么意思。</span><span class="ts">01:19</span></p>
+<p><span class="tx">举个例子，我写一个求和。</span><span class="ts">01:21</span></p>
+<figure class="shot"><img src="img/P142/kf013.jpg" alt="画面 01:23" loading="lazy"><figcaption>画面 01:23</figcaption></figure>
+<p><span class="tx">分别对两个编码，按元素地计算 K 从1到128的绝对值之和。</span><span class="ts">01:30</span></p>
+<figure class="shot"><img src="img/P142/kf014.jpg" alt="画面 01:32" loading="lazy"><figcaption>画面 01:32</figcaption></figure>
+<p><span class="tx">让我将这个写完然后我们就会看到这意味着什么。</span><span class="ts">01:36</span></p>
+<figure class="shot"><img src="img/P142/kf015.jpg" alt="画面 01:38" loading="lazy"><figcaption>画面 01:38</figcaption></figure>
+<p><span class="tx">在这个表达式中，f（xi）是图像×i 的编码。</span><span class="ts">01:40</span></p>
+<figure class="shot"><img src="img/P142/kf016.jpg" alt="画面 01:42" loading="lazy"><figcaption>画面 01:42</figcaption></figure>
+<p><span class="tx">下标 k 表示这个向量的第 k 个元素。</span><span class="ts">01:46</span></p>
+<figure class="shot"><img src="img/P142/kf017.jpg" alt="画面 01:48" loading="lazy"><figcaption>画面 01:48</figcaption></figure>
+<p><span class="tx">这个就是将这两种不同编码之间的逐个元素的差的绝对值的和。</span><span class="ts">01:53</span></p>
+<figure class="shot"><img src="img/P142/kf018.jpg" alt="画面 01:55" loading="lazy"><figcaption>画面 01:55</figcaption></figure>
+<p><span class="tx">你可以将这128个数字想象为。</span><span class="ts">02:00</span></p>
+<figure class="shot"><img src="img/P142/kf019.jpg" alt="画面 02:02" loading="lazy"><figcaption>画面 02:02</figcaption></figure>
+<p><span class="tx">你输入到逻辑回归中的特征。</span><span class="ts">02:04</span></p>
+<figure class="shot"><img src="img/P142/kf020.jpg" alt="画面 02:06" loading="lazy"><figcaption>画面 02:06</figcaption></figure>
+<p><span class="tx">你将会发现逻辑回归会有额外的变量 wi。</span><span class="ts">02:08</span></p>
+<figure class="shot"><img src="img/P142/kf021.jpg" alt="画面 02:10" loading="lazy"><figcaption>画面 02:10</figcaption></figure>
+<p><span class="tx">以及 b，就像正常的逻辑回归单元一样。</span><span class="ts">02:12</span></p>
+<figure class="shot"><img src="img/P142/kf022.jpg" alt="画面 02:14" loading="lazy"><figcaption>画面 02:14</figcaption></figure>
+<p><span class="tx">然后你将会在这128个特征上训练出恰当的权重。</span><span class="ts">02:16</span></p>
+<figure class="shot"><img src="img/P142/kf023.jpg" alt="画面 02:18" loading="lazy"><figcaption>画面 02:18</figcaption></figure>
+<p><span class="tx">用来判断这两张图片。</span><span class="ts">02:22</span></p>
+<figure class="shot"><img src="img/P142/kf024.jpg" alt="画面 02:24" loading="lazy"><figcaption>画面 02:24</figcaption></figure>
+<p><span class="tx">是同一个人还是不同的人。</span><span class="ts">02:25</span></p>
+<figure class="shot"><img src="img/P142/kf025.jpg" alt="画面 02:27" loading="lazy"><figcaption>画面 02:27</figcaption></figure>
+<p><span class="tx">所以，这将会是一种十分合理的方式。</span><span class="ts">02:29</span></p>
+<p><span class="tx">用来学会预测0或1，来表示这些图片是同一个人的还是不同的人的。</span><span class="ts">02:31</span></p>
+<figure class="shot"><img src="img/P142/kf026.jpg" alt="画面 02:33" loading="lazy"><figcaption>画面 02:33</figcaption></figure>
+<p><span class="tx">些变种，你可以用来还有其他。</span><span class="ts">02:38</span></p>
+<figure class="shot"><img src="img/P142/kf027.jpg" alt="画面 02:40" loading="lazy"><figcaption>画面 02:40</figcaption></figure>
+<p><span class="tx">计算我画了绿线的这个公式。</span><span class="ts">02:41</span></p>
+<p><span class="tx">例如，另一种公式是这样的 f（xi）k-f（xj）k。</span><span class="ts">02:45</span></p>
+<figure class="shot"><img src="img/P142/kf028.jpg" alt="画面 02:47" loading="lazy"><figcaption>画面 02:47</figcaption></figure>
+<p><span class="tx">取平方根，然后再除以。</span><span class="ts">02:52</span></p>
+<figure class="shot"><img src="img/P142/kf029.jpg" alt="画面 02:54" loading="lazy"><figcaption>画面 02:54</figcaption></figure>
+<figure class="shot"><img src="img/P142/kf030.jpg" alt="画面 02:59" loading="lazy"><figcaption>画面 02:59</figcaption></figure>
+<p><span class="tx">这是希腊字母 chi。</span><span class="ts">03:03</span></p>
+<figure class="shot"><img src="img/P142/kf031.jpg" alt="画面 03:05" loading="lazy"><figcaption>画面 03:05</figcaption></figure>
+<p><span class="tx">这有时也被叫做 chisquare 相似度。</span><span class="ts">03:06</span></p>
+<p><span class="tx">这是在这篇 DeepFace 论文中所给出的另一种公式变种。</span><span class="ts">03:09</span></p>
+<figure class="shot"><img src="img/P142/kf032.jpg" alt="画面 03:11" loading="lazy"><figcaption>画面 03:11</figcaption></figure>
+<p><span class="tx">我在之前也提到过这篇文章。</span><span class="ts">03:16</span></p>
+<p><span class="tx">在这个学习框架中。</span><span class="ts">03:18</span></p>
+<figure class="shot"><img src="img/P142/kf033.jpg" alt="画面 03:18" loading="lazy"><figcaption>画面 03:18</figcaption></figure>
+<p><span class="tx">输入是一对图片。</span><span class="ts">03:21</span></p>
+<p><span class="tx">这是你的训练输入×，输出 y。</span><span class="ts">03:24</span></p>
+<p><span class="tx">是0或者1，取决于你的输入。</span><span class="ts">03:29</span></p>
+<p><span class="tx">是一对相同的照片还是不同的照片。</span><span class="ts">03:33</span></p>
+<p><span class="tx">就像之前那样。</span><span class="ts">03:36</span></p>
+<p><span class="tx">你所在训 l 练的是 SiameseNetwork，这意味着。</span><span class="ts">03:38</span></p>
+<figure class="shot"><img src="img/P142/kf034.jpg" alt="画面 03:40" loading="lazy"><figcaption>画面 03:40</figcaption></figure>
+<p><span class="tx">上面这个神经网络的参数和下面。</span><span class="ts">03:41</span></p>
+<figure class="shot"><img src="img/P142/kf035.jpg" alt="画面 03:43" loading="lazy"><figcaption>画面 03:43</figcaption></figure>
+<p><span class="tx">这个神经网络的参数是相同的或者说是紧紧捆绑在一起。</span><span class="ts">03:44</span></p>
+<figure class="shot"><img src="img/P142/kf036.jpg" alt="画面 03:46" loading="lazy"><figcaption>画面 03:46</figcaption></figure>
+<p><span class="tx">这个系统依然可以工作得非常好。</span><span class="ts">03:49</span></p>
+<figure class="shot"><img src="img/P142/kf037.jpg" alt="画面 03:51" loading="lazy"><figcaption>画面 03:51</figcaption></figure>
+<p><span class="tx">最后，顺带提一下的是。</span><span class="ts">03:53</span></p>
+<p><span class="tx">一个计算方面的小技巧，可以极大地帮助你实现神经网络。</span><span class="ts">03:54</span></p>
+<figure class="shot"><img src="img/P142/kf038.jpg" alt="画面 03:56" loading="lazy"><figcaption>画面 03:56</figcaption></figure>
+<p><span class="tx">假设这是新的图片。</span><span class="ts">03:59</span></p>
+<p><span class="tx">这是一个正在走进来的员工，他希望这个十字转门。</span><span class="ts">04:01</span></p>
+<figure class="shot"><img src="img/P142/kf039.jpg" alt="画面 04:03" loading="lazy"><figcaption>画面 04:03</figcaption></figure>
+<p><span class="tx">将会为他而打开，这是一张来自你数据库里的图片。</span><span class="ts">04:04</span></p>
+<figure class="shot"><img src="img/P142/kf040.jpg" alt="画面 04:06" loading="lazy"><figcaption>画面 04:06</figcaption></figure>
+<p><span class="tx">你并不需要每次都计算。</span><span class="ts">04:09</span></p>
+<figure class="shot"><img src="img/P142/kf041.jpg" alt="画面 04:11" loading="lazy"><figcaption>画面 04:11</figcaption></figure>
+<p><span class="tx">你可以预先计算出它。</span><span class="ts">04:18</span></p>
+<p><span class="tx">所以当新的员工走入时。</span><span class="ts">04:21</span></p>
+<p><span class="tx">你所要做的就是用上面这个卷积神经网络来计算出编码，然后用它。</span><span class="ts">04:23</span></p>
+<figure class="shot"><img src="img/P142/kf042.jpg" alt="画面 04:25" loading="lazy"><figcaption>画面 04:25</figcaption></figure>
+<p><span class="tx">与你之前计算出的编码。</span><span class="ts">04:30</span></p>
+<p><span class="tx">进行比较，然后计算出预测结果 y 帽。</span><span class="ts">04:31</span></p>
+<figure class="shot"><img src="img/P142/kf043.jpg" alt="画面 04:33" loading="lazy"><figcaption>画面 04:33</figcaption></figure>
+<p><span class="tx">由于你并不需要存储原始的图像。</span><span class="ts">04:37</span></p>
+<figure class="shot"><img src="img/P142/kf044.jpg" alt="画面 04:39" loading="lazy"><figcaption>画面 04:39</figcaption></figure>
+<p><span class="tx">并且假如你拥有一个非常大的员工数据库。</span><span class="ts">04:41</span></p>
+<figure class="shot"><img src="img/P142/kf045.jpg" alt="画面 04:43" loading="lazy"><figcaption>画面 04:43</figcaption></figure>
+<p><span class="tx">你并不需要每次都为每一个在你数据库中的员工计算出编码。</span><span class="ts">04:45</span></p>
+<figure class="shot"><img src="img/P142/kf046.jpg" alt="画面 04:47" loading="lazy"><figcaption>画面 04:47</figcaption></figure>
+<p><span class="tx">这就是预计算的概念。</span><span class="ts">04:51</span></p>
+<p><span class="tx">其中一些编码可以节约相当大的计算量。</span><span class="ts">04:53</span></p>
+<figure class="shot"><img src="img/P142/kf047.jpg" alt="画面 04:53" loading="lazy"><figcaption>画面 04:53</figcaption></figure>
+<p><span class="tx">这种预计算的方法适用于。</span><span class="ts">04:57</span></p>
+<figure class="shot"><img src="img/P142/kf048.jpg" alt="画面 04:59" loading="lazy"><figcaption>画面 04:59</figcaption></figure>
+<p><span class="tx">你可以把人脸识别当做。</span><span class="ts">05:01</span></p>
+<p><span class="tx">一个二元分类问题的基于 Siamese 网络架构的方法。</span><span class="ts">05:03</span></p>
+<figure class="shot"><img src="img/P142/kf049.jpg" alt="画面 05:05" loading="lazy"><figcaption>画面 05:05</figcaption></figure>
+<p><span class="tx">也适用于你通过 TripletLoss 函数。</span><span class="ts">05:08</span></p>
+<figure class="shot"><img src="img/P142/kf050.jpg" alt="画面 05:10" loading="lazy"><figcaption>画面 05:10</figcaption></figure>
+<p><span class="tx">来学习编码，就像在之前的在几个视频中所描述的那样。</span><span class="ts">05:12</span></p>
+<figure class="shot"><img src="img/P142/kf051.jpg" alt="画面 05:14" loading="lazy"><figcaption>画面 05:14</figcaption></figure>
+<p><span class="tx">所以，让我们来总结下。</span><span class="ts">05:16</span></p>
+<p><span class="tx">将人脸验证当做一个监督学习的问题。</span><span class="ts">05:17</span></p>
+<figure class="shot"><img src="img/P142/kf052.jpg" alt="画面 05:19" loading="lazy"><figcaption>画面 05:19</figcaption></figure>
+<p><span class="tx">你创建了一个包含多对图片的训练集。</span><span class="ts">05:20</span></p>
+<p><span class="tx">当目标标识是1时。</span><span class="ts">05:24</span></p>
+<p><span class="tx">意味着这一对图片来自同一个人，当目标标识是0时。</span><span class="ts">05:29</span></p>
+<p><span class="tx">意味着这一对图片来自不同的人.然后你用反向传播。</span><span class="ts">05:35</span></p>
+<p><span class="tx">不同的图片对来训练。</span><span class="ts">05:39</span></p>
+<p><span class="tx">来训 l 练神经网络，来训 l 练 Siamese 网络。</span><span class="ts">05:41</span></p>
+<p><span class="tx">这样，你刚才所看到的就是将人脸验证。</span><span class="ts">05:46</span></p>
+<p><span class="tx">以及人脸识别当做二元分类问题的方法。</span><span class="ts">05:50</span></p>
+<p><span class="tx">这种方法也能够实现非常好的效果。</span><span class="ts">05:54</span></p>
+<p><span class="tx">那么有了这个我希望你现在知道。</span><span class="ts">05:56</span></p>
+<p><span class="tx">需要用什么来训练你自己的人脸验证系统。</span><span class="ts">05:58</span></p>
+<p><span class="tx">或者你自己的人脸识别系统你可以用一次性学习。</span><span class="ts">06:00</span></p>
+</main>
+<nav class="pager"><a href="P141.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P143.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 87 个带时间戳的段落、52 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P141.html" title="上一讲">↑</a><a href="P143.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

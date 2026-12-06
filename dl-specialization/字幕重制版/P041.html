@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 41 讲 4.6 前向和反向传播 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程一 神经网络和深度学习</span><span class="sep">›</span><span>第四周</span></p>
+<h1>第 41 讲 4.6 前向和反向传播</h1>
+<p class="lead"><span>课程一 神经网络和深度学习</span><span>第四周</span><span>10:30</span><span>分 P 41</span><span>146 段</span><span>56 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P040.html">← 上一讲</a><span class="mid">第 41 / 184 讲</span><a class="next" href="P042.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">在上节课里。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P041/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">我们学习了搭建深度神经网络时所需的基本模块。</span><span class="ts">00:02</span></p>
+<figure class="shot"><img src="img/P041/kf002.jpg" alt="画面 00:04" loading="lazy"><figcaption>画面 00:04</figcaption></figure>
+<p><span class="tx">比如每层都有前向传播的步骤。</span><span class="ts">00:06</span></p>
+<p><span class="tx">以及对应的反向传播的步骤。</span><span class="ts">00:08</span></p>
+<p><span class="tx">这节课我们会讲一下如何实现这些步骤。</span><span class="ts">00:10</span></p>
+<p><span class="tx">首先?我们来说前向传播。</span><span class="ts">00:13</span></p>
+<p><span class="tx">回忆一下?这一步做的是输入 a[l-1]?输出 a[1]。</span><span class="ts">00:15</span></p>
+<figure class="shot"><img src="img/P041/kf003.jpg" alt="画面 00:17" loading="lazy"><figcaption>画面 00:17</figcaption></figure>
+<p><span class="tx">以及将 z[山]放入缓存。</span><span class="ts">00:21</span></p>
+<p><span class="tx">而在实践中。</span><span class="ts">00:22</span></p>
+<figure class="shot"><img src="img/P041/kf004.jpg" alt="画面 00:23" loading="lazy"><figcaption>画面 00:23</figcaption></figure>
+<p><span class="tx">我们也同样会把 w[山和 b 山放入缓存。</span><span class="ts">00:25</span></p>
+<p><span class="tx">这样调用起来会比较容易。</span><span class="ts">00:29</span></p>
+<figure class="shot"><img src="img/P041/kf005.jpg" alt="画面 00:31" loading="lazy"><figcaption>画面 00:31</figcaption></figure>
+<p><span class="tx">下面这个的公式大家应该很熟悉了。</span><span class="ts">00:32</span></p>
+<figure class="shot"><img src="img/P041/kf006.jpg" alt="画面 00:34" loading="lazy"><figcaption>画面 00:34</figcaption></figure>
+<figure class="shot"><img src="img/P041/kf007.jpg" alt="画面 00:38" loading="lazy"><figcaption>画面 00:38</figcaption></figure>
+<p><span class="tx">其中 a[l]是作用于 z[l]的激活函数。</span><span class="ts">00:47</span></p>
+<figure class="shot"><img src="img/P041/kf008.jpg" alt="画面 00:49" loading="lazy"><figcaption>画面 00:49</figcaption></figure>
+<p><span class="tx">如果你想用向量化来实现。</span><span class="ts">00:54</span></p>
+<figure class="shot"><img src="img/P041/kf009.jpg" alt="画面 00:56" loading="lazy"><figcaption>画面 00:56</figcaption></figure>
+<p><span class="tx">这里加上的 b 能通过 python 的广播来实现（详见第二周 BroadcastinginPython 课程。</span><span class="ts">01:07</span></p>
+<figure class="shot"><img src="img/P041/kf010.jpg" alt="画面 01:09" loading="lazy"><figcaption>画面 01:09</figcaption></figure>
+<p><span class="tx">AU 是将激活函数作用于矩阵 Z 山1每一个元素后得到的结果。</span><span class="ts">01:10</span></p>
+<figure class="shot"><img src="img/P041/kf011.jpg" alt="画面 01:12" loading="lazy"><figcaption>画面 01:12</figcaption></figure>
+<p><span class="tx">你应该还记得？在前向传播的计算导图中。</span><span class="ts">01:16</span></p>
+<figure class="shot"><img src="img/P041/kf012.jpg" alt="画面 01:18" loading="lazy"><figcaption>画面 01:18</figcaption></figure>
+<p><span class="tx">我们曾经画了这样一个前向流程图。</span><span class="ts">01:21</span></p>
+<p><span class="tx">通过输入 a[0]来进行初始化。</span><span class="ts">01:23</span></p>
+<figure class="shot"><img src="img/P041/kf013.jpg" alt="画面 01:25" loading="lazy"><figcaption>画面 01:25</figcaption></figure>
+<p><span class="tx">这里的 a[0]就是 x。</span><span class="ts">01:27</span></p>
+<p><span class="tx">所以初始化的这个。</span><span class="ts">01:30</span></p>
+<p><span class="tx">就是最上面这个输入值。</span><span class="ts">01:32</span></p>
+<p><span class="tx">如果你只有一个训练样本。</span><span class="ts">01:34</span></p>
+<figure class="shot"><img src="img/P041/kf014.jpg" alt="画面 01:36" loading="lazy"><figcaption>画面 01:36</figcaption></figure>
+<p><span class="tx">a[0]就是这个训 l 练样本的输入特征。</span><span class="ts">01:41</span></p>
+<p><span class="tx">如果你在处理整个训练集。</span><span class="ts">01:43</span></p>
+<figure class="shot"><img src="img/P041/kf015.jpg" alt="画面 01:43" loading="lazy"><figcaption>画面 01:43</figcaption></figure>
+<p><span class="tx">代表整个训练集的输入特征。</span><span class="ts">01:46</span></p>
+<p><span class="tx">这就是前向传播计算导图的初始输入值。</span><span class="ts">01:49</span></p>
+<figure class="shot"><img src="img/P041/kf016.jpg" alt="画面 01:51" loading="lazy"><figcaption>画面 01:51</figcaption></figure>
+<p><span class="tx">然后以此类推。</span><span class="ts">01:52</span></p>
+<p><span class="tx">就能从左到右计算前向传播。</span><span class="ts">01:54</span></p>
+<figure class="shot"><img src="img/P041/kf017.jpg" alt="画面 01:54" loading="lazy"><figcaption>画面 01:54</figcaption></figure>
+<p><span class="tx">接着?我们来讨论反向传播。</span><span class="ts">01:58</span></p>
+<p><span class="tx">这个代表输入 da[l]。</span><span class="ts">02:01</span></p>
+<figure class="shot"><img src="img/P041/kf018.jpg" alt="画面 02:02" loading="lazy"><figcaption>画面 02:02</figcaption></figure>
+<figure class="shot"><img src="img/P041/kf019.jpg" alt="画面 02:11" loading="lazy"><figcaption>画面 02:11</figcaption></figure>
+<figure class="shot"><img src="img/P041/kf020.jpg" alt="画面 02:19" loading="lazy"><figcaption>画面 02:19</figcaption></figure>
+<p><span class="tx">然后？计算导数。</span><span class="ts">02:24</span></p>
+<p><span class="tx">这里我没有写把它们放入缓存。</span><span class="ts">02:35</span></p>
+<p><span class="tx">但是你要记得这是必须的。</span><span class="ts">02:38</span></p>
+<p><span class="tx">在这里我不会把求导过程写出来。</span><span class="ts">03:00</span></p>
+<figure class="shot"><img src="img/P041/kf021.jpg" alt="画面 03:02" loading="lazy"><figcaption>画面 03:02</figcaption></figure>
+<p><span class="tx">但结果是?若将 da 的定义代入这里。</span><span class="ts">03:03</span></p>
+<figure class="shot"><img src="img/P041/kf022.jpg" alt="画面 03:05" loading="lazy"><figcaption>画面 03:05</figcaption></figure>
+<p><span class="tx">你会得到一个我们之前上课见过的公式。</span><span class="ts">03:07</span></p>
+<figure class="shot"><img src="img/P041/kf023.jpg" alt="画面 03:09" loading="lazy"><figcaption>画面 03:09</figcaption></figure>
+<p><span class="tx">即用之前的 dz[l]来计算新的 dz[l]。</span><span class="ts">03:11</span></p>
+<figure class="shot"><img src="img/P041/kf024.jpg" alt="画面 03:13" loading="lazy"><figcaption>画面 03:13</figcaption></figure>
+<p><span class="tx">如果我在这里代入。</span><span class="ts">03:17</span></p>
+<figure class="shot"><img src="img/P041/kf025.jpg" alt="画面 03:21" loading="lazy"><figcaption>画面 03:21</figcaption></figure>
+<p><span class="tx">我知道这里看起来有很多公式。</span><span class="ts">03:34</span></p>
+<figure class="shot"><img src="img/P041/kf026.jpg" alt="画面 03:36" loading="lazy"><figcaption>画面 03:36</figcaption></figure>
+<p><span class="tx">T 不用担心?这些公式以前都出现过。</span><span class="ts">03:37</span></p>
+<p><span class="tx">X 飞就是上周我们。</span><span class="ts">03:39</span></p>
+<figure class="shot"><img src="img/P041/kf027.jpg" alt="画面 03:39" loading="lazy"><figcaption>画面 03:39</figcaption></figure>
+<p><span class="tx">在学习单隐藏层神经网络时。</span><span class="ts">03:41</span></p>
+<p><span class="tx">见过的反向传播等式。</span><span class="ts">03:44</span></p>
+<p><span class="tx">注意?这里是矩阵元素依次相乘。</span><span class="ts">03:46</span></p>
+<figure class="shot"><img src="img/P041/kf028.jpg" alt="画面 03:48" loading="lazy"><figcaption>画面 03:48</figcaption></figure>
+<p><span class="tx">所以其实只需要这四个等式来进行反向函数计算。</span><span class="ts">03:49</span></p>
+<figure class="shot"><img src="img/P041/kf029.jpg" alt="画面 03:51" loading="lazy"><figcaption>画面 03:51</figcaption></figure>
+<p><span class="tx">T+最后?我们来写一下向量化的版本。</span><span class="ts">03:55</span></p>
+<figure class="shot"><img src="img/P041/kf030.jpg" alt="画面 03:57" loading="lazy"><figcaption>画面 03:57</figcaption></figure>
+<figure class="shot"><img src="img/P041/kf031.jpg" alt="画面 04:01" loading="lazy"><figcaption>画面 04:01</figcaption></figure>
+<figure class="shot"><img src="img/P041/kf032.jpg" alt="画面 04:07" loading="lazy"><figcaption>画面 04:07</figcaption></figure>
+<p><span class="tx">这比较容易理解。</span><span class="ts">04:12</span></p>
+<figure class="shot"><img src="img/P041/kf033.jpg" alt="画面 04:26" loading="lazy"><figcaption>画面 04:26</figcaption></figure>
+<p><span class="tx">上周我们讲过使用 np.sum 来计算 db 的方法。</span><span class="ts">04:38</span></p>
+<figure class="shot"><img src="img/P041/kf034.jpg" alt="画面 04:40" loading="lazy"><figcaption>画面 04:40</figcaption></figure>
+<figure class="shot"><img src="img/P041/kf035.jpg" alt="画面 04:47" loading="lazy"><figcaption>画面 04:47</figcaption></figure>
+<p><span class="tx">这个公式模型能通过输入 da[]?这里？和这里。</span><span class="ts">04:57</span></p>
+<figure class="shot"><img src="img/P041/kf036.jpg" alt="画面 04:59" loading="lazy"><figcaption>画面 04:59</figcaption></figure>
+<figure class="shot"><img src="img/P041/kf037.jpg" alt="画面 05:05" loading="lazy"><figcaption>画面 05:05</figcaption></figure>
+<p><span class="tx">这些你需要的导数。</span><span class="ts">05:11</span></p>
+<p><span class="tx">这就是构建反向函数的方法。</span><span class="ts">05:16</span></p>
+<p><span class="tx">总结一下。</span><span class="ts">05:19</span></p>
+<figure class="shot"><img src="img/P041/kf038.jpg" alt="画面 05:21" loading="lazy"><figcaption>画面 05:21</figcaption></figure>
+<p><span class="tx">也许有一个 ReLU 激活函数。</span><span class="ts">05:26</span></p>
+<p><span class="tx">第二层。</span><span class="ts">05:29</span></p>
+<p><span class="tx">可能会使用另一个 ReLU 激活函数。</span><span class="ts">05:31</span></p>
+<p><span class="tx">到第三层。</span><span class="ts">05:34</span></p>
+<p><span class="tx">如果你要做二元分类？可能会用 Sigmoid 激活函数。</span><span class="ts">05:36</span></p>
+<figure class="shot"><img src="img/P041/kf039.jpg" alt="画面 05:38" loading="lazy"><figcaption>画面 05:38</figcaption></figure>
+<p><span class="tx">以及输出结果 y 帽。</span><span class="ts">05:40</span></p>
+<figure class="shot"><img src="img/P041/kf040.jpg" alt="画面 05:42" loading="lazy"><figcaption>画面 05:42</figcaption></figure>
+<p><span class="tx">可以计算出损失。</span><span class="ts">05:44</span></p>
+<p><span class="tx">然后就可以开始向后迭代了。</span><span class="ts">05:47</span></p>
+<p><span class="tx">我们先把箭头都画好。</span><span class="ts">05:50</span></p>
+<p><span class="tx">这样之后就不用一直换笔了。</span><span class="ts">05:52</span></p>
+<p><span class="tx">这里我们会用反向传播计算导数。</span><span class="ts">05:55</span></p>
+<figure class="shot"><img src="img/P041/kf041.jpg" alt="画面 05:57" loading="lazy"><figcaption>画面 05:57</figcaption></figure>
+<figure class="shot"><img src="img/P041/kf042.jpg" alt="画面 06:06" loading="lazy"><figcaption>画面 06:06</figcaption></figure>
+<p><span class="tx">飞在此过程中。</span><span class="ts">06:17</span></p>
+<p><span class="tx">人山。</span><span class="ts">06:19</span></p>
+<figure class="shot"><img src="img/P041/kf043.jpg" alt="画面 06:19" loading="lazy"><figcaption>画面 06:19</figcaption></figure>
+<p><span class="tx">这里会反向传播 da[2]和 da[1]。</span><span class="ts">06:25</span></p>
+<figure class="shot"><img src="img/P041/kf044.jpg" alt="画面 06:27" loading="lazy"><figcaption>画面 06:27</figcaption></figure>
+<p><span class="tx">然后就可以计算 da[0]。</span><span class="ts">06:33</span></p>
+<p><span class="tx">但这并没有意义。</span><span class="ts">06:35</span></p>
+<p><span class="tx">所以我们直接将它去掉就好了。</span><span class="ts">06:36</span></p>
+<p><span class="tx">以上就是实现一个三层神经网络人。</span><span class="ts">06:38</span></p>
+<figure class="shot"><img src="img/P041/kf045.jpg" alt="画面 06:40" loading="lazy"><figcaption>画面 06:40</figcaption></figure>
+<p><span class="tx">前向传播和反向传播的流程。</span><span class="ts">06:41</span></p>
+<figure class="shot"><img src="img/P041/kf046.jpg" alt="画面 06:43" loading="lazy"><figcaption>画面 06:43</figcaption></figure>
+<p><span class="tx">现在？还有最后一个细节没讲?人。</span><span class="ts">06:45</span></p>
+<p><span class="tx">当前向传播时。</span><span class="ts">06:47</span></p>
+<figure class="shot"><img src="img/P041/kf047.jpg" alt="画面 06:47" loading="lazy"><figcaption>画面 06:47</figcaption></figure>
+<p><span class="tx">我们会用输入数据 X 来进行初始化人山。</span><span class="ts">06:49</span></p>
+<figure class="shot"><img src="img/P041/kf048.jpg" alt="画面 06:51" loading="lazy"><figcaption>画面 06:51</figcaption></figure>
+<p><span class="tx">那反向传播又是如何初始化的呢？</span><span class="ts">06:53</span></p>
+<p><span class="tx">当你使用逻辑回归。</span><span class="ts">06:55</span></p>
+<figure class="shot"><img src="img/P041/kf049.jpg" alt="画面 06:57" loading="lazy"><figcaption>画面 06:57</figcaption></figure>
+<p><span class="tx">做二元分类时。</span><span class="ts">07:00</span></p>
+<p><span class="tx">可以得出最终输出的。</span><span class="ts">07:10</span></p>
+<figure class="shot"><img src="img/P041/kf050.jpg" alt="画面 07:12" loading="lazy"><figcaption>画面 07:12</figcaption></figure>
+<p><span class="tx">损失函数对 y 帽求导。</span><span class="ts">07:13</span></p>
+<p><span class="tx">结果就是这样的形式。</span><span class="ts">07:15</span></p>
+<p><span class="tx">如果你熟悉微积分。</span><span class="ts">07:18</span></p>
+<p><span class="tx">可以尝试推导损失函数 L。</span><span class="ts">07:20</span></p>
+<p><span class="tx">对 y 帽或者 a 求导。</span><span class="ts">07:22</span></p>
+<p><span class="tx">你就会得到这个公式。</span><span class="ts">07:25</span></p>
+<p><span class="tx">这个输出 da 的公式会用在最终层 L 上人。</span><span class="ts">07:27</span></p>
+<figure class="shot"><img src="img/P041/kf051.jpg" alt="画面 07:29" loading="lazy"><figcaption>画面 07:29</figcaption></figure>
+<p><span class="tx">当然?如果要使用向量化实现?。</span><span class="ts">07:32</span></p>
+<figure class="shot"><img src="img/P041/kf052.jpg" alt="画面 07:34" loading="lazy"><figcaption>画面 07:34</figcaption></figure>
+<p><span class="tx">先要初始化反向传播人山。</span><span class="ts">07:36</span></p>
+<p><span class="tx">在 L 层用 dA[山代表这个公式·。</span><span class="ts">07:39</span></p>
+<p><span class="tx">即使对不同的例子来说?这也是一样的。</span><span class="ts">07:44</span></p>
+<figure class="shot"><img src="img/P041/kf053.jpg" alt="画面 07:46" loading="lazy"><figcaption>画面 07:46</figcaption></figure>
+<p><span class="tx">对第一。</span><span class="ts">07:49</span></p>
+<figure class="shot"><img src="img/P041/kf054.jpg" alt="画面 07:51" loading="lazy"><figcaption>画面 07:51</figcaption></figure>
+<p><span class="tx">从第一个训练样本。</span><span class="ts">07:56</span></p>
+<p><span class="tx">一直到第 m 个训练样本?最后除以（1-a[m]。</span><span class="ts">07:59</span></p>
+<p><span class="tx">这是实现向量化的方法。</span><span class="ts">08:06</span></p>
+<figure class="shot"><img src="img/P041/kf055.jpg" alt="画面 08:08" loading="lazy"><figcaption>画面 08:08</figcaption></figure>
+<p><span class="tx">一 S 也就是如何初始化一个向量化版本反向传播的方法。</span><span class="ts">08:10</span></p>
+<figure class="shot"><img src="img/P041/kf056.jpg" alt="画面 08:12" loading="lazy"><figcaption>画面 08:12</figcaption></figure>
+<p><span class="tx">现在?我们已经学习了前向传播。</span><span class="ts">08:14</span></p>
+<p><span class="tx">以及反向传播的基础知识。</span><span class="ts">08:17</span></p>
+<p><span class="tx">如果你尝试使用这些公式。</span><span class="ts">08:20</span></p>
+<p><span class="tx">可以通过前向传播以及反向传播。</span><span class="ts">08:23</span></p>
+<p><span class="tx">来得到你需要的导数。</span><span class="ts">08:25</span></p>
+<p><span class="tx">你也许会觉得公式过多不便于理解。</span><span class="ts">08:28</span></p>
+<p><span class="tx">开始迷茫？不知道这些公式能干什么。</span><span class="ts">08:30</span></p>
+<p><span class="tx">如果你有这样的困扰？我建议。</span><span class="ts">08:33</span></p>
+<p><span class="tx">当你在本周的编程实践时。</span><span class="ts">08:35</span></p>
+<p><span class="tx">亲手实现这些步骤。</span><span class="ts">08:38</span></p>
+<p><span class="tx">这会让你的理解更加深刻。</span><span class="ts">08:41</span></p>
+<p><span class="tx">这节课有很多公式。</span><span class="ts">08:42</span></p>
+<p><span class="tx">也有些公式不容易弄懂。</span><span class="ts">08:44</span></p>
+<p><span class="tx">如果有条件的话？你最好自己用微积分。</span><span class="ts">08:47</span></p>
+<p><span class="tx">和线性代数知识来推导一遍。</span><span class="ts">08:50</span></p>
+<p><span class="tx">我知道这有难度？所以这并不强求。</span><span class="ts">08:51</span></p>
+<p><span class="tx">事实上？这已经是机器学习中比较困难的推导了。</span><span class="ts">08:53</span></p>
+<p><span class="tx">这些课程中列出的公式。</span><span class="ts">08:57</span></p>
+<p><span class="tx">或者说微积分公式？仅仅是反向传播中的导数计算。</span><span class="ts">08:58</span></p>
+<p><span class="tx">再强调一下？如果你觉得这些公式看起来有点抽象。</span><span class="ts">09:03</span></p>
+<p><span class="tx">不容易理解。</span><span class="ts">09:05</span></p>
+<p><span class="tx">我的建议是？认真完成作业。</span><span class="ts">09:07</span></p>
+<p><span class="tx">然后就会豁然开朗。</span><span class="ts">09:10</span></p>
+<p><span class="tx">但我不得不说？即便是现在。</span><span class="ts">09:12</span></p>
+<p><span class="tx">当我实现一个机器学习算法的时候。</span><span class="ts">09:15</span></p>
+<p><span class="tx">有时我也会惊讶。</span><span class="ts">09:17</span></p>
+<p><span class="tx">我的机器学习算法被证明有效。</span><span class="ts">09:18</span></p>
+<p><span class="tx">是因为机器学习的复杂度来源于数据而非一行行的代码。</span><span class="ts">09:22</span></p>
+<p><span class="tx">所以？有时候你会觉得。</span><span class="ts">09:26</span></p>
+<p><span class="tx">你写了几行代码。</span><span class="ts">09:28</span></p>
+<p><span class="tx">但不确定代码在干什么。</span><span class="ts">09:29</span></p>
+<p><span class="tx">最后它们竟然产生了神奇的结果。</span><span class="ts">09:31</span></p>
+<p><span class="tx">因为实际上大部分神奇的地方并不在你写的。</span><span class="ts">09:32</span></p>
+<p><span class="tx">几行短短的代码中。</span><span class="ts">09:36</span></p>
+<p><span class="tx">可能并不是真的那么短。</span><span class="ts">09:38</span></p>
+<p><span class="tx">但不会是成干上万行。</span><span class="ts">09:39</span></p>
+<p><span class="tx">的代码。</span><span class="ts">09:41</span></p>
+<p><span class="tx">而是碰巧输入了大量数据。</span><span class="ts">09:43</span></p>
+<p><span class="tx">即使我已经从事机器学习很多年了。</span><span class="ts">09:45</span></p>
+<p><span class="tx">有时候我依然感到意外。</span><span class="ts">09:47</span></p>
+<p><span class="tx">我的机器学习算法起效是因为算法的复杂度来源于数据。</span><span class="ts">09:50</span></p>
+<p><span class="tx">而不一定是。</span><span class="ts">09:54</span></p>
+<p><span class="tx">你写的成干上万行的代码。</span><span class="ts">09:56</span></p>
+<p><span class="tx">好了？这就是实现深度神经网络的方法。</span><span class="ts">10:01</span></p>
+<p><span class="tx">再提醒大家一下？你完成课后作业就会更了解一些一。</span><span class="ts">10:06</span></p>
+<p><span class="tx">在进入下一个话题前？下个视频中。</span><span class="ts">10:11</span></p>
+<p><span class="tx">我们会讨论超参数和参数。</span><span class="ts">10:15</span></p>
+<p><span class="tx">当你在训练深度网络时。</span><span class="ts">10:18</span></p>
+<p><span class="tx">若能正确调整超参数。</span><span class="ts">10:20</span></p>
+<p><span class="tx">会让深度神经网络开发工作更为高效。</span><span class="ts">10:23</span></p>
+<p><span class="tx">我们下期见。</span><span class="ts">10:26</span></p>
+</main>
+<nav class="pager"><a href="P040.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P042.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 146 个带时间戳的段落、56 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P040.html" title="上一讲">↑</a><a href="P042.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

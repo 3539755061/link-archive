@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 18 讲 2.12 向量化的更多例子 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程一 神经网络和深度学习</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 18 讲 2.12 向量化的更多例子</h1>
+<p class="lead"><span>课程一 神经网络和深度学习</span><span>第二周</span><span>6:20</span><span>分 P 18</span><span>73 段</span><span>56 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P017.html">← 上一讲</a><span class="mid">第 18 / 184 讲</span><a class="next" href="P019.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">在上一节视频中我们通过一些例子说明了如何通过内置函数。</span><span class="ts">00:01</span></p>
+<p><span class="tx">和避免使用显式的 for 循环来实现向量化。</span><span class="ts">00:05</span></p>
+<p><span class="tx">这可以有效地提高代码的运行速度。</span><span class="ts">00:09</span></p>
+<p><span class="tx">让我们再看几个例子。</span><span class="ts">00:12</span></p>
+<p><span class="tx">需要记住的经验之谈是。</span><span class="ts">00:14</span></p>
+<figure class="shot"><img src="img/P018/kf001.jpg" alt="画面 00:16" loading="lazy"><figcaption>画面 00:16</figcaption></figure>
+<p><span class="tx">当你在编写神经网络或逻辑回归时。</span><span class="ts">00:18</span></p>
+<figure class="shot"><img src="img/P018/kf002.jpg" alt="画面 00:20" loading="lazy"><figcaption>画面 00:20</figcaption></figure>
+<p><span class="tx">都要尽可能避免使用显式的 for 循环。</span><span class="ts">00:21</span></p>
+<p><span class="tx">虽然有时候无法完全避免使用 for 循环。</span><span class="ts">00:23</span></p>
+<figure class="shot"><img src="img/P018/kf003.jpg" alt="画面 00:25" loading="lazy"><figcaption>画面 00:25</figcaption></figure>
+<p><span class="tx">但如果你能使用内置函数。</span><span class="ts">00:28</span></p>
+<figure class="shot"><img src="img/P018/kf004.jpg" alt="画面 00:30" loading="lazy"><figcaption>画面 00:30</figcaption></figure>
+<p><span class="tx">或者找到其他方式来计算你想要的答案这通常会比直接使用 for 循环更快。</span><span class="ts">00:33</span></p>
+<figure class="shot"><img src="img/P018/kf005.jpg" alt="画面 00:35" loading="lazy"><figcaption>画面 00:35</figcaption></figure>
+<p><span class="tx">我们再来看一个例子。</span><span class="ts">00:38</span></p>
+<p><span class="tx">比如你想要计算向量 u 它是矩阵 A 和。</span><span class="ts">00:39</span></p>
+<figure class="shot"><img src="img/P018/kf006.jpg" alt="画面 00:41" loading="lazy"><figcaption>画面 00:41</figcaption></figure>
+<p><span class="tx">向量 v 的乘积根据矩阵乘法的定义。</span><span class="ts">00:46</span></p>
+<figure class="shot"><img src="img/P018/kf007.jpg" alt="画面 00:48" loading="lazy"><figcaption>画面 00:48</figcaption></figure>
+<figure class="shot"><img src="img/P018/kf008.jpg" alt="画面 00:53" loading="lazy"><figcaption>画面 00:53</figcaption></figure>
+<p><span class="tx">这就是 ui 的定义。</span><span class="ts">00:57</span></p>
+<p><span class="tx">因此，非向量化的实现方法是。</span><span class="ts">00:59</span></p>
+<p><span class="tx">然后对循环。</span><span class="ts">01:10</span></p>
+<figure class="shot"><img src="img/P018/kf009.jpg" alt="画面 01:19" loading="lazy"><figcaption>画面 01:19</figcaption></figure>
+<p><span class="tx">LL 这是一个两层的 for 循环分别对和进行循环。</span><span class="ts">01:24</span></p>
+<figure class="shot"><img src="img/P018/kf010.jpg" alt="画面 01:26" loading="lazy"><figcaption>画面 01:26</figcaption></figure>
+<p><span class="tx">这是一种非向量化的实现方式。</span><span class="ts">01:27</span></p>
+<figure class="shot"><img src="img/P018/kf011.jpg" alt="画面 01:29" loading="lazy"><figcaption>画面 01:29</figcaption></figure>
+<p><span class="tx">LL 门向量化的实现方式是。</span><span class="ts">01:31</span></p>
+<figure class="shot"><img src="img/P018/kf012.jpg" alt="画面 01:33" loading="lazy"><figcaption>画面 01:33</figcaption></figure>
+<p><span class="tx">+=A 右边这种。</span><span class="ts">01:38</span></p>
+<figure class="shot"><img src="img/P018/kf013.jpg" alt="画面 01:40" loading="lazy"><figcaption>画面 01:40</figcaption></figure>
+<p><span class="tx">向量化的实现方式消除了两层 for 循环运行速度要快得多。</span><span class="ts">01:41</span></p>
+<figure class="shot"><img src="img/P018/kf014.jpg" alt="画面 01:43" loading="lazy"><figcaption>画面 01:43</figcaption></figure>
+<p><span class="tx">我们再来看一个例子。</span><span class="ts">01:46</span></p>
+<p><span class="tx">假设在内存中已经有了一个向量 v。</span><span class="ts">01:47</span></p>
+<figure class="shot"><img src="img/P018/kf015.jpg" alt="画面 01:48" loading="lazy"><figcaption>画面 01:48</figcaption></figure>
+<p><span class="tx">你想要对向量 v 中的每一个元素进行指数运算计算 u 等于 e 个 v1e 个 v2直到。</span><span class="ts">01:51</span></p>
+<figure class="shot"><img src="img/P018/kf016.jpg" alt="画面 01:53" loading="lazy"><figcaption>画面 01:53</figcaption></figure>
+<p><span class="tx">e 个 vn 这样一个向量。</span><span class="ts">01:56</span></p>
+<figure class="shot"><img src="img/P018/kf017.jpg" alt="画面 01:58" loading="lazy"><figcaption>画面 01:58</figcaption></figure>
+<p><span class="tx">计算 u 等于 e^v1e^v2直到 e^vn 这样一个向量。</span><span class="ts">02:01</span></p>
+<figure class="shot"><img src="img/P018/kf018.jpg" alt="画面 02:03" loading="lazy"><figcaption>画面 02:03</figcaption></figure>
+<p><span class="tx">这是一种非向量化的实现方式。</span><span class="ts">02:06</span></p>
+<figure class="shot"><img src="img/P018/kf019.jpg" alt="画面 02:08" loading="lazy"><figcaption>画面 02:08</figcaption></figure>
+<p><span class="tx">u[i]=math.exp 即首先初始化 u 为一个零向量。</span><span class="ts">02:10</span></p>
+<figure class="shot"><img src="img/P018/kf020.jpg" alt="画面 02:12" loading="lazy"><figcaption>画面 02:12</figcaption></figure>
+<p><span class="tx">u[i]=math.e 然后用一个 for 循环每次计算一个元素。</span><span class="ts">02:14</span></p>
+<figure class="shot"><img src="img/P018/kf021.jpg" alt="画面 02:16" loading="lazy"><figcaption>画面 02:16</figcaption></figure>
+<p><span class="tx">u[i]=mat 但实际上 Python 和 NumPy 中有许多内置函数。</span><span class="ts">02:19</span></p>
+<figure class="shot"><img src="img/P018/kf022.jpg" alt="画面 02:21" loading="lazy"><figcaption>画面 02:21</figcaption></figure>
+<p><span class="tx">u[i]=math 只需调用一个函数就可以完成这些向量计算。</span><span class="ts">02:24</span></p>
+<figure class="shot"><img src="img/P018/kf023.jpg" alt="画面 02:26" loading="lazy"><figcaption>画面 02:26</figcaption></figure>
+<figure class="shot"><img src="img/P018/kf024.jpg" alt="画面 02:34" loading="lazy"><figcaption>画面 02:34</figcaption></figure>
+<figure class="shot"><img src="img/P018/kf025.jpg" alt="画面 02:39" loading="lazy"><figcaption>画面 02:39</figcaption></figure>
+<p><span class="tx">u[i]=math.exr 注意之前的这个显式的 for 循环。</span><span class="ts">02:48</span></p>
+<figure class="shot"><img src="img/P018/kf026.jpg" alt="画面 02:50" loading="lazy"><figcaption>画面 02:50</figcaption></figure>
+<p><span class="tx">u[i]=math.e 在这里变成了一行代码输入为向量 v。</span><span class="ts">02:52</span></p>
+<figure class="shot"><img src="img/P018/kf027.jpg" alt="画面 02:54" loading="lazy"><figcaption>画面 02:54</figcaption></figure>
+<figure class="shot"><img src="img/P018/kf028.jpg" alt="画面 02:59" loading="lazy"><figcaption>画面 02:59</figcaption></figure>
+<p><span class="tx">右边的实现方式避免了使用显式的 for 循环。</span><span class="ts">03:02</span></p>
+<figure class="shot"><img src="img/P018/kf029.jpg" alt="画面 03:04" loading="lazy"><figcaption>画面 03:04</figcaption></figure>
+<p><span class="tx">T 飞 u[i]=math.exp 而且比直接使用 for 循环更快。</span><span class="ts">03:06</span></p>
+<figure class="shot"><img src="img/P018/kf030.jpg" alt="画面 03:08" loading="lazy"><figcaption>画面 03:08</figcaption></figure>
+<p><span class="tx">T 飞 u[i]=math 实际上 Numpy 中有很多支持向量值的函数。</span><span class="ts">03:11</span></p>
+<figure class="shot"><img src="img/P018/kf031.jpg" alt="画面 03:13" loading="lazy"><figcaption>画面 03:13</figcaption></figure>
+<p><span class="tx">u[i]=ma 比如 np.log（v）会对向量中每个元素进行对数计算。</span><span class="ts">03:17</span></p>
+<figure class="shot"><img src="img/P018/kf032.jpg" alt="画面 03:19" loading="lazy"><figcaption>画面 03:19</figcaption></figure>
+<p><span class="tx">np.abs0可以计算绝对值。</span><span class="ts">03:21</span></p>
+<figure class="shot"><img src="img/P018/kf033.jpg" alt="画面 03:23" loading="lazy"><figcaption>画面 03:23</figcaption></figure>
+<figure class="shot"><img src="img/P018/kf034.jpg" alt="画面 03:28" loading="lazy"><figcaption>画面 03:28</figcaption></figure>
+<figure class="shot"><img src="img/P018/kf035.jpg" alt="画面 03:33" loading="lazy"><figcaption>画面 03:33</figcaption></figure>
+<p><span class="tx">U【iv**2计算向量 v 中每个元素的平方1/v 计算每个元素的倒数等等。</span><span class="ts">03:37</span></p>
+<figure class="shot"><img src="img/P018/kf036.jpg" alt="画面 03:39" loading="lazy"><figcaption>画面 03:39</figcaption></figure>
+<p><span class="tx">U[i]一所以每当你想要写 for 循环的时候先看看是否可以通过调用。</span><span class="ts">03:43</span></p>
+<figure class="shot"><img src="img/P018/kf037.jpg" alt="画面 03:45" loading="lazy"><figcaption>画面 03:45</figcaption></figure>
+<figure class="shot"><img src="img/P018/kf038.jpg" alt="画面 03:50" loading="lazy"><figcaption>画面 03:50</figcaption></figure>
+<p><span class="tx">接下来让我们将这些知识。</span><span class="ts">03:54</span></p>
+<p><span class="tx">u[i]=math.运用到逻辑回归的梯度下降算法实现中。</span><span class="ts">03:56</span></p>
+<figure class="shot"><img src="img/P018/kf039.jpg" alt="画面 03:58" loading="lazy"><figcaption>画面 03:58</figcaption></figure>
+<p><span class="tx">u[i]=mat 看看我们是香可以至少摆脱两个 for 循环中的一个。</span><span class="ts">03:59</span></p>
+<figure class="shot"><img src="img/P018/kf040.jpg" alt="画面 04:01" loading="lazy"><figcaption>画面 04:01</figcaption></figure>
+<p><span class="tx">三这是我们计算逻辑回自中的导数的代码。</span><span class="ts">04:04</span></p>
+<p><span class="tx">这里有两个 for 循环。</span><span class="ts">04:05</span></p>
+<figure class="shot"><img src="img/P018/kf041.jpg" alt="画面 04:07" loading="lazy"><figcaption>画面 04:07</figcaption></figure>
+<p><span class="tx">一个在这里另个在这里。</span><span class="ts">04:10</span></p>
+<figure class="shot"><img src="img/P018/kf042.jpg" alt="画面 04:12" loading="lazy"><figcaption>画面 04:12</figcaption></figure>
+<p><span class="tx">在这个例子中 nx 等于2。</span><span class="ts">04:13</span></p>
+<p><span class="tx">但如果你的特征数量超过2个。</span><span class="ts">04:16</span></p>
+<p><span class="tx">那就需要在 for 循环中处理 dw。</span><span class="ts">04:21</span></p>
+<figure class="shot"><img src="img/P018/kf043.jpg" alt="画面 04:23" loading="lazy"><figcaption>画面 04:23</figcaption></figure>
+<p><span class="tx">相当于这里有一个 forj=1...n_x。</span><span class="ts">04:26</span></p>
+<figure class="shot"><img src="img/P018/kf044.jpg" alt="画面 04:28" loading="lazy"><figcaption>画面 04:28</figcaption></figure>
+<p><span class="tx">在循环中更新 dwj。</span><span class="ts">04:32</span></p>
+<p><span class="tx">三接下来我们要消灭这第二个 for 循环。</span><span class="ts">04:38</span></p>
+<p><span class="tx">一这就是我们要在这一页做的。</span><span class="ts">04:42</span></p>
+<p><span class="tx">三我们的做法是不再将 dw。</span><span class="ts">04:44</span></p>
+<figure class="shot"><img src="img/P018/kf045.jpg" alt="画面 04:46" loading="lazy"><figcaption>画面 04:46</figcaption></figure>
+<p><span class="tx">显式地初始化为零。</span><span class="ts">04:50</span></p>
+<figure class="shot"><img src="img/P018/kf046.jpg" alt="画面 04:52" loading="lazy"><figcaption>画面 04:52</figcaption></figure>
+<p><span class="tx">三移除这一段然后令 dw 成为一个向量。</span><span class="ts">04:55</span></p>
+<figure class="shot"><img src="img/P018/kf047.jpg" alt="画面 04:57" loading="lazy"><figcaption>画面 04:57</figcaption></figure>
+<figure class="shot"><img src="img/P018/kf048.jpg" alt="画面 05:03" loading="lazy"><figcaption>画面 05:03</figcaption></figure>
+<p><span class="tx">即 n_x 乘1的向量 y1,。</span><span class="ts">05:05</span></p>
+<figure class="shot"><img src="img/P018/kf049.jpg" alt="画面 05:07" loading="lazy"><figcaption>画面 05:07</figcaption></figure>
+<p><span class="tx">接着在这里不再使用针对单个元素的 for 循环。</span><span class="ts">05:11</span></p>
+<figure class="shot"><img src="img/P018/kf050.jpg" alt="画面 05:13" loading="lazy"><figcaption>画面 05:13</figcaption></figure>
+<p><span class="tx">而是使用这个针对向量值的运算。</span><span class="ts">05:15</span></p>
+<figure class="shot"><img src="img/P018/kf051.jpg" alt="画面 05:17" loading="lazy"><figcaption>画面 05:17</figcaption></figure>
+<p><span class="tx">这就是我们要在这一页做的我们的做法是不再将 dw_1dw_2等。</span><span class="ts">05:24</span></p>
+<figure class="shot"><img src="img/P018/kf052.jpg" alt="画面 05:26" loading="lazy"><figcaption>画面 05:26</figcaption></figure>
+<p><span class="tx">显式地初始化为零。</span><span class="ts">05:28</span></p>
+<figure class="shot"><img src="img/P018/kf053.jpg" alt="画面 05:30" loading="lazy"><figcaption>画面 05:30</figcaption></figure>
+<p><span class="tx">移除这一段然后令 dw 成为一个向量。</span><span class="ts">05:33</span></p>
+<p><span class="tx">接着在这里不再使用针对单个元素的 for 循环。</span><span class="ts">05:40</span></p>
+<figure class="shot"><img src="img/P018/kf054.jpg" alt="画面 05:42" loading="lazy"><figcaption>画面 05:42</figcaption></figure>
+<p><span class="tx">而是使用这个针对向量值的运算 dw+=x 个（i）dz^个（。</span><span class="ts">05:43</span></p>
+<figure class="shot"><img src="img/P018/kf055.jpg" alt="画面 05:45" loading="lazy"><figcaption>画面 05:45</figcaption></figure>
+<p><span class="tx">最后不再使用这一段。</span><span class="ts">05:50</span></p>
+<p><span class="tx">而是使用 dw/=m 现在我们从两个 for 循环简化为只有一个 for 循环。</span><span class="ts">05:53</span></p>
+<p><span class="tx">我们保留了这层针对各个训练样本的 for 循环。</span><span class="ts">05:57</span></p>
+<p><span class="tx">我希望本节视频能给你一种向量化的概念通过移除一个 for 循环。</span><span class="ts">05:59</span></p>
+<p><span class="tx">你的代码会运行地更快。</span><span class="ts">06:03</span></p>
+<p><span class="tx">但实际上我们还可以做得更好在下节视频中。</span><span class="ts">06:04</span></p>
+<p><span class="tx">我们会进一步讨论如何对逻辑回归进行向量化。</span><span class="ts">06:08</span></p>
+<p><span class="tx">你会惊讶地看到一种没有 for 循环的实现方式不需要对于训练样本的 for 循环。</span><span class="ts">06:11</span></p>
+<figure class="shot"><img src="img/P018/kf056.jpg" alt="画面 06:13" loading="lazy"><figcaption>画面 06:13</figcaption></figure>
+<p><span class="tx">你的代码几乎可以同时处理整个训练集。</span><span class="ts">06:15</span></p>
+</main>
+<nav class="pager"><a href="P017.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P019.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 73 个带时间戳的段落、56 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P017.html" title="上一讲">↑</a><a href="P019.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

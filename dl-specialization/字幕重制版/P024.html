@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 24 讲 2.18 （选修）逻辑损失函数的解释 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程一 神经网络和深度学习</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 24 讲 2.18 （选修）逻辑损失函数的解释</h1>
+<p class="lead"><span>课程一 神经网络和深度学习</span><span>第二周</span><span>7:15</span><span>分 P 24</span><span>83 段</span><span>66 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P023.html">← 上一讲</a><span class="mid">第 24 / 184 讲</span><a class="next" href="P025.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">在较早的视频中我已经写下了。</span><span class="ts">00:03</span></p>
+<p><span class="tx">逻辑回归的成本函数的公式。</span><span class="ts">00:04</span></p>
+<p><span class="tx">在这个选看的视频里我想向大家简短解释一下。</span><span class="ts">00:06</span></p>
+<p><span class="tx">为什么我们在逻辑回归里使用这个代价函数 nal。</span><span class="ts">00:10</span></p>
+<p><span class="tx">我们快速地复习一下，逻辑回归中。</span><span class="ts">00:14</span></p>
+<figure class="shot"><img src="img/P024/kf001.jpg" alt="画面 00:16" loading="lazy"><figcaption>画面 00:16</figcaption></figure>
+<figure class="shot"><img src="img/P024/kf002.jpg" alt="画面 00:20" loading="lazy"><figcaption>画面 00:20</figcaption></figure>
+<p><span class="tx">其中的 sigmoid 函数就是这个。</span><span class="ts">00:24</span></p>
+<figure class="shot"><img src="img/P024/kf003.jpg" alt="画面 00:26" loading="lazy"><figcaption>画面 00:26</figcaption></figure>
+<p><span class="tx">同时，我们想将?解释为 p(y=11x)，在 x 的条件下，y=1的概率。</span><span class="ts">00:28</span></p>
+<figure class="shot"><img src="img/P024/kf004.jpg" alt="画面 00:30" loading="lazy"><figcaption>画面 00:30</figcaption></figure>
+<p><span class="tx">因此我们希望算法输出。</span><span class="ts">00:35</span></p>
+<figure class="shot"><img src="img/P024/kf005.jpg" alt="画面 00:37" loading="lazy"><figcaption>画面 00:37</figcaption></figure>
+<p><span class="tx">表示当给定输入特征 x 的时候 y=1的概率。</span><span class="ts">00:41</span></p>
+<figure class="shot"><img src="img/P024/kf006.jpg" alt="画面 00:43" loading="lazy"><figcaption>画面 00:43</figcaption></figure>
+<p><span class="tx">换句话说，如果 y 等于1。</span><span class="ts">00:45</span></p>
+<figure class="shot"><img src="img/P024/kf007.jpg" alt="画面 00:47" loading="lazy"><figcaption>画面 00:47</figcaption></figure>
+<p><span class="tx">那么 p（ylx）就等于。</span><span class="ts">00:51</span></p>
+<p><span class="tx">相反地，当 y=0时。</span><span class="ts">00:56</span></p>
+<figure class="shot"><img src="img/P024/kf008.jpg" alt="画面 01:03" loading="lazy"><figcaption>画面 01:03</figcaption></figure>
+<p><span class="tx">因此，如果?表示当 y=1的概率。</span><span class="ts">01:06</span></p>
+<p><span class="tx">那么1-?就表示 y=0的概率。</span><span class="ts">01:10</span></p>
+<p><span class="tx">现在把最后两个方程复制到下一张幻灯片里。</span><span class="ts">01:14</span></p>
+<figure class="shot"><img src="img/P024/kf009.jpg" alt="画面 01:16" loading="lazy"><figcaption>画面 01:16</figcaption></figure>
+<p><span class="tx">我把两个方程写在这。</span><span class="ts">01:19</span></p>
+<figure class="shot"><img src="img/P024/kf010.jpg" alt="画面 01:21" loading="lazy"><figcaption>画面 01:21</figcaption></figure>
+<p><span class="tx">它们给出了，在 y=0和 y=1两种情况下，p(ylx)的定义。</span><span class="ts">01:23</span></p>
+<figure class="shot"><img src="img/P024/kf011.jpg" alt="画面 01:25" loading="lazy"><figcaption>画面 01:25</figcaption></figure>
+<p><span class="tx">接下来，把两个方程归纳为一个方程。</span><span class="ts">01:28</span></p>
+<figure class="shot"><img src="img/P024/kf012.jpg" alt="画面 01:30" loading="lazy"><figcaption>画面 01:30</figcaption></figure>
+<p><span class="tx">需要指出的是 y 只能等于0或1，因为是二元分类函数。</span><span class="ts">01:34</span></p>
+<figure class="shot"><img src="img/P024/kf013.jpg" alt="画面 01:36" loading="lazy"><figcaption>画面 01:36</figcaption></figure>
+<p><span class="tx">因此这里只有 y-0或1这两种可能性。</span><span class="ts">01:38</span></p>
+<figure class="shot"><img src="img/P024/kf014.jpg" alt="画面 01:40" loading="lazy"><figcaption>画面 01:40</figcaption></figure>
+<p><span class="tx">有人拿到这两个方程，然后归纳为下面这样。</span><span class="ts">01:42</span></p>
+<figure class="shot"><img src="img/P024/kf015.jpg" alt="画面 01:44" loading="lazy"><figcaption>画面 01:44</figcaption></figure>
+<p><span class="tx">我先写出这个方程然后我们再解释为什么有人这样写。</span><span class="ts">01:45</span></p>
+<figure class="shot"><img src="img/P024/kf016.jpg" alt="画面 01:47" loading="lazy"><figcaption>画面 01:47</figcaption></figure>
+<figure class="shot"><img src="img/P024/kf017.jpg" alt="画面 01:51" loading="lazy"><figcaption>画面 01:51</figcaption></figure>
+<p><span class="tx">所以上面的两个方程就只用一行就概括了。</span><span class="ts">01:55</span></p>
+<figure class="shot"><img src="img/P024/kf018.jpg" alt="画面 01:57" loading="lazy"><figcaption>画面 01:57</figcaption></figure>
+<p><span class="tx">让我解释一下原因。</span><span class="ts">01:59</span></p>
+<p><span class="tx">在第一种情况下，假设 y=1。</span><span class="ts">02:01</span></p>
+<figure class="shot"><img src="img/P024/kf019.jpg" alt="画面 02:01" loading="lazy"><figcaption>画面 02:01</figcaption></figure>
+<p><span class="tx">如果 y=1，那么这一项就会变成了？</span><span class="ts">02:05</span></p>
+<p><span class="tx">因为这是？的一次幂。</span><span class="ts">02:10</span></p>
+<p><span class="tx">这一项最后会变成（1-?）的（1-1）次幂也就是0次幂。</span><span class="ts">02:14</span></p>
+<figure class="shot"><img src="img/P024/kf020.jpg" alt="画面 02:16" loading="lazy"><figcaption>画面 02:16</figcaption></figure>
+<p><span class="tx">但是，任何数的零次幂等于1所以这一项可以省略。</span><span class="ts">02:22</span></p>
+<figure class="shot"><img src="img/P024/kf021.jpg" alt="画面 02:24" loading="lazy"><figcaption>画面 02:24</figcaption></figure>
+<p><span class="tx">所以，当 y=1时，这个方程就是 p（ylx)=？</span><span class="ts">02:27</span></p>
+<figure class="shot"><img src="img/P024/kf022.jpg" alt="画面 02:29" loading="lazy"><figcaption>画面 02:29</figcaption></figure>
+<p><span class="tx">这完全就是我们想要的方程。</span><span class="ts">02:33</span></p>
+<figure class="shot"><img src="img/P024/kf023.jpg" alt="画面 02:35" loading="lazy"><figcaption>画面 02:35</figcaption></figure>
+<p><span class="tx">那么，第二种情况呢如果 y=0呢？</span><span class="ts">02:38</span></p>
+<figure class="shot"><img src="img/P024/kf024.jpg" alt="画面 02:40" loading="lazy"><figcaption>画面 02:40</figcaption></figure>
+<p><span class="tx">如果 y=0那么上面这个方程就是 p（ylx）=?^0。</span><span class="ts">02:41</span></p>
+<figure class="shot"><img src="img/P024/kf025.jpg" alt="画面 02:43" loading="lazy"><figcaption>画面 02:43</figcaption></figure>
+<p><span class="tx">但是，任何数的零次幂等于1。</span><span class="ts">02:48</span></p>
+<figure class="shot"><img src="img/P024/kf026.jpg" alt="画面 02:50" loading="lazy"><figcaption>画面 02:50</figcaption></figure>
+<p><span class="tx">所以1-y 就是1-0，这项就是1。</span><span class="ts">02:59</span></p>
+<figure class="shot"><img src="img/P024/kf027.jpg" alt="画面 03:10" loading="lazy"><figcaption>画面 03:10</figcaption></figure>
+<figure class="shot"><img src="img/P024/kf028.jpg" alt="画面 03:13" loading="lazy"><figcaption>画面 03:13</figcaption></figure>
+<p><span class="tx">这完全就是我们上面想要的。</span><span class="ts">03:18</span></p>
+<figure class="shot"><img src="img/P024/kf029.jpg" alt="画面 03:20" loading="lazy"><figcaption>画面 03:20</figcaption></figure>
+<p><span class="tx">所以，刚才展示的这个公式的确是。</span><span class="ts">03:22</span></p>
+<p><span class="tx">p(ylx)的正确定义。</span><span class="ts">03:26</span></p>
+<figure class="shot"><img src="img/P024/kf030.jpg" alt="画面 03:28" loading="lazy"><figcaption>画面 03:28</figcaption></figure>
+<p><span class="tx">最后，,回因为对数函数是一个绝对的单调递增函数。</span><span class="ts">03:31</span></p>
+<figure class="shot"><img src="img/P024/kf031.jpg" alt="画面 03:33" loading="lazy"><figcaption>画面 03:33</figcaption></figure>
+<p><span class="tx">最大化 log（p（ylx)）会得出和最大化 p（ylx）相似的结果。</span><span class="ts">03:37</span></p>
+<figure class="shot"><img src="img/P024/kf032.jpg" alt="画面 03:39" loading="lazy"><figcaption>画面 03:39</figcaption></figure>
+<figure class="shot"><img src="img/P024/kf033.jpg" alt="画面 03:46" loading="lazy"><figcaption>画面 03:46</figcaption></figure>
+<figure class="shot"><img src="img/P024/kf034.jpg" alt="画面 03:57" loading="lazy"><figcaption>画面 03:57</figcaption></figure>
+<p><span class="tx">对吗。</span><span class="ts">04:00</span></p>
+<p><span class="tx">其实，这就是我们之前找到的。</span><span class="ts">04:06</span></p>
+<figure class="shot"><img src="img/P024/kf035.jpg" alt="画面 04:08" loading="lazy"><figcaption>画面 04:08</figcaption></figure>
+<p><span class="tx">损失函数函数的相反数。</span><span class="ts">04:11</span></p>
+<figure class="shot"><img src="img/P024/kf036.jpg" alt="画面 04:13" loading="lazy"><figcaption>画面 04:13</figcaption></figure>
+<p><span class="tx">这里有一个负号因为通常在训练一个学习算法的时候。</span><span class="ts">04:15</span></p>
+<figure class="shot"><img src="img/P024/kf037.jpg" alt="画面 04:17" loading="lazy"><figcaption>画面 04:17</figcaption></figure>
+<p><span class="tx">我们想要让概率变大。</span><span class="ts">04:18</span></p>
+<figure class="shot"><img src="img/P024/kf038.jpg" alt="画面 04:20" loading="lazy"><figcaption>画面 04:20</figcaption></figure>
+<p><span class="tx">而在逻辑回归中：我们这样来表示。</span><span class="ts">04:21</span></p>
+<p><span class="tx">我们想要最小化 L（.y）这个损失函数。</span><span class="ts">04:24</span></p>
+<p><span class="tx">因此，最小化损失函数相当于最大化概率的对数。</span><span class="ts">04:26</span></p>
+<figure class="shot"><img src="img/P024/kf039.jpg" alt="画面 04:28" loading="lazy"><figcaption>画面 04:28</figcaption></figure>
+<p><span class="tx">这就是损失函数在单一样本上的例子。</span><span class="ts">04:31</span></p>
+<figure class="shot"><img src="img/P024/kf040.jpg" alt="画面 04:33" loading="lazy"><figcaption>画面 04:33</figcaption></figure>
+<p><span class="tx">那代价函数呢。</span><span class="ts">04:34</span></p>
+<p><span class="tx">整体的代价函数，在所有样本的训练集里是怎样呢。</span><span class="ts">04:36</span></p>
+<figure class="shot"><img src="img/P024/kf041.jpg" alt="画面 04:38" loading="lazy"><figcaption>画面 04:38</figcaption></figure>
+<p><span class="tx">让我们搞明白。</span><span class="ts">04:41</span></p>
+<p><span class="tx">把训练集里全部标签出现的概率。</span><span class="ts">04:42</span></p>
+<figure class="shot"><img src="img/P024/kf042.jpg" alt="画面 04:43" loading="lazy"><figcaption>画面 04:43</figcaption></figure>
+<p><span class="tx">用一种不是很正式地方法写下来。</span><span class="ts">04:46</span></p>
+<p><span class="tx">如果假设取出的训练样本相互独立或者说服从川 D。</span><span class="ts">04:48</span></p>
+<figure class="shot"><img src="img/P024/kf043.jpg" alt="画面 04:50" loading="lazy"><figcaption>画面 04:50</figcaption></figure>
+<figure class="shot"><img src="img/P024/kf044.jpg" alt="画面 04:54" loading="lazy"><figcaption>画面 04:54</figcaption></figure>
+<p><span class="tx">那么这些样本的概率就是各项概率的乘积。</span><span class="ts">04:55</span></p>
+<figure class="shot"><img src="img/P024/kf045.jpg" alt="画面 04:57" loading="lazy"><figcaption>画面 04:57</figcaption></figure>
+<figure class="shot"><img src="img/P024/kf046.jpg" alt="画面 05:00" loading="lazy"><figcaption>画面 05:00</figcaption></figure>
+<p><span class="tx">如果想要采用最大似然估计。</span><span class="ts">05:04</span></p>
+<figure class="shot"><img src="img/P024/kf047.jpg" alt="画面 05:06" loading="lazy"><figcaption>画面 05:06</figcaption></figure>
+<p><span class="tx">那么要就找到一些参数，使其能够最大化。</span><span class="ts">05:08</span></p>
+<figure class="shot"><img src="img/P024/kf048.jpg" alt="画面 05:10" loading="lazy"><figcaption>画面 05:10</figcaption></figure>
+<p><span class="tx">观察点和训练集中的样本的概率。</span><span class="ts">05:13</span></p>
+<figure class="shot"><img src="img/P024/kf049.jpg" alt="画面 05:15" loading="lazy"><figcaption>画面 05:15</figcaption></figure>
+<p><span class="tx">但最大化这个式子本身和最大化它的对数效果相同。</span><span class="ts">05:16</span></p>
+<figure class="shot"><img src="img/P024/kf050.jpg" alt="画面 05:18" loading="lazy"><figcaption>画面 05:18</figcaption></figure>
+<p><span class="tx">所以在方程两边取对数。</span><span class="ts">05:21</span></p>
+<p><span class="tx">依据乘积的对数等于对数的和的性质。</span><span class="ts">05:23</span></p>
+<figure class="shot"><img src="img/P024/kf051.jpg" alt="画面 05:25" loading="lazy"><figcaption>画面 05:25</figcaption></figure>
+<p><span class="tx">训练集标签的概率的对数就可以表达为。</span><span class="ts">05:29</span></p>
+<figure class="shot"><img src="img/P024/kf052.jpg" alt="画面 05:33" loading="lazy"><figcaption>画面 05:33</figcaption></figure>
+<p><span class="tx">在前一张幻灯片中，我们已经知道。</span><span class="ts">05:39</span></p>
+<figure class="shot"><img src="img/P024/kf053.jpg" alt="画面 05:41" loading="lazy"><figcaption>画面 05:41</figcaption></figure>
+<p><span class="tx">在统计学上有个原理叫做最大似然估计原理。</span><span class="ts">05:49</span></p>
+<figure class="shot"><img src="img/P024/kf054.jpg" alt="画面 05:51" loading="lazy"><figcaption>画面 05:51</figcaption></figure>
+<p><span class="tx">意思是选择能使之最大化的参数。</span><span class="ts">05:56</span></p>
+<figure class="shot"><img src="img/P024/kf055.jpg" alt="画面 05:58" loading="lazy"><figcaption>画面 05:58</figcaption></figure>
+<p><span class="tx">换句话说，选这个参数来使这个式子最大化。</span><span class="ts">06:01</span></p>
+<figure class="shot"><img src="img/P024/kf056.jpg" alt="画面 06:03" loading="lazy"><figcaption>画面 06:03</figcaption></figure>
+<figure class="shot"><img src="img/P024/kf057.jpg" alt="画面 06:07" loading="lazy"><figcaption>画面 06:07</figcaption></figure>
+<p><span class="tx">可以直接将负号移到累加号的外边。</span><span class="ts">06:10</span></p>
+<p><span class="tx">这样就解释了我们为逻辑回归设置的。</span><span class="ts">06:12</span></p>
+<figure class="shot"><img src="img/P024/kf058.jpg" alt="画面 06:14" loading="lazy"><figcaption>画面 06:14</figcaption></figure>
+<figure class="shot"><img src="img/P024/kf059.jpg" alt="画面 06:18" loading="lazy"><figcaption>画面 06:18</figcaption></figure>
+<p><span class="tx">因为我们现在要最小化代价函数而不是最大化似然值。</span><span class="ts">06:22</span></p>
+<figure class="shot"><img src="img/P024/kf060.jpg" alt="画面 06:24" loading="lazy"><figcaption>画面 06:24</figcaption></figure>
+<p><span class="tx">所以要去掉这个负号。</span><span class="ts">06:28</span></p>
+<figure class="shot"><img src="img/P024/kf061.jpg" alt="画面 06:30" loading="lazy"><figcaption>画面 06:30</figcaption></figure>
+<p><span class="tx">最后为了方便起见我们使这些数值处于更好的尺度上。</span><span class="ts">06:31</span></p>
+<figure class="shot"><img src="img/P024/kf062.jpg" alt="画面 06:33" loading="lazy"><figcaption>画面 06:33</figcaption></figure>
+<p><span class="tx">就在前面添加一个缩放系数1/m。</span><span class="ts">06:36</span></p>
+<figure class="shot"><img src="img/P024/kf063.jpg" alt="画面 06:38" loading="lazy"><figcaption>画面 06:38</figcaption></figure>
+<p><span class="tx">综上，通过最小化代价函数（w，b。</span><span class="ts">06:40</span></p>
+<figure class="shot"><img src="img/P024/kf064.jpg" alt="画面 06:42" loading="lazy"><figcaption>画面 06:42</figcaption></figure>
+<p><span class="tx">实际上对逻辑回归模型进行了最大似然估计。</span><span class="ts">06:44</span></p>
+<figure class="shot"><img src="img/P024/kf065.jpg" alt="画面 06:46" loading="lazy"><figcaption>画面 06:46</figcaption></figure>
+<p><span class="tx">这是基于训练样本是 i.i.d。</span><span class="ts">06:49</span></p>
+<figure class="shot"><img src="img/P024/kf066.jpg" alt="画面 06:51" loading="lazy"><figcaption>画面 06:51</figcaption></figure>
+<p><span class="tx">或者说是独立同分布的假设之上的。</span><span class="ts">06:54</span></p>
+<p><span class="tx">谢谢你看这个视频即使这是选看的。</span><span class="ts">06:56</span></p>
+<p><span class="tx">希望它帮助你理解为什么我们将这个代价函数用于。</span><span class="ts">07:00</span></p>
+<p><span class="tx">逻辑回归的实际学习算法。</span><span class="ts">07:04</span></p>
+<p><span class="tx">我希望你继续完成练习。</span><span class="ts">07:06</span></p>
+<p><span class="tx">本周编程练习和问答题。</span><span class="ts">07:10</span></p>
+<p><span class="tx">祝在接下来的测验和编程练习中好运。</span><span class="ts">07:12</span></p>
+</main>
+<nav class="pager"><a href="P023.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P025.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 83 个带时间戳的段落、66 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P023.html" title="上一讲">↑</a><a href="P025.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

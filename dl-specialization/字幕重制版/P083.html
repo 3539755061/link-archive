@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 83 讲 1.6 开发和测试集的大小和指标 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程三 结构化机器学习项目</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 83 讲 1.6 开发和测试集的大小和指标</h1>
+<p class="lead"><span>课程三 结构化机器学习项目</span><span>第一周</span><span>5:39</span><span>分 P 83</span><span>96 段</span><span>45 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P082.html">← 上一讲</a><span class="mid">第 83 / 184 讲</span><a class="next" href="P084.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">在上一节视频中我们学习了。</span><span class="ts">00:00</span></p>
+<p><span class="tx">为什么开发集和测试集应该具有相同的分布。</span><span class="ts">00:02</span></p>
+<p><span class="tx">但这些数据集应该有多大呢。</span><span class="ts">00:06</span></p>
+<p><span class="tx">建立开发集和测试集的方式。</span><span class="ts">00:08</span></p>
+<p><span class="tx">随着深度学习时代的到来而发生着变化。</span><span class="ts">00:09</span></p>
+<p><span class="tx">让我们来看一些最佳实践。</span><span class="ts">00:12</span></p>
+<p><span class="tx">你也许听说过机器学习中的一条经验法则。</span><span class="ts">00:15</span></p>
+<figure class="shot"><img src="img/P083/kf001.jpg" alt="画面 00:17" loading="lazy"><figcaption>画面 00:17</figcaption></figure>
+<p><span class="tx">那就是将你拥有的所有数据。</span><span class="ts">00:18</span></p>
+<figure class="shot"><img src="img/P083/kf002.jpg" alt="画面 00:20" loading="lazy"><figcaption>画面 00:20</figcaption></figure>
+<p><span class="tx">按照70/30的比例分割成训练集和测试集。</span><span class="ts">00:21</span></p>
+<figure class="shot"><img src="img/P083/kf003.jpg" alt="画面 00:23" loading="lazy"><figcaption>画面 00:23</figcaption></figure>
+<p><span class="tx">如果需要建立训练集开发集和测试集。</span><span class="ts">00:27</span></p>
+<figure class="shot"><img src="img/P083/kf004.jpg" alt="画面 00:29" loading="lazy"><figcaption>画面 00:29</figcaption></figure>
+<p><span class="tx">可以将60%的数据作为训练集20%作为开发集20%作为测试集。</span><span class="ts">00:31</span></p>
+<figure class="shot"><img src="img/P083/kf005.jpg" alt="画面 00:33" loading="lazy"><figcaption>画面 00:33</figcaption></figure>
+<p><span class="tx">在早期的机器学习时代。</span><span class="ts">00:43</span></p>
+<figure class="shot"><img src="img/P083/kf006.jpg" alt="画面 00:45" loading="lazy"><figcaption>画面 00:45</figcaption></figure>
+<p><span class="tx">这曾经是非常合理的做法。</span><span class="ts">00:48</span></p>
+<p><span class="tx">尤其是在数据规模不大的时候。</span><span class="ts">00:51</span></p>
+<p><span class="tx">如果你总共只有几百个样例。</span><span class="ts">00:55</span></p>
+<figure class="shot"><img src="img/P083/kf007.jpg" alt="画面 00:57" loading="lazy"><figcaption>画面 00:57</figcaption></figure>
+<p><span class="tx">使用70/30或60/20/20的经验法则是非常合理的。</span><span class="ts">00:58</span></p>
+<figure class="shot"><img src="img/P083/kf008.jpg" alt="画面 01:00" loading="lazy"><figcaption>画面 01:00</figcaption></figure>
+<p><span class="tx">如果你有几干个样例。</span><span class="ts">01:04</span></p>
+<p><span class="tx">或者上万个样例。</span><span class="ts">01:06</span></p>
+<figure class="shot"><img src="img/P083/kf009.jpg" alt="画面 01:06" loading="lazy"><figcaption>画面 01:06</figcaption></figure>
+<p><span class="tx">这些比例也是合理的。</span><span class="ts">01:10</span></p>
+<p><span class="tx">但是在现代机器学习中。</span><span class="ts">01:14</span></p>
+<p><span class="tx">我们往往需要处理更大量的数据。</span><span class="ts">01:17</span></p>
+<figure class="shot"><img src="img/P083/kf010.jpg" alt="画面 01:19" loading="lazy"><figcaption>画面 01:19</figcaption></figure>
+<p><span class="tx">假如你有100万个训练样例。</span><span class="ts">01:21</span></p>
+<p><span class="tx">，那么一种合理的做法是。</span><span class="ts">01:27</span></p>
+<p><span class="tx">使用98%的数据作为训练集。</span><span class="ts">01:30</span></p>
+<figure class="shot"><img src="img/P083/kf011.jpg" alt="画面 01:32" loading="lazy"><figcaption>画面 01:32</figcaption></figure>
+<p><span class="tx">，01%作为开发集1%作为测试集。</span><span class="ts">01:34</span></p>
+<figure class="shot"><img src="img/P083/kf012.jpg" alt="画面 01:36" loading="lazy"><figcaption>画面 01:36</figcaption></figure>
+<p><span class="tx">这里我用 D 和 T 分别表示开发（Dev）和测试（Test）集。</span><span class="ts">01:41</span></p>
+<figure class="shot"><img src="img/P083/kf013.jpg" alt="画面 01:43" loading="lazy"><figcaption>画面 01:43</figcaption></figure>
+<p><span class="tx">，○如果你有一百万个样例。</span><span class="ts">01:45</span></p>
+<p><span class="tx">，0那么其中的1%就已经有。</span><span class="ts">01:47</span></p>
+<figure class="shot"><img src="img/P083/kf014.jpg" alt="画面 01:47" loading="lazy"><figcaption>画面 01:47</figcaption></figure>
+<p><span class="tx">1万个样例了·这对开发集或测试集来说已经足够了。</span><span class="ts">01:49</span></p>
+<figure class="shot"><img src="img/P083/kf015.jpg" alt="画面 01:51" loading="lazy"><figcaption>画面 01:51</figcaption></figure>
+<p><span class="tx">在现代的深度学习中我们拥有更大量的数据。</span><span class="ts">01:55</span></p>
+<figure class="shot"><img src="img/P083/kf016.jpg" alt="画面 01:57" loading="lazy"><figcaption>画面 01:57</figcaption></figure>
+<p><span class="tx">因此使用远小于20%或30%的数据。</span><span class="ts">02:01</span></p>
+<figure class="shot"><img src="img/P083/kf017.jpg" alt="画面 02:03" loading="lazy"><figcaption>画面 02:03</figcaption></figure>
+<p><span class="tx">作为开发集或测试集是非常合理的。</span><span class="ts">02:04</span></p>
+<figure class="shot"><img src="img/P083/kf018.jpg" alt="画面 02:06" loading="lazy"><figcaption>画面 02:06</figcaption></figure>
+<p><span class="tx">而且因为深度学习算法极度需要数据。</span><span class="ts">02:08</span></p>
+<figure class="shot"><img src="img/P083/kf019.jpg" alt="画面 02:10" loading="lazy"><figcaption>画面 02:10</figcaption></figure>
+<p><span class="tx">，0在拥有大量数据的问题中。</span><span class="ts">02:13</span></p>
+<figure class="shot"><img src="img/P083/kf020.jpg" alt="画面 02:15" loading="lazy"><figcaption>画面 02:15</figcaption></figure>
+<p><span class="tx">，··训练集会占有更高的比例。</span><span class="ts">02:16</span></p>
+<p><span class="tx">那么测试集应该多大呢。</span><span class="ts">02:21</span></p>
+<figure class="shot"><img src="img/P083/kf021.jpg" alt="画面 02:23" loading="lazy"><figcaption>画面 02:23</figcaption></figure>
+<p><span class="tx">测试集的作用。</span><span class="ts">02:25</span></p>
+<p><span class="tx">是在系统开发完成后。</span><span class="ts">02:29</span></p>
+<p><span class="tx">帮我们评估最终系统的性能。</span><span class="ts">02:31</span></p>
+<p><span class="tx">因此测试集的大小只要足够能。</span><span class="ts">02:35</span></p>
+<figure class="shot"><img src="img/P083/kf022.jpg" alt="画面 02:37" loading="lazy"><figcaption>画面 02:37</figcaption></figure>
+<p><span class="tx">保证对系统整体性能评估的高置信度即可。</span><span class="ts">02:38</span></p>
+<figure class="shot"><img src="img/P083/kf023.jpg" alt="画面 02:40" loading="lazy"><figcaption>画面 02:40</figcaption></figure>
+<p><span class="tx">因此除非你需要。</span><span class="ts">02:42</span></p>
+<p><span class="tx">对最终系统性能有非常精确的测量。</span><span class="ts">02:44</span></p>
+<figure class="shot"><img src="img/P083/kf024.jpg" alt="画面 02:46" loading="lazy"><figcaption>画面 02:46</figcaption></figure>
+<p><span class="tx">否则你的测试集并不需要上百万个样例。</span><span class="ts">02:49</span></p>
+<figure class="shot"><img src="img/P083/kf025.jpg" alt="画面 02:51" loading="lazy"><figcaption>画面 02:51</figcaption></figure>
+<p><span class="tx">或许你认为1万个样例就可以。</span><span class="ts">02:55</span></p>
+<figure class="shot"><img src="img/P083/kf026.jpg" alt="画面 02:57" loading="lazy"><figcaption>画面 02:57</figcaption></figure>
+<p><span class="tx">提供足够的置信度来评估性能或者也可能。</span><span class="ts">02:58</span></p>
+<figure class="shot"><img src="img/P083/kf027.jpg" alt="画面 03:00" loading="lazy"><figcaption>画面 03:00</figcaption></figure>
+<p><span class="tx">需要10万个或更多才够。</span><span class="ts">03:01</span></p>
+<figure class="shot"><img src="img/P083/kf028.jpg" alt="画面 03:03" loading="lazy"><figcaption>画面 03:03</figcaption></figure>
+<p><span class="tx">这个数目可能远小于。</span><span class="ts">03:04</span></p>
+<p><span class="tx">总数据量的30%。</span><span class="ts">03:06</span></p>
+<p><span class="tx">这取决于你所拥有的总数据量。</span><span class="ts">03:08</span></p>
+<p><span class="tx">在某些应用场景中。</span><span class="ts">03:09</span></p>
+<p><span class="tx">可能你并不需要对最终系统整体性能的评估具有很高的置信度。</span><span class="ts">03:14</span></p>
+<figure class="shot"><img src="img/P083/kf029.jpg" alt="画面 03:16" loading="lazy"><figcaption>画面 03:16</figcaption></figure>
+<p><span class="tx">也许你只需要训练集和开发集。</span><span class="ts">03:19</span></p>
+<figure class="shot"><img src="img/P083/kf030.jpg" alt="画面 03:21" loading="lazy"><figcaption>画面 03:21</figcaption></figure>
+<p><span class="tx">那么我认为没有测试集也是可以的。</span><span class="ts">03:24</span></p>
+<p><span class="tx">事实上有时候人们说。</span><span class="ts">03:30</span></p>
+<p><span class="tx">他们划分了训练集和测试集。</span><span class="ts">03:32</span></p>
+<figure class="shot"><img src="img/P083/kf031.jpg" alt="画面 03:32" loading="lazy"><figcaption>画面 03:32</figcaption></figure>
+<p><span class="tx">但实际上却是在测试集上进行选代。</span><span class="ts">03:34</span></p>
+<figure class="shot"><img src="img/P083/kf032.jpg" alt="画面 03:36" loading="lazy"><figcaption>画面 03:36</figcaption></figure>
+<p><span class="tx">因此并不存在测试集。</span><span class="ts">03:41</span></p>
+<p><span class="tx">他们只是划分了训练集和开发集没有测试集。</span><span class="ts">03:43</span></p>
+<figure class="shot"><img src="img/P083/kf033.jpg" alt="画面 03:45" loading="lazy"><figcaption>画面 03:45</figcaption></figure>
+<p><span class="tx">如果在这个数据集上进行调优。</span><span class="ts">03:47</span></p>
+<p><span class="tx">那么将这个所谓的测试集。</span><span class="ts">03:49</span></p>
+<figure class="shot"><img src="img/P083/kf034.jpg" alt="画面 03:49" loading="lazy"><figcaption>画面 03:49</figcaption></figure>
+<p><span class="tx">称为开发集会更加合适。</span><span class="ts">03:51</span></p>
+<p><span class="tx">不过我认为在机器学习的历史中。</span><span class="ts">03:54</span></p>
+<p><span class="tx">并不是每个人都能区分清楚。</span><span class="ts">03:57</span></p>
+<figure class="shot"><img src="img/P083/kf035.jpg" alt="画面 03:59" loading="lazy"><figcaption>画面 03:59</figcaption></figure>
+<p><span class="tx">有时候所谓的测试集实际上是开发集。</span><span class="ts">04:00</span></p>
+<figure class="shot"><img src="img/P083/kf036.jpg" alt="画面 04:02" loading="lazy"><figcaption>画面 04:02</figcaption></figure>
+<p><span class="tx">但如果我们只关心有用于训练的数据。</span><span class="ts">04:04</span></p>
+<figure class="shot"><img src="img/P083/kf037.jpg" alt="画面 04:06" loading="lazy"><figcaption>画面 04:06</figcaption></figure>
+<p><span class="tx">和用于调优的数据。</span><span class="ts">04:08</span></p>
+<p><span class="tx">然后直接上线最终的系统。</span><span class="ts">04:10</span></p>
+<p><span class="tx">而不太关心它的实际性能。</span><span class="ts">04:12</span></p>
+<figure class="shot"><img src="img/P083/kf038.jpg" alt="画面 04:12" loading="lazy"><figcaption>画面 04:12</figcaption></figure>
+<p><span class="tx">我认为也可以只使用训练集和开发集。</span><span class="ts">04:16</span></p>
+<p><span class="tx">而不使用测试集。</span><span class="ts">04:18</span></p>
+<figure class="shot"><img src="img/P083/kf039.jpg" alt="画面 04:20" loading="lazy"><figcaption>画面 04:20</figcaption></figure>
+<p><span class="tx">这听起来有点反常。</span><span class="ts">04:21</span></p>
+<p><span class="tx">我绝对不是在建议大家在开发系统时舍弃测试集。</span><span class="ts">04:23</span></p>
+<figure class="shot"><img src="img/P083/kf040.jpg" alt="画面 04:25" loading="lazy"><figcaption>画面 04:25</figcaption></figure>
+<p><span class="tx">我觉得有一个单独的测试集会更安心。</span><span class="ts">04:27</span></p>
+<figure class="shot"><img src="img/P083/kf041.jpg" alt="画面 04:29" loading="lazy"><figcaption>画面 04:29</figcaption></figure>
+<p><span class="tx">你可以在上线前使用测试集得到对系统性能的无偏估计。</span><span class="ts">04:31</span></p>
+<figure class="shot"><img src="img/P083/kf042.jpg" alt="画面 04:33" loading="lazy"><figcaption>画面 04:33</figcaption></figure>
+<p><span class="tx">但是如果你有一个很大的开发集。</span><span class="ts">04:34</span></p>
+<p><span class="tx">你相信不会对开发集过拟合得太厉害。</span><span class="ts">04:38</span></p>
+<figure class="shot"><img src="img/P083/kf043.jpg" alt="画面 04:40" loading="lazy"><figcaption>画面 04:40</figcaption></figure>
+<p><span class="tx">那么只使用训练集和开发集也不是完全不合理。</span><span class="ts">04:42</span></p>
+<figure class="shot"><img src="img/P083/kf044.jpg" alt="画面 04:44" loading="lazy"><figcaption>画面 04:44</figcaption></figure>
+<p><span class="tx">不过我一般不建议这样做。</span><span class="ts">04:46</span></p>
+<figure class="shot"><img src="img/P083/kf045.jpg" alt="画面 04:48" loading="lazy"><figcaption>画面 04:48</figcaption></figure>
+<p><span class="tx">总的来说在大数据时代。</span><span class="ts">04:49</span></p>
+<p><span class="tx">我认为传统的70/30法则。</span><span class="ts">04:52</span></p>
+<p><span class="tx">已经不再适用了。</span><span class="ts">04:55</span></p>
+<p><span class="tx">现在的趋势是使用更多数据作为训练集使用较少的数据作为开发集和测试集。</span><span class="ts">04:57</span></p>
+<p><span class="tx">尤其是当你的数据集很大的时候。</span><span class="ts">05:02</span></p>
+<p><span class="tx">经验法则是确保开发集的大小足以达到其目的。</span><span class="ts">05:04</span></p>
+<p><span class="tx">也就是帮我们评估不同的想法让我们能更好地从 A 或 B 中做出选择。</span><span class="ts">05:07</span></p>
+<p><span class="tx">而测试集的目的是对最终的分类器进行评估。</span><span class="ts">05:12</span></p>
+<p><span class="tx">你只需要让测试集的大小足以满足这一目的即可。</span><span class="ts">05:16</span></p>
+<p><span class="tx">这可能远小于总数据量的30%。</span><span class="ts">05:19</span></p>
+<p><span class="tx">我希望以上内容能给你一些指导和建议。</span><span class="ts">05:22</span></p>
+<p><span class="tx">帮你在深度学习时代建立开发集和测试集。</span><span class="ts">05:25</span></p>
+<p><span class="tx">接下来我们有的时候会。</span><span class="ts">05:29</span></p>
+<p><span class="tx">在解决一个机器学习的问题的中途。</span><span class="ts">05:31</span></p>
+<p><span class="tx">想要更改你的评价指标。</span><span class="ts">05:33</span></p>
+<p><span class="tx">或者更改你的开发集和测试集。</span><span class="ts">05:35</span></p>
+<p><span class="tx">让我们讨论一下什么时候需要这么做。</span><span class="ts">05:37</span></p>
+</main>
+<nav class="pager"><a href="P082.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P084.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 96 个带时间戳的段落、45 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P082.html" title="上一讲">↑</a><a href="P084.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

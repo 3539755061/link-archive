@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 98 讲 2.9 什么是端到端深度学习 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程三 结构化机器学习项目</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 98 讲 2.9 什么是端到端深度学习</h1>
+<p class="lead"><span>课程三 结构化机器学习项目</span><span>第二周</span><span>11:48</span><span>分 P 98</span><span>222 段</span><span>111 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P097.html">← 上一讲</a><span class="mid">第 98 / 184 讲</span><a class="next" href="P099.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">近期，深度学习最令人兴奋的进展之一。</span><span class="ts">00:00</span></p>
+<p><span class="tx">是端到端深度学习的崛起。</span><span class="ts">00:03</span></p>
+<p><span class="tx">那么，什么是“端到端”的深度学习呢？</span><span class="ts">00:06</span></p>
+<p><span class="tx">简单地说，我们有一些数据处理系统。</span><span class="ts">00:08</span></p>
+<p><span class="tx">或者是由多个阶段组成的学习系统。</span><span class="ts">00:11</span></p>
+<p><span class="tx">端到端的深度学习所做的是。</span><span class="ts">00:14</span></p>
+<p><span class="tx">它可以捕获所有的阶段。</span><span class="ts">00:16</span></p>
+<p><span class="tx">并且，通常可以将其替代为单个神经网络。</span><span class="ts">00:18</span></p>
+<p><span class="tx">也就是说运行速度更快。</span><span class="ts">00:21</span></p>
+<p><span class="tx">以语音识别为例。</span><span class="ts">00:25</span></p>
+<figure class="shot"><img src="img/P098/kf001.jpg" alt="画面 00:25" loading="lazy"><figcaption>画面 00:25</figcaption></figure>
+<p><span class="tx">其目标是接收输入音频片段 X。</span><span class="ts">00:27</span></p>
+<p><span class="tx">将其转换为该音频剪辑对应的。</span><span class="ts">00:31</span></p>
+<p><span class="tx">脚本输出 Y。</span><span class="ts">00:33</span></p>
+<p><span class="tx">传统的语音识别分为多个处理阶段。</span><span class="ts">00:38</span></p>
+<figure class="shot"><img src="img/P098/kf002.jpg" alt="画面 00:40" loading="lazy"><figcaption>画面 00:40</figcaption></figure>
+<p><span class="tx">些特征首先，需要提取音频的。</span><span class="ts">00:42</span></p>
+<figure class="shot"><img src="img/P098/kf003.jpg" alt="画面 00:44" loading="lazy"><figcaption>画面 00:44</figcaption></figure>
+<p><span class="tx">些人工设计的音频特征。</span><span class="ts">00:45</span></p>
+<p><span class="tx">或许你听说过 MFCC。</span><span class="ts">00:47</span></p>
+<p><span class="tx">这种算法（MFCC）用于提取一组特定的人工设计的音频特征。</span><span class="ts">00:49</span></p>
+<figure class="shot"><img src="img/P098/kf004.jpg" alt="画面 00:51" loading="lazy"><figcaption>画面 00:51</figcaption></figure>
+<p><span class="tx">提取了低级特征之后。</span><span class="ts">00:54</span></p>
+<p><span class="tx">可以应用机器学习算法。</span><span class="ts">00:56</span></p>
+<figure class="shot"><img src="img/P098/kf005.jpg" alt="画面 00:56" loading="lazy"><figcaption>画面 00:56</figcaption></figure>
+<p><span class="tx">从音频剪辑中查找音素。</span><span class="ts">00:59</span></p>
+<p><span class="tx">音素是声音的基本单位。</span><span class="ts">01:02</span></p>
+<p><span class="tx">比如说，单词 cat”由三个音构成。</span><span class="ts">01:05</span></p>
+<figure class="shot"><img src="img/P098/kf006.jpg" alt="画面 01:07" loading="lazy"><figcaption>画面 01:07</figcaption></figure>
+<p><span class="tx">Cu，Ah 和 Tu，算法会提取出这三个音素。</span><span class="ts">01:08</span></p>
+<figure class="shot"><img src="img/P098/kf007.jpg" alt="画面 01:10" loading="lazy"><figcaption>画面 01:10</figcaption></figure>
+<p><span class="tx">然后把音素串在一起，形成单词。</span><span class="ts">01:11</span></p>
+<figure class="shot"><img src="img/P098/kf008.jpg" alt="画面 01:13" loading="lazy"><figcaption>画面 01:13</figcaption></figure>
+<p><span class="tx">再将这些单词串在一起，构成音频剪辑的脚本。</span><span class="ts">01:14</span></p>
+<figure class="shot"><img src="img/P098/kf009.jpg" alt="画面 01:16" loading="lazy"><figcaption>画面 01:16</figcaption></figure>
+<p><span class="tx">不同于上述由多个阶段组成的途径（管道。</span><span class="ts">01:20</span></p>
+<figure class="shot"><img src="img/P098/kf010.jpg" alt="画面 01:22" loading="lazy"><figcaption>画面 01:22</figcaption></figure>
+<p><span class="tx">端到端的深度学习。</span><span class="ts">01:24</span></p>
+<p><span class="tx">可以训练一个庞大的神经网络，只需输入音频片段。</span><span class="ts">01:25</span></p>
+<figure class="shot"><img src="img/P098/kf011.jpg" alt="画面 01:27" loading="lazy"><figcaption>画面 01:27</figcaption></figure>
+<p><span class="tx">然后直接输出脚本。</span><span class="ts">01:29</span></p>
+<figure class="shot"><img src="img/P098/kf012.jpg" alt="画面 01:31" loading="lazy"><figcaption>画面 01:31</figcaption></figure>
+<p><span class="tx">人工智能的一个有趣的社会学效应是。</span><span class="ts">01:33</span></p>
+<p><span class="tx">在端到端的深度学习开始更好地工作的同时。</span><span class="ts">01:36</span></p>
+<figure class="shot"><img src="img/P098/kf013.jpg" alt="画面 01:38" loading="lazy"><figcaption>画面 01:38</figcaption></figure>
+<p><span class="tx">有一些研究人员花费了。</span><span class="ts">01:40</span></p>
+<p><span class="tx">数年的时间设计管道的各个阶段。</span><span class="ts">01:42</span></p>
+<figure class="shot"><img src="img/P098/kf014.jpg" alt="画面 01:42" loading="lazy"><figcaption>画面 01:42</figcaption></figure>
+<p><span class="tx">在不同的领域都有一些研究人员。</span><span class="ts">01:45</span></p>
+<figure class="shot"><img src="img/P098/kf015.jpg" alt="画面 01:47" loading="lazy"><figcaption>画面 01:47</figcaption></figure>
+<p><span class="tx">不只是语音识别，可能是计算机视觉，或者其它领域。</span><span class="ts">01:51</span></p>
+<p><span class="tx">已经花费了很多时间。</span><span class="ts">01:53</span></p>
+<p><span class="tx">写了多篇论文，甚至在他们的职业生涯中创建了很多。</span><span class="ts">01:54</span></p>
+<figure class="shot"><img src="img/P098/kf016.jpg" alt="画面 01:56" loading="lazy"><figcaption>画面 01:56</figcaption></figure>
+<p><span class="tx">工程特征或其它管道部件。</span><span class="ts">01:58</span></p>
+<figure class="shot"><img src="img/P098/kf017.jpg" alt="画面 02:00" loading="lazy"><figcaption>画面 02:00</figcaption></figure>
+<p><span class="tx">而端到端的深度学习只是。</span><span class="ts">02:01</span></p>
+<p><span class="tx">从最新的训练数据集中，直接学习从 x 到 y 的映射。</span><span class="ts">02:03</span></p>
+<figure class="shot"><img src="img/P098/kf018.jpg" alt="画面 02:05" loading="lazy"><figcaption>画面 02:05</figcaption></figure>
+<p><span class="tx">真的绕过了很多中间步骤。</span><span class="ts">02:07</span></p>
+<figure class="shot"><img src="img/P098/kf019.jpg" alt="画面 02:09" loading="lazy"><figcaption>画面 02:09</figcaption></figure>
+<p><span class="tx">对于一些领域来说。</span><span class="ts">02:10</span></p>
+<p><span class="tx">接受这种构建人工智能系统的替代方法是一个挑战。</span><span class="ts">02:14</span></p>
+<figure class="shot"><img src="img/P098/kf020.jpg" alt="画面 02:16" loading="lazy"><figcaption>画面 02:16</figcaption></figure>
+<p><span class="tx">因为它在某些情况下，确实淘汰了。</span><span class="ts">02:18</span></p>
+<figure class="shot"><img src="img/P098/kf021.jpg" alt="画面 02:20" loading="lazy"><figcaption>画面 02:20</figcaption></figure>
+<p><span class="tx">很多年对于（管道）中间部件的研究。</span><span class="ts">02:21</span></p>
+<figure class="shot"><img src="img/P098/kf022.jpg" alt="画面 02:23" loading="lazy"><figcaption>画面 02:23</figcaption></figure>
+<p><span class="tx">结果表明，端到端深度学习的一个挑战是。</span><span class="ts">02:24</span></p>
+<figure class="shot"><img src="img/P098/kf023.jpg" alt="画面 02:26" loading="lazy"><figcaption>画面 02:26</figcaption></figure>
+<p><span class="tx">它需要大量的数据才能取得很好的结果。</span><span class="ts">02:28</span></p>
+<figure class="shot"><img src="img/P098/kf024.jpg" alt="画面 02:30" loading="lazy"><figcaption>画面 02:30</figcaption></figure>
+<p><span class="tx">例如，如果用3000小时的。</span><span class="ts">02:31</span></p>
+<p><span class="tx">训练数据构建一个语音识别系统。</span><span class="ts">02:33</span></p>
+<figure class="shot"><img src="img/P098/kf025.jpg" alt="画面 02:33" loading="lazy"><figcaption>画面 02:33</figcaption></figure>
+<p><span class="tx">传统的完整管道方法（Pipeline）能取得很好的结果。</span><span class="ts">02:38</span></p>
+<figure class="shot"><img src="img/P098/kf026.jpg" alt="画面 02:40" loading="lazy"><figcaption>画面 02:40</figcaption></figure>
+<p><span class="tx">只有当你有一个非常大的数据集。</span><span class="ts">02:41</span></p>
+<p><span class="tx">比如说10，000小时的数据。</span><span class="ts">02:43</span></p>
+<figure class="shot"><img src="img/P098/kf027.jpg" alt="画面 02:43" loading="lazy"><figcaption>画面 02:43</figcaption></figure>
+<p><span class="tx">也许增加到100.000小时的数据时。</span><span class="ts">02:46</span></p>
+<figure class="shot"><img src="img/P098/kf028.jpg" alt="画面 02:48" loading="lazy"><figcaption>画面 02:48</figcaption></figure>
+<p><span class="tx">端到端的方法才突然开始工作得很好。</span><span class="ts">02:49</span></p>
+<figure class="shot"><img src="img/P098/kf029.jpg" alt="画面 02:51" loading="lazy"><figcaption>画面 02:51</figcaption></figure>
+<p><span class="tx">因此当你的数据集较小时。</span><span class="ts">02:54</span></p>
+<p><span class="tx">传统的管道方法实际上同样有效。</span><span class="ts">02:55</span></p>
+<figure class="shot"><img src="img/P098/kf030.jpg" alt="画面 02:57" loading="lazy"><figcaption>画面 02:57</figcaption></figure>
+<p><span class="tx">有时甚至更好。</span><span class="ts">02:59</span></p>
+<p><span class="tx">你需要一个大的数据集以便端到端的方法真正突显其作用。</span><span class="ts">03:01</span></p>
+<figure class="shot"><img src="img/P098/kf031.jpg" alt="画面 03:03" loading="lazy"><figcaption>画面 03:03</figcaption></figure>
+<p><span class="tx">如果你有中等量的数据。</span><span class="ts">03:07</span></p>
+<p><span class="tx">可以采用折衷的方法：输入音频。</span><span class="ts">03:09</span></p>
+<figure class="shot"><img src="img/P098/kf032.jpg" alt="画面 03:11" loading="lazy"><figcaption>画面 03:11</figcaption></figure>
+<p><span class="tx">绕过这些特征，只学习输出神经网络的音素。</span><span class="ts">03:13</span></p>
+<figure class="shot"><img src="img/P098/kf033.jpg" alt="画面 03:15" loading="lazy"><figcaption>画面 03:15</figcaption></figure>
+<p><span class="tx">然后继续其它阶段。</span><span class="ts">03:17</span></p>
+<p><span class="tx">因此这是端到端学习的一个步骤。</span><span class="ts">03:18</span></p>
+<figure class="shot"><img src="img/P098/kf034.jpg" alt="画面 03:19" loading="lazy"><figcaption>画面 03:19</figcaption></figure>
+<p><span class="tx">不是彻底的端到端学习。</span><span class="ts">03:20</span></p>
+<figure class="shot"><img src="img/P098/kf035.jpg" alt="画面 03:22" loading="lazy"><figcaption>画面 03:22</figcaption></figure>
+<p><span class="tx">这张照片显示的是旋转闸门人脸识别。</span><span class="ts">03:30</span></p>
+<figure class="shot"><img src="img/P098/kf036.jpg" alt="画面 03:32" loading="lazy"><figcaption>画面 03:32</figcaption></figure>
+<p><span class="tx">由百度的研究者林元庆开发。</span><span class="ts">03:35</span></p>
+<p><span class="tx">这个摄像头对着接近大门的人。</span><span class="ts">03:37</span></p>
+<figure class="shot"><img src="img/P098/kf037.jpg" alt="画面 03:39" loading="lazy"><figcaption>画面 03:39</figcaption></figure>
+<p><span class="tx">如果它识别出那个人。</span><span class="ts">03:42</span></p>
+<p><span class="tx">旋转闸门自动让他们通过。</span><span class="ts">03:44</span></p>
+<figure class="shot"><img src="img/P098/kf038.jpg" alt="画面 03:44" loading="lazy"><figcaption>画面 03:44</figcaption></figure>
+<p><span class="tx">因此人们进门时不再需要刷 RFID 徽章。</span><span class="ts">03:47</span></p>
+<figure class="shot"><img src="img/P098/kf039.jpg" alt="画面 03:49" loading="lazy"><figcaption>画面 03:49</figcaption></figure>
+<p><span class="tx">在中国，越来越多的办公室使用这种方式。</span><span class="ts">03:52</span></p>
+<p><span class="tx">希望也有越来越多其它国家。</span><span class="ts">03:54</span></p>
+<figure class="shot"><img src="img/P098/kf040.jpg" alt="画面 03:56" loading="lazy"><figcaption>画面 03:56</figcaption></figure>
+<p><span class="tx">你只需要接近旋转门，如果它识别出你的脸。</span><span class="ts">03:57</span></p>
+<figure class="shot"><img src="img/P098/kf041.jpg" alt="画面 03:59" loading="lazy"><figcaption>画面 03:59</figcaption></figure>
+<p><span class="tx">就会让你通过，你不需要携带 RFID 徽章。</span><span class="ts">04:00</span></p>
+<figure class="shot"><img src="img/P098/kf042.jpg" alt="画面 04:02" loading="lazy"><figcaption>画面 04:02</figcaption></figure>
+<p><span class="tx">那么如何构建一个这样的系统呢？</span><span class="ts">04:05</span></p>
+<figure class="shot"><img src="img/P098/kf043.jpg" alt="画面 04:07" loading="lazy"><figcaption>画面 04:07</figcaption></figure>
+<p><span class="tx">你可以做的一件事情是看看摄像头捕捉到的图像。</span><span class="ts">04:08</span></p>
+<figure class="shot"><img src="img/P098/kf044.jpg" alt="画面 04:10" loading="lazy"><figcaption>画面 04:10</figcaption></figure>
+<p><span class="tx">对吗？好吧我图画得不太好。</span><span class="ts">04:13</span></p>
+<p><span class="tx">设想这是一张摄像头拍下的照片。</span><span class="ts">04:15</span></p>
+<p><span class="tx">然后你就会知道，有人接近旋转门。</span><span class="ts">04:17</span></p>
+<figure class="shot"><img src="img/P098/kf045.jpg" alt="画面 04:19" loading="lazy"><figcaption>画面 04:19</figcaption></figure>
+<p><span class="tx">因此，这可能是摄像头捕捉的图像×。</span><span class="ts">04:20</span></p>
+<figure class="shot"><img src="img/P098/kf046.jpg" alt="画面 04:22" loading="lazy"><figcaption>画面 04:22</figcaption></figure>
+<p><span class="tx">你可以试着学习一个函数。</span><span class="ts">04:24</span></p>
+<figure class="shot"><img src="img/P098/kf047.jpg" alt="画面 04:26" loading="lazy"><figcaption>画面 04:26</figcaption></figure>
+<p><span class="tx">直接建立图像 X 与个人 Y 的映射。</span><span class="ts">04:27</span></p>
+<figure class="shot"><img src="img/P098/kf048.jpg" alt="画面 04:29" loading="lazy"><figcaption>画面 04:29</figcaption></figure>
+<p><span class="tx">事实证明，这不是最好的方法。</span><span class="ts">04:32</span></p>
+<figure class="shot"><img src="img/P098/kf049.jpg" alt="画面 04:34" loading="lazy"><figcaption>画面 04:34</figcaption></figure>
+<p><span class="tx">其中一个问题是。</span><span class="ts">04:35</span></p>
+<p><span class="tx">人们可以从不同的方向接近旋转门。</span><span class="ts">04:37</span></p>
+<figure class="shot"><img src="img/P098/kf050.jpg" alt="画面 04:39" loading="lazy"><figcaption>画面 04:39</figcaption></figure>
+<p><span class="tx">因此他们可能在绿色的位置。</span><span class="ts">04:40</span></p>
+<p><span class="tx">或者在蓝色的位置。</span><span class="ts">04:42</span></p>
+<figure class="shot"><img src="img/P098/kf051.jpg" alt="画面 04:42" loading="lazy"><figcaption>画面 04:42</figcaption></figure>
+<p><span class="tx">有时候他们离摄像头很近。</span><span class="ts">04:44</span></p>
+<p><span class="tx">因此在图像中显得很大。</span><span class="ts">04:46</span></p>
+<p><span class="tx">有时他们非常接近摄像头。</span><span class="ts">04:47</span></p>
+<p><span class="tx">以至于脸显得非常大。</span><span class="ts">04:50</span></p>
+<p><span class="tx">因此，旋转门应用实际上。</span><span class="ts">04:52</span></p>
+<figure class="shot"><img src="img/P098/kf052.jpg" alt="画面 04:52" loading="lazy"><figcaption>画面 04:52</figcaption></figure>
+<p><span class="tx">不只是采集原始影像。</span><span class="ts">04:55</span></p>
+<p><span class="tx">把它注入神经网络，试图推断一个人的身份。</span><span class="ts">04:57</span></p>
+<figure class="shot"><img src="img/P098/kf053.jpg" alt="画面 04:59" loading="lazy"><figcaption>画面 04:59</figcaption></figure>
+<p><span class="tx">相反，迄今为止最好的方法。</span><span class="ts">05:00</span></p>
+<p><span class="tx">似乎是一个多步骤的方法首先。</span><span class="ts">05:02</span></p>
+<figure class="shot"><img src="img/P098/kf054.jpg" alt="画面 05:02" loading="lazy"><figcaption>画面 05:02</figcaption></figure>
+<p><span class="tx">运行一个软件来检测此人的脸。</span><span class="ts">05:06</span></p>
+<figure class="shot"><img src="img/P098/kf055.jpg" alt="画面 05:08" loading="lazy"><figcaption>画面 05:08</figcaption></figure>
+<p><span class="tx">所以这个第一个探测器计算这个人的脸的位置。</span><span class="ts">05:10</span></p>
+<figure class="shot"><img src="img/P098/kf056.jpg" alt="画面 05:12" loading="lazy"><figcaption>画面 05:12</figcaption></figure>
+<p><span class="tx">检测到人脸之后。</span><span class="ts">05:13</span></p>
+<p><span class="tx">放大图片中的这部分。</span><span class="ts">05:15</span></p>
+<figure class="shot"><img src="img/P098/kf057.jpg" alt="画面 05:15" loading="lazy"><figcaption>画面 05:15</figcaption></figure>
+<p><span class="tx">并进行裁剪。</span><span class="ts">05:17</span></p>
+<p><span class="tx">使人脸位于图像中心。</span><span class="ts">05:25</span></p>
+<p><span class="tx">这是我图中我画的红色的部分。</span><span class="ts">05:30</span></p>
+<p><span class="tx">然后将其送入神经网络。</span><span class="ts">05:35</span></p>
+<p><span class="tx">试着去学习。</span><span class="ts">05:37</span></p>
+<p><span class="tx">或者估测此人的身份。</span><span class="ts">05:38</span></p>
+<p><span class="tx">研究者们发现。</span><span class="ts">05:41</span></p>
+<p><span class="tx">比起一步学到所有的东西更加有效的是。</span><span class="ts">05:43</span></p>
+<p><span class="tx">把这个问题拆分为两个步骤。</span><span class="ts">05:46</span></p>
+<p><span class="tx">首先找到脸的位置。</span><span class="ts">05:49</span></p>
+<p><span class="tx">再推断这是谁的脸。</span><span class="ts">05:52</span></p>
+<p><span class="tx">第二种方法使得学习算法（事实上有两个学习算法。</span><span class="ts">05:55</span></p>
+<p><span class="tx">得以解决两个比较简单的任务，从而总体上获得更好地效果。</span><span class="ts">05:58</span></p>
+<p><span class="tx">顺便说一下，如果你想知道。</span><span class="ts">06:04</span></p>
+<p><span class="tx">第二步具体是怎么运作的我简化了讨论。</span><span class="ts">06:06</span></p>
+<figure class="shot"><img src="img/P098/kf058.jpg" alt="画面 06:08" loading="lazy"><figcaption>画面 06:08</figcaption></figure>
+<p><span class="tx">顺便说一下，如果你想知道第二步如何工作。</span><span class="ts">06:09</span></p>
+<p><span class="tx">我稍微简化了一下描述。</span><span class="ts">06:12</span></p>
+<p><span class="tx">实际上第二步的训练方式是。</span><span class="ts">06:14</span></p>
+<p><span class="tx">当你训练网络时。</span><span class="ts">06:16</span></p>
+<p><span class="tx">输入两个图像。</span><span class="ts">06:17</span></p>
+<p><span class="tx">你的网络所做的是。</span><span class="ts">06:19</span></p>
+<p><span class="tx">告诉你这两个输入图像，是不是同一个人。</span><span class="ts">06:23</span></p>
+<p><span class="tx">所以，如果你有1万个员工的 ID 的文件。</span><span class="ts">06:30</span></p>
+<p><span class="tx">你可以拿这个红色的图像。</span><span class="ts">06:35</span></p>
+<p><span class="tx">然后将它与。</span><span class="ts">06:37</span></p>
+<figure class="shot"><img src="img/P098/kf059.jpg" alt="画面 06:37" loading="lazy"><figcaption>画面 06:37</figcaption></figure>
+<p><span class="tx">1万个员工的 ID 比较，试图找出。</span><span class="ts">06:39</span></p>
+<p><span class="tx">这个红色的图片是否对应一万个员工之一。</span><span class="ts">06:42</span></p>
+<p><span class="tx">可以进入某个设施或你的办公楼。</span><span class="ts">06:45</span></p>
+<figure class="shot"><img src="img/P098/kf060.jpg" alt="画面 06:47" loading="lazy"><figcaption>画面 06:47</figcaption></figure>
+<p><span class="tx">这是个旋转闸门限制员工出入工作场所的场景。</span><span class="ts">06:49</span></p>
+<p><span class="tx">那么为什么第二个方法效果更好呢？</span><span class="ts">06:52</span></p>
+<p><span class="tx">实际上有两个原因。</span><span class="ts">06:56</span></p>
+<figure class="shot"><img src="img/P098/kf061.jpg" alt="画面 06:58" loading="lazy"><figcaption>画面 06:58</figcaption></figure>
+<p><span class="tx">一方面是因为这两个子问题每个和原问题比都简单很多。</span><span class="ts">06:59</span></p>
+<figure class="shot"><img src="img/P098/kf062.jpg" alt="画面 07:01" loading="lazy"><figcaption>画面 07:01</figcaption></figure>
+<p><span class="tx">更重要的是，你有很多数据可供这两个子问题使用。</span><span class="ts">07:02</span></p>
+<figure class="shot"><img src="img/P098/kf063.jpg" alt="画面 07:04" loading="lazy"><figcaption>画面 07:04</figcaption></figure>
+<p><span class="tx">特别是你可以获得很多数据用于人脸检测。</span><span class="ts">07:11</span></p>
+<figure class="shot"><img src="img/P098/kf064.jpg" alt="画面 07:13" loading="lazy"><figcaption>画面 07:13</figcaption></figure>
+<p><span class="tx">2即第一个子问题。</span><span class="ts">07:17</span></p>
+<p><span class="tx">检查一张图片。</span><span class="ts">07:19</span></p>
+<p><span class="tx">找到人脸在这个图片中的位置。</span><span class="ts">07:21</span></p>
+<p><span class="tx">2所以有很多数据。</span><span class="ts">07:24</span></p>
+<p><span class="tx">很多有标签的数据。</span><span class="ts">07:26</span></p>
+<p><span class="tx">其中 X 是一张图片，而 y 代表人脸在这个图片中的位置。</span><span class="ts">07:28</span></p>
+<figure class="shot"><img src="img/P098/kf065.jpg" alt="画面 07:30" loading="lazy"><figcaption>画面 07:30</figcaption></figure>
+<p><span class="tx">所以你能够建立一个神经网络很好的处理第一个子问题。</span><span class="ts">07:32</span></p>
+<figure class="shot"><img src="img/P098/kf066.jpg" alt="画面 07:34" loading="lazy"><figcaption>画面 07:34</figcaption></figure>
+<p><span class="tx">同样的，有很多数据可以用于第二个子问题。</span><span class="ts">07:36</span></p>
+<p><span class="tx">今天，处于行业领先地位的公司拥有，比如说。</span><span class="ts">07:38</span></p>
+<figure class="shot"><img src="img/P098/kf067.jpg" alt="画面 07:40" loading="lazy"><figcaption>画面 07:40</figcaption></figure>
+<p><span class="tx">成干上万张人脸图片。</span><span class="ts">07:42</span></p>
+<figure class="shot"><img src="img/P098/kf068.jpg" alt="画面 07:44" loading="lazy"><figcaption>画面 07:44</figcaption></figure>
+<p><span class="tx">输入一张沿着脸剪裁的图片。</span><span class="ts">07:45</span></p>
+<p><span class="tx">比如说这张红色图片或者这张下方的图片。</span><span class="ts">07:47</span></p>
+<figure class="shot"><img src="img/P098/kf069.jpg" alt="画面 07:49" loading="lazy"><figcaption>画面 07:49</figcaption></figure>
+<p><span class="tx">今天，处于行业领先地位的人脸识别团队拥有。</span><span class="ts">07:50</span></p>
+<p><span class="tx">至少数亿的图像可以使用。</span><span class="ts">07:52</span></p>
+<p><span class="tx">从而比较两张图片然后尝试着。</span><span class="ts">07:54</span></p>
+<figure class="shot"><img src="img/P098/kf070.jpg" alt="画面 07:54" loading="lazy"><figcaption>画面 07:54</figcaption></figure>
+<p><span class="tx">识别出人的身份或者两张图片是否是同一个人。</span><span class="ts">07:56</span></p>
+<p><span class="tx">同样的，也有很多数据可以用于第二个子问题。</span><span class="ts">07:59</span></p>
+<figure class="shot"><img src="img/P098/kf071.jpg" alt="画面 08:01" loading="lazy"><figcaption>画面 08:01</figcaption></figure>
+<p><span class="tx">然而，如果你尝试着让一个模型同时学习所有的步骤。</span><span class="ts">08:03</span></p>
+<figure class="shot"><img src="img/P098/kf072.jpg" alt="画面 08:05" loading="lazy"><figcaption>画面 08:05</figcaption></figure>
+<p><span class="tx">只能获取很少数据。</span><span class="ts">08:08</span></p>
+<figure class="shot"><img src="img/P098/kf073.jpg" alt="画面 08:10" loading="lazy"><figcaption>画面 08:10</figcaption></figure>
+<p><span class="tx">其中 X 是如图所示的旋转栅图片。</span><span class="ts">08:11</span></p>
+<figure class="shot"><img src="img/P098/kf074.jpg" alt="画面 08:13" loading="lazy"><figcaption>画面 08:13</figcaption></figure>
+<p><span class="tx">￥是人的身份。</span><span class="ts">08:14</span></p>
+<p><span class="tx">因为没有足够的数据去解决端到端的学习问题。</span><span class="ts">08:17</span></p>
+<figure class="shot"><img src="img/P098/kf075.jpg" alt="画面 08:19" loading="lazy"><figcaption>画面 08:19</figcaption></figure>
+<p><span class="tx">却有足够的数据去解决两个子问题，所以在实际应用中。</span><span class="ts">08:22</span></p>
+<figure class="shot"><img src="img/P098/kf076.jpg" alt="画面 08:24" loading="lazy"><figcaption>画面 08:24</figcaption></figure>
+<p><span class="tx">把整个问题分成两个子问题来解决会。</span><span class="ts">08:28</span></p>
+<p><span class="tx">比完全端到端的深度学习方案得到更好的性能。</span><span class="ts">08:30</span></p>
+<p><span class="tx">尽管如果你有是够的数据。</span><span class="ts">08:35</span></p>
+<figure class="shot"><img src="img/P098/kf077.jpg" alt="画面 08:37" loading="lazy"><figcaption>画面 08:37</figcaption></figure>
+<p><span class="tx">也许端到端的方案会更加好。</span><span class="ts">08:38</span></p>
+<figure class="shot"><img src="img/P098/kf078.jpg" alt="画面 08:40" loading="lazy"><figcaption>画面 08:40</figcaption></figure>
+<p><span class="tx">但是目前来说在实际应用中这不是最好的方法。</span><span class="ts">08:41</span></p>
+<figure class="shot"><img src="img/P098/kf079.jpg" alt="画面 08:43" loading="lazy"><figcaption>画面 08:43</figcaption></figure>
+<p><span class="tx">让我们来看看另一些例子。</span><span class="ts">08:45</span></p>
+<p><span class="tx">以机器翻译作为例子。</span><span class="ts">08:47</span></p>
+<p><span class="tx">传统上机器翻译系统也是一个非常长和复杂的流程。</span><span class="ts">08:49</span></p>
+<figure class="shot"><img src="img/P098/kf080.jpg" alt="画面 08:51" loading="lazy"><figcaption>画面 08:51</figcaption></figure>
+<p><span class="tx">首先获取，比如说，英文的。</span><span class="ts">08:55</span></p>
+<p><span class="tx">文本然后做文本分析。</span><span class="ts">08:57</span></p>
+<figure class="shot"><img src="img/P098/kf081.jpg" alt="画面 08:57" loading="lazy"><figcaption>画面 08:57</figcaption></figure>
+<p><span class="tx">简单来说.从文本中抽取一组特征等等。</span><span class="ts">08:59</span></p>
+<figure class="shot"><img src="img/P098/kf082.jpg" alt="画面 09:01" loading="lazy"><figcaption>画面 09:01</figcaption></figure>
+<p><span class="tx">然后经过很多步骤后，最终，举个例子。</span><span class="ts">09:02</span></p>
+<figure class="shot"><img src="img/P098/kf083.jpg" alt="画面 09:04" loading="lazy"><figcaption>画面 09:04</figcaption></figure>
+<p><span class="tx">得到一个从英文到法文的文本翻译。</span><span class="ts">09:05</span></p>
+<figure class="shot"><img src="img/P098/kf084.jpg" alt="画面 09:07" loading="lazy"><figcaption>画面 09:07</figcaption></figure>
+<p><span class="tx">对于机器翻译来说。</span><span class="ts">09:08</span></p>
+<p><span class="tx">你可以获取很多英文和法文对应的文本对。</span><span class="ts">09:10</span></p>
+<figure class="shot"><img src="img/P098/kf085.jpg" alt="画面 09:12" loading="lazy"><figcaption>画面 09:12</figcaption></figure>
+<p><span class="tx">所以端到端深度学习在机器翻译领域非常有效。</span><span class="ts">09:14</span></p>
+<figure class="shot"><img src="img/P098/kf086.jpg" alt="画面 09:16" loading="lazy"><figcaption>画面 09:16</figcaption></figure>
+<p><span class="tx">那是因为今天。</span><span class="ts">09:18</span></p>
+<figure class="shot"><img src="img/P098/kf087.jpg" alt="画面 09:20" loading="lazy"><figcaption>画面 09:20</figcaption></figure>
+<p><span class="tx">收集大量（X,Y）英文和法文对应的。</span><span class="ts">09:21</span></p>
+<p><span class="tx">文本对的数据集是可行的。</span><span class="ts">09:25</span></p>
+<figure class="shot"><img src="img/P098/kf088.jpg" alt="画面 09:27" loading="lazy"><figcaption>画面 09:27</figcaption></figure>
+<p><span class="tx">在这个例子里。</span><span class="ts">09:29</span></p>
+<p><span class="tx">端到端的深度学习效果很好。</span><span class="ts">09:30</span></p>
+<p><span class="tx">最后一个例子，假设你。</span><span class="ts">09:33</span></p>
+<p><span class="tx">想通过查看儿童手掌的 x 光图片。</span><span class="ts">09:36</span></p>
+<figure class="shot"><img src="img/P098/kf089.jpg" alt="画面 09:37" loading="lazy"><figcaption>画面 09:37</figcaption></figure>
+<p><span class="tx">来估计这个儿童的年龄。</span><span class="ts">09:39</span></p>
+<p><span class="tx">你知道吗，我第一次听说这个问题的时候。</span><span class="ts">09:41</span></p>
+<p><span class="tx">我以为这是一个非常酷的犯罪场景调查的问题。</span><span class="ts">09:42</span></p>
+<figure class="shot"><img src="img/P098/kf090.jpg" alt="画面 09:44" loading="lazy"><figcaption>画面 09:44</figcaption></figure>
+<p><span class="tx">你可能悲剧性地发现了一个的孩子的骨架。</span><span class="ts">09:46</span></p>
+<figure class="shot"><img src="img/P098/kf091.jpg" alt="画面 09:48" loading="lazy"><figcaption>画面 09:48</figcaption></figure>
+<p><span class="tx">想分析出这个孩子的年龄。</span><span class="ts">09:49</span></p>
+<p><span class="tx">事实上，通过手掌的 x 光图片估计儿童的年龄。</span><span class="ts">09:51</span></p>
+<figure class="shot"><img src="img/P098/kf092.jpg" alt="画面 09:53" loading="lazy"><figcaption>画面 09:53</figcaption></figure>
+<p><span class="tx">的典型应用场景。</span><span class="ts">09:55</span></p>
+<p><span class="tx">比我想象的犯罪场景调查要普通很多。</span><span class="ts">09:57</span></p>
+<figure class="shot"><img src="img/P098/kf093.jpg" alt="画面 09:59" loading="lazy"><figcaption>画面 09:59</figcaption></figure>
+<p><span class="tx">事实上，儿科医生使用。</span><span class="ts">10:00</span></p>
+<figure class="shot"><img src="img/P098/kf094.jpg" alt="画面 10:02" loading="lazy"><figcaption>画面 10:02</figcaption></figure>
+<p><span class="tx">这个工具去评估一个儿童是否健康成长。</span><span class="ts">10:03</span></p>
+<figure class="shot"><img src="img/P098/kf095.jpg" alt="画面 10:05" loading="lazy"><figcaption>画面 10:05</figcaption></figure>
+<p><span class="tx">如果使用非端到端的方法解决这个问题。</span><span class="ts">10:07</span></p>
+<figure class="shot"><img src="img/P098/kf096.jpg" alt="画面 10:09" loading="lazy"><figcaption>画面 10:09</figcaption></figure>
+<p><span class="tx">是从一个图片中分割出或识别出骨骼。</span><span class="ts">10:10</span></p>
+<figure class="shot"><img src="img/P098/kf097.jpg" alt="画面 10:12" loading="lazy"><figcaption>画面 10:12</figcaption></figure>
+<p><span class="tx">就是尝试着识别这个骨头部分在哪里。</span><span class="ts">10:15</span></p>
+<p><span class="tx">另外一个骨头部分在哪里。</span><span class="ts">10:17</span></p>
+<p><span class="tx">还有一个骨头部分在哪里等等。</span><span class="ts">10:18</span></p>
+<figure class="shot"><img src="img/P098/kf098.jpg" alt="画面 10:19" loading="lazy"><figcaption>画面 10:19</figcaption></figure>
+<p><span class="tx">基于不同骨骼的长度。</span><span class="ts">10:21</span></p>
+<p><span class="tx">你可以大概从表中查找到儿童手掌的平均骨骼长度。</span><span class="ts">10:23</span></p>
+<figure class="shot"><img src="img/P098/kf099.jpg" alt="画面 10:25" loading="lazy"><figcaption>画面 10:25</figcaption></figure>
+<p><span class="tx">然后用这个信息来估计这个儿童的年龄。</span><span class="ts">10:27</span></p>
+<figure class="shot"><img src="img/P098/kf100.jpg" alt="画面 10:29" loading="lazy"><figcaption>画面 10:29</figcaption></figure>
+<p><span class="tx">这样的方法实际上很有效。</span><span class="ts">10:31</span></p>
+<p><span class="tx">相反，如果你想直接人图片联系到孩子的年龄。</span><span class="ts">10:33</span></p>
+<figure class="shot"><img src="img/P098/kf101.jpg" alt="画面 10:35" loading="lazy"><figcaption>画面 10:35</figcaption></figure>
+<p><span class="tx">你需要很多数据，而且基于我的了解。</span><span class="ts">10:38</span></p>
+<figure class="shot"><img src="img/P098/kf102.jpg" alt="画面 10:40" loading="lazy"><figcaption>画面 10:40</figcaption></figure>
+<p><span class="tx">这种方法现今不太可行，就是。</span><span class="ts">10:43</span></p>
+<figure class="shot"><img src="img/P098/kf103.jpg" alt="画面 10:45" loading="lazy"><figcaption>画面 10:45</figcaption></figure>
+<p><span class="tx">因为没有足够的数据去支持端到端的训练。</span><span class="ts">10:46</span></p>
+<figure class="shot"><img src="img/P098/kf104.jpg" alt="画面 10:48" loading="lazy"><figcaption>画面 10:48</figcaption></figure>
+<p><span class="tx">相反，你能够想象其实我们可以把这个问题分成两步。</span><span class="ts">10:51</span></p>
+<figure class="shot"><img src="img/P098/kf105.jpg" alt="画面 10:53" loading="lazy"><figcaption>画面 10:53</figcaption></figure>
+<p><span class="tx">第一步是相对简单的方法。</span><span class="ts">10:57</span></p>
+<p><span class="tx">也许你不需要特别多的数据。</span><span class="ts">10:59</span></p>
+<figure class="shot"><img src="img/P098/kf106.jpg" alt="画面 10:59" loading="lazy"><figcaption>画面 10:59</figcaption></figure>
+<p><span class="tx">也许你不需要特别多的 X 光图片数据去分割出骨骼。</span><span class="ts">11:01</span></p>
+<figure class="shot"><img src="img/P098/kf107.jpg" alt="画面 11:03" loading="lazy"><figcaption>画面 11:03</figcaption></figure>
+<p><span class="tx">然后第二步，收集统计儿童手掌的信息。</span><span class="ts">11:04</span></p>
+<figure class="shot"><img src="img/P098/kf108.jpg" alt="画面 11:06" loading="lazy"><figcaption>画面 11:06</figcaption></figure>
+<p><span class="tx">你也能基于不多的数据，得到比较准确的评估。</span><span class="ts">11:09</span></p>
+<figure class="shot"><img src="img/P098/kf109.jpg" alt="画面 11:11" loading="lazy"><figcaption>画面 11:11</figcaption></figure>
+<p><span class="tx">所以，这种多步的方法看起来很有前景。</span><span class="ts">11:12</span></p>
+<figure class="shot"><img src="img/P098/kf110.jpg" alt="画面 11:14" loading="lazy"><figcaption>画面 11:14</figcaption></figure>
+<p><span class="tx">可能比端到端的方法更可行。</span><span class="ts">11:15</span></p>
+<p><span class="tx">除非你可以获取支持端到端学习的更多的数据。</span><span class="ts">11:17</span></p>
+<figure class="shot"><img src="img/P098/kf111.jpg" alt="画面 11:19" loading="lazy"><figcaption>画面 11:19</figcaption></figure>
+<p><span class="tx">所以，如果端到端深度学习可行。</span><span class="ts">11:21</span></p>
+<p><span class="tx">可以非常有效和简化系统，且。</span><span class="ts">11:23</span></p>
+<p><span class="tx">不用建立很多手工设计的单个组件。</span><span class="ts">11:27</span></p>
+<p><span class="tx">但是它不是万能的。</span><span class="ts">11:31</span></p>
+<p><span class="tx">它并不总是有效。</span><span class="ts">11:33</span></p>
+<p><span class="tx">在下一个视频中。</span><span class="ts">11:35</span></p>
+<p><span class="tx">我想与大家更系统地讨论，什么时候你应该。</span><span class="ts">11:36</span></p>
+<p><span class="tx">或不应该使用端到端的深度学习，以及如何。</span><span class="ts">11:40</span></p>
+<p><span class="tx">把这些复杂的机器学习系统拼凑起来。</span><span class="ts">11:43</span></p>
+</main>
+<nav class="pager"><a href="P097.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P099.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 222 个带时间戳的段落、111 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P097.html" title="上一讲">↑</a><a href="P099.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

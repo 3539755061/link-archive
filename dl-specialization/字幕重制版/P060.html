@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 60 讲 2.3 指数加权平均 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 改善深层神经网络</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 60 讲 2.3 指数加权平均</h1>
+<p class="lead"><span>课程二 改善深层神经网络</span><span>第二周</span><span>5:58</span><span>分 P 60</span><span>100 段</span><span>46 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P059.html">← 上一讲</a><span class="mid">第 60 / 184 讲</span><a class="next" href="P061.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">我想向你们展示几个优化算法。</span><span class="ts">00:00</span></p>
+<p><span class="tx">它们比梯度下降更有效率。</span><span class="ts">00:03</span></p>
+<p><span class="tx">为了理解这些算法。</span><span class="ts">00:05</span></p>
+<p><span class="tx">你需要用到一种叫做指数加权平均的操作。</span><span class="ts">00:07</span></p>
+<p><span class="tx">在统计学上也被称为指数加权滑动平均。</span><span class="ts">00:12</span></p>
+<p><span class="tx">我们首先来看一下这个概念。</span><span class="ts">00:16</span></p>
+<p><span class="tx">然后我们将要使用这个概念来构建更复杂的优化算法。</span><span class="ts">00:17</span></p>
+<p><span class="tx">虽然现在我住在美国。</span><span class="ts">00:22</span></p>
+<p><span class="tx">但我是在伦敦出生的。</span><span class="ts">00:24</span></p>
+<figure class="shot"><img src="img/P060/kf001.jpg" alt="画面 00:24" loading="lazy"><figcaption>画面 00:24</figcaption></figure>
+<p><span class="tx">所以在这个例子中我将使用伦敦去年每天的温度作为例子。</span><span class="ts">00:26</span></p>
+<figure class="shot"><img src="img/P060/kf002.jpg" alt="画面 00:28" loading="lazy"><figcaption>画面 00:28</figcaption></figure>
+<p><span class="tx">比如在1月1日。</span><span class="ts">00:32</span></p>
+<p><span class="tx">温度是40华氏度。</span><span class="ts">00:33</span></p>
+<figure class="shot"><img src="img/P060/kf003.jpg" alt="画面 00:34" loading="lazy"><figcaption>画面 00:34</figcaption></figure>
+<p><span class="tx">我知道现在世界上大部分地区都使用摄氏度了。</span><span class="ts">00:36</span></p>
+<p><span class="tx">但是我所在的美国是使用华氏度的。</span><span class="ts">00:38</span></p>
+<figure class="shot"><img src="img/P060/kf004.jpg" alt="画面 00:40" loading="lazy"><figcaption>画面 00:40</figcaption></figure>
+<p><span class="tx">这个温度相当于4摄氏度。</span><span class="ts">00:42</span></p>
+<p><span class="tx">在1月2日。</span><span class="ts">00:44</span></p>
+<figure class="shot"><img src="img/P060/kf005.jpg" alt="画面 00:44" loading="lazy"><figcaption>画面 00:44</figcaption></figure>
+<p><span class="tx">温度是9摄氏度等等。</span><span class="ts">00:47</span></p>
+<p><span class="tx">到了年中的时候。</span><span class="ts">00:49</span></p>
+<p><span class="tx">因为一年有365天。</span><span class="ts">00:51</span></p>
+<p><span class="tx">所以年中差不多是第180天大约在5月末。</span><span class="ts">00:53</span></p>
+<figure class="shot"><img src="img/P060/kf006.jpg" alt="画面 00:55" loading="lazy"><figcaption>画面 00:55</figcaption></figure>
+<p><span class="tx">那时候的温度大概是60华氏度也就是15摄氏度等等。</span><span class="ts">00:57</span></p>
+<figure class="shot"><img src="img/P060/kf007.jpg" alt="画面 00:59" loading="lazy"><figcaption>画面 00:59</figcaption></figure>
+<p><span class="tx">进入夏天后越来越暖和而1月的时候还是比较冷的。</span><span class="ts">01:01</span></p>
+<figure class="shot"><img src="img/P060/kf008.jpg" alt="画面 01:03" loading="lazy"><figcaption>画面 01:03</figcaption></figure>
+<p><span class="tx">如果你把这些数据画出来就会得到这样一张图。</span><span class="ts">01:06</span></p>
+<figure class="shot"><img src="img/P060/kf009.jpg" alt="画面 01:08" loading="lazy"><figcaption>画面 01:08</figcaption></figure>
+<p><span class="tx">第一天就是1月份的某一天。</span><span class="ts">01:09</span></p>
+<figure class="shot"><img src="img/P060/kf010.jpg" alt="画面 01:11" loading="lazy"><figcaption>画面 01:11</figcaption></figure>
+<p><span class="tx">这里开始是夏天。</span><span class="ts">01:13</span></p>
+<p><span class="tx">这里就是年末。</span><span class="ts">01:14</span></p>
+<p><span class="tx">大约是12月底。</span><span class="ts">01:16</span></p>
+<p><span class="tx">这里是年中接近夏天的时候。</span><span class="ts">01:21</span></p>
+<p><span class="tx">这里就是年末的时候的数据。</span><span class="ts">01:22</span></p>
+<p><span class="tx">这些数据看起来好像有些噪声如果你想要计算数据的趋势。</span><span class="ts">01:25</span></p>
+<figure class="shot"><img src="img/P060/kf011.jpg" alt="画面 01:27" loading="lazy"><figcaption>画面 01:27</figcaption></figure>
+<p><span class="tx">即温度的局部平均或滑动平均。</span><span class="ts">01:30</span></p>
+<figure class="shot"><img src="img/P060/kf012.jpg" alt="画面 01:32" loading="lazy"><figcaption>画面 01:32</figcaption></figure>
+<p><span class="tx">你可以这样做。</span><span class="ts">01:36</span></p>
+<p><span class="tx">之后每一天。</span><span class="ts">01:42</span></p>
+<p><span class="tx">我们先用0.9乘以之前的值。</span><span class="ts">01:44</span></p>
+<p><span class="tx">再加上0.1乘以当天的温度。</span><span class="ts">01:50</span></p>
+<figure class="shot"><img src="img/P060/kf013.jpg" alt="画面 01:52" loading="lazy"><figcaption>画面 01:52</figcaption></figure>
+<p><span class="tx">这里的01就是第一天的温度。</span><span class="ts">01:54</span></p>
+<p><span class="tx">对于第二天我们仍然使用加权平均。</span><span class="ts">01:58</span></p>
+<figure class="shot"><img src="img/P060/kf014.jpg" alt="画面 02:00" loading="lazy"><figcaption>画面 02:00</figcaption></figure>
+<p><span class="tx">即0.9乘以之前的值再加上0.1乘以今天的温度。</span><span class="ts">02:02</span></p>
+<figure class="shot"><img src="img/P060/kf015.jpg" alt="画面 02:04" loading="lazy"><figcaption>画面 02:04</figcaption></figure>
+<figure class="shot"><img src="img/P060/kf016.jpg" alt="画面 02:11" loading="lazy"><figcaption>画面 02:11</figcaption></figure>
+<p><span class="tx">计算某天的 V 值更通用的公式是，0.9乘以前一天的 V。</span><span class="ts">02:13</span></p>
+<figure class="shot"><img src="img/P060/kf017.jpg" alt="画面 02:15" loading="lazy"><figcaption>画面 02:15</figcaption></figure>
+<p><span class="tx">加上0.1乘以当天的温度。</span><span class="ts">02:21</span></p>
+<figure class="shot"><img src="img/P060/kf018.jpg" alt="画面 02:23" loading="lazy"><figcaption>画面 02:23</figcaption></figure>
+<p><span class="tx">如果你这样计算并把结果用红色画出来。</span><span class="ts">02:26</span></p>
+<figure class="shot"><img src="img/P060/kf019.jpg" alt="画面 02:28" loading="lazy"><figcaption>画面 02:28</figcaption></figure>
+<p><span class="tx">你就会得到。</span><span class="ts">02:29</span></p>
+<p><span class="tx">一个滑动平均的图。</span><span class="ts">02:30</span></p>
+<p><span class="tx">称为每日温度的指数加权平均。</span><span class="ts">02:33</span></p>
+<p><span class="tx">因此我们来看一下之前幻灯片的公式。</span><span class="ts">02:37</span></p>
+<figure class="shot"><img src="img/P060/kf020.jpg" alt="画面 02:39" loading="lazy"><figcaption>画面 02:39</figcaption></figure>
+<p><span class="tx">就是 Vt 等于。</span><span class="ts">02:40</span></p>
+<figure class="shot"><img src="img/P060/kf021.jpg" alt="画面 02:42" loading="lazy"><figcaption>画面 02:42</figcaption></figure>
+<p><span class="tx">我们现在把它换成参数。</span><span class="ts">02:45</span></p>
+<p><span class="tx">之前使用的是0.1现在把它换成（1-β）*0。</span><span class="ts">02:52</span></p>
+<figure class="shot"><img src="img/P060/kf022.jpg" alt="画面 02:54" loading="lazy"><figcaption>画面 02:54</figcaption></figure>
+<figure class="shot"><img src="img/P060/kf023.jpg" alt="画面 02:59" loading="lazy"><figcaption>画面 02:59</figcaption></figure>
+<p><span class="tx">出于我们之后会讲的某些原因。</span><span class="ts">03:01</span></p>
+<p><span class="tx">当你计算这个公式的时候你可以认为 Vt 近似于。</span><span class="ts">03:04</span></p>
+<figure class="shot"><img src="img/P060/kf024.jpg" alt="画面 03:06" loading="lazy"><figcaption>画面 03:06</figcaption></figure>
+<p><span class="tx">1/（1-β）天温度的平均。</span><span class="ts">03:14</span></p>
+<figure class="shot"><img src="img/P060/kf025.jpg" alt="画面 03:16" loading="lazy"><figcaption>画面 03:16</figcaption></figure>
+<p><span class="tx">举例来说当β=0.9的时候。</span><span class="ts">03:22</span></p>
+<figure class="shot"><img src="img/P060/kf026.jpg" alt="画面 03:24" loading="lazy"><figcaption>画面 03:24</figcaption></figure>
+<p><span class="tx">你可以认为它是前10天的气温平均值。</span><span class="ts">03:27</span></p>
+<figure class="shot"><img src="img/P060/kf027.jpg" alt="画面 03:29" loading="lazy"><figcaption>画面 03:29</figcaption></figure>
+<p><span class="tx">这就是这条红线。</span><span class="ts">03:33</span></p>
+<p><span class="tx">我们把β设置为非常接近1的值。</span><span class="ts">03:38</span></p>
+<p><span class="tx">就得到了50。</span><span class="ts">03:47</span></p>
+<p><span class="tx">这相当于粗略计算了。</span><span class="ts">03:49</span></p>
+<p><span class="tx">前50天气温的平均值。</span><span class="ts">03:52</span></p>
+<p><span class="tx">如果把它画出来就会得到这条绿色的线。</span><span class="ts">03:55</span></p>
+<figure class="shot"><img src="img/P060/kf028.jpg" alt="画面 03:57" loading="lazy"><figcaption>画面 03:57</figcaption></figure>
+<p><span class="tx">有几个点需要注意当β的值很大的时候。</span><span class="ts">03:59</span></p>
+<figure class="shot"><img src="img/P060/kf029.jpg" alt="画面 04:01" loading="lazy"><figcaption>画面 04:01</figcaption></figure>
+<p><span class="tx">你得到的曲线会更平滑。</span><span class="ts">04:02</span></p>
+<figure class="shot"><img src="img/P060/kf030.jpg" alt="画面 04:04" loading="lazy"><figcaption>画面 04:04</figcaption></figure>
+<p><span class="tx">因为你对更多天数的温度做了平均处理。</span><span class="ts">04:05</span></p>
+<figure class="shot"><img src="img/P060/kf031.jpg" alt="画面 04:07" loading="lazy"><figcaption>画面 04:07</figcaption></figure>
+<p><span class="tx">因此曲线就。</span><span class="ts">04:08</span></p>
+<p><span class="tx">波动更小更加平滑。</span><span class="ts">04:09</span></p>
+<p><span class="tx">但另一方面这个曲线会右移。</span><span class="ts">04:11</span></p>
+<p><span class="tx">因为你在一个更大的窗口内计算平均温度。</span><span class="ts">04:15</span></p>
+<figure class="shot"><img src="img/P060/kf032.jpg" alt="画面 04:17" loading="lazy"><figcaption>画面 04:17</figcaption></figure>
+<p><span class="tx">通过在更大的窗口内计算平均。</span><span class="ts">04:19</span></p>
+<p><span class="tx">这个指数加权平均的公式。</span><span class="ts">04:21</span></p>
+<figure class="shot"><img src="img/P060/kf033.jpg" alt="画面 04:21" loading="lazy"><figcaption>画面 04:21</figcaption></figure>
+<p><span class="tx">在温度变化时。</span><span class="ts">04:25</span></p>
+<p><span class="tx">适应地更加缓慢。</span><span class="ts">04:26</span></p>
+<figure class="shot"><img src="img/P060/kf034.jpg" alt="画面 04:27" loading="lazy"><figcaption>画面 04:27</figcaption></figure>
+<p><span class="tx">这就造成了一些延迟。</span><span class="ts">04:28</span></p>
+<p><span class="tx">原因是当β=0.98的时候。</span><span class="ts">04:30</span></p>
+<figure class="shot"><img src="img/P060/kf035.jpg" alt="画面 04:32" loading="lazy"><figcaption>画面 04:32</figcaption></figure>
+<p><span class="tx">之前的值具有更大的权重而当前值的权重就非常小。</span><span class="ts">04:34</span></p>
+<figure class="shot"><img src="img/P060/kf036.jpg" alt="画面 04:36" loading="lazy"><figcaption>画面 04:36</figcaption></figure>
+<p><span class="tx">所以当温度变化的时候。</span><span class="ts">04:41</span></p>
+<figure class="shot"><img src="img/P060/kf037.jpg" alt="画面 04:41" loading="lazy"><figcaption>画面 04:41</figcaption></figure>
+<p><span class="tx">温度上升或者下降。</span><span class="ts">04:43</span></p>
+<p><span class="tx">这个指数加权平均。</span><span class="ts">04:44</span></p>
+<p><span class="tx">在β较大时就会适应得更慢。</span><span class="ts">04:46</span></p>
+<p><span class="tx">我们来试试另一个值。</span><span class="ts">04:49</span></p>
+<p><span class="tx">让的值取另一个极端。</span><span class="ts">04:52</span></p>
+<p><span class="tx">比如0.5。</span><span class="ts">04:54</span></p>
+<p><span class="tx">那么由右边的公式。</span><span class="ts">04:55</span></p>
+<p><span class="tx">这就变成了只对两天进行平均。</span><span class="ts">04:59</span></p>
+<p><span class="tx">如果画出来就会得到黄色的线。</span><span class="ts">05:04</span></p>
+<p><span class="tx">由于仅仅平均两天的气温。</span><span class="ts">05:07</span></p>
+<figure class="shot"><img src="img/P060/kf038.jpg" alt="画面 05:08" loading="lazy"><figcaption>画面 05:08</figcaption></figure>
+<p><span class="tx">即只在很小的窗口内计算平均。</span><span class="ts">05:10</span></p>
+<figure class="shot"><img src="img/P060/kf039.jpg" alt="画面 05:12" loading="lazy"><figcaption>画面 05:12</figcaption></figure>
+<p><span class="tx">得到结果中会有更多的噪声。</span><span class="ts">05:13</span></p>
+<p><span class="tx">更容易受到异常值的影响。</span><span class="ts">05:14</span></p>
+<p><span class="tx">但它可以更快地适应温度变化。</span><span class="ts">05:16</span></p>
+<figure class="shot"><img src="img/P060/kf040.jpg" alt="画面 05:18" loading="lazy"><figcaption>画面 05:18</figcaption></figure>
+<p><span class="tx">使用这个公式就可以实现指数加权平均。</span><span class="ts">05:20</span></p>
+<figure class="shot"><img src="img/P060/kf041.jpg" alt="画面 05:22" loading="lazy"><figcaption>画面 05:22</figcaption></figure>
+<p><span class="tx">在统计学中它被称为。</span><span class="ts">05:25</span></p>
+<p><span class="tx">指数加权滑动平均。</span><span class="ts">05:27</span></p>
+<figure class="shot"><img src="img/P060/kf042.jpg" alt="画面 05:27" loading="lazy"><figcaption>画面 05:27</figcaption></figure>
+<p><span class="tx">我们把它简称为指数加权平均。</span><span class="ts">05:29</span></p>
+<figure class="shot"><img src="img/P060/kf043.jpg" alt="画面 05:31" loading="lazy"><figcaption>画面 05:31</figcaption></figure>
+<p><span class="tx">通过调整这个参数。</span><span class="ts">05:33</span></p>
+<p><span class="tx">也就是我们之后会在学习算法中看到的一个超参数。</span><span class="ts">05:36</span></p>
+<figure class="shot"><img src="img/P060/kf044.jpg" alt="画面 05:38" loading="lazy"><figcaption>画面 05:38</figcaption></figure>
+<p><span class="tx">就可以得到略微不同的收效。</span><span class="ts">05:40</span></p>
+<p><span class="tx">通常取中间的某个值效果最好。</span><span class="ts">05:42</span></p>
+<figure class="shot"><img src="img/P060/kf045.jpg" alt="画面 05:42" loading="lazy"><figcaption>画面 05:42</figcaption></figure>
+<p><span class="tx">也就是这里的红色的曲线。</span><span class="ts">05:45</span></p>
+<p><span class="tx">它对温度的平均比绿色或者黄色的曲线更好。</span><span class="ts">05:47</span></p>
+<figure class="shot"><img src="img/P060/kf046.jpg" alt="画面 05:49" loading="lazy"><figcaption>画面 05:49</figcaption></figure>
+<p><span class="tx">现在我们已经学习了如何计算指数加权平均。</span><span class="ts">05:51</span></p>
+<p><span class="tx">在接下来的视频中我们来直观地理解一下它的本质。</span><span class="ts">05:55</span></p>
+</main>
+<nav class="pager"><a href="P059.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P061.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 100 个带时间戳的段落、46 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P059.html" title="上一讲">↑</a><a href="P061.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

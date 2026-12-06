@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 137 讲 3.14 u-net 结构 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程四 卷积神经网络</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 137 讲 3.14 u-net 结构</h1>
+<p class="lead"><span>课程四 卷积神经网络</span><span>第三周</span><span>7:41</span><span>分 P 137</span><span>76 段</span><span>84 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P136.html">← 上一讲</a><span class="mid">第 137 / 184 讲</span><a class="next" href="P138.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">我发现单元架构对我从事过的许多应用程序都很有用，这是最重要和最重要的一个。</span><span class="ts">00:04</span></p>
+<figure class="shot"><img src="img/P137/kf001.jpg" alt="画面 00:03" loading="lazy"><figcaption>画面 00:03</figcaption></figure>
+<p><span class="tx">当今计算机视觉的基础神经网络架构。</span><span class="ts">00:11</span></p>
+<p><span class="tx">因此,不在本视频中让我们深入了解 U-Net 的工作原理。</span><span class="ts">00:15</span></p>
+<p><span class="tx">因此，不让我们深入了解 U-Net 的工作原理在本视频中。</span><span class="ts">00:19</span></p>
+<p><span class="tx">这就是 U-Net 的样子。</span><span class="ts">00:20</span></p>
+<p><span class="tx">我知道这张照片中发生了很多事情，好的，我们将把它分解并一步一步地逐步完成。</span><span class="ts">00:22</span></p>
+<figure class="shot"><img src="img/P137/kf002.jpg" alt="画面 00:24" loading="lazy"><figcaption>画面 00:24</figcaption></figure>
+<p><span class="tx">但我想快速向您展示单元架构的最终结果。</span><span class="ts">00:28</span></p>
+<figure class="shot"><img src="img/P137/kf003.jpg" alt="画面 00:30" loading="lazy"><figcaption>画面 00:30</figcaption></figure>
+<p><span class="tx">顺便说一句，这也是它被称为单位的原因，因为当你这样画它时，它看起来很像一个。</span><span class="ts">00:34</span></p>
+<figure class="shot"><img src="img/P137/kf004.jpg" alt="画面 00:36" loading="lazy"><figcaption>画面 00:36</figcaption></figure>
+<figure class="shot"><img src="img/P137/kf005.jpg" alt="画面 00:39" loading="lazy"><figcaption>画面 00:39</figcaption></figure>
+<p><span class="tx">但是，让我们将其分解并一次构建一个备份。</span><span class="ts">00:41</span></p>
+<figure class="shot"><img src="img/P137/kf006.jpg" alt="画面 00:43" loading="lazy"><figcaption>画面 00:43</figcaption></figure>
+<p><span class="tx">所以我们要确保我们知道这张图中发生的所有事情实际上在做什么 SkipConnection。</span><span class="ts">00:46</span></p>
+<figure class="shot"><img src="img/P137/kf007.jpg" alt="画面 00:48" loading="lazy"><figcaption>画面 00:48</figcaption></figure>
+<figure class="shot"><img src="img/P137/kf008.jpg" alt="画面 00:53" loading="lazy"><figcaption>画面 00:53</figcaption></figure>
+<p><span class="tx">他们在写原始单元论文时，正在考虑生物医学图像分割的应用有趣的是。</span><span class="ts">00:57</span></p>
+<figure class="shot"><img src="img/P137/kf009.jpg" alt="画面 00:59" loading="lazy"><figcaption>画面 00:59</figcaption></figure>
+<figure class="shot"><img src="img/P137/kf010.jpg" alt="画面 01:02" loading="lazy"><figcaption>画面 01:02</figcaption></figure>
+<p><span class="tx">真正分割医学图像。</span><span class="ts">01:05</span></p>
+<p><span class="tx">语义分割应用程序也很有用：但事实证明，这些想法对许多其他计算机视觉。</span><span class="ts">01:07</span></p>
+<figure class="shot"><img src="img/P137/kf011.jpg" alt="画面 01:09" loading="lazy"><figcaption>画面 01:09</figcaption></figure>
+<figure class="shot"><img src="img/P137/kf012.jpg" alt="画面 01:13" loading="lazy"><figcaption>画面 01:13</figcaption></figure>
+<p><span class="tx">所以单元的输入是一个图像，比方说，是。</span><span class="ts">01:14</span></p>
+<figure class="shot"><img src="img/P137/kf013.jpg" alt="画面 01:16" loading="lazy"><figcaption>画面 01:16</figcaption></figure>
+<p><span class="tx">h×W×3，对于三个通道 RGB 通道。</span><span class="ts">01:19</span></p>
+<figure class="shot"><img src="img/P137/kf014.jpg" alt="画面 01:21" loading="lazy"><figcaption>画面 01:21</figcaption></figure>
+<figure class="shot"><img src="img/P137/kf015.jpg" alt="画面 01:27" loading="lazy"><figcaption>画面 01:27</figcaption></figure>
+<p><span class="tx">我知道以前我们采用神经网络层并将它们绘制成三个像这样的。</span><span class="ts">01:31</span></p>
+<figure class="shot"><img src="img/P137/kf016.jpg" alt="画面 01:33" loading="lazy"><figcaption>画面 01:33</figcaption></figure>
+<p><span class="tx">D 块，这可能是 h 增加 w 增加3。</span><span class="ts">01:37</span></p>
+<figure class="shot"><img src="img/P137/kf017.jpg" alt="画面 01:39" loading="lazy"><figcaption>画面 01:39</figcaption></figure>
+<p><span class="tx">但是为了使单元图看起来更简单，可以想象一下只看这个边缘。</span><span class="ts">01:43</span></p>
+<figure class="shot"><img src="img/P137/kf018.jpg" alt="画面 01:45" loading="lazy"><figcaption>画面 01:45</figcaption></figure>
+<figure class="shot"><img src="img/P137/kf019.jpg" alt="画面 01:48" loading="lazy"><figcaption>画面 01:48</figcaption></figure>
+<p><span class="tx">所以你看到的就是这个。</span><span class="ts">01:50</span></p>
+<p><span class="tx">其余的都隐藏在我绘制的这个深蓝色矩形后面。</span><span class="ts">01:52</span></p>
+<figure class="shot"><img src="img/P137/kf020.jpg" alt="画面 01:54" loading="lazy"><figcaption>画面 01:54</figcaption></figure>
+<p><span class="tx">这就是它。</span><span class="ts">02:00</span></p>
+<p><span class="tx">高度 h 和宽度是三对，通道数是 a。this 的高度是。</span><span class="ts">02:02</span></p>
+<figure class="shot"><img src="img/P137/kf021.jpg" alt="画面 02:04" loading="lazy"><figcaption>画面 02:04</figcaption></figure>
+<figure class="shot"><img src="img/P137/kf022.jpg" alt="画面 02:09" loading="lazy"><figcaption>画面 02:09</figcaption></figure>
+<p><span class="tx">所以看起来很瘦。</span><span class="ts">02:11</span></p>
+<p><span class="tx">所以为了简化单元图，我将使用这些矩形而不是三个。</span><span class="ts">02:13</span></p>
+<figure class="shot"><img src="img/P137/kf023.jpg" alt="画面 02:15" loading="lazy"><figcaption>画面 02:15</figcaption></figure>
+<p><span class="tx">形状来说明算法。</span><span class="ts">02:18</span></p>
+<figure class="shot"><img src="img/P137/kf024.jpg" alt="画面 02:20" loading="lazy"><figcaption>画面 02:20</figcaption></figure>
+<p><span class="tx">现在，单元的第一部分使用正常的前馈神经网络卷积层。</span><span class="ts">02:21</span></p>
+<figure class="shot"><img src="img/P137/kf025.jpg" alt="画面 02:23" loading="lazy"><figcaption>画面 02:23</figcaption></figure>
+<p><span class="tx">所以我将使用黑色箭头来表示卷积层，然后是值激活函数。</span><span class="ts">02:27</span></p>
+<figure class="shot"><img src="img/P137/kf026.jpg" alt="画面 02:29" loading="lazy"><figcaption>画面 02:29</figcaption></figure>
+<figure class="shot"><img src="img/P137/kf027.jpg" alt="画面 02:35" loading="lazy"><figcaption>画面 02:35</figcaption></figure>
+<p><span class="tx">也许我们会说，我们增加了一点通道的数量，但是尺寸仍然是高比宽多一点所以下一层，七。</span><span class="ts">02:36</span></p>
+<figure class="shot"><img src="img/P137/kf028.jpg" alt="画面 02:38" loading="lazy"><figcaption>画面 02:38</figcaption></figure>
+<figure class="shot"><img src="img/P137/kf029.jpg" alt="画面 02:43" loading="lazy"><figcaption>画面 02:43</figcaption></figure>
+<p><span class="tx">通道，然后是另一个具有相当激活函数的卷积层。</span><span class="ts">02:45</span></p>
+<figure class="shot"><img src="img/P137/kf030.jpg" alt="画面 02:47" loading="lazy"><figcaption>画面 02:47</figcaption></figure>
+<p><span class="tx">现在我们还处于神经网络的前半部分。</span><span class="ts">02:52</span></p>
+<figure class="shot"><img src="img/P137/kf031.jpg" alt="画面 02:54" loading="lazy"><figcaption>画面 02:54</figcaption></figure>
+<p><span class="tx">我们将使用 Maxpooling 来减少高度和宽度。</span><span class="ts">02:56</span></p>
+<figure class="shot"><img src="img/P137/kf032.jpg" alt="画面 02:58" loading="lazy"><figcaption>画面 02:58</figcaption></figure>
+<p><span class="tx">也许你最终会得到一组高度和宽度较低的激活，但可能是一个贴纸，月所以通道的数量正在增。</span><span class="ts">03:00</span></p>
+<figure class="shot"><img src="img/P137/kf033.jpg" alt="画面 03:02" loading="lazy"><figcaption>画面 03:02</figcaption></figure>
+<figure class="shot"><img src="img/P137/kf034.jpg" alt="画面 03:06" loading="lazy"><figcaption>画面 03:06</figcaption></figure>
+<p><span class="tx">然后我们有两层带有无线电激活函数的正常脚前向卷积，然后再次提供。</span><span class="ts">03:10</span></p>
+<figure class="shot"><img src="img/P137/kf035.jpg" alt="画面 03:12" loading="lazy"><figcaption>画面 03:12</figcaption></figure>
+<figure class="shot"><img src="img/P137/kf036.jpg" alt="画面 03:17" loading="lazy"><figcaption>画面 03:17</figcaption></figure>
+<p><span class="tx">所以你明自了，对。</span><span class="ts">03:20</span></p>
+<figure class="shot"><img src="img/P137/kf037.jpg" alt="画面 03:22" loading="lazy"><figcaption>画面 03:22</figcaption></figure>
+<p><span class="tx">然后你再重复一遍。</span><span class="ts">03:23</span></p>
+<p><span class="tx">所以你最终得到了这个。</span><span class="ts">03:25</span></p>
+<p><span class="tx">到目前为止，这是具有激活函数的普通卷积层，您在早期视频中已经习惯了偶尔使用最大池。</span><span class="ts">03:27</span></p>
+<figure class="shot"><img src="img/P137/kf038.jpg" alt="画面 03:29" loading="lazy"><figcaption>画面 03:29</figcaption></figure>
+<figure class="shot"><img src="img/P137/kf039.jpg" alt="画面 03:35" loading="lazy"><figcaption>画面 03:35</figcaption></figure>
+<p><span class="tx">所以请注意，我处理的这一层的高度现在非常小。</span><span class="ts">03:39</span></p>
+<figure class="shot"><img src="img/P137/kf040.jpg" alt="画面 03:41" loading="lazy"><figcaption>画面 03:41</figcaption></figure>
+<p><span class="tx">因此，我们将开始应用转置卷积层，我将用绿色箭头标记以构建。</span><span class="ts">03:45</span></p>
+<figure class="shot"><img src="img/P137/kf041.jpg" alt="画面 03:47" loading="lazy"><figcaption>画面 03:47</figcaption></figure>
+<figure class="shot"><img src="img/P137/kf042.jpg" alt="画面 03:52" loading="lazy"><figcaption>画面 03:52</figcaption></figure>
+<p><span class="tx">这个神经网络的维度备份。</span><span class="ts">03:55</span></p>
+<figure class="shot"><img src="img/P137/kf043.jpg" alt="画面 03:57" loading="lazy"><figcaption>画面 03:57</figcaption></figure>
+<p><span class="tx">使用第一个转置卷积层或转置卷积层，您将获得一组看起来像这样的激活。因此,。</span><span class="ts">03:58</span></p>
+<figure class="shot"><img src="img/P137/kf044.jpg" alt="画面 04:00" loading="lazy"><figcaption>画面 04:00</figcaption></figure>
+<figure class="shot"><img src="img/P137/kf045.jpg" alt="画面 04:05" loading="lazy"><figcaption>画面 04:05</figcaption></figure>
+<p><span class="tx">在这个例子中，我们没有增加高度和宽度，但我们确实减少了通道数。</span><span class="ts">04:08</span></p>
+<figure class="shot"><img src="img/P137/kf046.jpg" alt="画面 04:10" loading="lazy"><figcaption>画面 04:10</figcaption></figure>
+<figure class="shot"><img src="img/P137/kf047.jpg" alt="画面 04:15" loading="lazy"><figcaption>画面 04:15</figcaption></figure>
+<p><span class="tx">但是你还需要做一件事来构建一个单元，那就是添加我将用这个灰色箭头表示的跳过连接。</span><span class="ts">04:16</span></p>
+<figure class="shot"><img src="img/P137/kf048.jpg" alt="画面 04:18" loading="lazy"><figcaption>画面 04:18</figcaption></figure>
+<figure class="shot"><img src="img/P137/kf049.jpg" alt="画面 04:23" loading="lazy"><figcaption>画面 04:23</figcaption></figure>
+<p><span class="tx">脚本连接的作用是获取这组激活并将其复制到右侧。</span><span class="ts">04:26</span></p>
+<figure class="shot"><img src="img/P137/kf050.jpg" alt="画面 04:28" loading="lazy"><figcaption>画面 04:28</figcaption></figure>
+<p><span class="tx">所以你最终得到的激活集是这样的。</span><span class="ts">04:33</span></p>
+<figure class="shot"><img src="img/P137/kf051.jpg" alt="画面 04:35" loading="lazy"><figcaption>画面 04:35</figcaption></figure>
+<p><span class="tx">浅蓝色部分来自转置卷积，深蓝色部分只是从左边复制过来的。</span><span class="ts">04:37</span></p>
+<figure class="shot"><img src="img/P137/kf052.jpg" alt="画面 04:39" loading="lazy"><figcaption>画面 04:39</figcaption></figure>
+<figure class="shot"><img src="img/P137/kf053.jpg" alt="画面 04:43" loading="lazy"><figcaption>画面 04:43</figcaption></figure>
+<p><span class="tx">为了继续构建单元，我们将应用更多的常规卷积层。</span><span class="ts">04:45</span></p>
+<figure class="shot"><img src="img/P137/kf054.jpg" alt="画面 04:47" loading="lazy"><figcaption>画面 04:47</figcaption></figure>
+<figure class="shot"><img src="img/P137/kf055.jpg" alt="画面 04:52" loading="lazy"><figcaption>画面 04:52</figcaption></figure>
+<p><span class="tx">然后是我们的值激活函数，用黑色箭头表示，就像这样，然后我们应用另一个转置卷积层。</span><span class="ts">04:53</span></p>
+<figure class="shot"><img src="img/P137/kf056.jpg" alt="画面 04:55" loading="lazy"><figcaption>画面 04:55</figcaption></figure>
+<figure class="shot"><img src="img/P137/kf057.jpg" alt="画面 05:01" loading="lazy"><figcaption>画面 05:01</figcaption></figure>
+<p><span class="tx">在这里我们将开始增加尺寸，所以绿色箭头，增加这张图片的高度和宽度。</span><span class="ts">05:04</span></p>
+<figure class="shot"><img src="img/P137/kf058.jpg" alt="画面 05:06" loading="lazy"><figcaption>画面 05:06</figcaption></figure>
+<figure class="shot"><img src="img/P137/kf059.jpg" alt="画面 05:11" loading="lazy"><figcaption>画面 05:11</figcaption></figure>
+<p><span class="tx">所以现在高度越来越大。</span><span class="ts">05:12</span></p>
+<figure class="shot"><img src="img/P137/kf060.jpg" alt="画面 05:14" loading="lazy"><figcaption>画面 05:14</figcaption></figure>
+<p><span class="tx">但在这里，我们也将应用跳过连接。</span><span class="ts">05:16</span></p>
+<figure class="shot"><img src="img/P137/kf061.jpg" alt="画面 05:18" loading="lazy"><figcaption>画面 05:18</figcaption></figure>
+<p><span class="tx">再次出现一个灰色箭头，他们将这组激活集复制到那里，因此，向右移动。</span><span class="ts">05:19</span></p>
+<figure class="shot"><img src="img/P137/kf062.jpg" alt="画面 05:21" loading="lazy"><figcaption>画面 05:21</figcaption></figure>
+<figure class="shot"><img src="img/P137/kf063.jpg" alt="画面 05:26" loading="lazy"><figcaption>画面 05:26</figcaption></figure>
+<p><span class="tx">更多的卷积层和其他转置卷积，跳过连接。</span><span class="ts">05:29</span></p>
+<figure class="shot"><img src="img/P137/kf064.jpg" alt="画面 05:31" loading="lazy"><figcaption>画面 05:31</figcaption></figure>
+<p><span class="tx">再一次，我们将采用这组激活并将其复制到右侧，然后是更多的卷积层。</span><span class="ts">05:33</span></p>
+<figure class="shot"><img src="img/P137/kf065.jpg" alt="画面 05:35" loading="lazy"><figcaption>画面 05:35</figcaption></figure>
+<figure class="shot"><img src="img/P137/kf066.jpg" alt="画面 05:39" loading="lazy"><figcaption>画面 05:39</figcaption></figure>
+<p><span class="tx">然后是另一个转置卷积。</span><span class="ts">05:40</span></p>
+<figure class="shot"><img src="img/P137/kf067.jpg" alt="画面 05:42" loading="lazy"><figcaption>画面 05:42</figcaption></figure>
+<p><span class="tx">跳过连接，复制过来。</span><span class="ts">05:43</span></p>
+<figure class="shot"><img src="img/P137/kf068.jpg" alt="画面 05:45" loading="lazy"><figcaption>画面 05:45</figcaption></figure>
+<p><span class="tx">现在我们回到一组激活，即原始输入图像、高度和宽度。</span><span class="ts">05:46</span></p>
+<figure class="shot"><img src="img/P137/kf069.jpg" alt="画面 05:48" loading="lazy"><figcaption>画面 05:48</figcaption></figure>
+<figure class="shot"><img src="img/P137/kf070.jpg" alt="画面 05:52" loading="lazy"><figcaption>画面 05:52</figcaption></figure>
+<p><span class="tx">我们将有几层正常的前向卷积，最后，1把它映射到我们的分割图上。</span><span class="ts">05:55</span></p>
+<figure class="shot"><img src="img/P137/kf071.jpg" alt="画面 05:57" loading="lazy"><figcaption>画面 05:57</figcaption></figure>
+<figure class="shot"><img src="img/P137/kf072.jpg" alt="画面 06:03" loading="lazy"><figcaption>画面 06:03</figcaption></figure>
+<p><span class="tx">的卷积，我将用那个洋红色箭头表示，们将使用一个一最终给我们这个将成为我们的输出。</span><span class="ts">06:07</span></p>
+<figure class="shot"><img src="img/P137/kf073.jpg" alt="画面 06:09" loading="lazy"><figcaption>画面 06:09</figcaption></figure>
+<figure class="shot"><img src="img/P137/kf074.jpg" alt="画面 06:14" loading="lazy"><figcaption>画面 06:14</figcaption></figure>
+<p><span class="tx">这个输出层的维度将是 hx。</span><span class="ts">06:19</span></p>
+<figure class="shot"><img src="img/P137/kf075.jpg" alt="画面 06:21" loading="lazy"><figcaption>画面 06:21</figcaption></figure>
+<p><span class="tx">因此与我们原始输入的维度相同，只有 num 个类。</span><span class="ts">06:24</span></p>
+<figure class="shot"><img src="img/P137/kf076.jpg" alt="画面 06:26" loading="lazy"><figcaption>画面 06:26</figcaption></figure>
+<p><span class="tx">因此，如果您要尝试识别三个类，那么这将是三个。</span><span class="ts">06:30</span></p>
+<figure class="shot"><img src="img/P137/kf077.jpg" alt="画面 06:32" loading="lazy"><figcaption>画面 06:32</figcaption></figure>
+<p><span class="tx">如果您有十个不同的类别要尝试在您的细分中识别，那么最后一个数字将是十！</span><span class="ts">06:35</span></p>
+<figure class="shot"><img src="img/P137/kf078.jpg" alt="画面 06:37" loading="lazy"><figcaption>画面 06:37</figcaption></figure>
+<figure class="shot"><img src="img/P137/kf079.jpg" alt="画面 06:40" loading="lazy"><figcaption>画面 06:40</figcaption></figure>
+<p><span class="tx">所以这对你拥有的每一个像素 h×w。</span><span class="ts">06:42</span></p>
+<figure class="shot"><img src="img/P137/kf080.jpg" alt="画面 06:44" loading="lazy"><figcaption>画面 06:44</figcaption></figure>
+<p><span class="tx">像素，一个数组或一个向量，本质上是 n 类数字，告诉你。</span><span class="ts">06:47</span></p>
+<figure class="shot"><img src="img/P137/kf081.jpg" alt="画面 06:49" loading="lazy"><figcaption>画面 06:49</figcaption></figure>
+<p><span class="tx">我们的像素该像素来自这些不同类别的可能性有多大。</span><span class="ts">06:52</span></p>
+<figure class="shot"><img src="img/P137/kf082.jpg" alt="画面 06:54" loading="lazy"><figcaption>画面 06:54</figcaption></figure>
+<p><span class="tx">如果你在这 n 个类上取一个 arg。</span><span class="ts">06:58</span></p>
+<p><span class="tx">那么这就是你如何将每个像素分类到其中一个类中。</span><span class="ts">07:01</span></p>
+<figure class="shot"><img src="img/P137/kf083.jpg" alt="画面 07:03" loading="lazy"><figcaption>画面 07:03</figcaption></figure>
+<p><span class="tx">您可以将其可视化，京就像右侧显示的分割图一样。</span><span class="ts">07:05</span></p>
+<figure class="shot"><img src="img/P137/kf084.jpg" alt="画面 07:07" loading="lazy"><figcaption>画面 07:07</figcaption></figure>
+<p><span class="tx">就是这样。</span><span class="ts">07:11</span></p>
+<p><span class="tx">您已经了解了转置卷积和单元架构。</span><span class="ts">07:12</span></p>
+<p><span class="tx">恭喜本周视频结束。</span><span class="ts">07:16</span></p>
+<p><span class="tx">我希望您也喜欢在程序练习中完成这些想法。</span><span class="ts">07:19</span></p>
+<p><span class="tx">下周，我们将回来讨论一些用于人脸识别和风格迁移的专门架构，您可以在其中创建一些。</span><span class="ts">07:24</span></p>
+<p><span class="tx">使用神经网络的非常有趣的艺术品。</span><span class="ts">07:33</span></p>
+<p><span class="tx">享受专业运动的乐趣，我期待下周见到你。</span><span class="ts">07:37</span></p>
+</main>
+<nav class="pager"><a href="P136.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P138.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 76 个带时间戳的段落、84 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P136.html" title="上一讲">↑</a><a href="P138.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

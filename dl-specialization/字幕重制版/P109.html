@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 109 讲 1.9 池化层 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程四 卷积神经网络</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 109 讲 1.9 池化层</h1>
+<p class="lead"><span>课程四 卷积神经网络</span><span>第一周</span><span>10:25</span><span>分 P 109</span><span>168 段</span><span>106 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P108.html">← 上一讲</a><span class="mid">第 109 / 184 讲</span><a class="next" href="P110.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">除卷积层之外。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P109/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">ConvNets 通常还使用池化层来减少展示量。</span><span class="ts">00:03</span></p>
+<p><span class="tx">以此来提高计算速度。</span><span class="ts">00:08</span></p>
+<p><span class="tx">并使一些特征的检测功能更强大。</span><span class="ts">00:09</span></p>
+<p><span class="tx">我们来看一个池化的例子。</span><span class="ts">00:12</span></p>
+<figure class="shot"><img src="img/P109/kf002.jpg" alt="画面 00:16" loading="lazy"><figcaption>画面 00:16</figcaption></figure>
+<p><span class="tx">然后我们会讨论一下为什么要这么做。</span><span class="ts">00:17</span></p>
+<figure class="shot"><img src="img/P109/kf003.jpg" alt="画面 00:19" loading="lazy"><figcaption>画面 00:19</figcaption></figure>
+<p><span class="tx">假设你有一个4x4的输入。</span><span class="ts">00:21</span></p>
+<figure class="shot"><img src="img/P109/kf004.jpg" alt="画面 00:23" loading="lazy"><figcaption>画面 00:23</figcaption></figure>
+<p><span class="tx">并且你想使用一种池化类型，称作 maxpooling。</span><span class="ts">00:25</span></p>
+<figure class="shot"><img src="img/P109/kf005.jpg" alt="画面 00:27" loading="lazy"><figcaption>画面 00:27</figcaption></figure>
+<p><span class="tx">将会是一个2x2的输出。</span><span class="ts">00:31</span></p>
+<figure class="shot"><img src="img/P109/kf006.jpg" alt="画面 00:31" loading="lazy"><figcaption>画面 00:31</figcaption></figure>
+<p><span class="tx">实现它的做法非常简单。</span><span class="ts">00:35</span></p>
+<figure class="shot"><img src="img/P109/kf007.jpg" alt="画面 00:37" loading="lazy"><figcaption>画面 00:37</figcaption></figure>
+<p><span class="tx">将4*4的输入划分为不同的区域。</span><span class="ts">00:38</span></p>
+<p><span class="tx">如图所示，我将给四个区域赋予不同的颜色。</span><span class="ts">00:41</span></p>
+<figure class="shot"><img src="img/P109/kf008.jpg" alt="画面 00:43" loading="lazy"><figcaption>画面 00:43</figcaption></figure>
+<p><span class="tx">然后在它的输出里。</span><span class="ts">00:45</span></p>
+<p><span class="tx">每个输出值将会是其对应颜色区域的最大值。</span><span class="ts">00:48</span></p>
+<figure class="shot"><img src="img/P109/kf009.jpg" alt="画面 00:50" loading="lazy"><figcaption>画面 00:50</figcaption></figure>
+<p><span class="tx">所以在左上角。</span><span class="ts">00:54</span></p>
+<p><span class="tx">这四个数字的最大值是9。</span><span class="ts">00:55</span></p>
+<figure class="shot"><img src="img/P109/kf010.jpg" alt="画面 00:56" loading="lazy"><figcaption>画面 00:56</figcaption></figure>
+<p><span class="tx">右上角蓝色背景数字的最大值是2。</span><span class="ts">00:58</span></p>
+<p><span class="tx">左下角最大的数字是6。</span><span class="ts">01:02</span></p>
+<p><span class="tx">而右下角最大的数字是3。</span><span class="ts">01:05</span></p>
+<p><span class="tx">所以当计算右手边每一个格子里的数字时。</span><span class="ts">01:09</span></p>
+<p><span class="tx">我们选取那些2×2区域的最大值。</span><span class="ts">01:11</span></p>
+<figure class="shot"><img src="img/P109/kf011.jpg" alt="画面 01:13" loading="lazy"><figcaption>画面 01:13</figcaption></figure>
+<p><span class="tx">这如同你使用了一个大小为2的过滤器。</span><span class="ts">01:14</span></p>
+<figure class="shot"><img src="img/P109/kf012.jpg" alt="画面 01:16" loading="lazy"><figcaption>画面 01:16</figcaption></figure>
+<p><span class="tx">因为你选取一个2x2的区域，并且使用的步长为2。</span><span class="ts">01:19</span></p>
+<figure class="shot"><img src="img/P109/kf013.jpg" alt="画面 01:21" loading="lazy"><figcaption>画面 01:21</figcaption></figure>
+<p><span class="tx">这些实际上就是 maxpooling 的超参数。</span><span class="ts">01:26</span></p>
+<figure class="shot"><img src="img/P109/kf014.jpg" alt="画面 01:28" loading="lazy"><figcaption>画面 01:28</figcaption></figure>
+<p><span class="tx">因为我们是从这个过滤器大小开始的。</span><span class="ts">01:31</span></p>
+<figure class="shot"><img src="img/P109/kf015.jpg" alt="画面 01:33" loading="lazy"><figcaption>画面 01:33</figcaption></figure>
+<p><span class="tx">这就像一个2x2的区域给出最大值9。</span><span class="ts">01:37</span></p>
+<figure class="shot"><img src="img/P109/kf016.jpg" alt="画面 01:39" loading="lazy"><figcaption>画面 01:39</figcaption></figure>
+<p><span class="tx">然后向前走两步来看看个区域给出2。</span><span class="ts">01:40</span></p>
+<figure class="shot"><img src="img/P109/kf017.jpg" alt="画面 01:42" loading="lazy"><figcaption>画面 01:42</figcaption></figure>
+<p><span class="tx">然后来到下一行。</span><span class="ts">01:46</span></p>
+<p><span class="tx">你向下走两步这里给出的是6。</span><span class="ts">01:47</span></p>
+<figure class="shot"><img src="img/P109/kf018.jpg" alt="画面 01:48" loading="lazy"><figcaption>画面 01:48</figcaption></figure>
+<p><span class="tx">再向右走两步得到3。</span><span class="ts">01:50</span></p>
+<figure class="shot"><img src="img/P109/kf019.jpg" alt="画面 01:52" loading="lazy"><figcaption>画面 01:52</figcaption></figure>
+<p><span class="tx">然后因为这些方块是2x2f 就等于2。</span><span class="ts">01:53</span></p>
+<p><span class="tx">又因为你的步长时2。</span><span class="ts">01:55</span></p>
+<figure class="shot"><img src="img/P109/kf020.jpg" alt="画面 01:57" loading="lazy"><figcaption>画面 01:57</figcaption></figure>
+<p><span class="tx">s 就等于2。</span><span class="ts">01:59</span></p>
+<p><span class="tx">这里来说一下 maxpooling 背后的机制。</span><span class="ts">02:01</span></p>
+<p><span class="tx">如果你把这个4x4的区域看作某个特征的集合。</span><span class="ts">02:10</span></p>
+<figure class="shot"><img src="img/P109/kf021.jpg" alt="画面 02:12" loading="lazy"><figcaption>画面 02:12</figcaption></figure>
+<p><span class="tx">即神经网络某个层中的激活状态。</span><span class="ts">02:16</span></p>
+<figure class="shot"><img src="img/P109/kf022.jpg" alt="画面 02:18" loading="lazy"><figcaption>画面 02:18</figcaption></figure>
+<p><span class="tx">那么一个大的数字。</span><span class="ts">02:20</span></p>
+<p><span class="tx">意味着它或许检测到了一个特定的特征。</span><span class="ts">02:21</span></p>
+<figure class="shot"><img src="img/P109/kf023.jpg" alt="画面 02:23" loading="lazy"><figcaption>画面 02:23</figcaption></figure>
+<p><span class="tx">所以左侧上方的四分之一区域有这样的特征。</span><span class="ts">02:24</span></p>
+<figure class="shot"><img src="img/P109/kf024.jpg" alt="画面 02:26" loading="lazy"><figcaption>画面 02:26</figcaption></figure>
+<p><span class="tx">它或许是一个垂直的边沿亦或一个更高或更弱。</span><span class="ts">02:27</span></p>
+<figure class="shot"><img src="img/P109/kf025.jpg" alt="画面 02:29" loading="lazy"><figcaption>画面 02:29</figcaption></figure>
+<p><span class="tx">显然左侧上方的四分之一区域有那个特征。</span><span class="ts">02:33</span></p>
+<p><span class="tx">然而这个特征或许它不是猫眼检测。</span><span class="ts">02:35</span></p>
+<figure class="shot"><img src="img/P109/kf026.jpg" alt="画面 02:37" loading="lazy"><figcaption>画面 02:37</figcaption></figure>
+<p><span class="tx">但是右侧上方的四分之一区域没有这个特征。</span><span class="ts">02:41</span></p>
+<figure class="shot"><img src="img/P109/kf027.jpg" alt="画面 02:43" loading="lazy"><figcaption>画面 02:43</figcaption></figure>
+<p><span class="tx">所以 maxpooling 做的是检测到所有地方的特征。</span><span class="ts">02:44</span></p>
+<figure class="shot"><img src="img/P109/kf028.jpg" alt="画面 02:46" loading="lazy"><figcaption>画面 02:46</figcaption></figure>
+<p><span class="tx">四个特征中的一个被保留在 maxpooling 的输出中。</span><span class="ts">02:48</span></p>
+<figure class="shot"><img src="img/P109/kf029.jpg" alt="画面 02:50" loading="lazy"><figcaption>画面 02:50</figcaption></figure>
+<p><span class="tx">maxpooling 作所做的其实是所以,。</span><span class="ts">02:54</span></p>
+<figure class="shot"><img src="img/P109/kf030.jpg" alt="画面 02:56" loading="lazy"><figcaption>画面 02:56</figcaption></figure>
+<p><span class="tx">如果在滤波器中任何地方检测到了这些特征。</span><span class="ts">02:57</span></p>
+<figure class="shot"><img src="img/P109/kf031.jpg" alt="画面 02:59" loading="lazy"><figcaption>画面 02:59</figcaption></figure>
+<p><span class="tx">就保留最大的数值。</span><span class="ts">03:00</span></p>
+<p><span class="tx">但是如果这个特征没有被检测到。</span><span class="ts">03:02</span></p>
+<figure class="shot"><img src="img/P109/kf032.jpg" alt="画面 03:02" loading="lazy"><figcaption>画面 03:02</figcaption></figure>
+<p><span class="tx">可能左侧上方的四分之一区域就没有这个特征。</span><span class="ts">03:04</span></p>
+<figure class="shot"><img src="img/P109/kf033.jpg" alt="画面 03:06" loading="lazy"><figcaption>画面 03:06</figcaption></figure>
+<p><span class="tx">于是那些数值的最大值仍然相当小。</span><span class="ts">03:08</span></p>
+<figure class="shot"><img src="img/P109/kf034.jpg" alt="画面 03:10" loading="lazy"><figcaption>画面 03:10</figcaption></figure>
+<p><span class="tx">这或许就是 maxpooling 背后的解释。</span><span class="ts">03:12</span></p>
+<figure class="shot"><img src="img/P109/kf035.jpg" alt="画面 03:14" loading="lazy"><figcaption>画面 03:14</figcaption></figure>
+<p><span class="tx">但是不得不承认。</span><span class="ts">03:16</span></p>
+<p><span class="tx">我认为大家使用 maxpooling 的主要原因是。</span><span class="ts">03:17</span></p>
+<p><span class="tx">因为在很多实验中发现它的效果很好。</span><span class="ts">03:20</span></p>
+<figure class="shot"><img src="img/P109/kf036.jpg" alt="画面 03:22" loading="lazy"><figcaption>画面 03:22</figcaption></figure>
+<p><span class="tx">以及我刚刚描述的机制。</span><span class="ts">03:24</span></p>
+<p><span class="tx">尽管它经常被引用。</span><span class="ts">03:26</span></p>
+<figure class="shot"><img src="img/P109/kf037.jpg" alt="画面 03:26" loading="lazy"><figcaption>画面 03:26</figcaption></figure>
+<p><span class="tx">我不知道是否有人完全了解这是真正的根本原因。</span><span class="ts">03:28</span></p>
+<figure class="shot"><img src="img/P109/kf038.jpg" alt="画面 03:30" loading="lazy"><figcaption>画面 03:30</figcaption></figure>
+<p><span class="tx">也不知道有谁知道这是否是。</span><span class="ts">03:33</span></p>
+<p><span class="tx">maxpooling 在卷积网络中效果很好的根本原因。</span><span class="ts">03:35</span></p>
+<figure class="shot"><img src="img/P109/kf039.jpg" alt="画面 03:37" loading="lazy"><figcaption>画面 03:37</figcaption></figure>
+<p><span class="tx">maxpooling 的一个有趣的特性是。</span><span class="ts">03:40</span></p>
+<figure class="shot"><img src="img/P109/kf040.jpg" alt="画面 03:42" loading="lazy"><figcaption>画面 03:42</figcaption></figure>
+<p><span class="tx">它有一套超参但是它没有任何参数需要学习。</span><span class="ts">03:44</span></p>
+<figure class="shot"><img src="img/P109/kf041.jpg" alt="画面 03:46" loading="lazy"><figcaption>画面 03:46</figcaption></figure>
+<p><span class="tx">实际上没有任何需要梯度相加算法学习的东西。</span><span class="ts">03:48</span></p>
+<figure class="shot"><img src="img/P109/kf042.jpg" alt="画面 03:50" loading="lazy"><figcaption>画面 03:50</figcaption></figure>
+<p><span class="tx">一旦确定了 f 和 s。</span><span class="ts">03:51</span></p>
+<p><span class="tx">就确定了计算而且梯度下降算法不会对其有任何改变。</span><span class="ts">03:52</span></p>
+<figure class="shot"><img src="img/P109/kf043.jpg" alt="画面 03:54" loading="lazy"><figcaption>画面 03:54</figcaption></figure>
+<p><span class="tx">让我们来看一个有某些不同超参的例子。</span><span class="ts">03:57</span></p>
+<figure class="shot"><img src="img/P109/kf044.jpg" alt="画面 03:59" loading="lazy"><figcaption>画面 03:59</figcaption></figure>
+<p><span class="tx">这里我们打算使用一个5×5的输入。</span><span class="ts">04:01</span></p>
+<figure class="shot"><img src="img/P109/kf045.jpg" alt="画面 04:03" loading="lazy"><figcaption>画面 04:03</figcaption></figure>
+<p><span class="tx">并且为 maxpooling 应用一个大小为3x3的过滤器。</span><span class="ts">04:05</span></p>
+<figure class="shot"><img src="img/P109/kf046.jpg" alt="画面 04:07" loading="lazy"><figcaption>画面 04:07</figcaption></figure>
+<p><span class="tx">于是 f 等于3并且我们使用步长为1。</span><span class="ts">04:11</span></p>
+<figure class="shot"><img src="img/P109/kf047.jpg" alt="画面 04:13" loading="lazy"><figcaption>画面 04:13</figcaption></figure>
+<p><span class="tx">在这个例子中输出的大小将会是3x3。</span><span class="ts">04:14</span></p>
+<figure class="shot"><img src="img/P109/kf048.jpg" alt="画面 04:16" loading="lazy"><figcaption>画面 04:16</figcaption></figure>
+<p><span class="tx">我们在之前的视频中用来计算卷基层输出的大小。</span><span class="ts">04:19</span></p>
+<p><span class="tx">而推到出的公式。</span><span class="ts">04:21</span></p>
+<figure class="shot"><img src="img/P109/kf049.jpg" alt="画面 04:23" loading="lazy"><figcaption>画面 04:23</figcaption></figure>
+<p><span class="tx">那些公式对 maxpooling 同样适用。</span><span class="ts">04:24</span></p>
+<figure class="shot"><img src="img/P109/kf050.jpg" alt="画面 04:26" loading="lazy"><figcaption>画面 04:26</figcaption></figure>
+<p><span class="tx">那个公式是 n 加上2p 减去 s 的 f 次方再加1。</span><span class="ts">04:28</span></p>
+<figure class="shot"><img src="img/P109/kf051.jpg" alt="画面 04:30" loading="lazy"><figcaption>画面 04:30</figcaption></figure>
+<p><span class="tx">这个公式同样可用于计算 maxpooling 的输出的大小。</span><span class="ts">04:35</span></p>
+<figure class="shot"><img src="img/P109/kf052.jpg" alt="画面 04:37" loading="lazy"><figcaption>画面 04:37</figcaption></figure>
+<p><span class="tx">但在这个例子中让我们来计算这个3x3输出的每一个元素。</span><span class="ts">04:39</span></p>
+<figure class="shot"><img src="img/P109/kf053.jpg" alt="画面 04:41" loading="lazy"><figcaption>画面 04:41</figcaption></figure>
+<p><span class="tx">左侧上方的元素。</span><span class="ts">04:42</span></p>
+<figure class="shot"><img src="img/P109/kf054.jpg" alt="画面 04:44" loading="lazy"><figcaption>画面 04:44</figcaption></figure>
+<p><span class="tx">我们要来看看那个区域。</span><span class="ts">04:46</span></p>
+<p><span class="tx">注意到这是一个3x3的区域。</span><span class="ts">04:47</span></p>
+<figure class="shot"><img src="img/P109/kf055.jpg" alt="画面 04:48" loading="lazy"><figcaption>画面 04:48</figcaption></figure>
+<p><span class="tx">因为滤波器的大小是3并取其最大值。</span><span class="ts">04:49</span></p>
+<p><span class="tx">所以输出应该是9。</span><span class="ts">04:52</span></p>
+<p><span class="tx">然后我们移动一列因为步长是1。</span><span class="ts">04:54</span></p>
+<figure class="shot"><img src="img/P109/kf056.jpg" alt="画面 04:54" loading="lazy"><figcaption>画面 04:54</figcaption></figure>
+<p><span class="tx">于是蓝色方块中的最大值是9。</span><span class="ts">04:58</span></p>
+<figure class="shot"><img src="img/P109/kf057.jpg" alt="画面 05:00" loading="lazy"><figcaption>画面 05:00</figcaption></figure>
+<p><span class="tx">让我们再向右移动一列。</span><span class="ts">05:01</span></p>
+<p><span class="tx">蓝色方块中最大值是5。</span><span class="ts">05:04</span></p>
+<figure class="shot"><img src="img/P109/kf058.jpg" alt="画面 05:06" loading="lazy"><figcaption>画面 05:06</figcaption></figure>
+<p><span class="tx">让我们去道下一行步长为1。</span><span class="ts">05:07</span></p>
+<p><span class="tx">所以我们仅仅向下走一步。</span><span class="ts">05:10</span></p>
+<figure class="shot"><img src="img/P109/kf059.jpg" alt="画面 05:12" loading="lazy"><figcaption>画面 05:12</figcaption></figure>
+<p><span class="tx">那个区域的最大值是9这个区域的最大值是9。</span><span class="ts">05:13</span></p>
+<p><span class="tx">再来看这个区域的最大。</span><span class="ts">05:17</span></p>
+<p><span class="tx">现在有两个5所以有多个最大值都是5。</span><span class="ts">05:20</span></p>
+<figure class="shot"><img src="img/P109/kf060.jpg" alt="画面 05:22" loading="lazy"><figcaption>画面 05:22</figcaption></figure>
+<p><span class="tx">最后，这个区域的最大值是8。</span><span class="ts">05:23</span></p>
+<p><span class="tx">这里的最大值是6。</span><span class="ts">05:27</span></p>
+<p><span class="tx">以及这个区域的最大值是9。</span><span class="ts">05:29</span></p>
+<figure class="shot"><img src="img/P109/kf061.jpg" alt="画面 05:29" loading="lazy"><figcaption>画面 05:29</figcaption></figure>
+<p><span class="tx">到此，这个集合的超参有 f 等于3。</span><span class="ts">05:32</span></p>
+<figure class="shot"><img src="img/P109/kf062.jpg" alt="画面 05:34" loading="lazy"><figcaption>画面 05:34</figcaption></figure>
+<p><span class="tx">S 等于1，给出如图所示的输出。</span><span class="ts">05:36</span></p>
+<p><span class="tx">截至目前，我演示了在二维输入上的 maxpooling。</span><span class="ts">05:40</span></p>
+<figure class="shot"><img src="img/P109/kf063.jpg" alt="画面 05:42" loading="lazy"><figcaption>画面 05:42</figcaption></figure>
+<p><span class="tx">二如果有一个三维输入。</span><span class="ts">05:45</span></p>
+<figure class="shot"><img src="img/P109/kf064.jpg" alt="画面 05:47" loading="lazy"><figcaption>画面 05:47</figcaption></figure>
+<p><span class="tx">则输出会具有同样的维数。</span><span class="ts">05:48</span></p>
+<p><span class="tx">例如，如有有一个5x5x2的输入。</span><span class="ts">05:54</span></p>
+<p><span class="tx">则输出将是3x3×2，并且。</span><span class="ts">05:57</span></p>
+<p><span class="tx">计算最大值采样的方法是使用。</span><span class="ts">06:03</span></p>
+<figure class="shot"><img src="img/P109/kf065.jpg" alt="画面 06:05" loading="lazy"><figcaption>画面 06:05</figcaption></figure>
+<p><span class="tx">我们刚刚描述的每个通道的计算过程。</span><span class="ts">06:06</span></p>
+<figure class="shot"><img src="img/P109/kf066.jpg" alt="画面 06:08" loading="lazy"><figcaption>画面 06:08</figcaption></figure>
+<p><span class="tx">二所以，第一个通道，即和这里显示的顶层一样。</span><span class="ts">06:09</span></p>
+<figure class="shot"><img src="img/P109/kf067.jpg" alt="画面 06:11" loading="lazy"><figcaption>画面 06:11</figcaption></figure>
+<p><span class="tx">然后第二个通道，我猜测。</span><span class="ts">06:12</span></p>
+<p><span class="tx">这个我刚画在底下的通道。</span><span class="ts">06:14</span></p>
+<figure class="shot"><img src="img/P109/kf068.jpg" alt="画面 06:14" loading="lazy"><figcaption>画面 06:14</figcaption></figure>
+<p><span class="tx">你应该在那一层上做相同的操作。</span><span class="ts">06:16</span></p>
+<figure class="shot"><img src="img/P109/kf069.jpg" alt="画面 06:18" loading="lazy"><figcaption>画面 06:18</figcaption></figure>
+<p><span class="tx">这样会给出第二层。</span><span class="ts">06:20</span></p>
+<figure class="shot"><img src="img/P109/kf070.jpg" alt="画面 06:22" loading="lazy"><figcaption>画面 06:22</figcaption></figure>
+<p><span class="tx">二更一般得来讲，假如输入是5乘5乘一些通道数。</span><span class="ts">06:25</span></p>
+<figure class="shot"><img src="img/P109/kf071.jpg" alt="画面 06:27" loading="lazy"><figcaption>画面 06:27</figcaption></figure>
+<p><span class="tx">输出应该是3乘3乘同样的通道数。</span><span class="ts">06:30</span></p>
+<figure class="shot"><img src="img/P109/kf072.jpg" alt="画面 06:32" loading="lazy"><figcaption>画面 06:32</figcaption></figure>
+<p><span class="tx">并且最大值采样计算是在这些 NC 个通道上独立进行的。</span><span class="ts">06:35</span></p>
+<figure class="shot"><img src="img/P109/kf073.jpg" alt="画面 06:37" loading="lazy"><figcaption>画面 06:37</figcaption></figure>
+<p><span class="tx">二这就是最大值采样（maxpooling）。</span><span class="ts">06:45</span></p>
+<p><span class="tx">这个是一类并非很常使用的采样。</span><span class="ts">06:47</span></p>
+<p><span class="tx">但是我会简要提一下均值采样。</span><span class="ts">06:50</span></p>
+<p><span class="tx">它所做的基本上是你所预期的。</span><span class="ts">06:53</span></p>
+<figure class="shot"><img src="img/P109/kf074.jpg" alt="画面 06:54" loading="lazy"><figcaption>画面 06:54</figcaption></figure>
+<p><span class="tx">不是在每个滤波器中取最大值。</span><span class="ts">06:57</span></p>
+<figure class="shot"><img src="img/P109/kf075.jpg" alt="画面 06:57" loading="lazy"><figcaption>画面 06:57</figcaption></figure>
+<p><span class="tx">而是取其平均值。</span><span class="ts">07:00</span></p>
+<p><span class="tx">紫色区域中数值的均值是3.75。</span><span class="ts">07:04</span></p>
+<p><span class="tx">然后是1.25。</span><span class="ts">07:08</span></p>
+<p><span class="tx">这是均值采样，其超参为 f 等于2。</span><span class="ts">07:13</span></p>
+<figure class="shot"><img src="img/P109/kf076.jpg" alt="画面 07:15" loading="lazy"><figcaption>画面 07:15</figcaption></figure>
+<p><span class="tx">S 一 s 等于2，我们也可以选择其它超参。</span><span class="ts">07:17</span></p>
+<figure class="shot"><img src="img/P109/kf077.jpg" alt="画面 07:19" loading="lazy"><figcaption>画面 07:19</figcaption></figure>
+<p><span class="tx">目前，最大值采样的使用。</span><span class="ts">07:22</span></p>
+<figure class="shot"><img src="img/P109/kf078.jpg" alt="画面 07:24" loading="lazy"><figcaption>画面 07:24</figcaption></figure>
+<p><span class="tx">通常比均值采样多得多，唯一的例外。</span><span class="ts">07:25</span></p>
+<figure class="shot"><img src="img/P109/kf079.jpg" alt="画面 07:27" loading="lazy"><figcaption>画面 07:27</figcaption></figure>
+<p><span class="tx">是有时候在深度非常大的神经网络。</span><span class="ts">07:29</span></p>
+<figure class="shot"><img src="img/P109/kf080.jpg" alt="画面 07:31" loading="lazy"><figcaption>画面 07:31</figcaption></figure>
+<p><span class="tx">你也许可以使用均值采样来合并表示。</span><span class="ts">07:33</span></p>
+<figure class="shot"><img src="img/P109/kf081.jpg" alt="画面 07:35" loading="lazy"><figcaption>画面 07:35</figcaption></figure>
+<figure class="shot"><img src="img/P109/kf082.jpg" alt="画面 07:39" loading="lazy"><figcaption>画面 07:39</figcaption></figure>
+<p><span class="tx">将它们整体取一个均值。</span><span class="ts">07:41</span></p>
+<p><span class="tx">我们稍后会看到这样的一个例子。</span><span class="ts">07:46</span></p>
+<p><span class="tx">但是你看，在神经网络中最大值采样比均值采样用的更多。</span><span class="ts">07:48</span></p>
+<figure class="shot"><img src="img/P109/kf083.jpg" alt="画面 07:50" loading="lazy"><figcaption>画面 07:50</figcaption></figure>
+<p><span class="tx">总结一下。</span><span class="ts">07:55</span></p>
+<p><span class="tx">采样的超参是滤波器的大小 f。</span><span class="ts">07:57</span></p>
+<figure class="shot"><img src="img/P109/kf084.jpg" alt="画面 07:57" loading="lazy"><figcaption>画面 07:57</figcaption></figure>
+<p><span class="tx">以及步长 S。</span><span class="ts">08:01</span></p>
+<p><span class="tx">或许常见的参数选择可能是 f 等于2，S 等于2。</span><span class="ts">08:03</span></p>
+<figure class="shot"><img src="img/P109/kf085.jpg" alt="画面 08:05" loading="lazy"><figcaption>画面 08:05</figcaption></figure>
+<p><span class="tx">这个相当常用并且其效果是。</span><span class="ts">08:08</span></p>
+<figure class="shot"><img src="img/P109/kf086.jpg" alt="画面 08:10" loading="lazy"><figcaption>画面 08:10</figcaption></figure>
+<p><span class="tx">近似得把高度和宽度缩小了两倍以上。</span><span class="ts">08:12</span></p>
+<figure class="shot"><img src="img/P109/kf087.jpg" alt="画面 08:14" loading="lazy"><figcaption>画面 08:14</figcaption></figure>
+<p><span class="tx">并且一个被普遍选用的超参可能是 f 等于2，S 等于2。</span><span class="ts">08:16</span></p>
+<figure class="shot"><img src="img/P109/kf088.jpg" alt="画面 08:18" loading="lazy"><figcaption>画面 08:18</figcaption></figure>
+<p><span class="tx">它的效果是将表示的。</span><span class="ts">08:22</span></p>
+<p><span class="tx">高度和宽度缩小了两倍。</span><span class="ts">08:24</span></p>
+<figure class="shot"><img src="img/P109/kf089.jpg" alt="画面 08:24" loading="lazy"><figcaption>画面 08:24</figcaption></figure>
+<p><span class="tx">我还见过 f 等于3，s 等于2。</span><span class="ts">08:29</span></p>
+<p><span class="tx">而其它的超参就像一个二进制位元。</span><span class="ts">08:33</span></p>
+<figure class="shot"><img src="img/P109/kf090.jpg" alt="画面 08:35" loading="lazy"><figcaption>画面 08:35</figcaption></figure>
+<p><span class="tx">指示你是使用最大值采样还是均值采样。</span><span class="ts">08:38</span></p>
+<figure class="shot"><img src="img/P109/kf091.jpg" alt="画面 08:40" loading="lazy"><figcaption>画面 08:40</figcaption></figure>
+<p><span class="tx">如果你愿意，你可以增加一个额外的补位超参。</span><span class="ts">08:41</span></p>
+<figure class="shot"><img src="img/P109/kf092.jpg" alt="画面 08:43" loading="lazy"><figcaption>画面 08:43</figcaption></figure>
+<p><span class="tx">尽管这个是极其罕见被使用的。</span><span class="ts">08:44</span></p>
+<figure class="shot"><img src="img/P109/kf093.jpg" alt="画面 08:46" loading="lazy"><figcaption>画面 08:46</figcaption></figure>
+<p><span class="tx">当你做最大值采样时，通常情况下。</span><span class="ts">08:49</span></p>
+<p><span class="tx">不会做任何补位。</span><span class="ts">08:51</span></p>
+<p><span class="tx">尽管有一个例外，这个我们下周会看到。</span><span class="ts">08:52</span></p>
+<p><span class="tx">但是，对于最大值采样的绝大多数部分。</span><span class="ts">08:55</span></p>
+<figure class="shot"><img src="img/P109/kf094.jpg" alt="画面 08:57" loading="lazy"><figcaption>画面 08:57</figcaption></figure>
+<p><span class="tx">通常情况下，是不进行任何的补位。</span><span class="ts">08:58</span></p>
+<p><span class="tx">所以，截至目前 p 最为常用的取值是 p 等于零。</span><span class="ts">09:00</span></p>
+<figure class="shot"><img src="img/P109/kf095.jpg" alt="画面 09:02" loading="lazy"><figcaption>画面 09:02</figcaption></figure>
+<p><span class="tx">最大值采样的输入是，你输入一个大小为。</span><span class="ts">09:06</span></p>
+<figure class="shot"><img src="img/P109/kf096.jpg" alt="画面 09:08" loading="lazy"><figcaption>画面 09:08</figcaption></figure>
+<p><span class="tx">NH 乘 NW 乘 NC 的体数据。</span><span class="ts">09:14</span></p>
+<p><span class="tx">它会输出一个如下所述大小的体数据。</span><span class="ts">09:15</span></p>
+<figure class="shot"><img src="img/P109/kf097.jpg" alt="画面 09:17" loading="lazy"><figcaption>画面 09:17</figcaption></figure>
+<p><span class="tx">假设没有大小为 NW 减去 s 的 f 次方的补位。</span><span class="ts">09:22</span></p>
+<figure class="shot"><img src="img/P109/kf098.jpg" alt="画面 09:24" loading="lazy"><figcaption>画面 09:24</figcaption></figure>
+<p><span class="tx">这个是 N_C。</span><span class="ts">09:30</span></p>
+<p><span class="tx">因此，输入通道的数量等于输出通道的数量。</span><span class="ts">09:32</span></p>
+<figure class="shot"><img src="img/P109/kf099.jpg" alt="画面 09:34" loading="lazy"><figcaption>画面 09:34</figcaption></figure>
+<p><span class="tx">因为采样是独立地应用于每一个通道。</span><span class="ts">09:36</span></p>
+<figure class="shot"><img src="img/P109/kf100.jpg" alt="画面 09:38" loading="lazy"><figcaption>画面 09:38</figcaption></figure>
+<p><span class="tx">关于采样，一个值得注意的是，它没有需要学习的参数。</span><span class="ts">09:41</span></p>
+<figure class="shot"><img src="img/P109/kf101.jpg" alt="画面 09:43" loading="lazy"><figcaption>画面 09:43</figcaption></figure>
+<p><span class="tx">所以，在实现剪切的时候。</span><span class="ts">09:48</span></p>
+<figure class="shot"><img src="img/P109/kf102.jpg" alt="画面 09:50" loading="lazy"><figcaption>画面 09:50</figcaption></figure>
+<p><span class="tx">你会发现，没有参数需要通过最大值采样进行调整。</span><span class="ts">09:51</span></p>
+<figure class="shot"><img src="img/P109/kf103.jpg" alt="画面 09:53" loading="lazy"><figcaption>画面 09:53</figcaption></figure>
+<p><span class="tx">反而是，这里只有这些超参需要你设定一次。</span><span class="ts">09:56</span></p>
+<figure class="shot"><img src="img/P109/kf104.jpg" alt="画面 09:58" loading="lazy"><figcaption>画面 09:58</figcaption></figure>
+<p><span class="tx">或许是人工设定或者使用交叉检验。</span><span class="ts">09:59</span></p>
+<figure class="shot"><img src="img/P109/kf105.jpg" alt="画面 10:01" loading="lazy"><figcaption>画面 10:01</figcaption></figure>
+<p><span class="tx">除此之外，你就不用做什么了。</span><span class="ts">10:02</span></p>
+<p><span class="tx">它就是一个神经网络在其中一层计算的确定函数。</span><span class="ts">10:04</span></p>
+<figure class="shot"><img src="img/P109/kf106.jpg" alt="画面 10:06" loading="lazy"><figcaption>画面 10:06</figcaption></figure>
+<p><span class="tx">而这里实际上没有任何需要学习的。</span><span class="ts">10:08</span></p>
+<p><span class="tx">七它仅仅是一个确定的函数。</span><span class="ts">10:10</span></p>
+<p><span class="tx">这就是采样的所有内容。</span><span class="ts">10:12</span></p>
+<p><span class="tx">现在你知道如何构建卷积层和采样层。</span><span class="ts">10:14</span></p>
+<p><span class="tx">在此。</span><span class="ts">10:16</span></p>
+<p><span class="tx">让我们看一个更为复杂的卷积网络的例子。</span><span class="ts">10:19</span></p>
+<p><span class="tx">这个例子还会让我们引1入全连结层。</span><span class="ts">10:21</span></p>
+</main>
+<nav class="pager"><a href="P108.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P110.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 168 个带时间戳的段落、106 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P108.html" title="上一讲">↑</a><a href="P110.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

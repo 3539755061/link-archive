@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 82 讲 1.5 训练_开发_测试集划分 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程三 结构化机器学习项目</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 82 讲 1.5 训练_开发_测试集划分</h1>
+<p class="lead"><span>课程三 结构化机器学习项目</span><span>第一周</span><span>6:36</span><span>分 P 82</span><span>124 段</span><span>64 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P081.html">← 上一讲</a><span class="mid">第 82 / 184 讲</span><a class="next" href="P083.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">你设置训练集开发集的方法。</span><span class="ts">00:01</span></p>
+<p><span class="tx">或开发集和测试集。</span><span class="ts">00:04</span></p>
+<p><span class="tx">将会对你或者你的团队在构建机器学习应用的进展。</span><span class="ts">00:05</span></p>
+<p><span class="tx">中产生巨大的影响。</span><span class="ts">00:07</span></p>
+<p><span class="tx">同样的团队，甚至是大公司的团队。</span><span class="ts">00:10</span></p>
+<p><span class="tx">设置数据的方式确实会减缓。</span><span class="ts">00:13</span></p>
+<p><span class="tx">而不是加快团队的进展。</span><span class="ts">00:16</span></p>
+<p><span class="tx">让我们来看看该如何去处理。</span><span class="ts">00:19</span></p>
+<p><span class="tx">这些数据从而最大化你的团队的效率。</span><span class="ts">00:21</span></p>
+<p><span class="tx">在本视频中，我想重点介绍如何设置您的开发集和测试集。</span><span class="ts">00:24</span></p>
+<figure class="shot"><img src="img/P082/kf001.jpg" alt="画面 00:26" loading="lazy"><figcaption>画面 00:26</figcaption></figure>
+<figure class="shot"><img src="img/P082/kf002.jpg" alt="画面 00:31" loading="lazy"><figcaption>画面 00:31</figcaption></figure>
+<p><span class="tx">或者有些时候被称为交叉验证集。</span><span class="ts">00:33</span></p>
+<figure class="shot"><img src="img/P082/kf003.jpg" alt="画面 00:35" loading="lazy"><figcaption>画面 00:35</figcaption></figure>
+<p><span class="tx">而且，机器学习的工作流程是你尝试了很多想法。</span><span class="ts">00:37</span></p>
+<figure class="shot"><img src="img/P082/kf004.jpg" alt="画面 00:39" loading="lazy"><figcaption>画面 00:39</figcaption></figure>
+<p><span class="tx">在训练集上训练不同的模型。</span><span class="ts">00:43</span></p>
+<p><span class="tx">然后使用开发集来评估不同的想法，并选择一个。</span><span class="ts">00:45</span></p>
+<figure class="shot"><img src="img/P082/kf005.jpg" alt="画面 00:47" loading="lazy"><figcaption>画面 00:47</figcaption></figure>
+<p><span class="tx">并且，保持创新，提高模型在开发集上的表现性能。</span><span class="ts">00:48</span></p>
+<figure class="shot"><img src="img/P082/kf006.jpg" alt="画面 00:50" loading="lazy"><figcaption>画面 00:50</figcaption></figure>
+<p><span class="tx">直到最后你有一个很高兴的结果然后你在测试集上评估它们。</span><span class="ts">00:52</span></p>
+<figure class="shot"><img src="img/P082/kf007.jpg" alt="画面 00:54" loading="lazy"><figcaption>画面 00:54</figcaption></figure>
+<p><span class="tx">现在，让我们举例说明。</span><span class="ts">00:57</span></p>
+<figure class="shot"><img src="img/P082/kf008.jpg" alt="画面 00:59" loading="lazy"><figcaption>画面 00:59</figcaption></figure>
+<p><span class="tx">你正在建立一个猫的分类器。</span><span class="ts">01:00</span></p>
+<p><span class="tx">然后你在这些区域运行它们：美国。</span><span class="ts">01:02</span></p>
+<figure class="shot"><img src="img/P082/kf009.jpg" alt="画面 01:04" loading="lazy"><figcaption>画面 01:04</figcaption></figure>
+<p><span class="tx">英国，其他欧洲国家，南美，印度。</span><span class="ts">01:06</span></p>
+<p><span class="tx">中国，其他亚州国家以及澳大利亚。</span><span class="ts">01:08</span></p>
+<figure class="shot"><img src="img/P082/kf010.jpg" alt="画面 01:08" loading="lazy"><figcaption>画面 01:08</figcaption></figure>
+<p><span class="tx">那么，如何设置你的开发集和测试集？</span><span class="ts">01:11</span></p>
+<figure class="shot"><img src="img/P082/kf011.jpg" alt="画面 01:13" loading="lazy"><figcaption>画面 01:13</figcaption></figure>
+<p><span class="tx">你可以做的一个方法是，挑选四个这些地区。</span><span class="ts">01:15</span></p>
+<figure class="shot"><img src="img/P082/kf012.jpg" alt="画面 01:17" loading="lazy"><figcaption>画面 01:17</figcaption></figure>
+<p><span class="tx">我要使用这四个国家，它可能是随机选择的地区。</span><span class="ts">01:20</span></p>
+<figure class="shot"><img src="img/P082/kf013.jpg" alt="画面 01:22" loading="lazy"><figcaption>画面 01:22</figcaption></figure>
+<p><span class="tx">我们让这四个地区的数据作为开发集。</span><span class="ts">01:23</span></p>
+<figure class="shot"><img src="img/P082/kf014.jpg" alt="画面 01:25" loading="lazy"><figcaption>画面 01:25</figcaption></figure>
+<p><span class="tx">另外四个地区的数据。</span><span class="ts">01:26</span></p>
+<figure class="shot"><img src="img/P082/kf015.jpg" alt="画面 01:28" loading="lazy"><figcaption>画面 01:28</figcaption></figure>
+<p><span class="tx">也可能是随机选择的。</span><span class="ts">01:29</span></p>
+<p><span class="tx">作为测试集。</span><span class="ts">01:31</span></p>
+<p><span class="tx">事实证明，这是一个非常糟糕的想法因为在这个例子中。</span><span class="ts">01:34</span></p>
+<figure class="shot"><img src="img/P082/kf016.jpg" alt="画面 01:36" loading="lazy"><figcaption>画面 01:36</figcaption></figure>
+<p><span class="tx">你的开发集和测试集来自不同的分布。</span><span class="ts">01:37</span></p>
+<figure class="shot"><img src="img/P082/kf017.jpg" alt="画面 01:39" loading="lazy"><figcaption>画面 01:39</figcaption></figure>
+<p><span class="tx">相反，我推荐你找到一种方法，使你的开发集和。</span><span class="ts">01:41</span></p>
+<figure class="shot"><img src="img/P082/kf018.jpg" alt="画面 01:43" loading="lazy"><figcaption>画面 01:43</figcaption></figure>
+<p><span class="tx">测试集来自相同的分布这里我的意思是。</span><span class="ts">01:45</span></p>
+<figure class="shot"><img src="img/P082/kf019.jpg" alt="画面 01:47" loading="lazy"><figcaption>画面 01:47</figcaption></figure>
+<p><span class="tx">记住一个重要的地方。</span><span class="ts">01:50</span></p>
+<p><span class="tx">设定开发集和。</span><span class="ts">01:52</span></p>
+<figure class="shot"><img src="img/P082/kf020.jpg" alt="画面 01:52" loading="lazy"><figcaption>画面 01:52</figcaption></figure>
+<p><span class="tx">就像放置一个目标然后。</span><span class="ts">01:58</span></p>
+<p><span class="tx">告诉你的团队你们的目标是什么。</span><span class="ts">02:00</span></p>
+<figure class="shot"><img src="img/P082/kf021.jpg" alt="画面 02:02" loading="lazy"><figcaption>画面 02:02</figcaption></figure>
+<p><span class="tx">因为你一旦确定了开发集和评估方法。</span><span class="ts">02:04</span></p>
+<figure class="shot"><img src="img/P082/kf022.jpg" alt="画面 02:06" loading="lazy"><figcaption>画面 02:06</figcaption></figure>
+<p><span class="tx">团队就可以很快尝试各种不同的方法。</span><span class="ts">02:08</span></p>
+<p><span class="tx">并进行实验很快利用开发集。</span><span class="ts">02:10</span></p>
+<figure class="shot"><img src="img/P082/kf023.jpg" alt="画面 02:12" loading="lazy"><figcaption>画面 02:12</figcaption></figure>
+<p><span class="tx">和评估方法来评估选择器并选取最好的一个。</span><span class="ts">02:14</span></p>
+<figure class="shot"><img src="img/P082/kf024.jpg" alt="画面 02:16" loading="lazy"><figcaption>画面 02:16</figcaption></figure>
+<p><span class="tx">所以机器学习团队通常很擅长多线执行。</span><span class="ts">02:17</span></p>
+<figure class="shot"><img src="img/P082/kf025.jpg" alt="画面 02:19" loading="lazy"><figcaption>画面 02:19</figcaption></figure>
+<p><span class="tx">通过各种尝试越来越接近目标。</span><span class="ts">02:22</span></p>
+<figure class="shot"><img src="img/P082/kf026.jpg" alt="画面 02:24" loading="lazy"><figcaption>画面 02:24</figcaption></figure>
+<p><span class="tx">在这种评估方法和开发集上做得更好。</span><span class="ts">02:27</span></p>
+<figure class="shot"><img src="img/P082/kf027.jpg" alt="画面 02:29" loading="lazy"><figcaption>画面 02:29</figcaption></figure>
+<p><span class="tx">我们在设置左侧的开发集和测试集。</span><span class="ts">02:31</span></p>
+<p><span class="tx">要注意的问题是。</span><span class="ts">02:33</span></p>
+<figure class="shot"><img src="img/P082/kf028.jpg" alt="画面 02:33" loading="lazy"><figcaption>画面 02:33</figcaption></figure>
+<p><span class="tx">你的团队可能用了数个月靠拢开发集。</span><span class="ts">02:35</span></p>
+<figure class="shot"><img src="img/P082/kf029.jpg" alt="画面 02:37" loading="lazy"><figcaption>画面 02:37</figcaption></figure>
+<p><span class="tx">当你最后在测试集测试时 t。</span><span class="ts">02:40</span></p>
+<p><span class="tx">这四个下面的国家或地区的数据。</span><span class="ts">02:42</span></p>
+<figure class="shot"><img src="img/P082/kf030.jpg" alt="画面 02:44" loading="lazy"><figcaption>画面 02:44</figcaption></figure>
+<p><span class="tx">可能和你开发集中的数据很不同。</span><span class="ts">02:46</span></p>
+<figure class="shot"><img src="img/P082/kf031.jpg" alt="画面 02:48" loading="lazy"><figcaption>画面 02:48</figcaption></figure>
+<p><span class="tx">所以你可能很惊讶的发现 t。</span><span class="ts">02:50</span></p>
+<p><span class="tx">你们辛辛苦苦在开发集上做的努力。</span><span class="ts">02:52</span></p>
+<figure class="shot"><img src="img/P082/kf032.jpg" alt="画面 02:54" loading="lazy"><figcaption>画面 02:54</figcaption></figure>
+<p><span class="tx">在测试集上表现的并不好 t。</span><span class="ts">02:55</span></p>
+<figure class="shot"><img src="img/P082/kf033.jpg" alt="画面 02:57" loading="lazy"><figcaption>画面 02:57</figcaption></figure>
+<p><span class="tx">所以让测试集和开发集来自不同的分布。</span><span class="ts">02:59</span></p>
+<figure class="shot"><img src="img/P082/kf034.jpg" alt="画面 03:01" loading="lazy"><figcaption>画面 03:01</figcaption></figure>
+<p><span class="tx">就像让你的团队用数个月的时间瞄准。</span><span class="ts">03:04</span></p>
+<figure class="shot"><img src="img/P082/kf035.jpg" alt="画面 03:06" loading="lazy"><figcaption>画面 03:06</figcaption></figure>
+<p><span class="tx">但是数个月后。</span><span class="ts">03:07</span></p>
+<p><span class="tx">你说等等我要测试一下。</span><span class="ts">03:09</span></p>
+<figure class="shot"><img src="img/P082/kf036.jpg" alt="画面 03:09" loading="lazy"><figcaption>画面 03:09</figcaption></figure>
+<p><span class="tx">我要换个目标。</span><span class="ts">03:11</span></p>
+<p><span class="tx">团队可能会说。</span><span class="ts">03:12</span></p>
+<p><span class="tx">为什么你让我们时着这个目标。</span><span class="ts">03:15</span></p>
+<figure class="shot"><img src="img/P082/kf037.jpg" alt="画面 03:17" loading="lazy"><figcaption>画面 03:17</figcaption></figure>
+<p><span class="tx">现在你却要换别的地方。</span><span class="ts">03:19</span></p>
+<figure class="shot"><img src="img/P082/kf038.jpg" alt="画面 03:21" loading="lazy"><figcaption>画面 03:21</figcaption></figure>
+<p><span class="tx">为了避免这个情况。</span><span class="ts">03:22</span></p>
+<p><span class="tx">我推荐你们。</span><span class="ts">03:23</span></p>
+<p><span class="tx">把所有数据随机打乱然后分为开发和测试集。</span><span class="ts">03:25</span></p>
+<figure class="shot"><img src="img/P082/kf039.jpg" alt="画面 03:27" loading="lazy"><figcaption>画面 03:27</figcaption></figure>
+<p><span class="tx">这样开发和测试集都拥有了八个地区的数据。</span><span class="ts">03:30</span></p>
+<figure class="shot"><img src="img/P082/kf040.jpg" alt="画面 03:32" loading="lazy"><figcaption>画面 03:32</figcaption></figure>
+<p><span class="tx">这样开发和测试集就来自相同的分布了。</span><span class="ts">03:34</span></p>
+<figure class="shot"><img src="img/P082/kf041.jpg" alt="画面 03:36" loading="lazy"><figcaption>画面 03:36</figcaption></figure>
+<p><span class="tx">分布在你拥有的所有数据中 t。</span><span class="ts">03:39</span></p>
+<figure class="shot"><img src="img/P082/kf042.jpg" alt="画面 03:41" loading="lazy"><figcaption>画面 03:41</figcaption></figure>
+<p><span class="tx">这是另一个例子。</span><span class="ts">03:42</span></p>
+<p><span class="tx">改编自真实的故事。</span><span class="ts">03:44</span></p>
+<figure class="shot"><img src="img/P082/kf043.jpg" alt="画面 03:46" loading="lazy"><figcaption>画面 03:46</figcaption></figure>
+<p><span class="tx">我知道一个机器学习团队。</span><span class="ts">03:47</span></p>
+<p><span class="tx">花费了几个月优化一个开发集。</span><span class="ts">03:49</span></p>
+<p><span class="tx">数据包括中产地区贷款审批信息。</span><span class="ts">03:51</span></p>
+<figure class="shot"><img src="img/P082/kf044.jpg" alt="画面 03:53" loading="lazy"><figcaption>画面 03:53</figcaption></figure>
+<p><span class="tx">所以这个机器学习的任务是。</span><span class="ts">03:56</span></p>
+<p><span class="tx">对某一贷款申请的输入 X。</span><span class="ts">03:58</span></p>
+<figure class="shot"><img src="img/P082/kf045.jpg" alt="画面 03:58" loading="lazy"><figcaption>画面 03:58</figcaption></figure>
+<p><span class="tx">你能香预测他能香拿到贷款。</span><span class="ts">04:01</span></p>
+<p><span class="tx">以及为什么是这样。</span><span class="ts">04:03</span></p>
+<p><span class="tx">这可以帮你决定是否要同意贷款。</span><span class="ts">04:05</span></p>
+<figure class="shot"><img src="img/P082/kf046.jpg" alt="画面 04:07" loading="lazy"><figcaption>画面 04:07</figcaption></figure>
+<p><span class="tx">开发集来自。</span><span class="ts">04:08</span></p>
+<p><span class="tx">中产地区的贷款申请。</span><span class="ts">04:12</span></p>
+<p><span class="tx">Zip 码是美国的邮政编码。</span><span class="ts">04:14</span></p>
+<p><span class="tx">做了几个月的努力后。</span><span class="ts">04:17</span></p>
+<p><span class="tx">团队突然决定。</span><span class="ts">04:19</span></p>
+<figure class="shot"><img src="img/P082/kf047.jpg" alt="画面 04:21" loading="lazy"><figcaption>画面 04:21</figcaption></figure>
+<p><span class="tx">在低收入地区测试这个模型。</span><span class="ts">04:22</span></p>
+<p><span class="tx">当然这组数据的分布。</span><span class="ts">04:25</span></p>
+<p><span class="tx">中产地区和低收入地区就很不一样了。</span><span class="ts">04:28</span></p>
+<figure class="shot"><img src="img/P082/kf048.jpg" alt="画面 04:30" loading="lazy"><figcaption>画面 04:30</figcaption></figure>
+<p><span class="tx">这个他们花费了很大力气的分类器。</span><span class="ts">04:31</span></p>
+<figure class="shot"><img src="img/P082/kf049.jpg" alt="画面 04:33" loading="lazy"><figcaption>画面 04:33</figcaption></figure>
+<p><span class="tx">在低收入地区的表现就很差。</span><span class="ts">04:35</span></p>
+<figure class="shot"><img src="img/P082/kf050.jpg" alt="画面 04:37" loading="lazy"><figcaption>画面 04:37</figcaption></figure>
+<p><span class="tx">而且这个团队浪费了大约三个月的时间。</span><span class="ts">04:40</span></p>
+<figure class="shot"><img src="img/P082/kf051.jpg" alt="画面 04:42" loading="lazy"><figcaption>画面 04:42</figcaption></figure>
+<p><span class="tx">他们不得不返回去把很多工作重新来一遍。</span><span class="ts">04:43</span></p>
+<figure class="shot"><img src="img/P082/kf052.jpg" alt="画面 04:45" loading="lazy"><figcaption>画面 04:45</figcaption></figure>
+<p><span class="tx">为什么会这样呢。</span><span class="ts">04:48</span></p>
+<p><span class="tx">八 J 这个团队为了一个目标忙碌了三个月。</span><span class="ts">04:49</span></p>
+<figure class="shot"><img src="img/P082/kf053.jpg" alt="画面 04:51" loading="lazy"><figcaption>画面 04:51</figcaption></figure>
+<p><span class="tx">三个月过去后。</span><span class="ts">04:53</span></p>
+<p><span class="tx">另一个目标大家完成的怎么样了。</span><span class="ts">04:56</span></p>
+<p><span class="tx">完全是另一个不同的目标。</span><span class="ts">04:58</span></p>
+<p><span class="tx">八 J 对于团队来说这是很让人恼火的。</span><span class="ts">05:00</span></p>
+<figure class="shot"><img src="img/P082/kf054.jpg" alt="画面 05:02" loading="lazy"><figcaption>画面 05:02</figcaption></figure>
+<p><span class="tx">八 J 所以，我推荐的设置开发集和测试集的方法是。</span><span class="ts">05:03</span></p>
+<p><span class="tx">选择的开发集和测试集能够反映出。</span><span class="ts">05:06</span></p>
+<figure class="shot"><img src="img/P082/kf055.jpg" alt="画面 05:08" loading="lazy"><figcaption>画面 05:08</figcaption></figure>
+<p><span class="tx">将来预计得到的数据，和你认为重要的数据。</span><span class="ts">05:09</span></p>
+<figure class="shot"><img src="img/P082/kf056.jpg" alt="画面 05:11" loading="lazy"><figcaption>画面 05:11</figcaption></figure>
+<p><span class="tx">特别地这里的开发和测试集。</span><span class="ts">05:12</span></p>
+<figure class="shot"><img src="img/P082/kf057.jpg" alt="画面 05:14" loading="lazy"><figcaption>画面 05:14</figcaption></figure>
+<p><span class="tx">应该来自相同的分布。</span><span class="ts">05:15</span></p>
+<figure class="shot"><img src="img/P082/kf058.jpg" alt="画面 05:17" loading="lazy"><figcaption>画面 05:17</figcaption></figure>
+<p><span class="tx">所以无论未来你需要预测什么样的数据。</span><span class="ts">05:21</span></p>
+<figure class="shot"><img src="img/P082/kf059.jpg" alt="画面 05:23" loading="lazy"><figcaption>画面 05:23</figcaption></figure>
+<p><span class="tx">一旦你。</span><span class="ts">05:24</span></p>
+<figure class="shot"><img src="img/P082/kf060.jpg" alt="画面 05:26" loading="lazy"><figcaption>画面 05:26</figcaption></figure>
+<p><span class="tx">无论这个数据是什么。</span><span class="ts">05:28</span></p>
+<p><span class="tx">把它同时放进你的开发和测试集中。</span><span class="ts">05:30</span></p>
+<p><span class="tx">因为这样你就瞄准了。</span><span class="ts">05:33</span></p>
+<p><span class="tx">实际上你想要瞄准的目标。</span><span class="ts">05:34</span></p>
+<p><span class="tx">团队也可以有效的开发。</span><span class="ts">05:37</span></p>
+<p><span class="tx">可以在同一目标上表现良好。</span><span class="ts">05:41</span></p>
+<p><span class="tx">我们还未讨论如何设置训练集。</span><span class="ts">05:42</span></p>
+<p><span class="tx">下一讲我们就讨论。</span><span class="ts">05:46</span></p>
+<figure class="shot"><img src="img/P082/kf061.jpg" alt="画面 05:48" loading="lazy"><figcaption>画面 05:48</figcaption></figure>
+<p><span class="tx">这集我们学到的重点是。</span><span class="ts">05:49</span></p>
+<p><span class="tx">设置开发集。</span><span class="ts">05:52</span></p>
+<p><span class="tx">直接决定了你的目标。</span><span class="ts">05:57</span></p>
+<p><span class="tx">将开发和测试集取在同一分布上。</span><span class="ts">06:00</span></p>
+<figure class="shot"><img src="img/P082/kf062.jpg" alt="画面 06:02" loading="lazy"><figcaption>画面 06:02</figcaption></figure>
+<p><span class="tx">你才真正瞄准了你和你团队的目标。</span><span class="ts">06:05</span></p>
+<figure class="shot"><img src="img/P082/kf063.jpg" alt="画面 06:07" loading="lazy"><figcaption>画面 06:07</figcaption></figure>
+<p><span class="tx">你选择训练集的方法。</span><span class="ts">06:09</span></p>
+<p><span class="tx">会影响你击中目标的精度。</span><span class="ts">06:11</span></p>
+<figure class="shot"><img src="img/P082/kf064.jpg" alt="画面 06:11" loading="lazy"><figcaption>画面 06:11</figcaption></figure>
+<p><span class="tx">我们可以后面再讨论。</span><span class="ts">06:15</span></p>
+<p><span class="tx">我知道一些机器学习团队贯彻落实本视频的内容。</span><span class="ts">06:19</span></p>
+<p><span class="tx">可以节省数个月的工作。</span><span class="ts">06:21</span></p>
+<p><span class="tx">我希望这些指导意见也可以帮到你。</span><span class="ts">06:24</span></p>
+<p><span class="tx">后面我们会发现开发和测试集的大小。</span><span class="ts">06:27</span></p>
+<p><span class="tx">如何选择他们的大小。</span><span class="ts">06:30</span></p>
+<p><span class="tx">也会影响学习效果。</span><span class="ts">06:31</span></p>
+<p><span class="tx">我们将在下一个视频中讨论这一点。</span><span class="ts">06:34</span></p>
+</main>
+<nav class="pager"><a href="P081.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P083.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 124 个带时间戳的段落、64 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P081.html" title="上一讲">↑</a><a href="P083.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

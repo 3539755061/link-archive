@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 132 讲 3.9 YOLO 算法 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程四 卷积神经网络</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 132 讲 3.9 YOLO 算法</h1>
+<p class="lead"><span>课程四 卷积神经网络</span><span>第三周</span><span>7:01</span><span>分 P 132</span><span>110 段</span><span>71 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P131.html">← 上一讲</a><span class="mid">第 132 / 184 讲</span><a class="next" href="P133.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">你已经认识了目标检测的大部分要素。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P132/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">在这个视频中让我们综合所有的要素。</span><span class="ts">00:04</span></p>
+<p><span class="tx">来组成 YOLO 目标检测算法。</span><span class="ts">00:07</span></p>
+<p><span class="tx">首先让我们来看看你该如何构建训练集。</span><span class="ts">00:11</span></p>
+<figure class="shot"><img src="img/P132/kf002.jpg" alt="画面 00:13" loading="lazy"><figcaption>画面 00:13</figcaption></figure>
+<p><span class="tx">假设你想训练一个算法。</span><span class="ts">00:15</span></p>
+<p><span class="tx">来检测三个目标行人汽车摩托车。</span><span class="ts">00:17</span></p>
+<figure class="shot"><img src="img/P132/kf003.jpg" alt="画面 00:17" loading="lazy"><figcaption>画面 00:17</figcaption></figure>
+<p><span class="tx">并且你不需要特别地为背景分配第四个类标签。</span><span class="ts">00:20</span></p>
+<figure class="shot"><img src="img/P132/kf004.jpg" alt="画面 00:22" loading="lazy"><figcaption>画面 00:22</figcaption></figure>
+<p><span class="tx">所以就总共只有3个类标签。</span><span class="ts">00:24</span></p>
+<p><span class="tx">如果你使用两个锚框（anchorboxes）。</span><span class="ts">00:26</span></p>
+<figure class="shot"><img src="img/P132/kf005.jpg" alt="画面 00:28" loading="lazy"><figcaption>画面 00:28</figcaption></figure>
+<p><span class="tx">那么输出 y 会是3x3因为你使用了3x3的网格。</span><span class="ts">00:29</span></p>
+<figure class="shot"><img src="img/P132/kf006.jpg" alt="画面 00:31" loading="lazy"><figcaption>画面 00:31</figcaption></figure>
+<p><span class="tx">乘2因为这是锚（anchor）的数量。</span><span class="ts">00:34</span></p>
+<figure class="shot"><img src="img/P132/kf007.jpg" alt="画面 00:36" loading="lazy"><figcaption>画面 00:36</figcaption></figure>
+<p><span class="tx">乘8因为这是这个的维度个。</span><span class="ts">00:37</span></p>
+<p><span class="tx">8其实是5加上类别的数量。</span><span class="ts">00:40</span></p>
+<figure class="shot"><img src="img/P132/kf008.jpg" alt="画面 00:42" loading="lazy"><figcaption>画面 00:42</figcaption></figure>
+<p><span class="tx">所以5是因为你有 PC 和边界框个。</span><span class="ts">00:46</span></p>
+<figure class="shot"><img src="img/P132/kf009.jpg" alt="画面 00:48" loading="lazy"><figcaption>画面 00:48</figcaption></figure>
+<figure class="shot"><img src="img/P132/kf010.jpg" alt="画面 00:52" loading="lazy"><figcaption>画面 00:52</figcaption></figure>
+<p><span class="tx">这个维度等于类的数量。</span><span class="ts">00:54</span></p>
+<p><span class="tx">并且你也可以将它看成3x3x2x8个八。</span><span class="ts">00:57</span></p>
+<figure class="shot"><img src="img/P132/kf011.jpg" alt="画面 00:59" loading="lazy"><figcaption>画面 00:59</figcaption></figure>
+<figure class="shot"><img src="img/P132/kf012.jpg" alt="画面 01:02" loading="lazy"><figcaption>画面 01:02</figcaption></figure>
+<p><span class="tx">为了构造训练集个。</span><span class="ts">01:04</span></p>
+<p><span class="tx">你遍历这九个网格然后构造合适的目标向量 y。</span><span class="ts">01:06</span></p>
+<figure class="shot"><img src="img/P132/kf013.jpg" alt="画面 01:08" loading="lazy"><figcaption>画面 01:08</figcaption></figure>
+<p><span class="tx">以这第一个网格为例。</span><span class="ts">01:12</span></p>
+<p><span class="tx">在这个网格中没什么值得检测的。</span><span class="ts">01:14</span></p>
+<figure class="shot"><img src="img/P132/kf014.jpg" alt="画面 01:14" loading="lazy"><figcaption>画面 01:14</figcaption></figure>
+<p><span class="tx">三个类别行人汽车摩托车个。</span><span class="ts">01:17</span></p>
+<figure class="shot"><img src="img/P132/kf015.jpg" alt="画面 01:19" loading="lazy"><figcaption>画面 01:19</figcaption></figure>
+<p><span class="tx">没有一个出现在左上角的网格八。</span><span class="ts">01:20</span></p>
+<figure class="shot"><img src="img/P132/kf016.jpg" alt="画面 01:22" loading="lazy"><figcaption>画面 01:22</figcaption></figure>
+<p><span class="tx">因此对应这个网格的目标 y 等于这个八个。</span><span class="ts">01:23</span></p>
+<figure class="shot"><img src="img/P132/kf017.jpg" alt="画面 01:25" loading="lazy"><figcaption>画面 01:25</figcaption></figure>
+<p><span class="tx">第一个锚框的 Pc 是0个。</span><span class="ts">01:28</span></p>
+<figure class="shot"><img src="img/P132/kf018.jpg" alt="画面 01:30" loading="lazy"><figcaption>画面 01:30</figcaption></figure>
+<p><span class="tx">因为没有相关目标在第一个锚框个。</span><span class="ts">01:32</span></p>
+<figure class="shot"><img src="img/P132/kf019.jpg" alt="画面 01:34" loading="lazy"><figcaption>画面 01:34</figcaption></figure>
+<p><span class="tx">并且第二个锚框（的 Pc）也是0个。</span><span class="ts">01:35</span></p>
+<figure class="shot"><img src="img/P132/kf020.jpg" alt="画面 01:37" loading="lazy"><figcaption>画面 01:37</figcaption></figure>
+<p><span class="tx">所以所有其他的值都不重要。</span><span class="ts">01:38</span></p>
+<p><span class="tx">现在绝大部分的网格中没有任何目标。</span><span class="ts">01:43</span></p>
+<figure class="shot"><img src="img/P132/kf021.jpg" alt="画面 01:45" loading="lazy"><figcaption>画面 01:45</figcaption></figure>
+<p><span class="tx">但对于这一个框。</span><span class="ts">01:46</span></p>
+<p><span class="tx">你会用这个目标向量 y 个八。</span><span class="ts">01:48</span></p>
+<figure class="shot"><img src="img/P132/kf022.jpg" alt="画面 01:50" loading="lazy"><figcaption>画面 01:50</figcaption></figure>
+<p><span class="tx">所以假设你的训练集有一个这样的包含汽车的边界框。</span><span class="ts">01:54</span></p>
+<figure class="shot"><img src="img/P132/kf023.jpg" alt="画面 01:56" loading="lazy"><figcaption>画面 01:56</figcaption></figure>
+<p><span class="tx">宽度比高度多一点个。</span><span class="ts">01:59</span></p>
+<figure class="shot"><img src="img/P132/kf024.jpg" alt="画面 02:01" loading="lazy"><figcaption>画面 02:01</figcaption></figure>
+<p><span class="tx">所以如果你的锚框是个。</span><span class="ts">02:02</span></p>
+<p><span class="tx">这是锚框一号。</span><span class="ts">02:04</span></p>
+<p><span class="tx">这样红色框和锚框二号的 loU 稍微高一点个。</span><span class="ts">02:08</span></p>
+<figure class="shot"><img src="img/P132/kf025.jpg" alt="画面 02:10" loading="lazy"><figcaption>画面 02:10</figcaption></figure>
+<p><span class="tx">所以汽车可以和这个向量低一点的部分联系起来个。</span><span class="ts">02:13</span></p>
+<figure class="shot"><img src="img/P132/kf026.jpg" alt="画面 02:15" loading="lazy"><figcaption>画面 02:15</figcaption></figure>
+<p><span class="tx">注意这样锚框一号的 Pc 就是0个。</span><span class="ts">02:18</span></p>
+<figure class="shot"><img src="img/P132/kf027.jpg" alt="画面 02:20" loading="lazy"><figcaption>画面 02:20</figcaption></figure>
+<p><span class="tx">这样你不用关心所有这些元素。</span><span class="ts">02:23</span></p>
+<p><span class="tx">然后这个 Pc 等于1个。</span><span class="ts">02:25</span></p>
+<figure class="shot"><img src="img/P132/kf028.jpg" alt="画面 02:27" loading="lazy"><figcaption>画面 02:27</figcaption></figure>
+<p><span class="tx">这样你应该用这些来具体表示红色边界框的位置。</span><span class="ts">02:28</span></p>
+<figure class="shot"><img src="img/P132/kf029.jpg" alt="画面 02:30" loading="lazy"><figcaption>画面 02:30</figcaption></figure>
+<p><span class="tx">然后具体表示正确的目标是类别二八。</span><span class="ts">02:34</span></p>
+<figure class="shot"><img src="img/P132/kf030.jpg" alt="画面 02:36" loading="lazy"><figcaption>画面 02:36</figcaption></figure>
+<p><span class="tx">是一辆汽车。</span><span class="ts">02:39</span></p>
+<p><span class="tx">所以你遍历这些个。</span><span class="ts">02:42</span></p>
+<p><span class="tx">并且对于九个网格位置的每一个位置个。</span><span class="ts">02:44</span></p>
+<figure class="shot"><img src="img/P132/kf031.jpg" alt="画面 02:46" loading="lazy"><figcaption>画面 02:46</figcaption></figure>
+<p><span class="tx">你都会得到一个这样的向量。</span><span class="ts">02:48</span></p>
+<figure class="shot"><img src="img/P132/kf032.jpg" alt="画面 02:50" loading="lazy"><figcaption>画面 02:50</figcaption></figure>
+<p><span class="tx">一个16维的向量个。</span><span class="ts">02:51</span></p>
+<p><span class="tx">这就是为什么最终输出的大小会是3x3×16。</span><span class="ts">02:53</span></p>
+<figure class="shot"><img src="img/P132/kf033.jpg" alt="画面 02:55" loading="lazy"><figcaption>画面 02:55</figcaption></figure>
+<p><span class="tx">哦并且通常为了简洁在幻灯片中我使用3x3的网格。</span><span class="ts">03:00</span></p>
+<figure class="shot"><img src="img/P132/kf034.jpg" alt="画面 03:02" loading="lazy"><figcaption>画面 03:02</figcaption></figure>
+<p><span class="tx">实际上它更通常是19×19x16。</span><span class="ts">03:05</span></p>
+<figure class="shot"><img src="img/P132/kf035.jpg" alt="画面 03:07" loading="lazy"><figcaption>画面 03:07</figcaption></figure>
+<p><span class="tx">或者事实上如果你使用更多的锚框个。</span><span class="ts">03:10</span></p>
+<figure class="shot"><img src="img/P132/kf036.jpg" alt="画面 03:12" loading="lazy"><figcaption>画面 03:12</figcaption></figure>
+<figure class="shot"><img src="img/P132/kf037.jpg" alt="画面 03:15" loading="lazy"><figcaption>画面 03:15</figcaption></figure>
+<p><span class="tx">这是如果你使用5个锚框个。</span><span class="ts">03:21</span></p>
+<p><span class="tx">所以这是训练并且你训 l 练卷积神经网络（ConvNet）输入一个图片。</span><span class="ts">03:24</span></p>
+<figure class="shot"><img src="img/P132/kf038.jpg" alt="画面 03:26" loading="lazy"><figcaption>画面 03:26</figcaption></figure>
+<p><span class="tx">并且你的 ConvNet 会最终输出这个输出大小如同我们的例子。</span><span class="ts">03:33</span></p>
+<figure class="shot"><img src="img/P132/kf039.jpg" alt="画面 03:35" loading="lazy"><figcaption>画面 03:35</figcaption></figure>
+<figure class="shot"><img src="img/P132/kf040.jpg" alt="画面 03:42" loading="lazy"><figcaption>画面 03:42</figcaption></figure>
+<p><span class="tx">接下来让我们看看你的算法如何进行预测。</span><span class="ts">03:44</span></p>
+<figure class="shot"><img src="img/P132/kf041.jpg" alt="画面 03:46" loading="lazy"><figcaption>画面 03:46</figcaption></figure>
+<p><span class="tx">输入一张图片你的神经网络会输出这个3x3x2x8大小。</span><span class="ts">03:48</span></p>
+<figure class="shot"><img src="img/P132/kf042.jpg" alt="画面 03:50" loading="lazy"><figcaption>画面 03:50</figcaption></figure>
+<p><span class="tx">对于九个网格中的每一个你会得到一个这样的向量。</span><span class="ts">03:54</span></p>
+<figure class="shot"><img src="img/P132/kf043.jpg" alt="画面 03:56" loading="lazy"><figcaption>画面 03:56</figcaption></figure>
+<p><span class="tx">所以对于左上角的这个网格。</span><span class="ts">03:58</span></p>
+<figure class="shot"><img src="img/P132/kf044.jpg" alt="画面 04:00" loading="lazy"><figcaption>画面 04:00</figcaption></figure>
+<p><span class="tx">如果这里没有目标。</span><span class="ts">04:01</span></p>
+<p><span class="tx">希望你的神经网络会在这里输出0。</span><span class="ts">04:03</span></p>
+<figure class="shot"><img src="img/P132/kf045.jpg" alt="画面 04:05" loading="lazy"><figcaption>画面 04:05</figcaption></figure>
+<p><span class="tx">些其他的值这里也是0然后他会输出。</span><span class="ts">04:07</span></p>
+<p><span class="tx">你的神经网络不能输出一个问号。</span><span class="ts">04:09</span></p>
+<figure class="shot"><img src="img/P132/kf046.jpg" alt="画面 04:11" loading="lazy"><figcaption>画面 04:11</figcaption></figure>
+<p><span class="tx">不能输出一个“无所谓。</span><span class="ts">04:12</span></p>
+<p><span class="tx">所以我会给利下（位置）的一些数字。</span><span class="ts">04:13</span></p>
+<p><span class="tx">但是这些数字基本上都被无视。</span><span class="ts">04:16</span></p>
+<p><span class="tx">因为神经网络告诉你这里没有目标。</span><span class="ts">04:18</span></p>
+<figure class="shot"><img src="img/P132/kf047.jpg" alt="画面 04:20" loading="lazy"><figcaption>画面 04:20</figcaption></figure>
+<p><span class="tx">所以输出是一个边界框还是这里有一辆车都不重要。</span><span class="ts">04:21</span></p>
+<figure class="shot"><img src="img/P132/kf048.jpg" alt="画面 04:23" loading="lazy"><figcaption>画面 04:23</figcaption></figure>
+<p><span class="tx">基本上就是一些数字集或多或少的噪点。</span><span class="ts">04:24</span></p>
+<figure class="shot"><img src="img/P132/kf049.jpg" alt="画面 04:26" loading="lazy"><figcaption>画面 04:26</figcaption></figure>
+<p><span class="tx">相反对于这个框。</span><span class="ts">04:29</span></p>
+<figure class="shot"><img src="img/P132/kf050.jpg" alt="画面 04:31" loading="lazy"><figcaption>画面 04:31</figcaption></figure>
+<p><span class="tx">希望那个左下角框的 y 值。</span><span class="ts">04:33</span></p>
+<p><span class="tx">会是比如说0对于锚框1。</span><span class="ts">04:38</span></p>
+<p><span class="tx">然后就输出些数字只是噪点一。</span><span class="ts">04:41</span></p>
+<figure class="shot"><img src="img/P132/kf051.jpg" alt="画面 04:43" loading="lazy"><figcaption>画面 04:43</figcaption></figure>
+<p><span class="tx">希望你也会输出一些数字。</span><span class="ts">04:44</span></p>
+<p><span class="tx">能与一个非常准确的车的边界框。</span><span class="ts">04:48</span></p>
+<figure class="shot"><img src="img/P132/kf052.jpg" alt="画面 04:50" loading="lazy"><figcaption>画面 04:50</figcaption></figure>
+<p><span class="tx">所以这就是神经网络如何做预测。</span><span class="ts">04:53</span></p>
+<figure class="shot"><img src="img/P132/kf053.jpg" alt="画面 04:55" loading="lazy"><figcaption>画面 04:55</figcaption></figure>
+<figure class="shot"><img src="img/P132/kf054.jpg" alt="画面 04:59" loading="lazy"><figcaption>画面 04:59</figcaption></figure>
+<p><span class="tx">让这个变得好玩些。</span><span class="ts">05:01</span></p>
+<p><span class="tx">我们来看看一个新的测试图片。</span><span class="ts">05:03</span></p>
+<figure class="shot"><img src="img/P132/kf055.jpg" alt="画面 05:03" loading="lazy"><figcaption>画面 05:03</figcaption></figure>
+<p><span class="tx">这就是你如何运行非最大值抑制。</span><span class="ts">05:05</span></p>
+<figure class="shot"><img src="img/P132/kf056.jpg" alt="画面 05:07" loading="lazy"><figcaption>画面 05:07</figcaption></figure>
+<p><span class="tx">如果你使用两个锚框（anchorboxes）。</span><span class="ts">05:09</span></p>
+<p><span class="tx">对于九个网格中的每一个。</span><span class="ts">05:11</span></p>
+<figure class="shot"><img src="img/P132/kf057.jpg" alt="画面 05:11" loading="lazy"><figcaption>画面 05:11</figcaption></figure>
+<p><span class="tx">你会得到两个预测的锚框。</span><span class="ts">05:13</span></p>
+<p><span class="tx">他们中的某些会有很小的概率。</span><span class="ts">05:16</span></p>
+<p><span class="tx">非常低的 PC。</span><span class="ts">05:18</span></p>
+<p><span class="tx">但是你还是会从九个网格中的每一个得到两个预测的锚框。</span><span class="ts">05:21</span></p>
+<figure class="shot"><img src="img/P132/kf058.jpg" alt="画面 05:23" loading="lazy"><figcaption>画面 05:23</figcaption></figure>
+<p><span class="tx">比如说这是你得到的锚框。</span><span class="ts">05:25</span></p>
+<figure class="shot"><img src="img/P132/kf059.jpg" alt="画面 05:27" loading="lazy"><figcaption>画面 05:27</figcaption></figure>
+<p><span class="tx">并且注意有一些锚框。</span><span class="ts">05:28</span></p>
+<p><span class="tx">会超过原始网格的高和宽度。</span><span class="ts">05:31</span></p>
+<figure class="shot"><img src="img/P132/kf060.jpg" alt="画面 05:33" loading="lazy"><figcaption>画面 05:33</figcaption></figure>
+<p><span class="tx">然后你去掉所有低概率的预测。</span><span class="ts">05:35</span></p>
+<figure class="shot"><img src="img/P132/kf061.jpg" alt="画面 05:37" loading="lazy"><figcaption>画面 05:37</figcaption></figure>
+<p><span class="tx">所以去掉那些甚至神经网络都说。</span><span class="ts">05:39</span></p>
+<figure class="shot"><img src="img/P132/kf062.jpg" alt="画面 05:41" loading="lazy"><figcaption>画面 05:41</figcaption></figure>
+<p><span class="tx">这个目标也许不在这的边界框。</span><span class="ts">05:42</span></p>
+<p><span class="tx">就是去掉这些。</span><span class="ts">05:44</span></p>
+<figure class="shot"><img src="img/P132/kf063.jpg" alt="画面 05:44" loading="lazy"><figcaption>画面 05:44</figcaption></figure>
+<p><span class="tx">然后最终如果你有3个试图检测的类别。</span><span class="ts">05:46</span></p>
+<figure class="shot"><img src="img/P132/kf064.jpg" alt="画面 05:48" loading="lazy"><figcaption>画面 05:48</figcaption></figure>
+<p><span class="tx">行人汽车和摩托车。</span><span class="ts">05:50</span></p>
+<figure class="shot"><img src="img/P132/kf065.jpg" alt="画面 05:52" loading="lazy"><figcaption>画面 05:52</figcaption></figure>
+<p><span class="tx">你该做的是对于三个类别的每一个。</span><span class="ts">05:54</span></p>
+<figure class="shot"><img src="img/P132/kf066.jpg" alt="画面 05:56" loading="lazy"><figcaption>画面 05:56</figcaption></figure>
+<p><span class="tx">单独对被预测的类别。</span><span class="ts">05:57</span></p>
+<p><span class="tx">执行非最大值抑制。</span><span class="ts">06:00</span></p>
+<figure class="shot"><img src="img/P132/kf067.jpg" alt="画面 06:02" loading="lazy"><figcaption>画面 06:02</figcaption></figure>
+<p><span class="tx">对行人的预测使用非最大值抑制。</span><span class="ts">06:03</span></p>
+<figure class="shot"><img src="img/P132/kf068.jpg" alt="画面 06:05" loading="lazy"><figcaption>画面 06:05</figcaption></figure>
+<p><span class="tx">对摩托车使用非最大值抑制。</span><span class="ts">06:08</span></p>
+<figure class="shot"><img src="img/P132/kf069.jpg" alt="画面 06:10" loading="lazy"><figcaption>画面 06:10</figcaption></figure>
+<p><span class="tx">运行三次来产生最终的预测。</span><span class="ts">06:14</span></p>
+<p><span class="tx">所以希望这个的输出。</span><span class="ts">06:18</span></p>
+<figure class="shot"><img src="img/P132/kf070.jpg" alt="画面 06:20" loading="lazy"><figcaption>画面 06:20</figcaption></figure>
+<p><span class="tx">能检测出这个图片上所有的汽车和所有的行人。</span><span class="ts">06:21</span></p>
+<figure class="shot"><img src="img/P132/kf071.jpg" alt="画面 06:23" loading="lazy"><figcaption>画面 06:23</figcaption></figure>
+<p><span class="tx">所以这就是 YOLO 目标检测算法。</span><span class="ts">06:26</span></p>
+<p><span class="tx">所有最有效的目标检测算法之一。</span><span class="ts">06:30</span></p>
+<p><span class="tx">也包含了许多。</span><span class="ts">06:34</span></p>
+<p><span class="tx">整个计算机视觉与目标检测相关的最好的想法。</span><span class="ts">06:37</span></p>
+<p><span class="tx">并且你有机会在这周的题目练习中。</span><span class="ts">06:42</span></p>
+<p><span class="tx">练习亲自实现它很多的部分。</span><span class="ts">06:47</span></p>
+<p><span class="tx">所以我希望你享受这周的题目练习。</span><span class="ts">06:48</span></p>
+<p><span class="tx">在这之后紧接着还有一个可选学习的视频。</span><span class="ts">06:52</span></p>
+<p><span class="tx">你可以根据你的意愿选择看或者不看。</span><span class="ts">06:55</span></p>
+<p><span class="tx">但是不管如何我非常期待在下周见到你。</span><span class="ts">06:57</span></p>
+</main>
+<nav class="pager"><a href="P131.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P133.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 110 个带时间戳的段落、71 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P131.html" title="上一讲">↑</a><a href="P133.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

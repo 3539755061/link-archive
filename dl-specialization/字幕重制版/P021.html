@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 21 讲 2.15 Python 中的广播 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程一 神经网络和深度学习</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 21 讲 2.15 Python 中的广播</h1>
+<p class="lead"><span>课程一 神经网络和深度学习</span><span>第二周</span><span>11:06</span><span>分 P 21</span><span>149 段</span><span>100 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P020.html">← 上一讲</a><span class="mid">第 21 / 184 讲</span><a class="next" href="P022.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">在上一个视频中我提到了。</span><span class="ts">00:01</span></p>
+<p><span class="tx">广播是另一种能使 Python 代码运行得更快的技术。</span><span class="ts">00:04</span></p>
+<p><span class="tx">在这个视频中我们将深入研究 Python 中广播的运行机制。</span><span class="ts">00:08</span></p>
+<p><span class="tx">让我们用一个例子来解释广播。</span><span class="ts">00:12</span></p>
+<figure class="shot"><img src="img/P021/kf001.jpg" alt="画面 00:14" loading="lazy"><figcaption>画面 00:14</figcaption></figure>
+<p><span class="tx">在这个矩阵中我展示了各100克的4种不同食物中。</span><span class="ts">00:15</span></p>
+<figure class="shot"><img src="img/P021/kf002.jpg" alt="画面 00:17" loading="lazy"><figcaption>画面 00:17</figcaption></figure>
+<p><span class="tx">碳水化合物蛋白质脂肪的卡路里（Calorie）含量。</span><span class="ts">00:19</span></p>
+<figure class="shot"><img src="img/P021/kf003.jpg" alt="画面 00:21" loading="lazy"><figcaption>画面 00:21</figcaption></figure>
+<p><span class="tx">比如在100克苹果中。</span><span class="ts">00:23</span></p>
+<figure class="shot"><img src="img/P021/kf004.jpg" alt="画面 00:25" loading="lazy"><figcaption>画面 00:25</figcaption></figure>
+<p><span class="tx">有56大卡的热量来自碳水化合物而来自蛋白质和脂肪的热量就少多了。</span><span class="ts">00:26</span></p>
+<figure class="shot"><img src="img/P021/kf005.jpg" alt="画面 00:28" loading="lazy"><figcaption>画面 00:28</figcaption></figure>
+<p><span class="tx">相比之下在100克的牛肉中有104大卡的热量来自蛋白质。</span><span class="ts">00:30</span></p>
+<figure class="shot"><img src="img/P021/kf006.jpg" alt="画面 00:32" loading="lazy"><figcaption>画面 00:32</figcaption></figure>
+<p><span class="tx">有135大卡的热量来自脂肪。</span><span class="ts">00:36</span></p>
+<p><span class="tx">现在假设你的目标是计算每种食物的热量中。</span><span class="ts">00:38</span></p>
+<figure class="shot"><img src="img/P021/kf007.jpg" alt="画面 00:40" loading="lazy"><figcaption>画面 00:40</figcaption></figure>
+<p><span class="tx">来自碳水化合物蛋白质和脂肪的比例。</span><span class="ts">00:44</span></p>
+<figure class="shot"><img src="img/P021/kf008.jpg" alt="画面 00:46" loading="lazy"><figcaption>画面 00:46</figcaption></figure>
+<p><span class="tx">举例来说你看这一列。</span><span class="ts">00:49</span></p>
+<figure class="shot"><img src="img/P021/kf009.jpg" alt="画面 00:51" loading="lazy"><figcaption>画面 00:51</figcaption></figure>
+<p><span class="tx">将其中的数字相加你会得到100克苹果中。</span><span class="ts">00:53</span></p>
+<figure class="shot"><img src="img/P021/kf010.jpg" alt="画面 00:55" loading="lazy"><figcaption>画面 00:55</figcaption></figure>
+<figure class="shot"><img src="img/P021/kf011.jpg" alt="画面 01:00" loading="lazy"><figcaption>画面 01:00</figcaption></figure>
+<p><span class="tx">所以苹果所含的热量中。</span><span class="ts">01:03</span></p>
+<p><span class="tx">来自碳水化合物的百分比。</span><span class="ts">01:07</span></p>
+<p><span class="tx">所以苹果中大部分的热量都来自碳水化合物。</span><span class="ts">01:17</span></p>
+<figure class="shot"><img src="img/P021/kf012.jpg" alt="画面 01:19" loading="lazy"><figcaption>画面 01:19</figcaption></figure>
+<p><span class="tx">与之相反牛肉中大部分的热量来自蛋白质和脂肪。</span><span class="ts">01:23</span></p>
+<figure class="shot"><img src="img/P021/kf013.jpg" alt="画面 01:25" loading="lazy"><figcaption>画面 01:25</figcaption></figure>
+<p><span class="tx">所以你需要做的计算是分别对矩阵的四列求和。</span><span class="ts">01:28</span></p>
+<figure class="shot"><img src="img/P021/kf014.jpg" alt="画面 01:30" loading="lazy"><figcaption>画面 01:30</figcaption></figure>
+<p><span class="tx">得到100克的苹果牛肉鸡蛋和土豆中。</span><span class="ts">01:34</span></p>
+<figure class="shot"><img src="img/P021/kf015.jpg" alt="画面 01:36" loading="lazy"><figcaption>画面 01:36</figcaption></figure>
+<p><span class="tx">含有的总热量。</span><span class="ts">01:39</span></p>
+<p><span class="tx">并将矩阵的每个元素都除以对应列的和。</span><span class="ts">01:41</span></p>
+<figure class="shot"><img src="img/P021/kf016.jpg" alt="画面 01:41" loading="lazy"><figcaption>画面 01:41</figcaption></figure>
+<p><span class="tx">以得到每种食物中来自碳水化合物蛋自质和脂肪的。</span><span class="ts">01:48</span></p>
+<figure class="shot"><img src="img/P021/kf017.jpg" alt="画面 01:50" loading="lazy"><figcaption>画面 01:50</figcaption></figure>
+<p><span class="tx">热量的百分比。</span><span class="ts">01:52</span></p>
+<figure class="shot"><img src="img/P021/kf018.jpg" alt="画面 01:54" loading="lazy"><figcaption>画面 01:54</figcaption></figure>
+<p><span class="tx">问题在于你能不用显式的 for 循环来完成这一操作吗？</span><span class="ts">01:55</span></p>
+<figure class="shot"><img src="img/P021/kf019.jpg" alt="画面 01:57" loading="lazy"><figcaption>画面 01:57</figcaption></figure>
+<p><span class="tx">让我们看看应该怎么做。</span><span class="ts">02:02</span></p>
+<p><span class="tx">我将向你展示如何做到。</span><span class="ts">02:05</span></p>
+<figure class="shot"><img src="img/P021/kf020.jpg" alt="画面 02:07" loading="lazy"><figcaption>画面 02:07</figcaption></figure>
+<p><span class="tx">比如说这个3乘4的矩阵 A。</span><span class="ts">02:09</span></p>
+<p><span class="tx">我们可以用一行 Python 代码对每列求和。</span><span class="ts">02:13</span></p>
+<figure class="shot"><img src="img/P021/kf021.jpg" alt="画面 02:15" loading="lazy"><figcaption>画面 02:15</figcaption></figure>
+<p><span class="tx">我们将会得到四个数字。</span><span class="ts">02:19</span></p>
+<figure class="shot"><img src="img/P021/kf022.jpg" alt="画面 02:21" loading="lazy"><figcaption>画面 02:21</figcaption></figure>
+<p><span class="tx">分别对应100克的。</span><span class="ts">02:23</span></p>
+<p><span class="tx">4种不同食物中的总热量。</span><span class="ts">02:26</span></p>
+<p><span class="tx">接着我用第二行 Python 代码。</span><span class="ts">02:29</span></p>
+<figure class="shot"><img src="img/P021/kf023.jpg" alt="画面 02:31" loading="lazy"><figcaption>画面 02:31</figcaption></figure>
+<p><span class="tx">使每一列都除以对应的列的和。</span><span class="ts">02:33</span></p>
+<figure class="shot"><img src="img/P021/kf024.jpg" alt="画面 02:35" loading="lazy"><figcaption>画面 02:35</figcaption></figure>
+<p><span class="tx">如果这些口头说明不是很清晰。</span><span class="ts">02:36</span></p>
+<p><span class="tx">希望你在看到 Python 代码时会更加清楚。</span><span class="ts">02:38</span></p>
+<figure class="shot"><img src="img/P021/kf025.jpg" alt="画面 02:40" loading="lazy"><figcaption>画面 02:40</figcaption></figure>
+<p><span class="tx">现在我们进入 Jupyter 笔记本。</span><span class="ts">02:41</span></p>
+<p><span class="tx">我已经写好了第一段代码。</span><span class="ts">02:43</span></p>
+<figure class="shot"><img src="img/P021/kf026.jpg" alt="画面 02:43" loading="lazy"><figcaption>画面 02:43</figcaption></figure>
+<p><span class="tx">向矩阵 A 填充了前面的数值按下 Shift+Enter 运行。</span><span class="ts">02:47</span></p>
+<figure class="shot"><img src="img/P021/kf027.jpg" alt="画面 02:49" loading="lazy"><figcaption>画面 02:49</figcaption></figure>
+<p><span class="tx">可以看到这就是矩阵 A。</span><span class="ts">02:50</span></p>
+<p><span class="tx">接着是两行 Python 代码。</span><span class="ts">02:52</span></p>
+<figure class="shot"><img src="img/P021/kf028.jpg" alt="画面 02:52" loading="lazy"><figcaption>画面 02:52</figcaption></figure>
+<p><span class="tx">axis=0的意思是沿垂直方向求和。</span><span class="ts">03:00</span></p>
+<figure class="shot"><img src="img/P021/kf029.jpg" alt="画面 03:02" loading="lazy"><figcaption>画面 03:02</figcaption></figure>
+<p><span class="tx">我们很快还会提到它。</span><span class="ts">03:03</span></p>
+<p><span class="tx">可以看到已经按列求和了。</span><span class="ts">03:07</span></p>
+<p><span class="tx">这里的59是苹果的总大卡数。</span><span class="ts">03:08</span></p>
+<figure class="shot"><img src="img/P021/kf030.jpg" alt="画面 03:09" loading="lazy"><figcaption>画面 03:09</figcaption></figure>
+<p><span class="tx">239是牛肉热量的大卡数还有鸡蛋和土豆的。</span><span class="ts">03:14</span></p>
+<figure class="shot"><img src="img/P021/kf031.jpg" alt="画面 03:16" loading="lazy"><figcaption>画面 03:16</figcaption></figure>
+<p><span class="tx">然后计算百分比。</span><span class="ts">03:20</span></p>
+<figure class="shot"><img src="img/P021/kf032.jpg" alt="画面 03:22" loading="lazy"><figcaption>画面 03:22</figcaption></figure>
+<p><span class="tx">实际上我们要的是百分比数值所以乘以100。</span><span class="ts">03:31</span></p>
+<figure class="shot"><img src="img/P021/kf033.jpg" alt="画面 03:33" loading="lazy"><figcaption>画面 03:33</figcaption></figure>
+<figure class="shot"><img src="img/P021/kf034.jpg" alt="画面 03:38" loading="lazy"><figcaption>画面 03:38</figcaption></figure>
+<p><span class="tx">运行一下。</span><span class="ts">03:41</span></p>
+<p><span class="tx">在这个命令中我们用矩阵 A。</span><span class="ts">03:42</span></p>
+<figure class="shot"><img src="img/P021/kf035.jpg" alt="画面 03:43" loading="lazy"><figcaption>画面 03:43</figcaption></figure>
+<p><span class="tx">除以了这个1乘4的矩阵。</span><span class="ts">03:47</span></p>
+<p><span class="tx">从而得到了百分比矩阵。</span><span class="ts">03:51</span></p>
+<p><span class="tx">就像我们刚才手算得出的。</span><span class="ts">03:53</span></p>
+<figure class="shot"><img src="img/P021/kf036.jpg" alt="画面 03:55" loading="lazy"><figcaption>画面 03:55</figcaption></figure>
+<p><span class="tx">苹果中有94.9%的热量来自碳水化合物。</span><span class="ts">03:58</span></p>
+<figure class="shot"><img src="img/P021/kf037.jpg" alt="画面 04:00" loading="lazy"><figcaption>画面 04:00</figcaption></figure>
+<p><span class="tx">回到幻灯片来。</span><span class="ts">04:03</span></p>
+<p><span class="tx">把刚才的两行代码重写如下。</span><span class="ts">04:04</span></p>
+<figure class="shot"><img src="img/P021/kf038.jpg" alt="画面 04:06" loading="lazy"><figcaption>画面 04:06</figcaption></figure>
+<p><span class="tx">就是我们刚在 Jupyter 笔记本上写的。</span><span class="ts">04:07</span></p>
+<figure class="shot"><img src="img/P021/kf039.jpg" alt="画面 04:09" loading="lazy"><figcaption>画面 04:09</figcaption></figure>
+<p><span class="tx">10需要说明的是这个 axis=0的参数。</span><span class="ts">04:10</span></p>
+<figure class="shot"><img src="img/P021/kf040.jpg" alt="画面 04:12" loading="lazy"><figcaption>画面 04:12</figcaption></figure>
+<p><span class="tx">表示着你想让 Python 沿垂直方向求和。</span><span class="ts">04:14</span></p>
+<figure class="shot"><img src="img/P021/kf041.jpg" alt="画面 04:16" loading="lazy"><figcaption>画面 04:16</figcaption></figure>
+<p><span class="tx">意味着垂直相加。</span><span class="ts">04:19</span></p>
+<p><span class="tx">所以写 axis=1就可以水平求和而不是垂直求和。</span><span class="ts">04:24</span></p>
+<figure class="shot"><img src="img/P021/kf042.jpg" alt="画面 04:26" loading="lazy"><figcaption>画面 04:26</figcaption></figure>
+<figure class="shot"><img src="img/P021/kf043.jpg" alt="画面 04:31" loading="lazy"><figcaption>画面 04:31</figcaption></figure>
+<p><span class="tx">用一个3乘4的矩阵 A 除以一个1乘4的矩阵。</span><span class="ts">04:36</span></p>
+<figure class="shot"><img src="img/P021/kf044.jpg" alt="画面 04:38" loading="lazy"><figcaption>画面 04:38</figcaption></figure>
+<figure class="shot"><img src="img/P021/kf045.jpg" alt="画面 04:46" loading="lazy"><figcaption>画面 04:46</figcaption></figure>
+<p><span class="tx">100*call 经是一个1乘4的矩阵川。</span><span class="ts">04:48</span></p>
+<p><span class="tx">所以严格地说你不需要再在这里调用 reshape。</span><span class="ts">04:50</span></p>
+<figure class="shot"><img src="img/P021/kf046.jpg" alt="画面 04:52" loading="lazy"><figcaption>画面 04:52</figcaption></figure>
+<p><span class="tx">这实际上有些多余（A。</span><span class="ts">04:53</span></p>
+<p><span class="tx">但当我写 Python 代码时。</span><span class="ts">04:55</span></p>
+<figure class="shot"><img src="img/P021/kf047.jpg" alt="画面 04:57" loading="lazy"><figcaption>画面 04:57</figcaption></figure>
+<p><span class="tx">如果我不确定某个矩阵的维数我通常会调用 reshape。</span><span class="ts">05:00</span></p>
+<figure class="shot"><img src="img/P021/kf048.jpg" alt="画面 05:02" loading="lazy"><figcaption>画面 05:02</figcaption></figure>
+<p><span class="tx">以确保它是正确的列向量或者行向量。</span><span class="ts">05:05</span></p>
+<figure class="shot"><img src="img/P021/kf049.jpg" alt="画面 05:07" loading="lazy"><figcaption>画面 05:07</figcaption></figure>
+<p><span class="tx">=1是一个0（1）的操作调用的成本很低。</span><span class="ts">05:12</span></p>
+<p><span class="tx">冏Ⅱ荘。</span><span class="ts">05:16</span></p>
+<figure class="shot"><img src="img/P021/kf050.jpg" alt="画面 05:18" loading="lazy"><figcaption>画面 05:18</figcaption></figure>
+<p><span class="tx">矩阵是你想要的尺寸。</span><span class="ts">05:19</span></p>
+<p><span class="tx">冏Ⅱ冏现在我将深入解释这种操作的机制。</span><span class="ts">05:22</span></p>
+<figure class="shot"><img src="img/P021/kf051.jpg" alt="画面 05:24" loading="lazy"><figcaption>画面 05:24</figcaption></figure>
+<p><span class="tx">我们用3乘4的矩阵除以1乘4的矩阵。</span><span class="ts">05:28</span></p>
+<figure class="shot"><img src="img/P021/kf052.jpg" alt="画面 05:30" loading="lazy"><figcaption>画面 05:30</figcaption></figure>
+<p><span class="tx">怎么能用3乘4的矩阵除以1乘4的矩阵呢？</span><span class="ts">05:34</span></p>
+<figure class="shot"><img src="img/P021/kf053.jpg" alt="画面 05:36" loading="lazy"><figcaption>画面 05:36</figcaption></figure>
+<p><span class="tx">或者说除以1乘4的向量（44)。</span><span class="ts">05:38</span></p>
+<p><span class="tx">我们再看几个广播的例子。</span><span class="ts">05:41</span></p>
+<figure class="shot"><img src="img/P021/kf054.jpg" alt="画面 05:43" loading="lazy"><figcaption>画面 05:43</figcaption></figure>
+<p><span class="tx">如果你有一个4乘1的向量让它加一个数字。</span><span class="ts">05:44</span></p>
+<figure class="shot"><img src="img/P021/kf055.jpg" alt="画面 05:46" loading="lazy"><figcaption>画面 05:46</figcaption></figure>
+<p><span class="tx">Python 会自动将这个数字。</span><span class="ts">05:48</span></p>
+<figure class="shot"><img src="img/P021/kf056.jpg" alt="画面 05:50" loading="lazy"><figcaption>画面 05:50</figcaption></figure>
+<p><span class="tx">扩展成这样一个4乘1的向量。</span><span class="ts">05:53</span></p>
+<p><span class="tx">例如对于向量[1234]。</span><span class="ts">05:59</span></p>
+<p><span class="tx">加上数字100就会得到右边那个向量。</span><span class="ts">06:01</span></p>
+<p><span class="tx">你给每个数字都加了100实际上我们之前使用过这种广播。</span><span class="ts">06:05</span></p>
+<figure class="shot"><img src="img/P021/kf057.jpg" alt="画面 06:07" loading="lazy"><figcaption>画面 06:07</figcaption></figure>
+<p><span class="tx">这里所加的常数就是前面视频中的参数 b。</span><span class="ts">06:10</span></p>
+<figure class="shot"><img src="img/P021/kf058.jpg" alt="画面 06:12" loading="lazy"><figcaption>画面 06:12</figcaption></figure>
+<p><span class="tx">这种广播适用于行向量和列向量。</span><span class="ts">06:15</span></p>
+<figure class="shot"><img src="img/P021/kf059.jpg" alt="画面 06:17" loading="lazy"><figcaption>画面 06:17</figcaption></figure>
+<p><span class="tx">实际上我们之前已经使用过了类似形式的广播。</span><span class="ts">06:20</span></p>
+<figure class="shot"><img src="img/P021/kf060.jpg" alt="画面 06:22" loading="lazy"><figcaption>画面 06:22</figcaption></figure>
+<p><span class="tx">之前在逻辑回归中的参数 b 就相当于我们这里为向量加上的常量。</span><span class="ts">06:25</span></p>
+<figure class="shot"><img src="img/P021/kf061.jpg" alt="画面 06:27" loading="lazy"><figcaption>画面 06:27</figcaption></figure>
+<p><span class="tx">再来看一个例子。</span><span class="ts">06:30</span></p>
+<p><span class="tx">假设有一个2乘3的矩阵。</span><span class="ts">06:32</span></p>
+<figure class="shot"><img src="img/P021/kf062.jpg" alt="画面 06:34" loading="lazy"><figcaption>画面 06:34</figcaption></figure>
+<p><span class="tx">让它加上这个1乘 n 的矩阵。</span><span class="ts">06:36</span></p>
+<p><span class="tx">一般情况而言。</span><span class="ts">06:41</span></p>
+<figure class="shot"><img src="img/P021/kf063.jpg" alt="画面 06:43" loading="lazy"><figcaption>画面 06:43</figcaption></figure>
+<p><span class="tx">如果你让一个 m 乘 n 的矩阵。</span><span class="ts">06:46</span></p>
+<p><span class="tx">加上一个1乘 n 的矩阵。</span><span class="ts">06:51</span></p>
+<p><span class="tx">Python 会将后者复制 m 次。</span><span class="ts">06:56</span></p>
+<p><span class="tx">使其变为一个 m 乘 n 的矩阵。</span><span class="ts">06:59</span></p>
+<p><span class="tx">所以在这个例子中这个1乘3的矩阵会被复制两次。</span><span class="ts">07:04</span></p>
+<figure class="shot"><img src="img/P021/kf064.jpg" alt="画面 07:06" loading="lazy"><figcaption>画面 07:06</figcaption></figure>
+<p><span class="tx">成为一个2乘3的矩阵。</span><span class="ts">07:10</span></p>
+<figure class="shot"><img src="img/P021/kf065.jpg" alt="画面 07:12" loading="lazy"><figcaption>画面 07:12</figcaption></figure>
+<p><span class="tx">然后相加得到右边的和。</span><span class="ts">07:15</span></p>
+<p><span class="tx">所以你对第一列加了100。</span><span class="ts">07:19</span></p>
+<p><span class="tx">对第二列加了200对第三列加了300。</span><span class="ts">07:22</span></p>
+<figure class="shot"><img src="img/P021/kf066.jpg" alt="画面 07:24" loading="lazy"><figcaption>画面 07:24</figcaption></figure>
+<p><span class="tx">这基本上就是我们在前一页中所做的。</span><span class="ts">07:26</span></p>
+<figure class="shot"><img src="img/P021/kf067.jpg" alt="画面 07:28" loading="lazy"><figcaption>画面 07:28</figcaption></figure>
+<p><span class="tx">只不过当时我们用的是除法操作而这里是加法操作。</span><span class="ts">07:29</span></p>
+<figure class="shot"><img src="img/P021/kf068.jpg" alt="画面 07:31" loading="lazy"><figcaption>画面 07:31</figcaption></figure>
+<p><span class="tx">再举最后一个例子假设你有一个 m 乘 n 的矩阵。</span><span class="ts">07:35</span></p>
+<figure class="shot"><img src="img/P021/kf069.jpg" alt="画面 07:37" loading="lazy"><figcaption>画面 07:37</figcaption></figure>
+<p><span class="tx">让它加上一个 m 乘1的向量或者说 m 乘1的矩阵。</span><span class="ts">07:41</span></p>
+<figure class="shot"><img src="img/P021/kf070.jpg" alt="画面 07:43" loading="lazy"><figcaption>画面 07:43</figcaption></figure>
+<p><span class="tx">后者会在水平方向复制 n 次。</span><span class="ts">07:48</span></p>
+<figure class="shot"><img src="img/P021/kf071.jpg" alt="画面 07:50" loading="lazy"><figcaption>画面 07:50</figcaption></figure>
+<p><span class="tx">所以你会得到一个 m 乘 n 的矩阵。</span><span class="ts">07:51</span></p>
+<p><span class="tx">你可以想象它被水平地复制了三次。</span><span class="ts">07:54</span></p>
+<p><span class="tx">（M，然后相加。</span><span class="ts">07:57</span></p>
+<p><span class="tx">相加后得到这个结果。</span><span class="ts">07:59</span></p>
+<figure class="shot"><img src="img/P021/kf072.jpg" alt="画面 07:59" loading="lazy"><figcaption>画面 07:59</figcaption></figure>
+<p><span class="tx">我们给第一行加了100第二行加了200。</span><span class="ts">08:02</span></p>
+<figure class="shot"><img src="img/P021/kf073.jpg" alt="画面 08:04" loading="lazy"><figcaption>画面 08:04</figcaption></figure>
+<p><span class="tx">以下是 Python 广播的一些通用规则。</span><span class="ts">08:09</span></p>
+<figure class="shot"><img src="img/P021/kf074.jpg" alt="画面 08:11" loading="lazy"><figcaption>画面 08:11</figcaption></figure>
+<p><span class="tx">如果你有一个 m 乘 n 的矩阵。</span><span class="ts">08:13</span></p>
+<p><span class="tx">让它加减乘除以一个1乘 n 的矩阵。</span><span class="ts">08:18</span></p>
+<p><span class="tx">后者会被复制 m 次成为一个 m 乘 n 的矩阵。</span><span class="ts">08:25</span></p>
+<figure class="shot"><img src="img/P021/kf075.jpg" alt="画面 08:27" loading="lazy"><figcaption>画面 08:27</figcaption></figure>
+<p><span class="tx">然后再逐元素地进行。</span><span class="ts">08:32</span></p>
+<p><span class="tx">加减乘除操作。</span><span class="ts">08:34</span></p>
+<figure class="shot"><img src="img/P021/kf076.jpg" alt="画面 08:34" loading="lazy"><figcaption>画面 08:34</figcaption></figure>
+<p><span class="tx">反之如果你让一个 m 乘 n 的矩阵。</span><span class="ts">08:38</span></p>
+<figure class="shot"><img src="img/P021/kf077.jpg" alt="画面 08:40" loading="lazy"><figcaption>画面 08:40</figcaption></figure>
+<p><span class="tx">加减乘除以一个 m 乘1的矩阵后者也会复制 n 次。</span><span class="ts">08:43</span></p>
+<figure class="shot"><img src="img/P021/kf078.jpg" alt="画面 08:45" loading="lazy"><figcaption>画面 08:45</figcaption></figure>
+<p><span class="tx">成为一个 m 乘 n 的矩阵然后再逐元素地进行运算操作。</span><span class="ts">08:50</span></p>
+<figure class="shot"><img src="img/P021/kf079.jpg" alt="画面 08:52" loading="lazy"><figcaption>画面 08:52</figcaption></figure>
+<p><span class="tx">广播的另一种形式是如果你有一个 m 乘1的矩阵。</span><span class="ts">08:55</span></p>
+<figure class="shot"><img src="img/P021/kf080.jpg" alt="画面 08:57" loading="lazy"><figcaption>画面 08:57</figcaption></figure>
+<p><span class="tx">它实际上是一个列向量比如[123]。</span><span class="ts">09:01</span></p>
+<figure class="shot"><img src="img/P021/kf081.jpg" alt="画面 09:03" loading="lazy"><figcaption>画面 09:03</figcaption></figure>
+<p><span class="tx">然后让它加减乘除以一个实数。</span><span class="ts">09:06</span></p>
+<figure class="shot"><img src="img/P021/kf082.jpg" alt="画面 09:08" loading="lazy"><figcaption>画面 09:08</figcaption></figure>
+<p><span class="tx">也就是一个1乘1的矩阵。</span><span class="ts">09:09</span></p>
+<p><span class="tx">比如加上100那么这个实数会被复制 m 次。</span><span class="ts">09:12</span></p>
+<p><span class="tx">得到一个 m 乘1的矩阵。</span><span class="ts">09:17</span></p>
+<figure class="shot"><img src="img/P021/kf083.jpg" alt="画面 09:19" loading="lazy"><figcaption>画面 09:19</figcaption></figure>
+<p><span class="tx">然后再逐元素地进行运算例如这个例子中的加法操作。</span><span class="ts">09:24</span></p>
+<figure class="shot"><img src="img/P021/kf084.jpg" alt="画面 09:26" loading="lazy"><figcaption>画面 09:26</figcaption></figure>
+<p><span class="tx">类似地这也可以用于行向量。</span><span class="ts">09:30</span></p>
+<figure class="shot"><img src="img/P021/kf085.jpg" alt="画面 09:32" loading="lazy"><figcaption>画面 09:32</figcaption></figure>
+<figure class="shot"><img src="img/P021/kf086.jpg" alt="画面 09:38" loading="lazy"><figcaption>画面 09:38</figcaption></figure>
+<p><span class="tx">广播的全部功能比这里介绍的还要多。</span><span class="ts">09:39</span></p>
+<figure class="shot"><img src="img/P021/kf087.jpg" alt="画面 09:41" loading="lazy"><figcaption>画面 09:41</figcaption></figure>
+<p><span class="tx">如果你感兴趣可以去阅读 NumPy 的相关文档。</span><span class="ts">09:44</span></p>
+<figure class="shot"><img src="img/P021/kf088.jpg" alt="画面 09:46" loading="lazy"><figcaption>画面 09:46</figcaption></figure>
+<p><span class="tx">并查看其中关于广播的部分。</span><span class="ts">09:50</span></p>
+<figure class="shot"><img src="img/P021/kf089.jpg" alt="画面 09:52" loading="lazy"><figcaption>画面 09:52</figcaption></figure>
+<p><span class="tx">那里会给出更广泛的广播的定义。</span><span class="ts">09:53</span></p>
+<figure class="shot"><img src="img/P021/kf090.jpg" alt="画面 09:55" loading="lazy"><figcaption>画面 09:55</figcaption></figure>
+<p><span class="tx">这节课的幻灯片中给出的是你在实现神经网络时。</span><span class="ts">09:57</span></p>
+<figure class="shot"><img src="img/P021/kf091.jpg" alt="画面 09:59" loading="lazy"><figcaption>画面 09:59</figcaption></figure>
+<p><span class="tx">需要用到的广播的主要形式。</span><span class="ts">10:01</span></p>
+<p><span class="tx">结束之前我最后插一句。</span><span class="ts">10:04</span></p>
+<figure class="shot"><img src="img/P021/kf092.jpg" alt="画面 10:06" loading="lazy"><figcaption>画面 10:06</figcaption></figure>
+<p><span class="tx">对于习惯使用 MATLAB 或 Octave 编程的同学。</span><span class="ts">10:07</span></p>
+<figure class="shot"><img src="img/P021/kf093.jpg" alt="画面 10:09" loading="lazy"><figcaption>画面 10:09</figcaption></figure>
+<p><span class="tx">如果你在神经网络编程中用过 MATLAB 或 Octave 的 bsxfun 函数。</span><span class="ts">10:11</span></p>
+<figure class="shot"><img src="img/P021/kf094.jpg" alt="画面 10:13" loading="lazy"><figcaption>画面 10:13</figcaption></figure>
+<p><span class="tx">Oc 其实 bsxfun 做的事情类似但并不完全一样八心 t 小 b。</span><span class="ts">10:16</span></p>
+<figure class="shot"><img src="img/P021/kf095.jpg" alt="画面 10:18" loading="lazy"><figcaption>画面 10:18</figcaption></figure>
+<p><span class="tx">Oc 它与我们在 Python 中使用广播的目的是一致的。</span><span class="ts">10:21</span></p>
+<figure class="shot"><img src="img/P021/kf096.jpg" alt="画面 10:23" loading="lazy"><figcaption>画面 10:23</figcaption></figure>
+<p><span class="tx">这只是对于非常高端的 MATLAB 和 Octave 用户而言。</span><span class="ts">10:26</span></p>
+<figure class="shot"><img src="img/P021/kf097.jpg" alt="画面 10:28" loading="lazy"><figcaption>画面 10:28</figcaption></figure>
+<p><span class="tx">如果你没听说过不用担心。</span><span class="ts">10:29</span></p>
+<figure class="shot"><img src="img/P021/kf098.jpg" alt="画面 10:31" loading="lazy"><figcaption>画面 10:31</figcaption></figure>
+<p><span class="tx">O 当你在 Python 中编写神经网络时并不需要知道它。</span><span class="ts">10:32</span></p>
+<figure class="shot"><img src="img/P021/kf099.jpg" alt="画面 10:34" loading="lazy"><figcaption>画面 10:34</figcaption></figure>
+<p><span class="tx">以上就是 Python 的广播机制。</span><span class="ts">10:36</span></p>
+<p><span class="tx">我希望当你在做编程作业时。</span><span class="ts">10:39</span></p>
+<p><span class="tx">广播不仅能让你的程序跑得更快。</span><span class="ts">10:43</span></p>
+<p><span class="tx">也帮助你用更少的代码达到目的。</span><span class="ts">10:45</span></p>
+<p><span class="tx">在你进行编程练习之前。</span><span class="ts">10:51</span></p>
+<p><span class="tx">我还想再和大家分享一些点子。</span><span class="ts">10:54</span></p>
+<p><span class="tx">也就是一些能帮我减少 Python 代码中的 bug 的技巧。</span><span class="ts">10:57</span></p>
+<figure class="shot"><img src="img/P021/kf100.jpg" alt="画面 10:59" loading="lazy"><figcaption>画面 10:59</figcaption></figure>
+<p><span class="tx">希望也能帮到你。</span><span class="ts">11:01</span></p>
+<p><span class="tx">那么我们下个视频见。</span><span class="ts">11:03</span></p>
+</main>
+<nav class="pager"><a href="P020.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P022.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 149 个带时间戳的段落、100 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P020.html" title="上一讲">↑</a><a href="P022.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

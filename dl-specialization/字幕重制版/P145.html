@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 145 讲 4.8 代价函数 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程四 卷积神经网络</span><span class="sep">›</span><span>第四周</span></p>
+<h1>第 145 讲 4.8 代价函数</h1>
+<p class="lead"><span>课程四 卷积神经网络</span><span>第四周</span><span>4:00</span><span>分 P 145</span><span>57 段</span><span>41 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P144.html">← 上一讲</a><span class="mid">第 145 / 184 讲</span><a class="next" href="P146.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">为了构建一个神经风格转移系统。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P145/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">我们为生成的图像来定义一个代价函数。</span><span class="ts">00:03</span></p>
+<p><span class="tx">你们之后会看到通过最小化这个代价函数。</span><span class="ts">00:06</span></p>
+<p><span class="tx">你能够生成你想要的图像。</span><span class="ts">00:10</span></p>
+<figure class="shot"><img src="img/P145/kf002.jpg" alt="画面 00:12" loading="lazy"><figcaption>画面 00:12</figcaption></figure>
+<p><span class="tx">记住问题的形式是什么。</span><span class="ts">00:13</span></p>
+<figure class="shot"><img src="img/P145/kf003.jpg" alt="画面 00:15" loading="lazy"><figcaption>画面 00:15</figcaption></figure>
+<p><span class="tx">你有一张内容图像 C。</span><span class="ts">00:16</span></p>
+<p><span class="tx">有一张风格图像 S，你的目标是生成一个新图像 G。</span><span class="ts">00:18</span></p>
+<figure class="shot"><img src="img/P145/kf004.jpg" alt="画面 00:20" loading="lazy"><figcaption>画面 00:20</figcaption></figure>
+<p><span class="tx">为了实现神经风格迁移。</span><span class="ts">00:22</span></p>
+<figure class="shot"><img src="img/P145/kf005.jpg" alt="画面 00:24" loading="lazy"><figcaption>画面 00:24</figcaption></figure>
+<p><span class="tx">你将要做的是定义一个生成图像 G 的代价函数，来衡量。</span><span class="ts">00:27</span></p>
+<figure class="shot"><img src="img/P145/kf006.jpg" alt="画面 00:29" loading="lazy"><figcaption>画面 00:29</figcaption></figure>
+<p><span class="tx">某个生成图像的质量有多好。我们用梯度下降。</span><span class="ts">00:35</span></p>
+<figure class="shot"><img src="img/P145/kf007.jpg" alt="画面 00:37" loading="lazy"><figcaption>画面 00:37</figcaption></figure>
+<p><span class="tx">让 G 的损失最小化，从而生成出想要的图像。</span><span class="ts">00:38</span></p>
+<figure class="shot"><img src="img/P145/kf008.jpg" alt="画面 00:40" loading="lazy"><figcaption>画面 00:40</figcaption></figure>
+<p><span class="tx">所以一个生成的图像到底质量如何呢？</span><span class="ts">00:43</span></p>
+<p><span class="tx">我们要定义这个代价函数的两个部分。</span><span class="ts">00:45</span></p>
+<figure class="shot"><img src="img/P145/kf009.jpg" alt="画面 00:47" loading="lazy"><figcaption>画面 00:47</figcaption></figure>
+<p><span class="tx">第一个部分是内容代价。</span><span class="ts">00:49</span></p>
+<figure class="shot"><img src="img/P145/kf010.jpg" alt="画面 00:51" loading="lazy"><figcaption>画面 00:51</figcaption></figure>
+<p><span class="tx">这是关于内容图像和生成图像的函数。</span><span class="ts">00:53</span></p>
+<figure class="shot"><img src="img/P145/kf011.jpg" alt="画面 00:55" loading="lazy"><figcaption>画面 00:55</figcaption></figure>
+<p><span class="tx">它所做的是衡量生成图像的内容。</span><span class="ts">00:57</span></p>
+<figure class="shot"><img src="img/P145/kf012.jpg" alt="画面 00:59" loading="lazy"><figcaption>画面 00:59</figcaption></figure>
+<p><span class="tx">与内容图像的内容之间的相似程度。</span><span class="ts">01:01</span></p>
+<figure class="shot"><img src="img/P145/kf013.jpg" alt="画面 01:03" loading="lazy"><figcaption>画面 01:03</figcaption></figure>
+<p><span class="tx">并将这个结果与风格代价函数相加。风格代价函数是。</span><span class="ts">01:06</span></p>
+<figure class="shot"><img src="img/P145/kf014.jpg" alt="画面 01:08" loading="lazy"><figcaption>画面 01:08</figcaption></figure>
+<p><span class="tx">一个关于风格图像与生成图像的函数，它所做的是衡量。</span><span class="ts">01:11</span></p>
+<figure class="shot"><img src="img/P145/kf015.jpg" alt="画面 01:13" loading="lazy"><figcaption>画面 01:13</figcaption></figure>
+<p><span class="tx">生成图像 G 的风格与风格图像 S 的风格的相似程度。</span><span class="ts">01:15</span></p>
+<figure class="shot"><img src="img/P145/kf016.jpg" alt="画面 01:17" loading="lazy"><figcaption>画面 01:17</figcaption></figure>
+<p><span class="tx">我们将按照一定的比重 alpha 和 beta 来。</span><span class="ts">01:21</span></p>
+<figure class="shot"><img src="img/P145/kf017.jpg" alt="画面 01:23" loading="lazy"><figcaption>画面 01:23</figcaption></figure>
+<p><span class="tx">表示内容代价与风格代价之间的相对比重。</span><span class="ts">01:25</span></p>
+<figure class="shot"><img src="img/P145/kf018.jpg" alt="画面 01:27" loading="lazy"><figcaption>画面 01:27</figcaption></figure>
+<p><span class="tx">这样看起来是有一些多余的，用了两个超参数来表示。</span><span class="ts">01:30</span></p>
+<figure class="shot"><img src="img/P145/kf019.jpg" alt="画面 01:32" loading="lazy"><figcaption>画面 01:32</figcaption></figure>
+<p><span class="tx">相对的比重。</span><span class="ts">01:34</span></p>
+<figure class="shot"><img src="img/P145/kf020.jpg" alt="画面 01:36" loading="lazy"><figcaption>画面 01:36</figcaption></figure>
+<p><span class="tx">一个超参数应该就足够了。</span><span class="ts">01:45</span></p>
+<figure class="shot"><img src="img/P145/kf021.jpg" alt="画面 01:47" loading="lazy"><figcaption>画面 01:47</figcaption></figure>
+<p><span class="tx">但是神经风格迁移的原作者。</span><span class="ts">01:48</span></p>
+<p><span class="tx">用了两个不同的超参数。</span><span class="ts">01:51</span></p>
+<p><span class="tx">我将遵照他们的表示方法。</span><span class="ts">01:53</span></p>
+<figure class="shot"><img src="img/P145/kf022.jpg" alt="画面 01:53" loading="lazy"><figcaption>画面 01:53</figcaption></figure>
+<p><span class="tx">我接下来。</span><span class="ts">01:56</span></p>
+<p><span class="tx">要展示的神经风格迁移算法是。</span><span class="ts">01:58</span></p>
+<figure class="shot"><img src="img/P145/kf023.jpg" alt="画面 02:03" loading="lazy"><figcaption>画面 02:03</figcaption></figure>
+<p><span class="tx">他们的论文并不是很难读。所以看完这几个视频之后，如果你有兴趣。</span><span class="ts">02:05</span></p>
+<figure class="shot"><img src="img/P145/kf024.jpg" alt="画面 02:07" loading="lazy"><figcaption>画面 02:07</figcaption></figure>
+<p><span class="tx">我建议你去读一读他们的论文。</span><span class="ts">02:10</span></p>
+<figure class="shot"><img src="img/P145/kf025.jpg" alt="画面 02:12" loading="lazy"><figcaption>画面 02:12</figcaption></figure>
+<p><span class="tx">算法的运行方式如下。</span><span class="ts">02:15</span></p>
+<figure class="shot"><img src="img/P145/kf026.jpg" alt="画面 02:17" loading="lazy"><figcaption>画面 02:17</figcaption></figure>
+<p><span class="tx">如果你想为了生成新图像而找到 G 的代价函数。</span><span class="ts">02:18</span></p>
+<figure class="shot"><img src="img/P145/kf027.jpg" alt="画面 02:20" loading="lazy"><figcaption>画面 02:20</figcaption></figure>
+<p><span class="tx">那么你需要这么做。</span><span class="ts">02:22</span></p>
+<figure class="shot"><img src="img/P145/kf028.jpg" alt="画面 02:24" loading="lazy"><figcaption>画面 02:24</figcaption></figure>
+<p><span class="tx">你需要随机初始化这个新图像 G。</span><span class="ts">02:25</span></p>
+<figure class="shot"><img src="img/P145/kf029.jpg" alt="画面 02:27" loading="lazy"><figcaption>画面 02:27</figcaption></figure>
+<p><span class="tx">或者是你想要的那个尺寸。</span><span class="ts">02:31</span></p>
+<figure class="shot"><img src="img/P145/kf030.jpg" alt="画面 02:33" loading="lazy"><figcaption>画面 02:33</figcaption></figure>
+<p><span class="tx">然后我们将定义上一个幻灯片中讲过的关于新图像 G 代价函数。</span><span class="ts">02:38</span></p>
+<figure class="shot"><img src="img/P145/kf031.jpg" alt="画面 02:40" loading="lazy"><figcaption>画面 02:40</figcaption></figure>
+<p><span class="tx">现在我们可以用梯度下降来最小化这个代价函数。</span><span class="ts">02:42</span></p>
+<figure class="shot"><img src="img/P145/kf032.jpg" alt="画面 02:44" loading="lazy"><figcaption>画面 02:44</figcaption></figure>
+<p><span class="tx">然后 G 可以用这个表达式来更新：G·dJ/dG（也就是 G 减去代价函数关于 G 的导数。</span><span class="ts">02:48</span></p>
+<figure class="shot"><img src="img/P145/kf033.jpg" alt="画面 02:50" loading="lazy"><figcaption>画面 02:50</figcaption></figure>
+<p><span class="tx">在这个过程当中，你相当于在更新新图像 G 的像素的值。</span><span class="ts">02:55</span></p>
+<figure class="shot"><img src="img/P145/kf034.jpg" alt="画面 02:57" loading="lazy"><figcaption>画面 02:57</figcaption></figure>
+<p><span class="tx">在这里，G 可能是一个100x100x3大小，基于 RGB 颜色的图像。</span><span class="ts">02:59</span></p>
+<figure class="shot"><img src="img/P145/kf035.jpg" alt="画面 03:01" loading="lazy"><figcaption>画面 03:01</figcaption></figure>
+<p><span class="tx">在这里我举个例子：假设我们用这个内容图像和这个风格图像。</span><span class="ts">03:05</span></p>
+<figure class="shot"><img src="img/P145/kf036.jpg" alt="画面 03:08" loading="lazy"><figcaption>画面 03:08</figcaption></figure>
+<p><span class="tx">这可能是毕加索风格的一副图像。</span><span class="ts">03:11</span></p>
+<figure class="shot"><img src="img/P145/kf037.jpg" alt="画面 03:13" loading="lazy"><figcaption>画面 03:13</figcaption></figure>
+<p><span class="tx">然后当你随机初始化新图像 G 的时候。</span><span class="ts">03:14</span></p>
+<p><span class="tx">你所生成的图像。</span><span class="ts">03:16</span></p>
+<figure class="shot"><img src="img/P145/kf038.jpg" alt="画面 03:18" loading="lazy"><figcaption>画面 03:18</figcaption></figure>
+<p><span class="tx">就是这个充满噪点的图像，其中每一个像素值都是随机选取的。</span><span class="ts">03:19</span></p>
+<figure class="shot"><img src="img/P145/kf039.jpg" alt="画面 03:21" loading="lazy"><figcaption>画面 03:21</figcaption></figure>
+<p><span class="tx">当你运行梯度下降时。</span><span class="ts">03:25</span></p>
+<p><span class="tx">你在慢慢地通过更改 G 的像素值将 G 的代价函数减小。</span><span class="ts">03:26</span></p>
+<figure class="shot"><img src="img/P145/kf040.jpg" alt="画面 03:28" loading="lazy"><figcaption>画面 03:28</figcaption></figure>
+<p><span class="tx">然后你会的到一副新图像，它内容很像原本的内容图片。</span><span class="ts">03:33</span></p>
+<p><span class="tx">但风格更趋向于原本的风格图片。</span><span class="ts">03:36</span></p>
+<figure class="shot"><img src="img/P145/kf041.jpg" alt="画面 03:38" loading="lazy"><figcaption>画面 03:38</figcaption></figure>
+<p><span class="tx">在这个视频中，你了解到了大致的神经网络风格转移算法。</span><span class="ts">03:41</span></p>
+<p><span class="tx">在这里你定义了新图像 G 的代价函数。</span><span class="ts">03:45</span></p>
+<p><span class="tx">并且一直将这个代价函数最小化。</span><span class="ts">03:48</span></p>
+<p><span class="tx">接下来，我们需要了解如何去定义。</span><span class="ts">03:52</span></p>
+<p><span class="tx">具体的内容代价函数和风格代价函数。</span><span class="ts">03:54</span></p>
+<p><span class="tx">让我们进入下一个视频。</span><span class="ts">03:58</span></p>
+</main>
+<nav class="pager"><a href="P144.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P146.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 57 个带时间戳的段落、41 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P144.html" title="上一讲">↑</a><a href="P146.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

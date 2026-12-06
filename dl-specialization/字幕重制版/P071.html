@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 71 讲 3.5 将 Batch Norm 拟合到神经网络中 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 改善深层神经网络</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 71 讲 3.5 将 Batch Norm 拟合到神经网络中</h1>
+<p class="lead"><span>课程二 改善深层神经网络</span><span>第三周</span><span>12:56</span><span>分 P 71</span><span>168 段</span><span>116 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P070.html">← 上一讲</a><span class="mid">第 71 / 184 讲</span><a class="next" href="P072.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">所以我们已经知道了单隐藏层的 BatchNorm 的公式。</span><span class="ts">00:00</span></p>
+<p><span class="tx">让我们看看如何在深度网络中使用它。</span><span class="ts">00:05</span></p>
+<p><span class="tx">那么假设我们有一个像这样的神经网络。</span><span class="ts">00:09</span></p>
+<p><span class="tx">我们都知道每一个节点都可以看作是在计算两个事情。</span><span class="ts">00:11</span></p>
+<figure class="shot"><img src="img/P071/kf001.jpg" alt="画面 00:13" loading="lazy"><figcaption>画面 00:13</figcaption></figure>
+<p><span class="tx">首先计算 z 然后把 z 传递给激活函数来计算 a。</span><span class="ts">00:17</span></p>
+<figure class="shot"><img src="img/P071/kf002.jpg" alt="画面 00:19" loading="lazy"><figcaption>画面 00:19</figcaption></figure>
+<p><span class="tx">所以我们认为每一个圆圈都代表着两步计算。</span><span class="ts">00:23</span></p>
+<figure class="shot"><img src="img/P071/kf003.jpg" alt="画面 00:25" loading="lazy"><figcaption>画面 00:25</figcaption></figure>
+<p><span class="tx">下一层同样如此。</span><span class="ts">00:31</span></p>
+<figure class="shot"><img src="img/P071/kf004.jpg" alt="画面 00:33" loading="lazy"><figcaption>画面 00:33</figcaption></figure>
+<p><span class="tx">这是 z21以及 a21此次类推。</span><span class="ts">00:34</span></p>
+<p><span class="tx">所以如果我们不采用 BatchNorm。</span><span class="ts">00:42</span></p>
+<p><span class="tx">我们让输入 x 进入到第一级隐藏层。</span><span class="ts">00:46</span></p>
+<figure class="shot"><img src="img/P071/kf005.jpg" alt="画面 00:48" loading="lazy"><figcaption>画面 00:48</figcaption></figure>
+<p><span class="tx">然后首先计算 z1。</span><span class="ts">00:51</span></p>
+<p><span class="tx">这由参数 w1和 b1决定。</span><span class="ts">00:54</span></p>
+<p><span class="tx">如此这般我们把 z1输入给激活函数来计算 a1。</span><span class="ts">00:58</span></p>
+<figure class="shot"><img src="img/P071/kf006.jpg" alt="画面 01:00" loading="lazy"><figcaption>画面 01:00</figcaption></figure>
+<p><span class="tx">但是在 BatchNorm 中把 z1作为输入会怎么样呢。</span><span class="ts">01:05</span></p>
+<figure class="shot"><img src="img/P071/kf007.jpg" alt="画面 01:07" loading="lazy"><figcaption>画面 01:07</figcaption></figure>
+<figure class="shot"><img src="img/P071/kf008.jpg" alt="画面 01:12" loading="lazy"><figcaption>画面 01:12</figcaption></figure>
+<p><span class="tx">它的缩写一般为 BN。</span><span class="ts">01:13</span></p>
+<p><span class="tx">它将由参数 Beta1以及 Gamma1决定几。</span><span class="ts">01:17</span></p>
+<figure class="shot"><img src="img/P071/kf009.jpg" alt="画面 01:22" loading="lazy"><figcaption>画面 01:22</figcaption></figure>
+<p><span class="tx">这将产生新的归一化值 z1。</span><span class="ts">01:24</span></p>
+<p><span class="tx">然后我们把它输入给激活函数来获取 a1。</span><span class="ts">01:29</span></p>
+<figure class="shot"><img src="img/P071/kf010.jpg" alt="画面 01:31" loading="lazy"><figcaption>画面 01:31</figcaption></figure>
+<p><span class="tx">也就是 g1函数作用于（带波浪号的）z1。</span><span class="ts">01:33</span></p>
+<figure class="shot"><img src="img/P071/kf011.jpg" alt="画面 01:35" loading="lazy"><figcaption>画面 01:35</figcaption></figure>
+<p><span class="tx">现在我们已经完成了第一层的计算。</span><span class="ts">01:39</span></p>
+<figure class="shot"><img src="img/P071/kf012.jpg" alt="画面 01:41" loading="lazy"><figcaption>画面 01:41</figcaption></figure>
+<p><span class="tx">在此 BN 算法确实被应用于由 z 到 a 的计算过程中。</span><span class="ts">01:42</span></p>
+<figure class="shot"><img src="img/P071/kf013.jpg" alt="画面 01:44" loading="lazy"><figcaption>画面 01:44</figcaption></figure>
+<p><span class="tx">下一步我们用 a1值来计算 z2。</span><span class="ts">01:48</span></p>
+<figure class="shot"><img src="img/P071/kf014.jpg" alt="画面 01:50" loading="lazy"><figcaption>画面 01:50</figcaption></figure>
+<p><span class="tx">现在这由参数 w2和 b2决定。</span><span class="ts">01:54</span></p>
+<p><span class="tx">与第一层类似。</span><span class="ts">01:59</span></p>
+<p><span class="tx">我们在 z2上应用 BatchNorm 缩写仍然是 BN。</span><span class="ts">02:02</span></p>
+<figure class="shot"><img src="img/P071/kf015.jpg" alt="画面 02:04" loading="lazy"><figcaption>画面 02:04</figcaption></figure>
+<p><span class="tx">这由下一层的特定 BN 参数决定。</span><span class="ts">02:07</span></p>
+<figure class="shot"><img src="img/P071/kf016.jpg" alt="画面 02:09" loading="lazy"><figcaption>画面 02:09</figcaption></figure>
+<figure class="shot"><img src="img/P071/kf017.jpg" alt="画面 02:14" loading="lazy"><figcaption>画面 02:14</figcaption></figure>
+<p><span class="tx">我们获得了（带波浪号的）z2。</span><span class="ts">02:15</span></p>
+<p><span class="tx">我们又可以用它通过激活函数来计算 a2以此类推。</span><span class="ts">02:18</span></p>
+<figure class="shot"><img src="img/P071/kf018.jpg" alt="画面 02:20" loading="lazy"><figcaption>画面 02:20</figcaption></figure>
+<p><span class="tx">再一次在计算 z 和 a 的过程中我们运用了 BN 算法。</span><span class="ts">02:26</span></p>
+<figure class="shot"><img src="img/P071/kf019.jpg" alt="画面 02:28" loading="lazy"><figcaption>画面 02:28</figcaption></figure>
+<p><span class="tx">直觉是。</span><span class="ts">02:32</span></p>
+<p><span class="tx">不要使用未归一化的 z 值。</span><span class="ts">02:34</span></p>
+<figure class="shot"><img src="img/P071/kf020.jpg" alt="画面 02:34" loading="lazy"><figcaption>画面 02:34</figcaption></figure>
+<p><span class="tx">而是要使用归一化后的（带波浪号的）z 值这适用于第一层。</span><span class="ts">02:37</span></p>
+<figure class="shot"><img src="img/P071/kf021.jpg" alt="画面 02:39" loading="lazy"><figcaption>画面 02:39</figcaption></figure>
+<p><span class="tx">也适用于第二层。</span><span class="ts">02:41</span></p>
+<p><span class="tx">不要使用未归一化的 z2值。</span><span class="ts">02:42</span></p>
+<figure class="shot"><img src="img/P071/kf022.jpg" alt="画面 02:43" loading="lazy"><figcaption>画面 02:43</figcaption></figure>
+<p><span class="tx">而要使用均值和方差归一化后的（带波浪号的）z2值。</span><span class="ts">02:45</span></p>
+<figure class="shot"><img src="img/P071/kf023.jpg" alt="画面 02:47" loading="lazy"><figcaption>画面 02:47</figcaption></figure>
+<p><span class="tx">所以网络参数将是 w1b1。</span><span class="ts">02:49</span></p>
+<figure class="shot"><img src="img/P071/kf024.jpg" alt="画面 02:51" loading="lazy"><figcaption>画面 02:51</figcaption></figure>
+<p><span class="tx">我们可以忽略 b 参数我会在下一张幻灯片说明。</span><span class="ts">02:57</span></p>
+<figure class="shot"><img src="img/P071/kf025.jpg" alt="画面 02:59" loading="lazy"><figcaption>画面 02:59</figcaption></figure>
+<p><span class="tx">现在假设参数就是一般的 w1和 b1。</span><span class="ts">03:01</span></p>
+<figure class="shot"><img src="img/P071/kf026.jpg" alt="画面 03:03" loading="lazy"><figcaption>画面 03:03</figcaption></figure>
+<p><span class="tx">直到 wLbL 并且我们还将加入其余的参数。</span><span class="ts">03:07</span></p>
+<figure class="shot"><img src="img/P071/kf027.jpg" alt="画面 03:09" loading="lazy"><figcaption>画面 03:09</figcaption></figure>
+<p><span class="tx">到新网络中。</span><span class="ts">03:13</span></p>
+<figure class="shot"><img src="img/P071/kf028.jpg" alt="画面 03:17" loading="lazy"><figcaption>画面 03:17</figcaption></figure>
+<p><span class="tx">对每个采用 BN 算法的网络层都要如此。</span><span class="ts">03:19</span></p>
+<figure class="shot"><img src="img/P071/kf029.jpg" alt="画面 03:21" loading="lazy"><figcaption>画面 03:21</figcaption></figure>
+<p><span class="tx">澄清一下注意到这里的 Beta 参数们。</span><span class="ts">03:25</span></p>
+<p><span class="tx">它们与我们在 Momentum 算法中用于计算各种指数加权平均值的超参数 Beta 无关。</span><span class="ts">03:27</span></p>
+<figure class="shot"><img src="img/P071/kf030.jpg" alt="画面 03:29" loading="lazy"><figcaption>画面 03:29</figcaption></figure>
+<figure class="shot"><img src="img/P071/kf031.jpg" alt="画面 03:33" loading="lazy"><figcaption>画面 03:33</figcaption></figure>
+<p><span class="tx">Adam 算法的作者使用 Beta 来表示超参数。</span><span class="ts">03:37</span></p>
+<figure class="shot"><img src="img/P071/kf032.jpg" alt="画面 03:39" loading="lazy"><figcaption>画面 03:39</figcaption></figure>
+<p><span class="tx">而 BN 算法的作者也使用 Beta 来表示该参数。</span><span class="ts">03:43</span></p>
+<figure class="shot"><img src="img/P071/kf033.jpg" alt="画面 03:45" loading="lazy"><figcaption>画面 03:45</figcaption></figure>
+<p><span class="tx">但这是两种完全不同的 Beta。</span><span class="ts">03:48</span></p>
+<p><span class="tx">我决定在两种情况下都使用 Beta。</span><span class="ts">03:50</span></p>
+<figure class="shot"><img src="img/P071/kf034.jpg" alt="画面 03:52" loading="lazy"><figcaption>画面 03:52</figcaption></figure>
+<p><span class="tx">以防你们读到原文时候困惑。</span><span class="ts">03:54</span></p>
+<p><span class="tx">但是。</span><span class="ts">03:56</span></p>
+<p><span class="tx">BN 算法中学习的参数 Beta。</span><span class="ts">03:59</span></p>
+<p><span class="tx">所以现在这些是我们算法中的新参数。</span><span class="ts">04:11</span></p>
+<figure class="shot"><img src="img/P071/kf035.jpg" alt="画面 04:13" loading="lazy"><figcaption>画面 04:13</figcaption></figure>
+<p><span class="tx">我们然后可以根据需求进行优化。</span><span class="ts">04:15</span></p>
+<figure class="shot"><img src="img/P071/kf036.jpg" alt="画面 04:17" loading="lazy"><figcaption>画面 04:17</figcaption></figure>
+<p><span class="tx">例如采用梯度递减的方法来实现它。</span><span class="ts">04:19</span></p>
+<figure class="shot"><img src="img/P071/kf037.jpg" alt="画面 04:21" loading="lazy"><figcaption>画面 04:21</figcaption></figure>
+<p><span class="tx">例如我们可能会计算 dBeta?。</span><span class="ts">04:22</span></p>
+<figure class="shot"><img src="img/P071/kf038.jpg" alt="画面 04:24" loading="lazy"><figcaption>画面 04:24</figcaption></figure>
+<p><span class="tx">然后更新 Beta 参数。</span><span class="ts">04:27</span></p>
+<p><span class="tx">用 Beta 减去学习率乘以 dBeta?。</span><span class="ts">04:29</span></p>
+<figure class="shot"><img src="img/P071/kf039.jpg" alt="画面 04:31" loading="lazy"><figcaption>画面 04:31</figcaption></figure>
+<figure class="shot"><img src="img/P071/kf040.jpg" alt="画面 04:35" loading="lazy"><figcaption>画面 04:35</figcaption></figure>
+<figure class="shot"><img src="img/P071/kf041.jpg" alt="画面 04:40" loading="lazy"><figcaption>画面 04:40</figcaption></figure>
+<p><span class="tx">并不仅仅采用梯度递减的方法。</span><span class="ts">04:44</span></p>
+<p><span class="tx">尽管在上一个视频中。</span><span class="ts">04:46</span></p>
+<figure class="shot"><img src="img/P071/kf042.jpg" alt="画面 04:46" loading="lazy"><figcaption>画面 04:46</figcaption></figure>
+<p><span class="tx">我已经解释过了 BN 算法的效果。</span><span class="ts">04:49</span></p>
+<p><span class="tx">它计算平均值和方差并把它们减去和除去。</span><span class="ts">04:52</span></p>
+<figure class="shot"><img src="img/P071/kf043.jpg" alt="画面 04:54" loading="lazy"><figcaption>画面 04:54</figcaption></figure>
+<p><span class="tx">如果你正在使用深度学习编程框架。</span><span class="ts">04:56</span></p>
+<figure class="shot"><img src="img/P071/kf044.jpg" alt="画面 04:58" loading="lazy"><figcaption>画面 04:58</figcaption></figure>
+<p><span class="tx">八?通常你不必自己去实现 BN 算法。</span><span class="ts">05:01</span></p>
+<figure class="shot"><img src="img/P071/kf045.jpg" alt="画面 05:03" loading="lazy"><figcaption>画面 05:03</figcaption></figure>
+<p><span class="tx">在编程框架中。</span><span class="ts">05:07</span></p>
+<p><span class="tx">它可能仅仅是一行代码。</span><span class="ts">05:08</span></p>
+<figure class="shot"><img src="img/P071/kf046.jpg" alt="画面 05:09" loading="lazy"><figcaption>画面 05:09</figcaption></figure>
+<p><span class="tx">例如礻。</span><span class="ts">05:10</span></p>
+<figure class="shot"><img src="img/P071/kf047.jpg" alt="画面 05:12" loading="lazy"><figcaption>画面 05:12</figcaption></figure>
+<figure class="shot"><img src="img/P071/kf048.jpg" alt="画面 05:16" loading="lazy"><figcaption>画面 05:16</figcaption></figure>
+<p><span class="tx">我们待会儿会讲到编程框架。</span><span class="ts">05:18</span></p>
+<p><span class="tx">你最后可能不用自己去实现这些细节 ath-八/mdkc 但是实际上。</span><span class="ts">05:20</span></p>
+<figure class="shot"><img src="img/P071/kf049.jpg" alt="画面 05:22" loading="lazy"><figcaption>画面 05:22</figcaption></figure>
+<p><span class="tx">了解它怎么工作就可以了。</span><span class="ts">05:25</span></p>
+<figure class="shot"><img src="img/P071/kf050.jpg" alt="画面 05:27" loading="lazy"><figcaption>画面 05:27</figcaption></figure>
+<p><span class="tx">这有助于我们理解自己的代码 tnn.bath-nomaot。</span><span class="ts">05:28</span></p>
+<p><span class="tx">一般在深度学习框架下实现 BN 通常只需要一行代码 t-nomdkc。</span><span class="ts">05:31</span></p>
+<figure class="shot"><img src="img/P071/kf051.jpg" alt="画面 05:33" loading="lazy"><figcaption>画面 05:33</figcaption></figure>
+<p><span class="tx">现在到目前为止我们已经讲过了在整个训练集上 t-o/ma2。</span><span class="ts">05:37</span></p>
+<figure class="shot"><img src="img/P071/kf052.jpg" alt="画面 05:39" loading="lazy"><figcaption>画面 05:39</figcaption></figure>
+<p><span class="tx">利用批量梯度下降训练的 BN 算法?。</span><span class="ts">05:41</span></p>
+<figure class="shot"><img src="img/P071/kf053.jpg" alt="画面 05:43" loading="lazy"><figcaption>画面 05:43</figcaption></figure>
+<p><span class="tx">实际上通常应用到训 l 练集上的是少批量（mini-batch）BN 算法。</span><span class="ts">05:46</span></p>
+<figure class="shot"><img src="img/P071/kf054.jpg" alt="画面 05:48" loading="lazy"><figcaption>画面 05:48</figcaption></figure>
+<figure class="shot"><img src="img/P071/kf055.jpg" alt="画面 05:51" loading="lazy"><figcaption>画面 05:51</figcaption></figure>
+<p><span class="tx">所以实际使用 BN 算法时。</span><span class="ts">05:52</span></p>
+<figure class="shot"><img src="img/P071/kf056.jpg" alt="画面 05:54" loading="lazy"><figcaption>画面 05:54</figcaption></figure>
+<p><span class="tx">我们取第一个 mini-batch 并计算 z1。</span><span class="ts">05:55</span></p>
+<figure class="shot"><img src="img/P071/kf057.jpg" alt="画面 05:57" loading="lazy"><figcaption>画面 05:57</figcaption></figure>
+<p><span class="tx">和上张幻灯片一样我们用参数 w1b1。</span><span class="ts">06:00</span></p>
+<figure class="shot"><img src="img/P071/kf058.jpg" alt="画面 06:02" loading="lazy"><figcaption>画面 06:02</figcaption></figure>
+<p><span class="tx">然后我们取一个适合的 mini-batch 并利用它计算 z1的均值和方差。</span><span class="ts">06:04</span></p>
+<figure class="shot"><img src="img/P071/kf059.jpg" alt="画面 06:06" loading="lazy"><figcaption>画面 06:06</figcaption></figure>
+<p><span class="tx">接着 BN 算法就会。</span><span class="ts">06:12</span></p>
+<figure class="shot"><img src="img/P071/kf060.jpg" alt="画面 06:14" loading="lazy"><figcaption>画面 06:14</figcaption></figure>
+<p><span class="tx">减去均值除以标准差然后用参数 Beta1Gamma1来重新调整。</span><span class="ts">06:15</span></p>
+<figure class="shot"><img src="img/P071/kf061.jpg" alt="画面 06:17" loading="lazy"><figcaption>画面 06:17</figcaption></figure>
+<p><span class="tx">从而得到（带波浪号的）z1。</span><span class="ts">06:22</span></p>
+<figure class="shot"><img src="img/P071/kf062.jpg" alt="画面 06:24" loading="lazy"><figcaption>画面 06:24</figcaption></figure>
+<p><span class="tx">这些都是在第一个 mini-batch 上计算的。</span><span class="ts">06:25</span></p>
+<figure class="shot"><img src="img/P071/kf063.jpg" alt="画面 06:27" loading="lazy"><figcaption>画面 06:27</figcaption></figure>
+<p><span class="tx">然后我们应用激活函数来获得 a1。</span><span class="ts">06:28</span></p>
+<figure class="shot"><img src="img/P071/kf064.jpg" alt="画面 06:30" loading="lazy"><figcaption>画面 06:30</figcaption></figure>
+<p><span class="tx">然后我们用 w2b2来计算 z2。</span><span class="ts">06:34</span></p>
+<figure class="shot"><img src="img/P071/kf065.jpg" alt="画面 06:36" loading="lazy"><figcaption>画面 06:36</figcaption></figure>
+<p><span class="tx">以此类推。</span><span class="ts">06:39</span></p>
+<p><span class="tx">我们做这些是为了。</span><span class="ts">06:42</span></p>
+<p><span class="tx">在第一个 mini-batch 上计算梯度下降接着转到第二个 mini-batch 上也就是 x2。</span><span class="ts">06:46</span></p>
+<figure class="shot"><img src="img/P071/kf066.jpg" alt="画面 06:48" loading="lazy"><figcaption>画面 06:48</figcaption></figure>
+<p><span class="tx">然后的步骤差不多我们现在。</span><span class="ts">06:51</span></p>
+<figure class="shot"><img src="img/P071/kf067.jpg" alt="画面 06:53" loading="lazy"><figcaption>画面 06:53</figcaption></figure>
+<p><span class="tx">在第二个 mini-batch 上计算 z1然后利用 BN 算（带波浪号的）z1。</span><span class="ts">06:55</span></p>
+<figure class="shot"><img src="img/P071/kf068.jpg" alt="画面 06:57" loading="lazy"><figcaption>画面 06:57</figcaption></figure>
+<p><span class="tx">所以在 BN 这一步中。</span><span class="ts">07:00</span></p>
+<figure class="shot"><img src="img/P071/kf069.jpg" alt="画面 07:02" loading="lazy"><figcaption>画面 07:02</figcaption></figure>
+<p><span class="tx">我们会用第二个 mini-batch 中的数据来归一化（带波浪号的）z。</span><span class="ts">07:03</span></p>
+<figure class="shot"><img src="img/P071/kf070.jpg" alt="画面 07:05" loading="lazy"><figcaption>画面 07:05</figcaption></figure>
+<p><span class="tx">这就是 BN 算法在此的作用。</span><span class="ts">07:09</span></p>
+<p><span class="tx">我们来看个在第二个 mini-batch 过程中例子。</span><span class="ts">07:11</span></p>
+<figure class="shot"><img src="img/P071/kf071.jpg" alt="画面 07:13" loading="lazy"><figcaption>画面 07:13</figcaption></figure>
+<p><span class="tx">它会计算 z1在此 mini-batch 上的平均值和方差。</span><span class="ts">07:14</span></p>
+<figure class="shot"><img src="img/P071/kf072.jpg" alt="画面 07:16" loading="lazy"><figcaption>画面 07:16</figcaption></figure>
+<p><span class="tx">并且通过参数 Beta 和 Gamma 来重新调整以获得（带波浪号的）z 以此类推。</span><span class="ts">07:19</span></p>
+<figure class="shot"><img src="img/P071/kf073.jpg" alt="画面 07:21" loading="lazy"><figcaption>画面 07:21</figcaption></figure>
+<p><span class="tx">然后我们在第三个 mini-batch 上重复上述步骤如此一直训练下去。</span><span class="ts">07:25</span></p>
+<figure class="shot"><img src="img/P071/kf074.jpg" alt="画面 07:27" loading="lazy"><figcaption>画面 07:27</figcaption></figure>
+<p><span class="tx">现在我想澄清关于参数的一个细节。</span><span class="ts">07:29</span></p>
+<figure class="shot"><img src="img/P071/kf075.jpg" alt="画面 07:31" loading="lazy"><figcaption>画面 07:31</figcaption></figure>
+<p><span class="tx">那就是我曾经说过的每一层的参数 wLbL。</span><span class="ts">07:35</span></p>
+<figure class="shot"><img src="img/P071/kf076.jpg" alt="画面 07:37" loading="lazy"><figcaption>画面 07:37</figcaption></figure>
+<figure class="shot"><img src="img/P071/kf077.jpg" alt="画面 07:41" loading="lazy"><figcaption>画面 07:41</figcaption></figure>
+<p><span class="tx">现在注意 z 是由下面的步骤计算得出的。</span><span class="ts">07:44</span></p>
+<figure class="shot"><img src="img/P071/kf078.jpg" alt="画面 07:46" loading="lazy"><figcaption>画面 07:46</figcaption></figure>
+<figure class="shot"><img src="img/P071/kf079.jpg" alt="画面 07:53" loading="lazy"><figcaption>画面 07:53</figcaption></figure>
+<p><span class="tx">就是使用 mini-batch 并且归一化 zL。</span><span class="ts">08:01</span></p>
+<p><span class="tx">来满足均值为0以及标准方差。</span><span class="ts">08:03</span></p>
+<figure class="shot"><img src="img/P071/kf080.jpg" alt="画面 08:03" loading="lazy"><figcaption>画面 08:03</figcaption></figure>
+<p><span class="tx">然后通过参数 Beta 和 Gamma 来重新调整。</span><span class="ts">08:07</span></p>
+<figure class="shot"><img src="img/P071/kf081.jpg" alt="画面 08:09" loading="lazy"><figcaption>画面 08:09</figcaption></figure>
+<p><span class="tx">这意味着。</span><span class="ts">08:10</span></p>
+<p><span class="tx">不管 bL 的值为多少实际上都要被减去。</span><span class="ts">08:11</span></p>
+<figure class="shot"><img src="img/P071/kf082.jpg" alt="画面 08:13" loading="lazy"><figcaption>画面 08:13</figcaption></figure>
+<p><span class="tx">因为经过 BN 这一步。</span><span class="ts">08:16</span></p>
+<p><span class="tx">我们将计算 zL 的均值并将其减去。</span><span class="ts">08:18</span></p>
+<figure class="shot"><img src="img/P071/kf083.jpg" alt="画面 08:20" loading="lazy"><figcaption>画面 08:20</figcaption></figure>
+<p><span class="tx">所以在 mini-batch 中对所有例子加上一个常量。</span><span class="ts">08:23</span></p>
+<figure class="shot"><img src="img/P071/kf084.jpg" alt="画面 08:25" loading="lazy"><figcaption>画面 08:25</figcaption></figure>
+<p><span class="tx">并不会改变什么。</span><span class="ts">08:28</span></p>
+<p><span class="tx">因为无论我们加上什么常量它都会被减均值这一步给去除。</span><span class="ts">08:29</span></p>
+<figure class="shot"><img src="img/P071/kf085.jpg" alt="画面 08:31" loading="lazy"><figcaption>画面 08:31</figcaption></figure>
+<p><span class="tx">所以如果你使用 BN 算法。</span><span class="ts">08:35</span></p>
+<p><span class="tx">你可以忽略该参数。</span><span class="ts">08:36</span></p>
+<figure class="shot"><img src="img/P071/kf086.jpg" alt="画面 08:37" loading="lazy"><figcaption>画面 08:37</figcaption></figure>
+<p><span class="tx">或者可以认为它永远等于0。</span><span class="ts">08:39</span></p>
+<p><span class="tx">所以参数就变为了 zL=wL*a(L-1。</span><span class="ts">08:42</span></p>
+<p><span class="tx">然后我们计算归一化 zL。</span><span class="ts">08:50</span></p>
+<figure class="shot"><img src="img/P071/kf087.jpg" alt="画面 08:52" loading="lazy"><figcaption>画面 08:52</figcaption></figure>
+<p><span class="tx">并且计算（带波浪号的）z 等于 Gamma 乘以 zL 加上 Beta。</span><span class="ts">08:55</span></p>
+<figure class="shot"><img src="img/P071/kf088.jpg" alt="画面 08:57" loading="lazy"><figcaption>画面 08:57</figcaption></figure>
+<p><span class="tx">我们最终使用该参数 BetaL 来决定。</span><span class="ts">09:05</span></p>
+<figure class="shot"><img src="img/P071/kf089.jpg" alt="画面 09:07" loading="lazy"><figcaption>画面 09:07</figcaption></figure>
+<p><span class="tx">（带波浪号的）zL 的均值它将在下一层中得到转发。</span><span class="ts">09:10</span></p>
+<figure class="shot"><img src="img/P071/kf090.jpg" alt="画面 09:12" loading="lazy"><figcaption>画面 09:12</figcaption></figure>
+<p><span class="tx">复习一下。</span><span class="ts">09:16</span></p>
+<p><span class="tx">人因为 BN 算法使层级中各个 zL 的均值为0。</span><span class="ts">09:17</span></p>
+<figure class="shot"><img src="img/P071/kf091.jpg" alt="画面 09:19" loading="lazy"><figcaption>画面 09:19</figcaption></figure>
+<p><span class="tx">我们就没有理由保留参数 bLro。</span><span class="ts">09:24</span></p>
+<figure class="shot"><img src="img/P071/kf092.jpg" alt="画面 09:26" loading="lazy"><figcaption>画面 09:26</figcaption></figure>
+<p><span class="tx">所以就把它忽略了。</span><span class="ts">09:28</span></p>
+<p><span class="tx">相应地它被 BetaL 所代替。</span><span class="ts">09:30</span></p>
+<p><span class="tx">人也就是一个用来控制最终偏移量影响的参数。</span><span class="ts">09:33</span></p>
+<figure class="shot"><img src="img/P071/kf093.jpg" alt="画面 09:35" loading="lazy"><figcaption>画面 09:35</figcaption></figure>
+<p><span class="tx">最后记住 zL 的维度。</span><span class="ts">09:40</span></p>
+<figure class="shot"><img src="img/P071/kf094.jpg" alt="画面 09:42" loading="lazy"><figcaption>画面 09:42</figcaption></figure>
+<p><span class="tx">如果我们要在某个例子中应用它一。</span><span class="ts">09:44</span></p>
+<p><span class="tx">假设 zL 的维度是这里的 n 个 Lx1。</span><span class="ts">09:46</span></p>
+<p><span class="tx">那么 bL 的维度也是这里的 n 个 Lx1。</span><span class="ts">09:49</span></p>
+<p><span class="tx">假设 nL 为 L 层中隐藏单元数一。</span><span class="ts">09:54</span></p>
+<p><span class="tx">L 的维度。</span><span class="ts">09:57</span></p>
+<p><span class="tx">也会是 nLx1就等于隐藏单元数。</span><span class="ts">10:01</span></p>
+<figure class="shot"><img src="img/P071/kf095.jpg" alt="画面 10:03" loading="lazy"><figcaption>画面 10:03</figcaption></figure>
+<p><span class="tx">我们有 nL 隐藏单元数那么 BetaL 被用于。</span><span class="ts">10:08</span></p>
+<figure class="shot"><img src="img/P071/kf096.jpg" alt="画面 10:10" loading="lazy"><figcaption>画面 10:10</figcaption></figure>
+<p><span class="tx">调整每一个隐藏单元的均值和方差个。</span><span class="ts">10:13</span></p>
+<p><span class="tx">人这是由网络决定的。</span><span class="ts">10:15</span></p>
+<figure class="shot"><img src="img/P071/kf097.jpg" alt="画面 10:17" loading="lazy"><figcaption>画面 10:17</figcaption></figure>
+<p><span class="tx">好吧让我们来汇总一下。</span><span class="ts">10:20</span></p>
+<p><span class="tx">并且总结如何实现降梯度 BN 算法。</span><span class="ts">10:22</span></p>
+<figure class="shot"><img src="img/P071/kf098.jpg" alt="画面 10:22" loading="lazy"><figcaption>画面 10:22</figcaption></figure>
+<p><span class="tx">假设我们使用 mini-batch 梯度下降算法。</span><span class="ts">10:26</span></p>
+<figure class="shot"><img src="img/P071/kf099.jpg" alt="画面 10:28" loading="lazy"><figcaption>画面 10:28</figcaption></figure>
+<p><span class="tx">枚举从 t 等于1一直到 mini-batch 数。</span><span class="ts">10:29</span></p>
+<figure class="shot"><img src="img/P071/kf100.jpg" alt="画面 10:31" loading="lazy"><figcaption>画面 10:31</figcaption></figure>
+<figure class="shot"><img src="img/P071/kf101.jpg" alt="画面 10:37" loading="lazy"><figcaption>画面 10:37</figcaption></figure>
+<p><span class="tx">然后在每一层上计算前向传播。</span><span class="ts">10:40</span></p>
+<figure class="shot"><img src="img/P071/kf102.jpg" alt="画面 10:42" loading="lazy"><figcaption>画面 10:42</figcaption></figure>
+<p><span class="tx">使用 BN 算法。</span><span class="ts">10:45</span></p>
+<figure class="shot"><img src="img/P071/kf103.jpg" alt="画面 10:47" loading="lazy"><figcaption>画面 10:47</figcaption></figure>
+<p><span class="tx">用（带波浪号的）zL 来代替 zL 这表明利用 mini-batch 算法。</span><span class="ts">10:51</span></p>
+<figure class="shot"><img src="img/P071/kf104.jpg" alt="画面 10:53" loading="lazy"><figcaption>画面 10:53</figcaption></figure>
+<p><span class="tx">z 值将会进行归一化均值和方差处理。</span><span class="ts">10:58</span></p>
+<figure class="shot"><img src="img/P071/kf105.jpg" alt="画面 11:00" loading="lazy"><figcaption>画面 11:00</figcaption></figure>
+<p><span class="tx">这个经历归一化均值和方差的值就是（带波浪的）zL。</span><span class="ts">11:03</span></p>
+<figure class="shot"><img src="img/P071/kf106.jpg" alt="画面 11:05" loading="lazy"><figcaption>画面 11:05</figcaption></figure>
+<p><span class="tx">然后利用反向传播来计算 dw。</span><span class="ts">11:10</span></p>
+<figure class="shot"><img src="img/P071/kf107.jpg" alt="画面 11:12" loading="lazy"><figcaption>画面 11:12</figcaption></figure>
+<p><span class="tx">dwdb 以及所有 L 层的值。</span><span class="ts">11:17</span></p>
+<p><span class="tx">尽管技术上来讲我们已经忽略了参数 b。</span><span class="ts">11:24</span></p>
+<figure class="shot"><img src="img/P071/kf108.jpg" alt="画面 11:26" loading="lazy"><figcaption>画面 11:26</figcaption></figure>
+<p><span class="tx">但它并没有完全消除。</span><span class="ts">11:27</span></p>
+<p><span class="tx">最终我们更新参数。</span><span class="ts">11:29</span></p>
+<figure class="shot"><img src="img/P071/kf109.jpg" alt="画面 11:29" loading="lazy"><figcaption>画面 11:29</figcaption></figure>
+<p><span class="tx">所以 w 更新为 w 减去学习率乘以 dw。</span><span class="ts">11:34</span></p>
+<figure class="shot"><img src="img/P071/kf110.jpg" alt="画面 11:36" loading="lazy"><figcaption>画面 11:36</figcaption></figure>
+<p><span class="tx">Beta 更新为 Beta 减去学习率乘以 db。</span><span class="ts">11:41</span></p>
+<figure class="shot"><img src="img/P071/kf111.jpg" alt="画面 11:43" loading="lazy"><figcaption>画面 11:43</figcaption></figure>
+<p><span class="tx">对 Gamma 同样如此。</span><span class="ts">11:48</span></p>
+<p><span class="tx">如果我们如下计算梯度。</span><span class="ts">11:50</span></p>
+<p><span class="tx">这就是梯度下降算法。</span><span class="ts">11:53</span></p>
+<p><span class="tx">就如我这里所写的。</span><span class="ts">11:55</span></p>
+<p><span class="tx">但它同样适用于 Momentum 或 RMSprop 或 Adam 的梯度下降算法。</span><span class="ts">11:57</span></p>
+<figure class="shot"><img src="img/P071/kf112.jpg" alt="画面 11:59" loading="lazy"><figcaption>画面 11:59</figcaption></figure>
+<p><span class="tx">它们不采用这种梯度下降更新算法。</span><span class="ts">12:08</span></p>
+<p><span class="tx">而采用其它的更新算法。</span><span class="ts">12:09</span></p>
+<figure class="shot"><img src="img/P071/kf113.jpg" alt="画面 12:11" loading="lazy"><figcaption>画面 12:11</figcaption></figure>
+<p><span class="tx">这在我们上周视频中有所谈及。</span><span class="ts">12:12</span></p>
+<figure class="shot"><img src="img/P071/kf114.jpg" alt="画面 12:14" loading="lazy"><figcaption>画面 12:14</figcaption></figure>
+<p><span class="tx">这些其它的优化算法也可以被用来。</span><span class="ts">12:17</span></p>
+<figure class="shot"><img src="img/P071/kf115.jpg" alt="画面 12:19" loading="lazy"><figcaption>画面 12:19</figcaption></figure>
+<p><span class="tx">更新 BN 算法中的新增参数 Beta 和 Gamma。</span><span class="ts">12:20</span></p>
+<figure class="shot"><img src="img/P071/kf116.jpg" alt="画面 12:22" loading="lazy"><figcaption>画面 12:22</figcaption></figure>
+<p><span class="tx">所以我希望这能帮助你们。</span><span class="ts">12:26</span></p>
+<p><span class="tx">从头实现 BN 算法。</span><span class="ts">12:28</span></p>
+<p><span class="tx">如果你正在使用某种深度学习编程框架。</span><span class="ts">12:31</span></p>
+<p><span class="tx">如果你正在使用某种深度学习编程框架比如后续的课程中将要讨论的框架。</span><span class="ts">12:32</span></p>
+<p><span class="tx">希望你能够调用编程框架中的方法。</span><span class="ts">12:35</span></p>
+<p><span class="tx">来轻松实现 BN 算法。</span><span class="ts">12:38</span></p>
+<p><span class="tx">现在如果你还是对 BN 算法有些疑惑。</span><span class="ts">12:42</span></p>
+<p><span class="tx">还是不理解它为什么会有效提高训练速度。</span><span class="ts">12:46</span></p>
+<p><span class="tx">让我们进入下一视频。</span><span class="ts">12:50</span></p>
+<p><span class="tx">来探讨为什么 BN 算法如此有效以及它到底做了什么。</span><span class="ts">12:53</span></p>
+</main>
+<nav class="pager"><a href="P070.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P072.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 168 个带时间戳的段落、116 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P070.html" title="上一讲">↑</a><a href="P072.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

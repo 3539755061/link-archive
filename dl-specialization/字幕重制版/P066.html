@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 66 讲 2.9 学习速率衰减 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 改善深层神经网络</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 66 讲 2.9 学习速率衰减</h1>
+<p class="lead"><span>课程二 改善深层神经网络</span><span>第二周</span><span>6:44</span><span>分 P 66</span><span>101 段</span><span>62 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P065.html">← 上一讲</a><span class="mid">第 66 / 184 讲</span><a class="next" href="P067.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">有一种方法或许能学习算法运行更快。</span><span class="ts">00:01</span></p>
+<p><span class="tx">那就是渐渐地减小学习率。</span><span class="ts">00:04</span></p>
+<p><span class="tx">我们称之为学习率衰减。</span><span class="ts">00:07</span></p>
+<p><span class="tx">让我们看看如何实现这个方法。</span><span class="ts">00:09</span></p>
+<p><span class="tx">我们用一个例子说明为什么你可能想要。</span><span class="ts">00:11</span></p>
+<figure class="shot"><img src="img/P066/kf001.jpg" alt="画面 00:13" loading="lazy"><figcaption>画面 00:13</figcaption></figure>
+<p><span class="tx">用到学习率衰减。</span><span class="ts">00:14</span></p>
+<p><span class="tx">当你使用适量的小样本进行。</span><span class="ts">00:16</span></p>
+<figure class="shot"><img src="img/P066/kf002.jpg" alt="画面 00:16" loading="lazy"><figcaption>画面 00:16</figcaption></figure>
+<p><span class="tx">也许一个批次只有64个或128个样本。</span><span class="ts">00:21</span></p>
+<figure class="shot"><img src="img/P066/kf003.jpg" alt="画面 00:23" loading="lazy"><figcaption>画面 00:23</figcaption></figure>
+<p><span class="tx">当你迭代时步长（steps）会有些噪声。</span><span class="ts">00:25</span></p>
+<figure class="shot"><img src="img/P066/kf004.jpg" alt="画面 00:27" loading="lazy"><figcaption>画面 00:27</figcaption></figure>
+<p><span class="tx">它会逐步向最小值靠近但不会完全收敛到这点。</span><span class="ts">00:29</span></p>
+<figure class="shot"><img src="img/P066/kf005.jpg" alt="画面 00:31" loading="lazy"><figcaption>画面 00:31</figcaption></figure>
+<p><span class="tx">所以你的算法会在最小值周围浮动但是。</span><span class="ts">00:34</span></p>
+<figure class="shot"><img src="img/P066/kf006.jpg" alt="画面 00:36" loading="lazy"><figcaption>画面 00:36</figcaption></figure>
+<p><span class="tx">却永远不会真正收敛因为你的学习率α取了固定值。</span><span class="ts">00:39</span></p>
+<figure class="shot"><img src="img/P066/kf007.jpg" alt="画面 00:41" loading="lazy"><figcaption>画面 00:41</figcaption></figure>
+<p><span class="tx">且不同的批次（mini-batches）也可能产生些噪声。</span><span class="ts">00:44</span></p>
+<figure class="shot"><img src="img/P066/kf008.jpg" alt="画面 00:46" loading="lazy"><figcaption>画面 00:46</figcaption></figure>
+<p><span class="tx">但是如果你慢慢地降低你的学习率α。</span><span class="ts">00:47</span></p>
+<figure class="shot"><img src="img/P066/kf009.jpg" alt="画面 00:49" loading="lazy"><figcaption>画面 00:49</figcaption></figure>
+<p><span class="tx">那么在初始阶段因为学习率α取值还比较大。</span><span class="ts">00:53</span></p>
+<figure class="shot"><img src="img/P066/kf010.jpg" alt="画面 00:55" loading="lazy"><figcaption>画面 00:55</figcaption></figure>
+<p><span class="tx">学习速度仍然可以比较快。</span><span class="ts">00:57</span></p>
+<figure class="shot"><img src="img/P066/kf011.jpg" alt="画面 00:59" loading="lazy"><figcaption>画面 00:59</figcaption></figure>
+<p><span class="tx">但随着学习率降低α变小步长也会渐渐变小。</span><span class="ts">01:00</span></p>
+<figure class="shot"><img src="img/P066/kf012.jpg" alt="画面 01:02" loading="lazy"><figcaption>画面 01:02</figcaption></figure>
+<p><span class="tx">所以最终将围绕着离极小值点更近的区域摆动。</span><span class="ts">01:06</span></p>
+<figure class="shot"><img src="img/P066/kf013.jpg" alt="画面 01:08" loading="lazy"><figcaption>画面 01:08</figcaption></figure>
+<p><span class="tx">即使继续训练下去也不会漂游远离。</span><span class="ts">01:12</span></p>
+<figure class="shot"><img src="img/P066/kf014.jpg" alt="画面 01:14" loading="lazy"><figcaption>画面 01:14</figcaption></figure>
+<p><span class="tx">逐渐降低学习率α背后的思考是。</span><span class="ts">01:16</span></p>
+<figure class="shot"><img src="img/P066/kf015.jpg" alt="画面 01:18" loading="lazy"><figcaption>画面 01:18</figcaption></figure>
+<p><span class="tx">在学习的初始步骤中你可以采取大得多的步长。</span><span class="ts">01:21</span></p>
+<figure class="shot"><img src="img/P066/kf016.jpg" alt="画面 01:23" loading="lazy"><figcaption>画面 01:23</figcaption></figure>
+<p><span class="tx">但随着学习开始收敛于一点时。</span><span class="ts">01:26</span></p>
+<figure class="shot"><img src="img/P066/kf017.jpg" alt="画面 01:28" loading="lazy"><figcaption>画面 01:28</figcaption></figure>
+<p><span class="tx">较低的学习率可以允许你采取更小的步长。</span><span class="ts">01:30</span></p>
+<figure class="shot"><img src="img/P066/kf018.jpg" alt="画面 01:32" loading="lazy"><figcaption>画面 01:32</figcaption></figure>
+<figure class="shot"><img src="img/P066/kf019.jpg" alt="画面 01:36" loading="lazy"><figcaption>画面 01:36</figcaption></figure>
+<p><span class="tx">还记得一个送代就是将算法。</span><span class="ts">01:37</span></p>
+<figure class="shot"><img src="img/P066/kf020.jpg" alt="画面 01:39" loading="lazy"><figcaption>画面 01:39</figcaption></figure>
+<p><span class="tx">在所有数据上过一遍对吧。</span><span class="ts">01:43</span></p>
+<figure class="shot"><img src="img/P066/kf021.jpg" alt="画面 01:45" loading="lazy"><figcaption>画面 01:45</figcaption></figure>
+<p><span class="tx">所以如果你有一个像这样的训练集。</span><span class="ts">01:46</span></p>
+<p><span class="tx">也许你把它分解成不同的小批次。</span><span class="ts">01:50</span></p>
+<figure class="shot"><img src="img/P066/kf022.jpg" alt="画面 01:52" loading="lazy"><figcaption>画面 01:52</figcaption></figure>
+<p><span class="tx">算法在训练集上通过第一遍称为第一次选代。</span><span class="ts">01:54</span></p>
+<figure class="shot"><img src="img/P066/kf023.jpg" alt="画面 01:56" loading="lazy"><figcaption>画面 01:56</figcaption></figure>
+<p><span class="tx">通过第二遍称为第二次送代如此类推。</span><span class="ts">02:01</span></p>
+<figure class="shot"><img src="img/P066/kf024.jpg" alt="画面 02:03" loading="lazy"><figcaption>画面 02:03</figcaption></figure>
+<p><span class="tx">所以你这样设定学习率α。</span><span class="ts">02:06</span></p>
+<figure class="shot"><img src="img/P066/kf025.jpg" alt="画面 02:08" loading="lazy"><figcaption>画面 02:08</figcaption></figure>
+<p><span class="tx">先计算1除以1加上某个参数我把它称为衰减率。</span><span class="ts">02:11</span></p>
+<figure class="shot"><img src="img/P066/kf026.jpg" alt="画面 02:13" loading="lazy"><figcaption>画面 02:13</figcaption></figure>
+<figure class="shot"><img src="img/P066/kf027.jpg" alt="画面 02:18" loading="lazy"><figcaption>画面 02:18</figcaption></figure>
+<p><span class="tx">再把这个和乘以送代数作为分母。</span><span class="ts">02:19</span></p>
+<figure class="shot"><img src="img/P066/kf028.jpg" alt="画面 02:21" loading="lazy"><figcaption>画面 02:21</figcaption></figure>
+<p><span class="tx">然后将这个商再乘以初始学习率 a0。</span><span class="ts">02:23</span></p>
+<figure class="shot"><img src="img/P066/kf029.jpg" alt="画面 02:25" loading="lazy"><figcaption>画面 02:25</figcaption></figure>
+<p><span class="tx">这里的衰减率是另一个超参数。</span><span class="ts">02:27</span></p>
+<figure class="shot"><img src="img/P066/kf030.jpg" alt="画面 02:29" loading="lazy"><figcaption>画面 02:29</figcaption></figure>
+<p><span class="tx">也可能需要你再调整。</span><span class="ts">02:31</span></p>
+<p><span class="tx">举一个具体的例子。</span><span class="ts">02:33</span></p>
+<p><span class="tx">如果算法在数据上通过了若干次即是若干次送代。</span><span class="ts">02:36</span></p>
+<figure class="shot"><img src="img/P066/kf031.jpg" alt="画面 02:38" loading="lazy"><figcaption>画面 02:38</figcaption></figure>
+<figure class="shot"><img src="img/P066/kf032.jpg" alt="画面 02:42" loading="lazy"><figcaption>画面 02:42</figcaption></figure>
+<p><span class="tx">那么在第一次迭代中。</span><span class="ts">02:47</span></p>
+<p><span class="tx">所以你的学习率是0.1。</span><span class="ts">02:56</span></p>
+<p><span class="tx">就是把衰减率设为1把选代数设为1。</span><span class="ts">03:00</span></p>
+<figure class="shot"><img src="img/P066/kf033.jpg" alt="画面 03:02" loading="lazy"><figcaption>画面 03:02</figcaption></figure>
+<p><span class="tx">然后代入这个公式得到的。</span><span class="ts">03:05</span></p>
+<p><span class="tx">在第二次送代中你的学习率将递减为0.67。</span><span class="ts">03:06</span></p>
+<figure class="shot"><img src="img/P066/kf034.jpg" alt="画面 03:08" loading="lazy"><figcaption>画面 03:08</figcaption></figure>
+<p><span class="tx">第三次选代为0.5第四次选代为0.4如此类推。</span><span class="ts">03:11</span></p>
+<figure class="shot"><img src="img/P066/kf035.jpg" alt="画面 03:13" loading="lazy"><figcaption>画面 03:13</figcaption></figure>
+<p><span class="tx">你可以自己去求出更后面的值。</span><span class="ts">03:16</span></p>
+<figure class="shot"><img src="img/P066/kf036.jpg" alt="画面 03:18" loading="lazy"><figcaption>画面 03:18</figcaption></figure>
+<p><span class="tx">然后随着你的迭代函数你的学习率。</span><span class="ts">03:19</span></p>
+<figure class="shot"><img src="img/P066/kf037.jpg" alt="画面 03:21" loading="lazy"><figcaption>画面 03:21</figcaption></figure>
+<p><span class="tx">也会根据以上那个式子逐渐递减。</span><span class="ts">03:24</span></p>
+<figure class="shot"><img src="img/P066/kf038.jpg" alt="画面 03:26" loading="lazy"><figcaption>画面 03:26</figcaption></figure>
+<p><span class="tx">所以如果你想使用学习率衰减你可以尝试。</span><span class="ts">03:30</span></p>
+<figure class="shot"><img src="img/P066/kf039.jpg" alt="画面 03:32" loading="lazy"><figcaption>画面 03:32</figcaption></figure>
+<p><span class="tx">不同的超参数组合包括α0。</span><span class="ts">03:34</span></p>
+<figure class="shot"><img src="img/P066/kf040.jpg" alt="画面 03:36" loading="lazy"><figcaption>画面 03:36</figcaption></figure>
+<p><span class="tx">以及这个衰减率的超参数。</span><span class="ts">03:39</span></p>
+<p><span class="tx">然后去尝试寻找一个效果好的数值。</span><span class="ts">03:42</span></p>
+<p><span class="tx">除了这个学习率衰减的公式之外。</span><span class="ts">03:45</span></p>
+<figure class="shot"><img src="img/P066/kf041.jpg" alt="画面 03:47" loading="lazy"><figcaption>画面 03:47</figcaption></figure>
+<p><span class="tx">些其他的方式人们还会用。</span><span class="ts">03:48</span></p>
+<p><span class="tx">例如这是指数衰减。</span><span class="ts">03:50</span></p>
+<figure class="shot"><img src="img/P066/kf042.jpg" alt="画面 03:52" loading="lazy"><figcaption>画面 03:52</figcaption></figure>
+<p><span class="tx">α在这里取一个小于1的值。</span><span class="ts">03:53</span></p>
+<p><span class="tx">例如0.95的送代数次方再乘以 a0。</span><span class="ts">03:58</span></p>
+<figure class="shot"><img src="img/P066/kf043.jpg" alt="画面 04:00" loading="lazy"><figcaption>画面 04:00</figcaption></figure>
+<p><span class="tx">所以这将以指速级速度使学习率快速衰减。</span><span class="ts">04:05</span></p>
+<figure class="shot"><img src="img/P066/kf044.jpg" alt="画面 04:07" loading="lazy"><figcaption>画面 04:07</figcaption></figure>
+<p><span class="tx">还有一些别的公式比如说。</span><span class="ts">04:11</span></p>
+<figure class="shot"><img src="img/P066/kf045.jpg" alt="画面 04:13" loading="lazy"><figcaption>画面 04:13</figcaption></figure>
+<p><span class="tx">α=某个常数/（迭代次数平方根）*α0。</span><span class="ts">04:16</span></p>
+<figure class="shot"><img src="img/P066/kf046.jpg" alt="画面 04:18" loading="lazy"><figcaption>画面 04:18</figcaption></figure>
+<p><span class="tx">或是常数 k 另一个超参数。</span><span class="ts">04:22</span></p>
+<figure class="shot"><img src="img/P066/kf047.jpg" alt="画面 04:24" loading="lazy"><figcaption>画面 04:24</figcaption></figure>
+<p><span class="tx">除以小批次数 t 的平方根与 a0的乘积。</span><span class="ts">04:27</span></p>
+<figure class="shot"><img src="img/P066/kf048.jpg" alt="画面 04:29" loading="lazy"><figcaption>画面 04:29</figcaption></figure>
+<p><span class="tx">有时你也会看到有些人让学习率以离散的阶梯。</span><span class="ts">04:33</span></p>
+<figure class="shot"><img src="img/P066/kf049.jpg" alt="画面 04:35" loading="lazy"><figcaption>画面 04:35</figcaption></figure>
+<p><span class="tx">七衰减。</span><span class="ts">04:38</span></p>
+<p><span class="tx">七开始时以某个初始学习率开始。</span><span class="ts">04:39</span></p>
+<figure class="shot"><img src="img/P066/kf050.jpg" alt="画面 04:40" loading="lazy"><figcaption>画面 04:40</figcaption></figure>
+<p><span class="tx">七过一会儿减少一半。</span><span class="ts">04:43</span></p>
+<figure class="shot"><img src="img/P066/kf051.jpg" alt="画面 04:45" loading="lazy"><figcaption>画面 04:45</figcaption></figure>
+<p><span class="tx">七然后再一半。</span><span class="ts">04:46</span></p>
+<p><span class="tx">七于是这样成了一个离散的阶梯。</span><span class="ts">04:49</span></p>
+<figure class="shot"><img src="img/P066/kf052.jpg" alt="画面 04:55" loading="lazy"><figcaption>画面 04:55</figcaption></figure>
+<p><span class="tx">七些公式来决定那我们已经讨论过如何使用。</span><span class="ts">04:56</span></p>
+<figure class="shot"><img src="img/P066/kf053.jpg" alt="画面 04:58" loading="lazy"><figcaption>画面 04:58</figcaption></figure>
+<p><span class="tx">七学习率α如何随着时间推移而发生变化。</span><span class="ts">05:02</span></p>
+<figure class="shot"><img src="img/P066/kf054.jpg" alt="画面 05:04" loading="lazy"><figcaption>画面 05:04</figcaption></figure>
+<p><span class="tx">有时候人们会做的另一件事就是是手动衰减。</span><span class="ts">05:06</span></p>
+<figure class="shot"><img src="img/P066/kf055.jpg" alt="画面 05:08" loading="lazy"><figcaption>画面 05:08</figcaption></figure>
+<p><span class="tx">七那就是如果你如果你一次只训练一个模型。</span><span class="ts">05:09</span></p>
+<figure class="shot"><img src="img/P066/kf056.jpg" alt="画面 05:11" loading="lazy"><figcaption>画面 05:11</figcaption></figure>
+<p><span class="tx">十而单单这个模型就需要几个小时或甚至几天来训练的话。</span><span class="ts">05:12</span></p>
+<figure class="shot"><img src="img/P066/kf057.jpg" alt="画面 05:14" loading="lazy"><figcaption>画面 05:14</figcaption></figure>
+<p><span class="tx">七那有些人的做法就是。</span><span class="ts">05:17</span></p>
+<p><span class="tx">七先对模型的训练过程进行多天的观察。</span><span class="ts">05:18</span></p>
+<figure class="shot"><img src="img/P066/kf058.jpg" alt="画面 05:20" loading="lazy"><figcaption>画面 05:20</figcaption></figure>
+<p><span class="tx">七然后说看起来学习率像是减慢了。</span><span class="ts">05:22</span></p>
+<figure class="shot"><img src="img/P066/kf059.jpg" alt="画面 05:24" loading="lazy"><figcaption>画面 05:24</figcaption></figure>
+<p><span class="tx">七我就要略微降低α。</span><span class="ts">05:26</span></p>
+<p><span class="tx">七这种手动控制α的方法当然也是可行的。</span><span class="ts">05:28</span></p>
+<figure class="shot"><img src="img/P066/kf060.jpg" alt="画面 05:30" loading="lazy"><figcaption>画面 05:30</figcaption></figure>
+<p><span class="tx">七就一小时一小时一天一天地手工去调整α。</span><span class="ts">05:31</span></p>
+<figure class="shot"><img src="img/P066/kf061.jpg" alt="画面 05:33" loading="lazy"><figcaption>画面 05:33</figcaption></figure>
+<p><span class="tx">虽然只有在训练少量的模型时这方法才可行。</span><span class="ts">05:34</span></p>
+<figure class="shot"><img src="img/P066/kf062.jpg" alt="画面 05:36" loading="lazy"><figcaption>画面 05:36</figcaption></figure>
+<p><span class="tx">七但有时人们也是会用这个方法的。</span><span class="ts">05:38</span></p>
+<p><span class="tx">那现在你有更多的选择如何去控制α学习率。</span><span class="ts">05:40</span></p>
+<p><span class="tx">如果你现在在想哇这有那么多的超参数。</span><span class="ts">05:44</span></p>
+<p><span class="tx">那我该如何在这么多不同的选项当中做出选择？</span><span class="ts">05:47</span></p>
+<p><span class="tx">我想说现在不用担心这个。</span><span class="ts">05:50</span></p>
+<p><span class="tx">下周我们将对系统性地选择超参数进行更多讨论。</span><span class="ts">05:52</span></p>
+<p><span class="tx">对我来说学习率衰减通常位于。</span><span class="ts">05:57</span></p>
+<p><span class="tx">我尝试的事情中比较靠后的位置。</span><span class="ts">06:01</span></p>
+<p><span class="tx">设置一个固定数值的α还要使它优化得良好。</span><span class="ts">06:03</span></p>
+<p><span class="tx">对结果是会有巨大的影响的。</span><span class="ts">06:06</span></p>
+<p><span class="tx">学习率衰减的确是有帮助的。</span><span class="ts">06:08</span></p>
+<p><span class="tx">有时它可以真正帮助加速训练。</span><span class="ts">06:10</span></p>
+<p><span class="tx">但是它还是在我尝试的办法中比较靠后的一顶。</span><span class="ts">06:12</span></p>
+<p><span class="tx">但下个星期我们谈到超参数优化时。</span><span class="ts">06:16</span></p>
+<p><span class="tx">你会看到更多系统性来地安排所有的超参数的方式。</span><span class="ts">06:19</span></p>
+<p><span class="tx">以及如何有效地在当中搜索。</span><span class="ts">06:22</span></p>
+<p><span class="tx">那这些就是学习率衰减的内容。</span><span class="ts">06:25</span></p>
+<p><span class="tx">最后我还会讨论一下神经网络里的。</span><span class="ts">06:28</span></p>
+<p><span class="tx">局部最优解和鞍点。</span><span class="ts">06:32</span></p>
+<p><span class="tx">这样你能够对于不同的优化算法所适用的问题。</span><span class="ts">06:34</span></p>
+<p><span class="tx">能够有更好的理解。</span><span class="ts">06:37</span></p>
+<p><span class="tx">在你训练神经网络时这将会有帮助。</span><span class="ts">06:40</span></p>
+<p><span class="tx">我们下一节再见。</span><span class="ts">06:42</span></p>
+</main>
+<nav class="pager"><a href="P065.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P067.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 101 个带时间戳的段落、62 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P065.html" title="上一讲">↑</a><a href="P067.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

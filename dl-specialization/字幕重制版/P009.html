@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 9 讲 2.3 逻辑回归损失函数 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程一 神经网络和深度学习</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 9 讲 2.3 逻辑回归损失函数</h1>
+<p class="lead"><span>课程一 神经网络和深度学习</span><span>第二周</span><span>8:12</span><span>分 P 9</span><span>117 段</span><span>77 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P008.html">← 上一讲</a><span class="mid">第 9 / 184 讲</span><a class="next" href="P010.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">在之前的视频中。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P009/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">我们学习了逻辑回归模型。</span><span class="ts">00:02</span></p>
+<p><span class="tx">为了优化逻辑回归模型的参数 W 和 B。</span><span class="ts">00:05</span></p>
+<p><span class="tx">需要定义一个代价函数。</span><span class="ts">00:08</span></p>
+<p><span class="tx">现在就来了解一下可以优化逻辑回归的代价函数。</span><span class="ts">00:11</span></p>
+<figure class="shot"><img src="img/P009/kf002.jpg" alt="画面 00:13" loading="lazy"><figcaption>画面 00:13</figcaption></figure>
+<p><span class="tx">先来回顾一下我们之前的讲义中用过的这个方程式。</span><span class="ts">00:15</span></p>
+<figure class="shot"><img src="img/P009/kf003.jpg" alt="画面 00:17" loading="lazy"><figcaption>画面 00:17</figcaption></figure>
+<p><span class="tx">将此处的 S（z）设定为 x+b。</span><span class="ts">00:21</span></p>
+<figure class="shot"><img src="img/P009/kf004.jpg" alt="画面 00:21" loading="lazy"><figcaption>画面 00:21</figcaption></figure>
+<p><span class="tx">所以为了了解你的模型参数。</span><span class="ts">00:25</span></p>
+<figure class="shot"><img src="img/P009/kf005.jpg" alt="画面 00:27" loading="lazy"><figcaption>画面 00:27</figcaption></figure>
+<p><span class="tx">这里有一组用于优化 m 参数的示例。</span><span class="ts">00:28</span></p>
+<p><span class="tx">你会很自然想找出参数 W 和 B。</span><span class="ts">00:32</span></p>
+<figure class="shot"><img src="img/P009/kf006.jpg" alt="画面 00:34" loading="lazy"><figcaption>画面 00:34</figcaption></figure>
+<p><span class="tx">至少在获得优化集合和输出值时。</span><span class="ts">00:35</span></p>
+<figure class="shot"><img src="img/P009/kf007.jpg" alt="画面 00:37" loading="lazy"><figcaption>画面 00:37</figcaption></figure>
+<p><span class="tx">对于优化集合的假定。</span><span class="ts">00:38</span></p>
+<figure class="shot"><img src="img/P009/kf008.jpg" alt="画面 00:40" loading="lazy"><figcaption>画面 00:40</figcaption></figure>
+<p><span class="tx">我们只提出 y?（）将接近。</span><span class="ts">00:41</span></p>
+<p><span class="tx">从优化集合中获得的实标 y_i。</span><span class="ts">00:44</span></p>
+<p><span class="tx">为了更详细地描述上诉方程式。</span><span class="ts">00:48</span></p>
+<figure class="shot"><img src="img/P009/kf009.jpg" alt="画面 00:50" loading="lazy"><figcaption>画面 00:50</figcaption></figure>
+<p><span class="tx">我们已经提及 y?已经在之前。</span><span class="ts">00:53</span></p>
+<figure class="shot"><img src="img/P009/kf010.jpg" alt="画面 00:55" loading="lazy"><figcaption>画面 00:55</figcaption></figure>
+<p><span class="tx">为优化示例 x 和其他示例进行了设置。</span><span class="ts">00:57</span></p>
+<figure class="shot"><img src="img/P009/kf011.jpg" alt="画面 00:59" loading="lazy"><figcaption>画面 00:59</figcaption></figure>
+<p><span class="tx">我们使用上标。</span><span class="ts">01:01</span></p>
+<figure class="shot"><img src="img/P009/kf012.jpg" alt="画面 01:03" loading="lazy"><figcaption>画面 01:03</figcaption></figure>
+<p><span class="tx">圆括号标注索引区分示例。</span><span class="ts">01:04</span></p>
+<p><span class="tx">对优化示例（i）也就是 y?（i）的假定。</span><span class="ts">01:08</span></p>
+<figure class="shot"><img src="img/P009/kf013.jpg" alt="画面 01:10" loading="lazy"><figcaption>画面 01:10</figcaption></figure>
+<p><span class="tx">将通过 S 函数应用到 WX?。</span><span class="ts">01:13</span></p>
+<figure class="shot"><img src="img/P009/kf014.jpg" alt="画面 01:15" loading="lazy"><figcaption>画面 01:15</figcaption></figure>
+<p><span class="tx">输入值（i）优化示例+VZ（i 也可以如此设定。</span><span class="ts">01:19</span></p>
+<figure class="shot"><img src="img/P009/kf015.jpg" alt="画面 01:21" loading="lazy"><figcaption>画面 01:21</figcaption></figure>
+<figure class="shot"><img src="img/P009/kf016.jpg" alt="画面 01:28" loading="lazy"><figcaption>画面 01:28</figcaption></figure>
+<p><span class="tx">所以本课中。</span><span class="ts">01:31</span></p>
+<p><span class="tx">我们就使用这个标记法则。</span><span class="ts">01:32</span></p>
+<p><span class="tx">上标括号指的是数据。</span><span class="ts">01:34</span></p>
+<p><span class="tx">XYZ 以及其他字母与 i-th 优化示例相关联。</span><span class="ts">01:42</span></p>
+<figure class="shot"><img src="img/P009/kf017.jpg" alt="画面 01:44" loading="lazy"><figcaption>画面 01:44</figcaption></figure>
+<p><span class="tx">也与 i-th 示例相关。</span><span class="ts">01:48</span></p>
+<figure class="shot"><img src="img/P009/kf018.jpg" alt="画面 01:50" loading="lazy"><figcaption>画面 01:50</figcaption></figure>
+<p><span class="tx">这是括弧里上标的意义。</span><span class="ts">01:51</span></p>
+<p><span class="tx">现在我们来学习损失函数或。</span><span class="ts">01:55</span></p>
+<figure class="shot"><img src="img/P009/kf019.jpg" alt="画面 01:57" loading="lazy"><figcaption>画面 01:57</figcaption></figure>
+<p><span class="tx">误差函数可以用来检测算法运行情况。</span><span class="ts">01:58</span></p>
+<figure class="shot"><img src="img/P009/kf020.jpg" alt="画面 02:00" loading="lazy"><figcaption>画面 02:00</figcaption></figure>
+<p><span class="tx">如在算法输出时定义损失。</span><span class="ts">02:02</span></p>
+<figure class="shot"><img src="img/P009/kf021.jpg" alt="画面 02:04" loading="lazy"><figcaption>画面 02:04</figcaption></figure>
+<p><span class="tx">y?和实标 Y 有可能是一个或半个平方误差。</span><span class="ts">02:06</span></p>
+<figure class="shot"><img src="img/P009/kf022.jpg" alt="画面 02:08" loading="lazy"><figcaption>画面 02:08</figcaption></figure>
+<p><span class="tx">你可以如此操作。</span><span class="ts">02:13</span></p>
+<p><span class="tx">但一般在逻辑回归里不进行此操作。</span><span class="ts">02:15</span></p>
+<figure class="shot"><img src="img/P009/kf023.jpg" alt="画面 02:17" loading="lazy"><figcaption>画面 02:17</figcaption></figure>
+<p><span class="tx">因为当研究参数时。</span><span class="ts">02:18</span></p>
+<figure class="shot"><img src="img/P009/kf024.jpg" alt="画面 02:20" loading="lazy"><figcaption>画面 02:20</figcaption></figure>
+<p><span class="tx">我们讨论的优化问题将会变成非凸问题。</span><span class="ts">02:21</span></p>
+<figure class="shot"><img src="img/P009/kf025.jpg" alt="画面 02:23" loading="lazy"><figcaption>画面 02:23</figcaption></figure>
+<p><span class="tx">所以优化问题会产生多个局部最优解。</span><span class="ts">02:26</span></p>
+<figure class="shot"><img src="img/P009/kf026.jpg" alt="画面 02:28" loading="lazy"><figcaption>画面 02:28</figcaption></figure>
+<p><span class="tx">梯度下降算法也就无法找到全局最优解。</span><span class="ts">02:31</span></p>
+<figure class="shot"><img src="img/P009/kf027.jpg" alt="画面 02:33" loading="lazy"><figcaption>画面 02:33</figcaption></figure>
+<p><span class="tx">如果你暂时不理解以上知识点。</span><span class="ts">02:34</span></p>
+<p><span class="tx">不用担心接下来的视频中会详细讲解。</span><span class="ts">02:36</span></p>
+<figure class="shot"><img src="img/P009/kf028.jpg" alt="画面 02:38" loading="lazy"><figcaption>画面 02:38</figcaption></figure>
+<p><span class="tx">但有一点请记住。</span><span class="ts">02:39</span></p>
+<p><span class="tx">函数 L 被称为损失函数需要进行设定。</span><span class="ts">02:41</span></p>
+<figure class="shot"><img src="img/P009/kf029.jpg" alt="画面 02:43" loading="lazy"><figcaption>画面 02:43</figcaption></figure>
+<p><span class="tx">才能在实标为 y 时对输出值 y?进行检测。</span><span class="ts">02:45</span></p>
+<figure class="shot"><img src="img/P009/kf030.jpg" alt="画面 02:47" loading="lazy"><figcaption>画面 02:47</figcaption></figure>
+<p><span class="tx">平方误差整体是个合理的选择。</span><span class="ts">02:52</span></p>
+<figure class="shot"><img src="img/P009/kf031.jpg" alt="画面 02:54" loading="lazy"><figcaption>画面 02:54</figcaption></figure>
+<p><span class="tx">除了无法让梯度下降算法良好运行。</span><span class="ts">02:55</span></p>
+<figure class="shot"><img src="img/P009/kf032.jpg" alt="画面 02:57" loading="lazy"><figcaption>画面 02:57</figcaption></figure>
+<p><span class="tx">所以在逻辑回归中我们会设定。</span><span class="ts">02:59</span></p>
+<p><span class="tx">一个不同的损失函数充当平方误差。</span><span class="ts">03:01</span></p>
+<figure class="shot"><img src="img/P009/kf033.jpg" alt="画面 03:03" loading="lazy"><figcaption>画面 03:03</figcaption></figure>
+<p><span class="tx">这样能产生一个凸象最优问题。</span><span class="ts">03:06</span></p>
+<figure class="shot"><img src="img/P009/kf034.jpg" alt="画面 03:08" loading="lazy"><figcaption>画面 03:08</figcaption></figure>
+<p><span class="tx">将使之后的优化变得更容易。</span><span class="ts">03:09</span></p>
+<figure class="shot"><img src="img/P009/kf035.jpg" alt="画面 03:11" loading="lazy"><figcaption>画面 03:11</figcaption></figure>
+<p><span class="tx">所以实际要使用的逻辑回归。</span><span class="ts">03:14</span></p>
+<figure class="shot"><img src="img/P009/kf036.jpg" alt="画面 03:16" loading="lazy"><figcaption>画面 03:16</figcaption></figure>
+<p><span class="tx">是我写在屏幕右上方的损失函数。</span><span class="ts">03:18</span></p>
+<figure class="shot"><img src="img/P009/kf037.jpg" alt="画面 03:20" loading="lazy"><figcaption>画面 03:20</figcaption></figure>
+<figure class="shot"><img src="img/P009/kf038.jpg" alt="画面 03:24" loading="lazy"><figcaption>画面 03:24</figcaption></figure>
+<p><span class="tx">[公式]。</span><span class="ts">03:32</span></p>
+<p><span class="tx">这里说明下为什么这个损失函数有意义。</span><span class="ts">03:35</span></p>
+<figure class="shot"><img src="img/P009/kf039.jpg" alt="画面 03:37" loading="lazy"><figcaption>画面 03:37</figcaption></figure>
+<p><span class="tx">请记住如果使用平方误差。</span><span class="ts">03:39</span></p>
+<figure class="shot"><img src="img/P009/kf040.jpg" alt="画面 03:41" loading="lazy"><figcaption>画面 03:41</figcaption></figure>
+<p><span class="tx">平方误差需要尽可能的小。</span><span class="ts">03:42</span></p>
+<p><span class="tx">在此逻辑回归损失函数里。</span><span class="ts">03:46</span></p>
+<figure class="shot"><img src="img/P009/kf041.jpg" alt="画面 03:48" loading="lazy"><figcaption>画面 03:48</figcaption></figure>
+<p><span class="tx">我们也要让这个数值尽可能小。</span><span class="ts">03:49</span></p>
+<figure class="shot"><img src="img/P009/kf042.jpg" alt="画面 03:51" loading="lazy"><figcaption>画面 03:51</figcaption></figure>
+<p><span class="tx">为了帮助理解。</span><span class="ts">03:52</span></p>
+<p><span class="tx">我们举两个例子。</span><span class="ts">03:54</span></p>
+<p><span class="tx">第一个。</span><span class="ts">03:56</span></p>
+<p><span class="tx">如果 y 等于1。</span><span class="ts">04:09</span></p>
+<p><span class="tx">第二项1-y 等于0。</span><span class="ts">04:11</span></p>
+<p><span class="tx">所以如果 y=1，-logy?就必须尽可能大。</span><span class="ts">04:15</span></p>
+<figure class="shot"><img src="img/P009/kf043.jpg" alt="画面 04:17" loading="lazy"><figcaption>画面 04:17</figcaption></figure>
+<p><span class="tx">因比 logy?数值必须大。</span><span class="ts">04:20</span></p>
+<figure class="shot"><img src="img/P009/kf044.jpg" alt="画面 04:22" loading="lazy"><figcaption>画面 04:22</figcaption></figure>
+<p><span class="tx">这也就是要求 y?的数值必须大。</span><span class="ts">04:27</span></p>
+<figure class="shot"><img src="img/P009/kf045.jpg" alt="画面 04:29" loading="lazy"><figcaption>画面 04:29</figcaption></figure>
+<p><span class="tx">但是 y?是 S 函数。</span><span class="ts">04:33</span></p>
+<figure class="shot"><img src="img/P009/kf046.jpg" alt="画面 04:35" loading="lazy"><figcaption>画面 04:35</figcaption></figure>
+<p><span class="tx">它无法大于1。</span><span class="ts">04:36</span></p>
+<p><span class="tx">这也就是说 y 等于1时。</span><span class="ts">04:39</span></p>
+<p><span class="tx">y？值要尽可能的大。</span><span class="ts">04:42</span></p>
+<p><span class="tx">但却不能大过1所以 y？值要无限接近1。</span><span class="ts">04:45</span></p>
+<figure class="shot"><img src="img/P009/kf047.jpg" alt="画面 04:47" loading="lazy"><figcaption>画面 04:47</figcaption></figure>
+<p><span class="tx">另一个例子是如果 y 等于0。</span><span class="ts">04:49</span></p>
+<p><span class="tx">损失函数中的第一项也等于0。</span><span class="ts">04:51</span></p>
+<figure class="shot"><img src="img/P009/kf048.jpg" alt="画面 04:53" loading="lazy"><figcaption>画面 04:53</figcaption></figure>
+<p><span class="tx">因为 y 等于0第二项设定损失函数。</span><span class="ts">04:56</span></p>
+<figure class="shot"><img src="img/P009/kf049.jpg" alt="画面 04:58" loading="lazy"><figcaption>画面 04:58</figcaption></figure>
+<figure class="shot"><img src="img/P009/kf050.jpg" alt="画面 05:04" loading="lazy"><figcaption>画面 05:04</figcaption></figure>
+<p><span class="tx">所以在学习过程中你需要把损失函数值变小。</span><span class="ts">05:08</span></p>
+<figure class="shot"><img src="img/P009/kf051.jpg" alt="画面 05:10" loading="lazy"><figcaption>画面 05:10</figcaption></figure>
+<p><span class="tx">这意味着 log1-y?的值要大。</span><span class="ts">05:12</span></p>
+<figure class="shot"><img src="img/P009/kf052.jpg" alt="画面 05:14" loading="lazy"><figcaption>画面 05:14</figcaption></figure>
+<p><span class="tx">又因为有负号。</span><span class="ts">05:20</span></p>
+<figure class="shot"><img src="img/P009/kf053.jpg" alt="画面 05:22" loading="lazy"><figcaption>画面 05:22</figcaption></figure>
+<p><span class="tx">可以总结出类似的原因。</span><span class="ts">05:23</span></p>
+<p><span class="tx">就是损失函数会使 y?尽可能变小。</span><span class="ts">05:25</span></p>
+<figure class="shot"><img src="img/P009/kf054.jpg" alt="画面 05:27" loading="lazy"><figcaption>画面 05:27</figcaption></figure>
+<p><span class="tx">因为 y?的数值在0~1之间。</span><span class="ts">05:31</span></p>
+<figure class="shot"><img src="img/P009/kf055.jpg" alt="画面 05:33" loading="lazy"><figcaption>画面 05:33</figcaption></figure>
+<p><span class="tx">如果 y 等于0。</span><span class="ts">05:35</span></p>
+<figure class="shot"><img src="img/P009/kf056.jpg" alt="画面 05:37" loading="lazy"><figcaption>画面 05:37</figcaption></figure>
+<p><span class="tx">损失函数将作用于参数使 y?无限趋近于0。</span><span class="ts">05:39</span></p>
+<figure class="shot"><img src="img/P009/kf057.jpg" alt="画面 05:41" loading="lazy"><figcaption>画面 05:41</figcaption></figure>
+<p><span class="tx">目前有很多函数有拉斐拉效应也就是。</span><span class="ts">05:44</span></p>
+<figure class="shot"><img src="img/P009/kf058.jpg" alt="画面 05:46" loading="lazy"><figcaption>画面 05:46</figcaption></figure>
+<p><span class="tx">如果 y 等于1y?值要变大如果 y 等于0y?值要变小。</span><span class="ts">05:49</span></p>
+<figure class="shot"><img src="img/P009/kf059.jpg" alt="画面 05:51" loading="lazy"><figcaption>画面 05:51</figcaption></figure>
+<p><span class="tx">就像这边绿色的内容。</span><span class="ts">05:53</span></p>
+<figure class="shot"><img src="img/P009/kf060.jpg" alt="画面 05:55" loading="lazy"><figcaption>画面 05:55</figcaption></figure>
+<p><span class="tx">关于这个损失函数有一段非正式的解释之后。</span><span class="ts">05:56</span></p>
+<figure class="shot"><img src="img/P009/kf061.jpg" alt="画面 05:58" loading="lazy"><figcaption>画面 05:58</figcaption></figure>
+<p><span class="tx">另一段视频将更详细地解释。</span><span class="ts">06:00</span></p>
+<figure class="shot"><img src="img/P009/kf062.jpg" alt="画面 06:02" loading="lazy"><figcaption>画面 06:02</figcaption></figure>
+<p><span class="tx">为什么在逻辑回归中这个特定函数更适用。</span><span class="ts">06:04</span></p>
+<figure class="shot"><img src="img/P009/kf063.jpg" alt="画面 06:06" loading="lazy"><figcaption>画面 06:06</figcaption></figure>
+<p><span class="tx">最后这个损失函数被单一的优化示例所定义。</span><span class="ts">06:09</span></p>
+<figure class="shot"><img src="img/P009/kf064.jpg" alt="画面 06:11" loading="lazy"><figcaption>画面 06:11</figcaption></figure>
+<p><span class="tx">它将检测单一优化示例的运行情况。</span><span class="ts">06:14</span></p>
+<figure class="shot"><img src="img/P009/kf065.jpg" alt="画面 06:16" loading="lazy"><figcaption>画面 06:16</figcaption></figure>
+<p><span class="tx">接下来，我要设定代价函数。</span><span class="ts">06:17</span></p>
+<figure class="shot"><img src="img/P009/kf066.jpg" alt="画面 06:19" loading="lazy"><figcaption>画面 06:19</figcaption></figure>
+<p><span class="tx">来检测优化组的整体运行情况。</span><span class="ts">06:22</span></p>
+<figure class="shot"><img src="img/P009/kf067.jpg" alt="画面 06:24" loading="lazy"><figcaption>画面 06:24</figcaption></figure>
+<p><span class="tx">所以运用于参数 W 和 B 的代价函数。</span><span class="ts">06:25</span></p>
+<figure class="shot"><img src="img/P009/kf068.jpg" alt="画面 06:27" loading="lazy"><figcaption>画面 06:27</figcaption></figure>
+<p><span class="tx">是取 m 平均值。</span><span class="ts">06:29</span></p>
+<figure class="shot"><img src="img/P009/kf069.jpg" alt="画面 06:31" loading="lazy"><figcaption>画面 06:31</figcaption></figure>
+<p><span class="tx">损失函数的总和运用于优化示例。</span><span class="ts">06:34</span></p>
+<figure class="shot"><img src="img/P009/kf070.jpg" alt="画面 06:36" loading="lazy"><figcaption>画面 06:36</figcaption></figure>
+<p><span class="tx">这里的 y？</span><span class="ts">06:44</span></p>
+<p><span class="tx">你的逻辑回归算法预计的输出值。</span><span class="ts">06:46</span></p>
+<figure class="shot"><img src="img/P009/kf071.jpg" alt="画面 06:48" loading="lazy"><figcaption>画面 06:48</figcaption></figure>
+<p><span class="tx">组特定的 W 和 B 参数用一。</span><span class="ts">06:50</span></p>
+<figure class="shot"><img src="img/P009/kf072.jpg" alt="画面 06:52" loading="lazy"><figcaption>画面 06:52</figcaption></figure>
+<p><span class="tx">所以展开后。</span><span class="ts">06:53</span></p>
+<p><span class="tx">这个等于-1/m。</span><span class="ts">06:57</span></p>
+<p><span class="tx">在设定的损失函数中等于1。</span><span class="ts">06:58</span></p>
+<p><span class="tx">所以这就是 y(logy？↑个。</span><span class="ts">07:04</span></p>
+<p><span class="tx">我想我可以在这里添加括号。</span><span class="ts">07:15</span></p>
+<figure class="shot"><img src="img/P009/kf073.jpg" alt="画面 07:17" loading="lazy"><figcaption>画面 07:17</figcaption></figure>
+<p><span class="tx">这样减号可以在最外面。</span><span class="ts">07:18</span></p>
+<p><span class="tx">所以我要用的术语是。</span><span class="ts">07:21</span></p>
+<p><span class="tx">损失函数适用于像这样单一的优化示例。</span><span class="ts">07:24</span></p>
+<figure class="shot"><img src="img/P009/kf074.jpg" alt="画面 07:26" loading="lazy"><figcaption>画面 07:26</figcaption></figure>
+<p><span class="tx">损失函数反映的是你的参数成本。</span><span class="ts">07:30</span></p>
+<figure class="shot"><img src="img/P009/kf075.jpg" alt="画面 07:32" loading="lazy"><figcaption>画面 07:32</figcaption></figure>
+<p><span class="tx">所以在优化你的逻辑回归模型时。</span><span class="ts">07:33</span></p>
+<figure class="shot"><img src="img/P009/kf076.jpg" alt="画面 07:35" loading="lazy"><figcaption>画面 07:35</figcaption></figure>
+<p><span class="tx">我们要试着去找参数 W 和 B。</span><span class="ts">07:37</span></p>
+<p><span class="tx">以此来缩小的整体成本。</span><span class="ts">07:39</span></p>
+<figure class="shot"><img src="img/P009/kf077.jpg" alt="画面 07:39" loading="lazy"><figcaption>画面 07:39</figcaption></figure>
+<p><span class="tx">所以你刚看到的就是设置逻辑回归算法。</span><span class="ts">07:44</span></p>
+<p><span class="tx">优化示例的损失函数。</span><span class="ts">07:49</span></p>
+<p><span class="tx">以及算法参数的总体损失函数。</span><span class="ts">07:51</span></p>
+<p><span class="tx">逻辑回归可被视为一个非常小的神经网络。</span><span class="ts">07:55</span></p>
+<p><span class="tx">在下一个视频中我们会提及相关内容。</span><span class="ts">08:00</span></p>
+<p><span class="tx">大家对神经网络也就会有初步的认识。</span><span class="ts">08:02</span></p>
+<p><span class="tx">接下来请大家观看下一个视频。</span><span class="ts">08:05</span></p>
+<p><span class="tx">逻辑回归是一个很小的神经网络。</span><span class="ts">08:09</span></p>
+</main>
+<nav class="pager"><a href="P008.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P010.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 117 个带时间戳的段落、77 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P008.html" title="上一讲">↑</a><a href="P010.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

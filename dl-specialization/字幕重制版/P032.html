@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 32 讲 3.9 神经网络的梯度下降法 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程一 神经网络和深度学习</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 32 讲 3.9 神经网络的梯度下降法</h1>
+<p class="lead"><span>课程一 神经网络和深度学习</span><span>第三周</span><span>9:58</span><span>分 P 32</span><span>130 段</span><span>53 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P031.html">← 上一讲</a><span class="mid">第 32 / 184 讲</span><a class="next" href="P033.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">我相信这会是一个令人激动的视频。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P032/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">在本期视频中我们将学习。</span><span class="ts">00:03</span></p>
+<p><span class="tx">如何在神经网络中使用一个隐含层实现梯度下降。</span><span class="ts">00:05</span></p>
+<p><span class="tx">本视频中我将写出所有方程。</span><span class="ts">00:09</span></p>
+<p><span class="tx">你需要使用这些方程来实现梯度下降法中。</span><span class="ts">00:13</span></p>
+<p><span class="tx">在之后的视频中。</span><span class="ts">00:17</span></p>
+<p><span class="tx">我会解释为什么这些方程是精确的换句话说正确的。</span><span class="ts">00:19</span></p>
+<p><span class="tx">是精确的换句话说正确的。</span><span class="ts">00:21</span></p>
+<p><span class="tx">它们可以用于计算神经网络中需要用到的梯度。</span><span class="ts">00:25</span></p>
+<p><span class="tx">现在你的神经网络。</span><span class="ts">00:29</span></p>
+<p><span class="tx">只包含一个隐含层。</span><span class="ts">00:30</span></p>
+<figure class="shot"><img src="img/P032/kf002.jpg" alt="画面 00:31" loading="lazy"><figcaption>画面 00:31</figcaption></figure>
+<p><span class="tx">回顾一下它有 nx（即 n0）个输入特征。</span><span class="ts">00:40</span></p>
+<p><span class="tx">n1个隐藏单元和 n2个输出单元。</span><span class="ts">00:41</span></p>
+<p><span class="tx">在我们的例子中 n2=1。</span><span class="ts">00:52</span></p>
+<p><span class="tx">那么矩阵 W1就是 n1*n0的。</span><span class="ts">00:58</span></p>
+<p><span class="tx">b1是一个 n1维向量。</span><span class="ts">01:00</span></p>
+<p><span class="tx">可以视作 n1*1矩阵。</span><span class="ts">01:06</span></p>
+<p><span class="tx">即一个列向量 W2的维度是 n2*n1。</span><span class="ts">01:09</span></p>
+<p><span class="tx">b2的维度是 n2*1。</span><span class="ts">01:13</span></p>
+<p><span class="tx">我们目前只考虑。</span><span class="ts">01:15</span></p>
+<p><span class="tx">n2=1的情况。</span><span class="ts">01:19</span></p>
+<p><span class="tx">也就是说只有一个隐藏单元。</span><span class="ts">01:26</span></p>
+<p><span class="tx">而且在这种神经网络中我们还有一个损失函数。</span><span class="ts">01:33</span></p>
+<figure class="shot"><img src="img/P032/kf003.jpg" alt="画面 01:35" loading="lazy"><figcaption>画面 01:35</figcaption></figure>
+<p><span class="tx">现在假设我们在做二分类问题。</span><span class="ts">01:40</span></p>
+<figure class="shot"><img src="img/P032/kf004.jpg" alt="画面 01:42" loading="lazy"><figcaption>画面 01:42</figcaption></figure>
+<p><span class="tx">那么参数整体的损失。</span><span class="ts">01:44</span></p>
+<figure class="shot"><img src="img/P032/kf005.jpg" alt="画面 01:46" loading="lazy"><figcaption>画面 01:46</figcaption></figure>
+<p><span class="tx">就是 m 分之一倍的平均损失函数。</span><span class="ts">01:51</span></p>
+<p><span class="tx">这里的 L 表示。</span><span class="ts">01:57</span></p>
+<figure class="shot"><img src="img/P032/kf006.jpg" alt="画面 01:59" loading="lazy"><figcaption>画面 01:59</figcaption></figure>
+<p><span class="tx">当模型预测为 y 帽（即 a2）但真实标签为 y 时的损失。</span><span class="ts">02:03</span></p>
+<figure class="shot"><img src="img/P032/kf007.jpg" alt="画面 02:05" loading="lazy"><figcaption>画面 02:05</figcaption></figure>
+<p><span class="tx">而且如果做二分类。</span><span class="ts">02:07</span></p>
+<p><span class="tx">损失函数可以与逻辑回归完全一致。</span><span class="ts">02:09</span></p>
+<figure class="shot"><img src="img/P032/kf008.jpg" alt="画面 02:11" loading="lazy"><figcaption>画面 02:11</figcaption></figure>
+<p><span class="tx">所以为了训练算法的参数。</span><span class="ts">02:14</span></p>
+<p><span class="tx">我们需要采用梯度下降法。</span><span class="ts">02:16</span></p>
+<figure class="shot"><img src="img/P032/kf009.jpg" alt="画面 02:16" loading="lazy"><figcaption>画面 02:16</figcaption></figure>
+<p><span class="tx">当我们训练神经网络时。</span><span class="ts">02:20</span></p>
+<p><span class="tx">初始化参数随机在全0附近十分重要。</span><span class="ts">02:22</span></p>
+<figure class="shot"><img src="img/P032/kf010.jpg" alt="画面 02:24" loading="lazy"><figcaption>画面 02:24</figcaption></figure>
+<p><span class="tx">我们之后再讨论其中的原因。</span><span class="ts">02:27</span></p>
+<p><span class="tx">初始化完参数后。</span><span class="ts">02:29</span></p>
+<figure class="shot"><img src="img/P032/kf011.jpg" alt="画面 02:29" loading="lazy"><figcaption>画面 02:29</figcaption></figure>
+<p><span class="tx">梯度下降的每一次循环。</span><span class="ts">02:32</span></p>
+<p><span class="tx">都要对样本做预测。</span><span class="ts">02:35</span></p>
+<figure class="shot"><img src="img/P032/kf012.jpg" alt="画面 02:37" loading="lazy"><figcaption>画面 02:37</figcaption></figure>
+<p><span class="tx">所以我们计算 y 帽 i。</span><span class="ts">02:39</span></p>
+<p><span class="tx">i 洱从1到 m。</span><span class="ts">02:42</span></p>
+<p><span class="tx">之后需要计算导数计算 dW1也就是。</span><span class="ts">02:48</span></p>
+<figure class="shot"><img src="img/P032/kf013.jpg" alt="画面 02:50" loading="lazy"><figcaption>画面 02:50</figcaption></figure>
+<p><span class="tx">损失函数。</span><span class="ts">02:55</span></p>
+<figure class="shot"><img src="img/P032/kf014.jpg" alt="画面 02:57" loading="lazy"><figcaption>画面 02:57</figcaption></figure>
+<p><span class="tx">我们还需计算另一个参数。</span><span class="ts">02:59</span></p>
+<p><span class="tx">db1也就是损失函数。</span><span class="ts">03:03</span></p>
+<figure class="shot"><img src="img/P032/kf015.jpg" alt="画面 03:09" loading="lazy"><figcaption>画面 03:09</figcaption></figure>
+<p><span class="tx">最后梯度下降的更新就是 W1更新为 W1减去?？</span><span class="ts">03:10</span></p>
+<figure class="shot"><img src="img/P032/kf016.jpg" alt="画面 03:12" loading="lazy"><figcaption>画面 03:12</figcaption></figure>
+<p><span class="tx">即学习率乘上 dW1。</span><span class="ts">03:18</span></p>
+<figure class="shot"><img src="img/P032/kf017.jpg" alt="画面 03:20" loading="lazy"><figcaption>画面 03:20</figcaption></figure>
+<p><span class="tx">b1更新为 b1减去学习率乘 db1。</span><span class="ts">03:22</span></p>
+<p><span class="tx">类似地还要更新 W2和 b2。</span><span class="ts">03:27</span></p>
+<p><span class="tx">t 了有时我写”冒号等号?。</span><span class="ts">03:33</span></p>
+<p><span class="tx">有时我还写”等号?。</span><span class="ts">03:36</span></p>
+<p><span class="tx">两种写法都可以。</span><span class="ts">03:38</span></p>
+<p><span class="tx">这就是梯度下降的单次循环。</span><span class="ts">03:41</span></p>
+<p><span class="tx">然后重复这个循环很多遍直到参数看似收敛了。</span><span class="ts">03:43</span></p>
+<figure class="shot"><img src="img/P032/kf018.jpg" alt="画面 03:45" loading="lazy"><figcaption>画面 03:45</figcaption></figure>
+<p><span class="tx">在之前的视频中。</span><span class="ts">03:46</span></p>
+<p><span class="tx">我们讨论了如何计算预测值。</span><span class="ts">03:47</span></p>
+<figure class="shot"><img src="img/P032/kf019.jpg" alt="画面 03:48" loading="lazy"><figcaption>画面 03:48</figcaption></figure>
+<p><span class="tx">即如何计算输出我们还介绍了如何向量化。</span><span class="ts">03:51</span></p>
+<p><span class="tx">所以关键只需了解如何计算这些。</span><span class="ts">03:53</span></p>
+<figure class="shot"><img src="img/P032/kf020.jpg" alt="画面 03:55" loading="lazy"><figcaption>画面 03:55</figcaption></figure>
+<p><span class="tx">t 了偏导数 dW1db1以及偏导数 dW2db2。</span><span class="ts">03:58</span></p>
+<figure class="shot"><img src="img/P032/kf021.jpg" alt="画面 04:00" loading="lazy"><figcaption>画面 04:00</figcaption></figure>
+<p><span class="tx">我希望直接给你们。</span><span class="ts">04:03</span></p>
+<figure class="shot"><img src="img/P032/kf022.jpg" alt="画面 04:05" loading="lazy"><figcaption>画面 04:05</figcaption></figure>
+<p><span class="tx">计算这些导数的方程。</span><span class="ts">04:07</span></p>
+<p><span class="tx">我将在下一个视频中那是个选修视频。</span><span class="ts">04:12</span></p>
+<figure class="shot"><img src="img/P032/kf023.jpg" alt="画面 04:14" loading="lazy"><figcaption>画面 04:14</figcaption></figure>
+<p><span class="tx">深入介绍我们如何推导。</span><span class="ts">04:16</span></p>
+<figure class="shot"><img src="img/P032/kf024.jpg" alt="画面 04:18" loading="lazy"><figcaption>画面 04:18</figcaption></figure>
+<p><span class="tx">这些公式那么我们总结一下。</span><span class="ts">04:19</span></p>
+<figure class="shot"><img src="img/P032/kf025.jpg" alt="画面 04:21" loading="lazy"><figcaption>画面 04:21</figcaption></figure>
+<p><span class="tx">用于传播的公式我们有 Z1=W1X+b1。</span><span class="ts">04:26</span></p>
+<figure class="shot"><img src="img/P032/kf026.jpg" alt="画面 04:28" loading="lazy"><figcaption>画面 04:28</figcaption></figure>
+<p><span class="tx">A1等于那一层的激励函数作用于 Z1的每一个元素。</span><span class="ts">04:33</span></p>
+<figure class="shot"><img src="img/P032/kf027.jpg" alt="画面 04:35" loading="lazy"><figcaption>画面 04:35</figcaption></figure>
+<figure class="shot"><img src="img/P032/kf028.jpg" alt="画面 04:45" loading="lazy"><figcaption>画面 04:45</figcaption></figure>
+<p><span class="tx">最后这些都是。</span><span class="ts">04:47</span></p>
+<p><span class="tx">对训练集做了向量化的 A2=g2（Z2。</span><span class="ts">04:53</span></p>
+<p><span class="tx">我们假定在做二分类那么激励函数。</span><span class="ts">05:01</span></p>
+<figure class="shot"><img src="img/P032/kf029.jpg" alt="画面 05:03" loading="lazy"><figcaption>画面 05:03</figcaption></figure>
+<p><span class="tx">应当就是 sigmoid 函数。</span><span class="ts">05:04</span></p>
+<figure class="shot"><img src="img/P032/kf030.jpg" alt="画面 05:06" loading="lazy"><figcaption>画面 05:06</figcaption></figure>
+<p><span class="tx">所以我就直接写在这儿。</span><span class="ts">05:08</span></p>
+<p><span class="tx">所以这些就是前向传播。</span><span class="ts">05:09</span></p>
+<p><span class="tx">也就是神经网络。</span><span class="ts">05:12</span></p>
+<p><span class="tx">从左向右进行前向计算我们来计算导数。</span><span class="ts">05:15</span></p>
+<p><span class="tx">也就是逆向传播步骤。</span><span class="ts">05:17</span></p>
+<figure class="shot"><img src="img/P032/kf031.jpg" alt="画面 05:19" loading="lazy"><figcaption>画面 05:19</figcaption></figure>
+<p><span class="tx">dZ2等于 A2减去真实标签 Y。</span><span class="ts">05:22</span></p>
+<p><span class="tx">我再提醒一下。</span><span class="ts">05:31</span></p>
+<p><span class="tx">本例中我们做了向量化。</span><span class="ts">05:34</span></p>
+<p><span class="tx">所以矩阵 Y 是这个1*m 矩阵。</span><span class="ts">05:36</span></p>
+<p><span class="tx">其中水平拼接了所有的 m 个样例。</span><span class="ts">05:39</span></p>
+<figure class="shot"><img src="img/P032/kf032.jpg" alt="画面 05:41" loading="lazy"><figcaption>画面 05:41</figcaption></figure>
+<p><span class="tx">所以 dW2就等于这个公式。</span><span class="ts">05:45</span></p>
+<figure class="shot"><img src="img/P032/kf033.jpg" alt="画面 05:47" loading="lazy"><figcaption>画面 05:47</figcaption></figure>
+<p><span class="tx">其实这里的前三个公式。</span><span class="ts">05:51</span></p>
+<p><span class="tx">与逻辑回归的梯度下降十分类似。</span><span class="ts">05:55</span></p>
+<figure class="shot"><img src="img/P032/kf034.jpg" alt="画面 05:57" loading="lazy"><figcaption>画面 05:57</figcaption></figure>
+<p><span class="tx">这里我说一个小细节。</span><span class="ts">06:04</span></p>
+<p><span class="tx">这个 np.sum 是一个 Pythonnumpy 指令它作用于矩阵的某一维度。</span><span class="ts">06:14</span></p>
+<figure class="shot"><img src="img/P032/kf035.jpg" alt="画面 06:16" loading="lazy"><figcaption>画面 06:16</figcaption></figure>
+<p><span class="tx">在这里是水平方向求和。</span><span class="ts">06:19</span></p>
+<figure class="shot"><img src="img/P032/kf036.jpg" alt="画面 06:21" loading="lazy"><figcaption>画面 06:21</figcaption></figure>
+<p><span class="tx">而这里的 keepdims 是用于。</span><span class="ts">06:22</span></p>
+<p><span class="tx">防止输出奇怪的一阶数组也就是说。</span><span class="ts">06:26</span></p>
+<figure class="shot"><img src="img/P032/kf037.jpg" alt="画面 06:28" loading="lazy"><figcaption>画面 06:28</figcaption></figure>
+<p><span class="tx">数组的维度会是（n。</span><span class="ts">06:31</span></p>
+<figure class="shot"><img src="img/P032/kf038.jpg" alt="画面 06:33" loading="lazy"><figcaption>画面 06:33</figcaption></figure>
+<p><span class="tx">我们可以保证 Python 的 db2输出为（n，1）维。</span><span class="ts">06:37</span></p>
+<figure class="shot"><img src="img/P032/kf039.jpg" alt="画面 06:39" loading="lazy"><figcaption>画面 06:39</figcaption></figure>
+<p><span class="tx">严格地说这里应写作 n2*1。</span><span class="ts">06:44</span></p>
+<figure class="shot"><img src="img/P032/kf040.jpg" alt="画面 06:46" loading="lazy"><figcaption>画面 06:46</figcaption></figure>
+<p><span class="tx">而这里则是一个1*1的数。</span><span class="ts">06:48</span></p>
+<p><span class="tx">可能现在看来无所谓。</span><span class="ts">06:50</span></p>
+<p><span class="tx">但我们之后就会解释这里很重要。</span><span class="ts">06:52</span></p>
+<figure class="shot"><img src="img/P032/kf041.jpg" alt="画面 06:54" loading="lazy"><figcaption>画面 06:54</figcaption></figure>
+<p><span class="tx">到此为止我们做的和逻辑回归很像。</span><span class="ts">06:56</span></p>
+<figure class="shot"><img src="img/P032/kf042.jpg" alt="画面 06:58" loading="lazy"><figcaption>画面 06:58</figcaption></figure>
+<p><span class="tx">但是当你继续计算梯度逆传播的时候。</span><span class="ts">07:00</span></p>
+<figure class="shot"><img src="img/P032/kf043.jpg" alt="画面 07:02" loading="lazy"><figcaption>画面 07:02</figcaption></figure>
+<figure class="shot"><img src="img/P032/kf044.jpg" alt="画面 07:07" loading="lazy"><figcaption>画面 07:07</figcaption></figure>
+<p><span class="tx">所以这里的 g1就是。</span><span class="ts">07:17</span></p>
+<p><span class="tx">你隐含层所使用的激励函数的导数。</span><span class="ts">07:20</span></p>
+<figure class="shot"><img src="img/P032/kf045.jpg" alt="画面 07:22" loading="lazy"><figcaption>画面 07:22</figcaption></figure>
+<p><span class="tx">对于输出层我假定你在做。</span><span class="ts">07:24</span></p>
+<p><span class="tx">二分类问题用的是 sigmoid 函数。</span><span class="ts">07:26</span></p>
+<figure class="shot"><img src="img/P032/kf046.jpg" alt="画面 07:28" loading="lazy"><figcaption>画面 07:28</figcaption></figure>
+<p><span class="tx">我已经把它代入了得到这里的 dz2公式。</span><span class="ts">07:30</span></p>
+<figure class="shot"><img src="img/P032/kf047.jpg" alt="画面 07:32" loading="lazy"><figcaption>画面 07:32</figcaption></figure>
+<p><span class="tx">而这个乘号是指每个元素对应相乘。</span><span class="ts">07:33</span></p>
+<figure class="shot"><img src="img/P032/kf048.jpg" alt="画面 07:35" loading="lazy"><figcaption>画面 07:35</figcaption></figure>
+<p><span class="tx">所以这里应当是 n1*m 的矩阵。</span><span class="ts">07:38</span></p>
+<p><span class="tx">而这里是对每一个元素代入求导所以同样也是。</span><span class="ts">07:46</span></p>
+<p><span class="tx">n1*m 的矩阵。</span><span class="ts">07:52</span></p>
+<p><span class="tx">所以这里的乘号指矩阵对应元素相乘最后 dW1就等于这个。</span><span class="ts">07:56</span></p>
+<p><span class="tx">而 db1就等于这个。</span><span class="ts">08:01</span></p>
+<p><span class="tx">所以尽管之前这里的 keepdims 可能不重要号 x 一。</span><span class="ts">08:15</span></p>
+<p><span class="tx">因为 n2=1这里只是个1*1矩阵。</span><span class="ts">08:21</span></p>
+<p><span class="tx">是个实数二 b。</span><span class="ts">08:27</span></p>
+<p><span class="tx">所以我们希望 Python 的！2二八。</span><span class="ts">08:37</span></p>
+<p><span class="tx">np.sum 输出这种维度而不是一个奇怪的 c~-（八。</span><span class="ts">08:40</span></p>
+<p><span class="tx">如此处所示维度的矩阵那会导致之后的计算很混乱。</span><span class="ts">08:44</span></p>
+<p><span class="tx">另一种方法就是你无需保留这些参数二 X。</span><span class="ts">08:50</span></p>
+<p><span class="tx">但需要显式地调用一个 reshape 函数个。</span><span class="ts">08:53</span></p>
+<p><span class="tx">来把 np.sum 的输出转变为你希望的 db 的维度-(。</span><span class="ts">09:02</span></p>
+<p><span class="tx">所以这些就是前向传播的四个方程以及逆向传播的。</span><span class="ts">09:05</span></p>
+<figure class="shot"><img src="img/P032/kf049.jpg" alt="画面 09:07" loading="lazy"><figcaption>画面 09:07</figcaption></figure>
+<p><span class="tx">六个方程我直接写出了这些方程。</span><span class="ts">09:10</span></p>
+<figure class="shot"><img src="img/P032/kf050.jpg" alt="画面 09:12" loading="lazy"><figcaption>画面 09:12</figcaption></figure>
+<p><span class="tx">但在下一个选修视频中。</span><span class="ts">09:16</span></p>
+<p><span class="tx">我们将回顾。</span><span class="ts">09:18</span></p>
+<figure class="shot"><img src="img/P032/kf051.jpg" alt="画面 09:18" loading="lazy"><figcaption>画面 09:18</figcaption></figure>
+<p><span class="tx">逆向传播算法的六个方程八。</span><span class="ts">09:21</span></p>
+<figure class="shot"><img src="img/P032/kf052.jpg" alt="画面 09:23" loading="lazy"><figcaption>画面 09:23</figcaption></figure>
+<p><span class="tx">直觉上是如何推导的个。</span><span class="ts">09:25</span></p>
+<p><span class="tx">请自行决定是否观看八。</span><span class="ts">09:27</span></p>
+<p><span class="tx">但是无论如何只要你执行我写的算法。</span><span class="ts">09:29</span></p>
+<p><span class="tx">你就能执行正确的前向和逆向传播八。</span><span class="ts">09:34</span></p>
+<p><span class="tx">而且你将能够计算梯度下降法所需要的导数八。</span><span class="ts">09:39</span></p>
+<p><span class="tx">从而学出你的神经网络参数你同样可以实现这个算法并使其生效八。</span><span class="ts">09:41</span></p>
+<figure class="shot"><img src="img/P032/kf053.jpg" alt="画面 09:43" loading="lazy"><figcaption>画面 09:43</figcaption></figure>
+<p><span class="tx">即使你没有深入理解背后的代数计算八。</span><span class="ts">09:44</span></p>
+<p><span class="tx">许多成功的深度学习实践者就这么做的八。</span><span class="ts">09:46</span></p>
+<p><span class="tx">但如果你想理解你可以看下一个视频八。</span><span class="ts">09:50</span></p>
+<p><span class="tx">从中学习这些方程导数的推导方法。</span><span class="ts">09:53</span></p>
+</main>
+<nav class="pager"><a href="P031.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P033.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 130 个带时间戳的段落、53 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P031.html" title="上一讲">↑</a><a href="P033.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 92 讲 2.2 清除标注错误的数据 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程三 结构化机器学习项目</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 92 讲 2.2 清除标注错误的数据</h1>
+<p class="lead"><span>课程三 结构化机器学习项目</span><span>第二周</span><span>13:06</span><span>分 P 92</span><span>213 段</span><span>138 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P091.html">← 上一讲</a><span class="mid">第 92 / 184 讲</span><a class="next" href="P093.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">监督式学习的问题中，数据由输入 X 和输出的标签 Y 组成。</span><span class="ts">00:00</span></p>
+<p><span class="tx">如果检查数据集，你发现有些。</span><span class="ts">00:07</span></p>
+<p><span class="tx">输出标签 Y 错了。</span><span class="ts">00:10</span></p>
+<p><span class="tx">（也就是说）你的部分数据有错误的标签。</span><span class="ts">00:13</span></p>
+<p><span class="tx">花费时间去修正这些标签对你来说值得吗？让我们一起看看这个问题。</span><span class="ts">00:15</span></p>
+<p><span class="tx">在“识别猫”这个问题中。</span><span class="ts">00:20</span></p>
+<p><span class="tx">Y 等于1代表图片是猫，0代表不是。</span><span class="ts">00:22</span></p>
+<figure class="shot"><img src="img/P092/kf001.jpg" alt="画面 00:24" loading="lazy"><figcaption>画面 00:24</figcaption></figure>
+<p><span class="tx">假设你正在检查部分数据，这个是猫。</span><span class="ts">00:26</span></p>
+<figure class="shot"><img src="img/P092/kf002.jpg" alt="画面 00:28" loading="lazy"><figcaption>画面 00:28</figcaption></figure>
+<p><span class="tx">这个不是，这个是猫。</span><span class="ts">00:29</span></p>
+<p><span class="tx">这个也是猫，这个不是，这个是。</span><span class="ts">00:31</span></p>
+<figure class="shot"><img src="img/P092/kf003.jpg" alt="画面 00:31" loading="lazy"><figcaption>画面 00:31</figcaption></figure>
+<p><span class="tx">不，等等这个实际上不是猫。</span><span class="ts">00:34</span></p>
+<p><span class="tx">所以，这就是一个错误标记的例子。</span><span class="ts">00:36</span></p>
+<figure class="shot"><img src="img/P092/kf004.jpg" alt="画面 00:38" loading="lazy"><figcaption>画面 00:38</figcaption></figure>
+<p><span class="tx">“错误标记”我用这个术语。</span><span class="ts">00:42</span></p>
+<p><span class="tx">来代表：你的学习算法，输出了一个错误的 Y 值。</span><span class="ts">00:44</span></p>
+<figure class="shot"><img src="img/P092/kf005.jpg" alt="画面 00:46" loading="lazy"><figcaption>画面 00:46</figcaption></figure>
+<p><span class="tx">但是我要说，错误标记的例子。</span><span class="ts">00:49</span></p>
+<p><span class="tx">是指：如果在数据集中。</span><span class="ts">00:51</span></p>
+<figure class="shot"><img src="img/P092/kf006.jpg" alt="画面 00:53" loading="lazy"><figcaption>画面 00:53</figcaption></figure>
+<p><span class="tx">不管是训练集、开发集还是测试集。</span><span class="ts">00:54</span></p>
+<p><span class="tx">Y 的标签，不管人给这个数据贴的标签是什么。</span><span class="ts">00:57</span></p>
+<figure class="shot"><img src="img/P092/kf007.jpg" alt="画面 00:59" loading="lazy"><figcaption>画面 00:59</figcaption></figure>
+<p><span class="tx">它实际上是错误的。</span><span class="ts">01:00</span></p>
+<figure class="shot"><img src="img/P092/kf008.jpg" alt="画面 01:02" loading="lazy"><figcaption>画面 01:02</figcaption></figure>
+<p><span class="tx">这个图片实际上是个狗，所以 Y 实际上应该是0。</span><span class="ts">01:03</span></p>
+<figure class="shot"><img src="img/P092/kf009.jpg" alt="画面 01:05" loading="lazy"><figcaption>画面 01:05</figcaption></figure>
+<p><span class="tx">但是，可能这个贴标签的人出错了。</span><span class="ts">01:07</span></p>
+<figure class="shot"><img src="img/P092/kf010.jpg" alt="画面 01:09" loading="lazy"><figcaption>画面 01:09</figcaption></figure>
+<p><span class="tx">所以，如果你发现你的数据中，有一些被错误标记的例子。</span><span class="ts">01:11</span></p>
+<figure class="shot"><img src="img/P092/kf011.jpg" alt="画面 01:13" loading="lazy"><figcaption>画面 01:13</figcaption></figure>
+<p><span class="tx">你应该怎么办？</span><span class="ts">01:15</span></p>
+<p><span class="tx">嗯，首先，让我们考虑一下训练集的情况。</span><span class="ts">01:17</span></p>
+<figure class="shot"><img src="img/P092/kf012.jpg" alt="画面 01:17" loading="lazy"><figcaption>画面 01:17</figcaption></figure>
+<p><span class="tx">事实证明，深度学习算法。</span><span class="ts">01:22</span></p>
+<p><span class="tx">对训练集中的随机错误很稳健。</span><span class="ts">01:25</span></p>
+<figure class="shot"><img src="img/P092/kf013.jpg" alt="画面 01:27" loading="lazy"><figcaption>画面 01:27</figcaption></figure>
+<p><span class="tx">只要你的错误，或者说错误标记的例子。</span><span class="ts">01:28</span></p>
+<figure class="shot"><img src="img/P092/kf014.jpg" alt="画面 01:30" loading="lazy"><figcaption>画面 01:30</figcaption></figure>
+<p><span class="tx">只要这些错误不是那么偏离随机分布。</span><span class="ts">01:33</span></p>
+<figure class="shot"><img src="img/P092/kf015.jpg" alt="画面 01:35" loading="lazy"><figcaption>画面 01:35</figcaption></figure>
+<p><span class="tx">而可能只是由标记的人偶然的疏忽造成的。</span><span class="ts">01:36</span></p>
+<figure class="shot"><img src="img/P092/kf016.jpg" alt="画面 01:38" loading="lazy"><figcaption>画面 01:38</figcaption></figure>
+<p><span class="tx">比如随机按下了错误的键。</span><span class="ts">01:42</span></p>
+<figure class="shot"><img src="img/P092/kf017.jpg" alt="画面 01:44" loading="lazy"><figcaption>画面 01:44</figcaption></figure>
+<p><span class="tx">总之，如果这些错误是相当随机的。</span><span class="ts">01:45</span></p>
+<p><span class="tx">那么我们基本可以不管（这些错误。</span><span class="ts">01:47</span></p>
+<figure class="shot"><img src="img/P092/kf018.jpg" alt="画面 01:49" loading="lazy"><figcaption>画面 01:49</figcaption></figure>
+<p><span class="tx">不用花费太多的时间去纠正它们。</span><span class="ts">01:50</span></p>
+<figure class="shot"><img src="img/P092/kf019.jpg" alt="画面 01:52" loading="lazy"><figcaption>画面 01:52</figcaption></figure>
+<p><span class="tx">当然了，仔细检查你的训练集和标签。</span><span class="ts">01:54</span></p>
+<p><span class="tx">并且纠正它们，肯定是无害的。</span><span class="ts">01:56</span></p>
+<p><span class="tx">有时候，这是很值得花费时间去做的。</span><span class="ts">01:58</span></p>
+<figure class="shot"><img src="img/P092/kf020.jpg" alt="画面 02:00" loading="lazy"><figcaption>画面 02:00</figcaption></figure>
+<p><span class="tx">但你也可以不做，只要总数据量够大。</span><span class="ts">02:03</span></p>
+<figure class="shot"><img src="img/P092/kf021.jpg" alt="画面 02:05" loading="lazy"><figcaption>画面 02:05</figcaption></figure>
+<p><span class="tx">而且实际错误标记的数据占比不高。</span><span class="ts">02:06</span></p>
+<figure class="shot"><img src="img/P092/kf022.jpg" alt="画面 02:08" loading="lazy"><figcaption>画面 02:08</figcaption></figure>
+<p><span class="tx">我见过很多机器学习的算法在已知包含错误标记的数据集上训练。</span><span class="ts">02:11</span></p>
+<figure class="shot"><img src="img/P092/kf023.jpg" alt="画面 02:13" loading="lazy"><figcaption>画面 02:13</figcaption></figure>
+<p><span class="tx">它们通常也表现得还可以。</span><span class="ts">02:16</span></p>
+<figure class="shot"><img src="img/P092/kf024.jpg" alt="画面 02:18" loading="lazy"><figcaption>画面 02:18</figcaption></figure>
+<p><span class="tx">这里我要提醒一下。</span><span class="ts">02:22</span></p>
+<figure class="shot"><img src="img/P092/kf025.jpg" alt="画面 02:24" loading="lazy"><figcaption>画面 02:24</figcaption></figure>
+<p><span class="tx">深度学习算法对随机错误很稳健。</span><span class="ts">02:25</span></p>
+<figure class="shot"><img src="img/P092/kf026.jpg" alt="画面 02:27" loading="lazy"><figcaption>画面 02:27</figcaption></figure>
+<p><span class="tx">但它对系统误差不那么稳健。</span><span class="ts">02:29</span></p>
+<figure class="shot"><img src="img/P092/kf027.jpg" alt="画面 02:31" loading="lazy"><figcaption>画面 02:31</figcaption></figure>
+<p><span class="tx">比如说，如果你的标记员一直把白色的狗标记为猫。</span><span class="ts">02:35</span></p>
+<figure class="shot"><img src="img/P092/kf028.jpg" alt="画面 02:37" loading="lazy"><figcaption>画面 02:37</figcaption></figure>
+<p><span class="tx">那就会产生问题因为你的分类器会。</span><span class="ts">02:41</span></p>
+<figure class="shot"><img src="img/P092/kf029.jpg" alt="画面 02:43" loading="lazy"><figcaption>画面 02:43</figcaption></figure>
+<p><span class="tx">学着把所有的自色的狗分类成猫。</span><span class="ts">02:44</span></p>
+<figure class="shot"><img src="img/P092/kf030.jpg" alt="画面 02:46" loading="lazy"><figcaption>画面 02:46</figcaption></figure>
+<p><span class="tx">但是随机错误，或者接近随机的错误 S。</span><span class="ts">02:47</span></p>
+<figure class="shot"><img src="img/P092/kf031.jpg" alt="画面 02:49" loading="lazy"><figcaption>画面 02:49</figcaption></figure>
+<p><span class="tx">通常对深度学习算法来说，不算太糟糕。</span><span class="ts">02:51</span></p>
+<figure class="shot"><img src="img/P092/kf032.jpg" alt="画面 02:53" loading="lazy"><figcaption>画面 02:53</figcaption></figure>
+<p><span class="tx">现在我们已经讨论了如何处理在?S。</span><span class="ts">02:55</span></p>
+<figure class="shot"><img src="img/P092/kf033.jpg" alt="画面 02:57" loading="lazy"><figcaption>画面 02:57</figcaption></figure>
+<p><span class="tx">训练集中被错误标记的数据。</span><span class="ts">02:58</span></p>
+<figure class="shot"><img src="img/P092/kf034.jpg" alt="画面 03:00" loading="lazy"><figcaption>画面 03:00</figcaption></figure>
+<p><span class="tx">那么，对于开发集和测试集中的数据呢？</span><span class="ts">03:01</span></p>
+<figure class="shot"><img src="img/P092/kf035.jpg" alt="画面 03:03" loading="lazy"><figcaption>画面 03:03</figcaption></figure>
+<p><span class="tx">如果你担心这些错误标记的数据。</span><span class="ts">03:05</span></p>
+<figure class="shot"><img src="img/P092/kf036.jpg" alt="画面 03:07" loading="lazy"><figcaption>画面 03:07</figcaption></figure>
+<p><span class="tx">对开发集和测试集有影响。</span><span class="ts">03:08</span></p>
+<figure class="shot"><img src="img/P092/kf037.jpg" alt="画面 03:10" loading="lazy"><figcaption>画面 03:10</figcaption></figure>
+<p><span class="tx">一个比较推荐的做法是，在错误分析的过程中。</span><span class="ts">03:11</span></p>
+<figure class="shot"><img src="img/P092/kf038.jpg" alt="画面 03:13" loading="lazy"><figcaption>画面 03:13</figcaption></figure>
+<p><span class="tx">增加一列，去统计。</span><span class="ts">03:15</span></p>
+<figure class="shot"><img src="img/P092/kf039.jpg" alt="画面 03:17" loading="lazy"><figcaption>画面 03:17</figcaption></figure>
+<p><span class="tx">Y 的标签错误的数量。</span><span class="ts">03:18</span></p>
+<p><span class="tx">比如说，可能你需要统计开发集中100个错误标记的影响。</span><span class="ts">03:23</span></p>
+<figure class="shot"><img src="img/P092/kf040.jpg" alt="画面 03:25" loading="lazy"><figcaption>画面 03:25</figcaption></figure>
+<p><span class="tx">那么你要去找100个数据。</span><span class="ts">03:30</span></p>
+<p><span class="tx">它们经过分类器的输出，与开发集中的标签不符。</span><span class="ts">03:32</span></p>
+<figure class="shot"><img src="img/P092/kf041.jpg" alt="画面 03:34" loading="lazy"><figcaption>画面 03:34</figcaption></figure>
+<p><span class="tx">有时候，有少数例子。</span><span class="ts">03:36</span></p>
+<figure class="shot"><img src="img/P092/kf042.jpg" alt="画面 03:38" loading="lazy"><figcaption>画面 03:38</figcaption></figure>
+<p><span class="tx">你的分类器（的结果）与标签不符，是因为标签错了。</span><span class="ts">03:39</span></p>
+<figure class="shot"><img src="img/P092/kf043.jpg" alt="画面 03:41" loading="lazy"><figcaption>画面 03:41</figcaption></figure>
+<p><span class="tx">而不是你的分类器出错。</span><span class="ts">03:43</span></p>
+<p><span class="tx">所以，在这个例子中。</span><span class="ts">03:45</span></p>
+<figure class="shot"><img src="img/P092/kf044.jpg" alt="画面 03:45" loading="lazy"><figcaption>画面 03:45</figcaption></figure>
+<p><span class="tx">你会发现，这个标记员漏掉了背景里的这只猫。</span><span class="ts">03:46</span></p>
+<figure class="shot"><img src="img/P092/kf045.jpg" alt="画面 03:48" loading="lazy"><figcaption>画面 03:48</figcaption></figure>
+<p><span class="tx">所以，在那里打个对勾，表示第98个例子的标签错了。</span><span class="ts">03:50</span></p>
+<figure class="shot"><img src="img/P092/kf046.jpg" alt="画面 03:52" loading="lazy"><figcaption>画面 03:52</figcaption></figure>
+<p><span class="tx">可能在这个例子里。</span><span class="ts">03:56</span></p>
+<p><span class="tx">这个图片实际上是一个画的猫，而不是真的猫。</span><span class="ts">03:58</span></p>
+<figure class="shot"><img src="img/P092/kf047.jpg" alt="画面 04:00" loading="lazy"><figcaption>画面 04:00</figcaption></figure>
+<p><span class="tx">可能你想要标记员标记成0，而不是1。</span><span class="ts">04:02</span></p>
+<figure class="shot"><img src="img/P092/kf048.jpg" alt="画面 04:04" loading="lazy"><figcaption>画面 04:04</figcaption></figure>
+<p><span class="tx">所以在这里打个对勾。</span><span class="ts">04:07</span></p>
+<figure class="shot"><img src="img/P092/kf049.jpg" alt="画面 04:09" loading="lazy"><figcaption>画面 04:09</figcaption></figure>
+<p><span class="tx">就像你计算错误率。</span><span class="ts">04:10</span></p>
+<p><span class="tx">这些错误率是由其他类别导致的，我们之前提过。</span><span class="ts">04:13</span></p>
+<figure class="shot"><img src="img/P092/kf050.jpg" alt="画面 04:15" loading="lazy"><figcaption>画面 04:15</figcaption></figure>
+<p><span class="tx">你也可以计算一下由这些错误标签导致的错误率。</span><span class="ts">04:16</span></p>
+<figure class="shot"><img src="img/P092/kf051.jpg" alt="画面 04:18" loading="lazy"><figcaption>画面 04:18</figcaption></figure>
+<p><span class="tx">在你的开发集里，Y 的值是错的。</span><span class="ts">04:21</span></p>
+<figure class="shot"><img src="img/P092/kf052.jpg" alt="画面 04:23" loading="lazy"><figcaption>画面 04:23</figcaption></figure>
+<p><span class="tx">这解释了为什么你的机器学习算法。</span><span class="ts">04:24</span></p>
+<p><span class="tx">预测了一个和数据里标签不一致的结果。</span><span class="ts">04:26</span></p>
+<figure class="shot"><img src="img/P092/kf053.jpg" alt="画面 04:28" loading="lazy"><figcaption>画面 04:28</figcaption></figure>
+<p><span class="tx">所以，现在的问题是。</span><span class="ts">04:33</span></p>
+<p><span class="tx">我们值得花费时间去纠正这6%的错误标记的例子吗？</span><span class="ts">04:34</span></p>
+<figure class="shot"><img src="img/P092/kf054.jpg" alt="画面 04:36" loading="lazy"><figcaption>画面 04:36</figcaption></figure>
+<p><span class="tx">我的建议是。</span><span class="ts">04:42</span></p>
+<p><span class="tx">如果这些错误对你评估算法在开发集上的效果有很大的影响的话。</span><span class="ts">04:44</span></p>
+<figure class="shot"><img src="img/P092/kf055.jpg" alt="画面 04:46" loading="lazy"><figcaption>画面 04:46</figcaption></figure>
+<p><span class="tx">那就继续做吧，花时间去纠正这些错误标签。</span><span class="ts">04:48</span></p>
+<figure class="shot"><img src="img/P092/kf056.jpg" alt="画面 04:50" loading="lazy"><figcaption>画面 04:50</figcaption></figure>
+<p><span class="tx">但是如果这对你用开发集去评估模型。</span><span class="ts">04:51</span></p>
+<p><span class="tx">没有太大影响。</span><span class="ts">04:53</span></p>
+<figure class="shot"><img src="img/P092/kf057.jpg" alt="画面 04:55" loading="lazy"><figcaption>画面 04:55</figcaption></figure>
+<p><span class="tx">那你的时间最好不要花在这上面。</span><span class="ts">04:57</span></p>
+<p><span class="tx">让我举个例子来解释一下。</span><span class="ts">04:59</span></p>
+<figure class="shot"><img src="img/P092/kf058.jpg" alt="画面 05:01" loading="lazy"><figcaption>画面 05:01</figcaption></figure>
+<p><span class="tx">我推荐你看三个数字，来决定是否。</span><span class="ts">05:03</span></p>
+<figure class="shot"><img src="img/P092/kf059.jpg" alt="画面 05:05" loading="lazy"><figcaption>画面 05:05</figcaption></figure>
+<p><span class="tx">值得你花时间去减少错误标记的数量。</span><span class="ts">05:06</span></p>
+<figure class="shot"><img src="img/P092/kf060.jpg" alt="画面 05:08" loading="lazy"><figcaption>画面 05:08</figcaption></figure>
+<p><span class="tx">我建议你看整体的开发集的错误率。</span><span class="ts">05:10</span></p>
+<figure class="shot"><img src="img/P092/kf061.jpg" alt="画面 05:12" loading="lazy"><figcaption>画面 05:12</figcaption></figure>
+<p><span class="tx">在上一个视频里提到的例子中。</span><span class="ts">05:13</span></p>
+<figure class="shot"><img src="img/P092/kf062.jpg" alt="画面 05:15" loading="lazy"><figcaption>画面 05:15</figcaption></figure>
+<p><span class="tx">我们说系统的整体准确率达90%。</span><span class="ts">05:17</span></p>
+<figure class="shot"><img src="img/P092/kf063.jpg" alt="画面 05:19" loading="lazy"><figcaption>画面 05:19</figcaption></figure>
+<p><span class="tx">所以错误率是10%。</span><span class="ts">05:21</span></p>
+<p><span class="tx">然后你应该看一下错误数量或者。</span><span class="ts">05:23</span></p>
+<p><span class="tx">由错误的标签导致的错误率。</span><span class="ts">05:27</span></p>
+<p><span class="tx">在这个例子中。</span><span class="ts">05:31</span></p>
+<p><span class="tx">6%的错误是由错误的标签导致的。</span><span class="ts">05:33</span></p>
+<p><span class="tx">然后你应该看一下由其他原因导致的错误率。</span><span class="ts">05:41</span></p>
+<figure class="shot"><img src="img/P092/kf064.jpg" alt="画面 05:43" loading="lazy"><figcaption>画面 05:43</figcaption></figure>
+<p><span class="tx">如果你的开发集上的错误率是10%。</span><span class="ts">05:46</span></p>
+<figure class="shot"><img src="img/P092/kf065.jpg" alt="画面 05:48" loading="lazy"><figcaption>画面 05:48</figcaption></figure>
+<p><span class="tx">0.6%是由错误的标签导致的。</span><span class="ts">05:49</span></p>
+<figure class="shot"><img src="img/P092/kf066.jpg" alt="画面 05:51" loading="lazy"><figcaption>画面 05:51</figcaption></figure>
+<p><span class="tx">那么利下的，9.4%。</span><span class="ts">05:52</span></p>
+<p><span class="tx">是由其他原因导致的，比如错把狗当猫。</span><span class="ts">05:55</span></p>
+<figure class="shot"><img src="img/P092/kf067.jpg" alt="画面 05:57" loading="lazy"><figcaption>画面 05:57</figcaption></figure>
+<p><span class="tx">大猫，以及它们的照片。</span><span class="ts">05:59</span></p>
+<figure class="shot"><img src="img/P092/kf068.jpg" alt="画面 06:01" loading="lazy"><figcaption>画面 06:01</figcaption></figure>
+<p><span class="tx">在这个例子中，我会说9.4%的错误值得你的去纠正。</span><span class="ts">06:02</span></p>
+<figure class="shot"><img src="img/P092/kf069.jpg" alt="画面 06:04" loading="lazy"><figcaption>画面 06:04</figcaption></figure>
+<p><span class="tx">而由错误的标签导致的错误。</span><span class="ts">06:09</span></p>
+<figure class="shot"><img src="img/P092/kf070.jpg" alt="画面 06:11" loading="lazy"><figcaption>画面 06:11</figcaption></figure>
+<p><span class="tx">只占整体错误率的很小一部分。</span><span class="ts">06:13</span></p>
+<p><span class="tx">所以。</span><span class="ts">06:17</span></p>
+<p><span class="tx">虽然你也可以去纠正所有这些错误标签。</span><span class="ts">06:18</span></p>
+<figure class="shot"><img src="img/P092/kf071.jpg" alt="画面 06:20" loading="lazy"><figcaption>画面 06:20</figcaption></figure>
+<p><span class="tx">但是，这大概不是当下最重要的事情。</span><span class="ts">06:21</span></p>
+<figure class="shot"><img src="img/P092/kf072.jpg" alt="画面 06:23" loading="lazy"><figcaption>画面 06:23</figcaption></figure>
+<p><span class="tx">现在，我们看另一个例子。</span><span class="ts">06:25</span></p>
+<p><span class="tx">假设你在这个问题上取得了重大进步。</span><span class="ts">06:27</span></p>
+<figure class="shot"><img src="img/P092/kf073.jpg" alt="画面 06:29" loading="lazy"><figcaption>画面 06:29</figcaption></figure>
+<p><span class="tx">不是10%的错误率。</span><span class="ts">06:31</span></p>
+<p><span class="tx">比如说，错误率降到了2%。</span><span class="ts">06:32</span></p>
+<figure class="shot"><img src="img/P092/kf074.jpg" alt="画面 06:33" loading="lazy"><figcaption>画面 06:33</figcaption></figure>
+<p><span class="tx">但是，其中依然有0.6%的错误是由错误的标签引起的。</span><span class="ts">06:36</span></p>
+<figure class="shot"><img src="img/P092/kf075.jpg" alt="画面 06:38" loading="lazy"><figcaption>画面 06:38</figcaption></figure>
+<p><span class="tx">现在，如果你想检查一下错误标记的开发集数据。</span><span class="ts">06:44</span></p>
+<figure class="shot"><img src="img/P092/kf076.jpg" alt="画面 06:46" loading="lazy"><figcaption>画面 06:46</figcaption></figure>
+<p><span class="tx">只有2%的开发集数据被错误标记。</span><span class="ts">06:48</span></p>
+<figure class="shot"><img src="img/P092/kf077.jpg" alt="画面 06:50" loading="lazy"><figcaption>画面 06:50</figcaption></figure>
+<p><span class="tx">那么这些错误占很大比例。</span><span class="ts">06:53</span></p>
+<figure class="shot"><img src="img/P092/kf078.jpg" alt="画面 06:55" loading="lazy"><figcaption>画面 06:55</figcaption></figure>
+<p><span class="tx">实际上是30%，而不再是所有标签的6%。</span><span class="ts">07:00</span></p>
+<figure class="shot"><img src="img/P092/kf079.jpg" alt="画面 07:02" loading="lazy"><figcaption>画面 07:02</figcaption></figure>
+<p><span class="tx">你的错误分类的例子，实际上是由于错误的数据标签导致的。</span><span class="ts">07:06</span></p>
+<figure class="shot"><img src="img/P092/kf080.jpg" alt="画面 07:08" loading="lazy"><figcaption>画面 07:08</figcaption></figure>
+<p><span class="tx">因此，现在由其他错误导致的错误率只占1.4%。</span><span class="ts">07:10</span></p>
+<figure class="shot"><img src="img/P092/kf081.jpg" alt="画面 07:12" loading="lazy"><figcaption>画面 07:12</figcaption></figure>
+<p><span class="tx">当这么高的错误率。</span><span class="ts">07:13</span></p>
+<figure class="shot"><img src="img/P092/kf082.jpg" alt="画面 07:15" loading="lazy"><figcaption>画面 07:15</figcaption></figure>
+<p><span class="tx">是由你的开发集中错误的数据标签引起的时候。</span><span class="ts">07:17</span></p>
+<figure class="shot"><img src="img/P092/kf083.jpg" alt="画面 07:19" loading="lazy"><figcaption>画面 07:19</figcaption></figure>
+<p><span class="tx">那么，可能你更值得花时间去纠正这些开发集中错误的数据标签。</span><span class="ts">07:24</span></p>
+<figure class="shot"><img src="img/P092/kf084.jpg" alt="画面 07:26" loading="lazy"><figcaption>画面 07:26</figcaption></figure>
+<p><span class="tx">如果你记得开发集的目标的话。</span><span class="ts">07:31</span></p>
+<p><span class="tx">就会知道开发集的主要目的是。</span><span class="ts">07:33</span></p>
+<figure class="shot"><img src="img/P092/kf085.jpg" alt="画面 07:33" loading="lazy"><figcaption>画面 07:33</figcaption></figure>
+<p><span class="tx">用它来帮助你在分类器 A 和 B 中作出选择。</span><span class="ts">07:35</span></p>
+<figure class="shot"><img src="img/P092/kf086.jpg" alt="画面 07:37" loading="lazy"><figcaption>画面 07:37</figcaption></figure>
+<p><span class="tx">当你试用两个分类器 A 和 B 时。</span><span class="ts">07:40</span></p>
+<p><span class="tx">在开发集上，一个错误率是2.1%，另一个错误率是1.9%。</span><span class="ts">07:42</span></p>
+<figure class="shot"><img src="img/P092/kf087.jpg" alt="画面 07:44" loading="lazy"><figcaption>画面 07:44</figcaption></figure>
+<p><span class="tx">但是现在你却不能相信你的开发集了。</span><span class="ts">07:50</span></p>
+<figure class="shot"><img src="img/P092/kf088.jpg" alt="画面 07:52" loading="lazy"><figcaption>画面 07:52</figcaption></figure>
+<p><span class="tx">不能相信它们会准确告知。</span><span class="ts">07:53</span></p>
+<p><span class="tx">哪个分类器比这个好，因为此时会有。</span><span class="ts">07:55</span></p>
+<figure class="shot"><img src="img/P092/kf089.jpg" alt="画面 07:57" loading="lazy"><figcaption>画面 07:57</figcaption></figure>
+<p><span class="tx">0.6的错误都是由错误的标签引起的。</span><span class="ts">07:58</span></p>
+<figure class="shot"><img src="img/P092/kf090.jpg" alt="画面 08:00" loading="lazy"><figcaption>画面 08:00</figcaption></figure>
+<p><span class="tx">那么，这就是一个去纠正你的开发集中的错误标签的很好的理由。</span><span class="ts">08:03</span></p>
+<figure class="shot"><img src="img/P092/kf091.jpg" alt="画面 08:05" loading="lazy"><figcaption>画面 08:05</figcaption></figure>
+<p><span class="tx">因为在右边的这个例子中，错误标签对整体算法错误率的评估。</span><span class="ts">08:07</span></p>
+<figure class="shot"><img src="img/P092/kf092.jpg" alt="画面 08:09" loading="lazy"><figcaption>画面 08:09</figcaption></figure>
+<p><span class="tx">有着非常大的影响。</span><span class="ts">08:11</span></p>
+<figure class="shot"><img src="img/P092/kf093.jpg" alt="画面 08:13" loading="lazy"><figcaption>画面 08:13</figcaption></figure>
+<p><span class="tx">而在左边的例子中，影响的比例。</span><span class="ts">08:15</span></p>
+<figure class="shot"><img src="img/P092/kf094.jpg" alt="画面 08:17" loading="lazy"><figcaption>画面 08:17</figcaption></figure>
+<p><span class="tx">对于你的整体算法，1依然很小。</span><span class="ts">08:18</span></p>
+<figure class="shot"><img src="img/P092/kf095.jpg" alt="画面 08:20" loading="lazy"><figcaption>画面 08:20</figcaption></figure>
+<p><span class="tx">现在，如果你决定探究开发集。</span><span class="ts">08:22</span></p>
+<p><span class="tx">手动重新检查标签，并且尝试纠正一些标签。</span><span class="ts">08:25</span></p>
+<figure class="shot"><img src="img/P092/kf096.jpg" alt="画面 08:27" loading="lazy"><figcaption>画面 08:27</figcaption></figure>
+<p><span class="tx">这里由一些需要考虑的额外的指南或原则。</span><span class="ts">08:29</span></p>
+<figure class="shot"><img src="img/P092/kf097.jpg" alt="画面 08:31" loading="lazy"><figcaption>画面 08:31</figcaption></figure>
+<p><span class="tx">首先，不管在什么情况下，我都会鼓励你去。</span><span class="ts">08:34</span></p>
+<figure class="shot"><img src="img/P092/kf098.jpg" alt="画面 08:36" loading="lazy"><figcaption>画面 08:36</figcaption></figure>
+<p><span class="tx">同时应用开发集和测试集。</span><span class="ts">08:37</span></p>
+<figure class="shot"><img src="img/P092/kf099.jpg" alt="画面 08:39" loading="lazy"><figcaption>画面 08:39</figcaption></figure>
+<p><span class="tx">我们之前谈论过，关于为什么你需要。</span><span class="ts">08:42</span></p>
+<figure class="shot"><img src="img/P092/kf100.jpg" alt="画面 08:44" loading="lazy"><figcaption>画面 08:44</figcaption></figure>
+<p><span class="tx">开发集和测试集服从同样的分布。</span><span class="ts">08:45</span></p>
+<figure class="shot"><img src="img/P092/kf101.jpg" alt="画面 08:47" loading="lazy"><figcaption>画面 08:47</figcaption></figure>
+<p><span class="tx">其中开发集是你优化的目标当你的模型在开发集上表现良好时。</span><span class="ts">08:48</span></p>
+<figure class="shot"><img src="img/P092/kf102.jpg" alt="画面 08:50" loading="lazy"><figcaption>画面 08:50</figcaption></figure>
+<p><span class="tx">你会希望这个良好的性质能推广到测试集。</span><span class="ts">08:51</span></p>
+<figure class="shot"><img src="img/P092/kf103.jpg" alt="画面 08:53" loading="lazy"><figcaption>画面 08:53</figcaption></figure>
+<p><span class="tx">所以当开发集和测试集服从相同分布时。</span><span class="ts">08:54</span></p>
+<p><span class="tx">你的团队就能工作得更有效率。</span><span class="ts">08:56</span></p>
+<figure class="shot"><img src="img/P092/kf104.jpg" alt="画面 08:58" loading="lazy"><figcaption>画面 08:58</figcaption></figure>
+<p><span class="tx">因此，如果你要探究并纠正开发集中的一些问题。</span><span class="ts">09:00</span></p>
+<p><span class="tx">我会建议将这个过程也应用到测试集，以确保。</span><span class="ts">09:02</span></p>
+<figure class="shot"><img src="img/P092/kf105.jpg" alt="画面 09:04" loading="lazy"><figcaption>画面 09:04</figcaption></figure>
+<p><span class="tx">它们依然服从同样的分布。</span><span class="ts">09:05</span></p>
+<figure class="shot"><img src="img/P092/kf106.jpg" alt="画面 09:07" loading="lazy"><figcaption>画面 09:07</figcaption></figure>
+<p><span class="tx">所以我们可以雇人来更仔细地检查这些标签。</span><span class="ts">09:08</span></p>
+<figure class="shot"><img src="img/P092/kf107.jpg" alt="画面 09:10" loading="lazy"><figcaption>画面 09:10</figcaption></figure>
+<p><span class="tx">对你的开发集和测试集做这样的工作。</span><span class="ts">09:11</span></p>
+<p><span class="tx">第二，我强烈建议你检查。</span><span class="ts">09:14</span></p>
+<figure class="shot"><img src="img/P092/kf108.jpg" alt="画面 09:16" loading="lazy"><figcaption>画面 09:16</figcaption></figure>
+<p><span class="tx">你的算法准确预测和错误预测的例子。</span><span class="ts">09:17</span></p>
+<figure class="shot"><img src="img/P092/kf109.jpg" alt="画面 09:19" loading="lazy"><figcaption>画面 09:19</figcaption></figure>
+<p><span class="tx">去检查你的算法错误预测的例子很简单。</span><span class="ts">09:21</span></p>
+<figure class="shot"><img src="img/P092/kf110.jpg" alt="画面 09:23" loading="lazy"><figcaption>画面 09:23</figcaption></figure>
+<p><span class="tx">只要看那些需要被纠正的。</span><span class="ts">09:24</span></p>
+<figure class="shot"><img src="img/P092/kf111.jpg" alt="画面 09:26" loading="lazy"><figcaption>画面 09:26</figcaption></figure>
+<p><span class="tx">不过有时可能即使你预测对了。</span><span class="ts">09:27</span></p>
+<p><span class="tx">但它却是需要被修正的。</span><span class="ts">09:31</span></p>
+<p><span class="tx">如果你只纠正那些预测错的样本。</span><span class="ts">09:32</span></p>
+<figure class="shot"><img src="img/P092/kf112.jpg" alt="画面 09:33" loading="lazy"><figcaption>画面 09:33</figcaption></figure>
+<p><span class="tx">那么当你评估算法错误率时，就会有更大的偏差。</span><span class="ts">09:35</span></p>
+<figure class="shot"><img src="img/P092/kf113.jpg" alt="画面 09:37" loading="lazy"><figcaption>画面 09:37</figcaption></figure>
+<p><span class="tx">这给你的算法带来一点不公平的优势。</span><span class="ts">09:39</span></p>
+<figure class="shot"><img src="img/P092/kf114.jpg" alt="画面 09:41" loading="lazy"><figcaption>画面 09:41</figcaption></figure>
+<p><span class="tx">我们只是尽量仔细检查它错的部分。</span><span class="ts">09:43</span></p>
+<figure class="shot"><img src="img/P092/kf115.jpg" alt="画面 09:45" loading="lazy"><figcaption>画面 09:45</figcaption></figure>
+<p><span class="tx">不过对于模型预测对的样本我建议你也要再次检查。</span><span class="ts">09:47</span></p>
+<figure class="shot"><img src="img/P092/kf116.jpg" alt="画面 09:49" loading="lazy"><figcaption>画面 09:49</figcaption></figure>
+<p><span class="tx">因为模型可能仅仅因为运气好而预测对了此时纠正一些标签的话。</span><span class="ts">09:51</span></p>
+<figure class="shot"><img src="img/P092/kf117.jpg" alt="画面 09:53" loading="lazy"><figcaption>画面 09:53</figcaption></figure>
+<p><span class="tx">会导致本来预测对的变成错误预测。</span><span class="ts">09:55</span></p>
+<figure class="shot"><img src="img/P092/kf118.jpg" alt="画面 09:57" loading="lazy"><figcaption>画面 09:57</figcaption></figure>
+<p><span class="tx">第二个原则不总那么容易执行。</span><span class="ts">10:00</span></p>
+<p><span class="tx">所以也不常做。</span><span class="ts">10:02</span></p>
+<figure class="shot"><img src="img/P092/kf119.jpg" alt="画面 10:02" loading="lazy"><figcaption>画面 10:02</figcaption></figure>
+<p><span class="tx">不常做的原因是因为，如果你的分类器很准确。</span><span class="ts">10:04</span></p>
+<figure class="shot"><img src="img/P092/kf120.jpg" alt="画面 10:06" loading="lazy"><figcaption>画面 10:06</figcaption></figure>
+<p><span class="tx">那么它出错很少。</span><span class="ts">10:09</span></p>
+<figure class="shot"><img src="img/P092/kf121.jpg" alt="画面 10:11" loading="lazy"><figcaption>画面 10:11</figcaption></figure>
+<p><span class="tx">比如，你的分类器准确率达98%。</span><span class="ts">10:12</span></p>
+<p><span class="tx">那么它只错误判断2%，能正确判断98%。</span><span class="ts">10:16</span></p>
+<figure class="shot"><img src="img/P092/kf122.jpg" alt="画面 10:18" loading="lazy"><figcaption>画面 10:18</figcaption></figure>
+<p><span class="tx">所以，检查和验证那2%的错误标签，更容易。</span><span class="ts">10:20</span></p>
+<figure class="shot"><img src="img/P092/kf123.jpg" alt="画面 10:22" loading="lazy"><figcaption>画面 10:22</figcaption></figure>
+<p><span class="tx">验证98%的数据需要花费更多的时间。</span><span class="ts">10:25</span></p>
+<figure class="shot"><img src="img/P092/kf124.jpg" alt="画面 10:27" loading="lazy"><figcaption>画面 10:27</figcaption></figure>
+<p><span class="tx">所以，并不常用。</span><span class="ts">10:31</span></p>
+<p><span class="tx">这只是要考虎的其中一方面。</span><span class="ts">10:32</span></p>
+<figure class="shot"><img src="img/P092/kf125.jpg" alt="画面 10:33" loading="lazy"><figcaption>画面 10:33</figcaption></figure>
+<p><span class="tx">最后，如果你探究开发集和测试集，去纠正一些标签。</span><span class="ts">10:35</span></p>
+<figure class="shot"><img src="img/P092/kf126.jpg" alt="画面 10:38" loading="lazy"><figcaption>画面 10:38</figcaption></figure>
+<p><span class="tx">你可能应用同样的方法到训练集上，也可能不。</span><span class="ts">10:42</span></p>
+<figure class="shot"><img src="img/P092/kf127.jpg" alt="画面 10:44" loading="lazy"><figcaption>画面 10:44</figcaption></figure>
+<p><span class="tx">记住我们在其他视频里说过，实际上。</span><span class="ts">10:47</span></p>
+<p><span class="tx">纠正训练集中的标签不那么重要。</span><span class="ts">10:49</span></p>
+<figure class="shot"><img src="img/P092/kf128.jpg" alt="画面 10:51" loading="lazy"><figcaption>画面 10:51</figcaption></figure>
+<p><span class="tx">很可能你决定纠正开发集和。</span><span class="ts">10:52</span></p>
+<figure class="shot"><img src="img/P092/kf129.jpg" alt="画面 10:54" loading="lazy"><figcaption>画面 10:54</figcaption></figure>
+<figure class="shot"><img src="img/P092/kf130.jpg" alt="画面 10:57" loading="lazy"><figcaption>画面 10:57</figcaption></figure>
+<figure class="shot"><img src="img/P092/kf131.jpg" alt="画面 11:01" loading="lazy"><figcaption>画面 11:01</figcaption></figure>
+<p><span class="tx">纠正那些在训练集中的标签。</span><span class="ts">11:02</span></p>
+<figure class="shot"><img src="img/P092/kf132.jpg" alt="画面 11:04" loading="lazy"><figcaption>画面 11:04</figcaption></figure>
+<p><span class="tx">本周我们会谈到一方法。</span><span class="ts">11:08</span></p>
+<p><span class="tx">来处理训练集。</span><span class="ts">11:12</span></p>
+<figure class="shot"><img src="img/P092/kf133.jpg" alt="画面 11:17" loading="lazy"><figcaption>画面 11:17</figcaption></figure>
+<figure class="shot"><img src="img/P092/kf134.jpg" alt="画面 11:20" loading="lazy"><figcaption>画面 11:20</figcaption></figure>
+<p><span class="tx">你的开发集和测试集服从相同的分布，这一点非常重要。</span><span class="ts">11:21</span></p>
+<figure class="shot"><img src="img/P092/kf135.jpg" alt="画面 11:23" loading="lazy"><figcaption>画面 11:23</figcaption></figure>
+<p><span class="tx">如果你的训练集服从稍微不同的分布。</span><span class="ts">11:26</span></p>
+<figure class="shot"><img src="img/P092/kf136.jpg" alt="画面 11:28" loading="lazy"><figcaption>画面 11:28</figcaption></figure>
+<p><span class="tx">通常，1这是非常合理的·。</span><span class="ts">11:29</span></p>
+<figure class="shot"><img src="img/P092/kf137.jpg" alt="画面 11:31" loading="lazy"><figcaption>画面 11:31</figcaption></figure>
+<figure class="shot"><img src="img/P092/kf138.jpg" alt="画面 11:34" loading="lazy"><figcaption>画面 11:34</figcaption></figure>
+<p><span class="tx">我想总结几个建议。</span><span class="ts">11:35</span></p>
+<p><span class="tx">首先，深度学习的研究者有时会喜欢说。</span><span class="ts">11:38</span></p>
+<p><span class="tx">‘我只是把数据扔进算法。</span><span class="ts">11:42</span></p>
+<p><span class="tx">我训练了，然后算法有效”。</span><span class="ts">11:43</span></p>
+<p><span class="tx">在深度学习的错误中，有很多这样的例子。</span><span class="ts">11:45</span></p>
+<p><span class="tx">有很多只是把数据扔进算法，然后训练模型。</span><span class="ts">11:48</span></p>
+<p><span class="tx">做很少的工程师的工作，不加入人的观察。</span><span class="ts">11:51</span></p>
+<p><span class="tx">但是我认为，建造实用的系统时。</span><span class="ts">11:55</span></p>
+<p><span class="tx">通常在系统中人工错误分析和人的见解所占的比例。</span><span class="ts">11:58</span></p>
+<p><span class="tx">比大部分深度学习研究者认为的要更多。</span><span class="ts">12:02</span></p>
+<p><span class="tx">第二，我见过一些工程师和。</span><span class="ts">12:08</span></p>
+<p><span class="tx">研究者不愿意人工去检查例子。</span><span class="ts">12:11</span></p>
+<p><span class="tx">可能这不是有趣的事情。</span><span class="ts">12:15</span></p>
+<p><span class="tx">去坐下来检查。</span><span class="ts">12:17</span></p>
+<p><span class="tx">一百或者几百个数据，去数错误的数量。</span><span class="ts">12:18</span></p>
+<p><span class="tx">但是这是我的做法。</span><span class="ts">12:22</span></p>
+<p><span class="tx">当我带领一个机器学期的团队时，我。</span><span class="ts">12:24</span></p>
+<p><span class="tx">希望理解这个机器在犯什么错。</span><span class="ts">12:26</span></p>
+<p><span class="tx">我会亲自去探究数据，并且。</span><span class="ts">12:28</span></p>
+<p><span class="tx">尽力去计算错误率。</span><span class="ts">12:30</span></p>
+<p><span class="tx">我认为这些时间，可能是几个小时。</span><span class="ts">12:32</span></p>
+<p><span class="tx">来计算错误的数据，可以帮助你辨别下一步该做什么。</span><span class="ts">12:36</span></p>
+<p><span class="tx">我认为这其实是在很好地利用时间，我强烈建议。</span><span class="ts">12:40</span></p>
+<p><span class="tx">当这些机器在你的系统里。</span><span class="ts">12:43</span></p>
+<p><span class="tx">而且你正在决定如何区分优先级时。</span><span class="ts">12:46</span></p>
+<p><span class="tx">你也可以考虑这么做。</span><span class="ts">12:48</span></p>
+<p><span class="tx">好了，这是错误分析的方法。</span><span class="ts">12:52</span></p>
+<p><span class="tx">在下一节课中我想和大家分享一些关于错误分析是如何。</span><span class="ts">12:56</span></p>
+<p><span class="tx">与你开启的新的机器学习项目配合的见解。</span><span class="ts">13:01</span></p>
+</main>
+<nav class="pager"><a href="P091.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P093.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 213 个带时间戳的段落、138 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P091.html" title="上一讲">↑</a><a href="P093.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

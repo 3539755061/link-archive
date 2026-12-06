@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 104 讲 1.4 填充 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程四 卷积神经网络</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 104 讲 1.4 填充</h1>
+<p class="lead"><span>课程四 卷积神经网络</span><span>第一周</span><span>9:50</span><span>分 P 104</span><span>137 段</span><span>86 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P103.html">← 上一讲</a><span class="mid">第 104 / 184 讲</span><a class="next" href="P105.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">为了构建深层神经网络。</span><span class="ts">00:02</span></p>
+<figure class="shot"><img src="img/P104/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">一个你非常需要使用的对基本的卷积操作的改进是填充（padding）。</span><span class="ts">00:06</span></p>
+<p><span class="tx">我们来看看它是如何工作的。</span><span class="ts">00:11</span></p>
+<p><span class="tx">在前面我们讲过。</span><span class="ts">00:13</span></p>
+<figure class="shot"><img src="img/P104/kf002.jpg" alt="画面 00:15" loading="lazy"><figcaption>画面 00:15</figcaption></figure>
+<p><span class="tx">如果你用一个3x3的过滤器（filter）卷积一个6x6的图片。</span><span class="ts">00:16</span></p>
+<figure class="shot"><img src="img/P104/kf003.jpg" alt="画面 00:18" loading="lazy"><figcaption>画面 00:18</figcaption></figure>
+<p><span class="tx">你最终会得到的输出是一个4x4的矩阵。</span><span class="ts">00:20</span></p>
+<figure class="shot"><img src="img/P104/kf004.jpg" alt="画面 00:22" loading="lazy"><figcaption>画面 00:22</figcaption></figure>
+<p><span class="tx">这是因为3x3过滤器的可能放的位置的数目是4×4。</span><span class="ts">00:24</span></p>
+<figure class="shot"><img src="img/P104/kf005.jpg" alt="画面 00:26" loading="lazy"><figcaption>画面 00:26</figcaption></figure>
+<p><span class="tx">事实上。</span><span class="ts">00:29</span></p>
+<p><span class="tx">为了适应你的6x6矩阵大小。</span><span class="ts">00:30</span></p>
+<figure class="shot"><img src="img/P104/kf006.jpg" alt="画面 00:31" loading="lazy"><figcaption>画面 00:31</figcaption></figure>
+<p><span class="tx">3x3过滤器只有4x4可能的位置。</span><span class="ts">00:32</span></p>
+<p><span class="tx">这其中的通用公式是。</span><span class="ts">00:38</span></p>
+<figure class="shot"><img src="img/P104/kf007.jpg" alt="画面 00:40" loading="lazy"><figcaption>画面 00:40</figcaption></figure>
+<p><span class="tx">如果你有一个 nxn 的图片并且想使用一个 fxf 的过滤器。</span><span class="ts">00:42</span></p>
+<figure class="shot"><img src="img/P104/kf008.jpg" alt="画面 00:44" loading="lazy"><figcaption>画面 00:44</figcaption></figure>
+<p><span class="tx">这样输出的维度将会是。</span><span class="ts">00:46</span></p>
+<figure class="shot"><img src="img/P104/kf009.jpg" alt="画面 00:48" loading="lazy"><figcaption>画面 00:48</figcaption></figure>
+<p><span class="tx">这就是为什么你最后得到一个4x4的输出。</span><span class="ts">01:04</span></p>
+<figure class="shot"><img src="img/P104/kf010.jpg" alt="画面 01:06" loading="lazy"><figcaption>画面 01:06</figcaption></figure>
+<p><span class="tx">这其实有两个缺陷：第一个是。</span><span class="ts">01:08</span></p>
+<figure class="shot"><img src="img/P104/kf011.jpg" alt="画面 01:10" loading="lazy"><figcaption>画面 01:10</figcaption></figure>
+<p><span class="tx">如果每一次你使用一个卷积操作，你的图像都会缩小。</span><span class="ts">01:11</span></p>
+<figure class="shot"><img src="img/P104/kf012.jpg" alt="画面 01:13" loading="lazy"><figcaption>画面 01:13</figcaption></figure>
+<p><span class="tx">例如你从6x6降维到4x4。</span><span class="ts">01:15</span></p>
+<figure class="shot"><img src="img/P104/kf013.jpg" alt="画面 01:17" loading="lazy"><figcaption>画面 01:17</figcaption></figure>
+<p><span class="tx">你做不了几次卷积，你的图片就会变得非常小。</span><span class="ts">01:18</span></p>
+<figure class="shot"><img src="img/P104/kf014.jpg" alt="画面 01:20" loading="lazy"><figcaption>画面 01:20</figcaption></figure>
+<p><span class="tx">也许它会缩小到只有1×1或者别的什么。</span><span class="ts">01:22</span></p>
+<p><span class="tx">所以也许你并不希望。</span><span class="ts">01:24</span></p>
+<figure class="shot"><img src="img/P104/kf015.jpg" alt="画面 01:26" loading="lazy"><figcaption>画面 01:26</figcaption></figure>
+<p><span class="tx">每次你想检测边界或者其他的特征时，都缩小你的图片。</span><span class="ts">01:27</span></p>
+<figure class="shot"><img src="img/P104/kf016.jpg" alt="画面 01:29" loading="lazy"><figcaption>画面 01:29</figcaption></figure>
+<p><span class="tx">-这就是一个缺陷。</span><span class="ts">01:30</span></p>
+<p><span class="tx">（-第二个缺陷是。</span><span class="ts">01:32</span></p>
+<figure class="shot"><img src="img/P104/kf017.jpg" alt="画面 01:32" loading="lazy"><figcaption>画面 01:32</figcaption></figure>
+<p><span class="tx">图片角落或者边际上的像素。</span><span class="ts">01:34</span></p>
+<p><span class="tx">只会在输出中被使用一次。</span><span class="ts">01:37</span></p>
+<figure class="shot"><img src="img/P104/kf018.jpg" alt="画面 01:39" loading="lazy"><figcaption>画面 01:39</figcaption></figure>
+<p><span class="tx">因为它只通过那个3x3的过滤器。</span><span class="ts">01:41</span></p>
+<figure class="shot"><img src="img/P104/kf019.jpg" alt="画面 01:43" loading="lazy"><figcaption>画面 01:43</figcaption></figure>
+<p><span class="tx">然而图片中间的一个像素，比如这一个。</span><span class="ts">01:44</span></p>
+<figure class="shot"><img src="img/P104/kf020.jpg" alt="画面 01:46" loading="lazy"><figcaption>画面 01:46</figcaption></figure>
+<p><span class="tx">会有许多3x3的过滤器（filter）在那个像素上重叠。</span><span class="ts">01:49</span></p>
+<figure class="shot"><img src="img/P104/kf021.jpg" alt="画面 01:51" loading="lazy"><figcaption>画面 01:51</figcaption></figure>
+<p><span class="tx">所以相对而言角落或者边界上的像素被使用的次数少很多。</span><span class="ts">01:56</span></p>
+<figure class="shot"><img src="img/P104/kf022.jpg" alt="画面 01:58" loading="lazy"><figcaption>画面 01:58</figcaption></figure>
+<p><span class="tx">你丢失了许多图片上靠近边界的信息。</span><span class="ts">02:02</span></p>
+<figure class="shot"><img src="img/P104/kf023.jpg" alt="画面 02:04" loading="lazy"><figcaption>画面 02:04</figcaption></figure>
+<p><span class="tx">所以为了同时解决上述的两个问题。</span><span class="ts">02:07</span></p>
+<p><span class="tx">（一是输出的逐渐缩小。</span><span class="ts">02:09</span></p>
+<figure class="shot"><img src="img/P104/kf024.jpg" alt="画面 02:09" loading="lazy"><figcaption>画面 02:09</figcaption></figure>
+<p><span class="tx">这在当你构建非常深的神经网络时。</span><span class="ts">02:13</span></p>
+<p><span class="tx">你会发现为什么你不希望每一步都缩小图片。</span><span class="ts">02:16</span></p>
+<figure class="shot"><img src="img/P104/kf025.jpg" alt="画面 02:18" loading="lazy"><figcaption>画面 02:18</figcaption></figure>
+<p><span class="tx">因为比如你有一个一百层的深度网络。</span><span class="ts">02:20</span></p>
+<figure class="shot"><img src="img/P104/kf026.jpg" alt="画面 02:22" loading="lazy"><figcaption>画面 02:22</figcaption></figure>
+<p><span class="tx">如果它每一层都会缩小（图片）一点。</span><span class="ts">02:23</span></p>
+<p><span class="tx">这样一百层之后你会得到一个非常小的图片。</span><span class="ts">02:24</span></p>
+<figure class="shot"><img src="img/P104/kf027.jpg" alt="画面 02:26" loading="lazy"><figcaption>画面 02:26</figcaption></figure>
+<p><span class="tx">（-这是一个问题。</span><span class="ts">02:28</span></p>
+<p><span class="tx">另一个（问题）是丢失了许多图片边界上的信息。</span><span class="ts">02:30</span></p>
+<figure class="shot"><img src="img/P104/kf028.jpg" alt="画面 02:32" loading="lazy"><figcaption>画面 02:32</figcaption></figure>
+<p><span class="tx">所以为了消除这两个问题。</span><span class="ts">02:39</span></p>
+<p><span class="tx">你能做的是在使用卷机操作前。</span><span class="ts">02:41</span></p>
+<figure class="shot"><img src="img/P104/kf029.jpg" alt="画面 02:43" loading="lazy"><figcaption>画面 02:43</figcaption></figure>
+<p><span class="tx">你可以填充（pad）图片。</span><span class="ts">02:45</span></p>
+<p><span class="tx">在这种情况下让我们假设你用一个额外的边缘（border）填充图片。</span><span class="ts">02:47</span></p>
+<figure class="shot"><img src="img/P104/kf030.jpg" alt="画面 02:49" loading="lazy"><figcaption>画面 02:49</figcaption></figure>
+<p><span class="tx">在边界周围用一个1个像素的大小的额外边缘。</span><span class="ts">02:57</span></p>
+<figure class="shot"><img src="img/P104/kf031.jpg" alt="画面 02:59" loading="lazy"><figcaption>画面 02:59</figcaption></figure>
+<p><span class="tx">-如果你这么做。</span><span class="ts">03:01</span></p>
+<p><span class="tx">你现在的输入已经变成一个通过填充得到的8x8图片。</span><span class="ts">03:03</span></p>
+<figure class="shot"><img src="img/P104/kf032.jpg" alt="画面 03:05" loading="lazy"><figcaption>画面 03:05</figcaption></figure>
+<p><span class="tx">6-而不是6x6图片。</span><span class="ts">03:06</span></p>
+<figure class="shot"><img src="img/P104/kf033.jpg" alt="画面 03:08" loading="lazy"><figcaption>画面 03:08</figcaption></figure>
+<p><span class="tx">如果你使用一个3x3过滤器卷积一个8x8图片。</span><span class="ts">03:10</span></p>
+<figure class="shot"><img src="img/P104/kf034.jpg" alt="画面 03:12" loading="lazy"><figcaption>画面 03:12</figcaption></figure>
+<p><span class="tx">现在结果是一个6x6的图片而不是4x4。</span><span class="ts">03:14</span></p>
+<figure class="shot"><img src="img/P104/kf035.jpg" alt="画面 03:16" loading="lazy"><figcaption>画面 03:16</figcaption></figure>
+<p><span class="tx">所以你通过填充保持了图片的原始大小6x6。</span><span class="ts">03:17</span></p>
+<figure class="shot"><img src="img/P104/kf036.jpg" alt="画面 03:19" loading="lazy"><figcaption>画面 03:19</figcaption></figure>
+<p><span class="tx">-通常当你填充时。</span><span class="ts">03:24</span></p>
+<p><span class="tx">你使用0来填充如果 p 是填充的数量。</span><span class="ts">03:26</span></p>
+<figure class="shot"><img src="img/P104/kf037.jpg" alt="画面 03:28" loading="lazy"><figcaption>画面 03:28</figcaption></figure>
+<p><span class="tx">所以在这种情况下。</span><span class="ts">03:34</span></p>
+<p><span class="tx">因为我们使用了一个1像素的额外边缘填充了一圈。</span><span class="ts">03:37</span></p>
+<figure class="shot"><img src="img/P104/kf038.jpg" alt="画面 03:39" loading="lazy"><figcaption>画面 03:39</figcaption></figure>
+<p><span class="tx">-这样输出变成了。</span><span class="ts">03:42</span></p>
+<figure class="shot"><img src="img/P104/kf039.jpg" alt="画面 03:44" loading="lazy"><figcaption>画面 03:44</figcaption></figure>
+<figure class="shot"><img src="img/P104/kf040.jpg" alt="画面 03:57" loading="lazy"><figcaption>画面 03:57</figcaption></figure>
+<figure class="shot"><img src="img/P104/kf041.jpg" alt="画面 04:05" loading="lazy"><figcaption>画面 04:05</figcaption></figure>
+<p><span class="tx">这样你得到了一个6x6的输出保持了初始图片的大小。</span><span class="ts">04:07</span></p>
+<figure class="shot"><img src="img/P104/kf042.jpg" alt="画面 04:09" loading="lazy"><figcaption>画面 04:09</figcaption></figure>
+<p><span class="tx">因此这个绿色的像素事实上影响了。</span><span class="ts">04:13</span></p>
+<figure class="shot"><img src="img/P104/kf043.jpg" alt="画面 04:15" loading="lazy"><figcaption>画面 04:15</figcaption></figure>
+<p><span class="tx">所有这些过滤器的输出。</span><span class="ts">04:16</span></p>
+<figure class="shot"><img src="img/P104/kf044.jpg" alt="画面 04:18" loading="lazy"><figcaption>画面 04:18</figcaption></figure>
+<p><span class="tx">这样的效果是大大降低了。</span><span class="ts">04:24</span></p>
+<p><span class="tx">之前的那种边界和角落信息被忽略的严重程度。</span><span class="ts">04:27</span></p>
+<figure class="shot"><img src="img/P104/kf045.jpg" alt="画面 04:29" loading="lazy"><figcaption>画面 04:29</figcaption></figure>
+<p><span class="tx">并且我在这里展示了。</span><span class="ts">04:33</span></p>
+<p><span class="tx">使用单个像素填充边缘的效果。</span><span class="ts">04:35</span></p>
+<figure class="shot"><img src="img/P104/kf046.jpg" alt="画面 04:37" loading="lazy"><figcaption>画面 04:37</figcaption></figure>
+<p><span class="tx">如果你需要，你也可以用两个像素填充边缘。</span><span class="ts">04:39</span></p>
+<figure class="shot"><img src="img/P104/kf047.jpg" alt="画面 04:41" loading="lazy"><figcaption>画面 04:41</figcaption></figure>
+<p><span class="tx">这样子你再添加一个额外的边缘。</span><span class="ts">04:43</span></p>
+<p><span class="tx">如果你愿意这里你甚至可以使用更多的像素来填充。</span><span class="ts">04:45</span></p>
+<figure class="shot"><img src="img/P104/kf048.jpg" alt="画面 04:47" loading="lazy"><figcaption>画面 04:47</figcaption></figure>
+<p><span class="tx">（－我在这里画的是。</span><span class="ts">04:51</span></p>
+<p><span class="tx">这里是一个 p 等于2的填充。</span><span class="ts">04:53</span></p>
+<figure class="shot"><img src="img/P104/kf049.jpg" alt="画面 04:53" loading="lazy"><figcaption>画面 04:53</figcaption></figure>
+<p><span class="tx">到底需要填充多少。</span><span class="ts">04:56</span></p>
+<figure class="shot"><img src="img/P104/kf050.jpg" alt="画面 04:59" loading="lazy"><figcaption>画面 04:59</figcaption></figure>
+<p><span class="tx">我们有两个常见的选择。</span><span class="ts">05:01</span></p>
+<p><span class="tx">即 valid 卷积和 same 卷积。</span><span class="ts">05:05</span></p>
+<figure class="shot"><img src="img/P104/kf051.jpg" alt="画面 05:07" loading="lazy"><figcaption>画面 05:07</figcaption></figure>
+<p><span class="tx">不是什么很棒的名字不过 valid 卷积。</span><span class="ts">05:08</span></p>
+<p><span class="tx">基本上意思是没有填充。</span><span class="ts">05:11</span></p>
+<figure class="shot"><img src="img/P104/kf052.jpg" alt="画面 05:13" loading="lazy"><figcaption>画面 05:13</figcaption></figure>
+<p><span class="tx">因此在这种情况下。</span><span class="ts">05:16</span></p>
+<p><span class="tx">当你用一个 fxf 过滤器去卷积一个 nxn 的图片。</span><span class="ts">05:23</span></p>
+<figure class="shot"><img src="img/P104/kf053.jpg" alt="画面 05:25" loading="lazy"><figcaption>画面 05:25</figcaption></figure>
+<p><span class="tx">你会得到一个（n-f+1）x（n-f+1）维度的输出。</span><span class="ts">05:26</span></p>
+<figure class="shot"><img src="img/P104/kf054.jpg" alt="画面 05:28" loading="lazy"><figcaption>画面 05:28</figcaption></figure>
+<p><span class="tx">这就像是我们在之前的视频中使用的例子。</span><span class="ts">05:31</span></p>
+<figure class="shot"><img src="img/P104/kf055.jpg" alt="画面 05:33" loading="lazy"><figcaption>画面 05:33</figcaption></figure>
+<p><span class="tx">我们用一个3x3的过滤器卷积一个6x6的图片。</span><span class="ts">05:36</span></p>
+<p><span class="tx">得到一个4×4的输出。</span><span class="ts">05:38</span></p>
+<figure class="shot"><img src="img/P104/kf056.jpg" alt="画面 05:40" loading="lazy"><figcaption>画面 05:40</figcaption></figure>
+<p><span class="tx">另一个最常用的填充选择。</span><span class="ts">05:44</span></p>
+<p><span class="tx">叫做 same 卷积意思是你选择的填充将使得。</span><span class="ts">05:49</span></p>
+<figure class="shot"><img src="img/P104/kf057.jpg" alt="画面 05:51" loading="lazy"><figcaption>画面 05:51</figcaption></figure>
+<p><span class="tx">输出大小等于输入大小。</span><span class="ts">05:53</span></p>
+<figure class="shot"><img src="img/P104/kf058.jpg" alt="画面 05:55" loading="lazy"><figcaption>画面 05:55</figcaption></figure>
+<p><span class="tx">所以当我们看一下这个公式。</span><span class="ts">05:59</span></p>
+<p><span class="tx">当你用 p 个像素填充。</span><span class="ts">06:02</span></p>
+<p><span class="tx">这就像是 n 变成了 n+2p 然后其余的不变对吧？</span><span class="ts">06:05</span></p>
+<figure class="shot"><img src="img/P104/kf059.jpg" alt="画面 06:07" loading="lazy"><figcaption>画面 06:07</figcaption></figure>
+<p><span class="tx">减去上1。</span><span class="ts">06:12</span></p>
+<figure class="shot"><img src="img/P104/kf060.jpg" alt="画面 06:14" loading="lazy"><figcaption>画面 06:14</figcaption></figure>
+<p><span class="tx">所以当我们有一个 nxn 的图片并且边缘四周的填充是 p 个像素。</span><span class="ts">06:16</span></p>
+<figure class="shot"><img src="img/P104/kf061.jpg" alt="画面 06:18" loading="lazy"><figcaption>画面 06:18</figcaption></figure>
+<p><span class="tx">这样输出的大小是 n+2p-f+1。</span><span class="ts">06:23</span></p>
+<figure class="shot"><img src="img/P104/kf062.jpg" alt="画面 06:25" loading="lazy"><figcaption>画面 06:25</figcaption></figure>
+<p><span class="tx">即输出和输入大小一致。</span><span class="ts">06:37</span></p>
+<p><span class="tx">如果你用这个式子然后解方程我想。</span><span class="ts">06:39</span></p>
+<p><span class="tx">两边 n 抵消了然后如果你解 p。</span><span class="ts">06:43</span></p>
+<figure class="shot"><img src="img/P104/kf063.jpg" alt="画面 06:45" loading="lazy"><figcaption>画面 06:45</figcaption></figure>
+<p><span class="tx">所以当 f 是奇数时。</span><span class="ts">06:54</span></p>
+<p><span class="tx">一这样通过选择填充的大小。</span><span class="ts">06:57</span></p>
+<p><span class="tx">你可以保证输出和输入的大小相同一。</span><span class="ts">06:59</span></p>
+<p><span class="tx">这就是为什么比如说。</span><span class="ts">07:02</span></p>
+<figure class="shot"><img src="img/P104/kf064.jpg" alt="画面 07:04" loading="lazy"><figcaption>画面 07:04</figcaption></figure>
+<p><span class="tx">当过滤器是3x3时就像在之前的幻灯片中。</span><span class="ts">07:07</span></p>
+<figure class="shot"><img src="img/P104/kf065.jpg" alt="画面 07:09" loading="lazy"><figcaption>画面 07:09</figcaption></figure>
+<p><span class="tx">可以使输出输入大小相同的填充是一。</span><span class="ts">07:11</span></p>
+<figure class="shot"><img src="img/P104/kf066.jpg" alt="画面 07:13" loading="lazy"><figcaption>画面 07:13</figcaption></figure>
+<p><span class="tx">二了×了。</span><span class="ts">07:16</span></p>
+<figure class="shot"><img src="img/P104/kf067.jpg" alt="画面 07:18" loading="lazy"><figcaption>画面 07:18</figcaption></figure>
+<p><span class="tx">如果你的过滤器是5x5。</span><span class="ts">07:24</span></p>
+<p><span class="tx">就是说 f=5。</span><span class="ts">07:29</span></p>
+<p><span class="tx">如果带入这个式子你会发现需要使用2个像素大小的填充。</span><span class="ts">07:31</span></p>
+<figure class="shot"><img src="img/P104/kf068.jpg" alt="画面 07:33" loading="lazy"><figcaption>画面 07:33</figcaption></figure>
+<p><span class="tx">才能使得在过滤器是5x5的情况下输出输入相同。</span><span class="ts">07:36</span></p>
+<figure class="shot"><img src="img/P104/kf069.jpg" alt="画面 07:38" loading="lazy"><figcaption>画面 07:38</figcaption></figure>
+<figure class="shot"><img src="img/P104/kf070.jpg" alt="画面 07:46" loading="lazy"><figcaption>画面 07:46</figcaption></figure>
+<p><span class="tx">f 基本上是使用奇数。</span><span class="ts">07:47</span></p>
+<p><span class="tx">事实上几乎永远是奇数并且你很少看到偶数大小的。</span><span class="ts">07:51</span></p>
+<figure class="shot"><img src="img/P104/kf071.jpg" alt="画面 07:53" loading="lazy"><figcaption>画面 07:53</figcaption></figure>
+<p><span class="tx">计算机视觉使用的过滤器。</span><span class="ts">08:00</span></p>
+<figure class="shot"><img src="img/P104/kf072.jpg" alt="画面 08:02" loading="lazy"><figcaption>画面 08:02</figcaption></figure>
+<p><span class="tx">并且我想有两个原因导致这个现象。</span><span class="ts">08:03</span></p>
+<p><span class="tx">是如果 f 是偶数。</span><span class="ts">08:06</span></p>
+<p><span class="tx">你会需要些不对称的填充。</span><span class="ts">08:08</span></p>
+<p><span class="tx">所以只有当 f 是奇数时这种 same 卷积会产生。</span><span class="ts">08:11</span></p>
+<figure class="shot"><img src="img/P104/kf073.jpg" alt="画面 08:13" loading="lazy"><figcaption>画面 08:13</figcaption></figure>
+<p><span class="tx">在四周有相同的维度的一个自然的填充区域。</span><span class="ts">08:16</span></p>
+<p><span class="tx">而不是在左边多填充在右边少填充。</span><span class="ts">08:18</span></p>
+<figure class="shot"><img src="img/P104/kf074.jpg" alt="画面 08:20" loading="lazy"><figcaption>画面 08:20</figcaption></figure>
+<p><span class="tx">或者别的不对称的填充。</span><span class="ts">08:21</span></p>
+<p><span class="tx">其次当你有一个奇数大小的过滤器。</span><span class="ts">08:23</span></p>
+<figure class="shot"><img src="img/P104/kf075.jpg" alt="画面 08:25" loading="lazy"><figcaption>画面 08:25</figcaption></figure>
+<p><span class="tx">比如3x3或者5x5。</span><span class="ts">08:28</span></p>
+<p><span class="tx">这样这可以有一个中心位置。</span><span class="ts">08:30</span></p>
+<figure class="shot"><img src="img/P104/kf076.jpg" alt="画面 08:32" loading="lazy"><figcaption>画面 08:32</figcaption></figure>
+<p><span class="tx">有时候在计算机视觉领域有个特殊点是很好的。</span><span class="ts">08:33</span></p>
+<figure class="shot"><img src="img/P104/kf077.jpg" alt="画面 08:35" loading="lazy"><figcaption>画面 08:35</figcaption></figure>
+<p><span class="tx">有一个这样的像素是很好的。</span><span class="ts">08:37</span></p>
+<p><span class="tx">你可以称之为中心像素这样你就可以描述你过滤器的位置。</span><span class="ts">08:38</span></p>
+<figure class="shot"><img src="img/P104/kf078.jpg" alt="画面 08:40" loading="lazy"><figcaption>画面 08:40</figcaption></figure>
+<p><span class="tx">也许这些都不是为什么本上永远使用奇数的很好的理由。</span><span class="ts">08:44</span></p>
+<figure class="shot"><img src="img/P104/kf079.jpg" alt="画面 08:46" loading="lazy"><figcaption>画面 08:46</figcaption></figure>
+<p><span class="tx">但是如果你去读卖一些卷积相关的文献。</span><span class="ts">08:49</span></p>
+<p><span class="tx">你会发现3x3的过滤器非常常见。</span><span class="ts">08:51</span></p>
+<figure class="shot"><img src="img/P104/kf080.jpg" alt="画面 08:53" loading="lazy"><figcaption>画面 08:53</figcaption></figure>
+<p><span class="tx">你会看见。</span><span class="ts">08:54</span></p>
+<figure class="shot"><img src="img/P104/kf081.jpg" alt="画面 08:56" loading="lazy"><figcaption>画面 08:56</figcaption></figure>
+<p><span class="tx">事实上有时候七七。</span><span class="ts">08:57</span></p>
+<p><span class="tx">之后我们会讲到1x1过滤器和它的原理七。</span><span class="ts">08:59</span></p>
+<figure class="shot"><img src="img/P104/kf082.jpg" alt="画面 09:01" loading="lazy"><figcaption>画面 09:01</figcaption></figure>
+<p><span class="tx">但是只是约定俗成七七。</span><span class="ts">09:03</span></p>
+<p><span class="tx">我建议你也使用奇数大小的过滤器七七。</span><span class="ts">09:05</span></p>
+<figure class="shot"><img src="img/P104/kf083.jpg" alt="画面 09:07" loading="lazy"><figcaption>画面 09:07</figcaption></figure>
+<p><span class="tx">我想就算你使用个偶数 f 七七。</span><span class="ts">09:09</span></p>
+<p><span class="tx">你也许能得到不错的结果七。</span><span class="ts">09:11</span></p>
+<figure class="shot"><img src="img/P104/kf084.jpg" alt="画面 09:13" loading="lazy"><figcaption>画面 09:13</figcaption></figure>
+<p><span class="tx">但是如果你坚持计算机视觉的传统七七。</span><span class="ts">09:15</span></p>
+<figure class="shot"><img src="img/P104/kf085.jpg" alt="画面 09:17" loading="lazy"><figcaption>画面 09:17</figcaption></figure>
+<p><span class="tx">我一般只用奇数 f 所以现在你知道了如何使用填充卷积七七。</span><span class="ts">09:19</span></p>
+<figure class="shot"><img src="img/P104/kf086.jpg" alt="画面 09:21" loading="lazy"><figcaption>画面 09:21</figcaption></figure>
+<p><span class="tx">为了指定你卷积操作的填充七七。</span><span class="ts">09:26</span></p>
+<p><span class="tx">你可以指定 p 的大小七七。</span><span class="ts">09:29</span></p>
+<p><span class="tx">或者你可以只说这是一个 valid 卷积七七。</span><span class="ts">09:32</span></p>
+<p><span class="tx">意味着 p=0或者你可以说这是一个 same 卷积七七。</span><span class="ts">09:35</span></p>
+<p><span class="tx">意味着使用足够的填充七七。</span><span class="ts">09:39</span></p>
+<p><span class="tx">使得输出输入的大小相等七。</span><span class="ts">09:41</span></p>
+<p><span class="tx">所以这就是填充七。</span><span class="ts">09:44</span></p>
+<p><span class="tx">在下一个视频，让我们来讲讲如何实现步幅（stride）卷积七七。</span><span class="ts">09:46</span></p>
+</main>
+<nav class="pager"><a href="P103.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P105.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 137 个带时间戳的段落、86 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P103.html" title="上一讲">↑</a><a href="P105.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

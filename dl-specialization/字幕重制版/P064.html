@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 64 讲 2.7 RMSprop · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 改善深层神经网络</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 64 讲 2.7 RMSprop</h1>
+<p class="lead"><span>课程二 改善深层神经网络</span><span>第二周</span><span>7:42</span><span>分 P 64</span><span>105 段</span><span>80 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P063.html">← 上一讲</a><span class="mid">第 64 / 184 讲</span><a class="next" href="P065.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">你已经学习了如何用动量来加速梯度下降。</span><span class="ts">00:00</span></p>
+<p><span class="tx">还有一个叫做 RMSprop 的算法。</span><span class="ts">00:04</span></p>
+<p><span class="tx">它也可以加速梯度下降。</span><span class="ts">00:07</span></p>
+<p><span class="tx">我们来看看它是如何工作的。</span><span class="ts">00:11</span></p>
+<p><span class="tx">回忆一下之前的例子在实现梯度下降时。</span><span class="ts">00:12</span></p>
+<figure class="shot"><img src="img/P064/kf001.jpg" alt="画面 00:14" loading="lazy"><figcaption>画面 00:14</figcaption></figure>
+<p><span class="tx">可能会在垂直方向上出现巨大的振荡。</span><span class="ts">00:17</span></p>
+<figure class="shot"><img src="img/P064/kf002.jpg" alt="画面 00:19" loading="lazy"><figcaption>画面 00:19</figcaption></figure>
+<p><span class="tx">即使它试图在水平方向上前进。</span><span class="ts">00:21</span></p>
+<figure class="shot"><img src="img/P064/kf003.jpg" alt="画面 00:23" loading="lazy"><figcaption>画面 00:23</figcaption></figure>
+<p><span class="tx">为了说明这个例子我们假设。</span><span class="ts">00:25</span></p>
+<figure class="shot"><img src="img/P064/kf004.jpg" alt="画面 00:27" loading="lazy"><figcaption>画面 00:27</figcaption></figure>
+<p><span class="tx">纵轴代表参数 b 横轴代表参数 W。</span><span class="ts">00:30</span></p>
+<figure class="shot"><img src="img/P064/kf005.jpg" alt="画面 00:32" loading="lazy"><figcaption>画面 00:32</figcaption></figure>
+<p><span class="tx">当然这里也可以是 W1和 W2等其他参数。</span><span class="ts">00:35</span></p>
+<figure class="shot"><img src="img/P064/kf006.jpg" alt="画面 00:37" loading="lazy"><figcaption>画面 00:37</figcaption></figure>
+<p><span class="tx">我们使用 b 和 W 是为了便于理解。</span><span class="ts">00:40</span></p>
+<figure class="shot"><img src="img/P064/kf007.jpg" alt="画面 00:42" loading="lazy"><figcaption>画面 00:42</figcaption></figure>
+<p><span class="tx">你希望减慢 b 方向的学习。</span><span class="ts">00:43</span></p>
+<p><span class="tx">也就是垂直方向。</span><span class="ts">00:47</span></p>
+<p><span class="tx">同时加速或至少不减慢水平方向的学习。</span><span class="ts">00:49</span></p>
+<figure class="shot"><img src="img/P064/kf008.jpg" alt="画面 00:51" loading="lazy"><figcaption>画面 00:51</figcaption></figure>
+<p><span class="tx">这就是 RMSprop 算法要做的。</span><span class="ts">00:55</span></p>
+<figure class="shot"><img src="img/P064/kf009.jpg" alt="画面 00:57" loading="lazy"><figcaption>画面 00:57</figcaption></figure>
+<p><span class="tx">在第 t 次送代中它会像往常一样计算。</span><span class="ts">01:00</span></p>
+<figure class="shot"><img src="img/P064/kf010.jpg" alt="画面 01:02" loading="lazy"><figcaption>画面 01:02</figcaption></figure>
+<p><span class="tx">当前小批量的导数 dW 和 db。</span><span class="ts">01:08</span></p>
+<figure class="shot"><img src="img/P064/kf011.jpg" alt="画面 01:10" loading="lazy"><figcaption>画面 01:10</figcaption></figure>
+<figure class="shot"><img src="img/P064/kf012.jpg" alt="画面 01:14" loading="lazy"><figcaption>画面 01:14</figcaption></figure>
+<p><span class="tx">我会保留这个指数加权平均数。</span><span class="ts">01:16</span></p>
+<figure class="shot"><img src="img/P064/kf013.jpg" alt="画面 01:18" loading="lazy"><figcaption>画面 01:18</figcaption></figure>
+<p><span class="tx">这次使用新符号 SdW 取代之前的 VdW。</span><span class="ts">01:20</span></p>
+<figure class="shot"><img src="img/P064/kf014.jpg" alt="画面 01:22" loading="lazy"><figcaption>画面 01:22</figcaption></figure>
+<p><span class="tx">SdW 就等于β乘以之前的值。</span><span class="ts">01:23</span></p>
+<figure class="shot"><img src="img/P064/kf015.jpg" alt="画面 01:25" loading="lazy"><figcaption>画面 01:25</figcaption></figure>
+<p><span class="tx">有时我们使用 dW**2的形式来表示幂这里写成 dW^2。</span><span class="ts">01:35</span></p>
+<figure class="shot"><img src="img/P064/kf016.jpg" alt="画面 01:37" loading="lazy"><figcaption>画面 01:37</figcaption></figure>
+<p><span class="tx">需要解释清楚的是这个平方操作是逐元素的平方操作。</span><span class="ts">01:42</span></p>
+<figure class="shot"><img src="img/P064/kf017.jpg" alt="画面 01:44" loading="lazy"><figcaption>画面 01:44</figcaption></figure>
+<p><span class="tx">所以这一步实际上是保存了导数平方的。</span><span class="ts">01:49</span></p>
+<figure class="shot"><img src="img/P064/kf018.jpg" alt="画面 01:51" loading="lazy"><figcaption>画面 01:51</figcaption></figure>
+<p><span class="tx">指数加权平均数。</span><span class="ts">01:53</span></p>
+<figure class="shot"><img src="img/P064/kf019.jpg" alt="画面 01:55" loading="lazy"><figcaption>画面 01:55</figcaption></figure>
+<figure class="shot"><img src="img/P064/kf020.jpg" alt="画面 01:59" loading="lazy"><figcaption>画面 01:59</figcaption></figure>
+<p><span class="tx">同样这里的平方是逐元素的运算操作。</span><span class="ts">02:05</span></p>
+<figure class="shot"><img src="img/P064/kf021.jpg" alt="画面 02:07" loading="lazy"><figcaption>画面 02:07</figcaption></figure>
+<p><span class="tx">之后 RMSprop 用以下方法更新参数。</span><span class="ts">02:08</span></p>
+<figure class="shot"><img src="img/P064/kf022.jpg" alt="画面 02:10" loading="lazy"><figcaption>画面 02:10</figcaption></figure>
+<p><span class="tx">W 更新为 W 减去学习率。</span><span class="ts">02:14</span></p>
+<figure class="shot"><img src="img/P064/kf023.jpg" alt="画面 02:16" loading="lazy"><figcaption>画面 02:16</figcaption></figure>
+<p><span class="tx">之前我们使用的是α乘以 dW。</span><span class="ts">02:18</span></p>
+<p><span class="tx">但现在使用是 dW 除以 SdW 的平方根。</span><span class="ts">02:23</span></p>
+<figure class="shot"><img src="img/P064/kf024.jpg" alt="画面 02:25" loading="lazy"><figcaption>画面 02:25</figcaption></figure>
+<p><span class="tx">而 b 更新为 b 减去学习率乘以。</span><span class="ts">02:28</span></p>
+<figure class="shot"><img src="img/P064/kf025.jpg" alt="画面 02:30" loading="lazy"><figcaption>画面 02:30</figcaption></figure>
+<p><span class="tx">梯度除以 Sdb 的平方根而不是仅使用梯度。</span><span class="ts">02:34</span></p>
+<figure class="shot"><img src="img/P064/kf026.jpg" alt="画面 02:36" loading="lazy"><figcaption>画面 02:36</figcaption></figure>
+<p><span class="tx">现在我们来理解一下它的工作原理。</span><span class="ts">02:40</span></p>
+<figure class="shot"><img src="img/P064/kf027.jpg" alt="画面 02:42" loading="lazy"><figcaption>画面 02:42</figcaption></figure>
+<p><span class="tx">记得在水平方向上。</span><span class="ts">02:43</span></p>
+<figure class="shot"><img src="img/P064/kf028.jpg" alt="画面 02:45" loading="lazy"><figcaption>画面 02:45</figcaption></figure>
+<p><span class="tx">即例子中 W 的方向上我们希望学习速率较快。</span><span class="ts">02:46</span></p>
+<figure class="shot"><img src="img/P064/kf029.jpg" alt="画面 02:48" loading="lazy"><figcaption>画面 02:48</figcaption></figure>
+<p><span class="tx">而在垂直方向上即例子中 b 的方向上。</span><span class="ts">02:51</span></p>
+<figure class="shot"><img src="img/P064/kf030.jpg" alt="画面 02:53" loading="lazy"><figcaption>画面 02:53</figcaption></figure>
+<p><span class="tx">我们希望降低垂直方向上的振荡人。</span><span class="ts">02:55</span></p>
+<figure class="shot"><img src="img/P064/kf031.jpg" alt="画面 02:57" loading="lazy"><figcaption>画面 02:57</figcaption></figure>
+<p><span class="tx">对于 S_dW 和 S_db 这两项。</span><span class="ts">03:00</span></p>
+<p><span class="tx">我们希望 SdW 相对较小。</span><span class="ts">03:02</span></p>
+<figure class="shot"><img src="img/P064/kf032.jpg" alt="画面 03:02" loading="lazy"><figcaption>画面 03:02</figcaption></figure>
+<p><span class="tx">因此这里除以的是一个较小的数心。</span><span class="ts">03:07</span></p>
+<figure class="shot"><img src="img/P064/kf033.jpg" alt="画面 03:09" loading="lazy"><figcaption>画面 03:09</figcaption></figure>
+<p><span class="tx">而 S_db 相对较大因此这里除以的是一个较大的数。</span><span class="ts">03:12</span></p>
+<figure class="shot"><img src="img/P064/kf034.jpg" alt="画面 03:14" loading="lazy"><figcaption>画面 03:14</figcaption></figure>
+<p><span class="tx">这样就可以减缓垂直方向上的更新。</span><span class="ts">03:17</span></p>
+<figure class="shot"><img src="img/P064/kf035.jpg" alt="画面 03:19" loading="lazy"><figcaption>画面 03:19</figcaption></figure>
+<p><span class="tx">实际上如果你看一下导数。</span><span class="ts">03:22</span></p>
+<figure class="shot"><img src="img/P064/kf036.jpg" alt="画面 03:24" loading="lazy"><figcaption>画面 03:24</figcaption></figure>
+<p><span class="tx">就会发现垂直方向上的导数要比水平方向上的更大。</span><span class="ts">03:26</span></p>
+<figure class="shot"><img src="img/P064/kf037.jpg" alt="画面 03:28" loading="lazy"><figcaption>画面 03:28</figcaption></figure>
+<p><span class="tx">所以在 b 方向上的斜率很大。</span><span class="ts">03:31</span></p>
+<figure class="shot"><img src="img/P064/kf038.jpg" alt="画面 03:33" loading="lazy"><figcaption>画面 03:33</figcaption></figure>
+<p><span class="tx">对于这样的导数 db 很大而 dW 相对较小。</span><span class="ts">03:34</span></p>
+<figure class="shot"><img src="img/P064/kf039.jpg" alt="画面 03:36" loading="lazy"><figcaption>画面 03:36</figcaption></figure>
+<p><span class="tx">因为函数在垂直方向即 b 方向的斜率。</span><span class="ts">03:41</span></p>
+<figure class="shot"><img src="img/P064/kf040.jpg" alt="画面 03:43" loading="lazy"><figcaption>画面 03:43</figcaption></figure>
+<p><span class="tx">要比 w 方向也就是比水平方向更陡。</span><span class="ts">03:46</span></p>
+<figure class="shot"><img src="img/P064/kf041.jpg" alt="画面 03:48" loading="lazy"><figcaption>画面 03:48</figcaption></figure>
+<p><span class="tx">所以 db 的平方会相对较大。</span><span class="ts">03:51</span></p>
+<p><span class="tx">因此 Sdb 会相对较大相比之下 dW 会比较小。</span><span class="ts">03:53</span></p>
+<figure class="shot"><img src="img/P064/kf042.jpg" alt="画面 03:55" loading="lazy"><figcaption>画面 03:55</figcaption></figure>
+<p><span class="tx">或者说 dW 的平方会较小所以 SdW 会较小。</span><span class="ts">03:58</span></p>
+<figure class="shot"><img src="img/P064/kf043.jpg" alt="画面 04:00" loading="lazy"><figcaption>画面 04:00</figcaption></figure>
+<p><span class="tx">结果是垂直方向上的更新量。</span><span class="ts">04:03</span></p>
+<figure class="shot"><img src="img/P064/kf044.jpg" alt="画面 04:05" loading="lazy"><figcaption>画面 04:05</figcaption></figure>
+<p><span class="tx">会除以一个较大的数这有助于减弱振荡。</span><span class="ts">04:07</span></p>
+<figure class="shot"><img src="img/P064/kf045.jpg" alt="画面 04:09" loading="lazy"><figcaption>画面 04:09</figcaption></figure>
+<p><span class="tx">而水平方向上的更新量会除以一个较小的数。</span><span class="ts">04:12</span></p>
+<figure class="shot"><img src="img/P064/kf046.jpg" alt="画面 04:14" loading="lazy"><figcaption>画面 04:14</figcaption></figure>
+<p><span class="tx">使用 RMSprop 的效果就是使你的更新。</span><span class="ts">04:16</span></p>
+<figure class="shot"><img src="img/P064/kf047.jpg" alt="画面 04:18" loading="lazy"><figcaption>画面 04:18</figcaption></figure>
+<p><span class="tx">会更像这样。</span><span class="ts">04:20</span></p>
+<p><span class="tx">在垂直方向上的振荡更小。</span><span class="ts">04:23</span></p>
+<figure class="shot"><img src="img/P064/kf048.jpg" alt="画面 04:25" loading="lazy"><figcaption>画面 04:25</figcaption></figure>
+<p><span class="tx">S 如而在水平方向可以一直走下去。</span><span class="ts">04:28</span></p>
+<p><span class="tx">你可以使用更大的学习率 alpha 另一个收效是亻。</span><span class="ts">04:33</span></p>
+<figure class="shot"><img src="img/P064/kf049.jpg" alt="画面 04:35" loading="lazy"><figcaption>画面 04:35</figcaption></figure>
+<p><span class="tx">学习得更快而不用担心在垂直方向上发散。</span><span class="ts">04:37</span></p>
+<figure class="shot"><img src="img/P064/kf050.jpg" alt="画面 04:39" loading="lazy"><figcaption>画面 04:39</figcaption></figure>
+<p><span class="tx">为了清楚起见我一直称垂直方向。</span><span class="ts">04:42</span></p>
+<figure class="shot"><img src="img/P064/kf051.jpg" alt="画面 04:44" loading="lazy"><figcaption>画面 04:44</figcaption></figure>
+<p><span class="tx">和水平方向分别为 b 和 W 只是为了方便演示。</span><span class="ts">04:46</span></p>
+<figure class="shot"><img src="img/P064/kf052.jpg" alt="画面 04:48" loading="lazy"><figcaption>画面 04:48</figcaption></figure>
+<p><span class="tx">你通常会面对非常高维的参数空间而在实践中亻。</span><span class="ts">04:49</span></p>
+<figure class="shot"><img src="img/P064/kf053.jpg" alt="画面 04:51" loading="lazy"><figcaption>画面 04:51</figcaption></figure>
+<p><span class="tx">你试图降低振荡的垂直方向。</span><span class="ts">04:54</span></p>
+<figure class="shot"><img src="img/P064/kf054.jpg" alt="画面 04:56" loading="lazy"><figcaption>画面 04:56</figcaption></figure>
+<p><span class="tx">可能是参数 W1W2W_17的集合。</span><span class="ts">04:58</span></p>
+<figure class="shot"><img src="img/P064/kf055.jpg" alt="画面 05:00" loading="lazy"><figcaption>画面 05:00</figcaption></figure>
+<p><span class="tx">而水平维度可能是 W3W4等等。</span><span class="ts">05:02</span></p>
+<figure class="shot"><img src="img/P064/kf056.jpg" alt="画面 05:04" loading="lazy"><figcaption>画面 05:04</figcaption></figure>
+<p><span class="tx">所以这里把 W 和 b 分开只是为了便于演示。</span><span class="ts">05:08</span></p>
+<figure class="shot"><img src="img/P064/kf057.jpg" alt="画面 05:10" loading="lazy"><figcaption>画面 05:10</figcaption></figure>
+<p><span class="tx">实践中 dW 是一个非常高维度的参数向量。</span><span class="ts">05:12</span></p>
+<figure class="shot"><img src="img/P064/kf058.jpg" alt="画面 05:14" loading="lazy"><figcaption>画面 05:14</figcaption></figure>
+<figure class="shot"><img src="img/P064/kf059.jpg" alt="画面 05:18" loading="lazy"><figcaption>画面 05:18</figcaption></figure>
+<p><span class="tx">直观理解是在出现振荡的维度里。</span><span class="ts">05:19</span></p>
+<figure class="shot"><img src="img/P064/kf060.jpg" alt="画面 05:21" loading="lazy"><figcaption>画面 05:21</figcaption></figure>
+<p><span class="tx">你会计算得到一个更大的和值。</span><span class="ts">05:23</span></p>
+<figure class="shot"><img src="img/P064/kf061.jpg" alt="画面 05:25" loading="lazy"><figcaption>画面 05:25</figcaption></figure>
+<p><span class="tx">即导数平方的加权平均。</span><span class="ts">05:27</span></p>
+<p><span class="tx">最后抑制了这些出现振荡的方向。</span><span class="ts">05:30</span></p>
+<figure class="shot"><img src="img/P064/kf062.jpg" alt="画面 05:32" loading="lazy"><figcaption>画面 05:32</figcaption></figure>
+<p><span class="tx">所以这就是 RMSproP 全称是均方根传递。</span><span class="ts">05:34</span></p>
+<figure class="shot"><img src="img/P064/kf063.jpg" alt="画面 05:36" loading="lazy"><figcaption>画面 05:36</figcaption></figure>
+<p><span class="tx">因为你对导数求了平方而且最后取了平方根。</span><span class="ts">05:40</span></p>
+<figure class="shot"><img src="img/P064/kf064.jpg" alt="画面 05:42" loading="lazy"><figcaption>画面 05:42</figcaption></figure>
+<p><span class="tx">些细节最后在进入下一个话题前我再讲下这个算法的。</span><span class="ts">05:45</span></p>
+<figure class="shot"><img src="img/P064/kf065.jpg" alt="画面 05:47" loading="lazy"><figcaption>画面 05:47</figcaption></figure>
+<p><span class="tx">下一个视频中我们将结合 RMSprop 和动量。</span><span class="ts">05:50</span></p>
+<figure class="shot"><img src="img/P064/kf066.jpg" alt="画面 05:52" loading="lazy"><figcaption>画面 05:52</figcaption></figure>
+<p><span class="tx">由于我们之前在动量中已经使用了超参数这里就不再使用β。</span><span class="ts">05:56</span></p>
+<figure class="shot"><img src="img/P064/kf067.jpg" alt="画面 05:58" loading="lazy"><figcaption>画面 05:58</figcaption></figure>
+<p><span class="tx">S 如我将这个超参数命名为2。</span><span class="ts">06:01</span></p>
+<figure class="shot"><img src="img/P064/kf068.jpg" alt="画面 06:03" loading="lazy"><figcaption>画面 06:03</figcaption></figure>
+<p><span class="tx">以避免在动量和 RMSprop 中使用相同名称的超参数。</span><span class="ts">06:06</span></p>
+<figure class="shot"><img src="img/P064/kf069.jpg" alt="画面 06:08" loading="lazy"><figcaption>画面 06:08</figcaption></figure>
+<p><span class="tx">同时为了确保你的算法不会除以零。</span><span class="ts">06:10</span></p>
+<figure class="shot"><img src="img/P064/kf070.jpg" alt="画面 06:12" loading="lazy"><figcaption>画面 06:12</figcaption></figure>
+<p><span class="tx">如果 SdW 的平方根非常接近 O。</span><span class="ts">06:14</span></p>
+<figure class="shot"><img src="img/P064/kf071.jpg" alt="画面 06:16" loading="lazy"><figcaption>画面 06:16</figcaption></figure>
+<p><span class="tx">这一项就会非常大。</span><span class="ts">06:18</span></p>
+<p><span class="tx">为了确保数值稳定性当你实现这个算法时。</span><span class="ts">06:20</span></p>
+<figure class="shot"><img src="img/P064/kf072.jpg" alt="画面 06:22" loading="lazy"><figcaption>画面 06:22</figcaption></figure>
+<p><span class="tx">你要给分母加上一个非常非常小的。</span><span class="ts">06:25</span></p>
+<figure class="shot"><img src="img/P064/kf073.jpg" alt="画面 06:27" loading="lazy"><figcaption>画面 06:27</figcaption></figure>
+<p><span class="tx">ε的值取多少并不重要。</span><span class="ts">06:29</span></p>
+<p><span class="tx">10的-8次方是一个合理的默认值但这只能。</span><span class="ts">06:31</span></p>
+<figure class="shot"><img src="img/P064/kf074.jpg" alt="画面 06:33" loading="lazy"><figcaption>画面 06:33</figcaption></figure>
+<p><span class="tx">轻微提高数值稳定性无论由于数值上的舍入还是什么别的原因。</span><span class="ts">06:35</span></p>
+<figure class="shot"><img src="img/P064/kf075.jpg" alt="画面 06:37" loading="lazy"><figcaption>画面 06:37</figcaption></figure>
+<p><span class="tx">你都不会除以一个过小的数。</span><span class="ts">06:40</span></p>
+<figure class="shot"><img src="img/P064/kf076.jpg" alt="画面 06:42" loading="lazy"><figcaption>画面 06:42</figcaption></figure>
+<p><span class="tx">所以这就是 RMSprop 它和动量一样能够。</span><span class="ts">06:43</span></p>
+<figure class="shot"><img src="img/P064/kf077.jpg" alt="画面 06:45" loading="lazy"><figcaption>画面 06:45</figcaption></figure>
+<p><span class="tx">降低梯度下降和小批量梯度下降中的振荡。</span><span class="ts">06:48</span></p>
+<figure class="shot"><img src="img/P064/kf078.jpg" alt="画面 06:50" loading="lazy"><figcaption>画面 06:50</figcaption></figure>
+<p><span class="tx">并且令你能使用更大的学习率α+。</span><span class="ts">06:53</span></p>
+<figure class="shot"><img src="img/P064/kf079.jpg" alt="画面 06:55" loading="lazy"><figcaption>画面 06:55</figcaption></figure>
+<p><span class="tx">S 垃从而提高你的算法的学习速度。</span><span class="ts">06:57</span></p>
+<figure class="shot"><img src="img/P064/kf080.jpg" alt="画面 06:59" loading="lazy"><figcaption>画面 06:59</figcaption></figure>
+<p><span class="tx">现在你学会了如何实现 RMSprop。</span><span class="ts">07:02</span></p>
+<p><span class="tx">这是另一种能够加速学习算法的方法。</span><span class="ts">07:06</span></p>
+<p><span class="tx">说一个关于 RMSprop 的趣事。</span><span class="ts">07:08</span></p>
+<p><span class="tx">它一开始并不是在学术研究论文中被提出的。</span><span class="ts">07:10</span></p>
+<p><span class="tx">而是 GeoffreyHinton 在很多年前教的一个 Coursera 课程中提出的。</span><span class="ts">07:14</span></p>
+<p><span class="tx">我猜 Cousera 最初并没有意图成为一个宣传。</span><span class="ts">07:18</span></p>
+<p><span class="tx">新兴学术研究的平台但它在这方面做得很棒。</span><span class="ts">07:23</span></p>
+<p><span class="tx">通过 Coursera 课程 RMSprop 才变得广为人知。</span><span class="ts">07:27</span></p>
+<p><span class="tx">并迅速发展起来。</span><span class="ts">07:31</span></p>
+<p><span class="tx">我们讲了动量。</span><span class="ts">07:32</span></p>
+<p><span class="tx">我们也讲了 RMSprop。</span><span class="ts">07:33</span></p>
+<p><span class="tx">事实上如果把二者结合起来你会得到一个更好的。</span><span class="ts">07:35</span></p>
+<p><span class="tx">优化算法。</span><span class="ts">07:38</span></p>
+<p><span class="tx">我们将在下一个视频中讨论这一点。</span><span class="ts">07:40</span></p>
+</main>
+<nav class="pager"><a href="P063.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P065.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 105 个带时间戳的段落、80 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P063.html" title="上一讲">↑</a><a href="P065.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

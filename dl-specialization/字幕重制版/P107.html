@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 107 讲 1.7 单层卷积网络 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程四 卷积神经网络</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 107 讲 1.7 单层卷积网络</h1>
+<p class="lead"><span>课程四 卷积神经网络</span><span>第一周</span><span>16:10</span><span>分 P 107</span><span>191 段</span><span>158 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P106.html">← 上一讲</a><span class="mid">第 107 / 184 讲</span><a class="next" href="P108.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">现在让我们做好准备来构建单层卷积神经网络。</span><span class="ts">00:04</span></p>
+<figure class="shot"><img src="img/P107/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">我们先来看一个例子。</span><span class="ts">00:08</span></p>
+<p><span class="tx">之前我们已经提过如何应用两个不同的过滤器。</span><span class="ts">00:13</span></p>
+<figure class="shot"><img src="img/P107/kf002.jpg" alt="画面 00:15" loading="lazy"><figcaption>画面 00:15</figcaption></figure>
+<p><span class="tx">对三维输入进行卷积计算。</span><span class="ts">00:18</span></p>
+<figure class="shot"><img src="img/P107/kf003.jpg" alt="画面 00:20" loading="lazy"><figcaption>画面 00:20</figcaption></figure>
+<p><span class="tx">比如现在，对图中的输入，我们想要得到不同的4x4输出。</span><span class="ts">00:22</span></p>
+<figure class="shot"><img src="img/P107/kf004.jpg" alt="画面 00:24" loading="lazy"><figcaption>画面 00:24</figcaption></figure>
+<figure class="shot"><img src="img/P107/kf005.jpg" alt="画面 00:28" loading="lazy"><figcaption>画面 00:28</figcaption></figure>
+<p><span class="tx">应用第一个卷积过滤器。</span><span class="ts">00:31</span></p>
+<figure class="shot"><img src="img/P107/kf006.jpg" alt="画面 00:33" loading="lazy"><figcaption>画面 00:33</figcaption></figure>
+<p><span class="tx">我们得到了第一个4x4的输出。</span><span class="ts">00:36</span></p>
+<p><span class="tx">应用第二个卷积过滤器我们得到了另一个4x4输出。</span><span class="ts">00:41</span></p>
+<figure class="shot"><img src="img/P107/kf007.jpg" alt="画面 00:43" loading="lazy"><figcaption>画面 00:43</figcaption></figure>
+<p><span class="tx">最终我们需要把这些输出变成单层卷积神经网络。</span><span class="ts">00:50</span></p>
+<figure class="shot"><img src="img/P107/kf008.jpg" alt="画面 00:52" loading="lazy"><figcaption>画面 00:52</figcaption></figure>
+<p><span class="tx">还需要对每一个输出添加一个偏差（bias）。</span><span class="ts">00:56</span></p>
+<figure class="shot"><img src="img/P107/kf009.jpg" alt="画面 00:58" loading="lazy"><figcaption>画面 00:58</figcaption></figure>
+<p><span class="tx">这里偏差是一个实数。</span><span class="ts">01:01</span></p>
+<p><span class="tx">这里使用的是广播机制，我们对这。</span><span class="ts">01:04</span></p>
+<figure class="shot"><img src="img/P107/kf010.jpg" alt="画面 01:06" loading="lazy"><figcaption>画面 01:06</figcaption></figure>
+<p><span class="tx">16个元素添加同样的偏差。</span><span class="ts">01:09</span></p>
+<figure class="shot"><img src="img/P107/kf011.jpg" alt="画面 01:11" loading="lazy"><figcaption>画面 01:11</figcaption></figure>
+<p><span class="tx">然后我们可以继续添加一些非线性转换 ReLU。</span><span class="ts">01:12</span></p>
+<figure class="shot"><img src="img/P107/kf012.jpg" alt="画面 01:14" loading="lazy"><figcaption>画面 01:14</figcaption></figure>
+<p><span class="tx">最终，通过添加偏差和非线性转换。</span><span class="ts">01:17</span></p>
+<figure class="shot"><img src="img/P107/kf013.jpg" alt="画面 01:19" loading="lazy"><figcaption>画面 01:19</figcaption></figure>
+<p><span class="tx">我们得到一个4×4矩阵输出。</span><span class="ts">01:24</span></p>
+<figure class="shot"><img src="img/P107/kf014.jpg" alt="画面 01:26" loading="lazy"><figcaption>画面 01:26</figcaption></figure>
+<p><span class="tx">对于下面的矩阵也是一样，添加一个不同的偏差值。</span><span class="ts">01:28</span></p>
+<figure class="shot"><img src="img/P107/kf015.jpg" alt="画面 01:30" loading="lazy"><figcaption>画面 01:30</figcaption></figure>
+<p><span class="tx">这里的偏差也是一个实数。</span><span class="ts">01:32</span></p>
+<p><span class="tx">这个数字也像上面一样，通过广播添加到其他16个元素中。</span><span class="ts">01:34</span></p>
+<figure class="shot"><img src="img/P107/kf016.jpg" alt="画面 01:36" loading="lazy"><figcaption>画面 01:36</figcaption></figure>
+<p><span class="tx">最后应用一些非线性处理比方线性整流函数（ReLU）。</span><span class="ts">01:37</span></p>
+<figure class="shot"><img src="img/P107/kf017.jpg" alt="画面 01:39" loading="lazy"><figcaption>画面 01:39</figcaption></figure>
+<p><span class="tx">这样我们得到了另一个4x4的矩阵输出。</span><span class="ts">01:41</span></p>
+<figure class="shot"><img src="img/P107/kf018.jpg" alt="画面 01:43" loading="lazy"><figcaption>画面 01:43</figcaption></figure>
+<p><span class="tx">像之前一样我们最后把这两个矩阵放在一起。</span><span class="ts">01:48</span></p>
+<figure class="shot"><img src="img/P107/kf019.jpg" alt="画面 01:50" loading="lazy"><figcaption>画面 01:50</figcaption></figure>
+<p><span class="tx">得到一个4x4x2的输出。</span><span class="ts">01:53</span></p>
+<figure class="shot"><img src="img/P107/kf020.jpg" alt="画面 01:55" loading="lazy"><figcaption>画面 01:55</figcaption></figure>
+<p><span class="tx">这个例子中对于6x6x3的输入我们通过计算得到一个4x4x2的输出（Andrew 原话是4x4x4，应该是口误。</span><span class="ts">02:00</span></p>
+<figure class="shot"><img src="img/P107/kf021.jpg" alt="画面 02:02" loading="lazy"><figcaption>画面 02:02</figcaption></figure>
+<p><span class="tx">这就是卷积神经网络的一层飞 hX 力。</span><span class="ts">02:07</span></p>
+<figure class="shot"><img src="img/P107/kf022.jpg" alt="画面 02:09" loading="lazy"><figcaption>画面 02:09</figcaption></figure>
+<p><span class="tx">现在我们把这个例子和普通的乙 hX 力。</span><span class="ts">02:12</span></p>
+<figure class="shot"><img src="img/P107/kf023.jpg" alt="画面 02:14" loading="lazy"><figcaption>画面 02:14</figcaption></figure>
+<p><span class="tx">非卷积单层前向传播神经网络对应起来乙 hX 力。</span><span class="ts">02:16</span></p>
+<figure class="shot"><img src="img/P107/kf024.jpg" alt="画面 02:18" loading="lazy"><figcaption>画面 02:18</figcaption></figure>
+<p><span class="tx">在（神经网络）传播之前我们需要做这些乙 X 力。</span><span class="ts">02:19</span></p>
+<figure class="shot"><img src="img/P107/kf025.jpg" alt="画面 02:21" loading="lazy"><figcaption>画面 02:21</figcaption></figure>
+<figure class="shot"><img src="img/P107/kf026.jpg" alt="画面 02:26" loading="lazy"><figcaption>画面 02:26</figcaption></figure>
+<p><span class="tx">再加上 b[1]。</span><span class="ts">02:29</span></p>
+<p><span class="tx">然后再应用非线性函数 g 也就是 g（z[11）得到 a[1]。</span><span class="ts">02:32</span></p>
+<figure class="shot"><img src="img/P107/kf027.jpg" alt="画面 02:34" loading="lazy"><figcaption>画面 02:34</figcaption></figure>
+<p><span class="tx">在图中这个例子中，这个输入就是 a[0]，也就是 x。</span><span class="ts">02:39</span></p>
+<figure class="shot"><img src="img/P107/kf028.jpg" alt="画面 02:41" loading="lazy"><figcaption>画面 02:41</figcaption></figure>
+<p><span class="tx">这里的过滤器。</span><span class="ts">02:45</span></p>
+<figure class="shot"><img src="img/P107/kf029.jpg" alt="画面 02:47" loading="lazy"><figcaption>画面 02:47</figcaption></figure>
+<p><span class="tx">作用和 w[1]类似。</span><span class="ts">02:49</span></p>
+<p><span class="tx">之前我们在卷积计算中。</span><span class="ts">02:53</span></p>
+<p><span class="tx">我们有27个输入或者确切的说是两组27个输入因为我们有两个过滤器乙 X 力。</span><span class="ts">02:57</span></p>
+<figure class="shot"><img src="img/P107/kf030.jpg" alt="画面 02:59" loading="lazy"><figcaption>画面 02:59</figcaption></figure>
+<p><span class="tx">我们需要把上面这些数字相乘。</span><span class="ts">03:02</span></p>
+<p><span class="tx">个线性方程计算得到一个4×4的矩阵这其实就是通过。</span><span class="ts">03:04</span></p>
+<figure class="shot"><img src="img/P107/kf031.jpg" alt="画面 03:06" loading="lazy"><figcaption>画面 03:06</figcaption></figure>
+<p><span class="tx">这里通过卷积计算得出4x4矩阵。</span><span class="ts">03:10</span></p>
+<figure class="shot"><img src="img/P107/kf032.jpg" alt="画面 03:12" loading="lazy"><figcaption>画面 03:12</figcaption></figure>
+<p><span class="tx">这个过程和 w[1]xa[0]类似。</span><span class="ts">03:16</span></p>
+<figure class="shot"><img src="img/P107/kf033.jpg" alt="画面 03:18" loading="lazy"><figcaption>画面 03:18</figcaption></figure>
+<p><span class="tx">输出也是一个4x4的矩阵义。</span><span class="ts">03:20</span></p>
+<figure class="shot"><img src="img/P107/kf034.jpg" alt="画面 03:22" loading="lazy"><figcaption>画面 03:22</figcaption></figure>
+<p><span class="tx">另外就是添加偏差值。</span><span class="ts">03:26</span></p>
+<p><span class="tx">因此方框里的这些。</span><span class="ts">03:30</span></p>
+<figure class="shot"><img src="img/P107/kf035.jpg" alt="画面 03:32" loading="lazy"><figcaption>画面 03:32</figcaption></figure>
+<p><span class="tx">作用和 z 类似。</span><span class="ts">03:36</span></p>
+<p><span class="tx">最后应用非线性方程。</span><span class="ts">03:39</span></p>
+<p><span class="tx">因此这里的输出。</span><span class="ts">03:44</span></p>
+<p><span class="tx">其实成为了下一层（神经网络）的激活函数。</span><span class="ts">03:50</span></p>
+<figure class="shot"><img src="img/P107/kf036.jpg" alt="画面 03:52" loading="lazy"><figcaption>画面 03:52</figcaption></figure>
+<p><span class="tx">这就是从 a[0]到 a[1]的步骤：首先是线性计算。</span><span class="ts">03:54</span></p>
+<figure class="shot"><img src="img/P107/kf037.jpg" alt="画面 03:56" loading="lazy"><figcaption>画面 03:56</figcaption></figure>
+<p><span class="tx">然后再进行卷积，对这些相乘。</span><span class="ts">03:59</span></p>
+<figure class="shot"><img src="img/P107/kf038.jpg" alt="画面 04:01" loading="lazy"><figcaption>画面 04:01</figcaption></figure>
+<p><span class="tx">因此，卷积计算其实就是应用线性操作计算。</span><span class="ts">04:03</span></p>
+<figure class="shot"><img src="img/P107/kf039.jpg" alt="画面 04:05" loading="lazy"><figcaption>画面 04:05</figcaption></figure>
+<p><span class="tx">再添加偏差然后通过 ReLU 操作义。</span><span class="ts">04:06</span></p>
+<figure class="shot"><img src="img/P107/kf040.jpg" alt="画面 04:08" loading="lazy"><figcaption>画面 04:08</figcaption></figure>
+<p><span class="tx">门我们从6x6x3的输入 a[0］。</span><span class="ts">04:09</span></p>
+<p><span class="tx">经过一层神经网络的传播。</span><span class="ts">04:15</span></p>
+<figure class="shot"><img src="img/P107/kf041.jpg" alt="画面 04:17" loading="lazy"><figcaption>画面 04:17</figcaption></figure>
+<p><span class="tx">得到了4x4x2的输出也就是 a[1]。</span><span class="ts">04:19</span></p>
+<p><span class="tx">门这就是一层卷积（神经）网络。</span><span class="ts">04:28</span></p>
+<figure class="shot"><img src="img/P107/kf042.jpg" alt="画面 04:33" loading="lazy"><figcaption>画面 04:33</figcaption></figure>
+<p><span class="tx">门在这个例子中我们有2个过滤器也就是两个特征。</span><span class="ts">04:34</span></p>
+<figure class="shot"><img src="img/P107/kf043.jpg" alt="画面 04:36" loading="lazy"><figcaption>画面 04:36</figcaption></figure>
+<p><span class="tx">门因此我们得到输出是4x4×2。</span><span class="ts">04:41</span></p>
+<figure class="shot"><img src="img/P107/kf044.jpg" alt="画面 04:43" loading="lazy"><figcaption>画面 04:43</figcaption></figure>
+<p><span class="tx">如果我们有10个过滤器而不是2个。</span><span class="ts">04:46</span></p>
+<figure class="shot"><img src="img/P107/kf045.jpg" alt="画面 04:48" loading="lazy"><figcaption>画面 04:48</figcaption></figure>
+<p><span class="tx">门那么我们得到的输出就是4x4×10。</span><span class="ts">04:50</span></p>
+<figure class="shot"><img src="img/P107/kf046.jpg" alt="画面 04:52" loading="lazy"><figcaption>画面 04:52</figcaption></figure>
+<p><span class="tx">因为这里需要有10个这样的操作（而不是2个）然后把结果放到一起。</span><span class="ts">04:55</span></p>
+<figure class="shot"><img src="img/P107/kf047.jpg" alt="画面 04:57" loading="lazy"><figcaption>画面 04:57</figcaption></figure>
+<p><span class="tx">得到一个4x4x10的输出也就是 a[1]。</span><span class="ts">05:01</span></p>
+<figure class="shot"><img src="img/P107/kf048.jpg" alt="画面 05:03" loading="lazy"><figcaption>画面 05:03</figcaption></figure>
+<p><span class="tx">门为了进一步理解这里所说的我们来做一个练习。</span><span class="ts">05:06</span></p>
+<figure class="shot"><img src="img/P107/kf049.jpg" alt="画面 05:08" loading="lazy"><figcaption>画面 05:08</figcaption></figure>
+<p><span class="tx">假定你的单层神经网络中有10个而不是2个3x3x3的过滤器。</span><span class="ts">05:10</span></p>
+<figure class="shot"><img src="img/P107/kf050.jpg" alt="画面 05:12" loading="lazy"><figcaption>画面 05:12</figcaption></figure>
+<p><span class="tx">这层网络中有多少参数？</span><span class="ts">05:15</span></p>
+<figure class="shot"><img src="img/P107/kf051.jpg" alt="画面 05:17" loading="lazy"><figcaption>画面 05:17</figcaption></figure>
+<p><span class="tx">我们来计算一下。</span><span class="ts">05:21</span></p>
+<p><span class="tx">每个过滤器是一个3x3x3的三维矩阵。</span><span class="ts">05:23</span></p>
+<figure class="shot"><img src="img/P107/kf052.jpg" alt="画面 05:23" loading="lazy"><figcaption>画面 05:23</figcaption></figure>
+<p><span class="tx">因此每个过滤器有27个参数。</span><span class="ts">05:30</span></p>
+<figure class="shot"><img src="img/P107/kf053.jpg" alt="画面 05:32" loading="lazy"><figcaption>画面 05:32</figcaption></figure>
+<p><span class="tx">也就是，有27个数字需要进行训练学习得到。</span><span class="ts">05:36</span></p>
+<figure class="shot"><img src="img/P107/kf054.jpg" alt="画面 05:38" loading="lazy"><figcaption>画面 05:38</figcaption></figure>
+<figure class="shot"><img src="img/P107/kf055.jpg" alt="画面 05:42" loading="lazy"><figcaption>画面 05:42</figcaption></figure>
+<p><span class="tx">还有一个参数 b，也就是总共28个参数。</span><span class="ts">05:43</span></p>
+<figure class="shot"><img src="img/P107/kf056.jpg" alt="画面 05:45" loading="lazy"><figcaption>画面 05:45</figcaption></figure>
+<figure class="shot"><img src="img/P107/kf057.jpg" alt="画面 05:49" loading="lazy"><figcaption>画面 05:49</figcaption></figure>
+<p><span class="tx">现在想象一下前面我们的图中是两个过滤器。</span><span class="ts">05:51</span></p>
+<figure class="shot"><img src="img/P107/kf058.jpg" alt="画面 05:53" loading="lazy"><figcaption>画面 05:53</figcaption></figure>
+<p><span class="tx">现在这里我们有10个过滤器。</span><span class="ts">05:55</span></p>
+<figure class="shot"><img src="img/P107/kf059.jpg" alt="画面 05:57" loading="lazy"><figcaption>画面 05:57</figcaption></figure>
+<p><span class="tx">加起来是28x10。</span><span class="ts">06:02</span></p>
+<p><span class="tx">也就是280个参数 m。</span><span class="ts">06:07</span></p>
+<p><span class="tx">注意这里，一个很好的特性是，不管输入的图像有多大。</span><span class="ts">06:11</span></p>
+<figure class="shot"><img src="img/P107/kf060.jpg" alt="画面 06:13" loading="lazy"><figcaption>画面 06:13</figcaption></figure>
+<figure class="shot"><img src="img/P107/kf061.jpg" alt="画面 06:19" loading="lazy"><figcaption>画面 06:19</figcaption></figure>
+<p><span class="tx">这里的参数个数不变.依然是280个。</span><span class="ts">06:23</span></p>
+<figure class="shot"><img src="img/P107/kf062.jpg" alt="画面 06:25" loading="lazy"><figcaption>画面 06:25</figcaption></figure>
+<p><span class="tx">+因此用这10个过滤器来检测一个图片的不同的特征比方垂直边缘线。</span><span class="ts">06:27</span></p>
+<figure class="shot"><img src="img/P107/kf063.jpg" alt="画面 06:29" loading="lazy"><figcaption>画面 06:29</figcaption></figure>
+<p><span class="tx">水平边缘线或者其他不同的特征。</span><span class="ts">06:32</span></p>
+<figure class="shot"><img src="img/P107/kf064.jpg" alt="画面 06:34" loading="lazy"><figcaption>画面 06:34</figcaption></figure>
+<p><span class="tx">不管图片多大所用的参数个数都是一样的。</span><span class="ts">06:36</span></p>
+<figure class="shot"><img src="img/P107/kf065.jpg" alt="画面 06:38" loading="lazy"><figcaption>画面 06:38</figcaption></figure>
+<p><span class="tx">这个特征使得卷积神经网络人。</span><span class="ts">06:41</span></p>
+<figure class="shot"><img src="img/P107/kf066.jpg" alt="画面 06:43" loading="lazy"><figcaption>画面 06:43</figcaption></figure>
+<figure class="shot"><img src="img/P107/kf067.jpg" alt="画面 06:47" loading="lazy"><figcaption>画面 06:47</figcaption></figure>
+<p><span class="tx">因此，比方你训练学习得到10个特征检测器（函数。</span><span class="ts">06:48</span></p>
+<figure class="shot"><img src="img/P107/kf068.jpg" alt="画面 06:50" loading="lazy"><figcaption>画面 06:50</figcaption></figure>
+<p><span class="tx">你可以把它们应用到非常大的图像（特征检测）中。</span><span class="ts">06:52</span></p>
+<figure class="shot"><img src="img/P107/kf069.jpg" alt="画面 06:54" loading="lazy"><figcaption>画面 06:54</figcaption></figure>
+<p><span class="tx">所用的参数数目还是不变的，比方这个例子中的280。</span><span class="ts">06:55</span></p>
+<figure class="shot"><img src="img/P107/kf070.jpg" alt="画面 06:57" loading="lazy"><figcaption>画面 06:57</figcaption></figure>
+<p><span class="tx">相对（图片大小来说非常小。</span><span class="ts">06:59</span></p>
+<p><span class="tx">现在我们来总结回归一下。</span><span class="ts">07:01</span></p>
+<figure class="shot"><img src="img/P107/kf071.jpg" alt="画面 07:04" loading="lazy"><figcaption>画面 07:04</figcaption></figure>
+<p><span class="tx">用来在卷积神经网络中。</span><span class="ts">07:06</span></p>
+<figure class="shot"><img src="img/P107/kf072.jpg" alt="画面 07:08" loading="lazy"><figcaption>画面 07:08</figcaption></figure>
+<p><span class="tx">用来描述一层网络的（形式化表示的）符号标记。</span><span class="ts">07:10</span></p>
+<p><span class="tx">我们说，层是一个卷积层。</span><span class="ts">07:12</span></p>
+<figure class="shot"><img src="img/P107/kf073.jpg" alt="画面 07:14" loading="lazy"><figcaption>画面 07:14</figcaption></figure>
+<p><span class="tx">用伽上标来表示过滤器的（矩阵维度）大小。</span><span class="ts">07:15</span></p>
+<figure class="shot"><img src="img/P107/kf074.jpg" alt="画面 07:17" loading="lazy"><figcaption>画面 07:17</figcaption></figure>
+<p><span class="tx">之前我们用 fxf 来表示。</span><span class="ts">07:19</span></p>
+<figure class="shot"><img src="img/P107/kf075.jpg" alt="画面 07:21" loading="lazy"><figcaption>画面 07:21</figcaption></figure>
+<p><span class="tx">现在我们加上上标山来表示。</span><span class="ts">07:24</span></p>
+<p><span class="tx">这是一个层大小为 fxf 的过滤器。</span><span class="ts">07:29</span></p>
+<figure class="shot"><img src="img/P107/kf076.jpg" alt="画面 07:31" loading="lazy"><figcaption>画面 07:31</figcaption></figure>
+<p><span class="tx">按照惯例这里的上标山]。</span><span class="ts">07:32</span></p>
+<figure class="shot"><img src="img/P107/kf077.jpg" alt="画面 07:34" loading="lazy"><figcaption>画面 07:34</figcaption></figure>
+<p><span class="tx">表示当前层！</span><span class="ts">07:36</span></p>
+<p><span class="tx">p 加上上标山表示填充。</span><span class="ts">07:40</span></p>
+<figure class="shot"><img src="img/P107/kf078.jpg" alt="画面 07:42" loading="lazy"><figcaption>画面 07:42</figcaption></figure>
+<p><span class="tx">填充的大小也可以通过不同的卷积名称来定义比方 valid 填充。</span><span class="ts">07:43</span></p>
+<figure class="shot"><img src="img/P107/kf079.jpg" alt="画面 07:45" loading="lazy"><figcaption>画面 07:45</figcaption></figure>
+<p><span class="tx">就是没有填充。</span><span class="ts">07:48</span></p>
+<figure class="shot"><img src="img/P107/kf080.jpg" alt="画面 07:50" loading="lazy"><figcaption>画面 07:50</figcaption></figure>
+<p><span class="tx">Same 填充，表示应用的填充大小会。</span><span class="ts">07:51</span></p>
+<figure class="shot"><img src="img/P107/kf081.jpg" alt="画面 07:53" loading="lazy"><figcaption>画面 07:53</figcaption></figure>
+<p><span class="tx">使得输出的结果大小和输入拥有相同的维度大小。</span><span class="ts">07:54</span></p>
+<figure class="shot"><img src="img/P107/kf082.jpg" alt="画面 07:56" loading="lazy"><figcaption>画面 07:56</figcaption></figure>
+<p><span class="tx">s 加上上标山表示步长大小。</span><span class="ts">07:59</span></p>
+<figure class="shot"><img src="img/P107/kf083.jpg" alt="画面 08:01" loading="lazy"><figcaption>画面 08:01</figcaption></figure>
+<p><span class="tx">这一层的输入是一个多维矩阵。</span><span class="ts">08:04</span></p>
+<figure class="shot"><img src="img/P107/kf084.jpg" alt="画面 08:06" loading="lazy"><figcaption>画面 08:06</figcaption></figure>
+<p><span class="tx">也就是一个 nxn×nc（上一层的通道数目。</span><span class="ts">08:10</span></p>
+<figure class="shot"><img src="img/P107/kf085.jpg" alt="画面 08:12" loading="lazy"><figcaption>画面 08:12</figcaption></figure>
+<p><span class="tx">我们来变一下这个表示方法。</span><span class="ts">08:19</span></p>
+<figure class="shot"><img src="img/P107/kf086.jpg" alt="画面 08:21" loading="lazy"><figcaption>画面 08:21</figcaption></figure>
+<p><span class="tx">我们用上标1-1。</span><span class="ts">08:22</span></p>
+<p><span class="tx">因为这个来自上一层的激活函数。</span><span class="ts">08:26</span></p>
+<p><span class="tx">迄今为止我们所用的例子中图像的长宽都是一样的。</span><span class="ts">08:36</span></p>
+<figure class="shot"><img src="img/P107/kf087.jpg" alt="画面 08:38" loading="lazy"><figcaption>画面 08:38</figcaption></figure>
+<p><span class="tx">有些情况下图像长宽可能不同。</span><span class="ts">08:41</span></p>
+<figure class="shot"><img src="img/P107/kf088.jpg" alt="画面 08:43" loading="lazy"><figcaption>画面 08:43</figcaption></figure>
+<p><span class="tx">因此我们用下标 h 和 w 来表示。</span><span class="ts">08:44</span></p>
+<figure class="shot"><img src="img/P107/kf089.jpg" alt="画面 08:46" loading="lazy"><figcaption>画面 08:46</figcaption></figure>
+<p><span class="tx">来自上一层的输入的长和宽。</span><span class="ts">08:49</span></p>
+<figure class="shot"><img src="img/P107/kf090.jpg" alt="画面 08:51" loading="lazy"><figcaption>画面 08:51</figcaption></figure>
+<p><span class="tx">因此层的矩阵大小是。</span><span class="ts">08:52</span></p>
+<p><span class="tx">这个是层的情况.这一层的输入是。</span><span class="ts">09:02</span></p>
+<figure class="shot"><img src="img/P107/kf091.jpg" alt="画面 09:04" loading="lazy"><figcaption>画面 09:04</figcaption></figure>
+<p><span class="tx">上一层的输出.因此这里是1-1。</span><span class="ts">09:06</span></p>
+<figure class="shot"><img src="img/P107/kf092.jpg" alt="画面 09:08" loading="lazy"><figcaption>画面 09:08</figcaption></figure>
+<p><span class="tx">然后这一层神经网络的输出就是。</span><span class="ts">09:10</span></p>
+<figure class="shot"><img src="img/P107/kf093.jpg" alt="画面 09:12" loading="lazy"><figcaption>画面 09:12</figcaption></figure>
+<figure class="shot"><img src="img/P107/kf094.jpg" alt="画面 09:19" loading="lazy"><figcaption>画面 09:19</figcaption></figure>
+<p><span class="tx">这就是输出的（维度）大小。</span><span class="ts">09:24</span></p>
+<p><span class="tx">和之前所说的一样，这里输出的大小。</span><span class="ts">09:29</span></p>
+<figure class="shot"><img src="img/P107/kf095.jpg" alt="画面 09:31" loading="lazy"><figcaption>画面 09:31</figcaption></figure>
+<p><span class="tx">起码长和宽是由这个公式（n+2p-f)/2决定的。</span><span class="ts">09:35</span></p>
+<figure class="shot"><img src="img/P107/kf096.jpg" alt="画面 09:37" loading="lazy"><figcaption>画面 09:37</figcaption></figure>
+<p><span class="tx">结果如果不是整数的话取下界。</span><span class="ts">09:41</span></p>
+<figure class="shot"><img src="img/P107/kf097.jpg" alt="画面 09:43" loading="lazy"><figcaption>画面 09:43</figcaption></figure>
+<p><span class="tx">在我们现在的表示方法中层的输出。</span><span class="ts">09:48</span></p>
+<figure class="shot"><img src="img/P107/kf098.jpg" alt="画面 09:50" loading="lazy"><figcaption>画面 09:50</figcaption></figure>
+<p><span class="tx">是前一层的维度。</span><span class="ts">09:56</span></p>
+<figure class="shot"><img src="img/P107/kf099.jpg" alt="画面 09:58" loading="lazy"><figcaption>画面 09:58</figcaption></figure>
+<p><span class="tx">加上当前 l 层的 padding。</span><span class="ts">10:01</span></p>
+<p><span class="tx">再减去当前层所用的过滤器大小。</span><span class="ts">10:06</span></p>
+<figure class="shot"><img src="img/P107/kf100.jpg" alt="画面 10:08" loading="lazy"><figcaption>画面 10:08</figcaption></figure>
+<p><span class="tx">我们现在计算的是输出矩阵的长。</span><span class="ts">10:12</span></p>
+<figure class="shot"><img src="img/P107/kf101.jpg" alt="画面 10:14" loading="lazy"><figcaption>画面 10:14</figcaption></figure>
+<p><span class="tx">同样。</span><span class="ts">10:17</span></p>
+<figure class="shot"><img src="img/P107/kf102.jpg" alt="画面 10:19" loading="lazy"><figcaption>画面 10:19</figcaption></figure>
+<p><span class="tx">这个公式也可以计算矩阵的宽。</span><span class="ts">10:22</span></p>
+<figure class="shot"><img src="img/P107/kf103.jpg" alt="画面 10:24" loading="lazy"><figcaption>画面 10:24</figcaption></figure>
+<p><span class="tx">只要把 h 换成。</span><span class="ts">10:25</span></p>
+<p><span class="tx">W 就可以。</span><span class="ts">10:27</span></p>
+<figure class="shot"><img src="img/P107/kf104.jpg" alt="画面 10:27" loading="lazy"><figcaption>画面 10:27</figcaption></figure>
+<p><span class="tx">这两个的计算公式都是一样的。</span><span class="ts">10:31</span></p>
+<figure class="shot"><img src="img/P107/kf105.jpg" alt="画面 10:33" loading="lazy"><figcaption>画面 10:33</figcaption></figure>
+<figure class="shot"><img src="img/P107/kf106.jpg" alt="画面 10:39" loading="lazy"><figcaption>画面 10:39</figcaption></figure>
+<p><span class="tx">那么通道数目呢，我们从哪里得到这个数字？</span><span class="ts">10:44</span></p>
+<figure class="shot"><img src="img/P107/kf107.jpg" alt="画面 10:46" loading="lazy"><figcaption>画面 10:46</figcaption></figure>
+<p><span class="tx">我们来看一下输出的（维度的）深度。</span><span class="ts">10:49</span></p>
+<figure class="shot"><img src="img/P107/kf108.jpg" alt="画面 10:51" loading="lazy"><figcaption>画面 10:51</figcaption></figure>
+<p><span class="tx">从之前的例子中我们知道。</span><span class="ts">10:53</span></p>
+<figure class="shot"><img src="img/P107/kf109.jpg" alt="画面 10:55" loading="lazy"><figcaption>画面 10:55</figcaption></figure>
+<p><span class="tx">通道数目的大小和过滤器数目是一样的。</span><span class="ts">10:58</span></p>
+<figure class="shot"><img src="img/P107/kf110.jpg" alt="画面 11:00" loading="lazy"><figcaption>画面 11:00</figcaption></figure>
+<p><span class="tx">比方如果我们有2个过滤器那么我们的输出就是4x4x2.是2维的。</span><span class="ts">11:03</span></p>
+<figure class="shot"><img src="img/P107/kf111.jpg" alt="画面 11:05" loading="lazy"><figcaption>画面 11:05</figcaption></figure>
+<p><span class="tx">如果过滤器数目是10个那么大小就是4x4x10。</span><span class="ts">11:07</span></p>
+<figure class="shot"><img src="img/P107/kf112.jpg" alt="画面 11:09" loading="lazy"><figcaption>画面 11:09</figcaption></figure>
+<p><span class="tx">因此这个输出中的通道数目。</span><span class="ts">11:12</span></p>
+<figure class="shot"><img src="img/P107/kf113.jpg" alt="画面 11:14" loading="lazy"><figcaption>画面 11:14</figcaption></figure>
+<p><span class="tx">就是我们这一层神经网络中所用的过滤器的数目。</span><span class="ts">11:16</span></p>
+<figure class="shot"><img src="img/P107/kf114.jpg" alt="画面 11:18" loading="lazy"><figcaption>画面 11:18</figcaption></figure>
+<p><span class="tx">下面我们来看一下过滤器的大小。</span><span class="ts">11:24</span></p>
+<figure class="shot"><img src="img/P107/kf115.jpg" alt="画面 11:26" loading="lazy"><figcaption>画面 11:26</figcaption></figure>
+<p><span class="tx">每个过滤器的大小是 f[l1×f[11再乘一个数。</span><span class="ts">11:27</span></p>
+<figure class="shot"><img src="img/P107/kf116.jpg" alt="画面 11:29" loading="lazy"><figcaption>画面 11:29</figcaption></figure>
+<p><span class="tx">那么这个数是什么呢？</span><span class="ts">11:34</span></p>
+<p><span class="tx">我们之前的例子中，如果对一个6x6x3的图像进行卷积。</span><span class="ts">11:35</span></p>
+<figure class="shot"><img src="img/P107/kf117.jpg" alt="画面 11:37" loading="lazy"><figcaption>画面 11:37</figcaption></figure>
+<p><span class="tx">因此所用的过滤器的通道的大小。</span><span class="ts">11:44</span></p>
+<figure class="shot"><img src="img/P107/kf118.jpg" alt="画面 11:46" loading="lazy"><figcaption>画面 11:46</figcaption></figure>
+<p><span class="tx">应该和输入的通道数目相同这两个数字一样大小。</span><span class="ts">11:49</span></p>
+<figure class="shot"><img src="img/P107/kf119.jpg" alt="画面 11:51" loading="lazy"><figcaption>画面 11:51</figcaption></figure>
+<figure class="shot"><img src="img/P107/kf120.jpg" alt="画面 11:57" loading="lazy"><figcaption>画面 11:57</figcaption></figure>
+<p><span class="tx">最后通过非线性计算，这一层的输出。</span><span class="ts">12:03</span></p>
+<figure class="shot"><img src="img/P107/kf121.jpg" alt="画面 12:05" loading="lazy"><figcaption>画面 12:05</figcaption></figure>
+<p><span class="tx">就是这一层的激活函数 al]。</span><span class="ts">12:08</span></p>
+<figure class="shot"><img src="img/P107/kf122.jpg" alt="画面 12:10" loading="lazy"><figcaption>画面 12:10</figcaption></figure>
+<p><span class="tx">这个维度我们已经在这里可以看到了。</span><span class="ts">12:12</span></p>
+<figure class="shot"><img src="img/P107/kf123.jpg" alt="画面 12:14" loading="lazy"><figcaption>画面 12:14</figcaption></figure>
+<p><span class="tx">a[l]是一个三维矩阵。</span><span class="ts">12:16</span></p>
+<figure class="shot"><img src="img/P107/kf124.jpg" alt="画面 12:18" loading="lazy"><figcaption>画面 12:18</figcaption></figure>
+<p><span class="tx">如果你应用的是向量化实现或者批量梯度下降。</span><span class="ts">12:26</span></p>
+<figure class="shot"><img src="img/P107/kf125.jpg" alt="画面 12:28" loading="lazy"><figcaption>画面 12:28</figcaption></figure>
+<p><span class="tx">或者是小批量梯度下降。</span><span class="ts">12:32</span></p>
+<figure class="shot"><img src="img/P107/kf126.jpg" alt="画面 12:34" loading="lazy"><figcaption>画面 12:34</figcaption></figure>
+<p><span class="tx">那么你的输出 A 山，加入你有 m 个输入，就是一组 m 个激活函数。</span><span class="ts">12:37</span></p>
+<figure class="shot"><img src="img/P107/kf127.jpg" alt="画面 12:39" loading="lazy"><figcaption>画面 12:39</figcaption></figure>
+<figure class="shot"><img src="img/P107/kf128.jpg" alt="画面 12:44" loading="lazy"><figcaption>画面 12:44</figcaption></figure>
+<p><span class="tx">如果你是用的是批量梯度下降。</span><span class="ts">12:49</span></p>
+<p><span class="tx">在代码中这就是你需要使用的变量的（梯度下降）顺序。</span><span class="ts">12:52</span></p>
+<figure class="shot"><img src="img/P107/kf129.jpg" alt="画面 12:54" loading="lazy"><figcaption>画面 12:54</figcaption></figure>
+<p><span class="tx">首先我们有这些训练数据的大小。</span><span class="ts">12:56</span></p>
+<figure class="shot"><img src="img/P107/kf130.jpg" alt="画面 12:58" loading="lazy"><figcaption>画面 12:58</figcaption></figure>
+<p><span class="tx">然后，这三个变量。</span><span class="ts">13:00</span></p>
+<figure class="shot"><img src="img/P107/kf131.jpg" alt="画面 13:02" loading="lazy"><figcaption>画面 13:02</figcaption></figure>
+<p><span class="tx">那么权重矩阵 w 呢?。</span><span class="ts">13:03</span></p>
+<figure class="shot"><img src="img/P107/kf132.jpg" alt="画面 13:05" loading="lazy"><figcaption>画面 13:05</figcaption></figure>
+<p><span class="tx">我们已经知道了过滤器的维度。</span><span class="ts">13:08</span></p>
+<figure class="shot"><img src="img/P107/kf133.jpg" alt="画面 13:10" loading="lazy"><figcaption>画面 13:10</figcaption></figure>
+<p><span class="tx">但是这只是一个过滤器的维度。</span><span class="ts">13:17</span></p>
+<p><span class="tx">我们需要多少个过滤器呢？</span><span class="ts">13:21</span></p>
+<p><span class="tx">这个是我们需要的过滤器的数目。</span><span class="ts">13:23</span></p>
+<figure class="shot"><img src="img/P107/kf134.jpg" alt="画面 13:28" loading="lazy"><figcaption>画面 13:28</figcaption></figure>
+<p><span class="tx">八由这个给定对吧？</span><span class="ts">13:30</span></p>
+<figure class="shot"><img src="img/P107/kf135.jpg" alt="画面 13:32" loading="lazy"><figcaption>画面 13:32</figcaption></figure>
+<p><span class="tx">因为这个，最后的数字大小是层神经网络中。</span><span class="ts">13:34</span></p>
+<figure class="shot"><img src="img/P107/kf136.jpg" alt="画面 13:36" loading="lazy"><figcaption>画面 13:36</figcaption></figure>
+<p><span class="tx">过滤器的数目大小。</span><span class="ts">13:39</span></p>
+<figure class="shot"><img src="img/P107/kf137.jpg" alt="画面 13:41" loading="lazy"><figcaption>画面 13:41</figcaption></figure>
+<p><span class="tx">最后每一个过滤器。</span><span class="ts">13:46</span></p>
+<figure class="shot"><img src="img/P107/kf138.jpg" alt="画面 13:48" loading="lazy"><figcaption>画面 13:48</figcaption></figure>
+<p><span class="tx">加上一个偏差也就是每个过滤器加上一个实数。</span><span class="ts">13:49</span></p>
+<p><span class="tx">因此（我们有）偏差参数有这么多变量。</span><span class="ts">13:55</span></p>
+<figure class="shot"><img src="img/P107/kf139.jpg" alt="画面 13:57" loading="lazy"><figcaption>画面 13:57</figcaption></figure>
+<p><span class="tx">几这只是一个大小为这个的向量！</span><span class="ts">13:58</span></p>
+<figure class="shot"><img src="img/P107/kf140.jpg" alt="画面 14:00" loading="lazy"><figcaption>画面 14:00</figcaption></figure>
+<p><span class="tx">虽然后面我们会看到义。</span><span class="ts">14:01</span></p>
+<p><span class="tx">更加方便的偏差系数编码（1,1，1，nc[l]）。</span><span class="ts">14:06</span></p>
+<figure class="shot"><img src="img/P107/kf141.jpg" alt="画面 14:08" loading="lazy"><figcaption>画面 14:08</figcaption></figure>
+<p><span class="tx">这样的四维矩阵，或称为4维 tensor！</span><span class="ts">14:10</span></p>
+<figure class="shot"><img src="img/P107/kf142.jpg" alt="画面 14:12" loading="lazy"><figcaption>画面 14:12</figcaption></figure>
+<p><span class="tx">到现在为止我们提到了很多的参数和符号。</span><span class="ts">14:17</span></p>
+<figure class="shot"><img src="img/P107/kf143.jpg" alt="画面 14:19" loading="lazy"><figcaption>画面 14:19</figcaption></figure>
+<p><span class="tx">几这些都我们在本课程会用到的。</span><span class="ts">14:20</span></p>
+<figure class="shot"><img src="img/P107/kf144.jpg" alt="画面 14:22" loading="lazy"><figcaption>画面 14:22</figcaption></figure>
+<p><span class="tx">八 c 是一下如果你上网搜索或者查看源代码的话另外我想提。</span><span class="ts">14:24</span></p>
+<figure class="shot"><img src="img/P107/kf145.jpg" alt="画面 14:26" loading="lazy"><figcaption>画面 14:26</figcaption></figure>
+<p><span class="tx">你会发现并没有一个标准的惯例来规定（公式中的。</span><span class="ts">14:28</span></p>
+<figure class="shot"><img src="img/P107/kf146.jpg" alt="画面 14:30" loading="lazy"><figcaption>画面 14:30</figcaption></figure>
+<p><span class="tx">几长宽和通道的顺序。</span><span class="ts">14:33</span></p>
+<p><span class="tx">八因此你如果你读到 GitHub 或者其他开源的实现源代码。</span><span class="ts">14:35</span></p>
+<figure class="shot"><img src="img/P107/kf147.jpg" alt="画面 14:37" loading="lazy"><figcaption>画面 14:37</figcaption></figure>
+<p><span class="tx">八你可能会发现有些作者会把通道数放到最前面。</span><span class="ts">14:40</span></p>
+<figure class="shot"><img src="img/P107/kf148.jpg" alt="画面 14:42" loading="lazy"><figcaption>画面 14:42</figcaption></figure>
+<p><span class="tx">另外一些时候你看到（我们之前用的）那个顺序。</span><span class="ts">14:44</span></p>
+<figure class="shot"><img src="img/P107/kf149.jpg" alt="画面 14:46" loading="lazy"><figcaption>画面 14:46</figcaption></figure>
+<p><span class="tx">其实在一些常见的框架中义。</span><span class="ts">14:49</span></p>
+<figure class="shot"><img src="img/P107/kf150.jpg" alt="画面 14:51" loading="lazy"><figcaption>画面 14:51</figcaption></figure>
+<p><span class="tx">八 c 会有一个参数来设置在（矩阵的）索引中。</span><span class="ts">14:53</span></p>
+<p><span class="tx">是要把通道数目放在最开始义。</span><span class="ts">14:55</span></p>
+<figure class="shot"><img src="img/P107/kf151.jpg" alt="画面 14:57" loading="lazy"><figcaption>画面 14:57</figcaption></figure>
+<p><span class="tx">人还是最后面。</span><span class="ts">14:58</span></p>
+<figure class="shot"><img src="img/P107/kf152.jpg" alt="画面 15:00" loading="lazy"><figcaption>画面 15:00</figcaption></figure>
+<figure class="shot"><img src="img/P107/kf153.jpg" alt="画面 15:04" loading="lazy"><figcaption>画面 15:04</figcaption></figure>
+<p><span class="tx">不幸的是这个表示方式并没有在。</span><span class="ts">15:09</span></p>
+<figure class="shot"><img src="img/P107/kf154.jpg" alt="画面 15:11" loading="lazy"><figcaption>画面 15:11</figcaption></figure>
+<p><span class="tx">深度学习的各种文章中广泛使用。</span><span class="ts">15:14</span></p>
+<figure class="shot"><img src="img/P107/kf155.jpg" alt="画面 15:16" loading="lazy"><figcaption>画面 15:16</figcaption></figure>
+<p><span class="tx">但是在这门课中我会采用这种表示方式。</span><span class="ts">15:18</span></p>
+<figure class="shot"><img src="img/P107/kf156.jpg" alt="画面 15:20" loading="lazy"><figcaption>画面 15:20</figcaption></figure>
+<figure class="shot"><img src="img/P107/kf157.jpg" alt="画面 15:24" loading="lazy"><figcaption>画面 15:24</figcaption></figure>
+<figure class="shot"><img src="img/P107/kf158.jpg" alt="画面 15:27" loading="lazy"><figcaption>画面 15:27</figcaption></figure>
+<p><span class="tx">我知道这里突然出现了很多的注释符号。</span><span class="ts">15:31</span></p>
+<p><span class="tx">你可能会觉得太多了记不住。</span><span class="ts">15:35</span></p>
+<p><span class="tx">不要担心你不需要记住这些注释和符号。</span><span class="ts">15:38</span></p>
+<p><span class="tx">通过本周的练习你会更加熟悉这些表示方式和注释的。</span><span class="ts">15:42</span></p>
+<p><span class="tx">这里我希望你把这个视频的重点放在。</span><span class="ts">15:47</span></p>
+<p><span class="tx">卷积神经网络的单层卷积神经网络工作原理。</span><span class="ts">15:50</span></p>
+<p><span class="tx">以及在这层中激活函数的计算。</span><span class="ts">15:53</span></p>
+<p><span class="tx">还有怎么把激活函数对应到下一层。</span><span class="ts">15:57</span></p>
+<p><span class="tx">现在你知道了单层卷积神经网络怎么工作下一步。</span><span class="ts">16:01</span></p>
+<p><span class="tx">我们联合几层（神经网络）来讨论深度卷积。</span><span class="ts">16:05</span></p>
+<p><span class="tx">神经网络。</span><span class="ts">16:08</span></p>
+</main>
+<nav class="pager"><a href="P106.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P108.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 191 个带时间戳的段落、158 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P106.html" title="上一讲">↑</a><a href="P108.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 2 讲 1.2 什么是神经网络 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程一 神经网络和深度学习</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 2 讲 1.2 什么是神经网络</h1>
+<p class="lead"><span>课程一 神经网络和深度学习</span><span>第一周</span><span>7:17</span><span>分 P 2</span><span>104 段</span><span>77 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P001.html">← 上一讲</a><span class="mid">第 2 / 184 讲</span><a class="next" href="P003.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">深度学习一般指的是训练神经网络。</span><span class="ts">00:02</span></p>
+<figure class="shot"><img src="img/P002/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">有时是非常非常大（深）的神经网络。</span><span class="ts">00:04</span></p>
+<p><span class="tx">那什么叫做神经网络呢？</span><span class="ts">00:07</span></p>
+<p><span class="tx">这个视频将试图给你一些它的基本知识。</span><span class="ts">00:09</span></p>
+<p><span class="tx">让我们从房价预测这个例子来开始。</span><span class="ts">00:13</span></p>
+<figure class="shot"><img src="img/P002/kf002.jpg" alt="画面 00:15" loading="lazy"><figcaption>画面 00:15</figcaption></figure>
+<p><span class="tx">让我们假设你有一个包含六个房子的数据的数据集。</span><span class="ts">00:17</span></p>
+<figure class="shot"><img src="img/P002/kf003.jpg" alt="画面 00:19" loading="lazy"><figcaption>画面 00:19</figcaption></figure>
+<p><span class="tx">所以我们可以知道房子的大小（多少平方）和对应的价格。</span><span class="ts">00:21</span></p>
+<figure class="shot"><img src="img/P002/kf004.jpg" alt="画面 00:23" loading="lazy"><figcaption>画面 00:23</figcaption></figure>
+<p><span class="tx">我们想要用一个函数来根据房子的大小预测价格。</span><span class="ts">00:25</span></p>
+<figure class="shot"><img src="img/P002/kf005.jpg" alt="画面 00:27" loading="lazy"><figcaption>画面 00:27</figcaption></figure>
+<p><span class="tx">所以如果你熟悉线性回归的话那你可能会说好吧。</span><span class="ts">00:29</span></p>
+<figure class="shot"><img src="img/P002/kf006.jpg" alt="画面 00:31" loading="lazy"><figcaption>画面 00:31</figcaption></figure>
+<p><span class="tx">我们用一条直线来拟合这些数据就可以得到一条像这样的直线。</span><span class="ts">00:34</span></p>
+<figure class="shot"><img src="img/P002/kf007.jpg" alt="画面 00:36" loading="lazy"><figcaption>画面 00:36</figcaption></figure>
+<p><span class="tx">恒是这里有一点有趣的地方你可能会说我们知道价格。</span><span class="ts">00:39</span></p>
+<figure class="shot"><img src="img/P002/kf008.jpg" alt="画面 00:41" loading="lazy"><figcaption>画面 00:41</figcaption></figure>
+<p><span class="tx">是不可能是负数的。</span><span class="ts">00:42</span></p>
+<p><span class="tx">而如果用直线的话总会有负数存在。</span><span class="ts">00:44</span></p>
+<figure class="shot"><img src="img/P002/kf009.jpg" alt="画面 00:46" loading="lazy"><figcaption>画面 00:46</figcaption></figure>
+<p><span class="tx">所以我们在这里把直线折一下。</span><span class="ts">00:49</span></p>
+<p><span class="tx">让其在这里归零。</span><span class="ts">00:50</span></p>
+<figure class="shot"><img src="img/P002/kf010.jpg" alt="画面 00:51" loading="lazy"><figcaption>画面 00:51</figcaption></figure>
+<p><span class="tx">那公这根粗的蓝色的线就是你用来。</span><span class="ts">00:52</span></p>
+<p><span class="tx">根据房子的大小来预测房子的价格的函数（图像。</span><span class="ts">00:57</span></p>
+<figure class="shot"><img src="img/P002/kf011.jpg" alt="画面 00:59" loading="lazy"><figcaption>画面 00:59</figcaption></figure>
+<p><span class="tx">嗯所以这边是零而另一边是一条直线。</span><span class="ts">01:00</span></p>
+<figure class="shot"><img src="img/P002/kf012.jpg" alt="画面 01:02" loading="lazy"><figcaption>画面 01:02</figcaption></figure>
+<p><span class="tx">你可以把这个你刚才根据房价拟合出这个方程。</span><span class="ts">01:05</span></p>
+<figure class="shot"><img src="img/P002/kf013.jpg" alt="画面 01:07" loading="lazy"><figcaption>画面 01:07</figcaption></figure>
+<p><span class="tx">当做一个很简单的神经网络。</span><span class="ts">01:09</span></p>
+<figure class="shot"><img src="img/P002/kf014.jpg" alt="画面 01:11" loading="lazy"><figcaption>画面 01:11</figcaption></figure>
+<figure class="shot"><img src="img/P002/kf015.jpg" alt="画面 01:17" loading="lazy"><figcaption>画面 01:17</figcaption></figure>
+<p><span class="tx">我们用房子的大小 x 作为对神经网络的输入。</span><span class="ts">01:18</span></p>
+<figure class="shot"><img src="img/P002/kf016.jpg" alt="画面 01:20" loading="lazy"><figcaption>画面 01:20</figcaption></figure>
+<p><span class="tx">它进入到这个节点（这个小圈）中。</span><span class="ts">01:23</span></p>
+<figure class="shot"><img src="img/P002/kf017.jpg" alt="画面 01:25" loading="lazy"><figcaption>画面 01:25</figcaption></figure>
+<p><span class="tx">然后这个小圈就输出了房价我们叫做 y。</span><span class="ts">01:27</span></p>
+<figure class="shot"><img src="img/P002/kf018.jpg" alt="画面 01:29" loading="lazy"><figcaption>画面 01:29</figcaption></figure>
+<p><span class="tx">所以这个小圈也就是一个神经网络中的一个神经元。</span><span class="ts">01:31</span></p>
+<figure class="shot"><img src="img/P002/kf019.jpg" alt="画面 01:33" loading="lazy"><figcaption>画面 01:33</figcaption></figure>
+<p><span class="tx">就会执行我们刚刚在左边的图中画出的这个方程。</span><span class="ts">01:38</span></p>
+<figure class="shot"><img src="img/P002/kf020.jpg" alt="画面 01:40" loading="lazy"><figcaption>画面 01:40</figcaption></figure>
+<p><span class="tx">并且所有的神经元都会做同样的事情以房屋的大小作为输入。</span><span class="ts">01:44</span></p>
+<figure class="shot"><img src="img/P002/kf021.jpg" alt="画面 01:46" loading="lazy"><figcaption>画面 01:46</figcaption></figure>
+<p><span class="tx">计算这个线性方程结果取 max(0, y) 然后输出估计价格。</span><span class="ts">01:49</span></p>
+<figure class="shot"><img src="img/P002/kf022.jpg" alt="画面 01:51" loading="lazy"><figcaption>画面 01:51</figcaption></figure>
+<p><span class="tx">而且在神经网络的文献中你会经常看到这个函数。</span><span class="ts">01:54</span></p>
+<figure class="shot"><img src="img/P002/kf023.jpg" alt="画面 01:56" loading="lazy"><figcaption>画面 01:56</figcaption></figure>
+<p><span class="tx">这个方程的输出结果前部分是零。</span><span class="ts">01:59</span></p>
+<p><span class="tx">后部分是直线。</span><span class="ts">02:01</span></p>
+<figure class="shot"><img src="img/P002/kf024.jpg" alt="画面 02:01" loading="lazy"><figcaption>画面 02:01</figcaption></figure>
+<p><span class="tx">这样的一个方程我们叫做 ReLU 函数。</span><span class="ts">02:04</span></p>
+<figure class="shot"><img src="img/P002/kf025.jpg" alt="画面 02:12" loading="lazy"><figcaption>画面 02:12</figcaption></figure>
+<p><span class="tx">所以 ReLU 以及整流。</span><span class="ts">02:18</span></p>
+<p><span class="tx">就意味着取 max(0, y) 这也是你会看到这样一个形状的函数图象的原因。</span><span class="ts">02:19</span></p>
+<figure class="shot"><img src="img/P002/kf026.jpg" alt="画面 02:21" loading="lazy"><figcaption>画面 02:21</figcaption></figure>
+<p><span class="tx">我们在之后的课程中还会再看到它。</span><span class="ts">02:26</span></p>
+<figure class="shot"><img src="img/P002/kf027.jpg" alt="画面 02:26" loading="lazy"><figcaption>画面 02:26</figcaption></figure>
+<p><span class="tx">所以如果这个是一个单一神经元的话这就是一个。</span><span class="ts">02:31</span></p>
+<figure class="shot"><img src="img/P002/kf028.jpg" alt="画面 02:33" loading="lazy"><figcaption>画面 02:33</figcaption></figure>
+<p><span class="tx">非常非常小的神经网络而一个很大的神经网络。</span><span class="ts">02:34</span></p>
+<figure class="shot"><img src="img/P002/kf029.jpg" alt="画面 02:36" loading="lazy"><figcaption>画面 02:36</figcaption></figure>
+<p><span class="tx">是由许多这样的单一神经元叠加在一起组成。</span><span class="ts">02:39</span></p>
+<figure class="shot"><img src="img/P002/kf030.jpg" alt="画面 02:41" loading="lazy"><figcaption>画面 02:41</figcaption></figure>
+<p><span class="tx">所以如果你把这个神经元当做一个乐高积木。</span><span class="ts">02:45</span></p>
+<figure class="shot"><img src="img/P002/kf031.jpg" alt="画面 02:47" loading="lazy"><figcaption>画面 02:47</figcaption></figure>
+<p><span class="tx">你可以通过搭建很多这样的乐高积木来组成一个较大的神经网络。</span><span class="ts">02:51</span></p>
+<figure class="shot"><img src="img/P002/kf032.jpg" alt="画面 02:53" loading="lazy"><figcaption>画面 02:53</figcaption></figure>
+<p><span class="tx">起看个例子。</span><span class="ts">02:56</span></p>
+<p><span class="tx">假设我们不仅仅根据房屋大小来预测房屋价格。</span><span class="ts">02:58</span></p>
+<figure class="shot"><img src="img/P002/kf033.jpg" alt="画面 03:00" loading="lazy"><figcaption>画面 03:00</figcaption></figure>
+<p><span class="tx">我们现在有别的特征量（用来预测。</span><span class="ts">03:03</span></p>
+<p><span class="tx">你知道房子的别的一些东西例如卧室的数量。</span><span class="ts">03:05</span></p>
+<figure class="shot"><img src="img/P002/kf034.jpg" alt="画面 03:07" loading="lazy"><figcaption>画面 03:07</figcaption></figure>
+<p><span class="tx">我写作#bedroom 而且你可能会觉得。</span><span class="ts">03:09</span></p>
+<figure class="shot"><img src="img/P002/kf035.jpg" alt="画面 03:11" loading="lazy"><figcaption>画面 03:11</figcaption></figure>
+<p><span class="tx">家庭的大小（人口）也会影响房屋价格。</span><span class="ts">03:14</span></p>
+<figure class="shot"><img src="img/P002/kf036.jpg" alt="画面 03:16" loading="lazy"><figcaption>画面 03:16</figcaption></figure>
+<p><span class="tx">所以这个房子能够容纳你的三口或者四口。</span><span class="ts">03:19</span></p>
+<figure class="shot"><img src="img/P002/kf037.jpg" alt="画面 03:21" loading="lazy"><figcaption>画面 03:21</figcaption></figure>
+<p><span class="tx">甚至五口之家吗。</span><span class="ts">03:22</span></p>
+<p><span class="tx">而这个因素（能够容纳的家庭大小）其实是取决于房屋大小以及。</span><span class="ts">03:23</span></p>
+<figure class="shot"><img src="img/P002/kf038.jpg" alt="画面 03:25" loading="lazy"><figcaption>画面 03:25</figcaption></figure>
+<p><span class="tx">卧室的数量。</span><span class="ts">03:27</span></p>
+<p><span class="tx">这两个因素决定了这个房子是否能够容纳你的家庭。</span><span class="ts">03:29</span></p>
+<figure class="shot"><img src="img/P002/kf039.jpg" alt="画面 03:31" loading="lazy"><figcaption>画面 03:31</figcaption></figure>
+<p><span class="tx">另外你可能知道邮政编码。</span><span class="ts">03:32</span></p>
+<figure class="shot"><img src="img/P002/kf040.jpg" alt="画面 03:34" loading="lazy"><figcaption>画面 03:34</figcaption></figure>
+<p><span class="tx">在不同的州（美国）它也被称为一个房子的邮政编码。</span><span class="ts">03:35</span></p>
+<figure class="shot"><img src="img/P002/kf041.jpg" alt="画面 03:37" loading="lazy"><figcaption>画面 03:37</figcaption></figure>
+<p><span class="tx">而且邮政编码可能可以告诉你它步行的便利程度。</span><span class="ts">03:41</span></p>
+<figure class="shot"><img src="img/P002/kf042.jpg" alt="画面 03:43" loading="lazy"><figcaption>画面 03:43</figcaption></figure>
+<p><span class="tx">比如在这里生活是否便利？</span><span class="ts">03:49</span></p>
+<figure class="shot"><img src="img/P002/kf043.jpg" alt="画面 03:51" loading="lazy"><figcaption>画面 03:51</figcaption></figure>
+<p><span class="tx">像是走到杂货店方便么。</span><span class="ts">03:52</span></p>
+<p><span class="tx">能走到学校吗。</span><span class="ts">03:54</span></p>
+<p><span class="tx">而且有些人可能偏爱步行比较便利的街区。</span><span class="ts">03:56</span></p>
+<p><span class="tx">接下来邮政编码以及（街区）富裕程度。</span><span class="ts">03:58</span></p>
+<figure class="shot"><img src="img/P002/kf044.jpg" alt="画面 04:00" loading="lazy"><figcaption>画面 04:00</figcaption></figure>
+<p><span class="tx">在美国和其他国家都是这样的。</span><span class="ts">04:07</span></p>
+<figure class="shot"><img src="img/P002/kf045.jpg" alt="画面 04:09" loading="lazy"><figcaption>画面 04:09</figcaption></figure>
+<p><span class="tx">（这个可以）告诉你（附近）学校的质量好坏。</span><span class="ts">04:10</span></p>
+<figure class="shot"><img src="img/P002/kf046.jpg" alt="画面 04:12" loading="lazy"><figcaption>画面 04:12</figcaption></figure>
+<p><span class="tx">所以我画的每一个小圆圈都可以是这些 ReLU 函数。</span><span class="ts">04:14</span></p>
+<figure class="shot"><img src="img/P002/kf047.jpg" alt="画面 04:16" loading="lazy"><figcaption>画面 04:16</figcaption></figure>
+<p><span class="tx">线性整流函数或者一些别的非线性函数中的一个。</span><span class="ts">04:18</span></p>
+<figure class="shot"><img src="img/P002/kf048.jpg" alt="画面 04:20" loading="lazy"><figcaption>画面 04:20</figcaption></figure>
+<p><span class="tx">所以基于房间的大小卧室数目。</span><span class="ts">04:23</span></p>
+<p><span class="tx">你可以估计出家庭的大小（根据）他们的邮政编码估计步行便利性。</span><span class="ts">04:25</span></p>
+<figure class="shot"><img src="img/P002/kf049.jpg" alt="画面 04:27" loading="lazy"><figcaption>画面 04:27</figcaption></figure>
+<p><span class="tx">基于邮政编码和富裕程度可以估计（周围的）学校质量。</span><span class="ts">04:29</span></p>
+<figure class="shot"><img src="img/P002/kf050.jpg" alt="画面 04:31" loading="lazy"><figcaption>画面 04:31</figcaption></figure>
+<p><span class="tx">最后你估计察觉到了人们判断他们究竟要为了。</span><span class="ts">04:33</span></p>
+<figure class="shot"><img src="img/P002/kf051.jpg" alt="画面 04:35" loading="lazy"><figcaption>画面 04:35</figcaption></figure>
+<p><span class="tx">房子花多少钱是取决于他们究竟看重哪些东西。</span><span class="ts">04:36</span></p>
+<figure class="shot"><img src="img/P002/kf052.jpg" alt="画面 04:38" loading="lazy"><figcaption>画面 04:38</figcaption></figure>
+<p><span class="tx">在这个案例中（他们看重的是）房屋大小步行便利性以及学校质量。</span><span class="ts">04:39</span></p>
+<figure class="shot"><img src="img/P002/kf053.jpg" alt="画面 04:41" loading="lazy"><figcaption>画面 04:41</figcaption></figure>
+<p><span class="tx">（这些）都能帮助你去预测房价。</span><span class="ts">04:44</span></p>
+<p><span class="tx">所以在这个例子中 x 表示所有这四个输入（房屋大小卧室数量邮政编码富裕程度。</span><span class="ts">04:47</span></p>
+<figure class="shot"><img src="img/P002/kf054.jpg" alt="画面 04:49" loading="lazy"><figcaption>画面 04:49</figcaption></figure>
+<p><span class="tx">而 y 就是你试图去预测的价格。</span><span class="ts">04:54</span></p>
+<figure class="shot"><img src="img/P002/kf055.jpg" alt="画面 04:56" loading="lazy"><figcaption>画面 04:56</figcaption></figure>
+<p><span class="tx">所以通过堆叠一些单一神经元或者说我们之前的。</span><span class="ts">04:58</span></p>
+<figure class="shot"><img src="img/P002/kf056.jpg" alt="画面 05:00" loading="lazy"><figcaption>画面 05:00</figcaption></figure>
+<p><span class="tx">ppt 中的简单预测器我们可以得到一个稍微大些的神经网络。</span><span class="ts">05:04</span></p>
+<figure class="shot"><img src="img/P002/kf057.jpg" alt="画面 05:06" loading="lazy"><figcaption>画面 05:06</figcaption></figure>
+<p><span class="tx">你如何管理神经网络呢?就是说当你实现（搭建）它的时候。</span><span class="ts">05:08</span></p>
+<figure class="shot"><img src="img/P002/kf058.jpg" alt="画面 05:10" loading="lazy"><figcaption>画面 05:10</figcaption></figure>
+<p><span class="tx">你只需要给它你训练集中的大量的例子。</span><span class="ts">05:11</span></p>
+<figure class="shot"><img src="img/P002/kf059.jpg" alt="画面 05:13" loading="lazy"><figcaption>画面 05:13</figcaption></figure>
+<p><span class="tx">的输入 x 以及对应的输出 y。</span><span class="ts">05:16</span></p>
+<figure class="shot"><img src="img/P002/kf060.jpg" alt="画面 05:18" loading="lazy"><figcaption>画面 05:18</figcaption></figure>
+<p><span class="tx">而所有这些在中间的东西他们（神经网络）将会自己搞清楚。</span><span class="ts">05:21</span></p>
+<figure class="shot"><img src="img/P002/kf061.jpg" alt="画面 05:23" loading="lazy"><figcaption>画面 05:23</figcaption></figure>
+<p><span class="tx">所以你实际需要做的是这个。</span><span class="ts">05:26</span></p>
+<figure class="shot"><img src="img/P002/kf062.jpg" alt="画面 05:28" loading="lazy"><figcaption>画面 05:28</figcaption></figure>
+<p><span class="tx">这里你有一个有四个输入的神经网络。</span><span class="ts">05:30</span></p>
+<figure class="shot"><img src="img/P002/kf063.jpg" alt="画面 05:32" loading="lazy"><figcaption>画面 05:32</figcaption></figure>
+<p><span class="tx">所以输入特征可能是房屋大小卧室数量。</span><span class="ts">05:33</span></p>
+<figure class="shot"><img src="img/P002/kf064.jpg" alt="画面 05:35" loading="lazy"><figcaption>画面 05:35</figcaption></figure>
+<p><span class="tx">邮政编码以及居住地的富裕程度。</span><span class="ts">05:36</span></p>
+<figure class="shot"><img src="img/P002/kf065.jpg" alt="画面 05:38" loading="lazy"><figcaption>画面 05:38</figcaption></figure>
+<p><span class="tx">所以给定这些输入参数。</span><span class="ts">05:41</span></p>
+<p><span class="tx">神经网络的工作就是预测价格 y。</span><span class="ts">05:45</span></p>
+<figure class="shot"><img src="img/P002/kf066.jpg" alt="画面 05:47" loading="lazy"><figcaption>画面 05:47</figcaption></figure>
+<p><span class="tx">注意这里的每个小圆圈都叫做神经网络中的隐藏神经元。</span><span class="ts">05:51</span></p>
+<figure class="shot"><img src="img/P002/kf067.jpg" alt="画面 05:53" loading="lazy"><figcaption>画面 05:53</figcaption></figure>
+<p><span class="tx">其中的每一个神经元都将所有的四个特征当作输入。</span><span class="ts">05:56</span></p>
+<figure class="shot"><img src="img/P002/kf068.jpg" alt="画面 05:58" loading="lazy"><figcaption>画面 05:58</figcaption></figure>
+<p><span class="tx">所以举例来说与其说第一个节点代表家庭人数。</span><span class="ts">06:03</span></p>
+<figure class="shot"><img src="img/P002/kf069.jpg" alt="画面 06:05" loading="lazy"><figcaption>画面 06:05</figcaption></figure>
+<p><span class="tx">而家庭人数仅仅依赖于特征 x1和 x2。</span><span class="ts">06:09</span></p>
+<figure class="shot"><img src="img/P002/kf070.jpg" alt="画面 06:11" loading="lazy"><figcaption>画面 06:11</figcaption></figure>
+<p><span class="tx">不如说在神经网络中。</span><span class="ts">06:13</span></p>
+<p><span class="tx">神经网络自己来决定这些网络节点是什么。</span><span class="ts">06:16</span></p>
+<figure class="shot"><img src="img/P002/kf071.jpg" alt="画面 06:18" loading="lazy"><figcaption>画面 06:18</figcaption></figure>
+<p><span class="tx">我们将会给你所有的四个特征来完成你想要的任务。</span><span class="ts">06:19</span></p>
+<figure class="shot"><img src="img/P002/kf072.jpg" alt="画面 06:21" loading="lazy"><figcaption>画面 06:21</figcaption></figure>
+<p><span class="tx">所以我们称这一层为输入层。</span><span class="ts">06:22</span></p>
+<figure class="shot"><img src="img/P002/kf073.jpg" alt="画面 06:24" loading="lazy"><figcaption>画面 06:24</figcaption></figure>
+<p><span class="tx">在中间的这一层是全连接的。</span><span class="ts">06:27</span></p>
+<p><span class="tx">因为每一个输入特征（参数）都会连接。</span><span class="ts">06:29</span></p>
+<figure class="shot"><img src="img/P002/kf074.jpg" alt="画面 06:31" loading="lazy"><figcaption>画面 06:31</figcaption></figure>
+<p><span class="tx">中间层的每一个节点。</span><span class="ts">06:32</span></p>
+<p><span class="tx">而神经网络最重要的一点就是只要给定足够多的。</span><span class="ts">06:34</span></p>
+<figure class="shot"><img src="img/P002/kf075.jpg" alt="画面 06:36" loading="lazy"><figcaption>画面 06:36</figcaption></figure>
+<p><span class="tx">训练示例 x 和 y。</span><span class="ts">06:39</span></p>
+<figure class="shot"><img src="img/P002/kf076.jpg" alt="画面 06:41" loading="lazy"><figcaption>画面 06:41</figcaption></figure>
+<p><span class="tx">神经网络就能很好地拟合出一个函数来建立 x 和 y 之间的映射关系。</span><span class="ts">06:44</span></p>
+<figure class="shot"><img src="img/P002/kf077.jpg" alt="画面 06:46" loading="lazy"><figcaption>画面 06:46</figcaption></figure>
+<p><span class="tx">所以这就是最基本的神经网络。</span><span class="ts">06:49</span></p>
+<p><span class="tx">实际上当你建造了你自己的神经网络之后。</span><span class="ts">06:52</span></p>
+<p><span class="tx">你可能发现他们在监督学习中是最有用最强大的。</span><span class="ts">06:55</span></p>
+<p><span class="tx">所谓监督学习就是需要把一个输入 x 和一个输出 y 相对应起来。</span><span class="ts">06:58</span></p>
+<p><span class="tx">就像我们刚才看到的房屋价格预测示例。</span><span class="ts">07:02</span></p>
+<p><span class="tx">在下一个视频中让我们一起看更多的关于监督学习的例子。</span><span class="ts">07:07</span></p>
+<p><span class="tx">针对其中的一些例子你可能会发现神经网络。</span><span class="ts">07:12</span></p>
+</main>
+<nav class="pager"><a href="P001.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P003.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 104 个带时间戳的段落、77 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P001.html" title="上一讲">↑</a><a href="P003.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 20 讲 2.14 向量化逻辑回归的梯度输出 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程一 神经网络和深度学习</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 20 讲 2.14 向量化逻辑回归的梯度输出</h1>
+<p class="lead"><span>课程一 神经网络和深度学习</span><span>第二周</span><span>9:38</span><span>分 P 20</span><span>106 段</span><span>75 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P019.html">← 上一讲</a><span class="mid">第 20 / 184 讲</span><a class="next" href="P021.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">在上一节课中。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P020/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">你已经看到如何通过向量化计算预测。</span><span class="ts">00:02</span></p>
+<figure class="shot"><img src="img/P020/kf002.jpg" alt="画面 00:04" loading="lazy"><figcaption>画面 00:04</figcaption></figure>
+<p><span class="tx">同时计算出整个训练集的激活值 a。</span><span class="ts">00:06</span></p>
+<figure class="shot"><img src="img/P020/kf003.jpg" alt="画面 00:08" loading="lazy"><figcaption>画面 00:08</figcaption></figure>
+<p><span class="tx">在这个视频中你将看到如何使用向量化。</span><span class="ts">00:12</span></p>
+<p><span class="tx">计算全部 m 个训练样本的梯度。</span><span class="ts">00:15</span></p>
+<p><span class="tx">强调一下是同时计算。</span><span class="ts">00:20</span></p>
+<p><span class="tx">在本视频的末尾。</span><span class="ts">00:22</span></p>
+<p><span class="tx">我们会将之前讲的结合起来。</span><span class="ts">00:23</span></p>
+<figure class="shot"><img src="img/P020/kf004.jpg" alt="画面 00:24" loading="lazy"><figcaption>画面 00:24</figcaption></figure>
+<p><span class="tx">展示如何非常高效地实现逻辑回归。</span><span class="ts">00:27</span></p>
+<figure class="shot"><img src="img/P020/kf005.jpg" alt="画面 00:29" loading="lazy"><figcaption>画面 00:29</figcaption></figure>
+<p><span class="tx">你也许记得在讲梯度计算时。</span><span class="ts">00:30</span></p>
+<figure class="shot"><img src="img/P020/kf006.jpg" alt="画面 00:32" loading="lazy"><figcaption>画面 00:32</figcaption></figure>
+<p><span class="tx">计算第一个样本的 dz_（1）的步骤。</span><span class="ts">00:33</span></p>
+<figure class="shot"><img src="img/P020/kf007.jpg" alt="画面 00:39" loading="lazy"><figcaption>画面 00:39</figcaption></figure>
+<p><span class="tx">如此对所有 m 个训练样本进行同样的计算。</span><span class="ts">00:53</span></p>
+<figure class="shot"><img src="img/P020/kf008.jpg" alt="画面 00:55" loading="lazy"><figcaption>画面 00:55</figcaption></figure>
+<p><span class="tx">然后我们可以定义一个新变量。</span><span class="ts">00:57</span></p>
+<figure class="shot"><img src="img/P020/kf009.jpg" alt="画面 00:59" loading="lazy"><figcaption>画面 00:59</figcaption></figure>
+<p><span class="tx">注意所有 dz 横向排列。</span><span class="ts">01:09</span></p>
+<p><span class="tx">所以这是一个1乘 m 的矩阵也可以说是一个 m 维行向量。</span><span class="ts">01:14</span></p>
+<figure class="shot"><img src="img/P020/kf010.jpg" alt="画面 01:16" loading="lazy"><figcaption>画面 01:16</figcaption></figure>
+<p><span class="tx">回想一下在之前的幻灯片中。</span><span class="ts">01:22</span></p>
+<p><span class="tx">我们已经了解了如何计算 A 即 A=[a^（1).a 个（m。</span><span class="ts">01:24</span></p>
+<figure class="shot"><img src="img/P020/kf011.jpg" alt="画面 01:26" loading="lazy"><figcaption>画面 01:26</figcaption></figure>
+<figure class="shot"><img src="img/P020/kf012.jpg" alt="画面 01:31" loading="lazy"><figcaption>画面 01:31</figcaption></figure>
+<p><span class="tx">它们也是横向排列的。</span><span class="ts">01:37</span></p>
+<figure class="shot"><img src="img/P020/kf013.jpg" alt="画面 01:39" loading="lazy"><figcaption>画面 01:39</figcaption></figure>
+<p><span class="tx">那么基于这些定义。</span><span class="ts">01:40</span></p>
+<p><span class="tx">你也许会发现我们可以这样计算 dZ。</span><span class="ts">01:43</span></p>
+<p><span class="tx">dZ=A-Y 这等同于。</span><span class="ts">01:47</span></p>
+<figure class="shot"><img src="img/P020/kf014.jpg" alt="画面 01:49" loading="lazy"><figcaption>画面 01:49</figcaption></figure>
+<p><span class="tx">以此类推。</span><span class="ts">01:56</span></p>
+<p><span class="tx">这里的第一个元素 a 个（1）-y^（1）就是 dz^（1。</span><span class="ts">02:00</span></p>
+<figure class="shot"><img src="img/P020/kf015.jpg" alt="画面 02:02" loading="lazy"><figcaption>画面 02:02</figcaption></figure>
+<p><span class="tx">第二个元素就是 dz 个（2）等等。</span><span class="ts">02:07</span></p>
+<figure class="shot"><img src="img/P020/kf016.jpg" alt="画面 02:09" loading="lazy"><figcaption>画面 02:09</figcaption></figure>
+<p><span class="tx">所以仅需要一行代码。</span><span class="ts">02:12</span></p>
+<p><span class="tx">你就可以同时完成这所有的计算。</span><span class="ts">02:14</span></p>
+<p><span class="tx">在之前的实现中。</span><span class="ts">02:21</span></p>
+<p><span class="tx">我们已经去掉了一个 for 循环但是。</span><span class="ts">02:24</span></p>
+<figure class="shot"><img src="img/P020/kf017.jpg" alt="画面 02:26" loading="lazy"><figcaption>画面 02:26</figcaption></figure>
+<p><span class="tx">我们仍然有一个遍历训练集的循环。</span><span class="ts">02:28</span></p>
+<figure class="shot"><img src="img/P020/kf018.jpg" alt="画面 02:30" loading="lazy"><figcaption>画面 02:30</figcaption></figure>
+<p><span class="tx">我们将 dw 初始化为0向量。</span><span class="ts">02:32</span></p>
+<figure class="shot"><img src="img/P020/kf019.jpg" alt="画面 02:34" loading="lazy"><figcaption>画面 02:34</figcaption></figure>
+<p><span class="tx">但是我们还是需要遍历训练样本。</span><span class="ts">02:36</span></p>
+<figure class="shot"><img src="img/P020/kf020.jpg" alt="画面 02:38" loading="lazy"><figcaption>画面 02:38</figcaption></figure>
+<figure class="shot"><img src="img/P020/kf021.jpg" alt="画面 02:41" loading="lazy"><figcaption>画面 02:41</figcaption></figure>
+<p><span class="tx">对第二个训练样本计算 dw+=x^（2）*dz^（2）等等。</span><span class="ts">02:43</span></p>
+<figure class="shot"><img src="img/P020/kf022.jpg" alt="画面 02:45" loading="lazy"><figcaption>画面 02:45</figcaption></figure>
+<p><span class="tx">我们重复 m 次接着计算 dw/=m 对于 b 也类似。</span><span class="ts">02:51</span></p>
+<figure class="shot"><img src="img/P020/kf023.jpg" alt="画面 02:53" loading="lazy"><figcaption>画面 02:53</figcaption></figure>
+<p><span class="tx">db 被初始化为0向量然后 db+=dz^（1。</span><span class="ts">02:57</span></p>
+<figure class="shot"><img src="img/P020/kf024.jpg" alt="画面 02:59" loading="lazy"><figcaption>画面 02:59</figcaption></figure>
+<figure class="shot"><img src="img/P020/kf025.jpg" alt="画面 03:06" loading="lazy"><figcaption>画面 03:06</figcaption></figure>
+<p><span class="tx">接着计算 db/m 这就是我们在之前的实现中做的。</span><span class="ts">03:10</span></p>
+<figure class="shot"><img src="img/P020/kf026.jpg" alt="画面 03:12" loading="lazy"><figcaption>画面 03:12</figcaption></figure>
+<p><span class="tx">我们已经去掉了一个 for 循环。</span><span class="ts">03:17</span></p>
+<p><span class="tx">至少现在 dw 是个向量了然后我们分别。</span><span class="ts">03:19</span></p>
+<figure class="shot"><img src="img/P020/kf027.jpg" alt="画面 03:21" loading="lazy"><figcaption>画面 03:21</figcaption></figure>
+<p><span class="tx">更新 dw1和 dw_2等等。</span><span class="ts">03:26</span></p>
+<p><span class="tx">我们去掉了这个 for 循环。</span><span class="ts">03:27</span></p>
+<figure class="shot"><img src="img/P020/kf028.jpg" alt="画面 03:28" loading="lazy"><figcaption>画面 03:28</figcaption></figure>
+<p><span class="tx">但还有个 for 循环用于遍历训练集中的 m 个样本。</span><span class="ts">03:30</span></p>
+<figure class="shot"><img src="img/P020/kf029.jpg" alt="画面 03:32" loading="lazy"><figcaption>画面 03:32</figcaption></figure>
+<p><span class="tx">让我们通过如下的操作把它们向量化。</span><span class="ts">03:34</span></p>
+<figure class="shot"><img src="img/P020/kf030.jpg" alt="画面 03:36" loading="lazy"><figcaption>画面 03:36</figcaption></figure>
+<p><span class="tx">我们要做的是。</span><span class="ts">03:37</span></p>
+<p><span class="tx">对于计算 db 的向量化的实现。</span><span class="ts">03:39</span></p>
+<figure class="shot"><img src="img/P020/kf031.jpg" alt="画面 03:41" loading="lazy"><figcaption>画面 03:41</figcaption></figure>
+<p><span class="tx">只需要对这些 dz 求和然后除以 m。</span><span class="ts">03:43</span></p>
+<figure class="shot"><img src="img/P020/kf032.jpg" alt="画面 03:45" loading="lazy"><figcaption>画面 03:45</figcaption></figure>
+<p><span class="tx">比一即 dB 等于1/m 乘以。</span><span class="ts">03:48</span></p>
+<p><span class="tx">所有的 dz 组成了一个行向量。</span><span class="ts">03:57</span></p>
+<p><span class="tx">你只需要使用。</span><span class="ts">04:05</span></p>
+<p><span class="tx">你只要把这个变量传给 np.sumO 函数。</span><span class="ts">04:13</span></p>
+<p><span class="tx">就可以得到 db。</span><span class="ts">04:16</span></p>
+<p><span class="tx">那么 dw 呢。</span><span class="ts">04:20</span></p>
+<p><span class="tx">这里先给出正确的公式以确保我们做的是正确的。</span><span class="ts">04:23</span></p>
+<figure class="shot"><img src="img/P020/kf033.jpg" alt="画面 04:25" loading="lazy"><figcaption>画面 04:25</figcaption></figure>
+<p><span class="tx">dw 的公式就是。</span><span class="ts">04:27</span></p>
+<figure class="shot"><img src="img/P020/kf034.jpg" alt="画面 04:29" loading="lazy"><figcaption>画面 04:29</figcaption></figure>
+<p><span class="tx">从让我们看看这样写的原因。</span><span class="ts">04:35</span></p>
+<figure class="shot"><img src="img/P020/kf035.jpg" alt="画面 04:37" loading="lazy"><figcaption>画面 04:37</figcaption></figure>
+<p><span class="tx">这等于1/m 乘以 X 矩阵。</span><span class="ts">04:38</span></p>
+<p><span class="tx">X 矩阵是由×^（1）到×^（m）按列堆叠起来的。</span><span class="ts">04:42</span></p>
+<figure class="shot"><img src="img/P020/kf036.jpg" alt="画面 04:44" loading="lazy"><figcaption>画面 04:44</figcaption></figure>
+<figure class="shot"><img src="img/P020/kf037.jpg" alt="画面 04:51" loading="lazy"><figcaption>画面 04:51</figcaption></figure>
+<p><span class="tx">如果你清楚这个矩阵乘以这个向量的结果。</span><span class="ts">04:57</span></p>
+<figure class="shot"><img src="img/P020/kf038.jpg" alt="画面 04:59" loading="lazy"><figcaption>画面 04:59</figcaption></figure>
+<p><span class="tx">这等于。</span><span class="ts">05:01</span></p>
+<figure class="shot"><img src="img/P020/kf039.jpg" alt="画面 05:03" loading="lazy"><figcaption>画面 05:03</figcaption></figure>
+<p><span class="tx">这是一个 n 乘1的向量也就是你得到的最终结果。</span><span class="ts">05:13</span></p>
+<figure class="shot"><img src="img/P020/kf040.jpg" alt="画面 05:15" loading="lazy"><figcaption>画面 05:15</figcaption></figure>
+<p><span class="tx">因为 dw 中包括了这些。</span><span class="ts">05:22</span></p>
+<figure class="shot"><img src="img/P020/kf041.jpg" alt="画面 05:24" loading="lazy"><figcaption>画面 05:24</figcaption></figure>
+<p><span class="tx">x(*dz（然后把它们加起来。</span><span class="ts">05:25</span></p>
+<figure class="shot"><img src="img/P020/kf042.jpg" alt="画面 05:27" loading="lazy"><figcaption>画面 05:27</figcaption></figure>
+<p><span class="tx">这就是这个矩阵和向量的乘法所做的。</span><span class="ts">05:28</span></p>
+<figure class="shot"><img src="img/P020/kf043.jpg" alt="画面 05:30" loading="lazy"><figcaption>画面 05:30</figcaption></figure>
+<p><span class="tx">只要一行代码你就可以计算出 dw。</span><span class="ts">05:33</span></p>
+<figure class="shot"><img src="img/P020/kf044.jpg" alt="画面 05:35" loading="lazy"><figcaption>画面 05:35</figcaption></figure>
+<p><span class="tx">计算导数的向量化实现方法如下。</span><span class="ts">05:36</span></p>
+<figure class="shot"><img src="img/P020/kf045.jpg" alt="画面 05:38" loading="lazy"><figcaption>画面 05:38</figcaption></figure>
+<p><span class="tx">你可以用这一行来实现 db 的计算。</span><span class="ts">05:40</span></p>
+<figure class="shot"><img src="img/P020/kf046.jpg" alt="画面 05:42" loading="lazy"><figcaption>画面 05:42</figcaption></figure>
+<p><span class="tx">用这一行来实现 dw 的计算注意我们没有在训练集上使用 for 循环。</span><span class="ts">05:45</span></p>
+<figure class="shot"><img src="img/P020/kf047.jpg" alt="画面 05:47" loading="lazy"><figcaption>画面 05:47</figcaption></figure>
+<p><span class="tx">你现在就可以计算参数的更新了。</span><span class="ts">05:51</span></p>
+<figure class="shot"><img src="img/P020/kf048.jpg" alt="画面 05:53" loading="lazy"><figcaption>画面 05:53</figcaption></figure>
+<p><span class="tx">十=d 现在我们总结一下看看到底应该如何实现逻辑回归。</span><span class="ts">05:56</span></p>
+<figure class="shot"><img src="img/P020/kf049.jpg" alt="画面 06:00" loading="lazy"><figcaption>画面 06:00</figcaption></figure>
+<p><span class="tx">这是我们原来的。</span><span class="ts">06:02</span></p>
+<p><span class="tx">d 非常低效没有向量化的实现。</span><span class="ts">06:03</span></p>
+<figure class="shot"><img src="img/P020/kf050.jpg" alt="画面 06:04" loading="lazy"><figcaption>画面 06:04</figcaption></figure>
+<p><span class="tx">在前一个视频中我们首先做的是去掉这一堆。</span><span class="ts">06:08</span></p>
+<figure class="shot"><img src="img/P020/kf051.jpg" alt="画面 06:10" loading="lazy"><figcaption>画面 06:10</figcaption></figure>
+<p><span class="tx">十=不用循环遍历。</span><span class="ts">06:12</span></p>
+<figure class="shot"><img src="img/P020/kf052.jpg" alt="画面 06:14" loading="lazy"><figcaption>画面 06:14</figcaption></figure>
+<figure class="shot"><img src="img/P020/kf053.jpg" alt="画面 06:18" loading="lazy"><figcaption>画面 06:18</figcaption></figure>
+<p><span class="tx">其中 x 个（）是一个向量。</span><span class="ts">06:24</span></p>
+<figure class="shot"><img src="img/P020/kf054.jpg" alt="画面 06:26" loading="lazy"><figcaption>画面 06:26</figcaption></figure>
+<p><span class="tx">.dw1/m，现在我们不仅要摆脱下面的这个循环。</span><span class="ts">06:29</span></p>
+<p><span class="tx">十=还要消灭掉这个 for 循环。</span><span class="ts">06:32</span></p>
+<figure class="shot"><img src="img/P020/kf055.jpg" alt="画面 06:34" loading="lazy"><figcaption>画面 06:34</figcaption></figure>
+<p><span class="tx">你要做的是。</span><span class="ts">06:37</span></p>
+<p><span class="tx">d 通过前面幻灯片得到的结果。</span><span class="ts">06:39</span></p>
+<p><span class="tx">d 你会得到。</span><span class="ts">06:43</span></p>
+<figure class="shot"><img src="img/P020/kf056.jpg" alt="画面 06:49" loading="lazy"><figcaption>画面 06:49</figcaption></figure>
+<figure class="shot"><img src="img/P020/kf057.jpg" alt="画面 07:00" loading="lazy"><figcaption>画面 07:00</figcaption></figure>
+<p><span class="tx">你已经对所有 i 完成了这些计算。</span><span class="ts">07:08</span></p>
+<figure class="shot"><img src="img/P020/kf058.jpg" alt="画面 07:10" loading="lazy"><figcaption>画面 07:10</figcaption></figure>
+<p><span class="tx">d 在前面的幻灯片的下一步中。</span><span class="ts">07:13</span></p>
+<p><span class="tx">我们知道你还应该计算 dZ=A-Y。</span><span class="ts">07:15</span></p>
+<figure class="shot"><img src="img/P020/kf059.jpg" alt="画面 07:17" loading="lazy"><figcaption>画面 07:17</figcaption></figure>
+<p><span class="tx">就对所有完成了这步计算。</span><span class="ts">07:22</span></p>
+<figure class="shot"><img src="img/P020/kf060.jpg" alt="画面 07:27" loading="lazy"><figcaption>画面 07:27</figcaption></figure>
+<p><span class="tx">=.dw1/m 至此你已经完成了前向传播和反向传播。</span><span class="ts">07:44</span></p>
+<figure class="shot"><img src="img/P020/kf061.jpg" alt="画面 07:46" loading="lazy"><figcaption>画面 07:46</figcaption></figure>
+<p><span class="tx">dw/完成了对所有 m 个训练样本的预测和求导。</span><span class="ts">07:50</span></p>
+<figure class="shot"><img src="img/P020/kf062.jpg" alt="画面 07:52" loading="lazy"><figcaption>画面 07:52</figcaption></figure>
+<p><span class="tx">并且没有使用一个 for 循环。</span><span class="ts">07:53</span></p>
+<figure class="shot"><img src="img/P020/kf063.jpg" alt="画面 07:55" loading="lazy"><figcaption>画面 07:55</figcaption></figure>
+<p><span class="tx">然后更新梯度下降参数。</span><span class="ts">07:58</span></p>
+<figure class="shot"><img src="img/P020/kf064.jpg" alt="画面 08:07" loading="lazy"><figcaption>画面 08:07</figcaption></figure>
+<p><span class="tx">dw 有时候这里会有一个冒号表示这是一个赋值操作。</span><span class="ts">08:12</span></p>
+<figure class="shot"><img src="img/P020/kf065.jpg" alt="画面 08:14" loading="lazy"><figcaption>画面 08:14</figcaption></figure>
+<p><span class="tx">但是我前后对这个符号的使用可能并不一致三。</span><span class="ts">08:18</span></p>
+<figure class="shot"><img src="img/P020/kf066.jpg" alt="画面 08:20" loading="lazy"><figcaption>画面 08:20</figcaption></figure>
+<p><span class="tx">d 有了这些。</span><span class="ts">08:22</span></p>
+<figure class="shot"><img src="img/P020/kf067.jpg" alt="画面 08:24" loading="lazy"><figcaption>画面 08:24</figcaption></figure>
+<p><span class="tx">dw1/你就实现了逻辑回归梯度下降的一次迭代。</span><span class="ts">08:26</span></p>
+<figure class="shot"><img src="img/P020/kf068.jpg" alt="画面 08:28" loading="lazy"><figcaption>画面 08:28</figcaption></figure>
+<p><span class="tx">d 虽然我之前说过我们要尽量。</span><span class="ts">08:30</span></p>
+<figure class="shot"><img src="img/P020/kf069.jpg" alt="画面 08:32" loading="lazy"><figcaption>画面 08:32</figcaption></figure>
+<p><span class="tx">避免使用显式的 for 循环。</span><span class="ts">08:33</span></p>
+<p><span class="tx">但如果要实现梯度下降的多次送代。</span><span class="ts">08:36</span></p>
+<p><span class="tx">dw 那么你仍然需要使用 for 循环去送代指定的次数。</span><span class="ts">08:39</span></p>
+<figure class="shot"><img src="img/P020/kf070.jpg" alt="画面 08:41" loading="lazy"><figcaption>画面 08:41</figcaption></figure>
+<p><span class="tx">如果你想让梯度下降送代1000次。</span><span class="ts">08:43</span></p>
+<figure class="shot"><img src="img/P020/kf071.jpg" alt="画面 08:45" loading="lazy"><figcaption>画面 08:45</figcaption></figure>
+<p><span class="tx">dw 你可能还是需要一个 for 循环来迭代指定的次数。</span><span class="ts">08:48</span></p>
+<figure class="shot"><img src="img/P020/kf072.jpg" alt="画面 08:50" loading="lazy"><figcaption>画面 08:50</figcaption></figure>
+<p><span class="tx">像这个最外面的 for 循环。</span><span class="ts">08:54</span></p>
+<p><span class="tx">我认为没有办法能把它也去掉。</span><span class="ts">08:56</span></p>
+<figure class="shot"><img src="img/P020/kf073.jpg" alt="画面 08:58" loading="lazy"><figcaption>画面 08:58</figcaption></figure>
+<p><span class="tx">不过我还是觉得不使用 for 循环。</span><span class="ts">09:00</span></p>
+<figure class="shot"><img src="img/P020/kf074.jpg" alt="画面 09:02" loading="lazy"><figcaption>画面 09:02</figcaption></figure>
+<p><span class="tx">=.dw/m 就能实现梯度下降的一个迭代这很 cool。</span><span class="ts">09:03</span></p>
+<figure class="shot"><img src="img/P020/kf075.jpg" alt="画面 09:05" loading="lazy"><figcaption>画面 09:05</figcaption></figure>
+<p><span class="tx">十现在你得到了一个高度向量化。</span><span class="ts">09:08</span></p>
+<p><span class="tx">且非常高效的逻辑回归的梯度下降算法。</span><span class="ts">09:10</span></p>
+<p><span class="tx">一在下个视频中我还想讨论一些细节。</span><span class="ts">09:15</span></p>
+<p><span class="tx">一这里简单一提这种技术称为广播。</span><span class="ts">09:19</span></p>
+<p><span class="tx">十广播是 Python 和 Numpy 提供的一种。</span><span class="ts">09:25</span></p>
+<p><span class="tx">十能够使特定代码更加高效的技术。</span><span class="ts">09:29</span></p>
+<p><span class="tx">十我们将在下个视频中学习关于广播的更多细节。</span><span class="ts">09:33</span></p>
+</main>
+<nav class="pager"><a href="P019.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P021.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 106 个带时间戳的段落、75 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P019.html" title="上一讲">↑</a><a href="P021.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

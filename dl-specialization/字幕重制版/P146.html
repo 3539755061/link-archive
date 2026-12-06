@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 146 讲 4.9 内容代价函数 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程四 卷积神经网络</span><span class="sep">›</span><span>第四周</span></p>
+<h1>第 146 讲 4.9 内容代价函数</h1>
+<p class="lead"><span>课程四 卷积神经网络</span><span>第四周</span><span>3:37</span><span>分 P 146</span><span>57 段</span><span>34 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P145.html">← 上一讲</a><span class="mid">第 146 / 184 讲</span><a class="next" href="P147.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">神经风格转移的代价函数。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P146/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">由内容代价部分和风格代价部分组成。</span><span class="ts">00:04</span></p>
+<p><span class="tx">让我们从内容代价部分的定义开始说起。</span><span class="ts">00:08</span></p>
+<figure class="shot"><img src="img/P146/kf002.jpg" alt="画面 00:10" loading="lazy"><figcaption>画面 00:10</figcaption></figure>
+<p><span class="tx">回忆一下，这个是神经风格转移算法的全局代价函数。</span><span class="ts">00:12</span></p>
+<figure class="shot"><img src="img/P146/kf003.jpg" alt="画面 00:14" loading="lazy"><figcaption>画面 00:14</figcaption></figure>
+<p><span class="tx">那么，让我们先来弄清楚什么是内容代价函数。</span><span class="ts">00:18</span></p>
+<figure class="shot"><img src="img/P146/kf004.jpg" alt="画面 00:20" loading="lazy"><figcaption>画面 00:20</figcaption></figure>
+<p><span class="tx">假设你可以用隐藏层来1来计算内容代价。</span><span class="ts">00:22</span></p>
+<figure class="shot"><img src="img/P146/kf005.jpg" alt="画面 00:25" loading="lazy"><figcaption>画面 00:25</figcaption></figure>
+<p><span class="tx">若一是非常小的数字，比如你用隐藏层1。</span><span class="ts">00:27</span></p>
+<figure class="shot"><img src="img/P146/kf006.jpg" alt="画面 00:29" loading="lazy"><figcaption>画面 00:29</figcaption></figure>
+<p><span class="tx">那么它会让你得到。</span><span class="ts">00:31</span></p>
+<figure class="shot"><img src="img/P146/kf007.jpg" alt="画面 00:33" loading="lazy"><figcaption>画面 00:33</figcaption></figure>
+<p><span class="tx">一个在像素值上与你的内容图像非常接近的图像。</span><span class="ts">00:35</span></p>
+<figure class="shot"><img src="img/P146/kf008.jpg" alt="画面 00:37" loading="lazy"><figcaption>画面 00:37</figcaption></figure>
+<p><span class="tx">然而，若你使用一个非常深的层。</span><span class="ts">00:38</span></p>
+<p><span class="tx">那么，它会问你，比如。</span><span class="ts">00:40</span></p>
+<figure class="shot"><img src="img/P146/kf009.jpg" alt="画面 00:40" loading="lazy"><figcaption>画面 00:40</figcaption></figure>
+<p><span class="tx">你的内容图像里面是否有一只狗。</span><span class="ts">00:42</span></p>
+<p><span class="tx">然后确保你生成的图像的某处有一只狗。</span><span class="ts">00:44</span></p>
+<figure class="shot"><img src="img/P146/kf010.jpg" alt="画面 00:46" loading="lazy"><figcaption>画面 00:46</figcaption></figure>
+<p><span class="tx">所以，在实践中，隐藏层的数目，我会选择两者之间。</span><span class="ts">00:47</span></p>
+<figure class="shot"><img src="img/P146/kf011.jpg" alt="画面 00:49" loading="lazy"><figcaption>画面 00:49</figcaption></figure>
+<p><span class="tx">这样的话，这个神经网络就既不会太浅，也不会太深。</span><span class="ts">00:51</span></p>
+<p><span class="tx">并且，由于这些是你自己计划的。</span><span class="ts">00:53</span></p>
+<figure class="shot"><img src="img/P146/kf012.jpg" alt="画面 00:55" loading="lazy"><figcaption>画面 00:55</figcaption></figure>
+<p><span class="tx">在本周结束的练习题中。</span><span class="ts">00:56</span></p>
+<p><span class="tx">我会给你留一些暗示。</span><span class="ts">00:59</span></p>
+<p><span class="tx">在具体的例子和练习中。</span><span class="ts">01:02</span></p>
+<p><span class="tx">但是，通常我会选择。</span><span class="ts">01:05</span></p>
+<p><span class="tx">在这个神经网络中间的某处。</span><span class="ts">01:07</span></p>
+<p><span class="tx">不会太浅，也不太深。</span><span class="ts">01:10</span></p>
+<p><span class="tx">你可以使用一个已经预训练过的卷积网络。</span><span class="ts">01:13</span></p>
+<figure class="shot"><img src="img/P146/kf013.jpg" alt="画面 01:15" loading="lazy"><figcaption>画面 01:15</figcaption></figure>
+<p><span class="tx">例如 VGG 网络。</span><span class="ts">01:16</span></p>
+<p><span class="tx">或者用其他的神经网络也行。</span><span class="ts">01:18</span></p>
+<figure class="shot"><img src="img/P146/kf014.jpg" alt="画面 01:18" loading="lazy"><figcaption>画面 01:18</figcaption></figure>
+<p><span class="tx">现在，你要去测量。</span><span class="ts">01:20</span></p>
+<p><span class="tx">在给定的内容图像（C）和生成的图像（G）之间。</span><span class="ts">01:23</span></p>
+<figure class="shot"><img src="img/P146/kf015.jpg" alt="画面 01:25" loading="lazy"><figcaption>画面 01:25</figcaption></figure>
+<p><span class="tx">他们在内容上的相似程度。</span><span class="ts">01:27</span></p>
+<figure class="shot"><img src="img/P146/kf016.jpg" alt="画面 01:29" loading="lazy"><figcaption>画面 01:29</figcaption></figure>
+<p><span class="tx">所以，我们令这个。</span><span class="ts">01:30</span></p>
+<figure class="shot"><img src="img/P146/kf017.jpg" alt="画面 01:34" loading="lazy"><figcaption>画面 01:34</figcaption></figure>
+<p><span class="tx">对应图像 C 和 G。</span><span class="ts">01:40</span></p>
+<figure class="shot"><img src="img/P146/kf018.jpg" alt="画面 01:42" loading="lazy"><figcaption>画面 01:42</figcaption></figure>
+<p><span class="tx">若这两个激活因子很接近。</span><span class="ts">01:43</span></p>
+<figure class="shot"><img src="img/P146/kf019.jpg" alt="画面 01:46" loading="lazy"><figcaption>画面 01:46</figcaption></figure>
+<p><span class="tx">那么，可以认为，这两个图像在内容上有相似性。</span><span class="ts">01:47</span></p>
+<figure class="shot"><img src="img/P146/kf020.jpg" alt="画面 01:49" loading="lazy"><figcaption>画面 01:49</figcaption></figure>
+<p><span class="tx">所以，我们将要做的是。</span><span class="ts">01:53</span></p>
+<figure class="shot"><img src="img/P146/kf021.jpg" alt="画面 01:55" loading="lazy"><figcaption>画面 01:55</figcaption></figure>
+<p><span class="tx">两个激活因子的差异程度。</span><span class="ts">02:02</span></p>
+<p><span class="tx">【了所以，我们将用这个元素级别的差异。</span><span class="ts">02:06</span></p>
+<figure class="shot"><img src="img/P146/kf022.jpg" alt="画面 02:08" loading="lazy"><figcaption>画面 02:08</figcaption></figure>
+<p><span class="tx">在隐藏层 I 之间的差异。</span><span class="ts">02:09</span></p>
+<p><span class="tx">比较当你传入内容图像。</span><span class="ts">02:13</span></p>
+<p><span class="tx">和传入生成图像的区别。</span><span class="ts">02:15</span></p>
+<figure class="shot"><img src="img/P146/kf023.jpg" alt="画面 02:17" loading="lazy"><figcaption>画面 02:17</figcaption></figure>
+<p><span class="tx">将这个差的模平方。</span><span class="ts">02:18</span></p>
+<p><span class="tx">并且，你有没有没正则化（归一化）常数都可以。</span><span class="ts">02:20</span></p>
+<figure class="shot"><img src="img/P146/kf024.jpg" alt="画面 02:22" loading="lazy"><figcaption>画面 02:22</figcaption></figure>
+<p><span class="tx">所以，这仅仅是其中的两个或者别的什么。</span><span class="ts">02:24</span></p>
+<p><span class="tx">这点影响不大，因为它可以被超参数 alpha 调整。</span><span class="ts">02:26</span></p>
+<figure class="shot"><img src="img/P146/kf025.jpg" alt="画面 02:28" loading="lazy"><figcaption>画面 02:28</figcaption></figure>
+<p><span class="tx">所以，明确一下。</span><span class="ts">02:32</span></p>
+<p><span class="tx">在使用这个定义时，就像编入向量一样。</span><span class="ts">02:38</span></p>
+<p><span class="tx">然后，它会变成这两个量12模的平方根。</span><span class="ts">02:43</span></p>
+<figure class="shot"><img src="img/P146/kf026.jpg" alt="画面 02:45" loading="lazy"><figcaption>画面 02:45</figcaption></figure>
+<p><span class="tx">在你把这两个量都编入向量之后。</span><span class="ts">02:48</span></p>
+<figure class="shot"><img src="img/P146/kf027.jpg" alt="画面 02:50" loading="lazy"><figcaption>画面 02:50</figcaption></figure>
+<p><span class="tx">这些真的只是按元素。</span><span class="ts">02:52</span></p>
+<p><span class="tx">将这两个激活因子的差异平方进行求和。</span><span class="ts">02:55</span></p>
+<figure class="shot"><img src="img/P146/kf028.jpg" alt="画面 02:57" loading="lazy"><figcaption>画面 02:57</figcaption></figure>
+<p><span class="tx">但是，它也仅仅是按元素。</span><span class="ts">03:00</span></p>
+<figure class="shot"><img src="img/P146/kf029.jpg" alt="画面 03:02" loading="lazy"><figcaption>画面 03:02</figcaption></figure>
+<p><span class="tx">在隐藏层 I 中的图像 C 和图像 G 的激活因子。</span><span class="ts">03:03</span></p>
+<figure class="shot"><img src="img/P146/kf030.jpg" alt="画面 03:05" loading="lazy"><figcaption>画面 03:05</figcaption></figure>
+<p><span class="tx">差的异平方求和。2所以。</span><span class="ts">03:07</span></p>
+<figure class="shot"><img src="img/P146/kf031.jpg" alt="画面 03:09" loading="lazy"><figcaption>画面 03:09</figcaption></figure>
+<p><span class="tx">在之后你对 JG）使用梯度下降法来求 G 一。</span><span class="ts">03:12</span></p>
+<figure class="shot"><img src="img/P146/kf032.jpg" alt="画面 03:14" loading="lazy"><figcaption>画面 03:14</figcaption></figure>
+<p><span class="tx">以使全局代价值比较低。</span><span class="ts">03:18</span></p>
+<p><span class="tx">这会激励这个算法去找到一个图像 G。</span><span class="ts">03:20</span></p>
+<figure class="shot"><img src="img/P146/kf033.jpg" alt="画面 03:22" loading="lazy"><figcaption>画面 03:22</figcaption></figure>
+<p><span class="tx">以使这些隐藏层激活因子和你的内容图像比较接近。</span><span class="ts">03:24</span></p>
+<figure class="shot"><img src="img/P146/kf034.jpg" alt="画面 03:26" loading="lazy"><figcaption>画面 03:26</figcaption></figure>
+<p><span class="tx">所以，这就是如何在神经风格转移算法中定义内容代价函数。</span><span class="ts">03:30</span></p>
+<p><span class="tx">接下来，让我们来看看风格代价函数的定义。</span><span class="ts">03:34</span></p>
+</main>
+<nav class="pager"><a href="P145.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P147.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 57 个带时间戳的段落、34 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P145.html" title="上一讲">↑</a><a href="P147.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

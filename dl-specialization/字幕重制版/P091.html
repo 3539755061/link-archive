@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 91 讲 2.1 进行误差分析 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程三 结构化机器学习项目</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 91 讲 2.1 进行误差分析</h1>
+<p class="lead"><span>课程三 结构化机器学习项目</span><span>第二周</span><span>10:32</span><span>分 P 91</span><span>166 段</span><span>81 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P090.html">← 上一讲</a><span class="mid">第 91 / 184 讲</span><a class="next" href="P092.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">欢迎回来。</span><span class="ts">00:01</span></p>
+<p><span class="tx">如果你想得到一个训练算法来做人类可以做的任务。</span><span class="ts">00:03</span></p>
+<p><span class="tx">而且你所训练的算法还没有达到人类的效果。</span><span class="ts">00:07</span></p>
+<p><span class="tx">你需要手动地检查算法中的错误。</span><span class="ts">00:11</span></p>
+<p><span class="tx">来得到你下一步该做什么。</span><span class="ts">00:14</span></p>
+<p><span class="tx">这个过程叫做错误分析。</span><span class="ts">00:17</span></p>
+<p><span class="tx">让我们从一个例子开始。</span><span class="ts">00:20</span></p>
+<p><span class="tx">假设你正在做一个猫分类系统在开发集上。</span><span class="ts">00:21</span></p>
+<figure class="shot"><img src="img/P091/kf001.jpg" alt="画面 00:23" loading="lazy"><figcaption>画面 00:23</figcaption></figure>
+<p><span class="tx">准确率达到90%或错误率达到10%。</span><span class="ts">00:25</span></p>
+<figure class="shot"><img src="img/P091/kf002.jpg" alt="画面 00:27" loading="lazy"><figcaption>画面 00:27</figcaption></figure>
+<p><span class="tx">假设这比你想象中的结果要差很多。</span><span class="ts">00:30</span></p>
+<figure class="shot"><img src="img/P091/kf003.jpg" alt="画面 00:32" loading="lazy"><figcaption>画面 00:32</figcaption></figure>
+<p><span class="tx">也许你的一个队友看了一些算法分错了的样本。</span><span class="ts">00:33</span></p>
+<p><span class="tx">并且发现它将狗误认为猫了。</span><span class="ts">00:37</span></p>
+<p><span class="tx">如果你看看这两只狗也许它们看起来有点像猫。</span><span class="ts">00:43</span></p>
+<p><span class="tx">至少乍看之下是这样。</span><span class="ts">00:47</span></p>
+<p><span class="tx">所以也许你的队友会来给你一个建议。</span><span class="ts">00:48</span></p>
+<p><span class="tx">告诉你如何使算法更好特别是在狗身上对吗。</span><span class="ts">00:52</span></p>
+<p><span class="tx">你可以有侧重点收集更多狗的图片。</span><span class="ts">00:57</span></p>
+<p><span class="tx">或设计针对狗特有的特征之类的。</span><span class="ts">01:02</span></p>
+<p><span class="tx">为了使猫分类器在狗上表现更好。</span><span class="ts">01:05</span></p>
+<p><span class="tx">这样它将不再将狗误判为猫。</span><span class="ts">01:08</span></p>
+<p><span class="tx">所以问题是你是否应该。</span><span class="ts">01:12</span></p>
+<p><span class="tx">开始一个侧重于以上述狗的问题的项目。</span><span class="ts">01:14</span></p>
+<figure class="shot"><img src="img/P091/kf004.jpg" alt="画面 01:16" loading="lazy"><figcaption>画面 01:16</figcaption></figure>
+<p><span class="tx">这可能要花费好几个月来使你的算法。</span><span class="ts">01:20</span></p>
+<figure class="shot"><img src="img/P091/kf005.jpg" alt="画面 01:22" loading="lazy"><figcaption>画面 01:22</figcaption></figure>
+<p><span class="tx">些错误在狗的照片上犯少。</span><span class="ts">01:24</span></p>
+<p><span class="tx">而这值得你努力吗。</span><span class="ts">01:28</span></p>
+<p><span class="tx">与其花几个月做这个。</span><span class="ts">01:30</span></p>
+<p><span class="tx">最终却发现这没有很大帮助。</span><span class="ts">01:33</span></p>
+<p><span class="tx">这个错误分析的方法可以让你很快地判断。</span><span class="ts">01:37</span></p>
+<p><span class="tx">值不值得这么做。</span><span class="ts">01:41</span></p>
+<figure class="shot"><img src="img/P091/kf006.jpg" alt="画面 01:43" loading="lazy"><figcaption>画面 01:43</figcaption></figure>
+<p><span class="tx">所以我的建议是。</span><span class="ts">01:44</span></p>
+<p><span class="tx">首先拿大约100张分类错误的开发集图片并进行手动检测。</span><span class="ts">01:46</span></p>
+<figure class="shot"><img src="img/P091/kf007.jpg" alt="画面 01:48" loading="lazy"><figcaption>画面 01:48</figcaption></figure>
+<p><span class="tx">只需要数一数看有多少张。</span><span class="ts">01:52</span></p>
+<p><span class="tx">开发集中标错的样本实际上是狗的图片。</span><span class="ts">01:57</span></p>
+<figure class="shot"><img src="img/P091/kf008.jpg" alt="画面 01:59" loading="lazy"><figcaption>画面 01:59</figcaption></figure>
+<p><span class="tx">现在假设事实证明。</span><span class="ts">02:00</span></p>
+<figure class="shot"><img src="img/P091/kf009.jpg" alt="画面 02:02" loading="lazy"><figcaption>画面 02:02</figcaption></figure>
+<p><span class="tx">在开发集中分错的100张样本里有5%是狗的图片。</span><span class="ts">02:03</span></p>
+<p><span class="tx">也就是说开发集中分错的100张中有5张是狗。</span><span class="ts">02:08</span></p>
+<p><span class="tx">这意味着在这100张图片中。</span><span class="ts">02:13</span></p>
+<figure class="shot"><img src="img/P091/kf010.jpg" alt="画面 02:15" loading="lazy"><figcaption>画面 02:15</figcaption></figure>
+<p><span class="tx">特指你分错的这100张。</span><span class="ts">02:19</span></p>
+<p><span class="tx">即使完全解决狗的问题也只在这100张中多分对了5张。</span><span class="ts">02:24</span></p>
+<figure class="shot"><img src="img/P091/kf011.jpg" alt="画面 02:26" loading="lazy"><figcaption>画面 02:26</figcaption></figure>
+<p><span class="tx">换言之若只有5%的错误是狗照片。</span><span class="ts">02:29</span></p>
+<p><span class="tx">如果你在狗的问题上花了大量时间。</span><span class="ts">02:34</span></p>
+<figure class="shot"><img src="img/P091/kf012.jpg" alt="画面 02:36" loading="lazy"><figcaption>画面 02:36</figcaption></figure>
+<p><span class="tx">最好的情况也就是你的错误率。</span><span class="ts">02:39</span></p>
+<figure class="shot"><img src="img/P091/kf013.jpg" alt="画面 02:41" loading="lazy"><figcaption>画面 02:41</figcaption></figure>
+<p><span class="tx">从10%下降到9.5%对吗。</span><span class="ts">02:44</span></p>
+<p><span class="tx">这5%是错误里的相对下降值因此是从10%下降到9.5%。</span><span class="ts">02:47</span></p>
+<p><span class="tx">那么你可能可以合理地判断出这样并不是最好的利用时间的方式。</span><span class="ts">02:54</span></p>
+<p><span class="tx">当然这也有可能是但至少给了你一个上限。</span><span class="ts">02:59</span></p>
+<p><span class="tx">通过处理狗的问题能提高多少准确率。</span><span class="ts">03:03</span></p>
+<figure class="shot"><img src="img/P091/kf014.jpg" alt="画面 03:05" loading="lazy"><figcaption>画面 03:05</figcaption></figure>
+<p><span class="tx">对吗？</span><span class="ts">03:09</span></p>
+<p><span class="tx">在机器学习中有时我们把这称为表现上限。</span><span class="ts">03:11</span></p>
+<p><span class="tx">意思是最好的情况是什么。</span><span class="ts">03:16</span></p>
+<p><span class="tx">s 小关注狗的问题能有多大的帮助。</span><span class="ts">03:18</span></p>
+<figure class="shot"><img src="img/P091/kf015.jpg" alt="画面 03:18" loading="lazy"><figcaption>画面 03:18</figcaption></figure>
+<p><span class="tx">但是现在假设有别的事情发生了。</span><span class="ts">03:23</span></p>
+<figure class="shot"><img src="img/P091/kf016.jpg" alt="画面 03:25" loading="lazy"><figcaption>画面 03:25</figcaption></figure>
+<figure class="shot"><img src="img/P091/kf017.jpg" alt="画面 03:28" loading="lazy"><figcaption>画面 03:28</figcaption></figure>
+<p><span class="tx">你发现他们中的50张实际上是狗的图像。</span><span class="ts">03:29</span></p>
+<p><span class="tx">所以50%是狗的照片。</span><span class="ts">03:33</span></p>
+<figure class="shot"><img src="img/P091/kf018.jpg" alt="画面 03:35" loading="lazy"><figcaption>画面 03:35</figcaption></figure>
+<p><span class="tx">现在你可以更确定地把时间花在狗的问题上。</span><span class="ts">03:36</span></p>
+<figure class="shot"><img src="img/P091/kf019.jpg" alt="画面 03:38" loading="lazy"><figcaption>画面 03:38</figcaption></figure>
+<p><span class="tx">在这种情况下如果你真的解决了狗的问题。</span><span class="ts">03:40</span></p>
+<figure class="shot"><img src="img/P091/kf020.jpg" alt="画面 03:42" loading="lazy"><figcaption>画面 03:42</figcaption></figure>
+<p><span class="tx">你可能会认为错误率减半是值得付出努力的。</span><span class="ts">03:48</span></p>
+<figure class="shot"><img src="img/P091/kf021.jpg" alt="画面 03:50" loading="lazy"><figcaption>画面 03:50</figcaption></figure>
+<p><span class="tx">专注于减少被错误标识的狗。</span><span class="ts">03:53</span></p>
+<p><span class="tx">我知道在机器学习中有时我们会贬低。</span><span class="ts">03:57</span></p>
+<p><span class="tx">手动操作或使用太多人工判断。</span><span class="ts">04:01</span></p>
+<figure class="shot"><img src="img/P091/kf022.jpg" alt="画面 04:03" loading="lazy"><figcaption>画面 04:03</figcaption></figure>
+<p><span class="tx">但是如果你在构建应用系统那么这个简单的计数过程。</span><span class="ts">04:04</span></p>
+<p><span class="tx">也就是错误分析它在决定什么是最重要的。</span><span class="ts">04:10</span></p>
+<figure class="shot"><img src="img/P091/kf023.jpg" alt="画面 04:12" loading="lazy"><figcaption>画面 04:12</figcaption></figure>
+<p><span class="tx">或哪个方向最有希望且值得关注这些方面。</span><span class="ts">04:13</span></p>
+<p><span class="tx">可以节省你很多时间。</span><span class="ts">04:15</span></p>
+<p><span class="tx">实际上女如果你想检查一下错误标记的验证集。</span><span class="ts">04:20</span></p>
+<p><span class="tx">也许只需要花5到10分钟。</span><span class="ts">04:25</span></p>
+<p><span class="tx">人工浏览100张图片。</span><span class="ts">04:28</span></p>
+<p><span class="tx">并数出它们中有多少是狗。</span><span class="ts">04:30</span></p>
+<p><span class="tx">再根据结果看是5%。</span><span class="ts">04:33</span></p>
+<p><span class="tx">还是50%还是别的。</span><span class="ts">04:37</span></p>
+<p><span class="tx">这只需要5到10分钟。</span><span class="ts">04:38</span></p>
+<p><span class="tx">能够评估这方向是否值得花时间。</span><span class="ts">04:40</span></p>
+<p><span class="tx">并可以帮你作更好的决定。</span><span class="ts">04:45</span></p>
+<p><span class="tx">是香要在接下来的几个月中集中精力解决。</span><span class="ts">04:47</span></p>
+<figure class="shot"><img src="img/P091/kf024.jpg" alt="画面 04:49" loading="lazy"><figcaption>画面 04:49</figcaption></figure>
+<p><span class="tx">被错误标识的狗的问题。</span><span class="ts">04:52</span></p>
+<p><span class="tx">在这页讲义中我们讲了使用错误分析来评估。</span><span class="ts">04:55</span></p>
+<figure class="shot"><img src="img/P091/kf025.jpg" alt="画面 04:57" loading="lazy"><figcaption>画面 04:57</figcaption></figure>
+<p><span class="tx">一个思路这里指狗是否值得实行。</span><span class="ts">04:59</span></p>
+<p><span class="tx">有时你也可以评估多个思路通过并行的错误分析。</span><span class="ts">05:03</span></p>
+<figure class="shot"><img src="img/P091/kf026.jpg" alt="画面 05:05" loading="lazy"><figcaption>画面 05:05</figcaption></figure>
+<p><span class="tx">例如假设你有好几个改进你的猫检测器的思路。</span><span class="ts">05:09</span></p>
+<figure class="shot"><img src="img/P091/kf027.jpg" alt="画面 05:11" loading="lazy"><figcaption>画面 05:11</figcaption></figure>
+<p><span class="tx">也许可以提高对狗的识别。</span><span class="ts">05:13</span></p>
+<figure class="shot"><img src="img/P091/kf028.jpg" alt="画面 05:15" loading="lazy"><figcaption>画面 05:15</figcaption></figure>
+<p><span class="tx">也许你会注意到有时候所谓的"大猫?。</span><span class="ts">05:17</span></p>
+<figure class="shot"><img src="img/P091/kf029.jpg" alt="画面 05:19" loading="lazy"><figcaption>画面 05:19</figcaption></figure>
+<p><span class="tx">如狮子、豹、猎豹等。</span><span class="ts">05:20</span></p>
+<figure class="shot"><img src="img/P091/kf030.jpg" alt="画面 05:22" loading="lazy"><figcaption>画面 05:22</figcaption></figure>
+<p><span class="tx">他们被认为是小猫或家猫。</span><span class="ts">05:23</span></p>
+<p><span class="tx">所以你也可以尝试解决这个问题。</span><span class="ts">05:26</span></p>
+<p><span class="tx">也许你会发现你的一些图像是模糊的。</span><span class="ts">05:28</span></p>
+<figure class="shot"><img src="img/P091/kf031.jpg" alt="画面 05:30" loading="lazy"><figcaption>画面 05:30</figcaption></figure>
+<p><span class="tx">也可以设计一些方法使模糊图像能被更好的检测。</span><span class="ts">05:33</span></p>
+<figure class="shot"><img src="img/P091/kf032.jpg" alt="画面 05:35" loading="lazy"><figcaption>画面 05:35</figcaption></figure>
+<p><span class="tx">也许你对这方面有一些思路。</span><span class="ts">05:38</span></p>
+<p><span class="tx">因此如果用错误分析来评估这三种思路。</span><span class="ts">05:42</span></p>
+<figure class="shot"><img src="img/P091/kf033.jpg" alt="画面 05:44" loading="lazy"><figcaption>画面 05:44</figcaption></figure>
+<p><span class="tx">我的做法就是创建一个这样的表。</span><span class="ts">05:46</span></p>
+<figure class="shot"><img src="img/P091/kf034.jpg" alt="画面 05:48" loading="lazy"><figcaption>画面 05:48</figcaption></figure>
+<p><span class="tx">我通常在电子表格中做这个。</span><span class="ts">05:51</span></p>
+<figure class="shot"><img src="img/P091/kf035.jpg" alt="画面 05:53" loading="lazy"><figcaption>画面 05:53</figcaption></figure>
+<p><span class="tx">但使用普通的文本文件也可以。</span><span class="ts">05:54</span></p>
+<p><span class="tx">在左边。</span><span class="ts">05:58</span></p>
+<p><span class="tx">这将遍历你计划手动查看的图像集。</span><span class="ts">05:59</span></p>
+<figure class="shot"><img src="img/P091/kf036.jpg" alt="画面 06:01" loading="lazy"><figcaption>画面 06:01</figcaption></figure>
+<p><span class="tx">如果你看100张图片就从1到100。</span><span class="ts">06:03</span></p>
+<figure class="shot"><img src="img/P091/kf037.jpg" alt="画面 06:05" loading="lazy"><figcaption>画面 06:05</figcaption></figure>
+<p><span class="tx">而电子表格上的列。</span><span class="ts">06:06</span></p>
+<figure class="shot"><img src="img/P091/kf038.jpg" alt="画面 06:08" loading="lazy"><figcaption>画面 06:08</figcaption></figure>
+<p><span class="tx">对应你要评估的几个思路。</span><span class="ts">06:10</span></p>
+<figure class="shot"><img src="img/P091/kf039.jpg" alt="画面 06:12" loading="lazy"><figcaption>画面 06:12</figcaption></figure>
+<p><span class="tx">所以是狗的问题大猫的问题以及模糊的图像。</span><span class="ts">06:13</span></p>
+<figure class="shot"><img src="img/P091/kf040.jpg" alt="画面 06:15" loading="lazy"><figcaption>画面 06:15</figcaption></figure>
+<p><span class="tx">我通常还会在电子表格中留出空间来写评论。</span><span class="ts">06:19</span></p>
+<figure class="shot"><img src="img/P091/kf041.jpg" alt="画面 06:21" loading="lazy"><figcaption>画面 06:21</figcaption></figure>
+<p><span class="tx">所以请记住在错误分析中。</span><span class="ts">06:24</span></p>
+<p><span class="tx">只看开发集里你的算法判断错误的样本。</span><span class="ts">06:26</span></p>
+<figure class="shot"><img src="img/P091/kf042.jpg" alt="画面 06:28" loading="lazy"><figcaption>画面 06:28</figcaption></figure>
+<p><span class="tx">所以如果你发现第一个误判的图像是一张狗的图片。</span><span class="ts">06:31</span></p>
+<figure class="shot"><img src="img/P091/kf043.jpg" alt="画面 06:33" loading="lazy"><figcaption>画面 06:33</figcaption></figure>
+<p><span class="tx">然后我会在那里打个勾。</span><span class="ts">06:35</span></p>
+<p><span class="tx">为了帮助自己记住这些图像。</span><span class="ts">06:37</span></p>
+<figure class="shot"><img src="img/P091/kf044.jpg" alt="画面 06:37" loading="lazy"><figcaption>画面 06:37</figcaption></figure>
+<p><span class="tx">有时我会在评论中做一个注解。</span><span class="ts">06:40</span></p>
+<p><span class="tx">也许那是个斗牛犬的照片。</span><span class="ts">06:42</span></p>
+<figure class="shot"><img src="img/P091/kf045.jpg" alt="画面 06:42" loading="lazy"><figcaption>画面 06:42</figcaption></figure>
+<p><span class="tx">如果第二张图片是模糊的就在那做个标记。</span><span class="ts">06:45</span></p>
+<figure class="shot"><img src="img/P091/kf046.jpg" alt="画面 06:47" loading="lazy"><figcaption>画面 06:47</figcaption></figure>
+<p><span class="tx">如果第三个误判的是一只雨天动物园里的狮子。</span><span class="ts">06:49</span></p>
+<figure class="shot"><img src="img/P091/kf047.jpg" alt="画面 06:51" loading="lazy"><figcaption>画面 06:51</figcaption></figure>
+<p><span class="tx">那就是一只大猫并且模糊的数据。</span><span class="ts">06:54</span></p>
+<p><span class="tx">在备注里写上在动物园的雨天。</span><span class="ts">06:56</span></p>
+<figure class="shot"><img src="img/P091/kf048.jpg" alt="画面 06:58" loading="lazy"><figcaption>画面 06:58</figcaption></figure>
+<p><span class="tx">是雨使它模糊不清等等。</span><span class="ts">07:01</span></p>
+<figure class="shot"><img src="img/P091/kf049.jpg" alt="画面 07:03" loading="lazy"><figcaption>画面 07:03</figcaption></figure>
+<p><span class="tx">最后看完了这些图片。</span><span class="ts">07:06</span></p>
+<figure class="shot"><img src="img/P091/kf050.jpg" alt="画面 07:08" loading="lazy"><figcaption>画面 07:08</figcaption></figure>
+<p><span class="tx">我将计算出这些算法的百分比。</span><span class="ts">07:09</span></p>
+<figure class="shot"><img src="img/P091/kf051.jpg" alt="画面 07:11" loading="lazy"><figcaption>画面 07:11</figcaption></figure>
+<p><span class="tx">或者这些错误类别的百分比因为狗的。</span><span class="ts">07:12</span></p>
+<figure class="shot"><img src="img/P091/kf052.jpg" alt="画面 07:14" loading="lazy"><figcaption>画面 07:14</figcaption></figure>
+<p><span class="tx">或大猫的或模糊的。</span><span class="ts">07:17</span></p>
+<figure class="shot"><img src="img/P091/kf053.jpg" alt="画面 07:19" loading="lazy"><figcaption>画面 07:19</figcaption></figure>
+<p><span class="tx">你检测的图片中也许8%的是狗。</span><span class="ts">07:20</span></p>
+<figure class="shot"><img src="img/P091/kf054.jpg" alt="画面 07:22" loading="lazy"><figcaption>画面 07:22</figcaption></figure>
+<p><span class="tx">43%是大猫苗61%是模糊的。</span><span class="ts">07:27</span></p>
+<figure class="shot"><img src="img/P091/kf055.jpg" alt="画面 07:29" loading="lazy"><figcaption>画面 07:29</figcaption></figure>
+<p><span class="tx">所以这就意味着每列下来。</span><span class="ts">07:33</span></p>
+<p><span class="tx">计算在该列中有标记的图像的百分比。</span><span class="ts">07:35</span></p>
+<figure class="shot"><img src="img/P091/kf056.jpg" alt="画面 07:37" loading="lazy"><figcaption>画面 07:37</figcaption></figure>
+<p><span class="tx">在这个过程中。</span><span class="ts">07:40</span></p>
+<p><span class="tx">有时你会发现其他类别的错误。</span><span class="ts">07:42</span></p>
+<figure class="shot"><img src="img/P091/kf057.jpg" alt="画面 07:42" loading="lazy"><figcaption>画面 07:42</figcaption></figure>
+<p><span class="tx">例如你发现 Instagram 的风格滤镜。</span><span class="ts">07:45</span></p>
+<figure class="shot"><img src="img/P091/kf058.jpg" alt="画面 07:47" loading="lazy"><figcaption>画面 07:47</figcaption></figure>
+<p><span class="tx">那些花哨的图像滤镜也迷惑了你的分类器。</span><span class="ts">07:51</span></p>
+<figure class="shot"><img src="img/P091/kf059.jpg" alt="画面 07:53" loading="lazy"><figcaption>画面 07:53</figcaption></figure>
+<p><span class="tx">事实上没关系在这过程中另加一列。</span><span class="ts">07:56</span></p>
+<figure class="shot"><img src="img/P091/kf060.jpg" alt="画面 07:58" loading="lazy"><figcaption>画面 07:58</figcaption></figure>
+<p><span class="tx">给颜色滤镜。</span><span class="ts">08:01</span></p>
+<figure class="shot"><img src="img/P091/kf061.jpg" alt="画面 08:03" loading="lazy"><figcaption>画面 08:03</figcaption></figure>
+<p><span class="tx">然后世把这些数出来。</span><span class="ts">08:05</span></p>
+<figure class="shot"><img src="img/P091/kf062.jpg" alt="画面 08:07" loading="lazy"><figcaption>画面 08:07</figcaption></figure>
+<p><span class="tx">计算出这个新错误类别的百分比是多少。</span><span class="ts">08:08</span></p>
+<figure class="shot"><img src="img/P091/kf063.jpg" alt="画面 08:10" loading="lazy"><figcaption>画面 08:10</figcaption></figure>
+<p><span class="tx">这个过程的结论会给你一个估计值。</span><span class="ts">08:13</span></p>
+<figure class="shot"><img src="img/P091/kf064.jpg" alt="画面 08:15" loading="lazy"><figcaption>画面 08:15</figcaption></figure>
+<p><span class="tx">这些不同类别的错误有多少处理价值。</span><span class="ts">08:17</span></p>
+<figure class="shot"><img src="img/P091/kf065.jpg" alt="画面 08:19" loading="lazy"><figcaption>画面 08:19</figcaption></figure>
+<p><span class="tx">这个例子里我们在模糊图片中有非常多错误。</span><span class="ts">08:20</span></p>
+<figure class="shot"><img src="img/P091/kf066.jpg" alt="画面 08:22" loading="lazy"><figcaption>画面 08:22</figcaption></figure>
+<p><span class="tx">大猫图像上也有不少。</span><span class="ts">08:24</span></p>
+<figure class="shot"><img src="img/P091/kf067.jpg" alt="画面 08:26" loading="lazy"><figcaption>画面 08:26</figcaption></figure>
+<p><span class="tx">因此这个分析的结果不是你必须处理模糊的图像。</span><span class="ts">08:29</span></p>
+<figure class="shot"><img src="img/P091/kf068.jpg" alt="画面 08:31" loading="lazy"><figcaption>画面 08:31</figcaption></figure>
+<p><span class="tx">这不会给你一个严格的数学公式告诉你该怎么做。</span><span class="ts">08:36</span></p>
+<figure class="shot"><img src="img/P091/kf069.jpg" alt="画面 08:38" loading="lazy"><figcaption>画面 08:38</figcaption></figure>
+<p><span class="tx">一个最好的参考做法但它给你。</span><span class="ts">08:40</span></p>
+<figure class="shot"><img src="img/P091/kf070.jpg" alt="画面 08:42" loading="lazy"><figcaption>画面 08:42</figcaption></figure>
+<p><span class="tx">它也苦诉你例如。</span><span class="ts">08:44</span></p>
+<p><span class="tx">不管你在狗或 Instagram 的图像上做得有多好。</span><span class="ts">08:45</span></p>
+<figure class="shot"><img src="img/P091/kf071.jpg" alt="画面 08:47" loading="lazy"><figcaption>画面 08:47</figcaption></figure>
+<p><span class="tx">在这示例中你最多只能提高8%或12%的准确率。</span><span class="ts">08:51</span></p>
+<figure class="shot"><img src="img/P091/kf072.jpg" alt="画面 08:53" loading="lazy"><figcaption>画面 08:53</figcaption></figure>
+<p><span class="tx">而你可以针对大猫图像或。</span><span class="ts">08:56</span></p>
+<p><span class="tx">模糊图像能有更好的结果。</span><span class="ts">08:58</span></p>
+<figure class="shot"><img src="img/P091/kf073.jpg" alt="画面 08:58" loading="lazy"><figcaption>画面 08:58</figcaption></figure>
+<p><span class="tx">8现在这个能提高多少准确率的上限值。</span><span class="ts">09:01</span></p>
+<figure class="shot"><img src="img/P091/kf074.jpg" alt="画面 09:03" loading="lazy"><figcaption>画面 09:03</figcaption></figure>
+<p><span class="tx">要高得多。</span><span class="ts">09:04</span></p>
+<figure class="shot"><img src="img/P091/kf075.jpg" alt="画面 09:08" loading="lazy"><figcaption>画面 09:08</figcaption></figure>
+<p><span class="tx">来处理模糊图片。</span><span class="ts">09:09</span></p>
+<p><span class="tx">个如果你队伍中有足够的人手你可以选其中。</span><span class="ts">09:11</span></p>
+<figure class="shot"><img src="img/P091/kf076.jpg" alt="画面 09:13" loading="lazy"><figcaption>画面 09:13</figcaption></figure>
+<p><span class="tx">你可以分成两个不同的团队。</span><span class="ts">09:14</span></p>
+<p><span class="tx">一个改善大猫的误判。</span><span class="ts">09:16</span></p>
+<figure class="shot"><img src="img/P091/kf077.jpg" alt="画面 09:16" loading="lazy"><figcaption>画面 09:16</figcaption></figure>
+<p><span class="tx">另一个团队改善模糊图片的误判。</span><span class="ts">09:19</span></p>
+<figure class="shot"><img src="img/P091/kf078.jpg" alt="画面 09:25" loading="lazy"><figcaption>画面 09:25</figcaption></figure>
+<p><span class="tx">但这个计数过程通常很快。</span><span class="ts">09:28</span></p>
+<figure class="shot"><img src="img/P091/kf079.jpg" alt="画面 09:30" loading="lazy"><figcaption>画面 09:30</figcaption></figure>
+<p><span class="tx">你最多只需要几小时的时间。</span><span class="ts">09:32</span></p>
+<p><span class="tx">8它可以真正帮你做出更好的优先决策。</span><span class="ts">09:34</span></p>
+<figure class="shot"><img src="img/P091/kf080.jpg" alt="画面 09:36" loading="lazy"><figcaption>画面 09:36</figcaption></figure>
+<p><span class="tx">并且了解不向方法的潜力。</span><span class="ts">09:37</span></p>
+<figure class="shot"><img src="img/P091/kf081.jpg" alt="画面 09:39" loading="lazy"><figcaption>画面 09:39</figcaption></figure>
+<p><span class="tx">综上所述要进行错误分析你应该找到一套。</span><span class="ts">09:41</span></p>
+<p><span class="tx">在你开发集中错误标识的样本。</span><span class="ts">09:45</span></p>
+<p><span class="tx">并按假阳性和假阴性来看。</span><span class="ts">09:49</span></p>
+<p><span class="tx">并计算不同类别中的。</span><span class="ts">09:54</span></p>
+<p><span class="tx">误判个数。</span><span class="ts">09:57</span></p>
+<p><span class="tx">在此过程中可能会促使你提出新的错误类别。</span><span class="ts">09:58</span></p>
+<p><span class="tx">就像我们看到的。</span><span class="ts">10:02</span></p>
+<p><span class="tx">当你浏览样本的时候有很多 Instagram 滤镜。</span><span class="ts">10:03</span></p>
+<p><span class="tx">或者 Snapchat 滤镜他们也搞乱了分类。</span><span class="ts">10:06</span></p>
+<p><span class="tx">您可以在过程中创建新类别。</span><span class="ts">10:10</span></p>
+<p><span class="tx">但通过对不同类中错误标识的例子计数。</span><span class="ts">10:12</span></p>
+<p><span class="tx">通常这将有助于你判断优先级。</span><span class="ts">10:15</span></p>
+<p><span class="tx">或给你新方向的灵感。</span><span class="ts">10:18</span></p>
+<p><span class="tx">当你在做错误分析时。</span><span class="ts">10:22</span></p>
+<p><span class="tx">有时你会注意到在开发集中有些标签是错误的。</span><span class="ts">10:24</span></p>
+<p><span class="tx">这时你该怎么办呢。</span><span class="ts">10:28</span></p>
+<p><span class="tx">我们将会在下节探讨这一问题。</span><span class="ts">10:30</span></p>
+</main>
+<nav class="pager"><a href="P090.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P092.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 166 个带时间戳的段落、81 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P090.html" title="上一讲">↑</a><a href="P092.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

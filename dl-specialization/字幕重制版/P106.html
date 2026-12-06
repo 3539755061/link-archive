@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 106 讲 1.6 三维卷积 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程四 卷积神经网络</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 106 讲 1.6 三维卷积</h1>
+<p class="lead"><span>课程四 卷积神经网络</span><span>第一周</span><span>10:44</span><span>分 P 106</span><span>158 段</span><span>100 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P105.html">← 上一讲</a><span class="mid">第 106 / 184 讲</span><a class="next" href="P107.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">你们已经了解了卷积在二维图像上是如何工作的。</span><span class="ts">00:01</span></p>
+<p><span class="tx">现在，让我们看看如何实现这个卷积算法。</span><span class="ts">00:06</span></p>
+<p><span class="tx">但不是对二维图像。</span><span class="ts">00:09</span></p>
+<p><span class="tx">而是对三维图像。</span><span class="ts">00:11</span></p>
+<p><span class="tx">让我们举个例子。</span><span class="ts">00:14</span></p>
+<p><span class="tx">假设你想在这图片中检测特征。</span><span class="ts">00:16</span></p>
+<figure class="shot"><img src="img/P106/kf001.jpg" alt="画面 00:16" loading="lazy"><figcaption>画面 00:16</figcaption></figure>
+<p><span class="tx">不仅仅是是对灰度图像。</span><span class="ts">00:18</span></p>
+<p><span class="tx">而是对 RGB（红绿蓝）图像。</span><span class="ts">00:21</span></p>
+<p><span class="tx">因此，一个 RGB（红绿蓝）图像的尺寸不会是六乘六。</span><span class="ts">00:23</span></p>
+<figure class="shot"><img src="img/P106/kf002.jpg" alt="画面 00:25" loading="lazy"><figcaption>画面 00:25</figcaption></figure>
+<p><span class="tx">而会是六乘六乘三。</span><span class="ts">00:28</span></p>
+<p><span class="tx">这里的三对应颜色的三通道。</span><span class="ts">00:30</span></p>
+<figure class="shot"><img src="img/P106/kf003.jpg" alt="画面 00:30" loading="lazy"><figcaption>画面 00:30</figcaption></figure>
+<p><span class="tx">因此，你可以将此看作是三张六乘六图像的叠加。</span><span class="ts">00:33</span></p>
+<figure class="shot"><img src="img/P106/kf004.jpg" alt="画面 00:35" loading="lazy"><figcaption>画面 00:35</figcaption></figure>
+<p><span class="tx">为了检测这个图像中的图像边缘或一些图片中的其他特征。</span><span class="ts">00:38</span></p>
+<figure class="shot"><img src="img/P106/kf005.jpg" alt="画面 00:40" loading="lazy"><figcaption>画面 00:40</figcaption></figure>
+<p><span class="tx">你可以跳过这里。</span><span class="ts">00:42</span></p>
+<p><span class="tx">不是使用三乘三大小的过滤器。</span><span class="ts">00:44</span></p>
+<figure class="shot"><img src="img/P106/kf006.jpg" alt="画面 00:44" loading="lazy"><figcaption>画面 00:44</figcaption></figure>
+<p><span class="tx">像我们之前那样。</span><span class="ts">00:48</span></p>
+<p><span class="tx">只是现在用的是三维过滤器。</span><span class="ts">00:50</span></p>
+<p><span class="tx">也就是说过滤器大小是三乘三乘三。</span><span class="ts">00:52</span></p>
+<p><span class="tx">因此，过滤器本身将有对应的三层分别是。</span><span class="ts">00:55</span></p>
+<figure class="shot"><img src="img/P106/kf007.jpg" alt="画面 00:57" loading="lazy"><figcaption>画面 00:57</figcaption></figure>
+<p><span class="tx">红、绿、蓝三个通道。</span><span class="ts">01:02</span></p>
+<figure class="shot"><img src="img/P106/kf008.jpg" alt="画面 01:04" loading="lazy"><figcaption>画面 01:04</figcaption></figure>
+<p><span class="tx">给这些命名。</span><span class="ts">01:05</span></p>
+<p><span class="tx">这是图像的宽度，这里的“3是是通道数目。</span><span class="ts">01:13</span></p>
+<figure class="shot"><img src="img/P106/kf009.jpg" alt="画面 01:15" loading="lazy"><figcaption>画面 01:15</figcaption></figure>
+<p><span class="tx">并且你的过滤器有着类似的高度。</span><span class="ts">01:20</span></p>
+<figure class="shot"><img src="img/P106/kf010.jpg" alt="画面 01:22" loading="lazy"><figcaption>画面 01:22</figcaption></figure>
+<p><span class="tx">宽度和通道数目。</span><span class="ts">01:25</span></p>
+<figure class="shot"><img src="img/P106/kf011.jpg" alt="画面 01:27" loading="lazy"><figcaption>画面 01:27</figcaption></figure>
+<p><span class="tx">并且图像中的通道数目。</span><span class="ts">01:28</span></p>
+<p><span class="tx">必须和过滤器的通道数目相符。</span><span class="ts">01:32</span></p>
+<p><span class="tx">因此这两个数必须相等。</span><span class="ts">01:36</span></p>
+<p><span class="tx">我们将在下一个幻灯片中看到，卷积运算实际上是如何工作的。</span><span class="ts">01:39</span></p>
+<figure class="shot"><img src="img/P106/kf012.jpg" alt="画面 01:41" loading="lazy"><figcaption>画面 01:41</figcaption></figure>
+<p><span class="tx">然而这里的输出将会是一个四乘四的图像。</span><span class="ts">01:43</span></p>
+<figure class="shot"><img src="img/P106/kf013.jpg" alt="画面 01:45" loading="lazy"><figcaption>画面 01:45</figcaption></figure>
+<p><span class="tx">并且要注意这里是四乘四乘一。</span><span class="ts">01:47</span></p>
+<figure class="shot"><img src="img/P106/kf014.jpg" alt="画面 01:49" loading="lazy"><figcaption>画面 01:49</figcaption></figure>
+<p><span class="tx">在最后不再有‘3”的出现。</span><span class="ts">01:50</span></p>
+<p><span class="tx">让我们研究这当中工作的细节，但先用一张清晰的图像来表示。</span><span class="ts">01:54</span></p>
+<figure class="shot"><img src="img/P106/kf015.jpg" alt="画面 01:56" loading="lazy"><figcaption>画面 01:56</figcaption></figure>
+<figure class="shot"><img src="img/P106/kf016.jpg" alt="画面 02:00" loading="lazy"><figcaption>画面 02:00</figcaption></figure>
+<p><span class="tx">这里是一个六乘六乘三的图像。</span><span class="ts">02:02</span></p>
+<figure class="shot"><img src="img/P106/kf017.jpg" alt="画面 02:04" loading="lazy"><figcaption>画面 02:04</figcaption></figure>
+<p><span class="tx">这里是一个三乘三乘三的过滤器。</span><span class="ts">02:06</span></p>
+<p><span class="tx">并且这个最后的数字。</span><span class="ts">02:10</span></p>
+<p><span class="tx">通道数目与三维图像和过滤器的层数相符。</span><span class="ts">02:12</span></p>
+<figure class="shot"><img src="img/P106/kf018.jpg" alt="画面 02:14" loading="lazy"><figcaption>画面 02:14</figcaption></figure>
+<p><span class="tx">因此，为了简化三乘三乘三的过滤器。</span><span class="ts">02:18</span></p>
+<figure class="shot"><img src="img/P106/kf019.jpg" alt="画面 02:20" loading="lazy"><figcaption>画面 02:20</figcaption></figure>
+<p><span class="tx">而不是理解成矩阵的叠加。</span><span class="ts">02:23</span></p>
+<figure class="shot"><img src="img/P106/kf020.jpg" alt="画面 02:25" loading="lazy"><figcaption>画面 02:25</figcaption></figure>
+<p><span class="tx">有时我会画成像这样的三维立方体。</span><span class="ts">02:27</span></p>
+<figure class="shot"><img src="img/P106/kf021.jpg" alt="画面 02:29" loading="lazy"><figcaption>画面 02:29</figcaption></figure>
+<p><span class="tx">为了计算这个卷积运算的结果。</span><span class="ts">02:33</span></p>
+<figure class="shot"><img src="img/P106/kf022.jpg" alt="画面 02:35" loading="lazy"><figcaption>画面 02:35</figcaption></figure>
+<p><span class="tx">你所需要做的是采用三乘三乘三的过滤器，然后首先。</span><span class="ts">02:38</span></p>
+<figure class="shot"><img src="img/P106/kf023.jpg" alt="画面 02:40" loading="lazy"><figcaption>画面 02:40</figcaption></figure>
+<p><span class="tx">将它放在最左上角的位置。</span><span class="ts">02:43</span></p>
+<figure class="shot"><img src="img/P106/kf024.jpg" alt="画面 02:45" loading="lazy"><figcaption>画面 02:45</figcaption></figure>
+<p><span class="tx">因此，你会注意到这个三乘三乘三的过滤器有27个数字。</span><span class="ts">02:46</span></p>
+<figure class="shot"><img src="img/P106/kf025.jpg" alt="画面 02:48" loading="lazy"><figcaption>画面 02:48</figcaption></figure>
+<p><span class="tx">或者27个参数，这是3的立方体。</span><span class="ts">02:51</span></p>
+<figure class="shot"><img src="img/P106/kf026.jpg" alt="画面 02:53" loading="lazy"><figcaption>画面 02:53</figcaption></figure>
+<p><span class="tx">接下来，你要做的是用这个立方体中的每一个数字。</span><span class="ts">02:54</span></p>
+<figure class="shot"><img src="img/P106/kf027.jpg" alt="画面 02:56" loading="lazy"><figcaption>画面 02:56</figcaption></figure>
+<p><span class="tx">以及分别与图像的红，绿，蓝三通道。</span><span class="ts">02:57</span></p>
+<figure class="shot"><img src="img/P106/kf028.jpg" alt="画面 02:59" loading="lazy"><figcaption>画面 02:59</figcaption></figure>
+<p><span class="tx">的对应数字相乘。</span><span class="ts">03:06</span></p>
+<p><span class="tx">于是从红色通道提取前九个数字。</span><span class="ts">03:08</span></p>
+<figure class="shot"><img src="img/P106/kf029.jpg" alt="画面 03:08" loading="lazy"><figcaption>画面 03:08</figcaption></figure>
+<p><span class="tx">然后提取下面的绿色通道的三个数字。</span><span class="ts">03:10</span></p>
+<figure class="shot"><img src="img/P106/kf030.jpg" alt="画面 03:12" loading="lazy"><figcaption>画面 03:12</figcaption></figure>
+<p><span class="tx">接着提取下面蓝色通道的三个数字。</span><span class="ts">03:13</span></p>
+<p><span class="tx">然后与相对应的左边这个黄色方块里。</span><span class="ts">03:14</span></p>
+<figure class="shot"><img src="img/P106/kf031.jpg" alt="画面 03:16" loading="lazy"><figcaption>画面 03:16</figcaption></figure>
+<p><span class="tx">的27个数字相乘。</span><span class="ts">03:18</span></p>
+<figure class="shot"><img src="img/P106/kf032.jpg" alt="画面 03:20" loading="lazy"><figcaption>画面 03:20</figcaption></figure>
+<p><span class="tx">把所有这些数字相加就能得到你输出中的第一个数字。</span><span class="ts">03:23</span></p>
+<figure class="shot"><img src="img/P106/kf033.jpg" alt="画面 03:25" loading="lazy"><figcaption>画面 03:25</figcaption></figure>
+<p><span class="tx">为了得到下一个数字你需要把这个方块挪到下一个位置。</span><span class="ts">03:29</span></p>
+<figure class="shot"><img src="img/P106/kf034.jpg" alt="画面 03:31" loading="lazy"><figcaption>画面 03:31</figcaption></figure>
+<p><span class="tx">然后再一次做27次相乘。</span><span class="ts">03:35</span></p>
+<figure class="shot"><img src="img/P106/kf035.jpg" alt="画面 03:37" loading="lazy"><figcaption>画面 03:37</figcaption></figure>
+<p><span class="tx">把这27个数字相加。</span><span class="ts">03:38</span></p>
+<p><span class="tx">就得到下一个输出数字了。</span><span class="ts">03:41</span></p>
+<p><span class="tx">完了再做下一个位置的。</span><span class="ts">03:43</span></p>
+<p><span class="tx">下一个数字。</span><span class="ts">03:45</span></p>
+<figure class="shot"><img src="img/P106/kf036.jpg" alt="画面 03:45" loading="lazy"><figcaption>画面 03:45</figcaption></figure>
+<p><span class="tx">就能得到第三个输出值，以此类推。</span><span class="ts">03:46</span></p>
+<p><span class="tx">然后往下一行的下一个数。</span><span class="ts">03:50</span></p>
+<figure class="shot"><img src="img/P106/kf037.jpg" alt="画面 03:52" loading="lazy"><figcaption>画面 03:52</figcaption></figure>
+<p><span class="tx">然后一个接一个。</span><span class="ts">03:55</span></p>
+<p><span class="tx">在这个位置你会得到最后的输出值。</span><span class="ts">04:03</span></p>
+<figure class="shot"><img src="img/P106/kf038.jpg" alt="画面 04:03" loading="lazy"><figcaption>画面 04:03</figcaption></figure>
+<p><span class="tx">那么你用了这些能做什么呢？</span><span class="ts">04:10</span></p>
+<p><span class="tx">来看一个例子。</span><span class="ts">04:11</span></p>
+<figure class="shot"><img src="img/P106/kf039.jpg" alt="画面 04:12" loading="lazy"><figcaption>画面 04:12</figcaption></figure>
+<p><span class="tx">这个过滤器是3*3*3的。</span><span class="ts">04:13</span></p>
+<p><span class="tx">所以如果你想要检测图片里红色通道的边缘。</span><span class="ts">04:16</span></p>
+<figure class="shot"><img src="img/P106/kf040.jpg" alt="画面 04:18" loading="lazy"><figcaption>画面 04:18</figcaption></figure>
+<p><span class="tx">那你可以在第一层过滤器上。</span><span class="ts">04:21</span></p>
+<figure class="shot"><img src="img/P106/kf041.jpg" alt="画面 04:23" loading="lazy"><figcaption>画面 04:23</figcaption></figure>
+<p><span class="tx">最左一列1，最右一列-1，与之前一样。</span><span class="ts">04:25</span></p>
+<figure class="shot"><img src="img/P106/kf042.jpg" alt="画面 04:27" loading="lazy"><figcaption>画面 04:27</figcaption></figure>
+<p><span class="tx">然后在绿色通道上全部用0。</span><span class="ts">04:28</span></p>
+<p><span class="tx">在蓝色通道上也全部用0。</span><span class="ts">04:32</span></p>
+<p><span class="tx">如果你用的是这三层相叠加来获得你的3*3*3过滤器。</span><span class="ts">04:36</span></p>
+<figure class="shot"><img src="img/P106/kf043.jpg" alt="画面 04:38" loading="lazy"><figcaption>画面 04:38</figcaption></figure>
+<p><span class="tx">那么这个过滤器就可以。</span><span class="ts">04:43</span></p>
+<figure class="shot"><img src="img/P106/kf044.jpg" alt="画面 04:45" loading="lazy"><figcaption>画面 04:45</figcaption></figure>
+<p><span class="tx">了→仅仅检测红色通道的垂直边缘。</span><span class="ts">04:47</span></p>
+<p><span class="tx">或者，如果你并不在意一个垂直边缘属于哪个颜色。</span><span class="ts">04:50</span></p>
+<figure class="shot"><img src="img/P106/kf045.jpg" alt="画面 04:52" loading="lazy"><figcaption>画面 04:52</figcaption></figure>
+<p><span class="tx">了要一个这样的过滤器那么你可能会想要。</span><span class="ts">04:55</span></p>
+<figure class="shot"><img src="img/P106/kf046.jpg" alt="画面 04:57" loading="lazy"><figcaption>画面 04:57</figcaption></figure>
+<p><span class="tx">了→左边都是一列1。</span><span class="ts">04:59</span></p>
+<p><span class="tx">同时在三个通道上。</span><span class="ts">05:03</span></p>
+<p><span class="tx">了→所以，通过这第二种不同的系列，设定参数。</span><span class="ts">05:05</span></p>
+<figure class="shot"><img src="img/P106/kf047.jpg" alt="画面 05:07" loading="lazy"><figcaption>画面 05:07</figcaption></figure>
+<p><span class="tx">你会得到一个边缘检测器。</span><span class="ts">05:09</span></p>
+<p><span class="tx">了→3*3*3的能边缘检测器。</span><span class="ts">05:11</span></p>
+<figure class="shot"><img src="img/P106/kf048.jpg" alt="画面 05:11" loading="lazy"><figcaption>画面 05:11</figcaption></figure>
+<p><span class="tx">能检测任何颜色的边缘。</span><span class="ts">05:13</span></p>
+<p><span class="tx">通过使用不同的参数你可以。</span><span class="ts">05:16</span></p>
+<p><span class="tx">从这个3*3*3的过滤器中得到不同特征的检测器。</span><span class="ts">05:20</span></p>
+<figure class="shot"><img src="img/P106/kf049.jpg" alt="画面 05:22" loading="lazy"><figcaption>画面 05:22</figcaption></figure>
+<p><span class="tx">通常在计算机视觉领域。</span><span class="ts">05:25</span></p>
+<p><span class="tx">当你的输入有一个固定的高度和宽度。</span><span class="ts">05:27</span></p>
+<figure class="shot"><img src="img/P106/kf050.jpg" alt="画面 05:29" loading="lazy"><figcaption>画面 05:29</figcaption></figure>
+<p><span class="tx">和一个固定数量的通道。</span><span class="ts">05:32</span></p>
+<p><span class="tx">那么你的过滤器可能会有不同的高度。</span><span class="ts">05:34</span></p>
+<figure class="shot"><img src="img/P106/kf051.jpg" alt="画面 05:34" loading="lazy"><figcaption>画面 05:34</figcaption></figure>
+<p><span class="tx">和不同的宽度，但有相同数量的通道。</span><span class="ts">05:37</span></p>
+<figure class="shot"><img src="img/P106/kf052.jpg" alt="画面 05:39" loading="lazy"><figcaption>画面 05:39</figcaption></figure>
+<p><span class="tx">理论上来说，我们可以有一个只负责红色通道的过滤器。</span><span class="ts">05:40</span></p>
+<figure class="shot"><img src="img/P106/kf053.jpg" alt="画面 05:42" loading="lazy"><figcaption>画面 05:42</figcaption></figure>
+<p><span class="tx">或者一个只负责绿色通道或蓝色通道的过滤器。</span><span class="ts">05:45</span></p>
+<figure class="shot"><img src="img/P106/kf054.jpg" alt="画面 05:47" loading="lazy"><figcaption>画面 05:47</figcaption></figure>
+<p><span class="tx">那么再一次地，你会注意到做一个体积的卷积时，了+了3。</span><span class="ts">05:51</span></p>
+<figure class="shot"><img src="img/P106/kf055.jpg" alt="画面 05:53" loading="lazy"><figcaption>画面 05:53</figcaption></figure>
+<figure class="shot"><img src="img/P106/kf056.jpg" alt="画面 05:57" loading="lazy"><figcaption>画面 05:57</figcaption></figure>
+<p><span class="tx">会得到一个4*4的结果，也就是一个二维的输出。</span><span class="ts">06:01</span></p>
+<figure class="shot"><img src="img/P106/kf057.jpg" alt="画面 06:03" loading="lazy"><figcaption>画面 06:03</figcaption></figure>
+<p><span class="tx">那么你现在知道了如何在体积上做卷积大。</span><span class="ts">06:08</span></p>
+<figure class="shot"><img src="img/P106/kf058.jpg" alt="画面 06:10" loading="lazy"><figcaption>画面 06:10</figcaption></figure>
+<p><span class="tx">最后还有一个对于建立卷积神经网络非常重要的概念。</span><span class="ts">06:11</span></p>
+<figure class="shot"><img src="img/P106/kf059.jpg" alt="画面 06:15" loading="lazy"><figcaption>画面 06:15</figcaption></figure>
+<p><span class="tx">那就是，如果我们不仅仅想要检测垂直边缘呢？</span><span class="ts">06:18</span></p>
+<figure class="shot"><img src="img/P106/kf060.jpg" alt="画面 06:20" loading="lazy"><figcaption>画面 06:20</figcaption></figure>
+<p><span class="tx">如果我们想同时检测垂直边缘和水平边缘。</span><span class="ts">06:21</span></p>
+<figure class="shot"><img src="img/P106/kf061.jpg" alt="画面 06:23" loading="lazy"><figcaption>画面 06:23</figcaption></figure>
+<p><span class="tx">又或者是45度边缘或者70度边缘。</span><span class="ts">06:24</span></p>
+<figure class="shot"><img src="img/P106/kf062.jpg" alt="画面 06:26" loading="lazy"><figcaption>画面 06:26</figcaption></figure>
+<p><span class="tx">换句话来说，如果你想要同时应用多个过滤器呢？</span><span class="ts">06:28</span></p>
+<figure class="shot"><img src="img/P106/kf063.jpg" alt="画面 06:30" loading="lazy"><figcaption>画面 06:30</figcaption></figure>
+<p><span class="tx">那么，这是我们之前那张幻灯片用的图片。</span><span class="ts">06:33</span></p>
+<figure class="shot"><img src="img/P106/kf064.jpg" alt="画面 06:35" loading="lazy"><figcaption>画面 06:35</figcaption></figure>
+<figure class="shot"><img src="img/P106/kf065.jpg" alt="画面 06:38" loading="lazy"><figcaption>画面 06:38</figcaption></figure>
+<p><span class="tx">得到了4*4。</span><span class="ts">06:39</span></p>
+<p><span class="tx">这可能是个垂直边缘检测器。</span><span class="ts">06:40</span></p>
+<p><span class="tx">或者这是用来检测其他某个特征。</span><span class="ts">06:43</span></p>
+<p><span class="tx">现在，这里有一个可能是第二个用橙色表示的过滤器4×4。</span><span class="ts">06:46</span></p>
+<figure class="shot"><img src="img/P106/kf066.jpg" alt="画面 06:48" loading="lazy"><figcaption>画面 06:48</figcaption></figure>
+<p><span class="tx">这可能是个水平边缘检测器。</span><span class="ts">06:53</span></p>
+<figure class="shot"><img src="img/P106/kf067.jpg" alt="画面 06:55" loading="lazy"><figcaption>画面 06:55</figcaption></figure>
+<p><span class="tx">那么之前通过第一个过滤器来卷积我们已经得到了的第一个4*4输出。</span><span class="ts">07:01</span></p>
+<figure class="shot"><img src="img/P106/kf068.jpg" alt="画面 07:03" loading="lazy"><figcaption>画面 07:03</figcaption></figure>
+<p><span class="tx">然后用第二个过滤器来卷积就能得到一个不同的4*4输出。</span><span class="ts">07:06</span></p>
+<figure class="shot"><img src="img/P106/kf069.jpg" alt="画面 07:08" loading="lazy"><figcaption>画面 07:08</figcaption></figure>
+<p><span class="tx">我们可以用这两个4*4输出。</span><span class="ts">07:14</span></p>
+<figure class="shot"><img src="img/P106/kf070.jpg" alt="画面 07:16" loading="lazy"><figcaption>画面 07:16</figcaption></figure>
+<p><span class="tx">把第一个放在前面。</span><span class="ts">07:17</span></p>
+<figure class="shot"><img src="img/P106/kf071.jpg" alt="画面 07:19" loading="lazy"><figcaption>画面 07:19</figcaption></figure>
+<p><span class="tx">然后用这第二个过滤器，让我画一下。</span><span class="ts">07:21</span></p>
+<figure class="shot"><img src="img/P106/kf072.jpg" alt="画面 07:23" loading="lazy"><figcaption>画面 07:23</figcaption></figure>
+<p><span class="tx">按照以下顺序放在后面。</span><span class="ts">07:26</span></p>
+<p><span class="tx">那么将这两个一起叠加。</span><span class="ts">07:28</span></p>
+<figure class="shot"><img src="img/P106/kf073.jpg" alt="画面 07:28" loading="lazy"><figcaption>画面 07:28</figcaption></figure>
+<p><span class="tx">你会得到一个4*4*2输出体积对吧。</span><span class="ts">07:30</span></p>
+<figure class="shot"><img src="img/P106/kf074.jpg" alt="画面 07:32" loading="lazy"><figcaption>画面 07:32</figcaption></figure>
+<p><span class="tx">你可以把这个体积理解为，就像我画的这个盒子。</span><span class="ts">07:36</span></p>
+<figure class="shot"><img src="img/P106/kf075.jpg" alt="画面 07:38" loading="lazy"><figcaption>画面 07:38</figcaption></figure>
+<p><span class="tx">可能看着像这样。</span><span class="ts">07:40</span></p>
+<p><span class="tx">那么这就是一个4*4*2的输出立方体。</span><span class="ts">07:42</span></p>
+<figure class="shot"><img src="img/P106/kf076.jpg" alt="画面 07:42" loading="lazy"><figcaption>画面 07:42</figcaption></figure>
+<p><span class="tx">也就是通过用两个不同的3*3*3过滤器来。</span><span class="ts">07:46</span></p>
+<figure class="shot"><img src="img/P106/kf077.jpg" alt="画面 07:48" loading="lazy"><figcaption>画面 07:48</figcaption></figure>
+<p><span class="tx">卷积或者说应用在6*6*3图片上。</span><span class="ts">07:50</span></p>
+<figure class="shot"><img src="img/P106/kf078.jpg" alt="画面 07:52" loading="lazy"><figcaption>画面 07:52</figcaption></figure>
+<p><span class="tx">得到了两个4*4输出，然后相叠加。</span><span class="ts">07:55</span></p>
+<figure class="shot"><img src="img/P106/kf079.jpg" alt="画面 07:57" loading="lazy"><figcaption>画面 07:57</figcaption></figure>
+<p><span class="tx">来得到一个4*4*2立方体。</span><span class="ts">07:58</span></p>
+<figure class="shot"><img src="img/P106/kf080.jpg" alt="画面 08:00" loading="lazy"><figcaption>画面 08:00</figcaption></figure>
+<p><span class="tx">这里的2代表我们用了两个不同的过滤器。</span><span class="ts">08:03</span></p>
+<figure class="shot"><img src="img/P106/kf081.jpg" alt="画面 08:05" loading="lazy"><figcaption>画面 08:05</figcaption></figure>
+<p><span class="tx">那么让我们来总结一下这里的维度。</span><span class="ts">08:08</span></p>
+<figure class="shot"><img src="img/P106/kf082.jpg" alt="画面 08:10" loading="lazy"><figcaption>画面 08:10</figcaption></figure>
+<p><span class="tx">如果你有 n*n*通道数量的输入图片。</span><span class="ts">08:15</span></p>
+<figure class="shot"><img src="img/P106/kf083.jpg" alt="画面 08:17" loading="lazy"><figcaption>画面 08:17</figcaption></figure>
+<p><span class="tx">在这个例子中，6*6*3。</span><span class="ts">08:20</span></p>
+<figure class="shot"><img src="img/P106/kf084.jpg" alt="画面 08:22" loading="lazy"><figcaption>画面 08:22</figcaption></figure>
+<p><span class="tx">这里 n 的下标 c 代表通道的数量。</span><span class="ts">08:23</span></p>
+<p><span class="tx">你用它来卷积一个 f*f*n 下标 c。</span><span class="ts">08:27</span></p>
+<p><span class="tx">同样的通道数量。</span><span class="ts">08:32</span></p>
+<p><span class="tx">所以结果是3*3*3。</span><span class="ts">08:35</span></p>
+<p><span class="tx">通常来说这两个地方的值必须是相同的。</span><span class="ts">08:39</span></p>
+<figure class="shot"><img src="img/P106/kf085.jpg" alt="画面 08:41" loading="lazy"><figcaption>画面 08:41</figcaption></figure>
+<p><span class="tx">然后，你会得到一个 n-f+1乘以。</span><span class="ts">08:46</span></p>
+<figure class="shot"><img src="img/P106/kf086.jpg" alt="画面 08:48" loading="lazy"><figcaption>画面 08:48</figcaption></figure>
+<p><span class="tx">或者说下一层的 nc。</span><span class="ts">09:00</span></p>
+<p><span class="tx">也就是你所用的过滤器的数量。</span><span class="ts">09:03</span></p>
+<p><span class="tx">那么这个例子中就是4*4*2。</span><span class="ts">09:07</span></p>
+<p><span class="tx">我在写这些的时候都是假设你用的都是1，没有别的值+×4。</span><span class="ts">09:12</span></p>
+<figure class="shot"><img src="img/P106/kf087.jpg" alt="画面 09:14" loading="lazy"><figcaption>画面 09:14</figcaption></figure>
+<p><span class="tx">但假如你使用不同的值。</span><span class="ts">09:17</span></p>
+<figure class="shot"><img src="img/P106/kf088.jpg" alt="画面 09:19" loading="lazy"><figcaption>画面 09:19</figcaption></figure>
+<p><span class="tx">那么这边的 n-f+1将会被影响。</span><span class="ts">09:20</span></p>
+<figure class="shot"><img src="img/P106/kf089.jpg" alt="画面 09:22" loading="lazy"><figcaption>画面 09:22</figcaption></figure>
+<p><span class="tx">就如我们之前的视频中见到的。</span><span class="ts">09:23</span></p>
+<p><span class="tx">所以这个在立方体上做卷积的概念。</span><span class="ts">09:27</span></p>
+<p><span class="tx">实际上非常强大。</span><span class="ts">09:30</span></p>
+<p><span class="tx">其中一小部分的作用在于你现在可以。</span><span class="ts">09:32</span></p>
+<figure class="shot"><img src="img/P106/kf090.jpg" alt="画面 09:32" loading="lazy"><figcaption>画面 09:32</figcaption></figure>
+<p><span class="tx">直接处理拥有3个通道的 RGB 图片。</span><span class="ts">09:35</span></p>
+<figure class="shot"><img src="img/P106/kf091.jpg" alt="画面 09:37" loading="lazy"><figcaption>画面 09:37</figcaption></figure>
+<p><span class="tx">但是更重要的是。</span><span class="ts">09:39</span></p>
+<p><span class="tx">你现在可以检测两个特征，比如垂直、水平边缘，→十。</span><span class="ts">09:41</span></p>
+<figure class="shot"><img src="img/P106/kf092.jpg" alt="画面 09:43" loading="lazy"><figcaption>画面 09:43</figcaption></figure>
+<p><span class="tx">或者10个，128个。</span><span class="ts">09:44</span></p>
+<figure class="shot"><img src="img/P106/kf093.jpg" alt="画面 09:46" loading="lazy"><figcaption>画面 09:46</figcaption></figure>
+<p><span class="tx">甚至几百个不同的特征。</span><span class="ts">09:47</span></p>
+<p><span class="tx">那么这个输出会是通道的数目。</span><span class="ts">09:50</span></p>
+<p><span class="tx">等于过滤器的数目。</span><span class="ts">09:52</span></p>
+<figure class="shot"><img src="img/P106/kf094.jpg" alt="画面 09:54" loading="lazy"><figcaption>画面 09:54</figcaption></figure>
+<p><span class="tx">这里有个需要注意的表达法。</span><span class="ts">09:59</span></p>
+<p><span class="tx">我一直在用你的通道数量作为最后一个维度。</span><span class="ts">10:01</span></p>
+<figure class="shot"><img src="img/P106/kf095.jpg" alt="画面 10:03" loading="lazy"><figcaption>画面 10:03</figcaption></figure>
+<p><span class="tx">而在文献里人们经常称之为3D 立方体的深度。</span><span class="ts">10:08</span></p>
+<figure class="shot"><img src="img/P106/kf096.jpg" alt="画面 10:10" loading="lazy"><figcaption>画面 10:10</figcaption></figure>
+<p><span class="tx">这两种表达法，无论是通道或者是深度，都常出现在文献中。</span><span class="ts">10:15</span></p>
+<figure class="shot"><img src="img/P106/kf097.jpg" alt="画面 10:17" loading="lazy"><figcaption>画面 10:17</figcaption></figure>
+<p><span class="tx">但有人会觉得“深度”更难以理解。</span><span class="ts">10:18</span></p>
+<p><span class="tx">因为你通常也会说到神经网络的深度。</span><span class="ts">10:20</span></p>
+<figure class="shot"><img src="img/P106/kf098.jpg" alt="画面 10:22" loading="lazy"><figcaption>画面 10:22</figcaption></figure>
+<p><span class="tx">“通道”来表示所以我将会在这些视频中用。</span><span class="ts">10:23</span></p>
+<figure class="shot"><img src="img/P106/kf099.jpg" alt="画面 10:25" loading="lazy"><figcaption>画面 10:25</figcaption></figure>
+<p><span class="tx">这第三个维度的大小。</span><span class="ts">10:27</span></p>
+<figure class="shot"><img src="img/P106/kf100.jpg" alt="画面 10:29" loading="lazy"><figcaption>画面 10:29</figcaption></figure>
+<p><span class="tx">那么你现在知道了如何在立方体上做卷积。</span><span class="ts">10:32</span></p>
+<p><span class="tx">就该准备好应用卷积神经网络上其中一层了。</span><span class="ts">10:37</span></p>
+<p><span class="tx">在下一个视频中我们来看看那是如何做到的。</span><span class="ts">10:42</span></p>
+</main>
+<nav class="pager"><a href="P105.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P107.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 158 个带时间戳的段落、100 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P105.html" title="上一讲">↑</a><a href="P107.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

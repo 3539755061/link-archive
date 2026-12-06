@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 110 讲 1.10 卷积神经网络示例 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程四 卷积神经网络</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 110 讲 1.10 卷积神经网络示例</h1>
+<p class="lead"><span>课程四 卷积神经网络</span><span>第一周</span><span>12:37</span><span>分 P 110</span><span>172 段</span><span>117 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P109.html">← 上一讲</a><span class="mid">第 110 / 184 讲</span><a class="next" href="P111.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">现在你已经了解了几乎所有的。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P110/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">用于创建一个完整的卷积神经网络的构件。</span><span class="ts">00:03</span></p>
+<p><span class="tx">我们来看个例子。</span><span class="ts">00:05</span></p>
+<p><span class="tx">假设输入图像大小为32*32*3。</span><span class="ts">00:08</span></p>
+<figure class="shot"><img src="img/P110/kf002.jpg" alt="画面 00:10" loading="lazy"><figcaption>画面 00:10</figcaption></figure>
+<p><span class="tx">一个 RGB 图像，或许你试着做手写数字识别。</span><span class="ts">00:13</span></p>
+<figure class="shot"><img src="img/P110/kf003.jpg" alt="画面 00:15" loading="lazy"><figcaption>画面 00:15</figcaption></figure>
+<p><span class="tx">例如，你有一个32*32RGB 图像。</span><span class="ts">00:19</span></p>
+<figure class="shot"><img src="img/P110/kf004.jpg" alt="画面 00:21" loading="lazy"><figcaption>画面 00:21</figcaption></figure>
+<p><span class="tx">要尝试识别图像中0-9中10个数字的哪一个是7。</span><span class="ts">00:25</span></p>
+<figure class="shot"><img src="img/P110/kf005.jpg" alt="画面 00:27" loading="lazy"><figcaption>画面 00:27</figcaption></figure>
+<p><span class="tx">让我们创建一个神经网络来做这项工作。</span><span class="ts">00:31</span></p>
+<p><span class="tx">这里中我将要使用的算法是受到了。</span><span class="ts">00:33</span></p>
+<figure class="shot"><img src="img/P110/kf006.jpg" alt="画面 00:35" loading="lazy"><figcaption>画面 00:35</figcaption></figure>
+<p><span class="tx">一种和它非常相似的经典的神经网络的启发称作 LeNet-5。</span><span class="ts">00:36</span></p>
+<figure class="shot"><img src="img/P110/kf007.jpg" alt="画面 00:38" loading="lazy"><figcaption>画面 00:38</figcaption></figure>
+<p><span class="tx">这里我将要展示的和 LeNet-5不完全一样，但。</span><span class="ts">00:44</span></p>
+<figure class="shot"><img src="img/P110/kf008.jpg" alt="画面 00:46" loading="lazy"><figcaption>画面 00:46</figcaption></figure>
+<p><span class="tx">其中许多参数的选择是受到它启发的。</span><span class="ts">00:48</span></p>
+<figure class="shot"><img src="img/P110/kf009.jpg" alt="画面 00:50" loading="lazy"><figcaption>画面 00:50</figcaption></figure>
+<p><span class="tx">这里有一个32*32*3的输入，让我们用一个。</span><span class="ts">00:53</span></p>
+<figure class="shot"><img src="img/P110/kf010.jpg" alt="画面 00:55" loading="lazy"><figcaption>画面 00:55</figcaption></figure>
+<p><span class="tx">5*5的过滤器，步长为1，无补丁生成第一层输出。</span><span class="ts">00:59</span></p>
+<figure class="shot"><img src="img/P110/kf011.jpg" alt="画面 01:01" loading="lazy"><figcaption>画面 01:01</figcaption></figure>
+<p><span class="tx">那么第一层输出。</span><span class="ts">01:05</span></p>
+<figure class="shot"><img src="img/P110/kf012.jpg" alt="画面 01:07" loading="lazy"><figcaption>画面 01:07</figcaption></figure>
+<p><span class="tx">是28*28*6，假设使用了6个过滤器。</span><span class="ts">01:09</span></p>
+<p><span class="tx">我们称这一层为 conv1。</span><span class="ts">01:14</span></p>
+<p><span class="tx">那么用了6个过滤器，加上偏差值，再应用非线性。</span><span class="ts">01:19</span></p>
+<figure class="shot"><img src="img/P110/kf013.jpg" alt="画面 01:21" loading="lazy"><figcaption>画面 01:21</figcaption></figure>
+<p><span class="tx">或许 ReLU 非线性，得到了卷积层一的输出。</span><span class="ts">01:24</span></p>
+<figure class="shot"><img src="img/P110/kf014.jpg" alt="画面 01:26" loading="lazy"><figcaption>画面 01:26</figcaption></figure>
+<p><span class="tx">接下来，让我们使用一个池化层。</span><span class="ts">01:29</span></p>
+<figure class="shot"><img src="img/P110/kf015.jpg" alt="画面 01:31" loading="lazy"><figcaption>画面 01:31</figcaption></figure>
+<p><span class="tx">这里我将使用最大池化，应用参数 f=2，S=2。</span><span class="ts">01:33</span></p>
+<figure class="shot"><img src="img/P110/kf016.jpg" alt="画面 01:35" loading="lazy"><figcaption>画面 01:35</figcaption></figure>
+<p><span class="tx">如果我没有写补丁参数，就意味着补丁为零。</span><span class="ts">01:41</span></p>
+<figure class="shot"><img src="img/P110/kf017.jpg" alt="画面 01:43" loading="lazy"><figcaption>画面 01:43</figcaption></figure>
+<p><span class="tx">接下来让我们使用某池化层。</span><span class="ts">01:45</span></p>
+<figure class="shot"><img src="img/P110/kf018.jpg" alt="画面 01:47" loading="lazy"><figcaption>画面 01:47</figcaption></figure>
+<p><span class="tx">假设我们用某2*2的过滤器，步长为2做最大池化。</span><span class="ts">01:49</span></p>
+<figure class="shot"><img src="img/P110/kf019.jpg" alt="画面 01:51" loading="lazy"><figcaption>画面 01:51</figcaption></figure>
+<p><span class="tx">那么原有的高度和宽度。</span><span class="ts">01:55</span></p>
+<figure class="shot"><img src="img/P110/kf020.jpg" alt="画面 01:57" loading="lazy"><figcaption>画面 01:57</figcaption></figure>
+<p><span class="tx">将会缩小一半。</span><span class="ts">01:58</span></p>
+<p><span class="tx">因此28*28现在变成了14*14。</span><span class="ts">02:00</span></p>
+<p><span class="tx">通道数量保持不变，所以大小为14*14*6。</span><span class="ts">02:05</span></p>
+<figure class="shot"><img src="img/P110/kf021.jpg" alt="画面 02:07" loading="lazy"><figcaption>画面 02:07</figcaption></figure>
+<p><span class="tx">我们把这层称之为池1输出。</span><span class="ts">02:11</span></p>
+<figure class="shot"><img src="img/P110/kf022.jpg" alt="画面 02:13" loading="lazy"><figcaption>画面 02:13</figcaption></figure>
+<p><span class="tx">事实上在卷积网文档中有两种关于层的说法。</span><span class="ts">02:16</span></p>
+<figure class="shot"><img src="img/P110/kf023.jpg" alt="画面 02:18" loading="lazy"><figcaption>画面 02:18</figcaption></figure>
+<p><span class="tx">二者有细微的差别。</span><span class="ts">02:21</span></p>
+<figure class="shot"><img src="img/P110/kf024.jpg" alt="画面 02:23" loading="lazy"><figcaption>画面 02:23</figcaption></figure>
+<p><span class="tx">种说法是这称为一层。</span><span class="ts">02:26</span></p>
+<p><span class="tx">那么这二个单元一起成为神经网络的第一层。</span><span class="ts">02:31</span></p>
+<figure class="shot"><img src="img/P110/kf025.jpg" alt="画面 02:33" loading="lazy"><figcaption>画面 02:33</figcaption></figure>
+<p><span class="tx">另一种说法是卷积层称为一层，池化层单独称为一层。</span><span class="ts">02:36</span></p>
+<figure class="shot"><img src="img/P110/kf026.jpg" alt="画面 02:38" loading="lazy"><figcaption>画面 02:38</figcaption></figure>
+<p><span class="tx">神经网络中当人们说到网络层数的时候，通常指。</span><span class="ts">02:41</span></p>
+<figure class="shot"><img src="img/P110/kf027.jpg" alt="画面 02:43" loading="lazy"><figcaption>画面 02:43</figcaption></figure>
+<p><span class="tx">那些有权重，有参数的网络层数量。</span><span class="ts">02:46</span></p>
+<figure class="shot"><img src="img/P110/kf028.jpg" alt="画面 02:48" loading="lazy"><figcaption>画面 02:48</figcaption></figure>
+<p><span class="tx">因为池化层没有权重，没有参数。</span><span class="ts">02:49</span></p>
+<figure class="shot"><img src="img/P110/kf029.jpg" alt="画面 02:51" loading="lazy"><figcaption>画面 02:51</figcaption></figure>
+<p><span class="tx">只有一些超参数，我会使用。</span><span class="ts">02:54</span></p>
+<figure class="shot"><img src="img/P110/kf030.jpg" alt="画面 02:56" loading="lazy"><figcaption>画面 02:56</figcaption></figure>
+<p><span class="tx">卷积层1和池化层1为一体的说法。</span><span class="ts">02:58</span></p>
+<p><span class="tx">把他们作为层一，尽管有时候。</span><span class="ts">02:59</span></p>
+<figure class="shot"><img src="img/P110/kf031.jpg" alt="画面 03:01" loading="lazy"><figcaption>画面 03:01</figcaption></figure>
+<p><span class="tx">当你看在线文章或读研究论文时，你会听到卷积层。</span><span class="ts">03:04</span></p>
+<figure class="shot"><img src="img/P110/kf032.jpg" alt="画面 03:06" loading="lazy"><figcaption>画面 03:06</figcaption></figure>
+<p><span class="tx">和池化层被称为两个独立层。</span><span class="ts">03:09</span></p>
+<figure class="shot"><img src="img/P110/kf033.jpg" alt="画面 03:11" loading="lazy"><figcaption>画面 03:11</figcaption></figure>
+<p><span class="tx">但这不过是二种细微不一致的表示术语。</span><span class="ts">03:12</span></p>
+<figure class="shot"><img src="img/P110/kf034.jpg" alt="画面 03:14" loading="lazy"><figcaption>画面 03:14</figcaption></figure>
+<p><span class="tx">这里当我计算层数，我只会算那些有权重的层。</span><span class="ts">03:17</span></p>
+<figure class="shot"><img src="img/P110/kf035.jpg" alt="画面 03:19" loading="lazy"><figcaption>画面 03:19</figcaption></figure>
+<p><span class="tx">所以我视这二个一体为层。</span><span class="ts">03:23</span></p>
+<figure class="shot"><img src="img/P110/kf036.jpg" alt="画面 03:25" loading="lazy"><figcaption>画面 03:25</figcaption></figure>
+<p><span class="tx">并且 Conv1和 Pool1名字末尾是1。</span><span class="ts">03:26</span></p>
+<p><span class="tx">也表明了我认为二者都是神经网络层一的组成部分。</span><span class="ts">03:31</span></p>
+<figure class="shot"><img src="img/P110/kf037.jpg" alt="画面 03:33" loading="lazy"><figcaption>画面 03:33</figcaption></figure>
+<p><span class="tx">因为池化层1没有自己的权重，所以被并入层一。</span><span class="ts">03:38</span></p>
+<figure class="shot"><img src="img/P110/kf038.jpg" alt="画面 03:40" loading="lazy"><figcaption>画面 03:40</figcaption></figure>
+<p><span class="tx">接下来，在14*14*6的基础上，让我们。</span><span class="ts">03:43</span></p>
+<figure class="shot"><img src="img/P110/kf039.jpg" alt="画面 03:45" loading="lazy"><figcaption>画面 03:45</figcaption></figure>
+<p><span class="tx">再做一层卷积，这次使用大小为5*5的过滤器。</span><span class="ts">03:48</span></p>
+<figure class="shot"><img src="img/P110/kf040.jpg" alt="画面 03:50" loading="lazy"><figcaption>画面 03:50</figcaption></figure>
+<p><span class="tx">并且步长为一，共10个过滤器。</span><span class="ts">03:54</span></p>
+<figure class="shot"><img src="img/P110/kf041.jpg" alt="画面 03:56" loading="lazy"><figcaption>画面 03:56</figcaption></figure>
+<p><span class="tx">那现在你会得到一个10*10*10的单元。</span><span class="ts">03:59</span></p>
+<figure class="shot"><img src="img/P110/kf042.jpg" alt="画面 04:01" loading="lazy"><figcaption>画面 04:01</figcaption></figure>
+<p><span class="tx">称之为卷积层二。</span><span class="ts">04:05</span></p>
+<p><span class="tx">然后我们继续做最大池化。</span><span class="ts">04:10</span></p>
+<p><span class="tx">再次使用池化参数 f=2，S=2。</span><span class="ts">04:15</span></p>
+<p><span class="tx">或许你已经了解了在此参数下。</span><span class="ts">04:19</span></p>
+<p><span class="tx">输出的高度和宽度会减半。</span><span class="ts">04:24</span></p>
+<p><span class="tx">所以剩下的是5*5*10大小的。</span><span class="ts">04:27</span></p>
+<p><span class="tx">这一步被称为池化层2。</span><span class="ts">04:32</span></p>
+<p><span class="tx">按照我们的说法这二个合称为神经网络层二。</span><span class="ts">04:35</span></p>
+<figure class="shot"><img src="img/P110/kf043.jpg" alt="画面 04:37" loading="lazy"><figcaption>画面 04:37</figcaption></figure>
+<p><span class="tx">接下来我们再使用一次卷积层。</span><span class="ts">04:40</span></p>
+<figure class="shot"><img src="img/P110/kf044.jpg" alt="画面 04:42" loading="lazy"><figcaption>画面 04:42</figcaption></figure>
+<p><span class="tx">我将会使用5*5大小的过滤器，那么 f 等于5。</span><span class="ts">04:43</span></p>
+<figure class="shot"><img src="img/P110/kf045.jpg" alt="画面 04:45" loading="lazy"><figcaption>画面 04:45</figcaption></figure>
+<p><span class="tx">假设步长为1，且不做填充。</span><span class="ts">04:48</span></p>
+<figure class="shot"><img src="img/P110/kf046.jpg" alt="画面 04:50" loading="lazy"><figcaption>画面 04:50</figcaption></figure>
+<p><span class="tx">让我们使用16个过滤器，这样你会获得卷积层2的输出。</span><span class="ts">04:52</span></p>
+<figure class="shot"><img src="img/P110/kf047.jpg" alt="画面 04:54" loading="lazy"><figcaption>画面 04:54</figcaption></figure>
+<p><span class="tx">也就是10*10*16大小的输出。</span><span class="ts">04:59</span></p>
+<figure class="shot"><img src="img/P110/kf048.jpg" alt="画面 05:01" loading="lazy"><figcaption>画面 05:01</figcaption></figure>
+<p><span class="tx">如图所示，这是卷积层二。</span><span class="ts">05:04</span></p>
+<p><span class="tx">接着我们来做最大池化，假设 f 等于2，s 等于2。</span><span class="ts">05:11</span></p>
+<figure class="shot"><img src="img/P110/kf049.jpg" alt="画面 05:13" loading="lazy"><figcaption>画面 05:13</figcaption></figure>
+<p><span class="tx">你或许已经知道了结果。</span><span class="ts">05:18</span></p>
+<figure class="shot"><img src="img/P110/kf050.jpg" alt="画面 05:20" loading="lazy"><figcaption>画面 05:20</figcaption></figure>
+<p><span class="tx">在10*10*16基础上做 f 等于2，s 等于2的最大池化。</span><span class="ts">05:21</span></p>
+<figure class="shot"><img src="img/P110/kf051.jpg" alt="画面 05:23" loading="lazy"><figcaption>画面 05:23</figcaption></figure>
+<p><span class="tx">将会使输入高度和宽度减半。</span><span class="ts">05:25</span></p>
+<p><span class="tx">你应该已经知道结果了，对吧。</span><span class="ts">05:27</span></p>
+<figure class="shot"><img src="img/P110/kf052.jpg" alt="画面 05:29" loading="lazy"><figcaption>画面 05:29</figcaption></figure>
+<p><span class="tx">用 f 等于2，s 等于2做池化。</span><span class="ts">05:32</span></p>
+<p><span class="tx">高度和宽度被减半，那么最终获得。</span><span class="ts">05:33</span></p>
+<figure class="shot"><img src="img/P110/kf053.jpg" alt="画面 05:35" loading="lazy"><figcaption>画面 05:35</figcaption></figure>
+<p><span class="tx">一个5*5*16的单元，通道数保持不变。</span><span class="ts">05:38</span></p>
+<figure class="shot"><img src="img/P110/kf054.jpg" alt="画面 05:40" loading="lazy"><figcaption>画面 05:40</figcaption></figure>
+<p><span class="tx">我们称这块为池化层二。</span><span class="ts">05:44</span></p>
+<figure class="shot"><img src="img/P110/kf055.jpg" alt="画面 05:46" loading="lazy"><figcaption>画面 05:46</figcaption></figure>
+<p><span class="tx">按照我们的说法这块被称为层二。</span><span class="ts">05:48</span></p>
+<p><span class="tx">由于只有卷积层二有权重。</span><span class="ts">05:53</span></p>
+<figure class="shot"><img src="img/P110/kf056.jpg" alt="画面 05:55" loading="lazy"><figcaption>画面 05:55</figcaption></figure>
+<p><span class="tx">这里5乘5乘16等于400。</span><span class="ts">05:58</span></p>
+<p><span class="tx">现在让我们把池化层二展开成一个400*1的向量。</span><span class="ts">06:04</span></p>
+<figure class="shot"><img src="img/P110/kf057.jpg" alt="画面 06:06" loading="lazy"><figcaption>画面 06:06</figcaption></figure>
+<p><span class="tx">把它想象成如图所示的一组展开的神经元。</span><span class="ts">06:11</span></p>
+<figure class="shot"><img src="img/P110/kf058.jpg" alt="画面 06:13" loading="lazy"><figcaption>画面 06:13</figcaption></figure>
+<p><span class="tx">接下来我们要做的是用着400个单元做输入。</span><span class="ts">06:17</span></p>
+<figure class="shot"><img src="img/P110/kf059.jpg" alt="画面 06:19" loading="lazy"><figcaption>画面 06:19</figcaption></figure>
+<p><span class="tx">创建一个有120个单元的下一层。</span><span class="ts">06:23</span></p>
+<figure class="shot"><img src="img/P110/kf060.jpg" alt="画面 06:25" loading="lazy"><figcaption>画面 06:25</figcaption></figure>
+<p><span class="tx">这实际上是我们第一个全连接网络层。</span><span class="ts">06:31</span></p>
+<figure class="shot"><img src="img/P110/kf061.jpg" alt="画面 06:33" loading="lazy"><figcaption>画面 06:33</figcaption></figure>
+<p><span class="tx">我将称之为 FC3。</span><span class="ts">06:34</span></p>
+<p><span class="tx">因为这400个输入单元和120输出单元密集的相连。</span><span class="ts">06:39</span></p>
+<figure class="shot"><img src="img/P110/kf062.jpg" alt="画面 06:41" loading="lazy"><figcaption>画面 06:41</figcaption></figure>
+<p><span class="tx">因此这个全连接层。</span><span class="ts">06:47</span></p>
+<figure class="shot"><img src="img/P110/kf063.jpg" alt="画面 06:49" loading="lazy"><figcaption>画面 06:49</figcaption></figure>
+<p><span class="tx">和你在课程1和课程2所见到的单神经网络层一样。</span><span class="ts">06:52</span></p>
+<figure class="shot"><img src="img/P110/kf064.jpg" alt="画面 06:54" loading="lazy"><figcaption>画面 06:54</figcaption></figure>
+<p><span class="tx">这不过是一个标准神经网络，其中被称为 w3的。</span><span class="ts">06:57</span></p>
+<figure class="shot"><img src="img/P110/kf065.jpg" alt="画面 06:59" loading="lazy"><figcaption>画面 06:59</figcaption></figure>
+<p><span class="tx">心权重矩阵大小为120*400。</span><span class="ts">07:02</span></p>
+<figure class="shot"><img src="img/P110/kf066.jpg" alt="画面 07:04" loading="lazy"><figcaption>画面 07:04</figcaption></figure>
+<p><span class="tx">因为400个输入中的每一个单元都和120输出的每一个单元相连。</span><span class="ts">07:09</span></p>
+<figure class="shot"><img src="img/P110/kf067.jpg" alt="画面 07:11" loading="lazy"><figcaption>画面 07:11</figcaption></figure>
+<p><span class="tx">所以被称为全连接网，并且这里还有个偏差参数。</span><span class="ts">07:14</span></p>
+<figure class="shot"><img src="img/P110/kf068.jpg" alt="画面 07:16" loading="lazy"><figcaption>画面 07:16</figcaption></figure>
+<p><span class="tx">大小也将是120的向量，因为有120个输出。</span><span class="ts">07:19</span></p>
+<figure class="shot"><img src="img/P110/kf069.jpg" alt="画面 07:21" loading="lazy"><figcaption>画面 07:21</figcaption></figure>
+<p><span class="tx">最后一步让我们在120的单元基础上再加一层。</span><span class="ts">07:24</span></p>
+<figure class="shot"><img src="img/P110/kf070.jpg" alt="画面 07:26" loading="lazy"><figcaption>画面 07:26</figcaption></figure>
+<p><span class="tx">这次让它变得更小，假设我们最终有84个单元。</span><span class="ts">07:29</span></p>
+<figure class="shot"><img src="img/P110/kf071.jpg" alt="画面 07:31" loading="lazy"><figcaption>画面 07:31</figcaption></figure>
+<p><span class="tx">我将它称为全连接网络层4。</span><span class="ts">07:34</span></p>
+<figure class="shot"><img src="img/P110/kf072.jpg" alt="画面 07:36" loading="lazy"><figcaption>画面 07:36</figcaption></figure>
+<p><span class="tx">最终我们获得了可以用于 Softmax 层的84个实数。</span><span class="ts">07:37</span></p>
+<figure class="shot"><img src="img/P110/kf073.jpg" alt="画面 07:39" loading="lazy"><figcaption>画面 07:39</figcaption></figure>
+<p><span class="tx">如果你是试着做手写数字识别。</span><span class="ts">07:45</span></p>
+<figure class="shot"><img src="img/P110/kf074.jpg" alt="画面 07:47" loading="lazy"><figcaption>画面 07:47</figcaption></figure>
+<p><span class="tx">来确定是0，1，2，直到9中的数字。</span><span class="ts">07:49</span></p>
+<figure class="shot"><img src="img/P110/kf075.jpg" alt="画面 07:51" loading="lazy"><figcaption>画面 07:51</figcaption></figure>
+<p><span class="tx">那这将是一个有着10个输出的 Softmax 层。</span><span class="ts">07:52</span></p>
+<figure class="shot"><img src="img/P110/kf076.jpg" alt="画面 07:54" loading="lazy"><figcaption>画面 07:54</figcaption></figure>
+<p><span class="tx">这就是一个相对典型的例子。</span><span class="ts">07:57</span></p>
+<figure class="shot"><img src="img/P110/kf077.jpg" alt="画面 07:59" loading="lazy"><figcaption>画面 07:59</figcaption></figure>
+<p><span class="tx">展示了一个卷积神经网络的大致构成。</span><span class="ts">08:01</span></p>
+<figure class="shot"><img src="img/P110/kf078.jpg" alt="画面 08:03" loading="lazy"><figcaption>画面 08:03</figcaption></figure>
+<p><span class="tx">我理解这其中似乎有许多超参数。</span><span class="ts">08:06</span></p>
+<figure class="shot"><img src="img/P110/kf079.jpg" alt="画面 08:08" loading="lazy"><figcaption>画面 08:08</figcaption></figure>
+<p><span class="tx">些更具体的建议稍后我们将会给出。</span><span class="ts">08:10</span></p>
+<figure class="shot"><img src="img/P110/kf080.jpg" alt="画面 08:12" loading="lazy"><figcaption>画面 08:12</figcaption></figure>
+<p><span class="tx">关于如何选择这类超参数。</span><span class="ts">08:13</span></p>
+<figure class="shot"><img src="img/P110/kf081.jpg" alt="画面 08:15" loading="lazy"><figcaption>画面 08:15</figcaption></figure>
+<p><span class="tx">也许一个常用的法则实际上是。</span><span class="ts">08:16</span></p>
+<figure class="shot"><img src="img/P110/kf082.jpg" alt="画面 08:18" loading="lazy"><figcaption>画面 08:18</figcaption></figure>
+<p><span class="tx">不要试着创造你自己的超参数组。</span><span class="ts">08:21</span></p>
+<p><span class="tx">8而是查看文献，看看其他人使用的超参数。</span><span class="ts">08:23</span></p>
+<figure class="shot"><img src="img/P110/kf083.jpg" alt="画面 08:25" loading="lazy"><figcaption>画面 08:25</figcaption></figure>
+<p><span class="tx">从中选一组适用于其他人的超参数。</span><span class="ts">08:28</span></p>
+<figure class="shot"><img src="img/P110/kf084.jpg" alt="画面 08:30" loading="lazy"><figcaption>画面 08:30</figcaption></figure>
+<p><span class="tx">很可能它也适用于你的应用。</span><span class="ts">08:31</span></p>
+<figure class="shot"><img src="img/P110/kf085.jpg" alt="画面 08:33" loading="lazy"><figcaption>画面 08:33</figcaption></figure>
+<p><span class="tx">下周我们会做更多介绍。</span><span class="ts">08:36</span></p>
+<figure class="shot"><img src="img/P110/kf086.jpg" alt="画面 08:38" loading="lazy"><figcaption>画面 08:38</figcaption></figure>
+<p><span class="tx">8目前我只想指出，通常随着神经网络的深入。</span><span class="ts">08:39</span></p>
+<figure class="shot"><img src="img/P110/kf087.jpg" alt="画面 08:41" loading="lazy"><figcaption>画面 08:41</figcaption></figure>
+<p><span class="tx">高度 nh 和宽度 nw 会减小。</span><span class="ts">08:44</span></p>
+<figure class="shot"><img src="img/P110/kf088.jpg" alt="画面 08:46" loading="lazy"><figcaption>画面 08:46</figcaption></figure>
+<p><span class="tx">8如之前所示。</span><span class="ts">08:48</span></p>
+<figure class="shot"><img src="img/P110/kf089.jpg" alt="画面 08:50" loading="lazy"><figcaption>画面 08:50</figcaption></figure>
+<p><span class="tx">最终减到5*5。</span><span class="ts">08:53</span></p>
+<p><span class="tx">因此当你深入下去通常高度和宽度将会减小。</span><span class="ts">08:54</span></p>
+<figure class="shot"><img src="img/P110/kf090.jpg" alt="画面 08:56" loading="lazy"><figcaption>画面 08:56</figcaption></figure>
+<p><span class="tx">然而通道数量会增加。</span><span class="ts">08:58</span></p>
+<figure class="shot"><img src="img/P110/kf091.jpg" alt="画面 09:00" loading="lazy"><figcaption>画面 09:00</figcaption></figure>
+<figure class="shot"><img src="img/P110/kf092.jpg" alt="画面 09:03" loading="lazy"><figcaption>画面 09:03</figcaption></figure>
+<p><span class="tx">另一类常见的神经网络模型是。</span><span class="ts">09:08</span></p>
+<figure class="shot"><img src="img/P110/kf093.jpg" alt="画面 09:10" loading="lazy"><figcaption>画面 09:10</figcaption></figure>
+<p><span class="tx">一个或多个卷积层接着一层池化层。</span><span class="ts">09:14</span></p>
+<figure class="shot"><img src="img/P110/kf094.jpg" alt="画面 09:16" loading="lazy"><figcaption>画面 09:16</figcaption></figure>
+<p><span class="tx">84再接着一个或多个卷积层叠加一层池化层。</span><span class="ts">09:18</span></p>
+<figure class="shot"><img src="img/P110/kf095.jpg" alt="画面 09:20" loading="lazy"><figcaption>画面 09:20</figcaption></figure>
+<p><span class="tx">然后叠加几层全连接层。</span><span class="ts">09:22</span></p>
+<figure class="shot"><img src="img/P110/kf096.jpg" alt="画面 09:24" loading="lazy"><figcaption>画面 09:24</figcaption></figure>
+<p><span class="tx">也许最后还叠加某 Softmax 层。</span><span class="ts">09:25</span></p>
+<p><span class="tx">如上所述是另一个常见的神经网络模型。</span><span class="ts">09:27</span></p>
+<figure class="shot"><img src="img/P110/kf097.jpg" alt="画面 09:29" loading="lazy"><figcaption>画面 09:29</figcaption></figure>
+<p><span class="tx">那么让我们再回顾一下。</span><span class="ts">09:33</span></p>
+<p><span class="tx">一些细节神经网络的。</span><span class="ts">09:34</span></p>
+<figure class="shot"><img src="img/P110/kf098.jpg" alt="画面 09:36" loading="lazy"><figcaption>画面 09:36</figcaption></figure>
+<p><span class="tx">神经网络的一些细节。</span><span class="ts">09:37</span></p>
+<p><span class="tx">如激活输入的尺寸，大小和网络参数数量。</span><span class="ts">09:38</span></p>
+<figure class="shot"><img src="img/P110/kf099.jpg" alt="画面 09:40" loading="lazy"><figcaption>画面 09:40</figcaption></figure>
+<p><span class="tx">这里输入为32*32*3。</span><span class="ts">09:42</span></p>
+<figure class="shot"><img src="img/P110/kf100.jpg" alt="画面 09:44" loading="lazy"><figcaption>画面 09:44</figcaption></figure>
+<p><span class="tx">这些数字相乘应该等于3072。</span><span class="ts">09:45</span></p>
+<figure class="shot"><img src="img/P110/kf101.jpg" alt="画面 09:47" loading="lazy"><figcaption>画面 09:47</figcaption></figure>
+<p><span class="tx">所以激活输入 a0的大小为3072。</span><span class="ts">09:49</span></p>
+<figure class="shot"><img src="img/P110/kf102.jpg" alt="画面 09:51" loading="lazy"><figcaption>画面 09:51</figcaption></figure>
+<p><span class="tx">实际尺寸是32*32*3。</span><span class="ts">09:55</span></p>
+<figure class="shot"><img src="img/P110/kf103.jpg" alt="画面 09:57" loading="lazy"><figcaption>画面 09:57</figcaption></figure>
+<p><span class="tx">我认为输入层是没有参数的。</span><span class="ts">09:58</span></p>
+<p><span class="tx">再看看接下来的不同层数据。</span><span class="ts">10:03</span></p>
+<figure class="shot"><img src="img/P110/kf104.jpg" alt="画面 10:05" loading="lazy"><figcaption>画面 10:05</figcaption></figure>
+<p><span class="tx">试着自己来算一算。</span><span class="ts">10:06</span></p>
+<figure class="shot"><img src="img/P110/kf105.jpg" alt="画面 10:08" loading="lazy"><figcaption>画面 10:08</figcaption></figure>
+<p><span class="tx">如表所示，这是不同层的激活输入的尺寸。</span><span class="ts">10:10</span></p>
+<p><span class="tx">和大小。</span><span class="ts">10:11</span></p>
+<figure class="shot"><img src="img/P110/kf106.jpg" alt="画面 10:13" loading="lazy"><figcaption>画面 10:13</figcaption></figure>
+<p><span class="tx">（10,1）这里需要指出几点。</span><span class="ts">10:16</span></p>
+<p><span class="tx">首先，注意最大池化没有任何参数。</span><span class="ts">10:17</span></p>
+<figure class="shot"><img src="img/P110/kf107.jpg" alt="画面 10:19" loading="lazy"><figcaption>画面 10:19</figcaption></figure>
+<p><span class="tx">其次，注意卷积层趋向于拥有越来越少的参数。</span><span class="ts">10:24</span></p>
+<figure class="shot"><img src="img/P110/kf108.jpg" alt="画面 10:26" loading="lazy"><figcaption>画面 10:26</figcaption></figure>
+<p><span class="tx">（1正如我们在早前的视频中所述。</span><span class="ts">10:29</span></p>
+<figure class="shot"><img src="img/P110/kf109.jpg" alt="画面 10:31" loading="lazy"><figcaption>画面 10:31</figcaption></figure>
+<p><span class="tx">（10,1）实际上，多数参数。</span><span class="ts">10:33</span></p>
+<p><span class="tx">（10在神经网络的全连接层上0。</span><span class="ts">10:37</span></p>
+<figure class="shot"><img src="img/P110/kf110.jpg" alt="画面 10:39" loading="lazy"><figcaption>画面 10:39</figcaption></figure>
+<p><span class="tx">（1同时，随着神经网络的深入。</span><span class="ts">10:40</span></p>
+<figure class="shot"><img src="img/P110/kf111.jpg" alt="画面 10:42" loading="lazy"><figcaption>画面 10:42</figcaption></figure>
+<p><span class="tx">你会发现激活输入大小也逐渐变小。</span><span class="ts">10:45</span></p>
+<figure class="shot"><img src="img/P110/kf112.jpg" alt="画面 10:47" loading="lazy"><figcaption>画面 10:47</figcaption></figure>
+<p><span class="tx">如果减少的太快，通常也不利于网络性能。</span><span class="ts">10:51</span></p>
+<figure class="shot"><img src="img/P110/kf113.jpg" alt="画面 10:53" loading="lazy"><figcaption>画面 10:53</figcaption></figure>
+<p><span class="tx">这里首先大小从6000减到1600。</span><span class="ts">10:56</span></p>
+<figure class="shot"><img src="img/P110/kf114.jpg" alt="画面 10:58" loading="lazy"><figcaption>画面 10:58</figcaption></figure>
+<p><span class="tx">接下来慢慢减小到84，直到最终得到 softmax 层的输出。</span><span class="ts">11:01</span></p>
+<figure class="shot"><img src="img/P110/kf115.jpg" alt="画面 11:03" loading="lazy"><figcaption>画面 11:03</figcaption></figure>
+<p><span class="tx">你会发现许多卷积神经网络有着。</span><span class="ts">11:07</span></p>
+<figure class="shot"><img src="img/P110/kf116.jpg" alt="画面 11:09" loading="lazy"><figcaption>画面 11:09</figcaption></figure>
+<p><span class="tx">（10，与此相似的特性和模式10。</span><span class="ts">11:11</span></p>
+<figure class="shot"><img src="img/P110/kf117.jpg" alt="画面 11:13" loading="lazy"><figcaption>画面 11:13</figcaption></figure>
+<p><span class="tx">到这里你已经了解了神经网络的基本构件。</span><span class="ts">11:14</span></p>
+<p><span class="tx">卷积神经网络，卷积层，池化层。</span><span class="ts">11:17</span></p>
+<p><span class="tx">和全连接层。</span><span class="ts">11:21</span></p>
+<p><span class="tx">如何利用这些基本构件来构造一个有效的神经网络。</span><span class="ts">11:22</span></p>
+<p><span class="tx">已经有许多计算机领域专家在深入研究了。</span><span class="ts">11:26</span></p>
+<p><span class="tx">把这些构件组合到一起实际上需要相当的洞察力。</span><span class="ts">11:30</span></p>
+<p><span class="tx">我认为最好的方法之一。</span><span class="ts">11:34</span></p>
+<p><span class="tx">就是去学习一定数量的实例，看看人家是如何做的。</span><span class="ts">11:36</span></p>
+<p><span class="tx">从中来获得灵感如何把这些构件组合在一起。</span><span class="ts">11:40</span></p>
+<p><span class="tx">所以除了你现在看到的第一个实例，下周我将给你展示。</span><span class="ts">11:42</span></p>
+<p><span class="tx">其他一些实例，看看大家是如何成功地用。</span><span class="ts">11:47</span></p>
+<p><span class="tx">这些构件来创建很高效的神经网络。</span><span class="ts">11:51</span></p>
+<p><span class="tx">通过下周的视频希望能帮到你。</span><span class="ts">11:54</span></p>
+<p><span class="tx">获得一些关于如何构建神经网络的自己的想法。</span><span class="ts">11:59</span></p>
+<p><span class="tx">而且既然已经给出了一些实例也许你可以直接。</span><span class="ts">12:01</span></p>
+<p><span class="tx">在自己的应用程序中使用他人已经开发的构架。</span><span class="ts">12:06</span></p>
+<p><span class="tx">下周我们再讲。</span><span class="ts">12:10</span></p>
+<p><span class="tx">在本周收尾前，最后一点我想提一下。</span><span class="ts">12:11</span></p>
+<p><span class="tx">接下来的视频我将浅谈一下为什么要用卷积。</span><span class="ts">12:16</span></p>
+<p><span class="tx">使用卷积的好处和优点。</span><span class="ts">12:20</span></p>
+<p><span class="tx">以及如何把他们组合在一起。</span><span class="ts">12:21</span></p>
+<p><span class="tx">如何通过训练集来训练一个神经网络，如之前所见。</span><span class="ts">12:26</span></p>
+<p><span class="tx">来做图像识别或者其他一些任务。</span><span class="ts">12:29</span></p>
+<p><span class="tx">那么接下来让我们看看本周的最后一个视频。</span><span class="ts">12:33</span></p>
+</main>
+<nav class="pager"><a href="P109.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P111.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 172 个带时间戳的段落、117 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P109.html" title="上一讲">↑</a><a href="P111.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

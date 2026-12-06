@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 147 讲 4.10 风格代价函数 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程四 卷积神经网络</span><span class="sep">›</span><span>第四周</span></p>
+<h1>第 147 讲 4.10 风格代价函数</h1>
+<p class="lead"><span>课程四 卷积神经网络</span><span>第四周</span><span>13:17</span><span>分 P 147</span><span>193 段</span><span>129 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P146.html">← 上一讲</a><span class="mid">第 147 / 184 讲</span><a class="next" href="P148.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">在上一个视频中你们学习了如何定义。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P147/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">神经风格转移（算法）的内容代价函数。</span><span class="ts">00:03</span></p>
+<p><span class="tx">接下来让我们来看看风格代价函数。</span><span class="ts">00:05</span></p>
+<figure class="shot"><img src="img/P147/kf002.jpg" alt="画面 00:08" loading="lazy"><figcaption>画面 00:08</figcaption></figure>
+<p><span class="tx">那么对于图像而言风格是什么意思呢？</span><span class="ts">00:10</span></p>
+<figure class="shot"><img src="img/P147/kf003.jpg" alt="画面 00:12" loading="lazy"><figcaption>画面 00:12</figcaption></figure>
+<p><span class="tx">比如说你有一张这样的图像作为输入。</span><span class="ts">00:13</span></p>
+<p><span class="tx">它们一般会通过这样的卷积网络。</span><span class="ts">00:15</span></p>
+<p><span class="tx">计算不同隐藏层中的特征。</span><span class="ts">00:17</span></p>
+<figure class="shot"><img src="img/P147/kf004.jpg" alt="画面 00:17" loading="lazy"><figcaption>画面 00:17</figcaption></figure>
+<p><span class="tx">假设你选择了某一层 L。</span><span class="ts">00:21</span></p>
+<p><span class="tx">也许是这一层来衡量图像的风格。</span><span class="ts">00:23</span></p>
+<figure class="shot"><img src="img/P147/kf005.jpg" alt="画面 00:25" loading="lazy"><figcaption>画面 00:25</figcaption></figure>
+<p><span class="tx">我们要做的是将风格定义为层中。</span><span class="ts">00:29</span></p>
+<figure class="shot"><img src="img/P147/kf006.jpg" alt="画面 00:33" loading="lazy"><figcaption>画面 00:33</figcaption></figure>
+<p><span class="tx">不同激活通道之间的相关系数。</span><span class="ts">00:35</span></p>
+<figure class="shot"><img src="img/P147/kf007.jpg" alt="画面 00:37" loading="lazy"><figcaption>画面 00:37</figcaption></figure>
+<p><span class="tx">具体是这样的。</span><span class="ts">00:41</span></p>
+<p><span class="tx">假设你选择了激活层 L。</span><span class="ts">00:43</span></p>
+<p><span class="tx">这是一个 nh 乘 nw 乘 nc 的激活阵。</span><span class="ts">00:45</span></p>
+<figure class="shot"><img src="img/P147/kf008.jpg" alt="画面 00:47" loading="lazy"><figcaption>画面 00:47</figcaption></figure>
+<p><span class="tx">然后我们想知道的是不同的激活通道间的相关性有多大。</span><span class="ts">00:51</span></p>
+<figure class="shot"><img src="img/P147/kf009.jpg" alt="画面 00:54" loading="lazy"><figcaption>画面 00:54</figcaption></figure>
+<p><span class="tx">所以让我来解释一下这个有些隐晦的说法。</span><span class="ts">00:56</span></p>
+<figure class="shot"><img src="img/P147/kf010.jpg" alt="画面 00:58" loading="lazy"><figcaption>画面 00:58</figcaption></figure>
+<p><span class="tx">在这个激活阵上。</span><span class="ts">01:00</span></p>
+<figure class="shot"><img src="img/P147/kf011.jpg" alt="画面 01:02" loading="lazy"><figcaption>画面 01:02</figcaption></figure>
+<p><span class="tx">让我用不同的颜色表示不同的通道。</span><span class="ts">01:03</span></p>
+<figure class="shot"><img src="img/P147/kf012.jpg" alt="画面 01:05" loading="lazy"><figcaption>画面 01:05</figcaption></figure>
+<p><span class="tx">所以在这个例子中。</span><span class="ts">01:07</span></p>
+<p><span class="tx">我们有5个通道所以分别用5种颜色表示。</span><span class="ts">01:09</span></p>
+<figure class="shot"><img src="img/P147/kf013.jpg" alt="画面 01:11" loading="lazy"><figcaption>画面 01:11</figcaption></figure>
+<p><span class="tx">当然在实践中。</span><span class="ts">01:15</span></p>
+<p><span class="tx">在神经网络中通道往往有远多于5个。</span><span class="ts">01:16</span></p>
+<figure class="shot"><img src="img/P147/kf014.jpg" alt="画面 01:18" loading="lazy"><figcaption>画面 01:18</figcaption></figure>
+<p><span class="tx">但用5个通道使得图示更为方便。</span><span class="ts">01:19</span></p>
+<figure class="shot"><img src="img/P147/kf015.jpg" alt="画面 01:21" loading="lazy"><figcaption>画面 01:21</figcaption></figure>
+<p><span class="tx">为了得到图像的风格。</span><span class="ts">01:23</span></p>
+<p><span class="tx">你需要这样做。</span><span class="ts">01:25</span></p>
+<p><span class="tx">让我们看一下前两个通道。</span><span class="ts">01:27</span></p>
+<p><span class="tx">让我们看一下红色的和黄色的通道。</span><span class="ts">01:29</span></p>
+<figure class="shot"><img src="img/P147/kf016.jpg" alt="画面 01:31" loading="lazy"><figcaption>画面 01:31</figcaption></figure>
+<p><span class="tx">这两个激活通道的相关性有多大。</span><span class="ts">01:33</span></p>
+<figure class="shot"><img src="img/P147/kf017.jpg" alt="画面 01:35" loading="lazy"><figcaption>画面 01:35</figcaption></figure>
+<p><span class="tx">例如在右下角。</span><span class="ts">01:38</span></p>
+<figure class="shot"><img src="img/P147/kf018.jpg" alt="画面 01:40" loading="lazy"><figcaption>画面 01:40</figcaption></figure>
+<p><span class="tx">你在第一个通道和第二个通道分别有一些激活元。</span><span class="ts">01:41</span></p>
+<figure class="shot"><img src="img/P147/kf019.jpg" alt="画面 01:43" loading="lazy"><figcaption>画面 01:43</figcaption></figure>
+<p><span class="tx">所以这会给你一个数组。</span><span class="ts">01:46</span></p>
+<p><span class="tx">你需要做的是遍历这个激活块中不同的位置。</span><span class="ts">01:48</span></p>
+<figure class="shot"><img src="img/P147/kf020.jpg" alt="画面 01:50" loading="lazy"><figcaption>画面 01:50</figcaption></figure>
+<p><span class="tx">看这样一对一对的数。</span><span class="ts">01:52</span></p>
+<figure class="shot"><img src="img/P147/kf021.jpg" alt="画面 01:54" loading="lazy"><figcaption>画面 01:54</figcaption></figure>
+<p><span class="tx">其中一个在第一个通道也就是红色的通道。</span><span class="ts">01:56</span></p>
+<p><span class="tx">另一个在黄色的通道也就是第二个通道。</span><span class="ts">01:58</span></p>
+<p><span class="tx">然后你就看这些成对的数。</span><span class="ts">02:00</span></p>
+<figure class="shot"><img src="img/P147/kf022.jpg" alt="画面 02:02" loading="lazy"><figcaption>画面 02:02</figcaption></figure>
+<p><span class="tx">看看当你遍历所有这些位置。</span><span class="ts">02:03</span></p>
+<p><span class="tx">即所有这些 nh 乘 nw 的位置时。</span><span class="ts">02:05</span></p>
+<figure class="shot"><img src="img/P147/kf023.jpg" alt="画面 02:07" loading="lazy"><figcaption>画面 02:07</figcaption></figure>
+<p><span class="tx">这些成对的数之间的相关性有多大。</span><span class="ts">02:08</span></p>
+<p><span class="tx">所以为什么这能表示风格呢？</span><span class="ts">02:11</span></p>
+<p><span class="tx">让我们看一个例子。</span><span class="ts">02:13</span></p>
+<p><span class="tx">这是之前视频中的一个图示。</span><span class="ts">02:15</span></p>
+<figure class="shot"><img src="img/P147/kf024.jpg" alt="画面 02:17" loading="lazy"><figcaption>画面 02:17</figcaption></figure>
+<p><span class="tx">它来自于我之前提到的。</span><span class="ts">02:18</span></p>
+<figure class="shot"><img src="img/P147/kf025.jpg" alt="画面 02:23" loading="lazy"><figcaption>画面 02:23</figcaption></figure>
+<p><span class="tx">为了方便解释。</span><span class="ts">02:24</span></p>
+<p><span class="tx">我们假设红色的神经元对应于。</span><span class="ts">02:26</span></p>
+<p><span class="tx">为了方便解释。</span><span class="ts">02:29</span></p>
+<p><span class="tx">我们假设红色的通道对应于这个。</span><span class="ts">02:31</span></p>
+<figure class="shot"><img src="img/P147/kf026.jpg" alt="画面 02:33" loading="lazy"><figcaption>画面 02:33</figcaption></figure>
+<p><span class="tx">用于分辨在图像中某些位置是否有。</span><span class="ts">02:37</span></p>
+<figure class="shot"><img src="img/P147/kf027.jpg" alt="画面 02:39" loading="lazy"><figcaption>画面 02:39</figcaption></figure>
+<p><span class="tx">竖条纹的神经元，我们再假设第二个通道。</span><span class="ts">02:41</span></p>
+<figure class="shot"><img src="img/P147/kf028.jpg" alt="画面 02:43" loading="lazy"><figcaption>画面 02:43</figcaption></figure>
+<p><span class="tx">这个第二个黄色的通道对应于这个。</span><span class="ts">02:47</span></p>
+<figure class="shot"><img src="img/P147/kf029.jpg" alt="画面 02:49" loading="lazy"><figcaption>画面 02:49</figcaption></figure>
+<p><span class="tx">分辨橙色色块的神经元。</span><span class="ts">02:52</span></p>
+<figure class="shot"><img src="img/P147/kf030.jpg" alt="画面 02:54" loading="lazy"><figcaption>画面 02:54</figcaption></figure>
+<p><span class="tx">那么这两个通道高度相关意味着什么呢？</span><span class="ts">02:57</span></p>
+<figure class="shot"><img src="img/P147/kf031.jpg" alt="画面 02:59" loading="lazy"><figcaption>画面 02:59</figcaption></figure>
+<p><span class="tx">如果它们高度相关，那么这意味着图像中。</span><span class="ts">03:02</span></p>
+<figure class="shot"><img src="img/P147/kf032.jpg" alt="画面 03:04" loading="lazy"><figcaption>画面 03:04</figcaption></figure>
+<p><span class="tx">任何有这种微妙的竖条纹的部分。</span><span class="ts">03:05</span></p>
+<figure class="shot"><img src="img/P147/kf033.jpg" alt="画面 03:07" loading="lazy"><figcaption>画面 03:07</figcaption></figure>
+<p><span class="tx">那个部分也很有可能有这种橙色色调。</span><span class="ts">03:09</span></p>
+<figure class="shot"><img src="img/P147/kf034.jpg" alt="画面 03:11" loading="lazy"><figcaption>画面 03:11</figcaption></figure>
+<p><span class="tx">那么如果它们不相关呢？</span><span class="ts">03:13</span></p>
+<figure class="shot"><img src="img/P147/kf035.jpg" alt="画面 03:15" loading="lazy"><figcaption>画面 03:15</figcaption></figure>
+<p><span class="tx">这意味着，任何有竖条纹的部分。</span><span class="ts">03:16</span></p>
+<figure class="shot"><img src="img/P147/kf036.jpg" alt="画面 03:18" loading="lazy"><figcaption>画面 03:18</figcaption></figure>
+<p><span class="tx">很有可能不会有橙色的色调。</span><span class="ts">03:20</span></p>
+<figure class="shot"><img src="img/P147/kf037.jpg" alt="画面 03:22" loading="lazy"><figcaption>画面 03:22</figcaption></figure>
+<p><span class="tx">所以相关性可以告诉你。</span><span class="ts">03:23</span></p>
+<p><span class="tx">哪一些高层的纹理元素倾向于同时或不同时出现。</span><span class="ts">03:26</span></p>
+<figure class="shot"><img src="img/P147/kf038.jpg" alt="画面 03:28" loading="lazy"><figcaption>画面 03:28</figcaption></figure>
+<p><span class="tx">在图像中的某一部分，相关程度提供了一种。</span><span class="ts">03:31</span></p>
+<figure class="shot"><img src="img/P147/kf039.jpg" alt="画面 03:33" loading="lazy"><figcaption>画面 03:33</figcaption></figure>
+<p><span class="tx">衡量这些高层特征。</span><span class="ts">03:36</span></p>
+<figure class="shot"><img src="img/P147/kf040.jpg" alt="画面 03:38" loading="lazy"><figcaption>画面 03:38</figcaption></figure>
+<p><span class="tx">例如竖条纹或橙色调或其他特征。</span><span class="ts">03:41</span></p>
+<figure class="shot"><img src="img/P147/kf041.jpg" alt="画面 03:43" loading="lazy"><figcaption>画面 03:43</figcaption></figure>
+<p><span class="tx">是否经常出现，以及是否经常同时出现在。</span><span class="ts">03:46</span></p>
+<figure class="shot"><img src="img/P147/kf042.jpg" alt="画面 03:48" loading="lazy"><figcaption>画面 03:48</figcaption></figure>
+<p><span class="tx">图像中的某一部分的方式。</span><span class="ts">03:49</span></p>
+<figure class="shot"><img src="img/P147/kf043.jpg" alt="画面 03:51" loading="lazy"><figcaption>画面 03:51</figcaption></figure>
+<p><span class="tx">所以，如果我们使用通道间的相关性作为量化风格的方式。</span><span class="ts">03:52</span></p>
+<figure class="shot"><img src="img/P147/kf044.jpg" alt="画面 03:54" loading="lazy"><figcaption>画面 03:54</figcaption></figure>
+<p><span class="tx">那么你可以做的是在生成的图像中测量。</span><span class="ts">03:58</span></p>
+<figure class="shot"><img src="img/P147/kf045.jpg" alt="画面 04:00" loading="lazy"><figcaption>画面 04:00</figcaption></figure>
+<p><span class="tx">第一个通道与第二个通道的相关程度。</span><span class="ts">04:03</span></p>
+<figure class="shot"><img src="img/P147/kf046.jpg" alt="画面 04:05" loading="lazy"><figcaption>画面 04:05</figcaption></figure>
+<p><span class="tx">这可以告诉你在生成的图像中。</span><span class="ts">04:07</span></p>
+<figure class="shot"><img src="img/P147/kf047.jpg" alt="画面 04:09" loading="lazy"><figcaption>画面 04:09</figcaption></figure>
+<p><span class="tx">这种竖条纹是否经常和这种橙色调同时出现。</span><span class="ts">04:13</span></p>
+<p><span class="tx">然后这会告诉你生成的图像的风格。</span><span class="ts">04:15</span></p>
+<figure class="shot"><img src="img/P147/kf048.jpg" alt="画面 04:17" loading="lazy"><figcaption>画面 04:17</figcaption></figure>
+<p><span class="tx">和输入图像的风格有多相似。</span><span class="ts">04:19</span></p>
+<figure class="shot"><img src="img/P147/kf049.jpg" alt="画面 04:21" loading="lazy"><figcaption>画面 04:21</figcaption></figure>
+<p><span class="tx">现在，让我们用更数学的语言来表达刚才直观的描述。</span><span class="ts">04:26</span></p>
+<figure class="shot"><img src="img/P147/kf050.jpg" alt="画面 04:28" loading="lazy"><figcaption>画面 04:28</figcaption></figure>
+<p><span class="tx">所以，你要做的是通过给定的图像计算出风格矩阵。</span><span class="ts">04:29</span></p>
+<figure class="shot"><img src="img/P147/kf051.jpg" alt="画面 04:31" loading="lazy"><figcaption>画面 04:31</figcaption></figure>
+<p><span class="tx">风格矩阵会记录上一张幻灯片中我们提到的所有相关系数。</span><span class="ts">04:35</span></p>
+<figure class="shot"><img src="img/P147/kf052.jpg" alt="画面 04:37" loading="lazy"><figcaption>画面 04:37</figcaption></figure>
+<p><span class="tx">所以，更正式地，让我们用 a 上标 l 下标 ijk。</span><span class="ts">04:39</span></p>
+<figure class="shot"><img src="img/P147/kf053.jpg" alt="画面 04:41" loading="lazy"><figcaption>画面 04:41</figcaption></figure>
+<p><span class="tx">来表示在隐藏层 l 中位于 ijk 的激活元。</span><span class="ts">04:45</span></p>
+<figure class="shot"><img src="img/P147/kf054.jpg" alt="画面 04:47" loading="lazy"><figcaption>画面 04:47</figcaption></figure>
+<p><span class="tx">所以指标 i 表示高度。</span><span class="ts">04:48</span></p>
+<figure class="shot"><img src="img/P147/kf055.jpg" alt="画面 04:50" loading="lazy"><figcaption>画面 04:50</figcaption></figure>
+<p><span class="tx">指标表示宽度。</span><span class="ts">04:54</span></p>
+<p><span class="tx">指标 k 表示不同的通道。</span><span class="ts">04:55</span></p>
+<p><span class="tx">所以在之前的幻灯片中。</span><span class="ts">04:59</span></p>
+<p><span class="tx">我们有5个通道，那么指标 k 将会遍历这5个通道。</span><span class="ts">05:01</span></p>
+<figure class="shot"><img src="img/P147/kf056.jpg" alt="画面 05:03" loading="lazy"><figcaption>画面 05:03</figcaption></figure>
+<p><span class="tx">所以，你要做的是计算一个风格矩阵 G 上标。</span><span class="ts">05:06</span></p>
+<figure class="shot"><img src="img/P147/kf057.jpg" alt="画面 05:08" loading="lazy"><figcaption>画面 05:08</figcaption></figure>
+<p><span class="tx">这会是一个 nc 乘 nc 的矩阵。</span><span class="ts">05:10</span></p>
+<figure class="shot"><img src="img/P147/kf058.jpg" alt="画面 05:12" loading="lazy"><figcaption>画面 05:12</figcaption></figure>
+<p><span class="tx">也就是一个方阵。</span><span class="ts">05:18</span></p>
+<p><span class="tx">因为你有 nc 个通道，所以你需要。</span><span class="ts">05:19</span></p>
+<p><span class="tx">nc 乘 nc 大小的矩阵来记录每一对通道间的相关性。</span><span class="ts">05:24</span></p>
+<figure class="shot"><img src="img/P147/kf059.jpg" alt="画面 05:26" loading="lazy"><figcaption>画面 05:26</figcaption></figure>
+<p><span class="tx">所以 G 上标下标 kK。</span><span class="ts">05:30</span></p>
+<figure class="shot"><img src="img/P147/kf060.jpg" alt="画面 05:32" loading="lazy"><figcaption>画面 05:32</figcaption></figure>
+<p><span class="tx">将会表示通道 k 和通道 k?。</span><span class="ts">05:33</span></p>
+<p><span class="tx">的激活元之间的相关性。</span><span class="ts">05:37</span></p>
+<figure class="shot"><img src="img/P147/kf061.jpg" alt="画面 05:39" loading="lazy"><figcaption>画面 05:39</figcaption></figure>
+<p><span class="tx">这里 k 和 k 会遍历1到 nc。</span><span class="ts">05:42</span></p>
+<p><span class="tx">即那一层中总共的通道数。</span><span class="ts">05:47</span></p>
+<p><span class="tx">所以，更正式地，你会这样计算 G 上标。</span><span class="ts">05:50</span></p>
+<figure class="shot"><img src="img/P147/kf062.jpg" alt="画面 05:52" loading="lazy"><figcaption>画面 05:52</figcaption></figure>
+<p><span class="tx">我只写一下计算某一个元素的公式。</span><span class="ts">05:56</span></p>
+<figure class="shot"><img src="img/P147/kf063.jpg" alt="画面 05:58" loading="lazy"><figcaption>画面 05:58</figcaption></figure>
+<p><span class="tx">即其中第 k 行第 k'列的元素。</span><span class="ts">06:01</span></p>
+<figure class="shot"><img src="img/P147/kf064.jpg" alt="画面 06:03" loading="lazy"><figcaption>画面 06:03</figcaption></figure>
+<p><span class="tx">它会是层中。</span><span class="ts">06:04</span></p>
+<p><span class="tx">位于 ijk 的激活元。</span><span class="ts">06:07</span></p>
+<p><span class="tx">和位于 ijk'的激活元的乘积。</span><span class="ts">06:09</span></p>
+<p><span class="tx">遍历所有可能的 ij 所得到的和。</span><span class="ts">06:14</span></p>
+<p><span class="tx">这里要记住，指标 j 遍历了这整块中不同的位置。</span><span class="ts">06:23</span></p>
+<figure class="shot"><img src="img/P147/kf065.jpg" alt="画面 06:25" loading="lazy"><figcaption>画面 06:25</figcaption></figure>
+<p><span class="tx">即遍历了高度和宽度。</span><span class="ts">06:28</span></p>
+<figure class="shot"><img src="img/P147/kf066.jpg" alt="画面 06:30" loading="lazy"><figcaption>画面 06:30</figcaption></figure>
+<p><span class="tx">所以指标 i 要从1加到 nh 指标要从1加到 nW。</span><span class="ts">06:31</span></p>
+<figure class="shot"><img src="img/P147/kf067.jpg" alt="画面 06:33" loading="lazy"><figcaption>画面 06:33</figcaption></figure>
+<p><span class="tx">还有，这里的指标 k 和 k 要遍历不同的通道。</span><span class="ts">06:40</span></p>
+<figure class="shot"><img src="img/P147/kf068.jpg" alt="画面 06:42" loading="lazy"><figcaption>画面 06:42</figcaption></figure>
+<p><span class="tx">所以 k 和 K 是从1到。</span><span class="ts">06:46</span></p>
+<p><span class="tx">这个神经网络的第层的总通道数。</span><span class="ts">06:48</span></p>
+<figure class="shot"><img src="img/P147/kf069.jpg" alt="画面 06:50" loading="lazy"><figcaption>画面 06:50</figcaption></figure>
+<p><span class="tx">所以，所要做的就是。</span><span class="ts">06:52</span></p>
+<figure class="shot"><img src="img/P147/kf070.jpg" alt="画面 06:54" loading="lazy"><figcaption>画面 06:54</figcaption></figure>
+<p><span class="tx">遍历图像中各个高度和宽度的位置。</span><span class="ts">06:56</span></p>
+<figure class="shot"><img src="img/P147/kf071.jpg" alt="画面 06:58" loading="lazy"><figcaption>画面 06:58</figcaption></figure>
+<p><span class="tx">将第 k 个和第 k 个通道上的激活元相乘再求和。</span><span class="ts">07:01</span></p>
+<figure class="shot"><img src="img/P147/kf072.jpg" alt="画面 07:03" loading="lazy"><figcaption>画面 07:03</figcaption></figure>
+<p><span class="tx">这就是 G 下标 kk 的定义。</span><span class="ts">07:04</span></p>
+<figure class="shot"><img src="img/P147/kf073.jpg" alt="画面 07:06" loading="lazy"><figcaption>画面 07:06</figcaption></figure>
+<p><span class="tx">然后对每一个 k 和 k'都做同样的运算，来得到这个矩阵 G。</span><span class="ts">07:09</span></p>
+<figure class="shot"><img src="img/P147/kf074.jpg" alt="画面 07:11" loading="lazy"><figcaption>画面 07:11</figcaption></figure>
+<p><span class="tx">即风格矩阵。</span><span class="ts">07:15</span></p>
+<figure class="shot"><img src="img/P147/kf075.jpg" alt="画面 07:17" loading="lazy"><figcaption>画面 07:17</figcaption></figure>
+<p><span class="tx">值得注意的是，如果这些对应激活元都很大。</span><span class="ts">07:18</span></p>
+<figure class="shot"><img src="img/P147/kf076.jpg" alt="画面 07:20" loading="lazy"><figcaption>画面 07:20</figcaption></figure>
+<p><span class="tx">那么 G 下标 kk 也会很大。</span><span class="ts">07:24</span></p>
+<figure class="shot"><img src="img/P147/kf077.jpg" alt="画面 07:26" loading="lazy"><figcaption>画面 07:26</figcaption></figure>
+<p><span class="tx">而如果它们不相关，那么 G 下标 kk。</span><span class="ts">07:27</span></p>
+<p><span class="tx">可能会较小。</span><span class="ts">07:29</span></p>
+<p><span class="tx">从技术上来说，我一直在用。</span><span class="ts">07:31</span></p>
+<p><span class="tx">相关系数这个术语来直观地表述，但实际上。</span><span class="ts">07:33</span></p>
+<figure class="shot"><img src="img/P147/kf078.jpg" alt="画面 07:35" loading="lazy"><figcaption>画面 07:35</figcaption></figure>
+<p><span class="tx">所计算的是未标准化的互协方差，因为我们没有。</span><span class="ts">07:37</span></p>
+<figure class="shot"><img src="img/P147/kf079.jpg" alt="画面 07:39" loading="lazy"><figcaption>画面 07:39</figcaption></figure>
+<p><span class="tx">将平均值减去，只是直接将对应的元素相乘。</span><span class="ts">07:41</span></p>
+<figure class="shot"><img src="img/P147/kf080.jpg" alt="画面 07:43" loading="lazy"><figcaption>画面 07:43</figcaption></figure>
+<p><span class="tx">所以，上述就是如何计算图像的风格。</span><span class="ts">07:47</span></p>
+<figure class="shot"><img src="img/P147/kf081.jpg" alt="画面 07:49" loading="lazy"><figcaption>画面 07:49</figcaption></figure>
+<p><span class="tx">实际上，你要对风格图像 s 和。</span><span class="ts">07:51</span></p>
+<figure class="shot"><img src="img/P147/kf082.jpg" alt="画面 07:53" loading="lazy"><figcaption>画面 07:53</figcaption></figure>
+<p><span class="tx">生成图像 g 都做同样的运算，所以为了区分这是风格图像（的风格矩阵。</span><span class="ts">07:54</span></p>
+<figure class="shot"><img src="img/P147/kf083.jpg" alt="画面 07:56" loading="lazy"><figcaption>画面 07:56</figcaption></figure>
+<p><span class="tx">让我在这里加一个圆括号 S。</span><span class="ts">08:01</span></p>
+<figure class="shot"><img src="img/P147/kf084.jpg" alt="画面 08:03" loading="lazy"><figcaption>画面 08:03</figcaption></figure>
+<p><span class="tx">来表示这是风格图像 S（的风格矩阵。</span><span class="ts">08:08</span></p>
+<p><span class="tx">以及这些是图像 S 上的激活元。</span><span class="ts">08:11</span></p>
+<p><span class="tx">然后你要做的是对生成图像做同样的计算。</span><span class="ts">08:13</span></p>
+<figure class="shot"><img src="img/P147/kf085.jpg" alt="画面 08:15" loading="lazy"><figcaption>画面 08:15</figcaption></figure>
+<p><span class="tx">所以，就是一样的，对 ij 遍历求和。</span><span class="ts">08:22</span></p>
+<figure class="shot"><img src="img/P147/kf086.jpg" alt="画面 08:24" loading="lazy"><figcaption>画面 08:24</figcaption></figure>
+<p><span class="tx">a 下标 ijk 上标 la 下标 ijk'上标 l。</span><span class="ts">08:29</span></p>
+<p><span class="tx">然后求和指标是和上面一样的。</span><span class="ts">08:33</span></p>
+<p><span class="tx">最后你需要表示这个是生成图像的。</span><span class="ts">08:37</span></p>
+<figure class="shot"><img src="img/P147/kf087.jpg" alt="画面 08:39" loading="lazy"><figcaption>画面 08:39</figcaption></figure>
+<p><span class="tx">我就在这里加上圆括号 G。</span><span class="ts">08:47</span></p>
+<figure class="shot"><img src="img/P147/kf088.jpg" alt="画面 08:49" loading="lazy"><figcaption>画面 08:49</figcaption></figure>
+<p><span class="tx">所以，现在，你有两个矩阵分别代表着。</span><span class="ts">08:52</span></p>
+<figure class="shot"><img src="img/P147/kf089.jpg" alt="画面 08:54" loading="lazy"><figcaption>画面 08:54</figcaption></figure>
+<p><span class="tx">图像 S 和图像 G 的风格。</span><span class="ts">08:56</span></p>
+<figure class="shot"><img src="img/P147/kf090.jpg" alt="画面 08:58" loading="lazy"><figcaption>画面 08:58</figcaption></figure>
+<p><span class="tx">顺便提一下，我一直用大写字母 G 来表示这些矩阵。</span><span class="ts">09:00</span></p>
+<figure class="shot"><img src="img/P147/kf091.jpg" alt="画面 09:02" loading="lazy"><figcaption>画面 09:02</figcaption></figure>
+<p><span class="tx">因为在线性代数中，这些矩阵也被称之为。</span><span class="ts">09:06</span></p>
+<figure class="shot"><img src="img/P147/kf092.jpg" alt="画面 09:08" loading="lazy"><figcaption>画面 09:08</figcaption></figure>
+<p><span class="tx">格拉姆矩阵，虽然在这个视频中。</span><span class="ts">09:10</span></p>
+<figure class="shot"><img src="img/P147/kf093.jpg" alt="画面 09:12" loading="lazy"><figcaption>画面 09:12</figcaption></figure>
+<p><span class="tx">我称它们为风格矩阵，但格拉姆矩阵的说法。</span><span class="ts">09:14</span></p>
+<figure class="shot"><img src="img/P147/kf094.jpg" alt="画面 09:16" loading="lazy"><figcaption>画面 09:16</figcaption></figure>
+<p><span class="tx">促使我们用大写的 G 来表示这些矩阵。</span><span class="ts">09:18</span></p>
+<figure class="shot"><img src="img/P147/kf095.jpg" alt="画面 09:20" loading="lazy"><figcaption>画面 09:20</figcaption></figure>
+<p><span class="tx">最后，代价函数。</span><span class="ts">09:24</span></p>
+<figure class="shot"><img src="img/P147/kf096.jpg" alt="画面 09:26" loading="lazy"><figcaption>画面 09:26</figcaption></figure>
+<p><span class="tx">如果你用图像 S 和图像 G 的第 I 层（来计算。</span><span class="ts">09:29</span></p>
+<p><span class="tx">现在，你可以将其定义为。</span><span class="ts">09:35</span></p>
+<figure class="shot"><img src="img/P147/kf097.jpg" alt="画面 09:37" loading="lazy"><figcaption>画面 09:37</figcaption></figure>
+<p><span class="tx">这两个矩阵。</span><span class="ts">09:38</span></p>
+<p><span class="tx">的差的平方，这两个就是。</span><span class="ts">09:49</span></p>
+<p><span class="tx">上面提到的两个矩阵。</span><span class="ts">09:55</span></p>
+<p><span class="tx">这就是这两个矩阵对应元素的差的平方和。</span><span class="ts">09:56</span></p>
+<figure class="shot"><img src="img/P147/kf098.jpg" alt="画面 09:58" loading="lazy"><figcaption>画面 09:58</figcaption></figure>
+<p><span class="tx">把它写出来就是。</span><span class="ts">10:01</span></p>
+<figure class="shot"><img src="img/P147/kf099.jpg" alt="画面 10:03" loading="lazy"><figcaption>画面 10:03</figcaption></figure>
+<p><span class="tx">G 上标 IS 下标 kk'减去 G 上标 IG 下标 kk'。</span><span class="ts">10:08</span></p>
+<figure class="shot"><img src="img/P147/kf100.jpg" alt="画面 10:10" loading="lazy"><figcaption>画面 10:10</figcaption></figure>
+<p><span class="tx">的差的平方。</span><span class="ts">10:13</span></p>
+<p><span class="tx">遍历所有的 k 和 K 对所有的元素求和。</span><span class="ts">10:18</span></p>
+<figure class="shot"><img src="img/P147/kf101.jpg" alt="画面 10:20" loading="lazy"><figcaption>画面 10:20</figcaption></figure>
+<p><span class="tx">论文的作者还使用了这样的标准化系数2乘以 nh。</span><span class="ts">10:25</span></p>
+<figure class="shot"><img src="img/P147/kf102.jpg" alt="画面 10:27" loading="lazy"><figcaption>画面 10:27</figcaption></figure>
+<p><span class="tx">乘以这一层的 nw。</span><span class="ts">10:33</span></p>
+<p><span class="tx">乘以这一层的 nc 然后平方一下这里也要加上。</span><span class="ts">10:35</span></p>
+<figure class="shot"><img src="img/P147/kf103.jpg" alt="画面 10:37" loading="lazy"><figcaption>画面 10:37</figcaption></figure>
+<p><span class="tx">不过这个标准化常数并没有太大的影响。</span><span class="ts">10:40</span></p>
+<figure class="shot"><img src="img/P147/kf104.jpg" alt="画面 10:42" loading="lazy"><figcaption>画面 10:42</figcaption></figure>
+<p><span class="tx">因为这一项代价函数反正都需要乘以超参数 b。</span><span class="ts">10:44</span></p>
+<figure class="shot"><img src="img/P147/kf105.jpg" alt="画面 10:46" loading="lazy"><figcaption>画面 10:46</figcaption></figure>
+<p><span class="tx">所以，总结一下。</span><span class="ts">10:48</span></p>
+<p><span class="tx">这是通过 I 层定义的风格代价函数。</span><span class="ts">10:49</span></p>
+<figure class="shot"><img src="img/P147/kf106.jpg" alt="画面 10:50" loading="lazy"><figcaption>画面 10:50</figcaption></figure>
+<p><span class="tx">正如你在之前的幻灯片中看到的。</span><span class="ts">10:52</span></p>
+<figure class="shot"><img src="img/P147/kf107.jpg" alt="画面 10:54" loading="lazy"><figcaption>画面 10:54</figcaption></figure>
+<p><span class="tx">这基本上是基于图像 S 和图像 G 计算出的两个风格矩阵。</span><span class="ts">10:56</span></p>
+<figure class="shot"><img src="img/P147/kf108.jpg" alt="画面 10:58" loading="lazy"><figcaption>画面 10:58</figcaption></figure>
+<p><span class="tx">之间的弗罗贝尼乌斯范数（Frobeniusnorm）。</span><span class="ts">11:03</span></p>
+<figure class="shot"><img src="img/P147/kf109.jpg" alt="画面 11:05" loading="lazy"><figcaption>画面 11:05</figcaption></figure>
+<p><span class="tx">的平方，再额外乘以一个。</span><span class="ts">11:06</span></p>
+<figure class="shot"><img src="img/P147/kf110.jpg" alt="画面 11:08" loading="lazy"><figcaption>画面 11:08</figcaption></figure>
+<p><span class="tx">不那么重要的标准化常数。</span><span class="ts">11:11</span></p>
+<p><span class="tx">最后，如果你用几个不同的层来计算风格代价矩阵。</span><span class="ts">11:14</span></p>
+<figure class="shot"><img src="img/P147/kf111.jpg" alt="画面 11:16" loading="lazy"><figcaption>画面 11:16</figcaption></figure>
+<p><span class="tx">你会得到看上去更好的结果。</span><span class="ts">11:19</span></p>
+<figure class="shot"><img src="img/P147/kf112.jpg" alt="画面 11:21" loading="lazy"><figcaption>画面 11:21</figcaption></figure>
+<p><span class="tx">所以，总的风格代价函数。</span><span class="ts">11:24</span></p>
+<figure class="shot"><img src="img/P147/kf113.jpg" alt="画面 11:26" loading="lazy"><figcaption>画面 11:26</figcaption></figure>
+<p><span class="tx">可以被定义为。</span><span class="ts">11:28</span></p>
+<p><span class="tx">所有不同层的风格代价函数的总和。</span><span class="ts">11:32</span></p>
+<figure class="shot"><img src="img/P147/kf114.jpg" alt="画面 11:34" loading="lazy"><figcaption>画面 11:34</figcaption></figure>
+<p><span class="tx">我们需要使用一组参数，一组额外的超参数。</span><span class="ts">11:38</span></p>
+<figure class="shot"><img src="img/P147/kf115.jpg" alt="画面 11:40" loading="lazy"><figcaption>画面 11:40</figcaption></figure>
+<p><span class="tx">给上述公式加入权重。</span><span class="ts">11:42</span></p>
+<figure class="shot"><img src="img/P147/kf116.jpg" alt="画面 11:44" loading="lazy"><figcaption>画面 11:44</figcaption></figure>
+<p><span class="tx">也就是这里的 lambda 上标 l 所表示的。</span><span class="ts">11:45</span></p>
+<p><span class="tx">这里所做的是，允许你用一个神经网络中不同的层。</span><span class="ts">11:47</span></p>
+<figure class="shot"><img src="img/P147/kf117.jpg" alt="画面 11:49" loading="lazy"><figcaption>画面 11:49</figcaption></figure>
+<p><span class="tx">包括那些早期的层。</span><span class="ts">11:52</span></p>
+<p><span class="tx">用来捕捉相对简单的低层特征。</span><span class="ts">11:53</span></p>
+<figure class="shot"><img src="img/P147/kf118.jpg" alt="画面 11:54" loading="lazy"><figcaption>画面 11:54</figcaption></figure>
+<p><span class="tx">比如边界的，以及一些后期的。</span><span class="ts">11:56</span></p>
+<p><span class="tx">用来捕捉高层特征的层，这样可以使得。</span><span class="ts">12:00</span></p>
+<figure class="shot"><img src="img/P147/kf119.jpg" alt="画面 12:02" loading="lazy"><figcaption>画面 12:02</figcaption></figure>
+<p><span class="tx">在计算风格的时候，将神经网络中低层和高层的相关性都考虑到。</span><span class="ts">12:03</span></p>
+<figure class="shot"><img src="img/P147/kf120.jpg" alt="画面 12:05" loading="lazy"><figcaption>画面 12:05</figcaption></figure>
+<p><span class="tx">在编程练习中。</span><span class="ts">12:09</span></p>
+<p><span class="tx">你会对如何合理选择这种参数 lambda。</span><span class="ts">12:11</span></p>
+<figure class="shot"><img src="img/P147/kf121.jpg" alt="画面 12:11" loading="lazy"><figcaption>画面 12:11</figcaption></figure>
+<p><span class="tx">有更多的感觉。</span><span class="ts">12:14</span></p>
+<figure class="shot"><img src="img/P147/kf122.jpg" alt="画面 12:16" loading="lazy"><figcaption>画面 12:16</figcaption></figure>
+<p><span class="tx">所以，最后总结一下。</span><span class="ts">12:20</span></p>
+<p><span class="tx">你现在可以定义总的代价函数为。</span><span class="ts">12:21</span></p>
+<p><span class="tx">alpha 乘以 c 和 G 之间的内容代价函数加上。</span><span class="ts">12:25</span></p>
+<figure class="shot"><img src="img/P147/kf123.jpg" alt="画面 12:27" loading="lazy"><figcaption>画面 12:27</figcaption></figure>
+<p><span class="tx">beta 乘以 S 和 G 之间的风格代价函数，然后用梯度下降法。</span><span class="ts">12:31</span></p>
+<figure class="shot"><img src="img/P147/kf124.jpg" alt="画面 12:33" loading="lazy"><figcaption>画面 12:33</figcaption></figure>
+<p><span class="tx">或者，如果你愿意的话，采用更复杂的优化算法。</span><span class="ts">12:38</span></p>
+<figure class="shot"><img src="img/P147/kf125.jpg" alt="画面 12:40" loading="lazy"><figcaption>画面 12:40</figcaption></figure>
+<p><span class="tx">来试图找到一个图像 G。</span><span class="ts">12:41</span></p>
+<figure class="shot"><img src="img/P147/kf126.jpg" alt="画面 12:43" loading="lazy"><figcaption>画面 12:43</figcaption></figure>
+<p><span class="tx">使得代价函数（G）尽可能地被最小化，如果你这么做了。</span><span class="ts">12:45</span></p>
+<figure class="shot"><img src="img/P147/kf127.jpg" alt="画面 12:47" loading="lazy"><figcaption>画面 12:47</figcaption></figure>
+<p><span class="tx">你可以生成相当不错的基于神经网络的艺术作品。</span><span class="ts">12:50</span></p>
+<figure class="shot"><img src="img/P147/kf128.jpg" alt="画面 12:52" loading="lazy"><figcaption>画面 12:52</figcaption></figure>
+<p><span class="tx">如果你这么做了，你可以得到一些非常不错的独特的艺术品。</span><span class="ts">12:54</span></p>
+<figure class="shot"><img src="img/P147/kf129.jpg" alt="画面 12:56" loading="lazy"><figcaption>画面 12:56</figcaption></figure>
+<p><span class="tx">所以关于神经风格转移，我们就讲到这里。</span><span class="ts">13:00</span></p>
+<p><span class="tx">我希望你们在这周的编程练习中编程愉快。</span><span class="ts">13:02</span></p>
+<p><span class="tx">在结束这周（的课）之前。</span><span class="ts">13:06</span></p>
+<p><span class="tx">我还想和你们分享一件事。</span><span class="ts">13:07</span></p>
+<p><span class="tx">那就是，如何在一维或三维的数据。</span><span class="ts">13:09</span></p>
+<p><span class="tx">而不是二维的图像上实现卷积，让我们进入最后一个视频。</span><span class="ts">13:12</span></p>
+</main>
+<nav class="pager"><a href="P146.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P148.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 193 个带时间戳的段落、129 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P146.html" title="上一讲">↑</a><a href="P148.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 102 讲 1.2 边缘检测示例 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程四 卷积神经网络</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 102 讲 1.2 边缘检测示例</h1>
+<p class="lead"><span>课程四 卷积神经网络</span><span>第一周</span><span>11:31</span><span>分 P 102</span><span>151 段</span><span>120 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P101.html">← 上一讲</a><span class="mid">第 102 / 184 讲</span><a class="next" href="P103.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">卷积运算是卷积神经网络的。</span><span class="ts">00:01</span></p>
+<figure class="shot"><img src="img/P102/kf001.jpg" alt="画面 00:03" loading="lazy"><figcaption>画面 00:03</figcaption></figure>
+<p><span class="tx">基础组成单元之。</span><span class="ts">00:04</span></p>
+<p><span class="tx">在这个视频中我们用边缘检测作为引发兴趣的例子。</span><span class="ts">00:06</span></p>
+<p><span class="tx">你将了解卷积运算是如何进行的。</span><span class="ts">00:11</span></p>
+<p><span class="tx">在之前的一节中。</span><span class="ts">00:17</span></p>
+<figure class="shot"><img src="img/P102/kf002.jpg" alt="画面 00:18" loading="lazy"><figcaption>画面 00:18</figcaption></figure>
+<p><span class="tx">我已经讨论过神经网络的前几层是怎样检测边缘的。</span><span class="ts">00:20</span></p>
+<figure class="shot"><img src="img/P102/kf003.jpg" alt="画面 00:22" loading="lazy"><figcaption>画面 00:22</figcaption></figure>
+<p><span class="tx">并且后几层可能会检测对象的某些部分。</span><span class="ts">00:24</span></p>
+<figure class="shot"><img src="img/P102/kf004.jpg" alt="画面 00:26" loading="lazy"><figcaption>画面 00:26</figcaption></figure>
+<p><span class="tx">而更后的几层会检测到某些整个的对象。</span><span class="ts">00:28</span></p>
+<figure class="shot"><img src="img/P102/kf005.jpg" alt="画面 00:30" loading="lazy"><figcaption>画面 00:30</figcaption></figure>
+<p><span class="tx">比如在此例中的人脸。</span><span class="ts">00:35</span></p>
+<figure class="shot"><img src="img/P102/kf006.jpg" alt="画面 00:37" loading="lazy"><figcaption>画面 00:37</figcaption></figure>
+<p><span class="tx">在本视频中你将看到如何在一个图像中进行边缘检测。</span><span class="ts">00:41</span></p>
+<figure class="shot"><img src="img/P102/kf007.jpg" alt="画面 00:43" loading="lazy"><figcaption>画面 00:43</figcaption></figure>
+<p><span class="tx">举个例子来看我们举个例子说明。</span><span class="ts">00:45</span></p>
+<figure class="shot"><img src="img/P102/kf008.jpg" alt="画面 00:47" loading="lazy"><figcaption>画面 00:47</figcaption></figure>
+<p><span class="tx">给出一张这样的图片让电脑算出在这张图片中的物体是什么。</span><span class="ts">00:48</span></p>
+<figure class="shot"><img src="img/P102/kf009.jpg" alt="画面 00:52" loading="lazy"><figcaption>画面 00:52</figcaption></figure>
+<p><span class="tx">你做的第一件事可能是检测图片中的垂直边缘。</span><span class="ts">00:55</span></p>
+<figure class="shot"><img src="img/P102/kf010.jpg" alt="画面 00:57" loading="lazy"><figcaption>画面 00:57</figcaption></figure>
+<p><span class="tx">例如在这个图像中垂直的线是栅栏所在的地方。</span><span class="ts">01:00</span></p>
+<figure class="shot"><img src="img/P102/kf011.jpg" alt="画面 01:02" loading="lazy"><figcaption>画面 01:02</figcaption></figure>
+<p><span class="tx">还有比较垂直的线是这些行人的轮廓。</span><span class="ts">01:04</span></p>
+<figure class="shot"><img src="img/P102/kf012.jpg" alt="画面 01:06" loading="lazy"><figcaption>画面 01:06</figcaption></figure>
+<p><span class="tx">所以在这个垂直边缘检测结果中它们被检测出来了。</span><span class="ts">01:08</span></p>
+<figure class="shot"><img src="img/P102/kf013.jpg" alt="画面 01:10" loading="lazy"><figcaption>画面 01:10</figcaption></figure>
+<figure class="shot"><img src="img/P102/kf014.jpg" alt="画面 01:13" loading="lazy"><figcaption>画面 01:13</figcaption></figure>
+<p><span class="tx">你也许也想要检测水平边缘。</span><span class="ts">01:14</span></p>
+<p><span class="tx">比如说有一个非常明显的水平线段在栅栏在的地方。</span><span class="ts">01:16</span></p>
+<figure class="shot"><img src="img/P102/kf015.jpg" alt="画面 01:18" loading="lazy"><figcaption>画面 01:18</figcaption></figure>
+<p><span class="tx">它也被检测到大概在这里所以你怎样才能在像这样的图像中检测边缘呢。</span><span class="ts">01:19</span></p>
+<figure class="shot"><img src="img/P102/kf016.jpg" alt="画面 01:21" loading="lazy"><figcaption>画面 01:21</figcaption></figure>
+<p><span class="tx">我们来看个例子。</span><span class="ts">01:25</span></p>
+<p><span class="tx">这里是一个6x6的灰度图像。</span><span class="ts">01:27</span></p>
+<figure class="shot"><img src="img/P102/kf017.jpg" alt="画面 01:29" loading="lazy"><figcaption>画面 01:29</figcaption></figure>
+<p><span class="tx">因为这是一个灰度图像所以只是一个6x6x1的矩阵而不是6x6x3因为没有分开的 RGB 通道。</span><span class="ts">01:37</span></p>
+<figure class="shot"><img src="img/P102/kf018.jpg" alt="画面 01:39" loading="lazy"><figcaption>画面 01:39</figcaption></figure>
+<p><span class="tx">为了检测边缘比如这个图像中的垂直边缘。</span><span class="ts">01:42</span></p>
+<figure class="shot"><img src="img/P102/kf019.jpg" alt="画面 01:44" loading="lazy"><figcaption>画面 01:44</figcaption></figure>
+<p><span class="tx">你能做的是建立一个3x3的矩阵。</span><span class="ts">01:46</span></p>
+<figure class="shot"><img src="img/P102/kf020.jpg" alt="画面 01:48" loading="lazy"><figcaption>画面 01:48</figcaption></figure>
+<p><span class="tx">在池化（pooling）过程中用卷积神经网络中的专业术语来说。</span><span class="ts">01:49</span></p>
+<figure class="shot"><img src="img/P102/kf021.jpg" alt="画面 01:51" loading="lazy"><figcaption>画面 01:51</figcaption></figure>
+<p><span class="tx">这会被称为一个过滤器（filter）。</span><span class="ts">01:54</span></p>
+<figure class="shot"><img src="img/P102/kf022.jpg" alt="画面 01:56" loading="lazy"><figcaption>画面 01:56</figcaption></figure>
+<p><span class="tx">我将要建立一个3x3的过滤器。</span><span class="ts">01:57</span></p>
+<figure class="shot"><img src="img/P102/kf023.jpg" alt="画面 01:59" loading="lazy"><figcaption>画面 01:59</figcaption></figure>
+<p><span class="tx">或者说是3x3的矩阵像这样111000-1-1-1的。</span><span class="ts">02:04</span></p>
+<figure class="shot"><img src="img/P102/kf024.jpg" alt="画面 02:06" loading="lazy"><figcaption>画面 02:06</figcaption></figure>
+<p><span class="tx">有时候科研论文中会将它称为核（kernel）而不是过滤器。</span><span class="ts">02:09</span></p>
+<figure class="shot"><img src="img/P102/kf025.jpg" alt="画面 02:11" loading="lazy"><figcaption>画面 02:11</figcaption></figure>
+<p><span class="tx">但是在这个视频中我将会用过滤器这个术语。</span><span class="ts">02:13</span></p>
+<figure class="shot"><img src="img/P102/kf026.jpg" alt="画面 02:15" loading="lazy"><figcaption>画面 02:15</figcaption></figure>
+<p><span class="tx">你需要做的是获得6x6的图像并求其卷积。</span><span class="ts">02:17</span></p>
+<figure class="shot"><img src="img/P102/kf027.jpg" alt="画面 02:19" loading="lazy"><figcaption>画面 02:19</figcaption></figure>
+<p><span class="tx">卷积运算用这个星号代替。</span><span class="ts">02:23</span></p>
+<figure class="shot"><img src="img/P102/kf028.jpg" alt="画面 02:25" loading="lazy"><figcaption>画面 02:25</figcaption></figure>
+<p><span class="tx">用这个3x3的过滤器去求它的卷积。</span><span class="ts">02:27</span></p>
+<figure class="shot"><img src="img/P102/kf029.jpg" alt="画面 02:29" loading="lazy"><figcaption>画面 02:29</figcaption></figure>
+<p><span class="tx">稍微有点遗憾的是这个符号在数学中。</span><span class="ts">02:32</span></p>
+<figure class="shot"><img src="img/P102/kf030.jpg" alt="画面 02:34" loading="lazy"><figcaption>画面 02:34</figcaption></figure>
+<p><span class="tx">星号是卷积的标准符号。</span><span class="ts">02:38</span></p>
+<figure class="shot"><img src="img/P102/kf031.jpg" alt="画面 02:40" loading="lazy"><figcaption>画面 02:40</figcaption></figure>
+<p><span class="tx">但是在 Python 中这被用来表示乘法。</span><span class="ts">02:43</span></p>
+<figure class="shot"><img src="img/P102/kf032.jpg" alt="画面 02:45" loading="lazy"><figcaption>画面 02:45</figcaption></figure>
+<p><span class="tx">也许元素积乘法。</span><span class="ts">02:49</span></p>
+<figure class="shot"><img src="img/P102/kf033.jpg" alt="画面 02:51" loading="lazy"><figcaption>画面 02:51</figcaption></figure>
+<p><span class="tx">所以这个星号有双重用法这是个重复的符号但是当星号表示卷积的时候我会在这个视频中明确表示。</span><span class="ts">02:53</span></p>
+<figure class="shot"><img src="img/P102/kf034.jpg" alt="画面 02:55" loading="lazy"><figcaption>画面 02:55</figcaption></figure>
+<p><span class="tx">这个卷积运算的输出是一个4x4的矩阵。</span><span class="ts">02:59</span></p>
+<figure class="shot"><img src="img/P102/kf035.jpg" alt="画面 03:01" loading="lazy"><figcaption>画面 03:01</figcaption></figure>
+<p><span class="tx">你可以将它理解为一个4×4的图像。</span><span class="ts">03:09</span></p>
+<figure class="shot"><img src="img/P102/kf036.jpg" alt="画面 03:11" loading="lazy"><figcaption>画面 03:11</figcaption></figure>
+<p><span class="tx">下面是计算这个4x4输出的方法。</span><span class="ts">03:14</span></p>
+<p><span class="tx">计算第一个元素也是就这个4乘以4矩阵中左上角的这个元素。</span><span class="ts">03:16</span></p>
+<figure class="shot"><img src="img/P102/kf037.jpg" alt="画面 03:18" loading="lazy"><figcaption>画面 03:18</figcaption></figure>
+<p><span class="tx">你要做的是用这个3X3的过滤器。</span><span class="ts">03:19</span></p>
+<p><span class="tx">把它粘贴到你的原始图像的这块3x3区域上面。</span><span class="ts">03:22</span></p>
+<figure class="shot"><img src="img/P102/kf038.jpg" alt="画面 03:24" loading="lazy"><figcaption>画面 03:24</figcaption></figure>
+<p><span class="tx">我在这里写了111。</span><span class="ts">03:27</span></p>
+<figure class="shot"><img src="img/P102/kf039.jpg" alt="画面 03:29" loading="lazy"><figcaption>画面 03:29</figcaption></figure>
+<p><span class="tx">你需要做的是计算元素积。</span><span class="ts">03:35</span></p>
+<figure class="shot"><img src="img/P102/kf040.jpg" alt="画面 03:37" loading="lazy"><figcaption>画面 03:37</figcaption></figure>
+<p><span class="tx">所以第一个是3乘以1。</span><span class="ts">03:40</span></p>
+<figure class="shot"><img src="img/P102/kf041.jpg" alt="画面 03:42" loading="lazy"><figcaption>画面 03:42</figcaption></figure>
+<p><span class="tx">然后第二个是1乘1把它放到这里1乘1。</span><span class="ts">03:46</span></p>
+<figure class="shot"><img src="img/P102/kf042.jpg" alt="画面 03:48" loading="lazy"><figcaption>画面 03:48</figcaption></figure>
+<p><span class="tx">然后加上这个2乘1。</span><span class="ts">03:50</span></p>
+<figure class="shot"><img src="img/P102/kf043.jpg" alt="画面 03:52" loading="lazy"><figcaption>画面 03:52</figcaption></figure>
+<p><span class="tx">然后把九个结果全部加起来。</span><span class="ts">03:54</span></p>
+<p><span class="tx">所以中间的列得到0乘0加5乘0加7乘0。</span><span class="ts">03:59</span></p>
+<figure class="shot"><img src="img/P102/kf044.jpg" alt="画面 04:01" loading="lazy"><figcaption>画面 04:01</figcaption></figure>
+<p><span class="tx">然后最右边的列得到1乘-1。</span><span class="ts">04:03</span></p>
+<figure class="shot"><img src="img/P102/kf045.jpg" alt="画面 04:05" loading="lazy"><figcaption>画面 04:05</figcaption></figure>
+<p><span class="tx">8乘-1加上2乘-1。</span><span class="ts">04:09</span></p>
+<p><span class="tx">把这九个数字相加你将得到-5。</span><span class="ts">04:14</span></p>
+<p><span class="tx">然后我把-5填在这里。</span><span class="ts">04:20</span></p>
+<figure class="shot"><img src="img/P102/kf046.jpg" alt="画面 04:22" loading="lazy"><figcaption>画面 04:22</figcaption></figure>
+<p><span class="tx">对你当然可以用任何顺序把这九个数字相加。</span><span class="ts">04:23</span></p>
+<figure class="shot"><img src="img/P102/kf047.jpg" alt="画面 04:25" loading="lazy"><figcaption>画面 04:25</figcaption></figure>
+<p><span class="tx">比如说我先计算第一列。</span><span class="ts">04:28</span></p>
+<p><span class="tx">然后第二列然后第三列。</span><span class="ts">04:30</span></p>
+<figure class="shot"><img src="img/P102/kf048.jpg" alt="画面 04:30" loading="lazy"><figcaption>画面 04:30</figcaption></figure>
+<p><span class="tx">接下来为了计算出第二个元素。</span><span class="ts">04:32</span></p>
+<figure class="shot"><img src="img/P102/kf049.jpg" alt="画面 04:34" loading="lazy"><figcaption>画面 04:34</figcaption></figure>
+<p><span class="tx">你要将蓝色的方形向右平移一步像这样。</span><span class="ts">04:38</span></p>
+<figure class="shot"><img src="img/P102/kf050.jpg" alt="画面 04:41" loading="lazy"><figcaption>画面 04:41</figcaption></figure>
+<p><span class="tx">让我把这里的绿色标记都去掉。</span><span class="ts">04:42</span></p>
+<figure class="shot"><img src="img/P102/kf051.jpg" alt="画面 04:44" loading="lazy"><figcaption>画面 04:44</figcaption></figure>
+<p><span class="tx">你将要求同样的元素积然后相加。</span><span class="ts">04:47</span></p>
+<figure class="shot"><img src="img/P102/kf052.jpg" alt="画面 04:49" loading="lazy"><figcaption>画面 04:49</figcaption></figure>
+<p><span class="tx">所以你有0乘1加上5乘1加7乘1。</span><span class="ts">04:50</span></p>
+<p><span class="tx">加1乘0加8乘0加2乘0。</span><span class="ts">04:52</span></p>
+<p><span class="tx">加2乘-1加9乘-1加5乘-1。</span><span class="ts">04:53</span></p>
+<p><span class="tx">如果你把这九个数加起来你得到-4以此类推。</span><span class="ts">05:00</span></p>
+<figure class="shot"><img src="img/P102/kf053.jpg" alt="画面 05:02" loading="lazy"><figcaption>画面 05:02</figcaption></figure>
+<p><span class="tx">如果你把这个向右平移得到九个乘积然后把它们相加得到0。</span><span class="ts">05:07</span></p>
+<figure class="shot"><img src="img/P102/kf054.jpg" alt="画面 05:09" loading="lazy"><figcaption>画面 05:09</figcaption></figure>
+<figure class="shot"><img src="img/P102/kf055.jpg" alt="画面 05:14" loading="lazy"><figcaption>画面 05:14</figcaption></figure>
+<p><span class="tx">然后在这里你应该得到8。</span><span class="ts">05:15</span></p>
+<figure class="shot"><img src="img/P102/kf056.jpg" alt="画面 05:19" loading="lazy"><figcaption>画面 05:19</figcaption></figure>
+<p><span class="tx">只是验证一下你有2加9加5得到16。</span><span class="ts">05:20</span></p>
+<figure class="shot"><img src="img/P102/kf057.jpg" alt="画面 05:22" loading="lazy"><figcaption>画面 05:22</figcaption></figure>
+<p><span class="tx">然后中间的列得到0。</span><span class="ts">05:27</span></p>
+<p><span class="tx">最右边的列4加1加3乘-1得到-8。</span><span class="ts">05:30</span></p>
+<figure class="shot"><img src="img/P102/kf058.jpg" alt="画面 05:32" loading="lazy"><figcaption>画面 05:32</figcaption></figure>
+<p><span class="tx">然后就是在左边的列是16-8。</span><span class="ts">05:34</span></p>
+<figure class="shot"><img src="img/P102/kf059.jpg" alt="画面 05:36" loading="lazy"><figcaption>画面 05:36</figcaption></figure>
+<p><span class="tx">然后得8和我们算好的一样。</span><span class="ts">05:38</span></p>
+<p><span class="tx">接下来为了得到下一行的元素。</span><span class="ts">05:44</span></p>
+<p><span class="tx">你需要做的是把这个蓝色的方形往下移一步。</span><span class="ts">05:49</span></p>
+<p><span class="tx">然后它现在在这个位置。</span><span class="ts">05:51</span></p>
+<figure class="shot"><img src="img/P102/kf060.jpg" alt="画面 05:53" loading="lazy"><figcaption>画面 05:53</figcaption></figure>
+<p><span class="tx">然后再次重复元素积然后相加。</span><span class="ts">05:55</span></p>
+<figure class="shot"><img src="img/P102/kf061.jpg" alt="画面 05:57" loading="lazy"><figcaption>画面 05:57</figcaption></figure>
+<p><span class="tx">如果你这么做了你在这里得到-10。</span><span class="ts">06:00</span></p>
+<figure class="shot"><img src="img/P102/kf062.jpg" alt="画面 06:02" loading="lazy"><figcaption>画面 06:02</figcaption></figure>
+<p><span class="tx">然后你把它向右移一步应该得到-2。</span><span class="ts">06:03</span></p>
+<p><span class="tx">然后是2然后是3等等。</span><span class="ts">06:07</span></p>
+<figure class="shot"><img src="img/P102/kf063.jpg" alt="画面 06:08" loading="lazy"><figcaption>画面 06:08</figcaption></figure>
+<figure class="shot"><img src="img/P102/kf064.jpg" alt="画面 06:15" loading="lazy"><figcaption>画面 06:15</figcaption></figure>
+<p><span class="tx">然后算出矩阵中的所有元素。</span><span class="ts">06:17</span></p>
+<figure class="shot"><img src="img/P102/kf065.jpg" alt="画面 06:19" loading="lazy"><figcaption>画面 06:19</figcaption></figure>
+<p><span class="tx">再解释清楚一点这个-16是。</span><span class="ts">06:21</span></p>
+<figure class="shot"><img src="img/P102/kf066.jpg" alt="画面 06:23" loading="lazy"><figcaption>画面 06:23</figcaption></figure>
+<p><span class="tx">从右下端的3x3区域得到的。</span><span class="ts">06:30</span></p>
+<figure class="shot"><img src="img/P102/kf067.jpg" alt="画面 06:32" loading="lazy"><figcaption>画面 06:32</figcaption></figure>
+<p><span class="tx">所以用3x3矩阵卷积6x6的矩阵将得到一个4x4的矩阵。</span><span class="ts">06:38</span></p>
+<p><span class="tx">这些是图像和过滤器。</span><span class="ts">06:40</span></p>
+<figure class="shot"><img src="img/P102/kf068.jpg" alt="画面 06:42" loading="lazy"><figcaption>画面 06:42</figcaption></figure>
+<p><span class="tx">这些都只是多维的矩阵。</span><span class="ts">06:44</span></p>
+<p><span class="tx">不过左边的矩阵可以容易地理解为一个图像。</span><span class="ts">06:49</span></p>
+<figure class="shot"><img src="img/P102/kf069.jpg" alt="画面 06:51" loading="lazy"><figcaption>画面 06:51</figcaption></figure>
+<p><span class="tx">中间这个我们把它理解为一个过滤器。</span><span class="ts">06:54</span></p>
+<figure class="shot"><img src="img/P102/kf070.jpg" alt="画面 06:56" loading="lazy"><figcaption>画面 06:56</figcaption></figure>
+<p><span class="tx">然后右边的这一个也许可以理解为另一个图像。</span><span class="ts">06:57</span></p>
+<figure class="shot"><img src="img/P102/kf071.jpg" alt="画面 06:59" loading="lazy"><figcaption>画面 06:59</figcaption></figure>
+<p><span class="tx">这就是一个垂直边缘检测器你会在下一页知道为什么是这样的。</span><span class="ts">07:01</span></p>
+<figure class="shot"><img src="img/P102/kf072.jpg" alt="画面 07:03" loading="lazy"><figcaption>画面 07:03</figcaption></figure>
+<p><span class="tx">在我们继续之前我有另一个提醒。</span><span class="ts">07:04</span></p>
+<p><span class="tx">那就是如果你将这运用到编程语言中在实践中。</span><span class="ts">07:06</span></p>
+<figure class="shot"><img src="img/P102/kf073.jpg" alt="画面 07:08" loading="lazy"><figcaption>画面 07:08</figcaption></figure>
+<p><span class="tx">大部分的编程语言都会有一些不同的方法。</span><span class="ts">07:10</span></p>
+<figure class="shot"><img src="img/P102/kf074.jpg" alt="画面 07:12" loading="lazy"><figcaption>画面 07:12</figcaption></figure>
+<p><span class="tx">而不用一个星号去标记卷积。</span><span class="ts">07:13</span></p>
+<figure class="shot"><img src="img/P102/kf075.jpg" alt="画面 07:15" loading="lazy"><figcaption>画面 07:15</figcaption></figure>
+<p><span class="tx">比如说在编程练习中。</span><span class="ts">07:17</span></p>
+<p><span class="tx">你会实现一个 convforward 函数。</span><span class="ts">07:19</span></p>
+<p><span class="tx">而在其他的深度学习编程框架中。</span><span class="ts">07:30</span></p>
+<figure class="shot"><img src="img/P102/kf076.jpg" alt="画面 07:32" loading="lazy"><figcaption>画面 07:32</figcaption></figure>
+<p><span class="tx">比如 Keras 后面会学到。</span><span class="ts">07:38</span></p>
+<p><span class="tx">有个函数 Conv2D 来实现卷积运算。</span><span class="ts">07:40</span></p>
+<figure class="shot"><img src="img/P102/kf077.jpg" alt="画面 07:42" loading="lazy"><figcaption>画面 07:42</figcaption></figure>
+<p><span class="tx">但是所有支持卷积的深度学习框架。</span><span class="ts">07:45</span></p>
+<figure class="shot"><img src="img/P102/kf078.jpg" alt="画面 07:47" loading="lazy"><figcaption>画面 07:47</figcaption></figure>
+<p><span class="tx">都会有一些函数实现这个卷积运算。</span><span class="ts">07:50</span></p>
+<figure class="shot"><img src="img/P102/kf079.jpg" alt="画面 07:52" loading="lazy"><figcaption>画面 07:52</figcaption></figure>
+<p><span class="tx">为什么这是在进行垂直边缘检测呢。</span><span class="ts">07:57</span></p>
+<figure class="shot"><img src="img/P102/kf080.jpg" alt="画面 07:59" loading="lazy"><figcaption>画面 07:59</figcaption></figure>
+<p><span class="tx">让我们看看另一个例子。</span><span class="ts">08:00</span></p>
+<p><span class="tx">为了更好的解释我们用一个简化了的图像。</span><span class="ts">08:02</span></p>
+<figure class="shot"><img src="img/P102/kf081.jpg" alt="画面 08:04" loading="lazy"><figcaption>画面 08:04</figcaption></figure>
+<p><span class="tx">这有一个简单的6x6的图像。</span><span class="ts">08:07</span></p>
+<figure class="shot"><img src="img/P102/kf082.jpg" alt="画面 08:09" loading="lazy"><figcaption>画面 08:09</figcaption></figure>
+<p><span class="tx">这个图像的左半边是10右半边是0。</span><span class="ts">08:10</span></p>
+<figure class="shot"><img src="img/P102/kf083.jpg" alt="画面 08:12" loading="lazy"><figcaption>画面 08:12</figcaption></figure>
+<p><span class="tx">如果你以图片形式得到它它将是这个样子的。</span><span class="ts">08:14</span></p>
+<figure class="shot"><img src="img/P102/kf084.jpg" alt="画面 08:16" loading="lazy"><figcaption>画面 08:16</figcaption></figure>
+<p><span class="tx">左半边的10得到更亮的像素强度值。</span><span class="ts">08:17</span></p>
+<figure class="shot"><img src="img/P102/kf085.jpg" alt="画面 08:19" loading="lazy"><figcaption>画面 08:19</figcaption></figure>
+<p><span class="tx">右半边得到比较暗的像素强度值。</span><span class="ts">08:21</span></p>
+<figure class="shot"><img src="img/P102/kf086.jpg" alt="画面 08:23" loading="lazy"><figcaption>画面 08:23</figcaption></figure>
+<p><span class="tx">我们用灰色来表示0。</span><span class="ts">08:25</span></p>
+<figure class="shot"><img src="img/P102/kf087.jpg" alt="画面 08:27" loading="lazy"><figcaption>画面 08:27</figcaption></figure>
+<p><span class="tx">虽然可能也能画成黑色。</span><span class="ts">08:29</span></p>
+<p><span class="tx">但是在这个图像的正中间很清晰地有一个明显的垂直边缘。</span><span class="ts">08:32</span></p>
+<figure class="shot"><img src="img/P102/kf088.jpg" alt="画面 08:35" loading="lazy"><figcaption>画面 08:35</figcaption></figure>
+<p><span class="tx">是从白到黑或者说从白到暗色的过度。</span><span class="ts">08:38</span></p>
+<figure class="shot"><img src="img/P102/kf089.jpg" alt="画面 08:40" loading="lazy"><figcaption>画面 08:40</figcaption></figure>
+<p><span class="tx">所以当你用这个3x3的过滤器做卷积运算这个3x3的过滤器可以被可视化成这样。</span><span class="ts">08:44</span></p>
+<figure class="shot"><img src="img/P102/kf090.jpg" alt="画面 08:46" loading="lazy"><figcaption>画面 08:46</figcaption></figure>
+<p><span class="tx">这个3x3的过滤器可以被可视化成这样。</span><span class="ts">08:53</span></p>
+<figure class="shot"><img src="img/P102/kf091.jpg" alt="画面 08:55" loading="lazy"><figcaption>画面 08:55</figcaption></figure>
+<p><span class="tx">更明亮的像素点在左边然后有中间调的颜色在中间然后更暗的在右边。</span><span class="ts">08:57</span></p>
+<figure class="shot"><img src="img/P102/kf092.jpg" alt="画面 08:59" loading="lazy"><figcaption>画面 08:59</figcaption></figure>
+<figure class="shot"><img src="img/P102/kf093.jpg" alt="画面 09:06" loading="lazy"><figcaption>画面 09:06</figcaption></figure>
+<p><span class="tx">你得到的是在右边的这个矩阵。</span><span class="ts">09:07</span></p>
+<figure class="shot"><img src="img/P102/kf094.jpg" alt="画面 09:09" loading="lazy"><figcaption>画面 09:09</figcaption></figure>
+<p><span class="tx">如果你想可以验证这个数学运算。</span><span class="ts">09:10</span></p>
+<figure class="shot"><img src="img/P102/kf095.jpg" alt="画面 09:12" loading="lazy"><figcaption>画面 09:12</figcaption></figure>
+<p><span class="tx">比如说这个0是取元素积。</span><span class="ts">09:13</span></p>
+<p><span class="tx">然后与这个3x3的块相乘得到的。</span><span class="ts">09:15</span></p>
+<figure class="shot"><img src="img/P102/kf096.jpg" alt="画面 09:17" loading="lazy"><figcaption>画面 09:17</figcaption></figure>
+<p><span class="tx">然后从最左列你得到10加10加10。</span><span class="ts">09:19</span></p>
+<p><span class="tx">然后中间是0然后-10-10-10。</span><span class="ts">09:21</span></p>
+<figure class="shot"><img src="img/P102/kf097.jpg" alt="画面 09:23" loading="lazy"><figcaption>画面 09:23</figcaption></figure>
+<p><span class="tx">这就是为什么你最后在这里得到0。</span><span class="ts">09:26</span></p>
+<figure class="shot"><img src="img/P102/kf098.jpg" alt="画面 09:28" loading="lazy"><figcaption>画面 09:28</figcaption></figure>
+<p><span class="tx">与之不同30是从这里得到的。</span><span class="ts">09:31</span></p>
+<figure class="shot"><img src="img/P102/kf099.jpg" alt="画面 09:33" loading="lazy"><figcaption>画面 09:33</figcaption></figure>
+<p><span class="tx">从10加10加10得到的。</span><span class="ts">09:37</span></p>
+<figure class="shot"><img src="img/P102/kf100.jpg" alt="画面 09:39" loading="lazy"><figcaption>画面 09:39</figcaption></figure>
+<p><span class="tx">然后-0-0这是为什么你最后在那里得到30。</span><span class="ts">09:43</span></p>
+<figure class="shot"><img src="img/P102/kf101.jpg" alt="画面 09:45" loading="lazy"><figcaption>画面 09:45</figcaption></figure>
+<p><span class="tx">如果你把最右边的矩阵画成图像它将会是这样。</span><span class="ts">09:48</span></p>
+<figure class="shot"><img src="img/P102/kf102.jpg" alt="画面 09:50" loading="lazy"><figcaption>画面 09:50</figcaption></figure>
+<p><span class="tx">更亮的区域在正中间。</span><span class="ts">09:51</span></p>
+<figure class="shot"><img src="img/P102/kf103.jpg" alt="画面 09:53" loading="lazy"><figcaption>画面 09:53</figcaption></figure>
+<p><span class="tx">这与检测出的垂直边缘相对应。</span><span class="ts">09:55</span></p>
+<figure class="shot"><img src="img/P102/kf104.jpg" alt="画面 09:57" loading="lazy"><figcaption>画面 09:57</figcaption></figure>
+<p><span class="tx">在这个6x6的图像的中间。</span><span class="ts">09:58</span></p>
+<figure class="shot"><img src="img/P102/kf105.jpg" alt="画面 10:00" loading="lazy"><figcaption>画面 10:00</figcaption></figure>
+<p><span class="tx">这里的维数看起来不太对。</span><span class="ts">10:03</span></p>
+<p><span class="tx">检测出来的边缘看起来很厚。</span><span class="ts">10:06</span></p>
+<p><span class="tx">那只是因为我们在这个例子中用了一个很小的图像。</span><span class="ts">10:09</span></p>
+<figure class="shot"><img src="img/P102/kf106.jpg" alt="画面 10:11" loading="lazy"><figcaption>画面 10:11</figcaption></figure>
+<p><span class="tx">如果你用一个1000x1000的图像。</span><span class="ts">10:14</span></p>
+<figure class="shot"><img src="img/P102/kf107.jpg" alt="画面 10:16" loading="lazy"><figcaption>画面 10:16</figcaption></figure>
+<p><span class="tx">而不是一个6x6的图像你会发现。</span><span class="ts">10:18</span></p>
+<figure class="shot"><img src="img/P102/kf108.jpg" alt="画面 10:20" loading="lazy"><figcaption>画面 10:20</figcaption></figure>
+<p><span class="tx">它能很好得检测出在你图像中的垂直边缘。</span><span class="ts">10:24</span></p>
+<figure class="shot"><img src="img/P102/kf109.jpg" alt="画面 10:26" loading="lazy"><figcaption>画面 10:26</figcaption></figure>
+<p><span class="tx">在这个例子中。</span><span class="ts">10:28</span></p>
+<figure class="shot"><img src="img/P102/kf110.jpg" alt="画面 10:30" loading="lazy"><figcaption>画面 10:30</figcaption></figure>
+<p><span class="tx">在中间这个明亮区域只是用输出图像的方式。</span><span class="ts">10:31</span></p>
+<figure class="shot"><img src="img/P102/kf111.jpg" alt="画面 10:33" loading="lazy"><figcaption>画面 10:33</figcaption></figure>
+<p><span class="tx">来表示有一个强垂直边缘正好在图像的中间。</span><span class="ts">10:35</span></p>
+<figure class="shot"><img src="img/P102/kf112.jpg" alt="画面 10:37" loading="lazy"><figcaption>画面 10:37</figcaption></figure>
+<p><span class="tx">垂直边缘检测里也许能得到一个直观的理解。</span><span class="ts">10:40</span></p>
+<figure class="shot"><img src="img/P102/kf113.jpg" alt="画面 10:42" loading="lazy"><figcaption>画面 10:42</figcaption></figure>
+<p><span class="tx">个垂直边缘是一个3x3的区域因为我们用的是3x3的过滤器。</span><span class="ts">10:46</span></p>
+<figure class="shot"><img src="img/P102/kf114.jpg" alt="画面 10:48" loading="lazy"><figcaption>画面 10:48</figcaption></figure>
+<p><span class="tx">左边有亮像素。</span><span class="ts">10:49</span></p>
+<figure class="shot"><img src="img/P102/kf115.jpg" alt="画面 10:51" loading="lazy"><figcaption>画面 10:51</figcaption></figure>
+<p><span class="tx">你并不在意中间有什么。</span><span class="ts">10:53</span></p>
+<p><span class="tx">然后在右边是暗像素在这个6x6的图像的中间。</span><span class="ts">10:58</span></p>
+<figure class="shot"><img src="img/P102/kf116.jpg" alt="画面 11:00" loading="lazy"><figcaption>画面 11:00</figcaption></figure>
+<p><span class="tx">可能会有亮像素在左边暗像素在右边。</span><span class="ts">11:04</span></p>
+<figure class="shot"><img src="img/P102/kf117.jpg" alt="画面 11:06" loading="lazy"><figcaption>画面 11:06</figcaption></figure>
+<p><span class="tx">这就是为什么它认为那里有一个垂直边缘。</span><span class="ts">11:08</span></p>
+<figure class="shot"><img src="img/P102/kf118.jpg" alt="画面 11:10" loading="lazy"><figcaption>画面 11:10</figcaption></figure>
+<p><span class="tx">卷积运算提供了一个方便的方法去弄清楚。</span><span class="ts">11:12</span></p>
+<figure class="shot"><img src="img/P102/kf119.jpg" alt="画面 11:14" loading="lazy"><figcaption>画面 11:14</figcaption></figure>
+<p><span class="tx">如何在图像中找到这些垂直边缘。</span><span class="ts">11:16</span></p>
+<figure class="shot"><img src="img/P102/kf120.jpg" alt="画面 11:18" loading="lazy"><figcaption>画面 11:18</figcaption></figure>
+<p><span class="tx">所以现在你知道卷积运算是怎么发挥作用的。</span><span class="ts">11:21</span></p>
+<p><span class="tx">在下一个视频中你会看到如何运用它。</span><span class="ts">11:24</span></p>
+<p><span class="tx">作为卷积神经网络中的一项基本构成。</span><span class="ts">11:27</span></p>
+</main>
+<nav class="pager"><a href="P101.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P103.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 151 个带时间戳的段落、120 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P101.html" title="上一讲">↑</a><a href="P103.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

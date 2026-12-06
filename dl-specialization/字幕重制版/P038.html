@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 38 讲 4.3 核对矩阵的维数 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程一 神经网络和深度学习</span><span class="sep">›</span><span>第四周</span></p>
+<h1>第 38 讲 4.3 核对矩阵的维数</h1>
+<p class="lead"><span>课程一 神经网络和深度学习</span><span>第四周</span><span>11:10</span><span>分 P 38</span><span>116 段</span><span>72 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P037.html">← 上一讲</a><span class="mid">第 38 / 184 讲</span><a class="next" href="P039.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">当采用深度神经网络时我常用的一个。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P038/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">用于检查代码正确性的调试工具就是拿出一张纸。</span><span class="ts">00:05</span></p>
+<p><span class="tx">然后检查我使用的矩阵的维度。</span><span class="ts">00:09</span></p>
+<p><span class="tx">我将告诉你如何做因为我希望这能够帮你更加容易的使用深度网络。</span><span class="ts">00:12</span></p>
+<figure class="shot"><img src="img/P038/kf002.jpg" alt="画面 00:14" loading="lazy"><figcaption>画面 00:14</figcaption></figure>
+<p><span class="tx">大写 L 等于5快点数不要数输入层。</span><span class="ts">00:19</span></p>
+<figure class="shot"><img src="img/P038/kf003.jpg" alt="画面 00:21" loading="lazy"><figcaption>画面 00:21</figcaption></figure>
+<p><span class="tx">这儿有5层网络其中四层是隐藏层以及一层输出层。</span><span class="ts">00:24</span></p>
+<figure class="shot"><img src="img/P038/kf004.jpg" alt="画面 00:26" loading="lazy"><figcaption>画面 00:26</figcaption></figure>
+<p><span class="tx">如果你采用前向传播。</span><span class="ts">00:28</span></p>
+<figure class="shot"><img src="img/P038/kf005.jpg" alt="画面 00:30" loading="lazy"><figcaption>画面 00:30</figcaption></figure>
+<p><span class="tx">那么第一步将是 z1=w1*x+b1。</span><span class="ts">00:35</span></p>
+<p><span class="tx">现在我们忽略偏置 b 只关注参数 w。</span><span class="ts">00:42</span></p>
+<figure class="shot"><img src="img/P038/kf006.jpg" alt="画面 00:44" loading="lazy"><figcaption>画面 00:44</figcaption></figure>
+<p><span class="tx">现在第一级隐藏层有3个隐藏单元。</span><span class="ts">00:49</span></p>
+<figure class="shot"><img src="img/P038/kf007.jpg" alt="画面 00:51" loading="lazy"><figcaption>画面 00:51</figcaption></figure>
+<p><span class="tx">这是0层1层2层3层4层和5层。</span><span class="ts">00:55</span></p>
+<figure class="shot"><img src="img/P038/kf008.jpg" alt="画面 00:57" loading="lazy"><figcaption>画面 00:57</figcaption></figure>
+<p><span class="tx">所以利用前期视频中的注释。</span><span class="ts">01:00</span></p>
+<figure class="shot"><img src="img/P038/kf009.jpg" alt="画面 01:02" loading="lazy"><figcaption>画面 01:02</figcaption></figure>
+<p><span class="tx">我们有 n1也就是第一层中隐藏单元数等于3。</span><span class="ts">01:06</span></p>
+<figure class="shot"><img src="img/P038/kf010.jpg" alt="画面 01:08" loading="lazy"><figcaption>画面 01:08</figcaption></figure>
+<figure class="shot"><img src="img/P038/kf011.jpg" alt="画面 01:14" loading="lazy"><figcaption>画面 01:14</figcaption></figure>
+<p><span class="tx">到现在为止我们只看具有一个输出单元的神经网络。</span><span class="ts">01:23</span></p>
+<figure class="shot"><img src="img/P038/kf012.jpg" alt="画面 01:25" loading="lazy"><figcaption>画面 01:25</figcaption></figure>
+<p><span class="tx">在后续课程中我们也会谈到具有多个输出单元的神经网络。</span><span class="ts">01:28</span></p>
+<figure class="shot"><img src="img/P038/kf013.jpg" alt="画面 01:30" loading="lazy"><figcaption>画面 01:30</figcaption></figure>
+<p><span class="tx">最后对于输入层。</span><span class="ts">01:33</span></p>
+<figure class="shot"><img src="img/P038/kf014.jpg" alt="画面 01:35" loading="lazy"><figcaption>画面 01:35</figcaption></figure>
+<p><span class="tx">现在让我们思考 zw 以及 x 的维度。</span><span class="ts">01:41</span></p>
+<p><span class="tx">z 是第一级隐藏层的激活矢量。</span><span class="ts">01:46</span></p>
+<p><span class="tx">所以 z 的维度是3*1。</span><span class="ts">01:50</span></p>
+<p><span class="tx">是一个3维矢量。</span><span class="ts">01:55</span></p>
+<p><span class="tx">我将写作 n1个一维矢量。</span><span class="ts">01:59</span></p>
+<p><span class="tx">也就是 n1*1矩阵此处为3*1矩阵。</span><span class="ts">02:04</span></p>
+<figure class="shot"><img src="img/P038/kf015.jpg" alt="画面 02:06" loading="lazy"><figcaption>画面 02:06</figcaption></figure>
+<p><span class="tx">那么关于输入特征×呢我们有两个输入。</span><span class="ts">02:09</span></p>
+<figure class="shot"><img src="img/P038/kf016.jpg" alt="画面 02:11" loading="lazy"><figcaption>画面 02:11</figcaption></figure>
+<p><span class="tx">所以 x 也就是2*1矩阵更一般地写作 n0*1矩阵。</span><span class="ts">02:13</span></p>
+<figure class="shot"><img src="img/P038/kf017.jpg" alt="画面 02:15" loading="lazy"><figcaption>画面 02:15</figcaption></figure>
+<p><span class="tx">所以我们需要的是对于矩阵 W。</span><span class="ts">02:19</span></p>
+<figure class="shot"><img src="img/P038/kf018.jpg" alt="画面 02:21" loading="lazy"><figcaption>画面 02:21</figcaption></figure>
+<p><span class="tx">应该满足乘以 n0*1矢量得到 n1*1矢量是这样吧。</span><span class="ts">02:25</span></p>
+<figure class="shot"><img src="img/P038/kf019.jpg" alt="画面 02:27" loading="lazy"><figcaption>画面 02:27</figcaption></figure>
+<p><span class="tx">所以我们有一个3维矢量等于。</span><span class="ts">02:31</span></p>
+<figure class="shot"><img src="img/P038/kf020.jpg" alt="画面 02:33" loading="lazy"><figcaption>画面 02:33</figcaption></figure>
+<p><span class="tx">某个矩阵乘以一个2维矢量。</span><span class="ts">02:35</span></p>
+<figure class="shot"><img src="img/P038/kf021.jpg" alt="画面 02:37" loading="lazy"><figcaption>画面 02:37</figcaption></figure>
+<p><span class="tx">运用矩阵乘法定理。</span><span class="ts">02:39</span></p>
+<p><span class="tx">得到一个3*2矩阵。</span><span class="ts">02:43</span></p>
+<p><span class="tx">好的因为3*2矩阵乘以2*1矩阵。</span><span class="ts">02:47</span></p>
+<p><span class="tx">或者2*1矢量等于一个3*1矢量。</span><span class="ts">02:52</span></p>
+<p><span class="tx">更一般地说会得到一个 n1*n0的矩阵。</span><span class="ts">02:57</span></p>
+<figure class="shot"><img src="img/P038/kf022.jpg" alt="画面 02:59" loading="lazy"><figcaption>画面 02:59</figcaption></figure>
+<p><span class="tx">所以结果是 w1的维度为 n1*n0。</span><span class="ts">03:03</span></p>
+<figure class="shot"><img src="img/P038/kf023.jpg" alt="画面 03:05" loading="lazy"><figcaption>画面 03:05</figcaption></figure>
+<p><span class="tx">更一般地说 wL 的维度为 nL*n（L-1。</span><span class="ts">03:13</span></p>
+<figure class="shot"><img src="img/P038/kf024.jpg" alt="画面 03:15" loading="lazy"><figcaption>画面 03:15</figcaption></figure>
+<p><span class="tx">举个例子 W2的维度为在这里。</span><span class="ts">03:21</span></p>
+<figure class="shot"><img src="img/P038/kf025.jpg" alt="画面 03:23" loading="lazy"><figcaption>画面 03:23</figcaption></figure>
+<p><span class="tx">我们将计算 z2。</span><span class="ts">03:36</span></p>
+<p><span class="tx">等于 w2乘以 a1。</span><span class="ts">03:41</span></p>
+<p><span class="tx">这里再一次忽略偏置 b。</span><span class="ts">03:46</span></p>
+<p><span class="tx">因为 a1的维度为3*1。</span><span class="ts">03:51</span></p>
+<p><span class="tx">我们需要 z2的维度为5*1。</span><span class="ts">03:55</span></p>
+<p><span class="tx">所以 w2的维度为5*3。</span><span class="ts">04:00</span></p>
+<p><span class="tx">相似地 w3的维度就是下一层的维度。</span><span class="ts">04:04</span></p>
+<figure class="shot"><img src="img/P038/kf026.jpg" alt="画面 04:06" loading="lazy"><figcaption>画面 04:06</figcaption></figure>
+<p><span class="tx">乘以上一层的维度。</span><span class="ts">04:11</span></p>
+<p><span class="tx">个自=用日。</span><span class="ts">04:20</span></p>
+<p><span class="tx">W4的维度就是2*4。</span><span class="ts">04:23</span></p>
+<figure class="shot"><img src="img/P038/kf027.jpg" alt="画面 04:25" loading="lazy"><figcaption>画面 04:25</figcaption></figure>
+<p><span class="tx">w5的维度就是1*2对吧。</span><span class="ts">04:28</span></p>
+<p><span class="tx">所以一般检测公式是。</span><span class="ts">04:35</span></p>
+<figure class="shot"><img src="img/P038/kf028.jpg" alt="画面 04:37" loading="lazy"><figcaption>画面 04:37</figcaption></figure>
+<p><span class="tx">L 层的矩阵维度是 nL*n（L-1。</span><span class="ts">04:39</span></p>
+<p><span class="tx">现在让我们思考矢量 b 的维度。</span><span class="ts">04:49</span></p>
+<p><span class="tx">个3*1矢量它的维度为3*1那样你才可以加上另。</span><span class="ts">04:56</span></p>
+<figure class="shot"><img src="img/P038/kf029.jpg" alt="画面 04:58" loading="lazy"><figcaption>画面 04:58</figcaption></figure>
+<p><span class="tx">从而获得3*1的输出矢量。</span><span class="ts">05:01</span></p>
+<p><span class="tx">或者在这里我们需要加上这个它的维度为5*1。</span><span class="ts">05:06</span></p>
+<p><span class="tx">一个5*1矢量那么这需要另一。</span><span class="ts">05:12</span></p>
+<figure class="shot"><img src="img/P038/kf030.jpg" alt="画面 05:14" loading="lazy"><figcaption>画面 05:14</figcaption></figure>
+<p><span class="tx">为了让被框出的这两个矩阵的和的维度。</span><span class="ts">05:15</span></p>
+<p><span class="tx">和它本身一样是5*1。</span><span class="ts">05:20</span></p>
+<figure class="shot"><img src="img/P038/kf031.jpg" alt="画面 05:22" loading="lazy"><figcaption>画面 05:22</figcaption></figure>
+<p><span class="tx">所以更一般的规则是如左侧的例子。</span><span class="ts">05:23</span></p>
+<p><span class="tx">b1的维度是 n1*1也就是3*1。</span><span class="ts">05:31</span></p>
+<p><span class="tx">在第二个例子中维度为 n2*1。</span><span class="ts">05:36</span></p>
+<p><span class="tx">那么更一般的情况是。</span><span class="ts">05:42</span></p>
+<p><span class="tx">bL 的维度应该为 nL*1。</span><span class="ts">05:46</span></p>
+<p><span class="tx">希望这两个等式能帮助你们再次检查矩阵 W。</span><span class="ts">05:51</span></p>
+<figure class="shot"><img src="img/P038/kf032.jpg" alt="画面 05:53" loading="lazy"><figcaption>画面 05:53</figcaption></figure>
+<p><span class="tx">以及矢量 b 的维度确保都是正确的维度。</span><span class="ts">05:57</span></p>
+<figure class="shot"><img src="img/P038/kf033.jpg" alt="画面 05:59" loading="lazy"><figcaption>画面 05:59</figcaption></figure>
+<p><span class="tx">当然如果你用反向传播。</span><span class="ts">06:03</span></p>
+<figure class="shot"><img src="img/P038/kf034.jpg" alt="画面 06:05" loading="lazy"><figcaption>画面 06:05</figcaption></figure>
+<p><span class="tx">致那么 dw 的维度应该和 w 的维度。</span><span class="ts">06:07</span></p>
+<figure class="shot"><img src="img/P038/kf035.jpg" alt="画面 06:09" loading="lazy"><figcaption>画面 06:09</figcaption></figure>
+<p><span class="tx">所以 dw 和 w 的维度一样。</span><span class="ts">06:11</span></p>
+<figure class="shot"><img src="img/P038/kf036.jpg" alt="画面 06:13" loading="lazy"><figcaption>画面 06:13</figcaption></figure>
+<p><span class="tx">样且 db 和 b 的维度-。</span><span class="ts">06:17</span></p>
+<p><span class="tx">现在需要检查维度的其他关键数组是 z。</span><span class="ts">06:23</span></p>
+<figure class="shot"><img src="img/P038/kf037.jpg" alt="画面 06:25" loading="lazy"><figcaption>画面 06:25</figcaption></figure>
+<p><span class="tx">zx 以及 aL 这里我们不会过多谈及。</span><span class="ts">06:29</span></p>
+<figure class="shot"><img src="img/P038/kf038.jpg" alt="画面 06:31" loading="lazy"><figcaption>画面 06:31</figcaption></figure>
+<p><span class="tx">因为 zL 等于 gL 作用于 aL。</span><span class="ts">06:34</span></p>
+<figure class="shot"><img src="img/P038/kf039.jpg" alt="画面 06:36" loading="lazy"><figcaption>画面 06:36</figcaption></figure>
+<p><span class="tx">那么 z 和 a 在这类网络中有着相同的维度。</span><span class="ts">06:40</span></p>
+<figure class="shot"><img src="img/P038/kf040.jpg" alt="画面 06:42" loading="lazy"><figcaption>画面 06:42</figcaption></figure>
+<p><span class="tx">现在让我们看看当我们一次性对多个例子采用矢量化会发生什么。</span><span class="ts">06:47</span></p>
+<figure class="shot"><img src="img/P038/kf041.jpg" alt="画面 06:49" loading="lazy"><figcaption>画面 06:49</figcaption></figure>
+<p><span class="tx">即使是矢量化的实现。</span><span class="ts">06:54</span></p>
+<figure class="shot"><img src="img/P038/kf042.jpg" alt="画面 06:56" loading="lazy"><figcaption>画面 06:56</figcaption></figure>
+<p><span class="tx">显然易见 wbdw 以及 db 的维度保持一致。</span><span class="ts">06:57</span></p>
+<figure class="shot"><img src="img/P038/kf043.jpg" alt="画面 06:59" loading="lazy"><figcaption>画面 06:59</figcaption></figure>
+<p><span class="tx">但是 za 以及 x 的维度。</span><span class="ts">07:01</span></p>
+<figure class="shot"><img src="img/P038/kf044.jpg" alt="画面 07:03" loading="lazy"><figcaption>画面 07:03</figcaption></figure>
+<p><span class="tx">在矢量化过程中将会发生一点变化。</span><span class="ts">07:05</span></p>
+<figure class="shot"><img src="img/P038/kf045.jpg" alt="画面 07:07" loading="lazy"><figcaption>画面 07:07</figcaption></figure>
+<p><span class="tx">如上所述。</span><span class="ts">07:10</span></p>
+<figure class="shot"><img src="img/P038/kf046.jpg" alt="画面 07:11" loading="lazy"><figcaption>画面 07:11</figcaption></figure>
+<p><span class="tx">现在在矢量化过程中。</span><span class="ts">07:41</span></p>
+<p><span class="tx">Z1通过提取一系列的 z1获得。</span><span class="ts">07:54</span></p>
+<p><span class="tx">在此例中是 z11z12直到 z1m。</span><span class="ts">07:58</span></p>
+<p><span class="tx">十直到 z1m 把它们堆叠在一起从而获得 Z1。</span><span class="ts">08:04</span></p>
+<figure class="shot"><img src="img/P038/kf047.jpg" alt="画面 08:06" loading="lazy"><figcaption>画面 08:06</figcaption></figure>
+<p><span class="tx">所以 Z1的维度不是 n1*1。</span><span class="ts">08:11</span></p>
+<figure class="shot"><img src="img/P038/kf048.jpg" alt="画面 08:13" loading="lazy"><figcaption>画面 08:13</figcaption></figure>
+<p><span class="tx">十而是 n1*m 且 m 的大小由我们训练集决定。</span><span class="ts">08:16</span></p>
+<figure class="shot"><img src="img/P038/kf049.jpg" alt="画面 08:18" loading="lazy"><figcaption>画面 08:18</figcaption></figure>
+<p><span class="tx">W1的维度保持一致仍然是 n1*n0们。</span><span class="ts">08:21</span></p>
+<figure class="shot"><img src="img/P038/kf050.jpg" alt="画面 08:23" loading="lazy"><figcaption>画面 08:23</figcaption></figure>
+<p><span class="tx">对于 X 其维度并不是 n0*1。</span><span class="ts">08:27</span></p>
+<p><span class="tx">现在是所有的训练样本水平堆叠们。</span><span class="ts">08:30</span></p>
+<figure class="shot"><img src="img/P038/kf051.jpg" alt="画面 08:32" loading="lazy"><figcaption>画面 08:32</figcaption></figure>
+<p><span class="tx">所以维度是 n0*m 我们注意到当我们们。</span><span class="ts">08:34</span></p>
+<figure class="shot"><img src="img/P038/kf052.jpg" alt="画面 08:36" loading="lazy"><figcaption>画面 08:36</figcaption></figure>
+<p><span class="tx">十用一个 n1*n0矩阵乘以一个 n0*m 矩阵们。</span><span class="ts">08:39</span></p>
+<figure class="shot"><img src="img/P038/kf053.jpg" alt="画面 08:41" loading="lazy"><figcaption>画面 08:41</figcaption></figure>
+<p><span class="tx">十实际上会得到一个维度为 n1*m 的矩阵们。</span><span class="ts">08:44</span></p>
+<figure class="shot"><img src="img/P038/kf054.jpg" alt="画面 08:46" loading="lazy"><figcaption>画面 08:46</figcaption></figure>
+<p><span class="tx">现在最后的细节是 b1的维度仍然是 n1*1们。</span><span class="ts">08:51</span></p>
+<figure class="shot"><img src="img/P038/kf055.jpg" alt="画面 08:53" loading="lazy"><figcaption>画面 08:53</figcaption></figure>
+<p><span class="tx">十但是如果你用这个 b 那么通过 Python 自适应特性们。</span><span class="ts">08:55</span></p>
+<figure class="shot"><img src="img/P038/kf056.jpg" alt="画面 08:57" loading="lazy"><figcaption>画面 08:57</figcaption></figure>
+<p><span class="tx">它将会被重复以扩展成 n1*m 矩阵然后添加此扩展元素。</span><span class="ts">09:02</span></p>
+<figure class="shot"><img src="img/P038/kf057.jpg" alt="画面 09:04" loading="lazy"><figcaption>画面 09:04</figcaption></figure>
+<p><span class="tx">在上一张幻灯片中我们谈到 wbdw 以及 db 的维度们个。</span><span class="ts">09:09</span></p>
+<figure class="shot"><img src="img/P038/kf058.jpg" alt="画面 09:11" loading="lazy"><figcaption>画面 09:11</figcaption></figure>
+<p><span class="tx">这里我们看到 zL 以及 aL 的维度都是 nL*1。</span><span class="ts">09:15</span></p>
+<figure class="shot"><img src="img/P038/kf059.jpg" alt="画面 09:17" loading="lazy"><figcaption>画面 09:17</figcaption></figure>
+<p><span class="tx">在此大写 ZL 和 AL 的维度都是 nL*m 们。</span><span class="ts">09:27</span></p>
+<p><span class="tx">大写 ZL 和 AL 的维度都是 nL*m 们。</span><span class="ts">09:35</span></p>
+<figure class="shot"><img src="img/P038/kf060.jpg" alt="画面 09:37" loading="lazy"><figcaption>画面 09:37</figcaption></figure>
+<p><span class="tx">特别地当 L 为0时此时 AO 们 o 个。</span><span class="ts">09:41</span></p>
+<p><span class="tx">它的维度等于训练集输入特征 X 们。</span><span class="ts">09:46</span></p>
+<p><span class="tx">所以为 n0*m 们个。</span><span class="ts">09:50</span></p>
+<figure class="shot"><img src="img/P038/kf061.jpg" alt="画面 09:52" loading="lazy"><figcaption>画面 09:52</figcaption></figure>
+<p><span class="tx">当然当我们在反向传播中应用它时们。</span><span class="ts">09:55</span></p>
+<figure class="shot"><img src="img/P038/kf062.jpg" alt="画面 09:57" loading="lazy"><figcaption>画面 09:57</figcaption></figure>
+<p><span class="tx">在后续中将会提到我们最终会计算 dZ 和 dA 们。</span><span class="ts">10:02</span></p>
+<figure class="shot"><img src="img/P038/kf063.jpg" alt="画面 10:04" loading="lazy"><figcaption>画面 10:04</figcaption></figure>
+<p><span class="tx">显而易见它们的维度和 Z 以及 A 保持一致们 o。</span><span class="ts">10:07</span></p>
+<figure class="shot"><img src="img/P038/kf064.jpg" alt="画面 10:09" loading="lazy"><figcaption>画面 10:09</figcaption></figure>
+<p><span class="tx">所以我希望这些小练习能够帮助区分们门个。</span><span class="ts">10:16</span></p>
+<figure class="shot"><img src="img/P038/kf065.jpg" alt="画面 10:18" loading="lazy"><figcaption>画面 10:18</figcaption></figure>
+<p><span class="tx">实际使用中不同矩阵的维度们。</span><span class="ts">10:20</span></p>
+<p><span class="tx">当我们在深度神经网络中采用反向传播时们个。</span><span class="ts">10:22</span></p>
+<figure class="shot"><img src="img/P038/kf066.jpg" alt="画面 10:24" loading="lazy"><figcaption>画面 10:24</figcaption></figure>
+<p><span class="tx">请检查一遍你的代码确保所有的矩阵维度保持一致们。</span><span class="ts">10:26</span></p>
+<figure class="shot"><img src="img/P038/kf067.jpg" alt="画面 10:28" loading="lazy"><figcaption>画面 10:28</figcaption></figure>
+<p><span class="tx">这会减少你代码中的错误们 o。</span><span class="ts">10:31</span></p>
+<figure class="shot"><img src="img/P038/kf068.jpg" alt="画面 10:33" loading="lazy"><figcaption>画面 10:33</figcaption></figure>
+<p><span class="tx">我希望这些检查矩阵维度的练习对你有用们 o。</span><span class="ts">10:36</span></p>
+<figure class="shot"><img src="img/P038/kf069.jpg" alt="画面 10:38" loading="lazy"><figcaption>画面 10:38</figcaption></figure>
+<p><span class="tx">当我们用到深度神经网络时们个。</span><span class="ts">10:42</span></p>
+<figure class="shot"><img src="img/P038/kf070.jpg" alt="画面 10:44" loading="lazy"><figcaption>画面 10:44</figcaption></figure>
+<p><span class="tx">如果你能一直保持这些不同矩阵以及向量维度的一致性个。</span><span class="ts">10:45</span></p>
+<figure class="shot"><img src="img/P038/kf071.jpg" alt="画面 10:47" loading="lazy"><figcaption>画面 10:47</figcaption></figure>
+<p><span class="tx">这将会帮助你减少 bug 们 o 个。</span><span class="ts">10:49</span></p>
+<figure class="shot"><img src="img/P038/kf072.jpg" alt="画面 10:51" loading="lazy"><figcaption>画面 10:51</figcaption></figure>
+<p><span class="tx">这对我确实很有效们 o。</span><span class="ts">10:53</span></p>
+<p><span class="tx">所以接下来我们都已经知道神经网络中的前向传播的机制。</span><span class="ts">10:55</span></p>
+<p><span class="tx">但是为什么深度神经网络如此有效。</span><span class="ts">11:02</span></p>
+<p><span class="tx">为什么它们比浅层网络效果要好。</span><span class="ts">11:05</span></p>
+<p><span class="tx">让我们花点时间在下部视频中探讨它。</span><span class="ts">11:08</span></p>
+</main>
+<nav class="pager"><a href="P037.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P039.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 116 个带时间戳的段落、72 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P037.html" title="上一讲">↑</a><a href="P039.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 28 讲 3.3 计算神经网络的输出 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程一 神经网络和深度学习</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 28 讲 3.3 计算神经网络的输出</h1>
+<p class="lead"><span>课程一 神经网络和深度学习</span><span>第三周</span><span>9:58</span><span>分 P 28</span><span>132 段</span><span>78 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P027.html">← 上一讲</a><span class="mid">第 28 / 184 讲</span><a class="next" href="P029.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">在上一节课里你看到了单隐层神经网络是什么样子的七。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P028/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">在这节课中我们将详细了解一下。</span><span class="ts">00:05</span></p>
+<p><span class="tx">神经网络计算输出的细节。</span><span class="ts">00:07</span></p>
+<p><span class="tx">你将会发现我们只是将逻辑回归进行多次的重复。</span><span class="ts">00:11</span></p>
+<p><span class="tx">让我们一起来看看。</span><span class="ts">00:14</span></p>
+<p><span class="tx">这是一个双层的神经网络 utput。</span><span class="ts">00:16</span></p>
+<figure class="shot"><img src="img/P028/kf002.jpg" alt="画面 00:16" loading="lazy"><figcaption>画面 00:16</figcaption></figure>
+<figure class="shot"><img src="img/P028/kf003.jpg" alt="画面 00:19" loading="lazy"><figcaption>画面 00:19</figcaption></figure>
+<p><span class="tx">&gt;人：我们深入了解一下这个神经网络计算了什么八。</span><span class="ts">00:20</span></p>
+<figure class="shot"><img src="img/P028/kf004.jpg" alt="画面 00:22" loading="lazy"><figcaption>画面 00:22</figcaption></figure>
+<p><span class="tx">我们在讲逻辑回归的时候曾经说过。</span><span class="ts">00:24</span></p>
+<figure class="shot"><img src="img/P028/kf005.jpg" alt="画面 00:26" loading="lazy"><figcaption>画面 00:26</figcaption></figure>
+<p><span class="tx">在逻辑回归中一个圆代表了两步计算。</span><span class="ts">00:27</span></p>
+<figure class="shot"><img src="img/P028/kf006.jpg" alt="画面 00:29" loading="lazy"><figcaption>画面 00:29</figcaption></figure>
+<p><span class="tx">首先你可以按照这种方式计算 z 然后。</span><span class="ts">00:32</span></p>
+<p><span class="tx">计算 z 作为激活函数。</span><span class="ts">00:34</span></p>
+<figure class="shot"><img src="img/P028/kf007.jpg" alt="画面 00:36" loading="lazy"><figcaption>画面 00:36</figcaption></figure>
+<p><span class="tx">神经网络只是把这个过程做了多次。</span><span class="ts">00:38</span></p>
+<figure class="shot"><img src="img/P028/kf008.jpg" alt="画面 00:40" loading="lazy"><figcaption>画面 00:40</figcaption></figure>
+<p><span class="tx">首先我们注意隐藏层里面的一个节点。</span><span class="ts">00:41</span></p>
+<figure class="shot"><img src="img/P028/kf009.jpg" alt="画面 00:43" loading="lazy"><figcaption>画面 00:43</figcaption></figure>
+<p><span class="tx">我们先看隐藏层的第一个节点。</span><span class="ts">00:45</span></p>
+<p><span class="tx">我把其他的节点标为灰色。</span><span class="ts">00:47</span></p>
+<p><span class="tx">和左边的逻辑回归类似。</span><span class="ts">00:49</span></p>
+<figure class="shot"><img src="img/P028/kf010.jpg" alt="画面 00:49" loading="lazy"><figcaption>画面 00:49</figcaption></figure>
+<p><span class="tx">隐藏层中的节点进行了两步计算。</span><span class="ts">00:51</span></p>
+<figure class="shot"><img src="img/P028/kf011.jpg" alt="画面 00:53" loading="lazy"><figcaption>画面 00:53</figcaption></figure>
+<p><span class="tx">第一步和左边的这个节点一样。</span><span class="ts">00:55</span></p>
+<figure class="shot"><img src="img/P028/kf012.jpg" alt="画面 00:57" loading="lazy"><figcaption>画面 00:57</figcaption></figure>
+<p><span class="tx">计算了 z 我们使用的符号是。</span><span class="ts">00:58</span></p>
+<p><span class="tx">关联了第一隐藏层中的所有节点的。</span><span class="ts">01:03</span></p>
+<p><span class="tx">这也是为什么这里有一堆方括号这是隐藏层的第一个节点。</span><span class="ts">01:06</span></p>
+<figure class="shot"><img src="img/P028/kf013.jpg" alt="画面 01:08" loading="lazy"><figcaption>画面 01:08</figcaption></figure>
+<p><span class="tx">所以我们有一个上标1。</span><span class="ts">01:09</span></p>
+<p><span class="tx">首先我们做了这个。</span><span class="ts">01:11</span></p>
+<figure class="shot"><img src="img/P028/kf014.jpg" alt="画面 01:11" loading="lazy"><figcaption>画面 01:11</figcaption></figure>
+<p><span class="tx">第二步就像这样计算。</span><span class="ts">01:14</span></p>
+<p><span class="tx">对于 z 和 a 在符号上的惯例为。</span><span class="ts">01:17</span></p>
+<p><span class="tx">第二步就像这样计算。</span><span class="ts">01:18</span></p>
+<p><span class="tx">因此，对于 z 与 a 来说。</span><span class="ts">01:25</span></p>
+<p><span class="tx">在符号上的惯例为 a 个。</span><span class="ts">01:26</span></p>
+<p><span class="tx">这里的指的是第 l 层。</span><span class="ts">01:30</span></p>
+<p><span class="tx">这里的指的则是第1层中的第 i 个节点。</span><span class="ts">01:33</span></p>
+<p><span class="tx">注意我们刚刚看的是第一层（隐藏层）中的第一个节点。</span><span class="ts">01:36</span></p>
+<p><span class="tx">所以它的上标和下标都是1。</span><span class="ts">01:38</span></p>
+<figure class="shot"><img src="img/P028/kf015.jpg" alt="画面 01:40" loading="lazy"><figcaption>画面 01:40</figcaption></figure>
+<p><span class="tx">这个小圆圈表示神经网络中的第一个节点。</span><span class="ts">01:41</span></p>
+<p><span class="tx">执行了这两步计算。</span><span class="ts">01:43</span></p>
+<figure class="shot"><img src="img/P028/kf016.jpg" alt="画面 01:45" loading="lazy"><figcaption>画面 01:45</figcaption></figure>
+<p><span class="tx">这个小圆圈表示神经网络中的第一个节点。</span><span class="ts">01:46</span></p>
+<figure class="shot"><img src="img/P028/kf017.jpg" alt="画面 01:48" loading="lazy"><figcaption>画面 01:48</figcaption></figure>
+<p><span class="tx">执行了这两步计算。</span><span class="ts">01:50</span></p>
+<figure class="shot"><img src="img/P028/kf018.jpg" alt="画面 01:52" loading="lazy"><figcaption>画面 01:52</figcaption></figure>
+<p><span class="tx">现在我们来看神经网络隐藏层中的第二个节点。</span><span class="ts">01:53</span></p>
+<figure class="shot"><img src="img/P028/kf019.jpg" alt="画面 01:55" loading="lazy"><figcaption>画面 01:55</figcaption></figure>
+<p><span class="tx">和左边的逻辑回归单元类似。</span><span class="ts">01:56</span></p>
+<figure class="shot"><img src="img/P028/kf020.jpg" alt="画面 01:58" loading="lazy"><figcaption>画面 01:58</figcaption></figure>
+<p><span class="tx">这个小圆表示了两步计算。</span><span class="ts">02:02</span></p>
+<figure class="shot"><img src="img/P028/kf021.jpg" alt="画面 02:04" loading="lazy"><figcaption>画面 02:04</figcaption></figure>
+<p><span class="tx">第一步计算 z 这里还是第一层。</span><span class="ts">02:05</span></p>
+<figure class="shot"><img src="img/P028/kf022.jpg" alt="画面 02:07" loading="lazy"><figcaption>画面 02:07</figcaption></figure>
+<p><span class="tx">但是已经是第二个节点。</span><span class="ts">02:09</span></p>
+<figure class="shot"><img src="img/P028/kf023.jpg" alt="画面 02:15" loading="lazy"><figcaption>画面 02:15</figcaption></figure>
+<p><span class="tx">你可以暂停视频再次检查上标和下标。</span><span class="ts">02:20</span></p>
+<p><span class="tx">以确保它们遵循了我们上面约定的书写规则。</span><span class="ts">02:22</span></p>
+<figure class="shot"><img src="img/P028/kf024.jpg" alt="画面 02:24" loading="lazy"><figcaption>画面 02:24</figcaption></figure>
+<p><span class="tx">我们探讨了神经网络中的前两个隐藏单元。</span><span class="ts">02:29</span></p>
+<figure class="shot"><img src="img/P028/kf025.jpg" alt="画面 02:31" loading="lazy"><figcaption>画面 02:31</figcaption></figure>
+<p><span class="tx">第三个和第四个隐藏单元表示了相似的计算。</span><span class="ts">02:33</span></p>
+<figure class="shot"><img src="img/P028/kf026.jpg" alt="画面 02:35" loading="lazy"><figcaption>画面 02:35</figcaption></figure>
+<p><span class="tx">现在我把这组等式。</span><span class="ts">02:37</span></p>
+<figure class="shot"><img src="img/P028/kf027.jpg" alt="画面 02:39" loading="lazy"><figcaption>画面 02:39</figcaption></figure>
+<p><span class="tx">和这一组等式复制到下一页。</span><span class="ts">02:41</span></p>
+<p><span class="tx">这就是我们的神经网络这是第一个这是第二个。</span><span class="ts">02:43</span></p>
+<figure class="shot"><img src="img/P028/kf028.jpg" alt="画面 02:49" loading="lazy"><figcaption>画面 02:49</figcaption></figure>
+<p><span class="tx">我们之前计算出的第一隐藏单元和第二隐藏单元的等式。</span><span class="ts">02:50</span></p>
+<figure class="shot"><img src="img/P028/kf029.jpg" alt="画面 02:52" loading="lazy"><figcaption>画面 02:52</figcaption></figure>
+<p><span class="tx">然后继续写下第三隐藏单元和第四隐藏单元对应的等式。</span><span class="ts">02:55</span></p>
+<figure class="shot"><img src="img/P028/kf030.jpg" alt="画面 02:57" loading="lazy"><figcaption>画面 02:57</figcaption></figure>
+<figure class="shot"><img src="img/P028/kf031.jpg" alt="画面 03:00" loading="lazy"><figcaption>画面 03:00</figcaption></figure>
+<p><span class="tx">你就得到了下面的这些等式。</span><span class="ts">03:02</span></p>
+<p><span class="tx">明确一下这是向量 W_1^[1]。</span><span class="ts">03:04</span></p>
+<figure class="shot"><img src="img/P028/kf032.jpg" alt="画面 03:04" loading="lazy"><figcaption>画面 03:04</figcaption></figure>
+<p><span class="tx">这是一个向量转置乘以 XOK？</span><span class="ts">03:07</span></p>
+<p><span class="tx">所以这里有一个上标 T 表示向量转置。</span><span class="ts">03:10</span></p>
+<figure class="shot"><img src="img/P028/kf033.jpg" alt="画面 03:12" loading="lazy"><figcaption>画面 03:12</figcaption></figure>
+<p><span class="tx">你可能猜到了如果你实际实现一个神经网络。</span><span class="ts">03:13</span></p>
+<p><span class="tx">使用 for 循环来实现它似乎效率很低。</span><span class="ts">03:14</span></p>
+<p><span class="tx">所以我们下一步要做的就是将这四个等式向量化。</span><span class="ts">03:16</span></p>
+<p><span class="tx">我们将从如何用向量的方法计算 z 开始。</span><span class="ts">03:18</span></p>
+<figure class="shot"><img src="img/P028/kf034.jpg" alt="画面 03:20" loading="lazy"><figcaption>画面 03:20</figcaption></figure>
+<p><span class="tx">接下来你可以用这种方法来计算它。</span><span class="ts">03:21</span></p>
+<p><span class="tx">将这些 W 叠放到一个矩阵中。</span><span class="ts">03:22</span></p>
+<figure class="shot"><img src="img/P028/kf035.jpg" alt="画面 03:23" loading="lazy"><figcaption>画面 03:23</figcaption></figure>
+<p><span class="tx">你就得到了 w[11.1的转置这就是一个行向量或者说。</span><span class="ts">03:26</span></p>
+<figure class="shot"><img src="img/P028/kf036.jpg" alt="画面 03:28" loading="lazy"><figcaption>画面 03:28</figcaption></figure>
+<p><span class="tx">这是一个列向量经过转置所得到的行向量。</span><span class="ts">03:31</span></p>
+<figure class="shot"><img src="img/P028/kf037.jpg" alt="画面 03:33" loading="lazy"><figcaption>画面 03:33</figcaption></figure>
+<p><span class="tx">然后是 w[1].2的转置 w[1],3的转置 w[11.4的转置。</span><span class="ts">03:35</span></p>
+<figure class="shot"><img src="img/P028/kf038.jpg" alt="画面 03:37" loading="lazy"><figcaption>画面 03:37</figcaption></figure>
+<p><span class="tx">如此通过把那四个 w 向量堆叠在一起你就得到了一个矩阵。</span><span class="ts">03:38</span></p>
+<figure class="shot"><img src="img/P028/kf039.jpg" alt="画面 03:42" loading="lazy"><figcaption>画面 03:42</figcaption></figure>
+<figure class="shot"><img src="img/P028/kf040.jpg" alt="画面 03:45" loading="lazy"><figcaption>画面 03:45</figcaption></figure>
+<p><span class="tx">每一个逻辑回归单元都有一个相对应的参数向量 W。</span><span class="ts">03:55</span></p>
+<figure class="shot"><img src="img/P028/kf041.jpg" alt="画面 03:57" loading="lazy"><figcaption>画面 03:57</figcaption></figure>
+<p><span class="tx">通过堆叠这四个向量。</span><span class="ts">03:59</span></p>
+<figure class="shot"><img src="img/P028/kf042.jpg" alt="画面 04:01" loading="lazy"><figcaption>画面 04:01</figcaption></figure>
+<p><span class="tx">你就得到了这个（4，3）矩阵。</span><span class="ts">04:02</span></p>
+<p><span class="tx">所以，如果你用这个矩阵去乘输入变量。</span><span class="ts">04:04</span></p>
+<p><span class="tx">x1,x2，x3通过矩阵乘法运算。</span><span class="ts">04:07</span></p>
+<p><span class="tx">你就得到了 w1[1]的转置乘以 xw2[1]的转置乘以 x。</span><span class="ts">04:09</span></p>
+<figure class="shot"><img src="img/P028/kf043.jpg" alt="画面 04:11" loading="lazy"><figcaption>画面 04:11</figcaption></figure>
+<figure class="shot"><img src="img/P028/kf044.jpg" alt="画面 04:17" loading="lazy"><figcaption>画面 04:17</figcaption></figure>
+<figure class="shot"><img src="img/P028/kf045.jpg" alt="画面 04:23" loading="lazy"><figcaption>画面 04:23</figcaption></figure>
+<p><span class="tx">同时别忘了那些 b。</span><span class="ts">04:29</span></p>
+<p><span class="tx">我们现在把这些 b 向量加上去 b[1]1,b[1]2。</span><span class="ts">04:31</span></p>
+<figure class="shot"><img src="img/P028/kf046.jpg" alt="画面 04:33" loading="lazy"><figcaption>画面 04:33</figcaption></figure>
+<p><span class="tx">基本上。</span><span class="ts">04:40</span></p>
+<figure class="shot"><img src="img/P028/kf047.jpg" alt="画面 04:42" loading="lazy"><figcaption>画面 04:42</figcaption></figure>
+<p><span class="tx">你就会看到结果中每一行都是一一对应于。</span><span class="ts">04:47</span></p>
+<p><span class="tx">上面这四行中的一行。</span><span class="ts">04:49</span></p>
+<figure class="shot"><img src="img/P028/kf048.jpg" alt="画面 04:51" loading="lazy"><figcaption>画面 04:51</figcaption></figure>
+<p><span class="tx">换句话说我们刚刚展示了我们得到的结果就等于 z[1]1。</span><span class="ts">04:54</span></p>
+<p><span class="tx">或许你已经猜到了我们将把这一大坨东西叫做向量之[1]。</span><span class="ts">05:06</span></p>
+<p><span class="tx">向量 Z[1]就是把这些单独的 Z 堆叠在一起而形成的列向量。</span><span class="ts">05:10</span></p>
+<p><span class="tx">当我们进行向量化时一个经验能帮到你。</span><span class="ts">05:16</span></p>
+<p><span class="tx">那就是在一层中有不同的神经元时我们就把他们堆叠起来。</span><span class="ts">05:21</span></p>
+<p><span class="tx">这就是为什么当你有 Z[1]1到 Z[1]4这些力7。</span><span class="ts">05:24</span></p>
+<p><span class="tx">在隐藏层中对应于不同神经元的时候。</span><span class="ts">05:28</span></p>
+<p><span class="tx">我们就把这四个垂直堆叠起来而形成 Z[11向量。</span><span class="ts">05:31</span></p>
+<p><span class="tx">与此同时这边这个通过堆叠 w[111.w[1]2等。</span><span class="ts">05:36</span></p>
+<p><span class="tx">与此同时这边这个通过堆叠 w[1]1,w[1]2等而得到的（4,3）矩阵。</span><span class="ts">05:45</span></p>
+<p><span class="tx">我们将把这个矩阵称为 W[11类似的这边这个向量。</span><span class="ts">05:49</span></p>
+<p><span class="tx">我们将把它成为 b[1]这是一个（4,1）向量力。</span><span class="ts">05:53</span></p>
+<p><span class="tx">到目前为止我们已经通过这个向量矩阵计算了向量 Z。</span><span class="ts">05:55</span></p>
+<p><span class="tx">最后我们要做的是去计算出这些 a。</span><span class="ts">06:00</span></p>
+<p><span class="tx">可能你又猜到了我们将会通过堆叠来定义 a。</span><span class="ts">06:04</span></p>
+<p><span class="tx">我们把那些激活值 a[1]1到 a[1]4堆叠起来。</span><span class="ts">06:09</span></p>
+<p><span class="tx">就是把这四个值堆叠在一起得到向量 a[1]。</span><span class="ts">06:14</span></p>
+<p><span class="tx">这将会是 Sigmoid 函数作用在 z[1]上后得到的值。</span><span class="ts">06:19</span></p>
+<p><span class="tx">这里这个 Sigmoid 函数将会接受 z[1]中的每个元素然后用 Sigmoid 函数来进行运算。</span><span class="ts">06:24</span></p>
+<p><span class="tx">来复习一下我们通过运算得出。</span><span class="ts">06:31</span></p>
+<p><span class="tx">我们把这个拷贝到下一页我们会看到个。</span><span class="ts">06:42</span></p>
+<p><span class="tx">对于第一层神经网络来说如果输入是一组×（x 向量。</span><span class="ts">06:45</span></p>
+<figure class="shot"><img src="img/P028/kf049.jpg" alt="画面 06:47" loading="lazy"><figcaption>画面 06:47</figcaption></figure>
+<figure class="shot"><img src="img/P028/kf050.jpg" alt="画面 06:51" loading="lazy"><figcaption>画面 06:51</figcaption></figure>
+<p><span class="tx">这个的维度是（4，1）和最后的维度是相同的。</span><span class="ts">07:00</span></p>
+<figure class="shot"><img src="img/P028/kf051.jpg" alt="画面 07:02" loading="lazy"><figcaption>画面 07:02</figcaption></figure>
+<figure class="shot"><img src="img/P028/kf052.jpg" alt="画面 07:11" loading="lazy"><figcaption>画面 07:11</figcaption></figure>
+<p><span class="tx">所以如果你想的话你可以用 a[0]来替代 x。</span><span class="ts">07:13</span></p>
+<figure class="shot"><img src="img/P028/kf053.jpg" alt="画面 07:15" loading="lazy"><figcaption>画面 07:15</figcaption></figure>
+<figure class="shot"><img src="img/P028/kf054.jpg" alt="画面 07:19" loading="lazy"><figcaption>画面 07:19</figcaption></figure>
+<p><span class="tx">因为 a[0]就是 x 向量的别名。</span><span class="ts">07:22</span></p>
+<figure class="shot"><img src="img/P028/kf055.jpg" alt="画面 07:24" loading="lazy"><figcaption>画面 07:24</figcaption></figure>
+<p><span class="tx">现在通过类似的推导你可以得出下一层的表达式。</span><span class="ts">07:26</span></p>
+<figure class="shot"><img src="img/P028/kf056.jpg" alt="画面 07:30" loading="lazy"><figcaption>画面 07:30</figcaption></figure>
+<p><span class="tx">这个表达式和第一层的表达式十分类似。</span><span class="ts">07:32</span></p>
+<figure class="shot"><img src="img/P028/kf057.jpg" alt="画面 07:34" loading="lazy"><figcaption>画面 07:34</figcaption></figure>
+<figure class="shot"><img src="img/P028/kf058.jpg" alt="画面 07:40" loading="lazy"><figcaption>画面 07:40</figcaption></figure>
+<p><span class="tx">这里的 W[21是一个（1.4）矩阵。</span><span class="ts">07:41</span></p>
+<figure class="shot"><img src="img/P028/kf059.jpg" alt="画面 07:43" loading="lazy"><figcaption>画面 07:43</figcaption></figure>
+<p><span class="tx">b[2]就是一个实数你也可以说它是个（1，1）矩阵。</span><span class="ts">07:45</span></p>
+<figure class="shot"><img src="img/P028/kf060.jpg" alt="画面 07:47" loading="lazy"><figcaption>画面 07:47</figcaption></figure>
+<p><span class="tx">z[2]最后也是一个实数也可以把它写成（1，1）矩阵。</span><span class="ts">07:48</span></p>
+<figure class="shot"><img src="img/P028/kf061.jpg" alt="画面 07:50" loading="lazy"><figcaption>画面 07:50</figcaption></figure>
+<p><span class="tx">这个 W[2]是个（1.4）矩阵用它去乘 a[1]这个（4,1）矩阵然后加 b[2]这个（1.1）矩阵。</span><span class="ts">07:53</span></p>
+<figure class="shot"><img src="img/P028/kf062.jpg" alt="画面 07:55" loading="lazy"><figcaption>画面 07:55</figcaption></figure>
+<p><span class="tx">所以最后结果就是个实数然后如果你把最后的输出项。</span><span class="ts">07:58</span></p>
+<figure class="shot"><img src="img/P028/kf063.jpg" alt="画面 08:02" loading="lazy"><figcaption>画面 08:02</figcaption></figure>
+<p><span class="tx">去和逻辑回归做一个类比（逻辑回归有参数 W 和 b。</span><span class="ts">08:03</span></p>
+<figure class="shot"><img src="img/P028/kf064.jpg" alt="画面 08:05" loading="lazy"><figcaption>画面 08:05</figcaption></figure>
+<p><span class="tx">你会发现在逻辑回归运算里面的 W 其实就是起着神经网络运算里面 W[2]转置的作用或者说。</span><span class="ts">08:08</span></p>
+<figure class="shot"><img src="img/P028/kf065.jpg" alt="画面 08:10" loading="lazy"><figcaption>画面 08:10</figcaption></figure>
+<p><span class="tx">（神经网络的）W[2]就是（逻辑回归的）W 的转置，同时（逻辑回归的）b 就等于（神经网络的）b[2]。</span><span class="ts">08:13</span></p>
+<figure class="shot"><img src="img/P028/kf066.jpg" alt="画面 08:15" loading="lazy"><figcaption>画面 08:15</figcaption></figure>
+<p><span class="tx">现在如果我们把左边这个部分都挡住不看。</span><span class="ts">08:17</span></p>
+<figure class="shot"><img src="img/P028/kf067.jpg" alt="画面 08:19" loading="lazy"><figcaption>画面 08:19</figcaption></figure>
+<p><span class="tx">那么这最后的输出单元就与逻辑回归非常相似了。</span><span class="ts">08:22</span></p>
+<figure class="shot"><img src="img/P028/kf068.jpg" alt="画面 08:24" loading="lazy"><figcaption>画面 08:24</figcaption></figure>
+<p><span class="tx">有些不同的就是我们现在不写（逻辑回归参数 W 和 b。</span><span class="ts">08:27</span></p>
+<figure class="shot"><img src="img/P028/kf069.jpg" alt="画面 08:29" loading="lazy"><figcaption>画面 08:29</figcaption></figure>
+<p><span class="tx">我们写（神经网络的）W[2]和 b[2]它们的维度分别是（1,4）和（1,1。</span><span class="ts">08:30</span></p>
+<figure class="shot"><img src="img/P028/kf070.jpg" alt="画面 08:32" loading="lazy"><figcaption>画面 08:32</figcaption></figure>
+<p><span class="tx">(个来复习一下对于逻辑回归来说去实现一个输出。</span><span class="ts">08:36</span></p>
+<p><span class="tx">来复习一下对于逻辑回归来说去实现一个输出或者说去预测一个结果。</span><span class="ts">08:38</span></p>
+<figure class="shot"><img src="img/P028/kf071.jpg" alt="画面 08:40" loading="lazy"><figcaption>画面 08:40</figcaption></figure>
+<figure class="shot"><img src="img/P028/kf072.jpg" alt="画面 08:44" loading="lazy"><figcaption>画面 08:44</figcaption></figure>
+<figure class="shot"><img src="img/P028/kf073.jpg" alt="画面 08:47" loading="lazy"><figcaption>画面 08:47</figcaption></figure>
+<p><span class="tx">当你有一个神经网络中有一个隐藏层你需要做的 Q 二。</span><span class="ts">08:51</span></p>
+<figure class="shot"><img src="img/P028/kf074.jpg" alt="画面 08:53" loading="lazy"><figcaption>画面 08:53</figcaption></figure>
+<p><span class="tx">就是通过这四个运算去计算最终的输出 Q 二。</span><span class="ts">08:56</span></p>
+<figure class="shot"><img src="img/P028/kf075.jpg" alt="画面 08:58" loading="lazy"><figcaption>画面 08:58</figcaption></figure>
+<p><span class="tx">人=你可以把这些运算想象成第一步--通过向量化运算。</span><span class="ts">09:00</span></p>
+<figure class="shot"><img src="img/P028/kf076.jpg" alt="画面 09:02" loading="lazy"><figcaption>画面 09:02</figcaption></figure>
+<p><span class="tx">得出隐藏层 a[1]里这四个逻辑回归的输出（注：这四个输出是下一层 a[2]的输入。</span><span class="ts">09:08</span></p>
+<p><span class="tx">第二步--用 a[1]的四个输出作为 a[2]层的输入就像第三第四个运算做的一样。</span><span class="ts">09:10</span></p>
+<figure class="shot"><img src="img/P028/kf077.jpg" alt="画面 09:12" loading="lazy"><figcaption>画面 09:12</figcaption></figure>
+<p><span class="tx">(个希望你能理解我的表述其实你要掌握的就是 Q 二。</span><span class="ts">09:14</span></p>
+<p><span class="tx">你只需要那四行运算代码去计算神经网络的输出 Q 二。</span><span class="ts">09:16</span></p>
+<figure class="shot"><img src="img/P028/kf078.jpg" alt="画面 09:18" loading="lazy"><figcaption>画面 09:18</figcaption></figure>
+<p><span class="tx">现在你知道了给你一个输入参量 x。</span><span class="ts">09:22</span></p>
+<p><span class="tx">你可以用四行代码就计算出这个神经网络的输出。</span><span class="ts">09:26</span></p>
+<p><span class="tx">然后与逻辑回归类似我们也想实现出一个。</span><span class="ts">09:31</span></p>
+<p><span class="tx">能够同时在多个样本上进行运算的向量化算法。</span><span class="ts">09:33</span></p>
+<p><span class="tx">我们会看到通过把训练样本堆叠在矩阵的不同列中只要通过很小的改变。</span><span class="ts">09:37</span></p>
+<p><span class="tx">我们就能将逻辑回归中的向量化实现照搬过来。</span><span class="ts">09:42</span></p>
+<p><span class="tx">以使得神经网络不仅能计算单个样本上的输出值。</span><span class="ts">09:45</span></p>
+<p><span class="tx">而且能计算整个训练样本集上的输出值。</span><span class="ts">09:52</span></p>
+<p><span class="tx">我们将在下一节课中讨论这些细节。</span><span class="ts">09:55</span></p>
+</main>
+<nav class="pager"><a href="P027.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P029.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 132 个带时间戳的段落、78 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P027.html" title="上一讲">↑</a><a href="P029.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

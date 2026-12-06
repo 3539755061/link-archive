@@ -11,6 +11,7 @@
 | PDF 版 | 同一份内容，约 56 页，排版不跑版 | [archive.pdf](https://3539755061.github.io/link-archive/archive.pdf) |
 | 吴恩达《机器学习专项课程》音轨转写版 | 105 讲，按课程、周、讲编排，每段带时间戳 | [ml-specialization/lectures/index.html](https://3539755061.github.io/link-archive/ml-specialization/lectures/index.html) |
 | 吴恩达《机器学习专项课程》字幕重制版 | 105 讲全，画面硬字幕 OCR + 关键帧截图 | [ml-specialization/字幕重制版/index.html](https://3539755061.github.io/link-archive/ml-specialization/%E5%AD%97%E5%B9%95%E9%87%8D%E5%88%B6%E7%89%88/index.html) |
+| 吴恩达《深度学习专项课程》字幕重制版 | 148 讲（第一至第四门），画面硬字幕 OCR + 关键帧截图 | [dl-specialization/字幕重制版/index.html](https://3539755061.github.io/link-archive/dl-specialization/%E5%AD%97%E5%B9%95%E9%87%8D%E5%88%B6%E7%89%88/index.html) |
 | 课程字幕合集 | 25 门课、2423 讲，中英双语字幕 | [course-subtitles/index.html](https://3539755061.github.io/link-archive/course-subtitles/index.html) |
 
 线上访问：<https://3539755061.github.io/link-archive/>

@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 141 讲 4.4 Triplet Loss 三元组损失 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程四 卷积神经网络</span><span class="sep">›</span><span>第四周</span></p>
+<h1>第 141 讲 4.4 Triplet Loss 三元组损失</h1>
+<p class="lead"><span>课程四 卷积神经网络</span><span>第四周</span><span>15:30</span><span>分 P 141</span><span>237 段</span><span>67 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P140.html">← 上一讲</a><span class="mid">第 141 / 184 讲</span><a class="next" href="P142.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">为了学习神经网络的参数并以此。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P141/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">获得一个优良的人脸图片的编码。</span><span class="ts">00:05</span></p>
+<p><span class="tx">有一种方法是定义一个应用了梯度下降的三元组损失函数（tripletlossfunction）。</span><span class="ts">00:08</span></p>
+<p><span class="tx">我们看看这是什么意思。</span><span class="ts">00:12</span></p>
+<p><span class="tx">要想使用三元组损失。</span><span class="ts">00:14</span></p>
+<p><span class="tx">你需要对比照片组。</span><span class="ts">00:16</span></p>
+<figure class="shot"><img src="img/P141/kf002.jpg" alt="画面 00:16" loading="lazy"><figcaption>画面 00:16</figcaption></figure>
+<p><span class="tx">比如，我们现在有这张照片。</span><span class="ts">00:19</span></p>
+<p><span class="tx">为了学习到神经网络的参数。</span><span class="ts">00:22</span></p>
+<p><span class="tx">你需要同时看数张照片。</span><span class="ts">00:25</span></p>
+<p><span class="tx">例如，对于这组照片来说。</span><span class="ts">00:28</span></p>
+<p><span class="tx">你希望它们的编码相对类似，因为这是同一个人。</span><span class="ts">00:30</span></p>
+<p><span class="tx">而对于这组照片来说。</span><span class="ts">00:34</span></p>
+<p><span class="tx">你希望它们的编码十分不同，因为这是不同的人。</span><span class="ts">00:36</span></p>
+<p><span class="tx">在三元组损失的术语当中。</span><span class="ts">00:42</span></p>
+<p><span class="tx">你需要做的是查看锚照片。</span><span class="ts">00:45</span></p>
+<p><span class="tx">然后得到锚照片和正例照片之间的差距。</span><span class="ts">00:50</span></p>
+<p><span class="tx">正例照片的意思是。</span><span class="ts">00:54</span></p>
+<p><span class="tx">相同的人会有相似的照片。</span><span class="ts">00:56</span></p>
+<p><span class="tx">相对而言，当你把锚照片和负例照片对比时。</span><span class="ts">00:58</span></p>
+<p><span class="tx">你希望它们的差距会显得比较大。</span><span class="ts">01:02</span></p>
+<p><span class="tx">这就是为什么这个函数叫三元组损失。</span><span class="ts">01:08</span></p>
+<p><span class="tx">因为你将一直同时查看三张照片。</span><span class="ts">01:11</span></p>
+<p><span class="tx">这三张分别为锚照片。</span><span class="ts">01:16</span></p>
+<p><span class="tx">正例照片和负例照片。</span><span class="ts">01:18</span></p>
+<p><span class="tx">我将把锚照片，正例照片和负例照片简写为。</span><span class="ts">01:23</span></p>
+<p><span class="tx">你需要做的是使你的编码的神经网络中。</span><span class="ts">01:30</span></p>
+<p><span class="tx">的参数获得以下性质。</span><span class="ts">01:33</span></p>
+<p><span class="tx">你需要将锚照片的编码。</span><span class="ts">01:37</span></p>
+<p><span class="tx">减去正例照片的编码。</span><span class="ts">01:40</span></p>
+<p><span class="tx">你希望这个差很小，而且。</span><span class="ts">01:45</span></p>
+<p><span class="tx">你希望这个差小于等于。</span><span class="ts">01:48</span></p>
+<p><span class="tx">锚照片的编码和负例照片的编码之间差距的平方。</span><span class="ts">01:53</span></p>
+<p><span class="tx">而这边是 d（A,N）（A 和 N 的距离。</span><span class="ts">01:59</span></p>
+<p><span class="tx">你可以把 d 想象成距离方程。</span><span class="ts">02:07</span></p>
+<p><span class="tx">所以我们用字母 d 命名。</span><span class="ts">02:12</span></p>
+<p><span class="tx">现在，如果我们把右边的式子移到左边来。</span><span class="ts">02:15</span></p>
+<p><span class="tx">你将会得到 f（A）减去 f（P）的平方，减去。</span><span class="ts">02:19</span></p>
+<p><span class="tx">右手边的式子。</span><span class="ts">02:26</span></p>
+<p><span class="tx">小于等于0。</span><span class="ts">02:32</span></p>
+<p><span class="tx">1C（A）LP）但现在，我们要对这个表达式做些小改变。</span><span class="ts">02:35</span></p>
+<p><span class="tx">I（A）P 有一个情况会使式子的条件轻易得到满足。</span><span class="ts">02:39</span></p>
+<p><span class="tx">是把每一项学习成0。</span><span class="ts">02:42</span></p>
+<p><span class="tx">如果 f0永远等于0。</span><span class="ts">02:45</span></p>
+<p><span class="tx">也就是0/这也是0减去0得到0。</span><span class="ts">02:48</span></p>
+<p><span class="tx">如果说 f（任何照片）得到的是一个全是0的矢量。</span><span class="ts">02:51</span></p>
+<p><span class="tx">（A）（你可以永远满足这个式子的条件（小于等于 O）。</span><span class="ts">02:58</span></p>
+<p><span class="tx">所以为了确保神经网络不会为所有编码都一直输出0。</span><span class="ts">03:02</span></p>
+<p><span class="tx">（A）（为了确保它不会把这些编码训练得和其他的一样。</span><span class="ts">03:08</span></p>
+<p><span class="tx">（A）（另一个使神经网络给出一个退化的输出的情况是。</span><span class="ts">03:13</span></p>
+<p><span class="tx">如果每一张照片的编码都和其他任何一张照片的编码完全相同。</span><span class="ts">03:17</span></p>
+<p><span class="tx">IC（A）LP）丨 I 一你将再次得到 O 减去0等于0。</span><span class="ts">03:21</span></p>
+<p><span class="tx">所以为了防止神经网络做这些事。</span><span class="ts">03:26</span></p>
+<p><span class="tx">IC（A）（LP）I 我们需要做的是调整这个式子。</span><span class="ts">03:29</span></p>
+<p><span class="tx">使它不仅仅小于等于0。</span><span class="ts">03:33</span></p>
+<p><span class="tx">而是比0小很多。</span><span class="ts">03:37</span></p>
+<p><span class="tx">l（A）~e 所以，比如说我们想要这个式子小于负 alpha。</span><span class="ts">03:41</span></p>
+<p><span class="tx">这里的 alpha 是另外一个超参数。</span><span class="ts">03:46</span></p>
+<p><span class="tx">一趣酒网麦神打装明（小（一α。</span><span class="ts">03:50</span></p>
+<p><span class="tx">按照惯例，我们通常。</span><span class="ts">03:54</span></p>
+<p><span class="tx">lI（A）（（在在左边写成正 alpha 而不是在右边的负 alpha。</span><span class="ts">03:56</span></p>
+<p><span class="tx">这也被称为 margin。</span><span class="ts">04:00</span></p>
+<p><span class="tx">如果你之前看过支持向量机的文献的话，&lt;。</span><span class="ts">04:03</span></p>
+<p><span class="tx">你会熟悉这些术语，十一。</span><span class="ts">04:06</span></p>
+<p><span class="tx">（A)（P）—如果没有了解也不用担心。</span><span class="ts">04:11</span></p>
+<p><span class="tx">IL（A）、我们也可以通过加入 margin 参数来调整上面的式子，一 C。</span><span class="ts">04:13</span></p>
+<p><span class="tx">现在来举个例子。</span><span class="ts">04:18</span></p>
+<p><span class="tx">如果在这个例子里，十。</span><span class="ts">04:24</span></p>
+<p><span class="tx">锚照片和正例照片的差 d（A，P）是0.5，≤1子。</span><span class="ts">04:25</span></p>
+<p><span class="tx">那当锚照片和负例照片的差 d（A，N）。</span><span class="ts">04:30</span></p>
+<p><span class="tx">（A 只是稍大一点的时候比如0.51式子的条件是满足不了的/。</span><span class="ts">04:33</span></p>
+<p><span class="tx">即使0.51确实大于0.5十。</span><span class="ts">04:38</span></p>
+<p><span class="tx">I（A）LP）I 这个意思是说这还不够好，我们想要≤。</span><span class="ts">04:42</span></p>
+<p><span class="tx">1C（A 具体来说）十。</span><span class="ts">04:48</span></p>
+<p><span class="tx">I(A)LP)—你想要 O.7或者更大的数字。</span><span class="ts">04:50</span></p>
+<p><span class="tx">L（A）（（换种说法，如果要使这个 margin 达到至少0.2。</span><span class="ts">04:54</span></p>
+<p><span class="tx">（A）LP 你可以把这一项变高人也可以把这一项变低。</span><span class="ts">04:59</span></p>
+<p><span class="tx">从而使两项之间的差距又。</span><span class="ts">05:03</span></p>
+<p><span class="tx">这就是这个 margin 参数的用途。</span><span class="ts">05:15</span></p>
+<p><span class="tx">（它可以拉大。</span><span class="ts">05:18</span></p>
+<p><span class="tx">I（A）P）那么让我们来看一看底部的这个式子，≤。</span><span class="ts">05:26</span></p>
+<p><span class="tx">1C 在下个页面里。</span><span class="ts">05:30</span></p>
+<p><span class="tx">（我们将会正式定义三元组损失函数（tripletlossfunction）。</span><span class="ts">05:32</span></p>
+<p><span class="tx">三元组损失函数由一组中的三张照片而得名。</span><span class="ts">05:36</span></p>
+<figure class="shot"><img src="img/P141/kf003.jpg" alt="画面 05:38" loading="lazy"><figcaption>画面 05:38</figcaption></figure>
+<p><span class="tx">现在有3张照片。</span><span class="ts">05:41</span></p>
+<figure class="shot"><img src="img/P141/kf004.jpg" alt="画面 05:43" loading="lazy"><figcaption>画面 05:43</figcaption></figure>
+<p><span class="tx">分别代表锚照片，正例照片和负例照片。</span><span class="ts">05:47</span></p>
+<p><span class="tx">正例照片与锚照片中的人相同。</span><span class="ts">05:49</span></p>
+<figure class="shot"><img src="img/P141/kf005.jpg" alt="画面 05:51" loading="lazy"><figcaption>画面 05:51</figcaption></figure>
+<p><span class="tx">而负例照片和锚照片中的人不同。</span><span class="ts">05:54</span></p>
+<figure class="shot"><img src="img/P141/kf006.jpg" alt="画面 05:56" loading="lazy"><figcaption>画面 05:56</figcaption></figure>
+<p><span class="tx">我们将如此定义“损失。</span><span class="ts">05:59</span></p>
+<figure class="shot"><img src="img/P141/kf007.jpg" alt="画面 06:01" loading="lazy"><figcaption>画面 06:01</figcaption></figure>
+<p><span class="tx">在这里由三张图片。</span><span class="ts">06:02</span></p>
+<p><span class="tx">形成的"损失。</span><span class="ts">06:04</span></p>
+<p><span class="tx">让我先将前一页的式子抄下来。</span><span class="ts">06:07</span></p>
+<p><span class="tx">也就是 f（A）减去 f（P）的平方。</span><span class="ts">06:11</span></p>
+<p><span class="tx">减去 f（A）减去 f（N）的平方。</span><span class="ts">06:17</span></p>
+<p><span class="tx">你想要这整个式子小于等于0。</span><span class="ts">06:27</span></p>
+<p><span class="tx">损失函数的定义即为。</span><span class="ts">06:32</span></p>
+<p><span class="tx">这整个式子的结果和0之间的最大值。</span><span class="ts">06:35</span></p>
+<p><span class="tx">这里取最大值的效果是。</span><span class="ts">06:40</span></p>
+<p><span class="tx">只要这一项小于0。</span><span class="ts">06:42</span></p>
+<figure class="shot"><img src="img/P141/kf008.jpg" alt="画面 06:42" loading="lazy"><figcaption>画面 06:42</figcaption></figure>
+<p><span class="tx">那么“损失“便为0。</span><span class="ts">06:46</span></p>
+<p><span class="tx">因为一个小于0的值和0之间的最大值。</span><span class="ts">06:48</span></p>
+<p><span class="tx">一定是0。</span><span class="ts">06:50</span></p>
+<p><span class="tx">所以只要你能实现我用绿色线下划的目标。</span><span class="ts">06:53</span></p>
+<figure class="shot"><img src="img/P141/kf009.jpg" alt="画面 06:55" loading="lazy"><figcaption>画面 06:55</figcaption></figure>
+<p><span class="tx">使它小于等于0。</span><span class="ts">06:57</span></p>
+<figure class="shot"><img src="img/P141/kf010.jpg" alt="画面 06:59" loading="lazy"><figcaption>画面 06:59</figcaption></figure>
+<p><span class="tx">那么这个例子里的“损失“就是0。</span><span class="ts">07:01</span></p>
+<figure class="shot"><img src="img/P141/kf011.jpg" alt="画面 07:03" loading="lazy"><figcaption>画面 07:03</figcaption></figure>
+<p><span class="tx">另一方面。</span><span class="ts">07:05</span></p>
+<p><span class="tx">如果这一项是大于0的。</span><span class="ts">07:06</span></p>
+<p><span class="tx">那如果你取最大值。</span><span class="ts">07:08</span></p>
+<p><span class="tx">最终选出的结果。</span><span class="ts">07:10</span></p>
+<p><span class="tx">将会是绿色下划线的这一项。</span><span class="ts">07:11</span></p>
+<p><span class="tx">然后你会获得一个大于0的“损失。</span><span class="ts">07:13</span></p>
+<p><span class="tx">所以通过尝试使这个最小化。</span><span class="ts">07:16</span></p>
+<p><span class="tx">对应的结果是这一项会等于0。</span><span class="ts">07:18</span></p>
+<p><span class="tx">或者小于0。</span><span class="ts">07:23</span></p>
+<p><span class="tx">所以只要它是0或者小于0。</span><span class="ts">07:24</span></p>
+<p><span class="tx">神经网络并不需要考虑具体是负多少。</span><span class="ts">07:27</span></p>
+<figure class="shot"><img src="img/P141/kf012.jpg" alt="画面 07:29" loading="lazy"><figcaption>画面 07:29</figcaption></figure>
+<p><span class="tx">所以这就是你定义一个三元组“损失“的方法。</span><span class="ts">07:32</span></p>
+<p><span class="tx">而神经网络中整体损失函数可以是。</span><span class="ts">07:34</span></p>
+<figure class="shot"><img src="img/P141/kf013.jpg" alt="画面 07:36" loading="lazy"><figcaption>画面 07:36</figcaption></figure>
+<p><span class="tx">套训练集中不同三元组对应的“损失“的总和。一。</span><span class="ts">07:39</span></p>
+<figure class="shot"><img src="img/P141/kf014.jpg" alt="画面 07:41" loading="lazy"><figcaption>画面 07:41</figcaption></figure>
+<p><span class="tx">假如你有一个训练集，其中包含1000个不同的人组成的10000张照片。</span><span class="ts">07:48</span></p>
+<figure class="shot"><img src="img/P141/kf015.jpg" alt="画面 07:50" loading="lazy"><figcaption>画面 07:50</figcaption></figure>
+<figure class="shot"><img src="img/P141/kf016.jpg" alt="画面 07:58" loading="lazy"><figcaption>画面 07:58</figcaption></figure>
+<p><span class="tx">像这样的兰完组。</span><span class="ts">08:01</span></p>
+<figure class="shot"><img src="img/P141/kf017.jpg" alt="画面 08:03" loading="lazy"><figcaption>画面 08:03</figcaption></figure>
+<p><span class="tx">1然后用这种损失函数训练你那使用梯度下降的学习算法。</span><span class="ts">08:04</span></p>
+<figure class="shot"><img src="img/P141/kf018.jpg" alt="画面 08:06" loading="lazy"><figcaption>画面 08:06</figcaption></figure>
+<p><span class="tx">而该损失函数是定义在从训练集中抽取的图片上的三元组。</span><span class="ts">08:08</span></p>
+<figure class="shot"><img src="img/P141/kf019.jpg" alt="画面 08:10" loading="lazy"><figcaption>画面 08:10</figcaption></figure>
+<p><span class="tx">10kpic 精注意，如果要定义兰完组的数据集。</span><span class="ts">08:15</span></p>
+<figure class="shot"><img src="img/P141/kf020.jpg" alt="画面 08:17" loading="lazy"><figcaption>画面 08:17</figcaption></figure>
+<p><span class="tx">你需要一些成对的 A 和 P 也就是对包含同一人的照片。</span><span class="ts">08:20</span></p>
+<figure class="shot"><img src="img/P141/kf021.jpg" alt="画面 08:22" loading="lazy"><figcaption>画面 08:22</figcaption></figure>
+<p><span class="tx">picture 所以为子送到训练的自的。</span><span class="ts">08:26</span></p>
+<p><span class="tx">10k 必须要一个的同一个人会有数张不同照片数据集。</span><span class="ts">08:28</span></p>
+<figure class="shot"><img src="img/P141/kf022.jpg" alt="画面 08:30" loading="lazy"><figcaption>画面 08:30</figcaption></figure>
+<p><span class="tx">pictur 这就是为体么在这个例子中。</span><span class="ts">08:33</span></p>
+<p><span class="tx">我说你有10000张包含1000个不同人的照片。</span><span class="ts">08:34</span></p>
+<figure class="shot"><img src="img/P141/kf023.jpg" alt="画面 08:36" loading="lazy"><figcaption>画面 08:36</figcaption></figure>
+<p><span class="tx">10kp 这样1000火中每个人平均会有10张照片。</span><span class="ts">08:39</span></p>
+<p><span class="tx">picture 来组成你的整个数据集。</span><span class="ts">08:41</span></p>
+<figure class="shot"><img src="img/P141/kf024.jpg" alt="画面 08:43" loading="lazy"><figcaption>画面 08:43</figcaption></figure>
+<p><span class="tx">pictur 如果你每个人只有一张照片。</span><span class="ts">08:45</span></p>
+<figure class="shot"><img src="img/P141/kf025.jpg" alt="画面 08:47" loading="lazy"><figcaption>画面 08:47</figcaption></figure>
+<p><span class="tx">picture 那你无法训练你的系统。</span><span class="ts">08:48</span></p>
+<p><span class="tx">0恒训练完成之后。</span><span class="ts">08:50</span></p>
+<p><span class="tx">pictu 曾然 O 在训练好了这个系统后。</span><span class="ts">08:55</span></p>
+<p><span class="tx">你可以将其应用在。</span><span class="ts">08:57</span></p>
+<p><span class="tx">10kpic 你人脸识别系统的=欧性的学习任务。</span><span class="ts">08:59</span></p>
+<figure class="shot"><img src="img/P141/kf026.jpg" alt="画面 09:01" loading="lazy"><figcaption>画面 09:01</figcaption></figure>
+<p><span class="tx">10k 其中你可能只有某个你想要识别的人的一张照片。</span><span class="ts">09:03</span></p>
+<figure class="shot"><img src="img/P141/kf027.jpg" alt="画面 09:05" loading="lazy"><figcaption>画面 09:05</figcaption></figure>
+<p><span class="tx">pictures 恒对于你的训练集来说。</span><span class="ts">09:07</span></p>
+<p><span class="tx">10kpi 你需要确保训练集中的至少其中一部分人。</span><span class="ts">09:09</span></p>
+<figure class="shot"><img src="img/P141/kf028.jpg" alt="画面 09:11" loading="lazy"><figcaption>画面 09:11</figcaption></figure>
+<p><span class="tx">尝有数张照片！使得。</span><span class="ts">09:13</span></p>
+<p><span class="tx">pict 你可以有成对的锚照片和正向照片。</span><span class="ts">09:15</span></p>
+<figure class="shot"><img src="img/P141/kf029.jpg" alt="画面 09:17" loading="lazy"><figcaption>画面 09:17</figcaption></figure>
+<p><span class="tx">1现在！脸该如何正确的选择兰元组来组成你的训练集呢？</span><span class="ts">09:19</span></p>
+<figure class="shot"><img src="img/P141/kf030.jpg" alt="画面 09:21" loading="lazy"><figcaption>画面 09:21</figcaption></figure>
+<p><span class="tx">这里的问题之一是，如果你从训练集中。</span><span class="ts">09:26</span></p>
+<figure class="shot"><img src="img/P141/kf031.jpg" alt="画面 09:28" loading="lazy"><figcaption>画面 09:28</figcaption></figure>
+<p><span class="tx">随机选择 A，P 和 N，并使 A，P 为相同的人。</span><span class="ts">09:29</span></p>
+<figure class="shot"><img src="img/P141/kf032.jpg" alt="画面 09:31" loading="lazy"><figcaption>画面 09:31</figcaption></figure>
+<p><span class="tx">而 A，N 为不同的人。</span><span class="ts">09:35</span></p>
+<p><span class="tx">有个问题是如果你随机选择它们。</span><span class="ts">09:37</span></p>
+<figure class="shot"><img src="img/P141/kf033.jpg" alt="画面 09:39" loading="lazy"><figcaption>画面 09:39</figcaption></figure>
+<p><span class="tx">那么这个约束将会非常容易得到满足。</span><span class="ts">09:41</span></p>
+<figure class="shot"><img src="img/P141/kf034.jpg" alt="画面 09:43" loading="lazy"><figcaption>画面 09:43</figcaption></figure>
+<p><span class="tx">因为如果有两张随机选出的照片。</span><span class="ts">09:45</span></p>
+<figure class="shot"><img src="img/P141/kf035.jpg" alt="画面 09:47" loading="lazy"><figcaption>画面 09:47</figcaption></figure>
+<p><span class="tx">A，N 之间的差异会远远大于。</span><span class="ts">09:49</span></p>
+<figure class="shot"><img src="img/P141/kf036.jpg" alt="画面 09:51" loading="lazy"><figcaption>画面 09:51</figcaption></figure>
+<p><span class="tx">A，P 之间的差异。希望你仍然记得这些符号。</span><span class="ts">09:52</span></p>
+<figure class="shot"><img src="img/P141/kf037.jpg" alt="画面 09:54" loading="lazy"><figcaption>画面 09:54</figcaption></figure>
+<p><span class="tx">这个 d（A，P）就是我们之前讲过的 A 和 P 之间的距离。</span><span class="ts">09:56</span></p>
+<figure class="shot"><img src="img/P141/kf038.jpg" alt="画面 09:58" loading="lazy"><figcaption>画面 09:58</figcaption></figure>
+<p><span class="tx">所以这一边是。</span><span class="ts">10:03</span></p>
+<figure class="shot"><img src="img/P141/kf039.jpg" alt="画面 10:05" loading="lazy"><figcaption>画面 10:05</figcaption></figure>
+<p><span class="tx">我们前一页上写的距离的平方。</span><span class="ts">10:07</span></p>
+<figure class="shot"><img src="img/P141/kf040.jpg" alt="画面 10:09" loading="lazy"><figcaption>画面 10:09</figcaption></figure>
+<p><span class="tx">但如果 A 和 N 是两个随机选择的不同的人。</span><span class="ts">10:12</span></p>
+<figure class="shot"><img src="img/P141/kf041.jpg" alt="画面 10:14" loading="lazy"><figcaption>画面 10:14</figcaption></figure>
+<p><span class="tx">那么有很大几率。</span><span class="ts">10:15</span></p>
+<figure class="shot"><img src="img/P141/kf042.jpg" alt="画面 10:17" loading="lazy"><figcaption>画面 10:17</figcaption></figure>
+<p><span class="tx">右边的式子远远大于左边的式子加 alpha。</span><span class="ts">10:18</span></p>
+<figure class="shot"><img src="img/P141/kf043.jpg" alt="画面 10:20" loading="lazy"><figcaption>画面 10:20</figcaption></figure>
+<p><span class="tx">那么神经网络无法从中学习很多。</span><span class="ts">10:22</span></p>
+<figure class="shot"><img src="img/P141/kf044.jpg" alt="画面 10:24" loading="lazy"><figcaption>画面 10:24</figcaption></figure>
+<p><span class="tx">所以要建立一个训练集。</span><span class="ts">10:25</span></p>
+<p><span class="tx">你要做的是选择。</span><span class="ts">10:26</span></p>
+<figure class="shot"><img src="img/P141/kf045.jpg" alt="画面 10:28" loading="lazy"><figcaption>画面 10:28</figcaption></figure>
+<p><span class="tx">训练起来比较难的三元组 A，P 和 N。</span><span class="ts">10:29</span></p>
+<p><span class="tx">具体来说，你想要的是所有满足这个约束的三元组。</span><span class="ts">10:32</span></p>
+<figure class="shot"><img src="img/P141/kf046.jpg" alt="画面 10:34" loading="lazy"><figcaption>画面 10:34</figcaption></figure>
+<p><span class="tx">还需要是一个相对难以训练的三元组。</span><span class="ts">10:39</span></p>
+<figure class="shot"><img src="img/P141/kf047.jpg" alt="画面 10:41" loading="lazy"><figcaption>画面 10:41</figcaption></figure>
+<figure class="shot"><img src="img/P141/kf048.jpg" alt="画面 10:47" loading="lazy"><figcaption>画面 10:47</figcaption></figure>
+<p><span class="tx">相当接近。</span><span class="ts">10:48</span></p>
+<p><span class="tx">学习算法需要更加努力来。</span><span class="ts">10:54</span></p>
+<p><span class="tx">使得有边的值增加或是。</span><span class="ts">10:58</span></p>
+<p><span class="tx">左边的值减少。</span><span class="ts">11:01</span></p>
+<p><span class="tx">这样才能使代表左右差距的 alpha 有意义。</span><span class="ts">11:04</span></p>
+<figure class="shot"><img src="img/P141/kf049.jpg" alt="画面 11:06" loading="lazy"><figcaption>画面 11:06</figcaption></figure>
+<p><span class="tx">选择这些三元组的效果是。</span><span class="ts">11:09</span></p>
+<figure class="shot"><img src="img/P141/kf050.jpg" alt="画面 11:11" loading="lazy"><figcaption>画面 11:11</figcaption></figure>
+<p><span class="tx">（增强你的学习算法的计算效率。</span><span class="ts">11:12</span></p>
+<figure class="shot"><img src="img/P141/kf051.jpg" alt="画面 11:14" loading="lazy"><figcaption>画面 11:14</figcaption></figure>
+<p><span class="tx">如果你随机选择三元组。</span><span class="ts">11:17</span></p>
+<p><span class="tx">那么很多三元组会是非常简单的。</span><span class="ts">11:19</span></p>
+<figure class="shot"><img src="img/P141/kf052.jpg" alt="画面 11:19" loading="lazy"><figcaption>画面 11:19</figcaption></figure>
+<p><span class="tx">那么梯度下降无法做任何事，因为你的神经网络。</span><span class="ts">11:22</span></p>
+<figure class="shot"><img src="img/P141/kf053.jpg" alt="画面 11:24" loading="lazy"><figcaption>画面 11:24</figcaption></figure>
+<p><span class="tx">本来就能做对它们。</span><span class="ts">11:26</span></p>
+<p><span class="tx">因此只能通过有难度的三元组来使梯度下降。</span><span class="ts">11:28</span></p>
+<figure class="shot"><img src="img/P141/kf054.jpg" alt="画面 11:30" loading="lazy"><figcaption>画面 11:30</figcaption></figure>
+<p><span class="tx">能做到把这两项之间的距离分得更开。</span><span class="ts">11:33</span></p>
+<figure class="shot"><img src="img/P141/kf055.jpg" alt="画面 11:35" loading="lazy"><figcaption>画面 11:35</figcaption></figure>
+<p><span class="tx">如果你有兴趣的话。</span><span class="ts">11:39</span></p>
+<figure class="shot"><img src="img/P141/kf056.jpg" alt="画面 11:43" loading="lazy"><figcaption>画面 11:43</figcaption></figure>
+<figure class="shot"><img src="img/P141/kf057.jpg" alt="画面 11:49" loading="lazy"><figcaption>画面 11:49</figcaption></figure>
+<p><span class="tx">我在这个视频里展示的许多概念都是从那里而来。</span><span class="ts">11:52</span></p>
+<figure class="shot"><img src="img/P141/kf058.jpg" alt="画面 11:54" loading="lazy"><figcaption>画面 11:54</figcaption></figure>
+<p><span class="tx">顺便一提，对于深度学习领域内。</span><span class="ts">11:56</span></p>
+<figure class="shot"><img src="img/P141/kf059.jpg" alt="画面 11:58" loading="lazy"><figcaption>画面 11:58</figcaption></figure>
+<p><span class="tx">如何命名算法有个有趣的事实。</span><span class="ts">11:59</span></p>
+<figure class="shot"><img src="img/P141/kf060.jpg" alt="画面 12:01" loading="lazy"><figcaption>画面 12:01</figcaption></figure>
+<p><span class="tx">如果你研究某一领域，那么我们称它?。</span><span class="ts">12:02</span></p>
+<figure class="shot"><img src="img/P141/kf061.jpg" alt="画面 12:04" loading="lazy"><figcaption>画面 12:04</figcaption></figure>
+<p><span class="tx">_"网络（你常会有一个系统叫。</span><span class="ts">12:06</span></p>
+<figure class="shot"><img src="img/P141/kf062.jpg" alt="画面 12:08" loading="lazy"><figcaption>画面 12:08</figcaption></figure>
+<p><span class="tx">我们现在在讲人脸识别。</span><span class="ts">12:11</span></p>
+<figure class="shot"><img src="img/P141/kf063.jpg" alt="画面 12:13" loading="lazy"><figcaption>画面 12:13</figcaption></figure>
+<p><span class="tx">所以这篇文献起名为 Facenet（人脸网络）。</span><span class="ts">12:14</span></p>
+<figure class="shot"><img src="img/P141/kf064.jpg" alt="画面 12:16" loading="lazy"><figcaption>画面 12:16</figcaption></figure>
+<p><span class="tx">在上一个视频中。</span><span class="ts">12:17</span></p>
+<p><span class="tx">这个吧。</span><span class="ts">12:20</span></p>
+<p><span class="tx">在深度学习领域中是很普遍的命名算法的方式。</span><span class="ts">12:24</span></p>
+<figure class="shot"><img src="img/P141/kf065.jpg" alt="画面 12:26" loading="lazy"><figcaption>画面 12:26</figcaption></figure>
+<p><span class="tx">如果你想要了解更多关于如何选择最有用的三元组。</span><span class="ts">12:29</span></p>
+<figure class="shot"><img src="img/P141/kf066.jpg" alt="画面 12:31" loading="lazy"><figcaption>画面 12:31</figcaption></figure>
+<p><span class="tx">训练系统来使你的算法提速的细节。</span><span class="ts">12:33</span></p>
+<p><span class="tx">那你可以去看一下这篇文献。</span><span class="ts">12:35</span></p>
+<figure class="shot"><img src="img/P141/kf067.jpg" alt="画面 12:37" loading="lazy"><figcaption>画面 12:37</figcaption></figure>
+<p><span class="tx">这篇文献非常不错。</span><span class="ts">12:39</span></p>
+<p><span class="tx">要训练三元组损失。</span><span class="ts">12:42</span></p>
+<p><span class="tx">你需要把你的训练集组成许多三元组。</span><span class="ts">12:43</span></p>
+<p><span class="tx">这是我们的三元组，其中显示同一个人的。</span><span class="ts">12:48</span></p>
+<p><span class="tx">锚照片和正例照片，以及显示另一个不同的人的负例照片。</span><span class="ts">12:51</span></p>
+<p><span class="tx">这是另一个锚照片和正例照片是同一个人。</span><span class="ts">12:55</span></p>
+<p><span class="tx">而锚照片和负例照片是不同的人的例子。</span><span class="ts">12:59</span></p>
+<p><span class="tx">你定义完这个包含锚照片，正例照片和负例照片。</span><span class="ts">13:05</span></p>
+<p><span class="tx">训练集之后的要做的是。</span><span class="ts">13:07</span></p>
+<p><span class="tx">用梯度下降来最小化我们前几页定义的损失函数。</span><span class="ts">13:10</span></p>
+<p><span class="tx">这会随后扩散并影响到。</span><span class="ts">13:17</span></p>
+<p><span class="tx">神经网络里所有参数。</span><span class="ts">13:21</span></p>
+<p><span class="tx">从而学习这样一个编码。</span><span class="ts">13:24</span></p>
+<p><span class="tx">使得当两张照片中是同一个人时，这两张照片间的 d 会很小。</span><span class="ts">13:28</span></p>
+<p><span class="tx">而当两张照片中的人不同时，d 的值会很大。</span><span class="ts">13:34</span></p>
+<p><span class="tx">这就是所谓的三元组损失，以及。</span><span class="ts">13:41</span></p>
+<p><span class="tx">训练神经网络来学习一个人脸识别的编码的方法。</span><span class="ts">13:44</span></p>
+<p><span class="tx">目前来看。</span><span class="ts">13:49</span></p>
+<p><span class="tx">商业化的人脸识别系统目前是通过相当大的数据库来训练的。</span><span class="ts">13:50</span></p>
+<p><span class="tx">通常会有几百万张照片。</span><span class="ts">13:55</span></p>
+<p><span class="tx">有时候超过一干万照片。</span><span class="ts">13:57</span></p>
+<p><span class="tx">有些商业公司甚至在讨论用超过一亿的照片来训练。</span><span class="ts">14:01</span></p>
+<p><span class="tx">这些即使就当代的标准来说都是非常大的数据集。</span><span class="ts">14:06</span></p>
+<p><span class="tx">这就是所谓的三元组损失，以及。</span><span class="ts">14:10</span></p>
+<p><span class="tx">训练神经网络来学习一个人脸识别的好的编码的方法。</span><span class="ts">14:13</span></p>
+<p><span class="tx">目前来看，当今的人脸识别系统。</span><span class="ts">14:19</span></p>
+<p><span class="tx">尤其是大型（largescale）商业化人脸识别系统。</span><span class="ts">14:22</span></p>
+<p><span class="tx">是通过相当大的数据库来训练的。</span><span class="ts">14:25</span></p>
+<p><span class="tx">一百万张照片的数据库极其普遍。</span><span class="ts">14:28</span></p>
+<p><span class="tx">有些公司会用一千万张照片，甚至。</span><span class="ts">14:31</span></p>
+<p><span class="tx">有些公司会用一亿张照片来训练这些系统。</span><span class="ts">14:35</span></p>
+<p><span class="tx">这些即使就当代的标准来说都是非常大的数据集。</span><span class="ts">14:39</span></p>
+<p><span class="tx">这些数据库资产很难获得。</span><span class="ts">14:42</span></p>
+<p><span class="tx">幸运的是，有些公司已经训练了。</span><span class="ts">14:46</span></p>
+<p><span class="tx">大型的神经网络并发布到了网上。</span><span class="ts">14:49</span></p>
+<p><span class="tx">所以，你可以不用从零开始训练这些神经网络。</span><span class="ts">14:52</span></p>
+<p><span class="tx">这个领域里共享数据体积过于庞大。</span><span class="ts">14:55</span></p>
+<p><span class="tx">这个领域里对你更有帮助的做法是。</span><span class="ts">15:00</span></p>
+<p><span class="tx">下载别人已训练的模型。</span><span class="ts">15:03</span></p>
+<p><span class="tx">而不是通过自己来做所有事情。</span><span class="ts">15:06</span></p>
+<p><span class="tx">不过即使你下载别人已训练的模型。</span><span class="ts">15:08</span></p>
+<p><span class="tx">了解如何训练这些算法依然对你有帮助。</span><span class="ts">15:11</span></p>
+<p><span class="tx">或者你可以自己应用这些概念来做一些实例。</span><span class="ts">15:15</span></p>
+<p><span class="tx">那么这就是三元组损失了。</span><span class="ts">15:20</span></p>
+<p><span class="tx">这里这个。</span><span class="ts">15:22</span></p>
+<p><span class="tx">我会展示同一个神经网络中。</span><span class="ts">15:23</span></p>
+<p><span class="tx">不同的变化以及如何训练这些系统。</span><span class="ts">15:26</span></p>
+<p><span class="tx">我们下一节再见。</span><span class="ts">15:29</span></p>
+</main>
+<nav class="pager"><a href="P140.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P142.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 237 个带时间戳的段落、67 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P140.html" title="上一讲">↑</a><a href="P142.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

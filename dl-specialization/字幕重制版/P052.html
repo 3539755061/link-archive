@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 52 讲 1.9 归一化输入 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 改善深层神经网络</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 52 讲 1.9 归一化输入</h1>
+<p class="lead"><span>课程二 改善深层神经网络</span><span>第一周</span><span>5:31</span><span>分 P 52</span><span>82 段</span><span>60 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P051.html">← 上一讲</a><span class="mid">第 52 / 184 讲</span><a class="next" href="P053.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">训练神经网络时有一种加速训练过程的方法。</span><span class="ts">00:01</span></p>
+<p><span class="tx">那就是对输入进行归一化。</span><span class="ts">00:04</span></p>
+<p><span class="tx">我们看看这是什么意思。</span><span class="ts">00:07</span></p>
+<p><span class="tx">考虑一个有两个输入特征的训练集。</span><span class="ts">00:08</span></p>
+<figure class="shot"><img src="img/P052/kf001.jpg" alt="画面 00:10" loading="lazy"><figcaption>画面 00:10</figcaption></figure>
+<p><span class="tx">即是输入特征 x 是二维的。</span><span class="ts">00:11</span></p>
+<p><span class="tx">然后这里就是输入的散点图。</span><span class="ts">00:14</span></p>
+<p><span class="tx">对输入进行归一化包含两个步骤。</span><span class="ts">00:17</span></p>
+<figure class="shot"><img src="img/P052/kf002.jpg" alt="画面 00:19" loading="lazy"><figcaption>画面 00:19</figcaption></figure>
+<p><span class="tx">第一步是将减去均值或说将均值归零。</span><span class="ts">00:21</span></p>
+<figure class="shot"><img src="img/P052/kf003.jpg" alt="画面 00:23" loading="lazy"><figcaption>画面 00:23</figcaption></figure>
+<p><span class="tx">所以令 u 为所有 Xi 的和其中 i 是由1到 M。</span><span class="ts">00:27</span></p>
+<figure class="shot"><img src="img/P052/kf004.jpg" alt="画面 00:29" loading="lazy"><figcaption>画面 00:29</figcaption></figure>
+<p><span class="tx">得到 u 向量后再将训练集中每个样本 x 都赋值为 x-口。</span><span class="ts">00:35</span></p>
+<figure class="shot"><img src="img/P052/kf005.jpg" alt="画面 00:37" loading="lazy"><figcaption>画面 00:37</figcaption></figure>
+<p><span class="tx">×意思就是将训练集进行平移直到它的均值变为零。</span><span class="ts">00:40</span></p>
+<figure class="shot"><img src="img/P052/kf006.jpg" alt="画面 00:42" loading="lazy"><figcaption>画面 00:42</figcaption></figure>
+<p><span class="tx">?接下来第二部就是将方差进行归一化。</span><span class="ts">00:45</span></p>
+<figure class="shot"><img src="img/P052/kf007.jpg" alt="画面 00:47" loading="lazy"><figcaption>画面 00:47</figcaption></figure>
+<p><span class="tx">注意到这里特征×1的方差比 x2的方差。</span><span class="ts">00:50</span></p>
+<figure class="shot"><img src="img/P052/kf008.jpg" alt="画面 00:52" loading="lazy"><figcaption>画面 00:52</figcaption></figure>
+<p><span class="tx">大很多。</span><span class="ts">00:55</span></p>
+<p><span class="tx">×=×-所以我们要做的就是令 o^2等于。</span><span class="ts">00:56</span></p>
+<figure class="shot"><img src="img/P052/kf009.jpg" alt="画面 00:57" loading="lazy"><figcaption>画面 00:57</figcaption></figure>
+<p><span class="tx">Xi**2之和除以 m。</span><span class="ts">01:00</span></p>
+<p><span class="tx">我想这个符号表示逐元素取平方。</span><span class="ts">01:05</span></p>
+<p><span class="tx">那么 o 平方就是表示每个特征的方差的向量。</span><span class="ts">01:08</span></p>
+<figure class="shot"><img src="img/P052/kf010.jpg" alt="画面 01:10" loading="lazy"><figcaption>画面 01:10</figcaption></figure>
+<p><span class="tx">注意我们已经减去了均值。</span><span class="ts">01:14</span></p>
+<p><span class="tx">X×所以 X 平方即逐元素平方就等于方差。</span><span class="ts">01:16</span></p>
+<figure class="shot"><img src="img/P052/kf011.jpg" alt="画面 01:18" loading="lazy"><figcaption>画面 01:18</figcaption></figure>
+<p><span class="tx">然后把每个样本都除以 o 的平方。</span><span class="ts">01:20</span></p>
+<figure class="shot"><img src="img/P052/kf012.jpg" alt="画面 01:22" loading="lazy"><figcaption>画面 01:22</figcaption></figure>
+<p><span class="tx">把结果画在图上就是这样。</span><span class="ts">01:25</span></p>
+<figure class="shot"><img src="img/P052/kf013.jpg" alt="画面 01:27" loading="lazy"><figcaption>画面 01:27</figcaption></figure>
+<p><span class="tx">现在 X1和 X2这两个特征的方差都等于1。</span><span class="ts">01:29</span></p>
+<figure class="shot"><img src="img/P052/kf014.jpg" alt="画面 01:31" loading="lazy"><figcaption>画面 01:31</figcaption></figure>
+<p><span class="tx">ela 七一心×：一个提示：如果你用这种方法来对数据进行缩放。</span><span class="ts">01:36</span></p>
+<figure class="shot"><img src="img/P052/kf015.jpg" alt="画面 01:38" loading="lazy"><figcaption>画面 01:38</figcaption></figure>
+<p><span class="tx">x 那么务必对测试集和训练集都使用同样的 u 和 g^2。</span><span class="ts">01:43</span></p>
+<figure class="shot"><img src="img/P052/kf016.jpg" alt="画面 01:45" loading="lazy"><figcaption>画面 01:45</figcaption></figure>
+<p><span class="tx">具体来说就是不应该用不同的方式去归一化从。</span><span class="ts">01:48</span></p>
+<figure class="shot"><img src="img/P052/kf017.jpg" alt="画面 01:50" loading="lazy"><figcaption>画面 01:50</figcaption></figure>
+<p><span class="tx">训练集与测试集从6七。</span><span class="ts">01:51</span></p>
+<p><span class="tx">无论这里 u 与 o^2各为何值都把它们以一样的方式代入这两个式子。</span><span class="ts">01:53</span></p>
+<figure class="shot"><img src="img/P052/kf018.jpg" alt="画面 01:55" loading="lazy"><figcaption>画面 01:55</figcaption></figure>
+<p><span class="tx">以将训练集与测试集用一样的方式归一化从。</span><span class="ts">01:58</span></p>
+<figure class="shot"><img src="img/P052/kf019.jpg" alt="画面 02:00" loading="lazy"><figcaption>画面 02:00</figcaption></figure>
+<p><span class="tx">×而不是对训练集和测试集分别使用不同的 u 与 o^2从。</span><span class="ts">02:03</span></p>
+<figure class="shot"><img src="img/P052/kf020.jpg" alt="画面 02:05" loading="lazy"><figcaption>画面 02:05</figcaption></figure>
+<p><span class="tx">因为你的所有数据包括训练和测试样本从。</span><span class="ts">02:07</span></p>
+<figure class="shot"><img src="img/P052/kf021.jpg" alt="画面 02:09" loading="lazy"><figcaption>画面 02:09</figcaption></figure>
+<p><span class="tx">都得经过同样的变换即由同样的 u 与 g^2定义的。</span><span class="ts">02:11</span></p>
+<figure class="shot"><img src="img/P052/kf022.jpg" alt="画面 02:13" loading="lazy"><figcaption>画面 02:13</figcaption></figure>
+<p><span class="tx">也就是由训练集数据计算出来的 u 与 o 人2。</span><span class="ts">02:14</span></p>
+<figure class="shot"><img src="img/P052/kf023.jpg" alt="画面 02:16" loading="lazy"><figcaption>画面 02:16</figcaption></figure>
+<p><span class="tx">那为什么要做这两步呢？从。</span><span class="ts">02:17</span></p>
+<p><span class="tx">为什么要对输入特征进行归一化呢？</span><span class="ts">02:19</span></p>
+<figure class="shot"><img src="img/P052/kf024.jpg" alt="画面 02:21" loading="lazy"><figcaption>画面 02:21</figcaption></figure>
+<p><span class="tx">回想一下像右上方这样的代价函数。</span><span class="ts">02:22</span></p>
+<figure class="shot"><img src="img/P052/kf025.jpg" alt="画面 02:24" loading="lazy"><figcaption>画面 02:24</figcaption></figure>
+<p><span class="tx">你会发现如果使用了未归一化的输入特征。</span><span class="ts">02:26</span></p>
+<figure class="shot"><img src="img/P052/kf026.jpg" alt="画面 02:29" loading="lazy"><figcaption>画面 02:29</figcaption></figure>
+<p><span class="tx">代价函数看起来就会像这样像一个压扁了的碗。</span><span class="ts">02:31</span></p>
+<figure class="shot"><img src="img/P052/kf027.jpg" alt="画面 02:33" loading="lazy"><figcaption>画面 02:33</figcaption></figure>
+<p><span class="tx">在这个细长的代价函数中你寻找的最小值可能在那里。</span><span class="ts">02:36</span></p>
+<figure class="shot"><img src="img/P052/kf028.jpg" alt="画面 02:38" loading="lazy"><figcaption>画面 02:38</figcaption></figure>
+<p><span class="tx">但若这是因为你的特征的尺度不一样例如说。</span><span class="ts">02:42</span></p>
+<figure class="shot"><img src="img/P052/kf029.jpg" alt="画面 02:44" loading="lazy"><figcaption>画面 02:44</figcaption></figure>
+<p><span class="tx">x1的范围是1到1000而×2只有0到1。</span><span class="ts">02:47</span></p>
+<figure class="shot"><img src="img/P052/kf030.jpg" alt="画面 02:49" loading="lazy"><figcaption>画面 02:49</figcaption></figure>
+<p><span class="tx">那就会导致神经网络参数 w1和 w2的比率。</span><span class="ts">02:53</span></p>
+<figure class="shot"><img src="img/P052/kf031.jpg" alt="画面 02:55" loading="lazy"><figcaption>画面 02:55</figcaption></figure>
+<p><span class="tx">或说 w1和 w2取值的范围会有很大的不同。</span><span class="ts">02:57</span></p>
+<figure class="shot"><img src="img/P052/kf032.jpg" alt="画面 02:59" loading="lazy"><figcaption>画面 02:59</figcaption></figure>
+<p><span class="tx">这两根轴应当是 w1和 w2但暂且用 w 和 b 代替。</span><span class="ts">03:02</span></p>
+<figure class="shot"><img src="img/P052/kf033.jpg" alt="画面 03:04" loading="lazy"><figcaption>画面 03:04</figcaption></figure>
+<p><span class="tx">那代价函数就可能像那样是一个扁平的碗。</span><span class="ts">03:07</span></p>
+<figure class="shot"><img src="img/P052/kf034.jpg" alt="画面 03:09" loading="lazy"><figcaption>画面 03:09</figcaption></figure>
+<p><span class="tx">如果你把这个函数的等值线画出来。</span><span class="ts">03:12</span></p>
+<figure class="shot"><img src="img/P052/kf035.jpg" alt="画面 03:14" loading="lazy"><figcaption>画面 03:14</figcaption></figure>
+<p><span class="tx">你就会有一个像这样的扁长的函数。</span><span class="ts">03:15</span></p>
+<figure class="shot"><img src="img/P052/kf036.jpg" alt="画面 03:17" loading="lazy"><figcaption>画面 03:17</figcaption></figure>
+<p><span class="tx">而如果你将特征进行归一化后。</span><span class="ts">03:18</span></p>
+<p><span class="tx">你的代价函数通常就会看起来更对称。</span><span class="ts">03:20</span></p>
+<figure class="shot"><img src="img/P052/kf037.jpg" alt="画面 03:22" loading="lazy"><figcaption>画面 03:22</figcaption></figure>
+<p><span class="tx">如果你对左图的那种代价函数使用梯度下降法。</span><span class="ts">03:25</span></p>
+<figure class="shot"><img src="img/P052/kf038.jpg" alt="画面 03:27" loading="lazy"><figcaption>画面 03:27</figcaption></figure>
+<p><span class="tx">那可能必须使用非常小的学习率因为假如从这里开始。</span><span class="ts">03:29</span></p>
+<figure class="shot"><img src="img/P052/kf039.jpg" alt="画面 03:31" loading="lazy"><figcaption>画面 03:31</figcaption></figure>
+<p><span class="tx">梯度下降法需要经历许多步反复辗转。</span><span class="ts">03:34</span></p>
+<figure class="shot"><img src="img/P052/kf040.jpg" alt="画面 03:36" loading="lazy"><figcaption>画面 03:36</figcaption></figure>
+<p><span class="tx">才能好不容易终于挪到这个最小值。</span><span class="ts">03:38</span></p>
+<figure class="shot"><img src="img/P052/kf041.jpg" alt="画面 03:40" loading="lazy"><figcaption>画面 03:40</figcaption></figure>
+<p><span class="tx">而如果等值线更趋近于圆形那无论从何开始。</span><span class="ts">03:41</span></p>
+<figure class="shot"><img src="img/P052/kf042.jpg" alt="画面 03:43" loading="lazy"><figcaption>画面 03:43</figcaption></figure>
+<p><span class="tx">梯度下降法几乎都能直接朝向最小值而去。</span><span class="ts">03:46</span></p>
+<figure class="shot"><img src="img/P052/kf043.jpg" alt="画面 03:48" loading="lazy"><figcaption>画面 03:48</figcaption></figure>
+<p><span class="tx">你可以在梯度下降中采用更长的步长。</span><span class="ts">03:50</span></p>
+<figure class="shot"><img src="img/P052/kf044.jpg" alt="画面 03:52" loading="lazy"><figcaption>画面 03:52</figcaption></figure>
+<p><span class="tx">而无需像左图那样来回摇摆缓慢挪动。</span><span class="ts">03:54</span></p>
+<figure class="shot"><img src="img/P052/kf045.jpg" alt="画面 03:56" loading="lazy"><figcaption>画面 03:56</figcaption></figure>
+<p><span class="tx">八当然在实践中 W 是一个高维向量。</span><span class="ts">03:57</span></p>
+<figure class="shot"><img src="img/P052/kf046.jpg" alt="画面 03:59" loading="lazy"><figcaption>画面 03:59</figcaption></figure>
+<p><span class="tx">把它画在二维空间中可能无法正确传递出高维中的感觉。</span><span class="ts">04:01</span></p>
+<figure class="shot"><img src="img/P052/kf047.jpg" alt="画面 04:03" loading="lazy"><figcaption>画面 04:03</figcaption></figure>
+<p><span class="tx">但大体上的感觉是你的代价函数会更圆。</span><span class="ts">04:05</span></p>
+<figure class="shot"><img src="img/P052/kf048.jpg" alt="画面 04:07" loading="lazy"><figcaption>画面 04:07</figcaption></figure>
+<p><span class="tx">优化过程更容易进行因为各种特征的尺度会比较接近。</span><span class="ts">04:09</span></p>
+<figure class="shot"><img src="img/P052/kf049.jpg" alt="画面 04:11" loading="lazy"><figcaption>画面 04:11</figcaption></figure>
+<p><span class="tx">不是有的从1到1000有的却从0到1。</span><span class="ts">04:13</span></p>
+<figure class="shot"><img src="img/P052/kf050.jpg" alt="画面 04:15" loading="lazy"><figcaption>画面 04:15</figcaption></figure>
+<p><span class="tx">而是大多数都处于-1和1之间大家的方差范围都接近。</span><span class="ts">04:16</span></p>
+<figure class="shot"><img src="img/P052/kf051.jpg" alt="画面 04:18" loading="lazy"><figcaption>画面 04:18</figcaption></figure>
+<p><span class="tx">这些会使得代价函数优化起来更容易也更快。</span><span class="ts">04:21</span></p>
+<figure class="shot"><img src="img/P052/kf052.jpg" alt="画面 04:23" loading="lazy"><figcaption>画面 04:23</figcaption></figure>
+<p><span class="tx">其实在实践中假使有特征×1的范围是0到1。</span><span class="ts">04:26</span></p>
+<figure class="shot"><img src="img/P052/kf053.jpg" alt="画面 04:28" loading="lazy"><figcaption>画面 04:28</figcaption></figure>
+<p><span class="tx">而特征×2的范围是-1到1特征 x3是1到2。</span><span class="ts">04:31</span></p>
+<figure class="shot"><img src="img/P052/kf054.jpg" alt="画面 04:33" loading="lazy"><figcaption>画面 04:33</figcaption></figure>
+<p><span class="tx">这些范围都比较接近所以优化起来也没什么问题。</span><span class="ts">04:36</span></p>
+<figure class="shot"><img src="img/P052/kf055.jpg" alt="画面 04:38" loading="lazy"><figcaption>画面 04:38</figcaption></figure>
+<p><span class="tx">只有当它们的范围有非常大的不同时。</span><span class="ts">04:39</span></p>
+<figure class="shot"><img src="img/P052/kf056.jpg" alt="画面 04:41" loading="lazy"><figcaption>画面 04:41</figcaption></figure>
+<p><span class="tx">臂如一个特征是1到1000。</span><span class="ts">04:42</span></p>
+<p><span class="tx">而另一个是0到1那就会着实地削弱优化算法的表现了。</span><span class="ts">04:43</span></p>
+<figure class="shot"><img src="img/P052/kf057.jpg" alt="画面 04:45" loading="lazy"><figcaption>画面 04:45</figcaption></figure>
+<p><span class="tx">但只要将它们变换使均值皆为0方差皆为1。</span><span class="ts">04:47</span></p>
+<figure class="shot"><img src="img/P052/kf058.jpg" alt="画面 04:49" loading="lazy"><figcaption>画面 04:49</figcaption></figure>
+<p><span class="tx">就如前一页那样就能保证所有的特征尺度都相近。</span><span class="ts">04:51</span></p>
+<figure class="shot"><img src="img/P052/kf059.jpg" alt="画面 04:53" loading="lazy"><figcaption>画面 04:53</figcaption></figure>
+<p><span class="tx">这通常也能让帮助学习算法运行得更快。</span><span class="ts">04:55</span></p>
+<figure class="shot"><img src="img/P052/kf060.jpg" alt="画面 04:57" loading="lazy"><figcaption>画面 04:57</figcaption></figure>
+<p><span class="tx">所以如果你的输入特征的尺度非常不同。</span><span class="ts">04:59</span></p>
+<p><span class="tx">比如可能有些特征取值范围是0到1。</span><span class="ts">05:02</span></p>
+<p><span class="tx">有些是1到1000那对输入进行归一化就很重要。</span><span class="ts">05:04</span></p>
+<p><span class="tx">而如果输入特征本来尺度就相近那么这一步就不那么重要。</span><span class="ts">05:09</span></p>
+<p><span class="tx">不过因为归一化的步骤几乎从来没有任何害处。</span><span class="ts">05:12</span></p>
+<p><span class="tx">所以我无论如何总是进行归一化尽管我并不确定。</span><span class="ts">05:16</span></p>
+<p><span class="tx">它是否会让训练时的计算变得更快。</span><span class="ts">05:20</span></p>
+<p><span class="tx">所以对输入特征进行归一化就讨论到这。</span><span class="ts">05:23</span></p>
+<p><span class="tx">接下来我们会继续讨论加速神经网络训练的方法。</span><span class="ts">05:26</span></p>
+</main>
+<nav class="pager"><a href="P051.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P053.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 82 个带时间戳的段落、60 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P051.html" title="上一讲">↑</a><a href="P053.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

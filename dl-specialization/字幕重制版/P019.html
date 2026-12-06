@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 19 讲 2.13 向量化逻辑回归 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程一 神经网络和深度学习</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 19 讲 2.13 向量化逻辑回归</h1>
+<p class="lead"><span>课程一 神经网络和深度学习</span><span>第二周</span><span>7:32</span><span>分 P 19</span><span>104 段</span><span>51 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P018.html">← 上一讲</a><span class="mid">第 19 / 184 讲</span><a class="next" href="P020.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">我们已经谈过向量化能够大大地加速你编写代码。</span><span class="ts">00:01</span></p>
+<figure class="shot"><img src="img/P019/kf001.jpg" alt="画面 00:03" loading="lazy"><figcaption>画面 00:03</figcaption></figure>
+<p><span class="tx">在本节课中我们会讲讲逻辑回归的。</span><span class="ts">00:06</span></p>
+<p><span class="tx">向量化实现。</span><span class="ts">00:09</span></p>
+<p><span class="tx">使得它们可以被用于处理整个训练集。</span><span class="ts">00:11</span></p>
+<p><span class="tx">也就是说可以用梯度下降法的一次送代来处理。</span><span class="ts">00:13</span></p>
+<p><span class="tx">整个训练集甚至不需要使用任何一个 for 循环。</span><span class="ts">00:16</span></p>
+<p><span class="tx">我对于这个技术兴奋不已。</span><span class="ts">00:23</span></p>
+<p><span class="tx">后面当我们讨论神经网络时。</span><span class="ts">00:25</span></p>
+<p><span class="tx">也不需要使用任何一个 for 循环。</span><span class="ts">00:27</span></p>
+<figure class="shot"><img src="img/P019/kf002.jpg" alt="画面 00:29" loading="lazy"><figcaption>画面 00:29</figcaption></figure>
+<p><span class="tx">那么就让我们开始吧首先让我们看看逻辑回归的前向传播。</span><span class="ts">00:31</span></p>
+<figure class="shot"><img src="img/P019/kf003.jpg" alt="画面 00:34" loading="lazy"><figcaption>画面 00:34</figcaption></figure>
+<p><span class="tx">假设我们有 m 个训练样本。</span><span class="ts">00:36</span></p>
+<p><span class="tx">为了预测第一个样本。</span><span class="ts">00:38</span></p>
+<figure class="shot"><img src="img/P019/kf004.jpg" alt="画面 00:38" loading="lazy"><figcaption>画面 00:38</figcaption></figure>
+<p><span class="tx">你需要计算这个。</span><span class="ts">00:41</span></p>
+<p><span class="tx">计算 z 使用这个我们熟悉的公式。</span><span class="ts">00:43</span></p>
+<p><span class="tx">来计算激活函数。</span><span class="ts">00:46</span></p>
+<p><span class="tx">即计算第一个例子的 y 值。</span><span class="ts">00:48</span></p>
+<p><span class="tx">然后预测第二个样本。</span><span class="ts">00:50</span></p>
+<p><span class="tx">你需要做同样的计算。</span><span class="ts">00:53</span></p>
+<p><span class="tx">然后预测第三个样本。</span><span class="ts">00:55</span></p>
+<figure class="shot"><img src="img/P019/kf005.jpg" alt="画面 00:55" loading="lazy"><figcaption>画面 00:55</figcaption></figure>
+<p><span class="tx">你还需要做这个计算以此类推。</span><span class="ts">00:58</span></p>
+<p><span class="tx">如果你有 m 个训练样本。</span><span class="ts">01:00</span></p>
+<figure class="shot"><img src="img/P019/kf006.jpg" alt="画面 01:00" loading="lazy"><figcaption>画面 01:00</figcaption></figure>
+<p><span class="tx">你可能需要重复 m 次。</span><span class="ts">01:01</span></p>
+<p><span class="tx">不过为了实现前向传播。</span><span class="ts">01:04</span></p>
+<p><span class="tx">即计算出 m 个训练样本的预测结果。</span><span class="ts">01:09</span></p>
+<figure class="shot"><img src="img/P019/kf007.jpg" alt="画面 01:11" loading="lazy"><figcaption>画面 01:11</figcaption></figure>
+<p><span class="tx">有一种实现方法。</span><span class="ts">01:14</span></p>
+<p><span class="tx">可以不需要 for 循环。</span><span class="ts">01:15</span></p>
+<p><span class="tx">让我们看看如何做到。</span><span class="ts">01:18</span></p>
+<p><span class="tx">首先回忆一下我们曾把矩阵×定义为训练的输入值。</span><span class="ts">01:21</span></p>
+<figure class="shot"><img src="img/P019/kf008.jpg" alt="画面 01:23" loading="lazy"><figcaption>画面 01:23</figcaption></figure>
+<p><span class="tx">就像这样排列在不同的列中。</span><span class="ts">01:27</span></p>
+<figure class="shot"><img src="img/P019/kf009.jpg" alt="画面 01:29" loading="lazy"><figcaption>画面 01:29</figcaption></figure>
+<p><span class="tx">这就是一个矩阵。</span><span class="ts">01:31</span></p>
+<p><span class="tx">这是说 X 是一个 nx 乘 m 维的矩阵。</span><span class="ts">01:42</span></p>
+<figure class="shot"><img src="img/P019/kf010.jpg" alt="画面 01:44" loading="lazy"><figcaption>画面 01:44</figcaption></figure>
+<p><span class="tx">现在我先告诉你如何计算 z（1）和 z（2。</span><span class="ts">01:51</span></p>
+<figure class="shot"><img src="img/P019/kf011.jpg" alt="画面 01:53" loading="lazy"><figcaption>画面 01:53</figcaption></figure>
+<p><span class="tx">以及 z（3）等等。</span><span class="ts">01:55</span></p>
+<p><span class="tx">以上全部在一个步骤中完成。</span><span class="ts">01:57</span></p>
+<figure class="shot"><img src="img/P019/kf012.jpg" alt="画面 01:57" loading="lazy"><figcaption>画面 01:57</figcaption></figure>
+<p><span class="tx">实际上仅用一行代码即可实现。</span><span class="ts">01:59</span></p>
+<p><span class="tx">所以我要先构造一个。</span><span class="ts">02:02</span></p>
+<p><span class="tx">1xm 维的行向量方便计算 z（1。</span><span class="ts">02:07</span></p>
+<p><span class="tx">直到 z（m）都是在同一时间内（完成计算。</span><span class="ts">02:16</span></p>
+<p><span class="tx">实际上它可以表达成。</span><span class="ts">02:19</span></p>
+<figure class="shot"><img src="img/P019/kf013.jpg" alt="画面 02:21" loading="lazy"><figcaption>画面 02:21</figcaption></figure>
+<p><span class="tx">W 的转置矩阵（W^T）与矩阵 X 相乘再加上这个向量。</span><span class="ts">02:23</span></p>
+<figure class="shot"><img src="img/P019/kf014.jpg" alt="画面 02:25" loading="lazy"><figcaption>画面 02:25</figcaption></figure>
+<figure class="shot"><img src="img/P019/kf015.jpg" alt="画面 02:32" loading="lazy"><figcaption>画面 02:32</figcaption></figure>
+<p><span class="tx">是个1*m 维的向量。</span><span class="ts">02:35</span></p>
+<p><span class="tx">或者称为一个1*m 维的矩阵或一个 m 维的行向量。</span><span class="ts">02:39</span></p>
+<figure class="shot"><img src="img/P019/kf016.jpg" alt="画面 02:41" loading="lazy"><figcaption>画面 02:41</figcaption></figure>
+<p><span class="tx">如果你比较熟悉矩阵乘法的话你可能就能看出。</span><span class="ts">02:47</span></p>
+<figure class="shot"><img src="img/P019/kf017.jpg" alt="画面 02:49" loading="lazy"><figcaption>画面 02:49</figcaption></figure>
+<p><span class="tx">W 的转置乘上 X 其实就等价于 W 的转置乘上 x（1。</span><span class="ts">02:51</span></p>
+<figure class="shot"><img src="img/P019/kf018.jpg" alt="画面 02:53" loading="lazy"><figcaption>画面 02:53</figcaption></figure>
+<p><span class="tx">W^T 应该是一个这样的行向量。</span><span class="ts">02:59</span></p>
+<p><span class="tx">所以第一项就等于 W^T*×（1。</span><span class="ts">03:11</span></p>
+<figure class="shot"><img src="img/P019/kf019.jpg" alt="画面 03:13" loading="lazy"><figcaption>画面 03:13</figcaption></figure>
+<p><span class="tx">直到 W^T*x（m）而当你加上第二项。</span><span class="ts">03:23</span></p>
+<p><span class="tx">就等同于你把每一项加上 b。</span><span class="ts">03:31</span></p>
+<figure class="shot"><img src="img/P019/kf020.jpg" alt="画面 03:32" loading="lazy"><figcaption>画面 03:32</figcaption></figure>
+<p><span class="tx">所以你得到了另一个1*m 的向量。</span><span class="ts">03:34</span></p>
+<p><span class="tx">这是第一个元素。</span><span class="ts">03:38</span></p>
+<p><span class="tx">这是第二个元素等等。</span><span class="ts">03:39</span></p>
+<p><span class="tx">这是第 m 个元素。</span><span class="ts">03:41</span></p>
+<p><span class="tx">如果你参照上面的定义。</span><span class="ts">03:43</span></p>
+<p><span class="tx">第1个元素就是 z（1）的定义。</span><span class="ts">03:46</span></p>
+<p><span class="tx">第2个元素就是 z（2）的定义等等。</span><span class="ts">03:52</span></p>
+<figure class="shot"><img src="img/P019/kf021.jpg" alt="画面 03:54" loading="lazy"><figcaption>画面 03:54</figcaption></figure>
+<p><span class="tx">就如同我们构造 X 那样。</span><span class="ts">03:58</span></p>
+<figure class="shot"><img src="img/P019/kf022.jpg" alt="画面 04:00" loading="lazy"><figcaption>画面 04:00</figcaption></figure>
+<p><span class="tx">把你的训练样本水平排列在一起。</span><span class="ts">04:01</span></p>
+<figure class="shot"><img src="img/P019/kf023.jpg" alt="画面 04:10" loading="lazy"><figcaption>画面 04:10</figcaption></figure>
+<p><span class="tx">水平排列在一起。</span><span class="ts">04:12</span></p>
+<p><span class="tx">所以当你把代表着不同训练样本的 x 们。</span><span class="ts">04:17</span></p>
+<figure class="shot"><img src="img/P019/kf024.jpg" alt="画面 04:19" loading="lazy"><figcaption>画面 04:19</figcaption></figure>
+<p><span class="tx">水平排列在一起你得到了 X。</span><span class="ts">04:22</span></p>
+<figure class="shot"><img src="img/P019/kf025.jpg" alt="画面 04:24" loading="lazy"><figcaption>画面 04:24</figcaption></figure>
+<p><span class="tx">当你用同样的方法把这些 z 们。</span><span class="ts">04:25</span></p>
+<figure class="shot"><img src="img/P019/kf026.jpg" alt="画面 04:27" loading="lazy"><figcaption>画面 04:27</figcaption></figure>
+<p><span class="tx">水平排列在一起。</span><span class="ts">04:28</span></p>
+<p><span class="tx">你会得到 Z。</span><span class="ts">04:29</span></p>
+<p><span class="tx">为了实现这些计算。</span><span class="ts">04:35</span></p>
+<p><span class="tx">其中 W.T 为 W 的转置。</span><span class="ts">04:46</span></p>
+<figure class="shot"><img src="img/P019/kf027.jpg" alt="画面 04:48" loading="lazy"><figcaption>画面 04:48</figcaption></figure>
+<p><span class="tx">这里有一个 python 的精妙的地方。</span><span class="ts">04:52</span></p>
+<p><span class="tx">十这里 b 是一个实数或者说一个1*1的矩阵。</span><span class="ts">04:54</span></p>
+<figure class="shot"><img src="img/P019/kf028.jpg" alt="画面 04:56" loading="lazy"><figcaption>画面 04:56</figcaption></figure>
+<p><span class="tx">即一个普通的实数。</span><span class="ts">05:00</span></p>
+<p><span class="tx">但是当你把这个实数 b 加到这个向量上的时候。</span><span class="ts">05:02</span></p>
+<figure class="shot"><img src="img/P019/kf029.jpg" alt="画面 05:04" loading="lazy"><figcaption>画面 05:04</figcaption></figure>
+<p><span class="tx">十 python 自动把这个实数 b 扩展为一个1*m 的行向量。</span><span class="ts">05:07</span></p>
+<figure class="shot"><img src="img/P019/kf030.jpg" alt="画面 05:09" loading="lazy"><figcaption>画面 05:09</figcaption></figure>
+<p><span class="tx">为了防止你觉得这个运算难以理解。</span><span class="ts">05:14</span></p>
+<figure class="shot"><img src="img/P019/kf031.jpg" alt="画面 05:16" loading="lazy"><figcaption>画面 05:16</figcaption></figure>
+<figure class="shot"><img src="img/P019/kf032.jpg" alt="画面 05:19" loading="lazy"><figcaption>画面 05:19</figcaption></figure>
+<p><span class="tx">十现在你不需要担心这个。</span><span class="ts">05:21</span></p>
+<p><span class="tx">十我们会在下一个视频中详细讨论。</span><span class="ts">05:23</span></p>
+<figure class="shot"><img src="img/P019/kf033.jpg" alt="画面 05:23" loading="lazy"><figcaption>画面 05:23</figcaption></figure>
+<p><span class="tx">这里值得学习的是你可以用这一行代码。</span><span class="ts">05:26</span></p>
+<figure class="shot"><img src="img/P019/kf034.jpg" alt="画面 05:28" loading="lazy"><figcaption>画面 05:28</figcaption></figure>
+<p><span class="tx">来计算 Z。</span><span class="ts">05:30</span></p>
+<figure class="shot"><img src="img/P019/kf035.jpg" alt="画面 05:32" loading="lazy"><figcaption>画面 05:32</figcaption></figure>
+<figure class="shot"><img src="img/P019/kf036.jpg" alt="画面 05:36" loading="lazy"><figcaption>画面 05:36</figcaption></figure>
+<figure class="shot"><img src="img/P019/kf037.jpg" alt="画面 05:40" loading="lazy"><figcaption>画面 05:40</figcaption></figure>
+<p><span class="tx">十所以这是求 z 的过程那我们怎么求这些 a 们的值呢。</span><span class="ts">05:42</span></p>
+<figure class="shot"><img src="img/P019/kf038.jpg" alt="画面 05:44" loading="lazy"><figcaption>画面 05:44</figcaption></figure>
+<p><span class="tx">十大我们下一步要做的。</span><span class="ts">05:47</span></p>
+<p><span class="tx">十就是找到一个同时求。</span><span class="ts">05:49</span></p>
+<figure class="shot"><img src="img/P019/kf039.jpg" alt="画面 05:49" loading="lazy"><figcaption>画面 05:49</figcaption></figure>
+<p><span class="tx">就像把所有 x 排列在一起可以得到 X。</span><span class="ts">05:59</span></p>
+<p><span class="tx">把所有 z 排列在一起可以得到 Z。</span><span class="ts">06:04</span></p>
+<figure class="shot"><img src="img/P019/kf040.jpg" alt="画面 06:06" loading="lazy"><figcaption>画面 06:06</figcaption></figure>
+<p><span class="tx">十把所有 a 排列在一起。</span><span class="ts">06:09</span></p>
+<p><span class="tx">十可以得到一个新的变量。</span><span class="ts">06:11</span></p>
+<figure class="shot"><img src="img/P019/kf041.jpg" alt="画面 06:11" loading="lazy"><figcaption>画面 06:11</figcaption></figure>
+<p><span class="tx">十大我们将它定义为 A。</span><span class="ts">06:13</span></p>
+<p><span class="tx">十在程序作业中。</span><span class="ts">06:16</span></p>
+<p><span class="tx">十你会看到如何实现一个（输入输出为）向量值的 sigmoid 函数。</span><span class="ts">06:19</span></p>
+<figure class="shot"><img src="img/P019/kf042.jpg" alt="画面 06:21" loading="lazy"><figcaption>画面 06:21</figcaption></figure>
+<p><span class="tx">十所以将这个 z 作为 sigmoid 函数的输入值个。</span><span class="ts">06:23</span></p>
+<p><span class="tx">十会非常高效地得到 A 个。</span><span class="ts">06:25</span></p>
+<figure class="shot"><img src="img/P019/kf043.jpg" alt="画面 06:27" loading="lazy"><figcaption>画面 06:27</figcaption></figure>
+<p><span class="tx">十你将在程序作业中看到细节个。</span><span class="ts">06:33</span></p>
+<figure class="shot"><img src="img/P019/kf044.jpg" alt="画面 06:35" loading="lazy"><figcaption>画面 06:35</figcaption></figure>
+<p><span class="tx">十大复习一下个。</span><span class="ts">06:37</span></p>
+<p><span class="tx">我们在这个幻灯片中学到的是个。</span><span class="ts">06:39</span></p>
+<figure class="shot"><img src="img/P019/kf045.jpg" alt="画面 06:41" loading="lazy"><figcaption>画面 06:41</figcaption></figure>
+<p><span class="tx">十我们不需要遍历 m 个训练样本来一次一次计算 z 和 a 个。</span><span class="ts">06:43</span></p>
+<figure class="shot"><img src="img/P019/kf046.jpg" alt="画面 06:45" loading="lazy"><figcaption>画面 06:45</figcaption></figure>
+<p><span class="tx">你可以用一行代码来实现个。</span><span class="ts">06:48</span></p>
+<figure class="shot"><img src="img/P019/kf047.jpg" alt="画面 06:50" loading="lazy"><figcaption>画面 06:50</figcaption></figure>
+<p><span class="tx">十同时计算所有的 z 个。</span><span class="ts">06:53</span></p>
+<p><span class="tx">十用这一行代码个。</span><span class="ts">06:55</span></p>
+<figure class="shot"><img src="img/P019/kf048.jpg" alt="画面 06:57" loading="lazy"><figcaption>画面 06:57</figcaption></figure>
+<p><span class="tx">十以及 sigma 函数的恰当实现。</span><span class="ts">06:58</span></p>
+<p><span class="tx">十来同时计算所有的 a。</span><span class="ts">07:00</span></p>
+<figure class="shot"><img src="img/P019/kf049.jpg" alt="画面 07:02" loading="lazy"><figcaption>画面 07:02</figcaption></figure>
+<p><span class="tx">这就是你如何通过向量化同时实现八。</span><span class="ts">07:05</span></p>
+<figure class="shot"><img src="img/P019/kf050.jpg" alt="画面 07:07" loading="lazy"><figcaption>画面 07:07</figcaption></figure>
+<p><span class="tx">十所有 m 个训练样本的前向传播。</span><span class="ts">07:08</span></p>
+<figure class="shot"><img src="img/P019/kf051.jpg" alt="画面 07:10" loading="lazy"><figcaption>画面 07:10</figcaption></figure>
+<p><span class="tx">总结一下你刚刚看到了你如何使用向量化。</span><span class="ts">07:12</span></p>
+<p><span class="tx">来高效同时计算所有的激活函数。</span><span class="ts">07:14</span></p>
+<p><span class="tx">下一步我们会证明你还可以用向量化来。</span><span class="ts">07:22</span></p>
+<p><span class="tx">高效计算反向传播。</span><span class="ts">07:25</span></p>
+<p><span class="tx">计算导数。</span><span class="ts">07:28</span></p>
+<p><span class="tx">让我们在下一节课中学习如何实现它。</span><span class="ts">07:30</span></p>
+</main>
+<nav class="pager"><a href="P018.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P020.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 104 个带时间戳的段落、51 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P018.html" title="上一讲">↑</a><a href="P020.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

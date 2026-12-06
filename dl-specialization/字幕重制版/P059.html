@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 59 讲 2.2 理解 mini-batch 梯度下降法 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 改善深层神经网络</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 59 讲 2.2 理解 mini-batch 梯度下降法</h1>
+<p class="lead"><span>课程二 改善深层神经网络</span><span>第二周</span><span>11:19</span><span>分 P 59</span><span>145 段</span><span>130 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P058.html">← 上一讲</a><span class="mid">第 59 / 184 讲</span><a class="next" href="P060.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">在上一节中你学习了如何使用小批量梯度下降来取得进展。</span><span class="ts">00:01</span></p>
+<p><span class="tx">以及在仅部分处理训练集数据时。</span><span class="ts">00:05</span></p>
+<p><span class="tx">运行梯度下降算法的步骤。</span><span class="ts">00:09</span></p>
+<p><span class="tx">在这一节中你将进一步学习如何使用梯度下降。</span><span class="ts">00:12</span></p>
+<p><span class="tx">并进一步学习它究竟在做什么以及为什么有效。</span><span class="ts">00:17</span></p>
+<p><span class="tx">在批量梯度下降算法中每一次送代你将遍历整个训练集。</span><span class="ts">00:20</span></p>
+<figure class="shot"><img src="img/P059/kf001.jpg" alt="画面 00:22" loading="lazy"><figcaption>画面 00:22</figcaption></figure>
+<p><span class="tx">并希望代价函数的值随之不断减小。</span><span class="ts">00:25</span></p>
+<figure class="shot"><img src="img/P059/kf002.jpg" alt="画面 00:27" loading="lazy"><figcaption>画面 00:27</figcaption></figure>
+<p><span class="tx">如果我们用?J?来表示代价函数。</span><span class="ts">00:31</span></p>
+<figure class="shot"><img src="img/P059/kf003.jpg" alt="画面 00:33" loading="lazy"><figcaption>画面 00:33</figcaption></figure>
+<p><span class="tx">那么它应该随着迭代单调递减。</span><span class="ts">00:34</span></p>
+<figure class="shot"><img src="img/P059/kf004.jpg" alt="画面 00:36" loading="lazy"><figcaption>画面 00:36</figcaption></figure>
+<p><span class="tx">如果某一次送代它的值增加了那么一定是哪里错了。</span><span class="ts">00:38</span></p>
+<figure class="shot"><img src="img/P059/kf005.jpg" alt="画面 00:40" loading="lazy"><figcaption>画面 00:40</figcaption></figure>
+<p><span class="tx">也许是你的学习率太大。</span><span class="ts">00:41</span></p>
+<figure class="shot"><img src="img/P059/kf006.jpg" alt="画面 00:43" loading="lazy"><figcaption>画面 00:43</figcaption></figure>
+<p><span class="tx">而在小批量梯度下降中如果你把代价函数画出来就会发现。</span><span class="ts">00:44</span></p>
+<figure class="shot"><img src="img/P059/kf007.jpg" alt="画面 00:46" loading="lazy"><figcaption>画面 00:46</figcaption></figure>
+<p><span class="tx">并不是每一次送代代价函数的值都会变小。</span><span class="ts">00:49</span></p>
+<figure class="shot"><img src="img/P059/kf008.jpg" alt="画面 00:51" loading="lazy"><figcaption>画面 00:51</figcaption></figure>
+<p><span class="tx">从细节来看每次迭代。</span><span class="ts">00:52</span></p>
+<p><span class="tx">都是对×tYt 的处理。</span><span class="ts">00:57</span></p>
+<p><span class="tx">所以对通过它们计算出来的。</span><span class="ts">01:02</span></p>
+<p><span class="tx">代价函数值 Jt 进行画图。</span><span class="ts">01:06</span></p>
+<p><span class="tx">这就好像每次送代你都使用不同的训练集。</span><span class="ts">01:12</span></p>
+<figure class="shot"><img src="img/P059/kf009.jpg" alt="画面 01:14" loading="lazy"><figcaption>画面 01:14</figcaption></figure>
+<p><span class="tx">也就是使用不同的小块?（mini-batch）了。</span><span class="ts">01:18</span></p>
+<p><span class="tx">所以如果你对代价函数？J？画图。</span><span class="ts">01:20</span></p>
+<p><span class="tx">你就会看到类似这样的东西。</span><span class="ts">01:21</span></p>
+<figure class="shot"><img src="img/P059/kf010.jpg" alt="画面 01:23" loading="lazy"><figcaption>画面 01:23</figcaption></figure>
+<p><span class="tx">它的趋势是向下的？但是也会有许多噪声了。</span><span class="ts">01:24</span></p>
+<figure class="shot"><img src="img/P059/kf011.jpg" alt="画面 01:26" loading="lazy"><figcaption>画面 01:26</figcaption></figure>
+<figure class="shot"><img src="img/P059/kf012.jpg" alt="画面 01:30" loading="lazy"><figcaption>画面 01:30</figcaption></figure>
+<p><span class="tx">如果使用小批量梯度下降算法?经过几轮训练后。</span><span class="ts">01:31</span></p>
+<figure class="shot"><img src="img/P059/kf013.jpg" alt="画面 01:33" loading="lazy"><figcaption>画面 01:33</figcaption></figure>
+<p><span class="tx">对?Jt?作图结果很可能就像这样了。</span><span class="ts">01:36</span></p>
+<figure class="shot"><img src="img/P059/kf014.jpg" alt="画面 01:38" loading="lazy"><figcaption>画面 01:38</figcaption></figure>
+<p><span class="tx">它并不一定每次迭代都会下降、了。</span><span class="ts">01:41</span></p>
+<figure class="shot"><img src="img/P059/kf015.jpg" alt="画面 01:43" loading="lazy"><figcaption>画面 01:43</figcaption></figure>
+<p><span class="tx">但是整体趋势必须是向下的了。</span><span class="ts">01:45</span></p>
+<p><span class="tx">而它之所以有噪声。</span><span class="ts">01:47</span></p>
+<figure class="shot"><img src="img/P059/kf016.jpg" alt="画面 01:47" loading="lazy"><figcaption>画面 01:47</figcaption></figure>
+<p><span class="tx">仔了可能和计算代价函数时使用的那个批次 Xt?Yt 有关。</span><span class="ts">01:52</span></p>
+<figure class="shot"><img src="img/P059/kf017.jpg" alt="画面 01:54" loading="lazy"><figcaption>画面 01:54</figcaption></figure>
+<p><span class="tx">让你的代价函数的值或大或小了。</span><span class="ts">01:57</span></p>
+<figure class="shot"><img src="img/P059/kf018.jpg" alt="画面 01:59" loading="lazy"><figcaption>画面 01:59</figcaption></figure>
+<p><span class="tx">也可能这个批次里含有一些标签标错的数据仔了。</span><span class="ts">02:03</span></p>
+<p><span class="tx">导致代价函数有一些高等等了。</span><span class="ts">02:05</span></p>
+<p><span class="tx">这就是为什么在使用小批量梯度下降时了。</span><span class="ts">02:07</span></p>
+<figure class="shot"><img src="img/P059/kf019.jpg" alt="画面 02:09" loading="lazy"><figcaption>画面 02:09</figcaption></figure>
+<p><span class="tx">得到的代价函数图像有这样的震动。</span><span class="ts">02:10</span></p>
+<figure class="shot"><img src="img/P059/kf020.jpg" alt="画面 02:12" loading="lazy"><figcaption>画面 02:12</figcaption></figure>
+<p><span class="tx">你必须定义的一个参数是 mini-batch 的大小 l。</span><span class="ts">02:14</span></p>
+<figure class="shot"><img src="img/P059/kf021.jpg" alt="画面 02:17" loading="lazy"><figcaption>画面 02:17</figcaption></figure>
+<p><span class="tx">如果 m 是训练集的大小？一个极端的情况是。</span><span class="ts">02:19</span></p>
+<figure class="shot"><img src="img/P059/kf022.jpg" alt="画面 02:21" loading="lazy"><figcaption>画面 02:21</figcaption></figure>
+<figure class="shot"><img src="img/P059/kf023.jpg" alt="画面 02:25" loading="lazy"><figcaption>画面 02:25</figcaption></figure>
+<p><span class="tx">mini-batch 的大小就等于 m 这样其实就是批量梯度下降。</span><span class="ts">02:27</span></p>
+<figure class="shot"><img src="img/P059/kf024.jpg" alt="画面 02:29" loading="lazy"><figcaption>画面 02:29</figcaption></figure>
+<figure class="shot"><img src="img/P059/kf025.jpg" alt="画面 02:34" loading="lazy"><figcaption>画面 02:34</figcaption></figure>
+<p><span class="tx">在这种情况下你的 mini-batch 只有一个 X{1}和 Y{1}。</span><span class="ts">02:37</span></p>
+<figure class="shot"><img src="img/P059/kf026.jpg" alt="画面 02:39" loading="lazy"><figcaption>画面 02:39</figcaption></figure>
+<p><span class="tx">而它就等于你的整个训练集。</span><span class="ts">02:42</span></p>
+<figure class="shot"><img src="img/P059/kf027.jpg" alt="画面 02:44" loading="lazy"><figcaption>画面 02:44</figcaption></figure>
+<p><span class="tx">所以如果把 mini-batch 的大小设置成 m 你就得到了批量梯度下降。</span><span class="ts">02:46</span></p>
+<figure class="shot"><img src="img/P059/kf028.jpg" alt="画面 02:48" loading="lazy"><figcaption>画面 02:48</figcaption></figure>
+<p><span class="tx">另一极端情况是把 mini-batch 的大小设为1。</span><span class="ts">02:50</span></p>
+<figure class="shot"><img src="img/P059/kf029.jpg" alt="画面 02:52" loading="lazy"><figcaption>画面 02:52</figcaption></figure>
+<p><span class="tx">就会得到一种叫随机梯度下降的算法。</span><span class="ts">03:00</span></p>
+<figure class="shot"><img src="img/P059/kf030.jpg" alt="画面 03:02" loading="lazy"><figcaption>画面 03:02</figcaption></figure>
+<figure class="shot"><img src="img/P059/kf031.jpg" alt="画面 03:06" loading="lazy"><figcaption>画面 03:06</figcaption></figure>
+<p><span class="tx">这里每一条数据就是一个 mini-batch。</span><span class="ts">03:08</span></p>
+<figure class="shot"><img src="img/P059/kf032.jpg" alt="画面 03:10" loading="lazy"><figcaption>画面 03:10</figcaption></figure>
+<figure class="shot"><img src="img/P059/kf033.jpg" alt="画面 03:21" loading="lazy"><figcaption>画面 03:21</figcaption></figure>
+<p><span class="tx">因为 mini-batch 的大小是1所以其实就是训练数据的第一个样本。</span><span class="ts">03:25</span></p>
+<figure class="shot"><img src="img/P059/kf034.jpg" alt="画面 03:27" loading="lazy"><figcaption>画面 03:27</figcaption></figure>
+<p><span class="tx">你对此运行梯度下降算法。</span><span class="ts">03:30</span></p>
+<figure class="shot"><img src="img/P059/kf035.jpg" alt="画面 03:32" loading="lazy"><figcaption>画面 03:32</figcaption></figure>
+<figure class="shot"><img src="img/P059/kf036.jpg" alt="画面 03:37" loading="lazy"><figcaption>画面 03:37</figcaption></figure>
+<p><span class="tx">其实就是第二个样本对它们再运行梯度下降算法。</span><span class="ts">03:40</span></p>
+<figure class="shot"><img src="img/P059/kf037.jpg" alt="画面 03:42" loading="lazy"><figcaption>画面 03:42</figcaption></figure>
+<p><span class="tx">然后再用第三个样本做类似的工作。</span><span class="ts">03:44</span></p>
+<p><span class="tx">每次都只使用一组训练数据。</span><span class="ts">03:46</span></p>
+<figure class="shot"><img src="img/P059/kf038.jpg" alt="画面 03:50" loading="lazy"><figcaption>画面 03:50</figcaption></figure>
+<p><span class="tx">下面让我们看一下这两种方法在优化代价函数时有什么不同。</span><span class="ts">03:51</span></p>
+<figure class="shot"><img src="img/P059/kf039.jpg" alt="画面 03:53" loading="lazy"><figcaption>画面 03:53</figcaption></figure>
+<p><span class="tx">这是你想要最小化的代价函数的等高线图。</span><span class="ts">03:56</span></p>
+<figure class="shot"><img src="img/P059/kf040.jpg" alt="画面 03:58" loading="lazy"><figcaption>画面 03:58</figcaption></figure>
+<p><span class="tx">你的最小值在这里。</span><span class="ts">04:00</span></p>
+<p><span class="tx">批量梯度下降算法可能从这里开始。</span><span class="ts">04:02</span></p>
+<figure class="shot"><img src="img/P059/kf041.jpg" alt="画面 04:04" loading="lazy"><figcaption>画面 04:04</figcaption></figure>
+<p><span class="tx">它的噪声相对小些?每一步相对大些。</span><span class="ts">04:06</span></p>
+<figure class="shot"><img src="img/P059/kf042.jpg" alt="画面 04:08" loading="lazy"><figcaption>画面 04:08</figcaption></figure>
+<p><span class="tx">并且最终可以达到最小值。</span><span class="ts">04:13</span></p>
+<figure class="shot"><img src="img/P059/kf043.jpg" alt="画面 04:15" loading="lazy"><figcaption>画面 04:15</figcaption></figure>
+<p><span class="tx">而相对的？随机梯度下降算法。</span><span class="ts">04:16</span></p>
+<p><span class="tx">让我们选一个不同的点?假使从这里开始。</span><span class="ts">04:20</span></p>
+<figure class="shot"><img src="img/P059/kf044.jpg" alt="画面 04:22" loading="lazy"><figcaption>画面 04:22</figcaption></figure>
+<p><span class="tx">这时对于每一次送代你就在一个样本上做梯度下降。</span><span class="ts">04:23</span></p>
+<figure class="shot"><img src="img/P059/kf045.jpg" alt="画面 04:25" loading="lazy"><figcaption>画面 04:25</figcaption></figure>
+<p><span class="tx">大多数时候你可以达到全局最小值。</span><span class="ts">04:27</span></p>
+<figure class="shot"><img src="img/P059/kf046.jpg" alt="画面 04:29" loading="lazy"><figcaption>画面 04:29</figcaption></figure>
+<p><span class="tx">但是有时候也可能因为某组数据不太好。</span><span class="ts">04:31</span></p>
+<figure class="shot"><img src="img/P059/kf047.jpg" alt="画面 04:33" loading="lazy"><figcaption>画面 04:33</figcaption></figure>
+<p><span class="tx">把你指向一个错误的方向。</span><span class="ts">04:34</span></p>
+<figure class="shot"><img src="img/P059/kf048.jpg" alt="画面 04:36" loading="lazy"><figcaption>画面 04:36</figcaption></figure>
+<p><span class="tx">因此随机梯度算法的噪声会非常大。</span><span class="ts">04:37</span></p>
+<p><span class="tx">一般来说它会沿着正确的方向。</span><span class="ts">04:41</span></p>
+<figure class="shot"><img src="img/P059/kf049.jpg" alt="画面 04:43" loading="lazy"><figcaption>画面 04:43</figcaption></figure>
+<p><span class="tx">但是有事也会指向错误的方向。</span><span class="ts">04:46</span></p>
+<p><span class="tx">而且随机梯度下降算法最后也不会收敛到一个点。</span><span class="ts">04:48</span></p>
+<figure class="shot"><img src="img/P059/kf050.jpg" alt="画面 04:50" loading="lazy"><figcaption>画面 04:50</figcaption></figure>
+<p><span class="tx">它一般会在最低点附近摆动。</span><span class="ts">04:51</span></p>
+<figure class="shot"><img src="img/P059/kf051.jpg" alt="画面 04:53" loading="lazy"><figcaption>画面 04:53</figcaption></figure>
+<p><span class="tx">但是不会达到并且停在那里。</span><span class="ts">04:55</span></p>
+<figure class="shot"><img src="img/P059/kf052.jpg" alt="画面 04:57" loading="lazy"><figcaption>画面 04:57</figcaption></figure>
+<p><span class="tx">实际上?mini-batch 的大小一般会在这2个极端之间。</span><span class="ts">04:58</span></p>
+<figure class="shot"><img src="img/P059/kf053.jpg" alt="画面 05:00" loading="lazy"><figcaption>画面 05:00</figcaption></figure>
+<figure class="shot"><img src="img/P059/kf054.jpg" alt="画面 05:06" loading="lazy"><figcaption>画面 05:06</figcaption></figure>
+<p><span class="tx">个在1和 m 之间的值因为1和 m 都太小或太大了。</span><span class="ts">05:08</span></p>
+<figure class="shot"><img src="img/P059/kf055.jpg" alt="画面 05:10" loading="lazy"><figcaption>画面 05:10</figcaption></figure>
+<p><span class="tx">以下是原因。</span><span class="ts">05:16</span></p>
+<p><span class="tx">如果你使用批量梯度下降算法。</span><span class="ts">05:17</span></p>
+<figure class="shot"><img src="img/P059/kf056.jpg" alt="画面 05:18" loading="lazy"><figcaption>画面 05:18</figcaption></figure>
+<figure class="shot"><img src="img/P059/kf057.jpg" alt="画面 05:30" loading="lazy"><figcaption>画面 05:30</figcaption></figure>
+<p><span class="tx">那么你将在每一次送代中遍历整个训练集。</span><span class="ts">05:31</span></p>
+<figure class="shot"><img src="img/P059/kf058.jpg" alt="画面 05:33" loading="lazy"><figcaption>画面 05:33</figcaption></figure>
+<p><span class="tx">这样做最大的缺点是如果你的训练集非常大。</span><span class="ts">05:36</span></p>
+<figure class="shot"><img src="img/P059/kf059.jpg" alt="画面 05:38" loading="lazy"><figcaption>画面 05:38</figcaption></figure>
+<p><span class="tx">就将在每一次送代上花费太长的时间。</span><span class="ts">05:41</span></p>
+<figure class="shot"><img src="img/P059/kf060.jpg" alt="画面 05:43" loading="lazy"><figcaption>画面 05:43</figcaption></figure>
+<p><span class="tx">如果你的训练集比较小那它还是一个不错的选择。</span><span class="ts">05:44</span></p>
+<figure class="shot"><img src="img/P059/kf061.jpg" alt="画面 05:46" loading="lazy"><figcaption>画面 05:46</figcaption></figure>
+<p><span class="tx">相反？如果你使用随机梯度下降算法。</span><span class="ts">05:47</span></p>
+<figure class="shot"><img src="img/P059/kf062.jpg" alt="画面 05:49" loading="lazy"><figcaption>画面 05:49</figcaption></figure>
+<figure class="shot"><img src="img/P059/kf063.jpg" alt="画面 05:54" loading="lazy"><figcaption>画面 05:54</figcaption></figure>
+<p><span class="tx">使用一个样本来更新梯度。</span><span class="ts">05:55</span></p>
+<figure class="shot"><img src="img/P059/kf064.jpg" alt="画面 05:57" loading="lazy"><figcaption>画面 05:57</figcaption></figure>
+<p><span class="tx">这没有问题。</span><span class="ts">05:59</span></p>
+<p><span class="tx">而且可以通过选择比较小的学习率。</span><span class="ts">06:02</span></p>
+<p><span class="tx">来减少噪声。</span><span class="ts">06:05</span></p>
+<figure class="shot"><img src="img/P059/kf065.jpg" alt="画面 06:07" loading="lazy"><figcaption>画面 06:07</figcaption></figure>
+<p><span class="tx">但随机梯度下降有一个很大的缺点是。</span><span class="ts">06:08</span></p>
+<figure class="shot"><img src="img/P059/kf066.jpg" alt="画面 06:10" loading="lazy"><figcaption>画面 06:10</figcaption></figure>
+<p><span class="tx">你失去了可以利用向量加速运算的机会。</span><span class="ts">06:13</span></p>
+<figure class="shot"><img src="img/P059/kf067.jpg" alt="画面 06:15" loading="lazy"><figcaption>画面 06:15</figcaption></figure>
+<p><span class="tx">因为这里你每次只处理一个训练数据。</span><span class="ts">06:19</span></p>
+<figure class="shot"><img src="img/P059/kf068.jpg" alt="画面 06:21" loading="lazy"><figcaption>画面 06:21</figcaption></figure>
+<p><span class="tx">这是非常没有效率的。</span><span class="ts">06:23</span></p>
+<figure class="shot"><img src="img/P059/kf069.jpg" alt="画面 06:25" loading="lazy"><figcaption>画面 06:25</figcaption></figure>
+<p><span class="tx">所以更好的做法是选择一个中间值。</span><span class="ts">06:27</span></p>
+<figure class="shot"><img src="img/P059/kf070.jpg" alt="画面 06:29" loading="lazy"><figcaption>画面 06:29</figcaption></figure>
+<figure class="shot"><img src="img/P059/kf071.jpg" alt="画面 06:35" loading="lazy"><figcaption>画面 06:35</figcaption></figure>
+<p><span class="tx">让 mini-batch 的大小既不太大也不太小。</span><span class="ts">06:37</span></p>
+<figure class="shot"><img src="img/P059/kf072.jpg" alt="画面 06:39" loading="lazy"><figcaption>画面 06:39</figcaption></figure>
+<figure class="shot"><img src="img/P059/kf073.jpg" alt="画面 06:43" loading="lazy"><figcaption>画面 06:43</figcaption></figure>
+<p><span class="tx">这样你的训练才能最快。</span><span class="ts">06:45</span></p>
+<figure class="shot"><img src="img/P059/kf074.jpg" alt="画面 06:47" loading="lazy"><figcaption>画面 06:47</figcaption></figure>
+<figure class="shot"><img src="img/P059/kf075.jpg" alt="画面 06:51" loading="lazy"><figcaption>画面 06:51</figcaption></figure>
+<p><span class="tx">这么做有两个好处。</span><span class="ts">06:52</span></p>
+<figure class="shot"><img src="img/P059/kf076.jpg" alt="画面 06:54" loading="lazy"><figcaption>画面 06:54</figcaption></figure>
+<p><span class="tx">第一你可以使用向量的方式运算。</span><span class="ts">06:55</span></p>
+<figure class="shot"><img src="img/P059/kf077.jpg" alt="画面 06:57" loading="lazy"><figcaption>画面 06:57</figcaption></figure>
+<p><span class="tx">在上一节的例子中如果你的 mini-batch 大小是1000。</span><span class="ts">06:59</span></p>
+<figure class="shot"><img src="img/P059/kf078.jpg" alt="画面 07:01" loading="lazy"><figcaption>画面 07:01</figcaption></figure>
+<p><span class="tx">你就可以用一个向量同时处理这1000个样本。</span><span class="ts">07:03</span></p>
+<figure class="shot"><img src="img/P059/kf079.jpg" alt="画面 07:05" loading="lazy"><figcaption>画面 07:05</figcaption></figure>
+<p><span class="tx">这就比一个个的处理要快许多。</span><span class="ts">07:08</span></p>
+<figure class="shot"><img src="img/P059/kf080.jpg" alt="画面 07:10" loading="lazy"><figcaption>画面 07:10</figcaption></figure>
+<p><span class="tx">第二你可以不用等待整个训练集。</span><span class="ts">07:14</span></p>
+<figure class="shot"><img src="img/P059/kf081.jpg" alt="画面 07:16" loading="lazy"><figcaption>画面 07:16</figcaption></figure>
+<figure class="shot"><img src="img/P059/kf082.jpg" alt="画面 07:19" loading="lazy"><figcaption>画面 07:19</figcaption></figure>
+<p><span class="tx">都遍历完一遍才运行梯度下降。</span><span class="ts">07:23</span></p>
+<figure class="shot"><img src="img/P059/kf083.jpg" alt="画面 07:25" loading="lazy"><figcaption>画面 07:25</figcaption></figure>
+<figure class="shot"><img src="img/P059/kf084.jpg" alt="画面 07:30" loading="lazy"><figcaption>画面 07:30</figcaption></figure>
+<p><span class="tx">还是用前一个视频中的数字。</span><span class="ts">07:33</span></p>
+<figure class="shot"><img src="img/P059/kf085.jpg" alt="画面 07:35" loading="lazy"><figcaption>画面 07:35</figcaption></figure>
+<p><span class="tx">每遍历一遍训练集可以执行5000次梯度下降算法。</span><span class="ts">07:37</span></p>
+<figure class="shot"><img src="img/P059/kf086.jpg" alt="画面 07:39" loading="lazy"><figcaption>画面 07:39</figcaption></figure>
+<p><span class="tx">所以在实践中这样选择 mini-batch 的大小是最好的。</span><span class="ts">07:42</span></p>
+<figure class="shot"><img src="img/P059/kf087.jpg" alt="画面 07:44" loading="lazy"><figcaption>画面 07:44</figcaption></figure>
+<p><span class="tx">如果使用小批量梯度下降算法?我们从这里开始。</span><span class="ts">07:47</span></p>
+<figure class="shot"><img src="img/P059/kf088.jpg" alt="画面 07:49" loading="lazy"><figcaption>画面 07:49</figcaption></figure>
+<p><span class="tx">可能第一次迭代是这样第二次第三次第四次。</span><span class="ts">07:50</span></p>
+<figure class="shot"><img src="img/P059/kf089.jpg" alt="画面 07:52" loading="lazy"><figcaption>画面 07:52</figcaption></figure>
+<p><span class="tx">它并不能保证总是可以达到最小值。</span><span class="ts">07:54</span></p>
+<figure class="shot"><img src="img/P059/kf090.jpg" alt="画面 07:56" loading="lazy"><figcaption>画面 07:56</figcaption></figure>
+<p><span class="tx">但是相比随机梯度下降?它趋向于更一致地朝着最小值的方向前进。</span><span class="ts">07:59</span></p>
+<figure class="shot"><img src="img/P059/kf091.jpg" alt="画面 08:01" loading="lazy"><figcaption>画面 08:01</figcaption></figure>
+<p><span class="tx">而且它不会总在最小值附近摆动。</span><span class="ts">08:04</span></p>
+<figure class="shot"><img src="img/P059/kf092.jpg" alt="画面 08:06" loading="lazy"><figcaption>画面 08:06</figcaption></figure>
+<p><span class="tx">如果有什么问题?你可以缓慢的减小学习率。</span><span class="ts">08:09</span></p>
+<figure class="shot"><img src="img/P059/kf093.jpg" alt="画面 08:11" loading="lazy"><figcaption>画面 08:11</figcaption></figure>
+<p><span class="tx">我们会在下一节中介绍学习率衰减。</span><span class="ts">08:12</span></p>
+<p><span class="tx">以及如何降低学习率。</span><span class="ts">08:14</span></p>
+<figure class="shot"><img src="img/P059/kf094.jpg" alt="画面 08:14" loading="lazy"><figcaption>画面 08:14</figcaption></figure>
+<p><span class="tx">如果 mini-batch 的大小既不能是 m 也不能是1。</span><span class="ts">08:16</span></p>
+<figure class="shot"><img src="img/P059/kf095.jpg" alt="画面 08:18" loading="lazy"><figcaption>画面 08:18</figcaption></figure>
+<p><span class="tx">而是在它们之间的一个值?那么该如何选择呢？</span><span class="ts">08:20</span></p>
+<figure class="shot"><img src="img/P059/kf096.jpg" alt="画面 08:22" loading="lazy"><figcaption>画面 08:22</figcaption></figure>
+<p><span class="tx">这里有一些参考。</span><span class="ts">08:24</span></p>
+<p><span class="tx">第一?如果你的训练集较小就使用批量梯度下降算法。</span><span class="ts">08:25</span></p>
+<figure class="shot"><img src="img/P059/kf097.jpg" alt="画面 08:27" loading="lazy"><figcaption>画面 08:27</figcaption></figure>
+<figure class="shot"><img src="img/P059/kf098.jpg" alt="画面 08:36" loading="lazy"><figcaption>画面 08:36</figcaption></figure>
+<p><span class="tx">这时候没有理由使用小批量梯度下降。</span><span class="ts">08:37</span></p>
+<figure class="shot"><img src="img/P059/kf099.jpg" alt="画面 08:39" loading="lazy"><figcaption>画面 08:39</figcaption></figure>
+<p><span class="tx">因为你可以快速的处理整个训练集。</span><span class="ts">08:41</span></p>
+<figure class="shot"><img src="img/P059/kf100.jpg" alt="画面 08:43" loading="lazy"><figcaption>画面 08:43</figcaption></figure>
+<p><span class="tx">所以使用批量梯度下降算法是没问题的。</span><span class="ts">08:44</span></p>
+<p><span class="tx">较小的定义我觉得是小于2000。</span><span class="ts">08:46</span></p>
+<figure class="shot"><img src="img/P059/kf101.jpg" alt="画面 08:48" loading="lazy"><figcaption>画面 08:48</figcaption></figure>
+<p><span class="tx">这时使用批量梯度下降是非常适合的。</span><span class="ts">08:51</span></p>
+<figure class="shot"><img src="img/P059/kf102.jpg" alt="画面 08:53" loading="lazy"><figcaption>画面 08:53</figcaption></figure>
+<p><span class="tx">但如果你有个更大的训练集。</span><span class="ts">08:55</span></p>
+<figure class="shot"><img src="img/P059/kf103.jpg" alt="画面 08:57" loading="lazy"><figcaption>画面 08:57</figcaption></figure>
+<figure class="shot"><img src="img/P059/kf104.jpg" alt="画面 09:03" loading="lazy"><figcaption>画面 09:03</figcaption></figure>
+<p><span class="tx">一般选择64到512作为 mini-batch 的大小。</span><span class="ts">09:04</span></p>
+<figure class="shot"><img src="img/P059/kf105.jpg" alt="画面 09:06" loading="lazy"><figcaption>画面 09:06</figcaption></figure>
+<p><span class="tx">这是因为计算机内存的布局和访问方式。</span><span class="ts">09:10</span></p>
+<figure class="shot"><img src="img/P059/kf106.jpg" alt="画面 09:12" loading="lazy"><figcaption>画面 09:12</figcaption></figure>
+<p><span class="tx">一些所以把 mini-batch 的大小设置为2的幂数你的代码会运行的快-。</span><span class="ts">09:15</span></p>
+<figure class="shot"><img src="img/P059/kf107.jpg" alt="画面 09:17" loading="lazy"><figcaption>画面 09:17</figcaption></figure>
+<p><span class="tx">就像64是2的6次方?2的7次方?2的8次方。</span><span class="ts">09:20</span></p>
+<figure class="shot"><img src="img/P059/kf108.jpg" alt="画面 09:22" loading="lazy"><figcaption>画面 09:22</figcaption></figure>
+<p><span class="tx">2的9次方?所以一般我会把 mini-batch 的大小设置成2的幂数。</span><span class="ts">09:25</span></p>
+<figure class="shot"><img src="img/P059/kf109.jpg" alt="画面 09:27" loading="lazy"><figcaption>画面 09:27</figcaption></figure>
+<p><span class="tx">我在上一节中我的 mini-batch 大小是1000。</span><span class="ts">09:31</span></p>
+<figure class="shot"><img src="img/P059/kf110.jpg" alt="画面 09:33" loading="lazy"><figcaption>画面 09:33</figcaption></figure>
+<p><span class="tx">但我建议你就使用1024。</span><span class="ts">09:34</span></p>
+<figure class="shot"><img src="img/P059/kf111.jpg" alt="画面 09:36" loading="lazy"><figcaption>画面 09:36</figcaption></figure>
+<p><span class="tx">也就是2的10次方。</span><span class="ts">09:38</span></p>
+<p><span class="tx">但是1024这个值还是比较罕见的。</span><span class="ts">09:40</span></p>
+<figure class="shot"><img src="img/P059/kf112.jpg" alt="画面 09:42" loading="lazy"><figcaption>画面 09:42</figcaption></figure>
+<p><span class="tx">相比起来而这些值更常用些。</span><span class="ts">09:47</span></p>
+<figure class="shot"><img src="img/P059/kf113.jpg" alt="画面 09:49" loading="lazy"><figcaption>画面 09:49</figcaption></figure>
+<p><span class="tx">最后一个建议是确保你的 mini-batch。</span><span class="ts">09:51</span></p>
+<figure class="shot"><img src="img/P059/kf114.jpg" alt="画面 09:53" loading="lazy"><figcaption>画面 09:53</figcaption></figure>
+<figure class="shot"><img src="img/P059/kf115.jpg" alt="画面 09:57" loading="lazy"><figcaption>画面 09:57</figcaption></figure>
+<figure class="shot"><img src="img/P059/kf116.jpg" alt="画面 10:00" loading="lazy"><figcaption>画面 10:00</figcaption></figure>
+<figure class="shot"><img src="img/P059/kf117.jpg" alt="画面 10:08" loading="lazy"><figcaption>画面 10:08</figcaption></figure>
+<p><span class="tx">当然这和你的配置。</span><span class="ts">10:09</span></p>
+<p><span class="tx">以及一个训练样本的大小都有关系。</span><span class="ts">10:11</span></p>
+<figure class="shot"><img src="img/P059/kf118.jpg" alt="画面 10:11" loading="lazy"><figcaption>画面 10:11</figcaption></figure>
+<p><span class="tx">但是如果你使用的 mini-batch 超过了。</span><span class="ts">10:13</span></p>
+<figure class="shot"><img src="img/P059/kf119.jpg" alt="画面 10:15" loading="lazy"><figcaption>画面 10:15</figcaption></figure>
+<p><span class="tx">CPU/GPU 内存的容量?不管你怎么做。</span><span class="ts">10:18</span></p>
+<figure class="shot"><img src="img/P059/kf120.jpg" alt="画面 10:20" loading="lazy"><figcaption>画面 10:20</figcaption></figure>
+<p><span class="tx">你都会发现。</span><span class="ts">10:21</span></p>
+<figure class="shot"><img src="img/P059/kf121.jpg" alt="画面 10:23" loading="lazy"><figcaption>画面 10:23</figcaption></figure>
+<p><span class="tx">结果会突然变得很糟。</span><span class="ts">10:25</span></p>
+<p><span class="tx">我希望以上说的能让你对 mini-batch 大小的标准范围。</span><span class="ts">10:26</span></p>
+<figure class="shot"><img src="img/P059/kf122.jpg" alt="画面 10:28" loading="lazy"><figcaption>画面 10:28</figcaption></figure>
+<p><span class="tx">有更好的了解。</span><span class="ts">10:31</span></p>
+<p><span class="tx">当然 mini-batch 的大小也是一个超参数。</span><span class="ts">10:32</span></p>
+<figure class="shot"><img src="img/P059/kf123.jpg" alt="画面 10:34" loading="lazy"><figcaption>画面 10:34</figcaption></figure>
+<p><span class="tx">可能你要做一个快速的搜索去确定哪一个值。</span><span class="ts">10:36</span></p>
+<figure class="shot"><img src="img/P059/kf124.jpg" alt="画面 10:38" loading="lazy"><figcaption>画面 10:38</figcaption></figure>
+<p><span class="tx">可以让代价函数下降的最快。</span><span class="ts">10:41</span></p>
+<figure class="shot"><img src="img/P059/kf125.jpg" alt="画面 10:43" loading="lazy"><figcaption>画面 10:43</figcaption></figure>
+<p><span class="tx">所以我的做法是尝试几个不同的值。</span><span class="ts">10:44</span></p>
+<figure class="shot"><img src="img/P059/kf126.jpg" alt="画面 10:46" loading="lazy"><figcaption>画面 10:46</figcaption></figure>
+<p><span class="tx">尝试几个不同的2的幂数然后看能否找到那个。</span><span class="ts">10:48</span></p>
+<figure class="shot"><img src="img/P059/kf127.jpg" alt="画面 10:50" loading="lazy"><figcaption>画面 10:50</figcaption></figure>
+<p><span class="tx">让你的梯度下降算法尽可能最有效率的值。</span><span class="ts">10:52</span></p>
+<figure class="shot"><img src="img/P059/kf128.jpg" alt="画面 10:54" loading="lazy"><figcaption>画面 10:54</figcaption></figure>
+<p><span class="tx">希望这能在对这个超参数的选择上。</span><span class="ts">10:57</span></p>
+<figure class="shot"><img src="img/P059/kf129.jpg" alt="画面 10:59" loading="lazy"><figcaption>画面 10:59</figcaption></figure>
+<p><span class="tx">给你一些指导。</span><span class="ts">11:00</span></p>
+<figure class="shot"><img src="img/P059/kf130.jpg" alt="画面 11:02" loading="lazy"><figcaption>画面 11:02</figcaption></figure>
+<p><span class="tx">现在你知道了如何使用小批量梯度下降算法。</span><span class="ts">11:04</span></p>
+<p><span class="tx">并且在训练较大的训练集时让你的算法跑的更快。</span><span class="ts">11:07</span></p>
+<p><span class="tx">但是事实上还有一些比梯度下降。</span><span class="ts">11:11</span></p>
+<p><span class="tx">或者小批量梯度下降更高效的算法。</span><span class="ts">11:13</span></p>
+<p><span class="tx">我们将在下面几讲介绍它们。</span><span class="ts">11:16</span></p>
+</main>
+<nav class="pager"><a href="P058.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P060.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 145 个带时间戳的段落、130 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P058.html" title="上一讲">↑</a><a href="P060.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

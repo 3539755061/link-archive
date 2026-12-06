@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 122 讲 2.12 迁移学习 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程四 卷积神经网络</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 122 讲 2.12 迁移学习</h1>
+<p class="lead"><span>课程四 卷积神经网络</span><span>第二周</span><span>8:48</span><span>分 P 122</span><span>124 段</span><span>65 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P121.html">← 上一讲</a><span class="mid">第 122 / 184 讲</span><a class="next" href="P123.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">如果你想实现一个计算机视觉应用而不想。</span><span class="ts">00:01</span></p>
+<p><span class="tx">从零开始训练权重比方从随机初始化开始（训练。</span><span class="ts">00:05</span></p>
+<p><span class="tx">更快的实现方式通常是下载。</span><span class="ts">00:08</span></p>
+<p><span class="tx">已经训练好权重的。</span><span class="ts">00:10</span></p>
+<p><span class="tx">网络结构把这个作为预训练。</span><span class="ts">00:13</span></p>
+<p><span class="tx">迁移到你感兴趣的新任务上。</span><span class="ts">00:16</span></p>
+<p><span class="tx">计算机视觉的研究社区已经很擅长把许多。</span><span class="ts">00:20</span></p>
+<p><span class="tx">数据库发布在网络上如 ImageNetMscoco。</span><span class="ts">00:25</span></p>
+<p><span class="tx">PASCAL 等数据库。</span><span class="ts">00:29</span></p>
+<p><span class="tx">这些是已经公开在线的不同数据库的名字。</span><span class="ts">00:32</span></p>
+<p><span class="tx">许多计算机视觉的研究者已经在上面训练了自己的算法。</span><span class="ts">00:34</span></p>
+<p><span class="tx">有时（算法）训练要耗费好几周时间占据许多 GPU。</span><span class="ts">00:40</span></p>
+<p><span class="tx">事实上有人已经做过。</span><span class="ts">00:45</span></p>
+<p><span class="tx">这种训练也经历过这种痛苦的高性能调试过程。</span><span class="ts">00:47</span></p>
+<p><span class="tx">这意味着你可以下载这些开源的权重有人曾花数周。</span><span class="ts">00:50</span></p>
+<p><span class="tx">或数月来训练和调试（这些权重）可以用来。</span><span class="ts">00:56</span></p>
+<p><span class="tx">为你自己的神经网络做好的初始化开端。</span><span class="ts">00:58</span></p>
+<p><span class="tx">且可以用迁移学习来迁移知识。</span><span class="ts">01:02</span></p>
+<p><span class="tx">从这些大型公共数据库迁移知识到你自己的问题上。</span><span class="ts">01:05</span></p>
+<p><span class="tx">我们来仔细了解下如何实现迁移学习。</span><span class="ts">01:09</span></p>
+<figure class="shot"><img src="img/P122/kf001.jpg" alt="画面 01:11" loading="lazy"><figcaption>画面 01:11</figcaption></figure>
+<p><span class="tx">举个例子。</span><span class="ts">01:12</span></p>
+<p><span class="tx">比如你要建立一个可识别自己宠物猫的猫检测器。</span><span class="ts">01:14</span></p>
+<figure class="shot"><img src="img/P122/kf002.jpg" alt="画面 01:16" loading="lazy"><figcaption>画面 01:16</figcaption></figure>
+<p><span class="tx">根据网络常识。</span><span class="ts">01:19</span></p>
+<figure class="shot"><img src="img/P122/kf003.jpg" alt="画面 01:21" loading="lazy"><figcaption>画面 01:21</figcaption></figure>
+<p><span class="tx">Tigger 和 Misty 是两个常见的猫名字。</span><span class="ts">01:23</span></p>
+<figure class="shot"><img src="img/P122/kf004.jpg" alt="画面 01:25" loading="lazy"><figcaption>画面 01:25</figcaption></figure>
+<p><span class="tx">假设你的猫叫 Tigger 和 Misty 或其他名字。</span><span class="ts">01:33</span></p>
+<figure class="shot"><img src="img/P122/kf005.jpg" alt="画面 01:35" loading="lazy"><figcaption>画面 01:35</figcaption></figure>
+<p><span class="tx">所以你就有一个三分类的分类问题。</span><span class="ts">01:42</span></p>
+<figure class="shot"><img src="img/P122/kf006.jpg" alt="画面 01:44" loading="lazy"><figcaption>画面 01:44</figcaption></figure>
+<p><span class="tx">这幅图究竟是 Tigger。</span><span class="ts">01:45</span></p>
+<p><span class="tx">还是 Misty 或者两者都不是。</span><span class="ts">01:47</span></p>
+<figure class="shot"><img src="img/P122/kf007.jpg" alt="画面 01:47" loading="lazy"><figcaption>画面 01:47</figcaption></figure>
+<p><span class="tx">或者有种情况就是两只猫都在这幅图里。</span><span class="ts">01:50</span></p>
+<figure class="shot"><img src="img/P122/kf008.jpg" alt="画面 01:52" loading="lazy"><figcaption>画面 01:52</figcaption></figure>
+<p><span class="tx">现在你可能没有足够多的 Tigger 的照片。</span><span class="ts">01:54</span></p>
+<figure class="shot"><img src="img/P122/kf009.jpg" alt="画面 01:56" loading="lazy"><figcaption>画面 01:56</figcaption></figure>
+<p><span class="tx">或者 Misty 的照片这样你的训 l 练集很小。</span><span class="ts">01:57</span></p>
+<figure class="shot"><img src="img/P122/kf010.jpg" alt="画面 01:59" loading="lazy"><figcaption>画面 01:59</figcaption></figure>
+<p><span class="tx">这时你能做什么。</span><span class="ts">02:01</span></p>
+<p><span class="tx">我建议你上网下载一些开源的应用。</span><span class="ts">02:03</span></p>
+<p><span class="tx">神经网络的应用不但下载源码还要下载相应权重。</span><span class="ts">02:07</span></p>
+<figure class="shot"><img src="img/P122/kf011.jpg" alt="画面 02:09" loading="lazy"><figcaption>画面 02:09</figcaption></figure>
+<p><span class="tx">你可以下载许多已经训练好的网络例如。</span><span class="ts">02:13</span></p>
+<figure class="shot"><img src="img/P122/kf012.jpg" alt="画面 02:15" loading="lazy"><figcaption>画面 02:15</figcaption></figure>
+<p><span class="tx">在有1000类物体的 ImageNet 数据库上训 l 练。</span><span class="ts">02:20</span></p>
+<figure class="shot"><img src="img/P122/kf013.jpg" alt="画面 02:22" loading="lazy"><figcaption>画面 02:22</figcaption></figure>
+<p><span class="tx">因此该网络有一个可以输出干分之一类别概率的 softmax 神经元。</span><span class="ts">02:26</span></p>
+<figure class="shot"><img src="img/P122/kf014.jpg" alt="画面 02:28" loading="lazy"><figcaption>画面 02:28</figcaption></figure>
+<p><span class="tx">你能做的是去掉其 softmax 层然后创造自己。</span><span class="ts">02:32</span></p>
+<figure class="shot"><img src="img/P122/kf015.jpg" alt="画面 02:34" loading="lazy"><figcaption>画面 02:34</figcaption></figure>
+<figure class="shot"><img src="img/P122/kf016.jpg" alt="画面 02:39" loading="lazy"><figcaption>画面 02:39</figcaption></figure>
+<p><span class="tx">从网络方面来看。</span><span class="ts">02:46</span></p>
+<p><span class="tx">我建议你考虎冻结（前面）这些层。</span><span class="ts">02:49</span></p>
+<p><span class="tx">即冻结相应参数。</span><span class="ts">02:53</span></p>
+<p><span class="tx">该网络前面所有层（的参数。</span><span class="ts">02:57</span></p>
+<p><span class="tx">因此可以只训练与你自己 softmax 层有关的参数。</span><span class="ts">03:01</span></p>
+<figure class="shot"><img src="img/P122/kf017.jpg" alt="画面 03:03" loading="lazy"><figcaption>画面 03:03</figcaption></figure>
+<p><span class="tx">即与三个类别输出有关的 softmax 层。</span><span class="ts">03:06</span></p>
+<figure class="shot"><img src="img/P122/kf018.jpg" alt="画面 03:08" loading="lazy"><figcaption>画面 03:08</figcaption></figure>
+<figure class="shot"><img src="img/P122/kf019.jpg" alt="画面 03:11" loading="lazy"><figcaption>画面 03:11</figcaption></figure>
+<p><span class="tx">通过用别人训练好的权重。</span><span class="ts">03:12</span></p>
+<p><span class="tx">即使在很小的数据库上也可能得到很好的性能。</span><span class="ts">03:17</span></p>
+<figure class="shot"><img src="img/P122/kf020.jpg" alt="画面 03:19" loading="lazy"><figcaption>画面 03:19</figcaption></figure>
+<p><span class="tx">幸运的是许多深度学习框架。</span><span class="ts">03:23</span></p>
+<figure class="shot"><img src="img/P122/kf021.jpg" alt="画面 03:25" loading="lazy"><figcaption>画面 03:25</figcaption></figure>
+<p><span class="tx">支持这样的用法事实上。</span><span class="ts">03:26</span></p>
+<p><span class="tx">根据框架结构它有点像所包含的可训练参数等于零。</span><span class="ts">03:28</span></p>
+<figure class="shot"><img src="img/P122/kf022.jpg" alt="画面 03:30" loading="lazy"><figcaption>画面 03:30</figcaption></figure>
+<p><span class="tx">你可以把前面某些层这样设置（可训练参数为零。</span><span class="ts">03:36</span></p>
+<p><span class="tx">另一种说法是。</span><span class="ts">03:38</span></p>
+<p><span class="tx">不要训练这些权重或有时你可以用一个参数。</span><span class="ts">03:40</span></p>
+<figure class="shot"><img src="img/P122/kf023.jpg" alt="画面 03:42" loading="lazy"><figcaption>画面 03:42</figcaption></figure>
+<p><span class="tx">比如 freeze 等于1（来设置网络。</span><span class="ts">03:43</span></p>
+<figure class="shot"><img src="img/P122/kf024.jpg" alt="画面 03:45" loading="lazy"><figcaption>画面 03:45</figcaption></figure>
+<p><span class="tx">这些不同的方法和不同的深度学习框架可以让你。</span><span class="ts">03:48</span></p>
+<figure class="shot"><img src="img/P122/kf025.jpg" alt="画面 03:50" loading="lazy"><figcaption>画面 03:50</figcaption></figure>
+<p><span class="tx">来确定是否训练与某些具体层相关的权重。</span><span class="ts">03:51</span></p>
+<figure class="shot"><img src="img/P122/kf026.jpg" alt="画面 03:53" loading="lazy"><figcaption>画面 03:53</figcaption></figure>
+<p><span class="tx">所以在现在的例子中你可以只训练。</span><span class="ts">03:57</span></p>
+<p><span class="tx">softmax 层的权重同时冻结前面所有层。</span><span class="ts">03:59</span></p>
+<figure class="shot"><img src="img/P122/kf027.jpg" alt="画面 04:01" loading="lazy"><figcaption>画面 04:01</figcaption></figure>
+<p><span class="tx">另一种应用中比较巧妙的方法。</span><span class="ts">04:05</span></p>
+<figure class="shot"><img src="img/P122/kf028.jpg" alt="画面 04:07" loading="lazy"><figcaption>画面 04:07</figcaption></figure>
+<p><span class="tx">是由于前面所有层被冻结了。</span><span class="ts">04:08</span></p>
+<p><span class="tx">之前有些固定函数不会变因为你现在也不改动它。</span><span class="ts">04:13</span></p>
+<figure class="shot"><img src="img/P122/kf029.jpg" alt="画面 04:15" loading="lazy"><figcaption>画面 04:15</figcaption></figure>
+<p><span class="tx">（因此）网络接受输入图像 X 也不训练它。</span><span class="ts">04:17</span></p>
+<figure class="shot"><img src="img/P122/kf030.jpg" alt="画面 04:19" loading="lazy"><figcaption>画面 04:19</figcaption></figure>
+<p><span class="tx">并把 X 映射到该层的激活函数上。</span><span class="ts">04:21</span></p>
+<figure class="shot"><img src="img/P122/kf031.jpg" alt="画面 04:23" loading="lazy"><figcaption>画面 04:23</figcaption></figure>
+<p><span class="tx">因此这个方法可以加速训练因为我们刚预计算过该层。</span><span class="ts">04:25</span></p>
+<figure class="shot"><img src="img/P122/kf032.jpg" alt="画面 04:27" loading="lazy"><figcaption>画面 04:27</figcaption></figure>
+<p><span class="tx">而该层重激活产生的特征就直接保存在硬盘上。</span><span class="ts">04:31</span></p>
+<figure class="shot"><img src="img/P122/kf033.jpg" alt="画面 04:33" loading="lazy"><figcaption>画面 04:33</figcaption></figure>
+<p><span class="tx">你所做的就是用这个固定函数。</span><span class="ts">04:37</span></p>
+<figure class="shot"><img src="img/P122/kf034.jpg" alt="画面 04:39" loading="lazy"><figcaption>画面 04:39</figcaption></figure>
+<p><span class="tx">在该神经网络的前半部分。</span><span class="ts">04:41</span></p>
+<p><span class="tx">接受任一输入图像×然后计算其特征向量然后。</span><span class="ts">04:43</span></p>
+<figure class="shot"><img src="img/P122/kf035.jpg" alt="画面 04:45" loading="lazy"><figcaption>画面 04:45</figcaption></figure>
+<p><span class="tx">依据这个特征向量训练一个浅层 softmax 模型去预测。</span><span class="ts">04:50</span></p>
+<figure class="shot"><img src="img/P122/kf036.jpg" alt="画面 04:52" loading="lazy"><figcaption>画面 04:52</figcaption></figure>
+<p><span class="tx">因此预计算之前层的激活结果是有利于你计算的操作。</span><span class="ts">04:57</span></p>
+<figure class="shot"><img src="img/P122/kf037.jpg" alt="画面 04:59" loading="lazy"><figcaption>画面 04:59</figcaption></figure>
+<p><span class="tx">（预计算）训练集所有样本（激活结果）并存到硬盘上。</span><span class="ts">05:05</span></p>
+<p><span class="tx">然后训 l 练右边的 softmax 类别。</span><span class="ts">05:07</span></p>
+<figure class="shot"><img src="img/P122/kf038.jpg" alt="画面 05:09" loading="lazy"><figcaption>画面 05:09</figcaption></figure>
+<p><span class="tx">这样做的好处是。</span><span class="ts">05:11</span></p>
+<p><span class="tx">预计算的好处是你不需要。</span><span class="ts">05:13</span></p>
+<p><span class="tx">在训练集上每次送代。</span><span class="ts">05:16</span></p>
+<p><span class="tx">都重新计算这些激活结果。</span><span class="ts">05:19</span></p>
+<p><span class="tx">所以如果你的训练集比较小以上就是你可以做的工作。</span><span class="ts">05:24</span></p>
+<figure class="shot"><img src="img/P122/kf039.jpg" alt="画面 05:26" loading="lazy"><figcaption>画面 05:26</figcaption></figure>
+<p><span class="tx">如果你的训练集更大。</span><span class="ts">05:29</span></p>
+<p><span class="tx">一个经验之谈是。</span><span class="ts">05:32</span></p>
+<figure class="shot"><img src="img/P122/kf040.jpg" alt="画面 05:32" loading="lazy"><figcaption>画面 05:32</figcaption></figure>
+<p><span class="tx">如果你有更大的带标签数据集比如许多 Tigger 图片。</span><span class="ts">05:34</span></p>
+<figure class="shot"><img src="img/P122/kf041.jpg" alt="画面 05:36" loading="lazy"><figcaption>画面 05:36</figcaption></figure>
+<p><span class="tx">或者 Misty 图片或者别的猫图片。</span><span class="ts">05:40</span></p>
+<p><span class="tx">你可以冻结更少的层数。</span><span class="ts">05:42</span></p>
+<figure class="shot"><img src="img/P122/kf042.jpg" alt="画面 05:42" loading="lazy"><figcaption>画面 05:42</figcaption></figure>
+<p><span class="tx">你可以只冻结这些层然后训练后面这些层。</span><span class="ts">05:46</span></p>
+<figure class="shot"><img src="img/P122/kf043.jpg" alt="画面 05:48" loading="lazy"><figcaption>画面 05:48</figcaption></figure>
+<p><span class="tx">尽管输出层的类别与你需要的不同。</span><span class="ts">05:53</span></p>
+<figure class="shot"><img src="img/P122/kf044.jpg" alt="画面 05:55" loading="lazy"><figcaption>画面 05:55</figcaption></figure>
+<p><span class="tx">你的输出是 TiggerMisty 或其他。</span><span class="ts">05:58</span></p>
+<figure class="shot"><img src="img/P122/kf045.jpg" alt="画面 06:00" loading="lazy"><figcaption>画面 06:00</figcaption></figure>
+<p><span class="tx">有几种可以这样做的方法。</span><span class="ts">06:05</span></p>
+<figure class="shot"><img src="img/P122/kf046.jpg" alt="画面 06:07" loading="lazy"><figcaption>画面 06:07</figcaption></figure>
+<p><span class="tx">你可以用最后几层的权重。</span><span class="ts">06:08</span></p>
+<p><span class="tx">作为初始化开始做梯度下降（训练。</span><span class="ts">06:11</span></p>
+<figure class="shot"><img src="img/P122/kf047.jpg" alt="画面 06:13" loading="lazy"><figcaption>画面 06:13</figcaption></figure>
+<p><span class="tx">或者你也可以去掉最后几层。</span><span class="ts">06:18</span></p>
+<figure class="shot"><img src="img/P122/kf048.jpg" alt="画面 06:20" loading="lazy"><figcaption>画面 06:20</figcaption></figure>
+<p><span class="tx">然后用自己的新神经元和最终 softmax 输出（训 l 练。</span><span class="ts">06:23</span></p>
+<figure class="shot"><img src="img/P122/kf049.jpg" alt="画面 06:25" loading="lazy"><figcaption>画面 06:25</figcaption></figure>
+<p><span class="tx">两种方法都值得尝试。</span><span class="ts">06:28</span></p>
+<figure class="shot"><img src="img/P122/kf050.jpg" alt="画面 06:30" loading="lazy"><figcaption>画面 06:30</figcaption></figure>
+<p><span class="tx">但有个模式即你数据越多。</span><span class="ts">06:32</span></p>
+<p><span class="tx">所冻结的层数可以越少。</span><span class="ts">06:36</span></p>
+<figure class="shot"><img src="img/P122/kf051.jpg" alt="画面 06:38" loading="lazy"><figcaption>画面 06:38</figcaption></figure>
+<p><span class="tx">自己训练的层数可以越多。</span><span class="ts">06:40</span></p>
+<figure class="shot"><img src="img/P122/kf052.jpg" alt="画面 06:42" loading="lazy"><figcaption>画面 06:42</figcaption></figure>
+<p><span class="tx">其中的想法就是如果你选了个数据集。</span><span class="ts">06:44</span></p>
+<figure class="shot"><img src="img/P122/kf053.jpg" alt="画面 06:46" loading="lazy"><figcaption>画面 06:46</figcaption></figure>
+<p><span class="tx">有足够的数据不仅可以训 l 练单层 softmax 还可以。</span><span class="ts">06:47</span></p>
+<figure class="shot"><img src="img/P122/kf054.jpg" alt="画面 06:49" loading="lazy"><figcaption>画面 06:49</figcaption></figure>
+<p><span class="tx">训练由所采用网络的最后几层组成的中型网络。</span><span class="ts">06:52</span></p>
+<figure class="shot"><img src="img/P122/kf055.jpg" alt="画面 06:54" loading="lazy"><figcaption>画面 06:54</figcaption></figure>
+<p><span class="tx">其中的最后几层你可以使用。</span><span class="ts">06:55</span></p>
+<figure class="shot"><img src="img/P122/kf056.jpg" alt="画面 06:57" loading="lazy"><figcaption>画面 06:57</figcaption></figure>
+<p><span class="tx">最后如果你有许多数据。</span><span class="ts">07:01</span></p>
+<p><span class="tx">你可以用该开源网络和权重。</span><span class="ts">07:04</span></p>
+<figure class="shot"><img src="img/P122/kf057.jpg" alt="画面 07:06" loading="lazy"><figcaption>画面 07:06</figcaption></figure>
+<p><span class="tx">（用它们）礻初始化整个网络然后训练。</span><span class="ts">07:10</span></p>
+<figure class="shot"><img src="img/P122/kf058.jpg" alt="画面 07:12" loading="lazy"><figcaption>画面 07:12</figcaption></figure>
+<p><span class="tx">尽管这是个1000类的 softmax 而你只需要3类。</span><span class="ts">07:16</span></p>
+<figure class="shot"><img src="img/P122/kf059.jpg" alt="画面 07:18" loading="lazy"><figcaption>画面 07:18</figcaption></figure>
+<p><span class="tx">你需要自己的 softmax 输出。</span><span class="ts">07:21</span></p>
+<figure class="shot"><img src="img/P122/kf060.jpg" alt="画面 07:23" loading="lazy"><figcaption>画面 07:23</figcaption></figure>
+<p><span class="tx">自己想要的标签。</span><span class="ts">07:24</span></p>
+<p><span class="tx">但是你有越多的带标签数据。</span><span class="ts">07:27</span></p>
+<p><span class="tx">或者说有越多 TiggerMisty 或其他猫的图片。</span><span class="ts">07:30</span></p>
+<figure class="shot"><img src="img/P122/kf061.jpg" alt="画面 07:32" loading="lazy"><figcaption>画面 07:32</figcaption></figure>
+<p><span class="tx">你可以训练的层数就越多极端的例子是。</span><span class="ts">07:34</span></p>
+<figure class="shot"><img src="img/P122/kf062.jpg" alt="画面 07:36" loading="lazy"><figcaption>画面 07:36</figcaption></figure>
+<p><span class="tx">你可以用下载的权重作为。</span><span class="ts">07:37</span></p>
+<figure class="shot"><img src="img/P122/kf063.jpg" alt="画面 07:39" loading="lazy"><figcaption>画面 07:39</figcaption></figure>
+<p><span class="tx">初始化因此这些权重可以代替。</span><span class="ts">07:41</span></p>
+<p><span class="tx">随机初始化然后做梯度下降。</span><span class="ts">07:43</span></p>
+<figure class="shot"><img src="img/P122/kf064.jpg" alt="画面 07:45" loading="lazy"><figcaption>画面 07:45</figcaption></figure>
+<p><span class="tx">训练来更新所有权重和网络层。</span><span class="ts">07:46</span></p>
+<figure class="shot"><img src="img/P122/kf065.jpg" alt="画面 07:48" loading="lazy"><figcaption>画面 07:48</figcaption></figure>
+<p><span class="tx">所以这就是卷积神经网络训练中的迁移学习。</span><span class="ts">07:51</span></p>
+<p><span class="tx">实际中因为网上公开数据库非常大你下载的权重。</span><span class="ts">07:55</span></p>
+<p><span class="tx">你下载的权重也是别人从大量数据上花费数周训练而来的。</span><span class="ts">08:01</span></p>
+<p><span class="tx">你会发现对许多计算机视觉应用来说。</span><span class="ts">08:06</span></p>
+<p><span class="tx">你可以做的更好如果。</span><span class="ts">08:09</span></p>
+<p><span class="tx">如果你下载别人开源的权重来初始化自己的问题。</span><span class="ts">08:11</span></p>
+<p><span class="tx">因此在所有不同领域中。</span><span class="ts">08:17</span></p>
+<p><span class="tx">在所有深度学习应用的领域中。</span><span class="ts">08:19</span></p>
+<p><span class="tx">我认为计算机视觉是其中一个迁移学习。</span><span class="ts">08:22</span></p>
+<p><span class="tx">可以一直应用的领域除非。</span><span class="ts">08:26</span></p>
+<p><span class="tx">除非你有特别大的数据集来从零训练自己的网络。</span><span class="ts">08:29</span></p>
+<p><span class="tx">而迁移学习值得认真考虑除非。</span><span class="ts">08:36</span></p>
+<p><span class="tx">你的确有特别海量的数据和计算资源。</span><span class="ts">08:41</span></p>
+<p><span class="tx">来自己从零开始。</span><span class="ts">08:44</span></p>
+</main>
+<nav class="pager"><a href="P121.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P123.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 124 个带时间戳的段落、65 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P121.html" title="上一讲">↑</a><a href="P123.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 69 讲 3.2 为超参数选择合适的范围 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 改善深层神经网络</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 69 讲 3.2 为超参数选择合适的范围</h1>
+<p class="lead"><span>课程二 改善深层神经网络</span><span>第三周</span><span>8:50</span><span>分 P 69</span><span>105 段</span><span>72 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P068.html">← 上一讲</a><span class="mid">第 69 / 184 讲</span><a class="next" href="P070.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">上一节我们学习了超参数值域的随机抽样。</span><span class="ts">00:01</span></p>
+<p><span class="tx">能让你更有效地搜索超参数空间。</span><span class="ts">00:06</span></p>
+<p><span class="tx">但实际上，随机抽样并不意味着在有效值范围内的。</span><span class="ts">00:10</span></p>
+<p><span class="tx">相反，更重要的是选取适当的尺度（scale。</span><span class="ts">00:17</span></p>
+<p><span class="tx">用以研究这些超参数。</span><span class="ts">00:21</span></p>
+<p><span class="tx">这一节我想向你们展示这个方法。</span><span class="ts">00:23</span></p>
+<p><span class="tx">假设你现在要选择第 l 层隐藏单元的个数 n[l]。</span><span class="ts">00:26</span></p>
+<figure class="shot"><img src="img/P069/kf001.jpg" alt="画面 00:28" loading="lazy"><figcaption>画面 00:28</figcaption></figure>
+<p><span class="tx">再假设你认为50~100是个不错的范围。</span><span class="ts">00:32</span></p>
+<figure class="shot"><img src="img/P069/kf002.jpg" alt="画面 00:34" loading="lazy"><figcaption>画面 00:34</figcaption></figure>
+<p><span class="tx">那么，参考数轴上从50~100的范围。</span><span class="ts">00:37</span></p>
+<figure class="shot"><img src="img/P069/kf003.jpg" alt="画面 00:39" loading="lazy"><figcaption>画面 00:39</figcaption></figure>
+<p><span class="tx">一些数值也许你会在这个线段上随机地取一！</span><span class="ts">00:42</span></p>
+<figure class="shot"><img src="img/P069/kf004.jpg" alt="画面 00:44" loading="lazy"><figcaption>画面 00:44</figcaption></figure>
+<p><span class="tx">这是搜索这个超参数的非常直观的方法。</span><span class="ts">00:47</span></p>
+<figure class="shot"><img src="img/P069/kf005.jpg" alt="画面 00:49" loading="lazy"><figcaption>画面 00:49</figcaption></figure>
+<p><span class="tx">或者如果你要决定神经网络的层数。</span><span class="ts">00:51</span></p>
+<figure class="shot"><img src="img/P069/kf006.jpg" alt="画面 00:53" loading="lazy"><figcaption>画面 00:53</figcaption></figure>
+<p><span class="tx">我们用大写 L 来表示。</span><span class="ts">00:55</span></p>
+<p><span class="tx">也许你认为这个层数应该在2~4之间。</span><span class="ts">00:57</span></p>
+<figure class="shot"><img src="img/P069/kf007.jpg" alt="画面 00:59" loading="lazy"><figcaption>画面 00:59</figcaption></figure>
+<p><span class="tx">那么均匀随机的抽样，即2，3，4，这样也是合理的。</span><span class="ts">01:03</span></p>
+<figure class="shot"><img src="img/P069/kf008.jpg" alt="画面 01:05" loading="lazy"><figcaption>画面 01:05</figcaption></figure>
+<p><span class="tx">或者甚至用网格搜索，显式计算。</span><span class="ts">01:08</span></p>
+<figure class="shot"><img src="img/P069/kf009.jpg" alt="画面 01:10" loading="lazy"><figcaption>画面 01:10</figcaption></figure>
+<p><span class="tx">2,3，4的值的结果，可能也是合理的。</span><span class="ts">01:12</span></p>
+<figure class="shot"><img src="img/P069/kf010.jpg" alt="画面 01:14" loading="lazy"><figcaption>画面 01:14</figcaption></figure>
+<p><span class="tx">所以这里有好几个例子说明在你所关注的域中。</span><span class="ts">01:16</span></p>
+<figure class="shot"><img src="img/P069/kf011.jpg" alt="画面 01:18" loading="lazy"><figcaption>画面 01:18</figcaption></figure>
+<p><span class="tx">均匀随机抽样是合理的方案。</span><span class="ts">01:20</span></p>
+<figure class="shot"><img src="img/P069/kf012.jpg" alt="画面 01:22" loading="lazy"><figcaption>画面 01:22</figcaption></figure>
+<p><span class="tx">但它并不是对所有的超参数都适用。</span><span class="ts">01:24</span></p>
+<figure class="shot"><img src="img/P069/kf013.jpg" alt="画面 01:26" loading="lazy"><figcaption>画面 01:26</figcaption></figure>
+<p><span class="tx">让我们来看另一个例子。</span><span class="ts">01:27</span></p>
+<p><span class="tx">比如你正在搜索超参数α，即学习率。</span><span class="ts">01:29</span></p>
+<figure class="shot"><img src="img/P069/kf014.jpg" alt="画面 01:31" loading="lazy"><figcaption>画面 01:31</figcaption></figure>
+<p><span class="tx">假设你认为它的下限是0.0001。</span><span class="ts">01:34</span></p>
+<figure class="shot"><img src="img/P069/kf015.jpg" alt="画面 01:36" loading="lazy"><figcaption>画面 01:36</figcaption></figure>
+<p><span class="tx">上限是1。</span><span class="ts">01:38</span></p>
+<p><span class="tx">现在画出从0.0001~1的数轴。</span><span class="ts">01:43</span></p>
+<p><span class="tx">并均匀随机地抽取样本值。</span><span class="ts">01:49</span></p>
+<figure class="shot"><img src="img/P069/kf016.jpg" alt="画面 01:51" loading="lazy"><figcaption>画面 01:51</figcaption></figure>
+<p><span class="tx">那么90%的样本值将落在0.1~1的范围内。</span><span class="ts">01:56</span></p>
+<figure class="shot"><img src="img/P069/kf017.jpg" alt="画面 01:58" loading="lazy"><figcaption>画面 01:58</figcaption></figure>
+<p><span class="tx">即你用90%的资源搜素0.1~1。</span><span class="ts">02:03</span></p>
+<figure class="shot"><img src="img/P069/kf018.jpg" alt="画面 02:05" loading="lazy"><figcaption>画面 02:05</figcaption></figure>
+<p><span class="tx">只有10%的资源用于搜素0.0001~0.1范围内的值。</span><span class="ts">02:08</span></p>
+<figure class="shot"><img src="img/P069/kf019.jpg" alt="画面 02:10" loading="lazy"><figcaption>画面 02:10</figcaption></figure>
+<p><span class="tx">这看起来不太对。</span><span class="ts">02:13</span></p>
+<p><span class="tx">更合理的方法似乎应该以对数尺度（logScale）来搜素。</span><span class="ts">02:15</span></p>
+<figure class="shot"><img src="img/P069/kf020.jpg" alt="画面 02:17" loading="lazy"><figcaption>画面 02:17</figcaption></figure>
+<p><span class="tx">那么0.0001在这里。</span><span class="ts">02:20</span></p>
+<figure class="shot"><img src="img/P069/kf021.jpg" alt="画面 02:22" loading="lazy"><figcaption>画面 02:22</figcaption></figure>
+<figure class="shot"><img src="img/P069/kf022.jpg" alt="画面 02:28" loading="lazy"><figcaption>画面 02:28</figcaption></figure>
+<p><span class="tx">接下来你可以在这个对数尺度上均匀随机的取样。</span><span class="ts">02:31</span></p>
+<figure class="shot"><img src="img/P069/kf023.jpg" alt="画面 02:33" loading="lazy"><figcaption>画面 02:33</figcaption></figure>
+<p><span class="tx">现在你可以有更多的资源致力于搜索。</span><span class="ts">02:38</span></p>
+<figure class="shot"><img src="img/P069/kf024.jpg" alt="画面 02:40" loading="lazy"><figcaption>画面 02:40</figcaption></figure>
+<figure class="shot"><img src="img/P069/kf025.jpg" alt="画面 02:47" loading="lazy"><figcaption>画面 02:47</figcaption></figure>
+<p><span class="tx">用 Python 实现就是。</span><span class="ts">02:51</span></p>
+<figure class="shot"><img src="img/P069/kf026.jpg" alt="画面 02:53" loading="lazy"><figcaption>画面 02:53</figcaption></figure>
+<figure class="shot"><img src="img/P069/kf027.jpg" alt="画面 02:58" loading="lazy"><figcaption>画面 02:58</figcaption></figure>
+<p><span class="tx">然后再随机取α值，即α=10个 r。</span><span class="ts">03:01</span></p>
+<p><span class="tx">第一行运行之后，r 为-4~0的随机数。</span><span class="ts">03:09</span></p>
+<figure class="shot"><img src="img/P069/kf028.jpg" alt="画面 03:18" loading="lazy"><figcaption>画面 03:18</figcaption></figure>
+<p><span class="tx">10个（-4在最左边，这里。</span><span class="ts">03:21</span></p>
+<p><span class="tx">如果你要在10个 a~10个 b 的范围内取样。</span><span class="ts">03:31</span></p>
+<figure class="shot"><img src="img/P069/kf029.jpg" alt="画面 03:33" loading="lazy"><figcaption>画面 03:33</figcaption></figure>
+<p><span class="tx">这个例子里，这里是10个 a。</span><span class="ts">03:36</span></p>
+<figure class="shot"><img src="img/P069/kf030.jpg" alt="画面 03:38" loading="lazy"><figcaption>画面 03:38</figcaption></figure>
+<p><span class="tx">又=你可以用基于10的对数计算 a。</span><span class="ts">03:41</span></p>
+<p><span class="tx">右边的值是10个 b。</span><span class="ts">03:50</span></p>
+<p><span class="tx">你可以计算出 b 的值。</span><span class="ts">03:52</span></p>
+<p><span class="tx">那么你要做的就是在 a~b 的范围内均匀随机取样。</span><span class="ts">03:59</span></p>
+<p><span class="tx">这个例子中的范围 r 为-4~0。</span><span class="ts">04:05</span></p>
+<p><span class="tx">然后为α赋值为。</span><span class="ts">04:07</span></p>
+<p><span class="tx">又=10个 r,r 为随机取样的基于10的对数。</span><span class="ts">04:09</span></p>
+<p><span class="tx">又=整理一下，要基于对数尺度取样，首先取得下限值。</span><span class="ts">04:14</span></p>
+<p><span class="tx">取其对数得到 a。</span><span class="ts">04:19</span></p>
+<p><span class="tx">再取上限值，取其对数得到 b。</span><span class="ts">04:21</span></p>
+<figure class="shot"><img src="img/P069/kf031.jpg" alt="画面 04:21" loading="lazy"><figcaption>画面 04:21</figcaption></figure>
+<p><span class="tx">然后在对数尺度上在10个 a~10个 b 范围内取样。</span><span class="ts">04:24</span></p>
+<figure class="shot"><img src="img/P069/kf032.jpg" alt="画面 04:26" loading="lazy"><figcaption>画面 04:26</figcaption></figure>
+<p><span class="tx">即在 a~b 的范围内均匀随机的取 r 值。</span><span class="ts">04:29</span></p>
+<figure class="shot"><img src="img/P069/kf033.jpg" alt="画面 04:31" loading="lazy"><figcaption>画面 04:31</figcaption></figure>
+<p><span class="tx">最后得到超参数值为10个 r。</span><span class="ts">04:33</span></p>
+<figure class="shot"><img src="img/P069/kf034.jpg" alt="画面 04:35" loading="lazy"><figcaption>画面 04:35</figcaption></figure>
+<p><span class="tx">这就是对数尺度上取样方法的实现。</span><span class="ts">04:36</span></p>
+<p><span class="tx">最后，另一个棘手的情况是超参数的取样。</span><span class="ts">04:41</span></p>
+<figure class="shot"><img src="img/P069/kf035.jpg" alt="画面 04:43" loading="lazy"><figcaption>画面 04:43</figcaption></figure>
+<p><span class="tx">β用于计算指数加权平均值。</span><span class="ts">04:46</span></p>
+<figure class="shot"><img src="img/P069/kf036.jpg" alt="画面 04:48" loading="lazy"><figcaption>画面 04:48</figcaption></figure>
+<p><span class="tx">假设你认为β值应该在0.9~0.999之间。</span><span class="ts">04:50</span></p>
+<figure class="shot"><img src="img/P069/kf037.jpg" alt="画面 04:52" loading="lazy"><figcaption>画面 04:52</figcaption></figure>
+<p><span class="tx">也许这是你要搜索的值空间。</span><span class="ts">04:56</span></p>
+<figure class="shot"><img src="img/P069/kf038.jpg" alt="画面 04:58" loading="lazy"><figcaption>画面 04:58</figcaption></figure>
+<p><span class="tx">要记住的是，用0.9计算指数加权平均值。</span><span class="ts">05:00</span></p>
+<figure class="shot"><img src="img/P069/kf039.jpg" alt="画面 05:02" loading="lazy"><figcaption>画面 05:02</figcaption></figure>
+<p><span class="tx">相当于计算最后10个值的平均值。</span><span class="ts">05:04</span></p>
+<figure class="shot"><img src="img/P069/kf040.jpg" alt="画面 05:06" loading="lazy"><figcaption>画面 05:06</figcaption></figure>
+<p><span class="tx">比如计算10天气温的平均值。</span><span class="ts">05:10</span></p>
+<figure class="shot"><img src="img/P069/kf041.jpg" alt="画面 05:12" loading="lazy"><figcaption>画面 05:12</figcaption></figure>
+<p><span class="tx">而使用0.999就相当于计算1000个值的平均值。</span><span class="ts">05:14</span></p>
+<figure class="shot"><img src="img/P069/kf042.jpg" alt="画面 05:16" loading="lazy"><figcaption>画面 05:16</figcaption></figure>
+<p><span class="tx">类似上一页 ppt 所展示的，如果你要搜索。</span><span class="ts">05:19</span></p>
+<figure class="shot"><img src="img/P069/kf043.jpg" alt="画面 05:21" loading="lazy"><figcaption>画面 05:21</figcaption></figure>
+<p><span class="tx">0.9~0.999的范围，线性尺度的取样。</span><span class="ts">05:24</span></p>
+<figure class="shot"><img src="img/P069/kf044.jpg" alt="画面 05:26" loading="lazy"><figcaption>画面 05:26</figcaption></figure>
+<p><span class="tx">即均匀随机地在0.9至0.999范围内搜索.没什么意义。</span><span class="ts">05:29</span></p>
+<figure class="shot"><img src="img/P069/kf045.jpg" alt="画面 05:31" loading="lazy"><figcaption>画面 05:31</figcaption></figure>
+<p><span class="tx">那么考虑这个问题的最好的方法是。</span><span class="ts">05:32</span></p>
+<p><span class="tx">将这个范围展开为1-β。</span><span class="ts">05:34</span></p>
+<figure class="shot"><img src="img/P069/kf046.jpg" alt="画面 05:36" loading="lazy"><figcaption>画面 05:36</figcaption></figure>
+<p><span class="tx">那么我们对的采样范围。</span><span class="ts">05:44</span></p>
+<p><span class="tx">现在运用我们之前学到的方法。</span><span class="ts">05:54</span></p>
+<p><span class="tx">请注意，之前的数轴是从左至右递增的。</span><span class="ts">06:02</span></p>
+<figure class="shot"><img src="img/P069/kf047.jpg" alt="画面 06:04" loading="lazy"><figcaption>画面 06:04</figcaption></figure>
+<p><span class="tx">这里我们要反过来。</span><span class="ts">06:06</span></p>
+<figure class="shot"><img src="img/P069/kf048.jpg" alt="画面 06:08" loading="lazy"><figcaption>画面 06:08</figcaption></figure>
+<p><span class="tx">大的值在左边，小的值在右边。</span><span class="ts">06:09</span></p>
+<figure class="shot"><img src="img/P069/kf049.jpg" alt="画面 06:11" loading="lazy"><figcaption>画面 06:11</figcaption></figure>
+<p><span class="tx">所以你要做的是在-3~-1的范围内均匀随机的取样。</span><span class="ts">06:13</span></p>
+<figure class="shot"><img src="img/P069/kf050.jpg" alt="画面 06:15" loading="lazy"><figcaption>画面 06:15</figcaption></figure>
+<figure class="shot"><img src="img/P069/kf051.jpg" alt="画面 06:22" loading="lazy"><figcaption>画面 06:22</figcaption></figure>
+<p><span class="tx">就得到了这个超参数在适当尺度上。</span><span class="ts">06:26</span></p>
+<figure class="shot"><img src="img/P069/kf052.jpg" alt="画面 06:28" loading="lazy"><figcaption>画面 06:28</figcaption></figure>
+<p><span class="tx">的随机取样值。</span><span class="ts">06:30</span></p>
+<p><span class="tx">希望这能解释。</span><span class="ts">06:32</span></p>
+<figure class="shot"><img src="img/P069/kf053.jpg" alt="画面 06:32" loading="lazy"><figcaption>画面 06:32</figcaption></figure>
+<figure class="shot"><img src="img/P069/kf054.jpg" alt="画面 06:38" loading="lazy"><figcaption>画面 06:38</figcaption></figure>
+<p><span class="tx">使用了同样数量的资源。</span><span class="ts">06:40</span></p>
+<figure class="shot"><img src="img/P069/kf055.jpg" alt="画面 06:42" loading="lazy"><figcaption>画面 06:42</figcaption></figure>
+<p><span class="tx">如果你想要知道关于这个做法的更规范的数学证明。</span><span class="ts">06:44</span></p>
+<figure class="shot"><img src="img/P069/kf056.jpg" alt="画面 06:46" loading="lazy"><figcaption>画面 06:46</figcaption></figure>
+<p><span class="tx">也就是说，为什么以线性尺度取样是个坏主意？</span><span class="ts">06:48</span></p>
+<figure class="shot"><img src="img/P069/kf057.jpg" alt="画面 06:50" loading="lazy"><figcaption>画面 06:50</figcaption></figure>
+<p><span class="tx">这是因为随着β趋近于1其结果对于β的改变非常敏感-。</span><span class="ts">06:53</span></p>
+<figure class="shot"><img src="img/P069/kf058.jpg" alt="画面 06:55" loading="lazy"><figcaption>画面 06:55</figcaption></figure>
+<p><span class="tx">即使是对非常小的改变。</span><span class="ts">06:58</span></p>
+<figure class="shot"><img src="img/P069/kf059.jpg" alt="画面 07:00" loading="lazy"><figcaption>画面 07:00</figcaption></figure>
+<p><span class="tx">这没什么大不了，你的结果几乎没有任何变化。</span><span class="ts">07:09</span></p>
+<figure class="shot"><img src="img/P069/kf060.jpg" alt="画面 07:11" loading="lazy"><figcaption>画面 07:11</figcaption></figure>
+<figure class="shot"><img src="img/P069/kf061.jpg" alt="画面 07:18" loading="lazy"><figcaption>画面 07:18</figcaption></figure>
+<p><span class="tx">它将会对你正在运行的算法产生巨大的影响。</span><span class="ts">07:20</span></p>
+<figure class="shot"><img src="img/P069/kf062.jpg" alt="画面 07:22" loading="lazy"><figcaption>画面 07:22</figcaption></figure>
+<p><span class="tx">在前一个例子中，都是取大约10个值的平均。</span><span class="ts">07:27</span></p>
+<figure class="shot"><img src="img/P069/kf063.jpg" alt="画面 07:29" loading="lazy"><figcaption>画面 07:29</figcaption></figure>
+<p><span class="tx">但是这里，取指数加权平均的情况下。</span><span class="ts">07:31</span></p>
+<figure class="shot"><img src="img/P069/kf064.jpg" alt="画面 07:33" loading="lazy"><figcaption>画面 07:33</figcaption></figure>
+<p><span class="tx">它从取最后1000个样例变成了取最后2000个样例的平均。</span><span class="ts">07:36</span></p>
+<figure class="shot"><img src="img/P069/kf065.jpg" alt="画面 07:38" loading="lazy"><figcaption>画面 07:38</figcaption></figure>
+<p><span class="tx">因为我们的公式是1/（1-。</span><span class="ts">07:41</span></p>
+<figure class="shot"><img src="img/P069/kf066.jpg" alt="画面 07:43" loading="lazy"><figcaption>画面 07:43</figcaption></figure>
+<p><span class="tx">所以当β趋近于1时，它对的改变非常敏感。</span><span class="ts">07:45</span></p>
+<figure class="shot"><img src="img/P069/kf067.jpg" alt="画面 07:47" loading="lazy"><figcaption>画面 07:47</figcaption></figure>
+<p><span class="tx">那么上述整个取样过程所做的。</span><span class="ts">07:50</span></p>
+<figure class="shot"><img src="img/P069/kf068.jpg" alt="画面 07:52" loading="lazy"><figcaption>画面 07:52</figcaption></figure>
+<p><span class="tx">就是使你在β趋近于1的区域内以更大的密度取样。</span><span class="ts">07:53</span></p>
+<figure class="shot"><img src="img/P069/kf069.jpg" alt="画面 07:55" loading="lazy"><figcaption>画面 07:55</figcaption></figure>
+<p><span class="tx">换一种说法，也就是在1-β趋近于0的时候。</span><span class="ts">08:00</span></p>
+<figure class="shot"><img src="img/P069/kf070.jpg" alt="画面 08:02" loading="lazy"><figcaption>画面 08:02</figcaption></figure>
+<p><span class="tx">因此你能得到更高效的样本分布。</span><span class="ts">08:04</span></p>
+<figure class="shot"><img src="img/P069/kf071.jpg" alt="画面 08:06" loading="lazy"><figcaption>画面 08:06</figcaption></figure>
+<p><span class="tx">即在搜索可能的超参数空间时更有效率。</span><span class="ts">08:08</span></p>
+<figure class="shot"><img src="img/P069/kf072.jpg" alt="画面 08:10" loading="lazy"><figcaption>画面 08:10</figcaption></figure>
+<p><span class="tx">我希望这能够帮助你。</span><span class="ts">08:12</span></p>
+<p><span class="tx">在对超参数取样时选择正确的尺度。</span><span class="ts">08:15</span></p>
+<p><span class="tx">如果对于某个超参数你最后选择的尺度是不对的。</span><span class="ts">08:16</span></p>
+<p><span class="tx">也不用太担心。</span><span class="ts">08:21</span></p>
+<p><span class="tx">即使在存在更优尺度的情况下你依然选择了均匀尺度（uniformscale。</span><span class="ts">08:24</span></p>
+<p><span class="tx">你仍然可能得到不错的结果。</span><span class="ts">08:27</span></p>
+<p><span class="tx">尤其是如果你采取从粗到精（coarsetofine）的搜索策略在后期的迭代中。</span><span class="ts">08:31</span></p>
+<p><span class="tx">你将更专注于在最有用的超参数值域取样。</span><span class="ts">08:34</span></p>
+<p><span class="tx">我希望这能对你的超参数搜索有所帮助。</span><span class="ts">08:39</span></p>
+<p><span class="tx">下一节我将分享。</span><span class="ts">08:41</span></p>
+<p><span class="tx">如何组织超参数搜索过程的一些想法。</span><span class="ts">08:45</span></p>
+<p><span class="tx">希望能使你的工作流程更有效率。</span><span class="ts">08:47</span></p>
+</main>
+<nav class="pager"><a href="P068.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P070.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 105 个带时间戳的段落、72 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P068.html" title="上一讲">↑</a><a href="P070.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

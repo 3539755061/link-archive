@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 116 讲 2.6 谷歌 Inception 网络简介 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程四 卷积神经网络</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 116 讲 2.6 谷歌 Inception 网络简介</h1>
+<p class="lead"><span>课程四 卷积神经网络</span><span>第二周</span><span>10:14</span><span>分 P 116</span><span>141 段</span><span>93 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P115.html">← 上一讲</a><span class="mid">第 116 / 184 讲</span><a class="next" href="P117.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">为卷积网络设计某一层时，您可能需要选择。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P116/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">你想要一个1x3的滤波器（又译做卷积核。</span><span class="ts">00:04</span></p>
+<p><span class="tx">或者你想要一个池化层？</span><span class="ts">00:08</span></p>
+<p><span class="tx">为什么不全用呢？</span><span class="ts">00:12</span></p>
+<p><span class="tx">这使得网络架构更加复杂。</span><span class="ts">00:14</span></p>
+<p><span class="tx">但它的效果也变得更好。</span><span class="ts">00:17</span></p>
+<p><span class="tx">让我们来看几个例子。</span><span class="ts">00:19</span></p>
+<p><span class="tx">举例来说，您已经输入了一个。</span><span class="ts">00:20</span></p>
+<figure class="shot"><img src="img/P116/kf002.jpg" alt="画面 00:22" loading="lazy"><figcaption>画面 00:22</figcaption></figure>
+<figure class="shot"><img src="img/P116/kf003.jpg" alt="画面 00:29" loading="lazy"><figcaption>画面 00:29</figcaption></figure>
+<p><span class="tx">与其在卷积神经网络中选择一个你想使用的卷积核尺寸。</span><span class="ts">00:33</span></p>
+<figure class="shot"><img src="img/P116/kf004.jpg" alt="画面 00:35" loading="lazy"><figcaption>画面 00:35</figcaption></figure>
+<p><span class="tx">乃至选择你是否需要一个卷积层还是一个池化层。</span><span class="ts">00:37</span></p>
+<figure class="shot"><img src="img/P116/kf005.jpg" alt="画面 00:39" loading="lazy"><figcaption>画面 00:39</figcaption></figure>
+<p><span class="tx">让我们来全部都做吧。那么如果你可以使用1*1卷积核。</span><span class="ts">00:41</span></p>
+<figure class="shot"><img src="img/P116/kf006.jpg" alt="画面 00:43" loading="lazy"><figcaption>画面 00:43</figcaption></figure>
+<p><span class="tx">则会输出28*28的一个结果。</span><span class="ts">00:47</span></p>
+<figure class="shot"><img src="img/P116/kf007.jpg" alt="画面 00:49" loading="lazy"><figcaption>画面 00:49</figcaption></figure>
+<p><span class="tx">我们称之为28*28*64大小的输出。</span><span class="ts">00:51</span></p>
+<figure class="shot"><img src="img/P116/kf008.jpg" alt="画面 00:52" loading="lazy"><figcaption>画面 00:52</figcaption></figure>
+<p><span class="tx">也就是如图所示的这个量。</span><span class="ts">00:57</span></p>
+<p><span class="tx">但是也许你也想尝试一个3*3大小的（卷积核），然后结果就是20*20*128。</span><span class="ts">00:59</span></p>
+<figure class="shot"><img src="img/P116/kf009.jpg" alt="画面 01:01" loading="lazy"><figcaption>画面 01:01</figcaption></figure>
+<p><span class="tx">然后你要做的是，把第二个量并列的堆叠在第一个量旁边。</span><span class="ts">01:07</span></p>
+<figure class="shot"><img src="img/P116/kf010.jpg" alt="画面 01:09" loading="lazy"><figcaption>画面 01:09</figcaption></figure>
+<p><span class="tx">并且保证维度是匹配的。</span><span class="ts">01:14</span></p>
+<figure class="shot"><img src="img/P116/kf011.jpg" alt="画面 01:16" loading="lazy"><figcaption>画面 01:16</figcaption></figure>
+<p><span class="tx">让我们使用 same 填充。</span><span class="ts">01:17</span></p>
+<p><span class="tx">所以输出的维度仍然是28*28。</span><span class="ts">01:20</span></p>
+<figure class="shot"><img src="img/P116/kf012.jpg" alt="画面 01:22" loading="lazy"><figcaption>画面 01:22</figcaption></figure>
+<p><span class="tx">输出是与输入的高度和宽度相同的。</span><span class="ts">01:24</span></p>
+<figure class="shot"><img src="img/P116/kf013.jpg" alt="画面 01:26" loading="lazy"><figcaption>画面 01:26</figcaption></figure>
+<p><span class="tx">在本例中的是28*28*128。</span><span class="ts">01:27</span></p>
+<figure class="shot"><img src="img/P116/kf014.jpg" alt="画面 01:29" loading="lazy"><figcaption>画面 01:29</figcaption></figure>
+<p><span class="tx">你也可能会想，我还想要同时使用一些其他的技巧来“对冲”一下。</span><span class="ts">01:32</span></p>
+<figure class="shot"><img src="img/P116/kf015.jpg" alt="画面 01:34" loading="lazy"><figcaption>画面 01:34</figcaption></figure>
+<p><span class="tx">也许5*5的卷积核效果更好。</span><span class="ts">01:35</span></p>
+<p><span class="tx">所以我们也那样做了，进而得到输出结果为28*28*32维。</span><span class="ts">01:37</span></p>
+<figure class="shot"><img src="img/P116/kf016.jpg" alt="画面 01:39" loading="lazy"><figcaption>画面 01:39</figcaption></figure>
+<p><span class="tx">并且再使用 same 填充让维度变得匹配。</span><span class="ts">01:45</span></p>
+<figure class="shot"><img src="img/P116/kf017.jpg" alt="画面 01:47" loading="lazy"><figcaption>画面 01:47</figcaption></figure>
+<p><span class="tx">也许你不希望使用卷基层。</span><span class="ts">01:50</span></p>
+<figure class="shot"><img src="img/P116/kf018.jpg" alt="画面 01:52" loading="lazy"><figcaption>画面 01:52</figcaption></figure>
+<p><span class="tx">那么我们使用池化层，这会导致其他的输出，再把他们堆在一块儿。</span><span class="ts">01:53</span></p>
+<figure class="shot"><img src="img/P116/kf019.jpg" alt="画面 01:55" loading="lazy"><figcaption>画面 01:55</figcaption></figure>
+<figure class="shot"><img src="img/P116/kf020.jpg" alt="画面 01:58" loading="lazy"><figcaption>画面 01:58</figcaption></figure>
+<p><span class="tx">在这里池化的输出为28*28*32。</span><span class="ts">01:59</span></p>
+<figure class="shot"><img src="img/P116/kf021.jpg" alt="画面 02:01" loading="lazy"><figcaption>画面 02:01</figcaption></figure>
+<p><span class="tx">为了使所有的维度匹配。</span><span class="ts">02:06</span></p>
+<p><span class="tx">事实上，你需要为最大池化操作使用“填充”。</span><span class="ts">02:10</span></p>
+<figure class="shot"><img src="img/P116/kf022.jpg" alt="画面 02:12" loading="lazy"><figcaption>画面 02:12</figcaption></figure>
+<p><span class="tx">所以这是一种不一般的池化，因为如果你想。</span><span class="ts">02:13</span></p>
+<figure class="shot"><img src="img/P116/kf023.jpg" alt="画面 02:15" loading="lazy"><figcaption>画面 02:15</figcaption></figure>
+<p><span class="tx">输入图像和输出的大于都是28*28。</span><span class="ts">02:16</span></p>
+<figure class="shot"><img src="img/P116/kf024.jpg" alt="画面 02:18" loading="lazy"><figcaption>画面 02:18</figcaption></figure>
+<p><span class="tx">你要调整所有其他的维度也成为28*28。</span><span class="ts">02:20</span></p>
+<figure class="shot"><img src="img/P116/kf025.jpg" alt="画面 02:22" loading="lazy"><figcaption>画面 02:22</figcaption></figure>
+<p><span class="tx">然后你需要使用 same 填充，并且池化操作中的滑动步幅为1。</span><span class="ts">02:25</span></p>
+<figure class="shot"><img src="img/P116/kf026.jpg" alt="画面 02:27" loading="lazy"><figcaption>画面 02:27</figcaption></figure>
+<p><span class="tx">这一个细节也许现在看起来比较可笑。</span><span class="ts">02:31</span></p>
+<figure class="shot"><img src="img/P116/kf027.jpg" alt="画面 02:33" loading="lazy"><figcaption>画面 02:33</figcaption></figure>
+<p><span class="tx">但是让我们先继续讲下去。</span><span class="ts">02:35</span></p>
+<p><span class="tx">最后我们会让所有部分正常工作起来。</span><span class="ts">02:36</span></p>
+<figure class="shot"><img src="img/P116/kf028.jpg" alt="画面 02:37" loading="lazy"><figcaption>画面 02:37</figcaption></figure>
+<p><span class="tx">但是对于像这样一个 inception 模块。</span><span class="ts">02:40</span></p>
+<figure class="shot"><img src="img/P116/kf029.jpg" alt="画面 02:42" loading="lazy"><figcaption>画面 02:42</figcaption></figure>
+<p><span class="tx">你可以输入一些量并且获得一输出。</span><span class="ts">02:44</span></p>
+<p><span class="tx">在这种情况下，我想，如果你把所有这些数字加起来。</span><span class="ts">02:47</span></p>
+<figure class="shot"><img src="img/P116/kf030.jpg" alt="画面 02:51" loading="lazy"><figcaption>画面 02:51</figcaption></figure>
+<p><span class="tx">（这应该是口误，根据幻灯片，应该是192。</span><span class="ts">02:55</span></p>
+<figure class="shot"><img src="img/P116/kf031.jpg" alt="画面 02:57" loading="lazy"><figcaption>画面 02:57</figcaption></figure>
+<figure class="shot"><img src="img/P116/kf032.jpg" alt="画面 03:04" loading="lazy"><figcaption>画面 03:04</figcaption></figure>
+<p><span class="tx">这是 inception 网络的核心。</span><span class="ts">03:07</span></p>
+<figure class="shot"><img src="img/P116/kf033.jpg" alt="画面 03:20" loading="lazy"><figcaption>画面 03:20</figcaption></figure>
+<p><span class="tx">并且这个网络最基础的一个特点就是。</span><span class="ts">03:21</span></p>
+<figure class="shot"><img src="img/P116/kf034.jpg" alt="画面 03:23" loading="lazy"><figcaption>画面 03:23</figcaption></figure>
+<p><span class="tx">你不用去只挑选一个卷积核的大小或者是 pooling。</span><span class="ts">03:24</span></p>
+<figure class="shot"><img src="img/P116/kf035.jpg" alt="画面 03:26" loading="lazy"><figcaption>画面 03:26</figcaption></figure>
+<p><span class="tx">你可以所有可能都做然后把所有的输出结果都连接起来。</span><span class="ts">03:30</span></p>
+<figure class="shot"><img src="img/P116/kf036.jpg" alt="画面 03:32" loading="lazy"><figcaption>画面 03:32</figcaption></figure>
+<p><span class="tx">然后让神经网络去学习它想要用到的参数。</span><span class="ts">03:34</span></p>
+<figure class="shot"><img src="img/P116/kf037.jpg" alt="画面 03:36" loading="lazy"><figcaption>画面 03:36</figcaption></figure>
+<p><span class="tx">以及它想要用到的卷积核大小。</span><span class="ts">03:37</span></p>
+<figure class="shot"><img src="img/P116/kf038.jpg" alt="画面 03:39" loading="lazy"><figcaption>画面 03:39</figcaption></figure>
+<p><span class="tx">但是这里会出现一个关于我们现在说的。</span><span class="ts">03:41</span></p>
+<p><span class="tx">计算成本问题。</span><span class="ts">03:45</span></p>
+<figure class="shot"><img src="img/P116/kf039.jpg" alt="画面 03:45" loading="lazy"><figcaption>画面 03:45</figcaption></figure>
+<p><span class="tx">我们来看一下使用这个5x5的卷积核导致的。</span><span class="ts">03:49</span></p>
+<figure class="shot"><img src="img/P116/kf040.jpg" alt="画面 03:51" loading="lazy"><figcaption>画面 03:51</figcaption></figure>
+<p><span class="tx">计算成本是多少。</span><span class="ts">03:55</span></p>
+<p><span class="tx">我们只关注5x5的卷积核。</span><span class="ts">03:57</span></p>
+<figure class="shot"><img src="img/P116/kf041.jpg" alt="画面 03:59" loading="lazy"><figcaption>画面 03:59</figcaption></figure>
+<p><span class="tx">我们现在有一个28x28x192大小的输入。</span><span class="ts">04:03</span></p>
+<figure class="shot"><img src="img/P116/kf042.jpg" alt="画面 04:05" loading="lazy"><figcaption>画面 04:05</figcaption></figure>
+<p><span class="tx">然后你使用32个5x5的卷积核使用 same 填充然后输出一个28x28x32的张量。</span><span class="ts">04:07</span></p>
+<figure class="shot"><img src="img/P116/kf043.jpg" alt="画面 04:09" loading="lazy"><figcaption>画面 04:09</figcaption></figure>
+<figure class="shot"><img src="img/P116/kf044.jpg" alt="画面 04:13" loading="lazy"><figcaption>画面 04:13</figcaption></figure>
+<p><span class="tx">在之前的那一个幻灯片我把它画成了紫色并且很窄。</span><span class="ts">04:15</span></p>
+<figure class="shot"><img src="img/P116/kf045.jpg" alt="画面 04:17" loading="lazy"><figcaption>画面 04:17</figcaption></figure>
+<p><span class="tx">而我在这里就将它画成一个普通的立方体。</span><span class="ts">04:19</span></p>
+<figure class="shot"><img src="img/P116/kf046.jpg" alt="画面 04:21" loading="lazy"><figcaption>画面 04:21</figcaption></figure>
+<p><span class="tx">所以，让我们现在来看一下获得这个28x28x32输出的计算成本。</span><span class="ts">04:23</span></p>
+<figure class="shot"><img src="img/P116/kf047.jpg" alt="画面 04:25" loading="lazy"><figcaption>画面 04:25</figcaption></figure>
+<p><span class="tx">你有32个卷积核，因为你有32个通道。</span><span class="ts">04:31</span></p>
+<figure class="shot"><img src="img/P116/kf048.jpg" alt="画面 04:33" loading="lazy"><figcaption>画面 04:33</figcaption></figure>
+<p><span class="tx">然后每一个卷积核大小将是5x5x192。</span><span class="ts">04:39</span></p>
+<figure class="shot"><img src="img/P116/kf049.jpg" alt="画面 04:41" loading="lazy"><figcaption>画面 04:41</figcaption></figure>
+<p><span class="tx">那么输出张量的大小将是28x28x32。</span><span class="ts">04:45</span></p>
+<figure class="shot"><img src="img/P116/kf050.jpg" alt="画面 04:47" loading="lazy"><figcaption>画面 04:47</figcaption></figure>
+<p><span class="tx">所以你需要算28×28x32这么多的数。</span><span class="ts">04:49</span></p>
+<figure class="shot"><img src="img/P116/kf051.jpg" alt="画面 04:51" loading="lazy"><figcaption>画面 04:51</figcaption></figure>
+<p><span class="tx">所以每一个你都需要做这么多乘法。</span><span class="ts">04:54</span></p>
+<figure class="shot"><img src="img/P116/kf052.jpg" alt="画面 04:56" loading="lazy"><figcaption>画面 04:56</figcaption></figure>
+<p><span class="tx">所以你做乘法的总数。</span><span class="ts">05:02</span></p>
+<p><span class="tx">就是你算每一个输出所需的乘法次数。</span><span class="ts">05:04</span></p>
+<p><span class="tx">乘以你的输出数。</span><span class="ts">05:07</span></p>
+<figure class="shot"><img src="img/P116/kf053.jpg" alt="画面 05:09" loading="lazy"><figcaption>画面 05:09</figcaption></figure>
+<p><span class="tx">你乘完这一串数字以后。</span><span class="ts">05:13</span></p>
+<p><span class="tx">结果等于1.2亿。</span><span class="ts">05:16</span></p>
+<p><span class="tx">虽然你可以在现代的计算机里做1.2亿次乘法运算。</span><span class="ts">05:19</span></p>
+<figure class="shot"><img src="img/P116/kf054.jpg" alt="画面 05:21" loading="lazy"><figcaption>画面 05:21</figcaption></figure>
+<p><span class="tx">但是这个计算成本还是相当大的。</span><span class="ts">05:25</span></p>
+<figure class="shot"><img src="img/P116/kf055.jpg" alt="画面 05:27" loading="lazy"><figcaption>画面 05:27</figcaption></figure>
+<p><span class="tx">在下一个幻灯片里，你将会看到。</span><span class="ts">05:28</span></p>
+<figure class="shot"><img src="img/P116/kf056.jpg" alt="画面 05:30" loading="lazy"><figcaption>画面 05:30</figcaption></figure>
+<p><span class="tx">通过使用你之前学过的。</span><span class="ts">05:33</span></p>
+<p><span class="tx">1x1卷积运算，这能够降低计算成本到大约1/10左右。</span><span class="ts">05:35</span></p>
+<figure class="shot"><img src="img/P116/kf057.jpg" alt="画面 05:37" loading="lazy"><figcaption>画面 05:37</figcaption></figure>
+<p><span class="tx">从1.2亿次乘法运算到它的1/10。</span><span class="ts">05:39</span></p>
+<figure class="shot"><img src="img/P116/kf058.jpg" alt="画面 05:41" loading="lazy"><figcaption>画面 05:41</figcaption></figure>
+<p><span class="tx">请记住1.2亿这个数字。</span><span class="ts">05:45</span></p>
+<figure class="shot"><img src="img/P116/kf059.jpg" alt="画面 05:47" loading="lazy"><figcaption>画面 05:47</figcaption></figure>
+<p><span class="tx">以便和下一张幻灯片中的数字进行比较。</span><span class="ts">05:49</span></p>
+<figure class="shot"><img src="img/P116/kf060.jpg" alt="画面 05:51" loading="lazy"><figcaption>画面 05:51</figcaption></figure>
+<p><span class="tx">接下来我们就讲另一种结构。</span><span class="ts">05:53</span></p>
+<figure class="shot"><img src="img/P116/kf061.jpg" alt="画面 05:55" loading="lazy"><figcaption>画面 05:55</figcaption></figure>
+<p><span class="tx">它同样接受28x28x192的输入并且输出大小为28x28x32。</span><span class="ts">05:59</span></p>
+<figure class="shot"><img src="img/P116/kf062.jpg" alt="画面 06:01" loading="lazy"><figcaption>画面 06:01</figcaption></figure>
+<p><span class="tx">你仍将输入28x28x192的向量。</span><span class="ts">06:03</span></p>
+<p><span class="tx">但紧接着用1×1的卷积运算将通道的个数从192减小为16。</span><span class="ts">06:06</span></p>
+<figure class="shot"><img src="img/P116/kf063.jpg" alt="画面 06:08" loading="lazy"><figcaption>画面 06:08</figcaption></figure>
+<figure class="shot"><img src="img/P116/kf064.jpg" alt="画面 06:11" loading="lazy"><figcaption>画面 06:11</figcaption></figure>
+<p><span class="tx">然后我们用这个相对较小的量。</span><span class="ts">06:15</span></p>
+<figure class="shot"><img src="img/P116/kf065.jpg" alt="画面 06:17" loading="lazy"><figcaption>画面 06:17</figcaption></figure>
+<p><span class="tx">去做5x5的卷积运算并得出最终结果。</span><span class="ts">06:18</span></p>
+<p><span class="tx">注意第一种方法和第二种方法的输入和输出的维度都是相同的。</span><span class="ts">06:22</span></p>
+<figure class="shot"><img src="img/P116/kf066.jpg" alt="画面 06:24" loading="lazy"><figcaption>画面 06:24</figcaption></figure>
+<p><span class="tx">两种方法中，你都是输入28x28x192，然后输出28x28x32。</span><span class="ts">06:25</span></p>
+<figure class="shot"><img src="img/P116/kf067.jpg" alt="画面 06:27" loading="lazy"><figcaption>画面 06:27</figcaption></figure>
+<p><span class="tx">第二种和第一种一样。</span><span class="ts">06:32</span></p>
+<p><span class="tx">但是第二种方法中，我们先将这个较大的输入。</span><span class="ts">06:34</span></p>
+<figure class="shot"><img src="img/P116/kf068.jpg" alt="画面 06:36" loading="lazy"><figcaption>画面 06:36</figcaption></figure>
+<p><span class="tx">减小成一个较小的中间值。</span><span class="ts">06:38</span></p>
+<figure class="shot"><img src="img/P116/kf069.jpg" alt="画面 06:40" loading="lazy"><figcaption>画面 06:40</figcaption></figure>
+<p><span class="tx">也就是这个只有16个通道而不是192个通道。</span><span class="ts">06:43</span></p>
+<figure class="shot"><img src="img/P116/kf070.jpg" alt="画面 06:45" loading="lazy"><figcaption>画面 06:45</figcaption></figure>
+<p><span class="tx">有时，我们会把中间的这个层叫做瓶颈层。</span><span class="ts">06:47</span></p>
+<figure class="shot"><img src="img/P116/kf071.jpg" alt="画面 06:49" loading="lazy"><figcaption>画面 06:49</figcaption></figure>
+<p><span class="tx">我猜啊，这是因为瓶颈是东西中最细的那个部分。</span><span class="ts">06:54</span></p>
+<figure class="shot"><img src="img/P116/kf072.jpg" alt="画面 06:56" loading="lazy"><figcaption>画面 06:56</figcaption></figure>
+<p><span class="tx">所以我想如果你有一个像这样的玻璃瓶。</span><span class="ts">07:00</span></p>
+<figure class="shot"><img src="img/P116/kf073.jpg" alt="画面 07:02" loading="lazy"><figcaption>画面 07:02</figcaption></figure>
+<p><span class="tx">然后这个是瓶塞。</span><span class="ts">07:05</span></p>
+<figure class="shot"><img src="img/P116/kf074.jpg" alt="画面 07:07" loading="lazy"><figcaption>画面 07:07</figcaption></figure>
+<p><span class="tx">那么瓶颈就是这个细细的部分。</span><span class="ts">07:10</span></p>
+<figure class="shot"><img src="img/P116/kf075.jpg" alt="画面 07:12" loading="lazy"><figcaption>画面 07:12</figcaption></figure>
+<p><span class="tx">所以，一样的道理，瓶颈层也是这个网络中最小的部分。</span><span class="ts">07:14</span></p>
+<figure class="shot"><img src="img/P116/kf076.jpg" alt="画面 07:16" loading="lazy"><figcaption>画面 07:16</figcaption></figure>
+<p><span class="tx">在这里，我们将输入在变大前缩小。</span><span class="ts">07:18</span></p>
+<figure class="shot"><img src="img/P116/kf077.jpg" alt="画面 07:20" loading="lazy"><figcaption>画面 07:20</figcaption></figure>
+<p><span class="tx">现在，我们再来看一下这次的计算成本。</span><span class="ts">07:23</span></p>
+<figure class="shot"><img src="img/P116/kf078.jpg" alt="画面 07:25" loading="lazy"><figcaption>画面 07:25</figcaption></figure>
+<p><span class="tx">我们有16个卷积核。</span><span class="ts">07:27</span></p>
+<p><span class="tx">去调用这个1x1的卷积运算。</span><span class="ts">07:31</span></p>
+<p><span class="tx">每一个卷积核将会是1x1x192这么大。</span><span class="ts">07:33</span></p>
+<p><span class="tx">这里的192对应输入层里的192。</span><span class="ts">07:38</span></p>
+<figure class="shot"><img src="img/P116/kf079.jpg" alt="画面 07:40" loading="lazy"><figcaption>画面 07:40</figcaption></figure>
+<p><span class="tx">那么生成这个28x28x16瓶颈层的计算成本。</span><span class="ts">07:41</span></p>
+<figure class="shot"><img src="img/P116/kf080.jpg" alt="画面 07:43" loading="lazy"><figcaption>画面 07:43</figcaption></figure>
+<p><span class="tx">将会是。</span><span class="ts">07:44</span></p>
+<p><span class="tx">你需要这么多输出，对吧。</span><span class="ts">07:46</span></p>
+<p><span class="tx">然后每一个你都需要做192次乘法。</span><span class="ts">07:49</span></p>
+<p><span class="tx">我能写成1x1x192，对吧。</span><span class="ts">07:55</span></p>
+<figure class="shot"><img src="img/P116/kf081.jpg" alt="画面 07:57" loading="lazy"><figcaption>画面 07:57</figcaption></figure>
+<p><span class="tx">如果你把这些数乘起来。</span><span class="ts">07:59</span></p>
+<p><span class="tx">那么结果是240万。</span><span class="ts">08:01</span></p>
+<p><span class="tx">那么第二个运算的计算成本大概多大呢？</span><span class="ts">08:05</span></p>
+<p><span class="tx">这个是第一个卷积层的计算成本。</span><span class="ts">08:06</span></p>
+<figure class="shot"><img src="img/P116/kf082.jpg" alt="画面 08:08" loading="lazy"><figcaption>画面 08:08</figcaption></figure>
+<p><span class="tx">那么第二个运算的成本..额。</span><span class="ts">08:12</span></p>
+<figure class="shot"><img src="img/P116/kf083.jpg" alt="画面 08:14" loading="lazy"><figcaption>画面 08:14</figcaption></figure>
+<p><span class="tx">你有这么多输出。</span><span class="ts">08:16</span></p>
+<p><span class="tx">然后每一个输出你都需要调用一个5x5x16的卷积核。</span><span class="ts">08:20</span></p>
+<figure class="shot"><img src="img/P116/kf084.jpg" alt="画面 08:22" loading="lazy"><figcaption>画面 08:22</figcaption></figure>
+<figure class="shot"><img src="img/P116/kf085.jpg" alt="画面 08:31" loading="lazy"><figcaption>画面 08:31</figcaption></figure>
+<p><span class="tx">然后相乘....结果是1000万。</span><span class="ts">08:32</span></p>
+<p><span class="tx">所以总的计算成本大概是240万加上1千万。</span><span class="ts">08:37</span></p>
+<figure class="shot"><img src="img/P116/kf086.jpg" alt="画面 08:39" loading="lazy"><figcaption>画面 08:39</figcaption></figure>
+<p><span class="tx">1240万次乘法。</span><span class="ts">08:42</span></p>
+<figure class="shot"><img src="img/P116/kf087.jpg" alt="画面 08:44" loading="lazy"><figcaption>画面 08:44</figcaption></figure>
+<p><span class="tx">然后你和我们第一种方法的计算成本比较。</span><span class="ts">08:45</span></p>
+<figure class="shot"><img src="img/P116/kf088.jpg" alt="画面 08:47" loading="lazy"><figcaption>画面 08:47</figcaption></figure>
+<p><span class="tx">就会发现，运算成本从1.2亿次运算。</span><span class="ts">08:48</span></p>
+<figure class="shot"><img src="img/P116/kf089.jpg" alt="画面 08:50" loading="lazy"><figcaption>画面 08:50</figcaption></figure>
+<p><span class="tx">减小到了大概1240万次运算。</span><span class="ts">08:54</span></p>
+<p><span class="tx">大概是第一个方法的1/10。</span><span class="ts">08:56</span></p>
+<figure class="shot"><img src="img/P116/kf090.jpg" alt="画面 08:56" loading="lazy"><figcaption>画面 08:56</figcaption></figure>
+<p><span class="tx">然后在第二种方法中，你相加的次数。</span><span class="ts">09:00</span></p>
+<figure class="shot"><img src="img/P116/kf091.jpg" alt="画面 09:02" loading="lazy"><figcaption>画面 09:02</figcaption></figure>
+<p><span class="tx">和你相乘的次数差不多。</span><span class="ts">09:03</span></p>
+<figure class="shot"><img src="img/P116/kf092.jpg" alt="画面 09:05" loading="lazy"><figcaption>画面 09:05</figcaption></figure>
+<p><span class="tx">所以这就是为什么我只计算了相乘的次数。</span><span class="ts">09:07</span></p>
+<figure class="shot"><img src="img/P116/kf093.jpg" alt="画面 09:09" loading="lazy"><figcaption>画面 09:09</figcaption></figure>
+<p><span class="tx">所以，我们总结一下：如果你在建立一个卷积网络层。</span><span class="ts">09:11</span></p>
+<p><span class="tx">并且你不想去决定。</span><span class="ts">09:14</span></p>
+<p><span class="tx">到底是用1x1。</span><span class="ts">09:17</span></p>
+<p><span class="tx">3x3还是5x5的卷积核或者是否使用的 pooling。</span><span class="ts">09:18</span></p>
+<p><span class="tx">那么就用这个 inception 模型，它会做所有的工作。</span><span class="ts">09:21</span></p>
+<p><span class="tx">并会将所有的结果都连接起来。</span><span class="ts">09:24</span></p>
+<p><span class="tx">然后我们讨论了计算成本的问题。</span><span class="ts">09:26</span></p>
+<p><span class="tx">在这堂课里你看到了1×1卷积运算。</span><span class="ts">09:29</span></p>
+<p><span class="tx">是如何生成了一个瓶颈层。</span><span class="ts">09:33</span></p>
+<p><span class="tx">并且显著降低计算成本的。</span><span class="ts">09:35</span></p>
+<p><span class="tx">你现在可能会有疑问。</span><span class="ts">09:39</span></p>
+<p><span class="tx">你可能会问：如此剧烈地缩小特征表示的大小。</span><span class="ts">09:40</span></p>
+<p><span class="tx">会不会影响神经网路的性能。</span><span class="ts">09:44</span></p>
+<p><span class="tx">答案就是：如果你只要合理地去实现这个瓶颈层。</span><span class="ts">09:47</span></p>
+<p><span class="tx">你既可以缩小输入张量的维度。</span><span class="ts">09:53</span></p>
+<p><span class="tx">又不会影响到整体的性能。</span><span class="ts">09:57</span></p>
+<p><span class="tx">还能给你节省计算成本。</span><span class="ts">10:00</span></p>
+<p><span class="tx">所以这些就是 inception 模型的一些关键点。</span><span class="ts">10:02</span></p>
+<p><span class="tx">让我们将这些放在一起。</span><span class="ts">10:08</span></p>
+<p><span class="tx">然后在下一个视频中你会看到一个完整的 inception 网络是怎样的。</span><span class="ts">10:10</span></p>
+</main>
+<nav class="pager"><a href="P115.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P117.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 141 个带时间戳的段落、93 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P115.html" title="上一讲">↑</a><a href="P117.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 31 讲 3.8 激活函数的导数 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程一 神经网络和深度学习</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 31 讲 3.8 激活函数的导数</h1>
+<p class="lead"><span>课程一 神经网络和深度学习</span><span>第三周</span><span>7:57</span><span>分 P 31</span><span>94 段</span><span>56 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P030.html">← 上一讲</a><span class="mid">第 31 / 184 讲</span><a class="next" href="P032.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">当你在神经网络中用反向传播算法时，你需要。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P031/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">计算激活函数的导数（斜率。</span><span class="ts">00:03</span></p>
+<p><span class="tx">那就让我们一起看看有哪些可选择的激活函数。</span><span class="ts">00:08</span></p>
+<p><span class="tx">而又该怎样计算这些函数的斜率。</span><span class="ts">00:10</span></p>
+<p><span class="tx">这是大家都熟知的 sigmoid 激活函数。</span><span class="ts">00:15</span></p>
+<figure class="shot"><img src="img/P031/kf002.jpg" alt="画面 00:17" loading="lazy"><figcaption>画面 00:17</figcaption></figure>
+<p><span class="tx">所以给定 z 一个任意值比如这个值这个函数将。</span><span class="ts">00:19</span></p>
+<figure class="shot"><img src="img/P031/kf003.jpg" alt="画面 00:21" loading="lazy"><figcaption>画面 00:21</figcaption></figure>
+<p><span class="tx">给出对应的某个斜率，或者某个导数。</span><span class="ts">00:23</span></p>
+<figure class="shot"><img src="img/P031/kf004.jpg" alt="画面 00:25" loading="lazy"><figcaption>画面 00:25</figcaption></figure>
+<p><span class="tx">如果你在那里画一条短线，以短线为弦的小三角形的高与底边的比值就是斜率。</span><span class="ts">00:28</span></p>
+<figure class="shot"><img src="img/P031/kf005.jpg" alt="画面 00:30" loading="lazy"><figcaption>画面 00:30</figcaption></figure>
+<p><span class="tx">所以如果 g（z)是 Sigmoid 函数，那么函数的斜率就是 d/dzg（z)。</span><span class="ts">00:33</span></p>
+<figure class="shot"><img src="img/P031/kf006.jpg" alt="画面 00:35" loading="lazy"><figcaption>画面 00:35</figcaption></figure>
+<p><span class="tx">我们通过计算得到 g（x）在 z 值上的斜率。</span><span class="ts">00:37</span></p>
+<figure class="shot"><img src="img/P031/kf007.jpg" alt="画面 00:39" loading="lazy"><figcaption>画面 00:39</figcaption></figure>
+<p><span class="tx">如果你对微积分十分熟悉并且知道怎样计算导数。</span><span class="ts">00:49</span></p>
+<figure class="shot"><img src="img/P031/kf008.jpg" alt="画面 00:51" loading="lazy"><figcaption>画面 00:51</figcaption></figure>
+<p><span class="tx">如果对 sigmoid 函数求导。</span><span class="ts">00:54</span></p>
+<figure class="shot"><img src="img/P031/kf009.jpg" alt="画面 00:56" loading="lazy"><figcaption>画面 00:56</figcaption></figure>
+<p><span class="tx">可以导出和这里一样的公式。</span><span class="ts">00:57</span></p>
+<p><span class="tx">再一次声明，我不会在这里做演算步骤。</span><span class="ts">01:00</span></p>
+<figure class="shot"><img src="img/P031/kf010.jpg" alt="画面 01:02" loading="lazy"><figcaption>画面 01:02</figcaption></figure>
+<p><span class="tx">但如果你熟悉微积分。</span><span class="ts">01:03</span></p>
+<p><span class="tx">可以随意暂停视频，尝试自己证明求导过程。</span><span class="ts">01:05</span></p>
+<figure class="shot"><img src="img/P031/kf011.jpg" alt="画面 01:07" loading="lazy"><figcaption>画面 01:07</figcaption></figure>
+<figure class="shot"><img src="img/P031/kf012.jpg" alt="画面 01:11" loading="lazy"><figcaption>画面 01:11</figcaption></figure>
+<p><span class="tx">让我们对这个表达式做个完整性检查看是否合理。</span><span class="ts">01:17</span></p>
+<figure class="shot"><img src="img/P031/kf013.jpg" alt="画面 01:19" loading="lazy"><figcaption>画面 01:19</figcaption></figure>
+<p><span class="tx">首先，如果 z 非常大，假如 z=10,。</span><span class="ts">01:22</span></p>
+<figure class="shot"><img src="img/P031/kf014.jpg" alt="画面 01:24" loading="lazy"><figcaption>画面 01:24</figcaption></figure>
+<p><span class="tx">“那么 g（z）将接近于1，并且。</span><span class="ts">01:25</span></p>
+<p><span class="tx">左边的公式告诉我们 d/dzg（z）的值接近于 g（z。</span><span class="ts">01:31</span></p>
+<figure class="shot"><img src="img/P031/kf015.jpg" alt="画面 01:33" loading="lazy"><figcaption>画面 01:33</figcaption></figure>
+<figure class="shot"><img src="img/P031/kf016.jpg" alt="画面 01:41" loading="lazy"><figcaption>画面 01:41</figcaption></figure>
+<p><span class="tx">因此非常接近于0。</span><span class="ts">01:44</span></p>
+<p><span class="tx">因为当 z 值非常大时，斜率接近于0。（这确实是正确的。</span><span class="ts">01:47</span></p>
+<figure class="shot"><img src="img/P031/kf017.jpg" alt="画面 01:49" loading="lazy"><figcaption>画面 01:49</figcaption></figure>
+<p><span class="tx">这确实是正确的，因为当 z 值非常大时，斜率接近于0。</span><span class="ts">01:50</span></p>
+<p><span class="tx">那左边的公式告诉我们。</span><span class="ts">01:54</span></p>
+<figure class="shot"><img src="img/P031/kf018.jpg" alt="画面 01:58" loading="lazy"><figcaption>画面 01:58</figcaption></figure>
+<p><span class="tx">所以这也非常接近于0，这也是正确的。</span><span class="ts">02:00</span></p>
+<figure class="shot"><img src="img/P031/kf019.jpg" alt="画面 02:02" loading="lazy"><figcaption>画面 02:02</figcaption></figure>
+<p><span class="tx">最后如果 z 等于0，那么 g（z)等于0.5。</span><span class="ts">02:05</span></p>
+<figure class="shot"><img src="img/P031/kf020.jpg" alt="画面 02:07" loading="lazy"><figcaption>画面 02:07</figcaption></figure>
+<p><span class="tx">所以这也非常接近于0，这也是正确的。</span><span class="ts">02:08</span></p>
+<p><span class="tx">最后如果 z 等于0，那么 g（z）等于0.5。</span><span class="ts">02:11</span></p>
+<p><span class="tx">因此导数等于0.5乘以（1-0.5)。</span><span class="ts">02:20</span></p>
+<figure class="shot"><img src="img/P031/kf021.jpg" alt="画面 02:22" loading="lazy"><figcaption>画面 02:22</figcaption></figure>
+<p><span class="tx">导数值等于1/4。</span><span class="ts">02:27</span></p>
+<p><span class="tx">这也是当 z 等于0时导数的正确取值。</span><span class="ts">02:29</span></p>
+<p><span class="tx">或者说函数的斜率。</span><span class="ts">02:33</span></p>
+<p><span class="tx">(盒合)再介绍一点标记上的问题。</span><span class="ts">02:37</span></p>
+<figure class="shot"><img src="img/P031/kf022.jpg" alt="画面 02:39" loading="lazy"><figcaption>画面 02:39</figcaption></figure>
+<p><span class="tx">有时代替 d/dzg（z)这种写法。</span><span class="ts">02:40</span></p>
+<figure class="shot"><img src="img/P031/kf023.jpg" alt="画面 02:42" loading="lazy"><figcaption>画面 02:42</figcaption></figure>
+<p><span class="tx">所以在微积分中，之=。</span><span class="ts">02:47</span></p>
+<figure class="shot"><img src="img/P031/kf024.jpg" alt="画面 02:49" loading="lazy"><figcaption>画面 02:49</figcaption></figure>
+<p><span class="tx">代表对函数 g 求对输入变量 z 的求导。</span><span class="ts">02:53</span></p>
+<figure class="shot"><img src="img/P031/kf025.jpg" alt="画面 02:55" loading="lazy"><figcaption>画面 02:55</figcaption></figure>
+<p><span class="tx">在神经网络中，我们令 a 等于 g（z)。</span><span class="ts">03:02</span></p>
+<figure class="shot"><img src="img/P031/kf026.jpg" alt="画面 03:04" loading="lazy"><figcaption>画面 03:04</figcaption></figure>
+<p><span class="tx">那么这里也可以简写为 a 乘以（1-a）。</span><span class="ts">03:11</span></p>
+<figure class="shot"><img src="img/P031/kf027.jpg" alt="画面 03:13" loading="lazy"><figcaption>画面 03:13</figcaption></figure>
+<p><span class="tx">所以书写上有时。</span><span class="ts">03:18</span></p>
+<p><span class="tx">你会看到 g（z）等于 a 乘以(1-a）。</span><span class="ts">03:20</span></p>
+<figure class="shot"><img src="img/P031/kf028.jpg" alt="画面 03:22" loading="lazy"><figcaption>画面 03:22</figcaption></figure>
+<p><span class="tx">那就说明，g 这个表达式。</span><span class="ts">03:26</span></p>
+<p><span class="tx">即表示导数，就等于这边的式子。</span><span class="ts">03:31</span></p>
+<p><span class="tx">1然后这个公式的优点在于如果你已经计算出了 a 的值。</span><span class="ts">03:32</span></p>
+<p><span class="tx">那么通过这个表达式，你可以很快算出。</span><span class="ts">03:34</span></p>
+<figure class="shot"><img src="img/P031/kf029.jpg" alt="画面 03:36" loading="lazy"><figcaption>画面 03:36</figcaption></figure>
+<p><span class="tx">g 的斜率。</span><span class="ts">03:39</span></p>
+<p><span class="tx">好了，所以这就是 sigmoid 激活函数的导数。</span><span class="ts">03:41</span></p>
+<figure class="shot"><img src="img/P031/kf030.jpg" alt="画面 03:43" loading="lazy"><figcaption>画面 03:43</figcaption></figure>
+<p><span class="tx">现在我们来看 tanh 激活函数。</span><span class="ts">03:48</span></p>
+<figure class="shot"><img src="img/P031/kf031.jpg" alt="画面 03:51" loading="lazy"><figcaption>画面 03:51</figcaption></figure>
+<p><span class="tx">和前面的讨论相似，d/dzg（z)的定义。</span><span class="ts">03:52</span></p>
+<p><span class="tx">就是 g（z)在特定 z 点上的斜率。</span><span class="ts">03:54</span></p>
+<p><span class="tx">观察一下双曲正切函数的例子。</span><span class="ts">03:58</span></p>
+<p><span class="tx">如果你微积分学得不错，你就可以求导。</span><span class="ts">04:05</span></p>
+<figure class="shot"><img src="img/P031/kf032.jpg" alt="画面 04:07" loading="lazy"><figcaption>画面 04:07</figcaption></figure>
+<p><span class="tx">并证明这个式子可以简化为这个式子。</span><span class="ts">04:13</span></p>
+<figure class="shot"><img src="img/P031/kf033.jpg" alt="画面 04:15" loading="lazy"><figcaption>画面 04:15</figcaption></figure>
+<p><span class="tx">我们可以用之前的写法。</span><span class="ts">04:16</span></p>
+<p><span class="tx">称这个为 g（z)。</span><span class="ts">04:22</span></p>
+<p><span class="tx">你可以去检查这个式子有没有错。</span><span class="ts">04:28</span></p>
+<figure class="shot"><img src="img/P031/kf034.jpg" alt="画面 04:33" loading="lazy"><figcaption>画面 04:33</figcaption></figure>
+<p><span class="tx">这是从+1到-1的函数。</span><span class="ts">04:34</span></p>
+<p><span class="tx">那么根据这个公式，g（z）大概就是1-1^2，即为0。</span><span class="ts">04:38</span></p>
+<p><span class="tx">那么根据这个公式，g（z)。</span><span class="ts">04:45</span></p>
+<p><span class="tx">大概就是1-1个2，即为0。</span><span class="ts">04:47</span></p>
+<figure class="shot"><img src="img/P031/kf035.jpg" alt="画面 04:47" loading="lazy"><figcaption>画面 04:47</figcaption></figure>
+<p><span class="tx">所以如果 z 非常大，斜率就接近于0。</span><span class="ts">04:49</span></p>
+<p><span class="tx">相对地，如果 z 非常小，比如 z=-10。</span><span class="ts">04:54</span></p>
+<p><span class="tx">也就是约等于1-1，约等于0。</span><span class="ts">05:09</span></p>
+<p><span class="tx">从而斜率就等于1。</span><span class="ts">05:19</span></p>
+<p><span class="tx">这就是 z=0时的斜率。</span><span class="ts">05:22</span></p>
+<p><span class="tx">总而言之，如果 a=g（z)，如果 a 等于这个 tanh（z)。</span><span class="ts">05:26</span></p>
+<p><span class="tx">那么导数 g（z）就等于1-a^2。</span><span class="ts">05:28</span></p>
+<figure class="shot"><img src="img/P031/kf036.jpg" alt="画面 05:28" loading="lazy"><figcaption>画面 05:28</figcaption></figure>
+<p><span class="tx">那么再次，如果你已经算出了 a 的值。</span><span class="ts">05:30</span></p>
+<figure class="shot"><img src="img/P031/kf037.jpg" alt="画面 05:32" loading="lazy"><figcaption>画面 05:32</figcaption></figure>
+<p><span class="tx">你可以用这个式子来很快算出导数。</span><span class="ts">05:35</span></p>
+<figure class="shot"><img src="img/P031/kf038.jpg" alt="画面 05:37" loading="lazy"><figcaption>画面 05:37</figcaption></figure>
+<p><span class="tx">最后，我们来看看如何计算 ReLU 的导数。</span><span class="ts">05:39</span></p>
+<figure class="shot"><img src="img/P031/kf039.jpg" alt="画面 05:41" loading="lazy"><figcaption>画面 05:41</figcaption></figure>
+<p><span class="tx">以及带泄漏的 ReLU 激活函数的导数。</span><span class="ts">05:47</span></p>
+<figure class="shot"><img src="img/P031/kf040.jpg" alt="画面 05:49" loading="lazy"><figcaption>画面 05:49</figcaption></figure>
+<figure class="shot"><img src="img/P031/kf041.jpg" alt="画面 05:54" loading="lazy"><figcaption>画面 05:54</figcaption></figure>
+<p><span class="tx">那么当 z&lt;0时，导数就是0。</span><span class="ts">05:58</span></p>
+<p><span class="tx">Z&gt;0导数就是1。</span><span class="ts">06:03</span></p>
+<p><span class="tx">七然后在 z 精确等于0处，斜率是没有定义的。</span><span class="ts">06:10</span></p>
+<figure class="shot"><img src="img/P031/kf042.jpg" alt="画面 06:12" loading="lazy"><figcaption>画面 06:12</figcaption></figure>
+<p><span class="tx">但如果你在软件中实现这个算法如果 z 刚好在0处。</span><span class="ts">06:17</span></p>
+<figure class="shot"><img src="img/P031/kf043.jpg" alt="画面 06:19" loading="lazy"><figcaption>画面 06:19</figcaption></figure>
+<p><span class="tx">可能数学上不是百分之百正确。</span><span class="ts">06:20</span></p>
+<p><span class="tx">但实际上是行得通的你可以令导数为1，或者令导数为0。</span><span class="ts">06:22</span></p>
+<figure class="shot"><img src="img/P031/kf044.jpg" alt="画面 06:24" loading="lazy"><figcaption>画面 06:24</figcaption></figure>
+<p><span class="tx">你可以令导数为1，或者令导数为0。</span><span class="ts">06:27</span></p>
+<figure class="shot"><img src="img/P031/kf045.jpg" alt="画面 06:29" loading="lazy"><figcaption>画面 06:29</figcaption></figure>
+<p><span class="tx">如果你对优化领域的术语很熟悉。</span><span class="ts">06:33</span></p>
+<p><span class="tx">七“就变成所谓激活函数 g（z）的次梯度。</span><span class="ts">06:35</span></p>
+<figure class="shot"><img src="img/P031/kf046.jpg" alt="画面 06:37" loading="lazy"><figcaption>画面 06:37</figcaption></figure>
+<p><span class="tx">这样梯度下降法仍然有效。</span><span class="ts">06:40</span></p>
+<p><span class="tx">但你可以这样想，z 精确为0的概率非常小。</span><span class="ts">06:42</span></p>
+<figure class="shot"><img src="img/P031/kf047.jpg" alt="画面 06:46" loading="lazy"><figcaption>画面 06:46</figcaption></figure>
+<p><span class="tx">所以你把 z=0处的导数设为哪个值都无所谓。</span><span class="ts">06:48</span></p>
+<figure class="shot"><img src="img/P031/kf048.jpg" alt="画面 06:50" loading="lazy"><figcaption>画面 06:50</figcaption></figure>
+<p><span class="tx">七所以在实践中，人们一般这么定 z 的导数。</span><span class="ts">06:52</span></p>
+<figure class="shot"><img src="img/P031/kf049.jpg" alt="画面 06:54" loading="lazy"><figcaption>画面 06:54</figcaption></figure>
+<p><span class="tx">七最后，如果你在训练自己的神经网络。</span><span class="ts">07:00</span></p>
+<figure class="shot"><img src="img/P031/kf050.jpg" alt="画面 07:02" loading="lazy"><figcaption>画面 07:02</figcaption></figure>
+<p><span class="tx">使用带泄漏的 ReLU 激活函数时。</span><span class="ts">07:05</span></p>
+<figure class="shot"><img src="img/P031/kf051.jpg" alt="画面 07:07" loading="lazy"><figcaption>画面 07:07</figcaption></figure>
+<figure class="shot"><img src="img/P031/kf052.jpg" alt="画面 07:17" loading="lazy"><figcaption>画面 07:17</figcaption></figure>
+<p><span class="tx">七我们再来看看我们再来看看 z 精确为0时的导数也是没有定义的。</span><span class="ts">07:27</span></p>
+<figure class="shot"><img src="img/P031/kf053.jpg" alt="画面 07:29" loading="lazy"><figcaption>画面 07:29</figcaption></figure>
+<p><span class="tx">但你可以写一段代码去定义这个梯度。</span><span class="ts">07:32</span></p>
+<figure class="shot"><img src="img/P031/kf054.jpg" alt="画面 07:34" loading="lazy"><figcaption>画面 07:34</figcaption></figure>
+<p><span class="tx">令 g（z）等于0.01或1，都是可以的。</span><span class="ts">07:35</span></p>
+<figure class="shot"><img src="img/P031/kf055.jpg" alt="画面 07:37" loading="lazy"><figcaption>画面 07:37</figcaption></figure>
+<p><span class="tx">你的代码都可以运行。</span><span class="ts">07:39</span></p>
+<p><span class="tx">掌握了这些式子，你应该可以计算。</span><span class="ts">07:41</span></p>
+<figure class="shot"><img src="img/P031/kf056.jpg" alt="画面 07:41" loading="lazy"><figcaption>画面 07:41</figcaption></figure>
+<p><span class="tx">你的激活函数的斜率或导数。</span><span class="ts">07:43</span></p>
+<p><span class="tx">现在，你有了这个基础工具。</span><span class="ts">07:45</span></p>
+<p><span class="tx">就可以准备好去学习如何在你的神经网络上实现梯度下降算法了。</span><span class="ts">07:50</span></p>
+<p><span class="tx">让我们来看下一个视频。</span><span class="ts">07:56</span></p>
+</main>
+<nav class="pager"><a href="P030.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P032.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 94 个带时间戳的段落、56 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P030.html" title="上一讲">↑</a><a href="P032.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

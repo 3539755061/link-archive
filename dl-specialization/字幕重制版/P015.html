@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 15 讲 2.9 逻辑回归中的梯度下降法 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程一 神经网络和深度学习</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 15 讲 2.9 逻辑回归中的梯度下降法</h1>
+<p class="lead"><span>课程一 神经网络和深度学习</span><span>第二周</span><span>6:42</span><span>分 P 15</span><span>99 段</span><span>35 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P014.html">← 上一讲</a><span class="mid">第 15 / 184 讲</span><a class="next" href="P016.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">欢迎回来这个视频中。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P015/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">我们将讨论在实现逻辑回归时。</span><span class="ts">00:03</span></p>
+<p><span class="tx">如何计算导数来实现梯度下降。</span><span class="ts">00:05</span></p>
+<p><span class="tx">重点在于。</span><span class="ts">00:09</span></p>
+<p><span class="tx">逻辑回归中。</span><span class="ts">00:12</span></p>
+<p><span class="tx">梯度下降的关键方程。</span><span class="ts">00:14</span></p>
+<p><span class="tx">在这个视频里我将用计算图来进行计算。</span><span class="ts">00:18</span></p>
+<p><span class="tx">我必须承认使用计算图。</span><span class="ts">00:23</span></p>
+<p><span class="tx">对于逻辑回归的梯度下降来说有些大材小用。</span><span class="ts">00:26</span></p>
+<p><span class="tx">但我想通过这种方式。</span><span class="ts">00:30</span></p>
+<p><span class="tx">让你们熟悉这些想法。</span><span class="ts">00:32</span></p>
+<p><span class="tx">希望会对你学习经过神经网络有所帮助。</span><span class="ts">00:34</span></p>
+<p><span class="tx">现在我们深入探讨逻辑回归的梯度下降充分。</span><span class="ts">00:39</span></p>
+<figure class="shot"><img src="img/P015/kf002.jpg" alt="画面 00:43" loading="lazy"><figcaption>画面 00:43</figcaption></figure>
+<p><span class="tx">之前我们建立了这样的逻辑回归方程。</span><span class="ts">00:45</span></p>
+<figure class="shot"><img src="img/P015/kf003.jpg" alt="画面 00:47" loading="lazy"><figcaption>画面 00:47</figcaption></figure>
+<p><span class="tx">预测值 y_hat 的定义如图。</span><span class="ts">00:50</span></p>
+<figure class="shot"><img src="img/P015/kf004.jpg" alt="画面 00:52" loading="lazy"><figcaption>画面 00:52</figcaption></figure>
+<p><span class="tx">z 的定义如图。</span><span class="ts">00:54</span></p>
+<p><span class="tx">我们关注这一个例子。</span><span class="ts">00:57</span></p>
+<p><span class="tx">损失函数关于这个例子。</span><span class="ts">01:02</span></p>
+<p><span class="tx">的定义如图。</span><span class="ts">01:04</span></p>
+<p><span class="tx">其中 a 是逻辑回归的输出。</span><span class="ts">01:06</span></p>
+<p><span class="tx">y 是真实值。</span><span class="ts">01:08</span></p>
+<p><span class="tx">我们通过计算图表示它。</span><span class="ts">01:11</span></p>
+<p><span class="tx">例如有两个特征 x1和 x2。</span><span class="ts">01:16</span></p>
+<p><span class="tx">为了计算 z。</span><span class="ts">01:21</span></p>
+<p><span class="tx">我们要输入 w1,w2和 b。</span><span class="ts">01:23</span></p>
+<p><span class="tx">还有特征×1和 x2的值。</span><span class="ts">01:27</span></p>
+<p><span class="tx">这些东西在计算图里。</span><span class="ts">01:32</span></p>
+<p><span class="tx">用来计算 z。</span><span class="ts">01:34</span></p>
+<p><span class="tx">用方框框起来。</span><span class="ts">01:42</span></p>
+<p><span class="tx">这是计算图里接下来的一步。</span><span class="ts">01:53</span></p>
+<p><span class="tx">最后我们计算 L（a,y)。</span><span class="ts">01:56</span></p>
+<p><span class="tx">我不再抄一遍公式了。</span><span class="ts">01:59</span></p>
+<p><span class="tx">在逻辑回归中我们要做的就是修改参数 w 和 b。</span><span class="ts">02:02</span></p>
+<figure class="shot"><img src="img/P015/kf005.jpg" alt="画面 02:04" loading="lazy"><figcaption>画面 02:04</figcaption></figure>
+<p><span class="tx">来减少损失函数。</span><span class="ts">02:07</span></p>
+<figure class="shot"><img src="img/P015/kf006.jpg" alt="画面 02:09" loading="lazy"><figcaption>画面 02:09</figcaption></figure>
+<p><span class="tx">之前讲前向传播的步骤中。</span><span class="ts">02:13</span></p>
+<p><span class="tx">讲了如何计算单个样本的损失函数。</span><span class="ts">02:16</span></p>
+<figure class="shot"><img src="img/P015/kf007.jpg" alt="画面 02:18" loading="lazy"><figcaption>画面 02:18</figcaption></figure>
+<p><span class="tx">现在我们讲讲如何反向计算导数。</span><span class="ts">02:20</span></p>
+<figure class="shot"><img src="img/P015/kf008.jpg" alt="画面 02:22" loading="lazy"><figcaption>画面 02:22</figcaption></figure>
+<p><span class="tx">这是一个整理后的框图。</span><span class="ts">02:24</span></p>
+<p><span class="tx">因为我们要计算关于损失函数的导数。</span><span class="ts">02:26</span></p>
+<figure class="shot"><img src="img/P015/kf009.jpg" alt="画面 02:28" loading="lazy"><figcaption>画面 02:28</figcaption></figure>
+<p><span class="tx">反向传播时首先要做的是。</span><span class="ts">02:31</span></p>
+<figure class="shot"><img src="img/P015/kf010.jpg" alt="画面 02:33" loading="lazy"><figcaption>画面 02:33</figcaption></figure>
+<p><span class="tx">计算损失函数对于 a 的导数。</span><span class="ts">02:34</span></p>
+<p><span class="tx">所以。</span><span class="ts">02:38</span></p>
+<p><span class="tx">你只要用 da 来表示 dL/da。</span><span class="ts">02:44</span></p>
+<p><span class="tx">如果你对微积分熟悉。</span><span class="ts">02:49</span></p>
+<figure class="shot"><img src="img/P015/kf011.jpg" alt="画面 02:55" loading="lazy"><figcaption>画面 02:55</figcaption></figure>
+<p><span class="tx">得到的方法是通过 loss 的表达式。</span><span class="ts">03:02</span></p>
+<figure class="shot"><img src="img/P015/kf012.jpg" alt="画面 03:04" loading="lazy"><figcaption>画面 03:04</figcaption></figure>
+<p><span class="tx">然后如果你熟悉微积分的话。</span><span class="ts">03:07</span></p>
+<p><span class="tx">你可以计算关于变量 a 的导数。</span><span class="ts">03:08</span></p>
+<figure class="shot"><img src="img/P015/kf013.jpg" alt="画面 03:09" loading="lazy"><figcaption>画面 03:09</figcaption></figure>
+<p><span class="tx">然后得到这个式子。</span><span class="ts">03:11</span></p>
+<p><span class="tx">但你不熟悉的话也别担心。</span><span class="ts">03:13</span></p>
+<p><span class="tx">我们会提供导数表。</span><span class="ts">03:16</span></p>
+<p><span class="tx">和其他的这门课需要的东西。</span><span class="ts">03:18</span></p>
+<p><span class="tx">所以如果你特别熟悉微积分的话。</span><span class="ts">03:21</span></p>
+<p><span class="tx">我鼓励你从之前的讲义中。</span><span class="ts">03:22</span></p>
+<figure class="shot"><img src="img/P015/kf014.jpg" alt="画面 03:24" loading="lazy"><figcaption>画面 03:24</figcaption></figure>
+<p><span class="tx">找出损失函数的方程然后试着对 a 求导。</span><span class="ts">03:25</span></p>
+<figure class="shot"><img src="img/P015/kf015.jpg" alt="画面 03:27" loading="lazy"><figcaption>画面 03:27</figcaption></figure>
+<p><span class="tx">如果你不懂微积分也别担心。</span><span class="ts">03:30</span></p>
+<figure class="shot"><img src="img/P015/kf016.jpg" alt="画面 03:32" loading="lazy"><figcaption>画面 03:32</figcaption></figure>
+<p><span class="tx">现在已经算出了 da 的值。</span><span class="ts">03:33</span></p>
+<figure class="shot"><img src="img/P015/kf017.jpg" alt="画面 03:35" loading="lazy"><figcaption>画面 03:35</figcaption></figure>
+<p><span class="tx">是最终输出值对 a 的导数。</span><span class="ts">03:36</span></p>
+<p><span class="tx">你可以继续往回。</span><span class="ts">03:39</span></p>
+<p><span class="tx">可以算出 dz。</span><span class="ts">03:41</span></p>
+<p><span class="tx">是 python 例子中起的变量名。</span><span class="ts">03:46</span></p>
+<p><span class="tx">是损失函数。</span><span class="ts">03:48</span></p>
+<p><span class="tx">对 z 的导数。</span><span class="ts">03:52</span></p>
+<p><span class="tx">你可以把损失函数显式地写成 a 和 y 的函数。</span><span class="ts">03:54</span></p>
+<figure class="shot"><img src="img/P015/kf018.jpg" alt="画面 03:56" loading="lazy"><figcaption>画面 03:56</figcaption></figure>
+<p><span class="tx">或者直接写 L 也行。</span><span class="ts">04:00</span></p>
+<figure class="shot"><img src="img/P015/kf019.jpg" alt="画面 04:02" loading="lazy"><figcaption>画面 04:02</figcaption></figure>
+<p><span class="tx">可以得到 dz=a-y。</span><span class="ts">04:05</span></p>
+<p><span class="tx">讲一点过程给熟悉微积分的同学。</span><span class="ts">04:10</span></p>
+<figure class="shot"><img src="img/P015/kf020.jpg" alt="画面 04:12" loading="lazy"><figcaption>画面 04:12</figcaption></figure>
+<p><span class="tx">如果你不熟悉也别担心。</span><span class="ts">04:15</span></p>
+<figure class="shot"><img src="img/P015/kf021.jpg" alt="画面 04:17" loading="lazy"><figcaption>画面 04:17</figcaption></figure>
+<p><span class="tx">可以被表示成 dL/da 乘以 da/dz。</span><span class="ts">04:21</span></p>
+<figure class="shot"><img src="img/P015/kf022.jpg" alt="画面 04:32" loading="lazy"><figcaption>画面 04:32</figcaption></figure>
+<p><span class="tx">dl/da 之前得到右边这个结果。</span><span class="ts">04:34</span></p>
+<figure class="shot"><img src="img/P015/kf023.jpg" alt="画面 04:36" loading="lazy"><figcaption>画面 04:36</figcaption></figure>
+<p><span class="tx">所以 dl/da 的表达式。</span><span class="ts">04:38</span></p>
+<p><span class="tx">和 da/dz 的结合起来。</span><span class="ts">04:42</span></p>
+<p><span class="tx">相乘。</span><span class="ts">04:44</span></p>
+<p><span class="tx">可以得到结果是 a-y。</span><span class="ts">04:48</span></p>
+<p><span class="tx">这是求解过程。</span><span class="ts">04:52</span></p>
+<p><span class="tx">这是链式法则。</span><span class="ts">04:54</span></p>
+<p><span class="tx">如果你会微积分可以自己算算。</span><span class="ts">04:58</span></p>
+<figure class="shot"><img src="img/P015/kf024.jpg" alt="画面 05:00" loading="lazy"><figcaption>画面 05:00</figcaption></figure>
+<p><span class="tx">如果不会你只需要知道。</span><span class="ts">05:03</span></p>
+<figure class="shot"><img src="img/P015/kf025.jpg" alt="画面 05:05" loading="lazy"><figcaption>画面 05:05</figcaption></figure>
+<p><span class="tx">我们已经替你做完了微积分。</span><span class="ts">05:06</span></p>
+<figure class="shot"><img src="img/P015/kf026.jpg" alt="画面 05:08" loading="lazy"><figcaption>画面 05:08</figcaption></figure>
+<p><span class="tx">反向传播的最后一步。</span><span class="ts">05:10</span></p>
+<figure class="shot"><img src="img/P015/kf027.jpg" alt="画面 05:12" loading="lazy"><figcaption>画面 05:12</figcaption></figure>
+<p><span class="tx">是反向算出你需要改变 w 和 b 多少。</span><span class="ts">05:13</span></p>
+<figure class="shot"><img src="img/P015/kf028.jpg" alt="画面 05:15" loading="lazy"><figcaption>画面 05:15</figcaption></figure>
+<p><span class="tx">特别地你可以算出 L 对 W1的导数。</span><span class="ts">05:18</span></p>
+<figure class="shot"><img src="img/P015/kf029.jpg" alt="画面 05:20" loading="lazy"><figcaption>画面 05:20</figcaption></figure>
+<p><span class="tx">通常记作 dw1它等于 x1乘以 dz。</span><span class="ts">05:25</span></p>
+<figure class="shot"><img src="img/P015/kf030.jpg" alt="画面 05:27" loading="lazy"><figcaption>画面 05:27</figcaption></figure>
+<p><span class="tx">同样 dw2代表你要改变 w2的值。</span><span class="ts">05:32</span></p>
+<figure class="shot"><img src="img/P015/kf031.jpg" alt="画面 05:34" loading="lazy"><figcaption>画面 05:34</figcaption></figure>
+<p><span class="tx">是 x2乘以 dz。</span><span class="ts">05:37</span></p>
+<p><span class="tx">所以如果你要对于一个例子进行梯度下降 Q 子。</span><span class="ts">05:43</span></p>
+<figure class="shot"><img src="img/P015/kf032.jpg" alt="画面 05:45" loading="lazy"><figcaption>画面 05:45</figcaption></figure>
+<p><span class="tx">你需要做如下事情3名。</span><span class="ts">05:48</span></p>
+<p><span class="tx">用公式算出 dz。</span><span class="ts">05:50</span></p>
+<figure class="shot"><img src="img/P015/kf033.jpg" alt="画面 05:50" loading="lazy"><figcaption>画面 05:50</figcaption></figure>
+<p><span class="tx">子子二。</span><span class="ts">05:53</span></p>
+<p><span class="tx">然后进行更新8子。</span><span class="ts">05:57</span></p>
+<p><span class="tx">子 w2也按一样的方式更新=。</span><span class="ts">06:07</span></p>
+<figure class="shot"><img src="img/P015/kf034.jpg" alt="画面 06:12" loading="lazy"><figcaption>画面 06:12</figcaption></figure>
+<p><span class="tx">这是一个简单例子，一步梯度的情况人二。</span><span class="ts">06:15</span></p>
+<figure class="shot"><img src="img/P015/kf035.jpg" alt="画面 06:17" loading="lazy"><figcaption>画面 06:17</figcaption></figure>
+<p><span class="tx">你看了对于一个单一的训练样本如何计算导数。</span><span class="ts">06:19</span></p>
+<p><span class="tx">和执行逻辑回归的梯度下降。</span><span class="ts">06:23</span></p>
+<p><span class="tx">但训练一个逻辑回归模型。</span><span class="ts">06:28</span></p>
+<p><span class="tx">你不止有一个样本而是有 m 个。</span><span class="ts">06:29</span></p>
+<p><span class="tx">在下节课中。</span><span class="ts">06:35</span></p>
+<p><span class="tx">我们将谈谈如何应用这些想法。</span><span class="ts">06:37</span></p>
+<p><span class="tx">到多个训练样本。</span><span class="ts">06:40</span></p>
+<p><span class="tx">而不是单独的一个。</span><span class="ts">06:41</span></p>
+</main>
+<nav class="pager"><a href="P014.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P016.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 99 个带时间戳的段落、35 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P014.html" title="上一讲">↑</a><a href="P016.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

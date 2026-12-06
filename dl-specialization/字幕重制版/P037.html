@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 37 讲 4.2 深层神经网络中的前向传播 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程一 神经网络和深度学习</span><span class="sep">›</span><span>第四周</span></p>
+<h1>第 37 讲 4.2 深层神经网络中的前向传播</h1>
+<p class="lead"><span>课程一 神经网络和深度学习</span><span>第四周</span><span>7:15</span><span>分 P 37</span><span>103 段</span><span>44 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P036.html">← 上一讲</a><span class="mid">第 37 / 184 讲</span><a class="next" href="P038.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">在上节课中我们介绍了。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P037/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">L 层的深度神经网络。</span><span class="ts">00:03</span></p>
+<p><span class="tx">以及用于描述深度神经网络所使用的。</span><span class="ts">00:05</span></p>
+<p><span class="tx">各种标记符号在本次视频中我们会讲。</span><span class="ts">00:08</span></p>
+<p><span class="tx">怎样在深度神经网络中进行前向传播和反向传播。</span><span class="ts">00:12</span></p>
+<p><span class="tx">和以往一样我们先来看一下。</span><span class="ts">00:13</span></p>
+<figure class="shot"><img src="img/P037/kf002.jpg" alt="画面 00:15" loading="lazy"><figcaption>画面 00:15</figcaption></figure>
+<p><span class="tx">对于单独的训练样本 X。</span><span class="ts">00:16</span></p>
+<p><span class="tx">如何实现前向传播。</span><span class="ts">00:20</span></p>
+<figure class="shot"><img src="img/P037/kf003.jpg" alt="画面 00:22" loading="lazy"><figcaption>画面 00:22</figcaption></figure>
+<p><span class="tx">之后我们会过论。</span><span class="ts">00:23</span></p>
+<p><span class="tx">向量化的情况。</span><span class="ts">00:25</span></p>
+<p><span class="tx">这种情况下我们会学到如何同时对。</span><span class="ts">00:27</span></p>
+<p><span class="tx">整个训练集进行前向传播。</span><span class="ts">00:31</span></p>
+<figure class="shot"><img src="img/P037/kf004.jpg" alt="画面 00:33" loading="lazy"><figcaption>画面 00:33</figcaption></figure>
+<p><span class="tx">假设给定一个单一的训练样本 x。</span><span class="ts">00:34</span></p>
+<p><span class="tx">我们会这样来计算第一个隐藏层的激活函数。</span><span class="ts">00:36</span></p>
+<figure class="shot"><img src="img/P037/kf005.jpg" alt="画面 00:38" loading="lazy"><figcaption>画面 00:38</figcaption></figure>
+<p><span class="tx">对这里的第一个隐藏层。</span><span class="ts">00:40</span></p>
+<figure class="shot"><img src="img/P037/kf006.jpg" alt="画面 00:42" loading="lazy"><figcaption>画面 00:42</figcaption></figure>
+<p><span class="tx">在这里划出来的 w[1]和 b[1]是。</span><span class="ts">00:53</span></p>
+<figure class="shot"><img src="img/P037/kf007.jpg" alt="画面 00:55" loading="lazy"><figcaption>画面 00:55</figcaption></figure>
+<p><span class="tx">影响第一层激活函数的参数。</span><span class="ts">00:56</span></p>
+<figure class="shot"><img src="img/P037/kf008.jpg" alt="画面 00:58" loading="lazy"><figcaption>画面 00:58</figcaption></figure>
+<p><span class="tx">这是神经网络中的第一个。</span><span class="ts">01:04</span></p>
+<figure class="shot"><img src="img/P037/kf009.jpg" alt="画面 01:06" loading="lazy"><figcaption>画面 01:06</figcaption></figure>
+<p><span class="tx">隐藏层然后来计算。</span><span class="ts">01:07</span></p>
+<p><span class="tx">这一层的激活函数等于。</span><span class="ts">01:11</span></p>
+<p><span class="tx">的上标取决于你现在在哪一层。</span><span class="ts">01:18</span></p>
+<p><span class="tx">我们现在正在计算第一个隐藏层的。</span><span class="ts">01:23</span></p>
+<p><span class="tx">七 D 激活函数所以上标为1。</span><span class="ts">01:31</span></p>
+<figure class="shot"><img src="img/P037/kf010.jpg" alt="画面 01:33" loading="lazy"><figcaption>画面 01:33</figcaption></figure>
+<p><span class="tx">现在我们已经得出了。</span><span class="ts">01:37</span></p>
+<p><span class="tx">第一个隐藏层的计算公式。</span><span class="ts">01:39</span></p>
+<figure class="shot"><img src="img/P037/kf011.jpg" alt="画面 01:39" loading="lazy"><figcaption>画面 01:39</figcaption></figure>
+<p><span class="tx">第二个隐藏层怎么处理呢我把它框起来。</span><span class="ts">01:43</span></p>
+<figure class="shot"><img src="img/P037/kf012.jpg" alt="画面 01:45" loading="lazy"><figcaption>画面 01:45</figcaption></figure>
+<p><span class="tx">七门。</span><span class="ts">01:52</span></p>
+<figure class="shot"><img src="img/P037/kf013.jpg" alt="画面 01:54" loading="lazy"><figcaption>画面 01:54</figcaption></figure>
+<p><span class="tx">所以第二层的激活函数七。</span><span class="ts">01:55</span></p>
+<p><span class="tx">就是权重参数矩阵 w 乘以七。</span><span class="ts">01:57</span></p>
+<p><span class="tx">（.第一层的输出函数也就是我划出的这个值。</span><span class="ts">02:00</span></p>
+<figure class="shot"><img src="img/P037/kf014.jpg" alt="画面 02:02" loading="lazy"><figcaption>画面 02:02</figcaption></figure>
+<p><span class="tx">七 D 加上第二层的偏差向量。</span><span class="ts">02:05</span></p>
+<figure class="shot"><img src="img/P037/kf015.jpg" alt="画面 02:07" loading="lazy"><figcaption>画面 02:07</figcaption></figure>
+<p><span class="tx">然后 a[2]等于 z[2]代入激活函数七。</span><span class="ts">02:12</span></p>
+<figure class="shot"><img src="img/P037/kf016.jpg" alt="画面 02:14" loading="lazy"><figcaption>画面 02:14</figcaption></figure>
+<p><span class="tx">这就是第二层的计算公式七。</span><span class="ts">02:15</span></p>
+<figure class="shot"><img src="img/P037/kf017.jpg" alt="画面 02:17" loading="lazy"><figcaption>画面 02:17</figcaption></figure>
+<p><span class="tx">后面几层以此类推直到输出层七。</span><span class="ts">02:24</span></p>
+<figure class="shot"><img src="img/P037/kf018.jpg" alt="画面 02:26" loading="lazy"><figcaption>画面 02:26</figcaption></figure>
+<p><span class="tx">这个例子中输出层是第四层七。</span><span class="ts">02:29</span></p>
+<p><span class="tx">在第四层的计算中七。</span><span class="ts">02:31</span></p>
+<p><span class="tx">七 Dz[4]等于权重参数矩阵 w[4]七。</span><span class="ts">02:35</span></p>
+<figure class="shot"><img src="img/P037/kf019.jpg" alt="画面 02:37" loading="lazy"><figcaption>画面 02:37</figcaption></figure>
+<p><span class="tx">乘以上一层的激活函数七。</span><span class="ts">02:40</span></p>
+<p><span class="tx">再加上这个偏差向量七。</span><span class="ts">02:42</span></p>
+<figure class="shot"><img src="img/P037/kf020.jpg" alt="画面 02:42" loading="lazy"><figcaption>画面 02:42</figcaption></figure>
+<p><span class="tx">类似的将 z[4]代入激活函数就是 a[4]七。</span><span class="ts">02:45</span></p>
+<figure class="shot"><img src="img/P037/kf021.jpg" alt="画面 02:47" loading="lazy"><figcaption>画面 02:47</figcaption></figure>
+<p><span class="tx">这样你就推导出了七。</span><span class="ts">02:50</span></p>
+<figure class="shot"><img src="img/P037/kf022.jpg" alt="画面 02:52" loading="lazy"><figcaption>画面 02:52</figcaption></figure>
+<p><span class="tx">输出值 y 帽另外要注意一下七。</span><span class="ts">02:55</span></p>
+<p><span class="tx">这里的 x 也等于 a[0]七。</span><span class="ts">03:02</span></p>
+<figure class="shot"><img src="img/P037/kf023.jpg" alt="画面 03:04" loading="lazy"><figcaption>画面 03:04</figcaption></figure>
+<p><span class="tx">因为我们也可以将输入的特征向量 x 七门。</span><span class="ts">03:05</span></p>
+<figure class="shot"><img src="img/P037/kf024.jpg" alt="画面 03:07" loading="lazy"><figcaption>画面 03:07</figcaption></figure>
+<p><span class="tx">七 D 看作是第0层的激活函数输出七。</span><span class="ts">03:08</span></p>
+<figure class="shot"><img src="img/P037/kf025.jpg" alt="画面 03:10" loading="lazy"><figcaption>画面 03:10</figcaption></figure>
+<p><span class="tx">所以我们这里就用 a[0］来取代 x 七。</span><span class="ts">03:16</span></p>
+<figure class="shot"><img src="img/P037/kf026.jpg" alt="画面 03:18" loading="lazy"><figcaption>画面 03:18</figcaption></figure>
+<p><span class="tx">然后你就会发现七。</span><span class="ts">03:19</span></p>
+<p><span class="tx">所有屏幕上的等式看起来形式都相同。</span><span class="ts">03:24</span></p>
+<figure class="shot"><img src="img/P037/kf027.jpg" alt="画面 03:26" loading="lazy"><figcaption>画面 03:26</figcaption></figure>
+<p><span class="tx">我们来总结一下通用规则。</span><span class="ts">03:31</span></p>
+<figure class="shot"><img src="img/P037/kf028.jpg" alt="画面 03:33" loading="lazy"><figcaption>画面 03:33</figcaption></figure>
+<p><span class="tx">其次是层的激活函数七。</span><span class="ts">03:39</span></p>
+<p><span class="tx">a[l]就是将 z[]代入到激活函数 g 中七门。</span><span class="ts">03:46</span></p>
+<p><span class="tx">这两个就是通用的前向传播等式七。</span><span class="ts">03:53</span></p>
+<p><span class="tx">我们已经完成了对单一训练样本七。</span><span class="ts">03:57</span></p>
+<figure class="shot"><img src="img/P037/kf029.jpg" alt="画面 03:59" loading="lazy"><figcaption>画面 03:59</figcaption></figure>
+<p><span class="tx">的前向传播通用公式地推导。</span><span class="ts">04:01</span></p>
+<figure class="shot"><img src="img/P037/kf030.jpg" alt="画面 04:03" loading="lazy"><figcaption>画面 04:03</figcaption></figure>
+<p><span class="tx">下面我们来看看怎样将其。</span><span class="ts">04:04</span></p>
+<p><span class="tx">向量化后应用在整个训练集中七。</span><span class="ts">04:07</span></p>
+<p><span class="tx">公式看起来和之前很类似七。</span><span class="ts">04:09</span></p>
+<p><span class="tx">我们先来看第一层七。</span><span class="ts">04:12</span></p>
+<p><span class="tx">使用大写字母七。</span><span class="ts">04:22</span></p>
+<p><span class="tx">七大。</span><span class="ts">04:27</span></p>
+<p><span class="tx">其实这些大写字母只是意味着把七。</span><span class="ts">04:31</span></p>
+<p><span class="tx">七 D 七训练样本放入了矩阵的不同列中七。</span><span class="ts">04:36</span></p>
+<p><span class="tx">这里我们一样可以七。</span><span class="ts">04:39</span></p>
+<p><span class="tx">七用 A[0]来代替 X 七。</span><span class="ts">04:44</span></p>
+<p><span class="tx">下一层的公式看起来七。</span><span class="ts">04:47</span></p>
+<p><span class="tx">很相似。</span><span class="ts">04:49</span></p>
+<p><span class="tx">七七门。</span><span class="ts">05:00</span></p>
+<figure class="shot"><img src="img/P037/kf031.jpg" alt="画面 05:02" loading="lazy"><figcaption>画面 05:02</figcaption></figure>
+<p><span class="tx">我们将这些向量例如 z 和 a 等。</span><span class="ts">05:03</span></p>
+<figure class="shot"><img src="img/P037/kf032.jpg" alt="画面 05:05" loading="lazy"><figcaption>画面 05:05</figcaption></figure>
+<p><span class="tx">把它们堆叠起来变成矩阵七。</span><span class="ts">05:08</span></p>
+<p><span class="tx">七 D 这是第二个训练样本的 z 向量。</span><span class="ts">05:10</span></p>
+<figure class="shot"><img src="img/P037/kf033.jpg" alt="画面 05:12" loading="lazy"><figcaption>画面 05:12</figcaption></figure>
+<p><span class="tx">以此类推直到第 m 个训练样本七。</span><span class="ts">05:20</span></p>
+<p><span class="tx">把这些都堆叠在列中形成矩阵七。</span><span class="ts">05:22</span></p>
+<figure class="shot"><img src="img/P037/kf034.jpg" alt="画面 05:22" loading="lazy"><figcaption>画面 05:22</figcaption></figure>
+<p><span class="tx">将 Z 大写我们称之为 Z 矩阵七。</span><span class="ts">05:24</span></p>
+<figure class="shot"><img src="img/P037/kf035.jpg" alt="画面 05:26" loading="lazy"><figcaption>画面 05:26</figcaption></figure>
+<p><span class="tx">十对矩阵 A 做类似的操作七。</span><span class="ts">05:28</span></p>
+<p><span class="tx">七 D 将所有的训练样本大。</span><span class="ts">05:32</span></p>
+<p><span class="tx">从左到右堆叠起来形成矩阵七。</span><span class="ts">05:35</span></p>
+<figure class="shot"><img src="img/P037/kf036.jpg" alt="画面 05:37" loading="lazy"><figcaption>画面 05:37</figcaption></figure>
+<p><span class="tx">然后在整体向量化完成之后七。</span><span class="ts">05:39</span></p>
+<figure class="shot"><img src="img/P037/kf037.jpg" alt="画面 05:46" loading="lazy"><figcaption>画面 05:46</figcaption></figure>
+<p><span class="tx">七这也等于 A[4]七。</span><span class="ts">05:49</span></p>
+<p><span class="tx">（.这就是将所有训练样本经过深度神经网络。</span><span class="ts">05:51</span></p>
+<p><span class="tx">生成的预测值水平堆叠起来七。</span><span class="ts">05:52</span></p>
+<figure class="shot"><img src="img/P037/kf038.jpg" alt="画面 05:54" loading="lazy"><figcaption>画面 05:54</figcaption></figure>
+<figure class="shot"><img src="img/P037/kf039.jpg" alt="画面 05:57" loading="lazy"><figcaption>画面 05:57</figcaption></figure>
+<p><span class="tx">七 D 我在这里修改一下七。</span><span class="ts">05:58</span></p>
+<p><span class="tx">把小写 z 和 a 替换成大写的 z 和 A 七。</span><span class="ts">06:00</span></p>
+<figure class="shot"><img src="img/P037/kf040.jpg" alt="画面 06:02" loading="lazy"><figcaption>画面 06:02</figcaption></figure>
+<p><span class="tx">七 D 噢这个小写的 z 看上去七。</span><span class="ts">06:03</span></p>
+<p><span class="tx">七已经像是大写的乙了七。</span><span class="ts">06:06</span></p>
+<p><span class="tx">这样我们就在整个训练集上七。</span><span class="ts">06:08</span></p>
+<figure class="shot"><img src="img/P037/kf041.jpg" alt="画面 06:10" loading="lazy"><figcaption>画面 06:10</figcaption></figure>
+<p><span class="tx">七 D 得到了向量化的前向传播公式七。</span><span class="ts">06:12</span></p>
+<figure class="shot"><img src="img/P037/kf042.jpg" alt="画面 06:14" loading="lazy"><figcaption>画面 06:14</figcaption></figure>
+<figure class="shot"><img src="img/P037/kf043.jpg" alt="画面 06:17" loading="lazy"><figcaption>画面 06:17</figcaption></figure>
+<p><span class="tx">七 D 如果你仔细观察。</span><span class="ts">06:19</span></p>
+<p><span class="tx">这个向量化的过程七。</span><span class="ts">06:23</span></p>
+<p><span class="tx">就会发现看起来很像 for 循环七。</span><span class="ts">06:26</span></p>
+<figure class="shot"><img src="img/P037/kf044.jpg" alt="画面 06:28" loading="lazy"><figcaption>画面 06:28</figcaption></figure>
+<p><span class="tx">当取值范围是1到4时。</span><span class="ts">06:30</span></p>
+<p><span class="tx">当取值范围是1到总层数大写 L 时。</span><span class="ts">06:34</span></p>
+<p><span class="tx">去计算第一层的激活函数。</span><span class="ts">06:38</span></p>
+<p><span class="tx">接着是第二层。</span><span class="ts">06:41</span></p>
+<p><span class="tx">然后类推至第三层和第四层。</span><span class="ts">06:46</span></p>
+<p><span class="tx">看起来在这里就有个 for 循环。</span><span class="ts">06:52</span></p>
+<p><span class="tx">我们之前讲过在使用神经网络时。</span><span class="ts">06:55</span></p>
+<p><span class="tx">要尽可能避免使用 for 循环。</span><span class="ts">06:59</span></p>
+<p><span class="tx">但这是唯一的一处。</span><span class="ts">07:01</span></p>
+<p><span class="tx">我觉得除了使用 for 循环以外。</span><span class="ts">07:04</span></p>
+<p><span class="tx">并没有更好的实现方法。</span><span class="ts">07:06</span></p>
+<p><span class="tx">所以当你在实现前向传播的时候。</span><span class="ts">07:08</span></p>
+<p><span class="tx">使用一个 for 循环是可以接受的。</span><span class="ts">07:09</span></p>
+<p><span class="tx">我们会在下一个视频教程中学习如何使用这种方法。</span><span class="ts">07:13</span></p>
+</main>
+<nav class="pager"><a href="P036.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P038.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 103 个带时间戳的段落、44 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P036.html" title="上一讲">↑</a><a href="P038.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

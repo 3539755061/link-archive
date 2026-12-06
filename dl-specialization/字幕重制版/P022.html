@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 22 讲 2.16 关于 python_numpy 向量的说明 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程一 神经网络和深度学习</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 22 讲 2.16 关于 python_numpy 向量的说明</h1>
+<p class="lead"><span>课程一 神经网络和深度学习</span><span>第二周</span><span>6:49</span><span>分 P 22</span><span>96 段</span><span>58 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P021.html">← 上一讲</a><span class="mid">第 22 / 184 讲</span><a class="next" href="P023.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">Python 具备广播操作的能力。</span><span class="ts">00:01</span></p>
+<figure class="shot"><img src="img/P022/kf001.jpg" alt="画面 00:03" loading="lazy"><figcaption>画面 00:03</figcaption></figure>
+<p><span class="tx">更广泛地说 Python 和 NumPy 带来了极佳的灵活性。</span><span class="ts">00:05</span></p>
+<p><span class="tx">我认为这既是 Python 作为一门编程语言的优势也是它的劣势。</span><span class="ts">00:10</span></p>
+<p><span class="tx">其优势在于增加了语言的表达性。</span><span class="ts">00:15</span></p>
+<p><span class="tx">凭借其强大的灵活性你只用仅仅一行代码就能。</span><span class="ts">00:19</span></p>
+<p><span class="tx">完成大量的工作。</span><span class="ts">00:23</span></p>
+<p><span class="tx">但这也带来一些缺点因为广播操作和其强大的灵活性。</span><span class="ts">00:25</span></p>
+<p><span class="tx">有时会引入十分微妙或者非常奇怪的 bug。</span><span class="ts">00:29</span></p>
+<p><span class="tx">如果你并不熟悉诸如广播等特性的。</span><span class="ts">00:33</span></p>
+<p><span class="tx">各种复杂的工作机制的话。</span><span class="ts">00:37</span></p>
+<p><span class="tx">例如如果你将一个列向量与行向量相加。</span><span class="ts">00:40</span></p>
+<p><span class="tx">你可能会期望它抛出维度不匹配或者类型错误之类的报错。</span><span class="ts">00:45</span></p>
+<p><span class="tx">但实际上你会得到一个行向量和列向量。</span><span class="ts">00:49</span></p>
+<p><span class="tx">求和后的矩阵。</span><span class="ts">00:53</span></p>
+<p><span class="tx">Python 的这些奇怪表现有其内在的逻辑。</span><span class="ts">00:54</span></p>
+<p><span class="tx">但如果你对 Python 不熟悉就会像我见过的一些学生写出非常奇怪。</span><span class="ts">00:59</span></p>
+<p><span class="tx">非常难以发现的 bug。</span><span class="ts">01:04</span></p>
+<p><span class="tx">所以我想在这个视频里和你们分享一些技巧。</span><span class="ts">01:06</span></p>
+<p><span class="tx">它们在排除各种奇怪的 bug。</span><span class="ts">01:10</span></p>
+<p><span class="tx">和简化代码方面对我帮助很大。</span><span class="ts">01:13</span></p>
+<p><span class="tx">我也希望在这些技巧的帮助下。</span><span class="ts">01:18</span></p>
+<p><span class="tx">你们也能更容易的写出没有 bug 的 Python 和 NumPy 代码。</span><span class="ts">01:20</span></p>
+<figure class="shot"><img src="img/P022/kf002.jpg" alt="画面 01:22" loading="lazy"><figcaption>画面 01:22</figcaption></figure>
+<p><span class="tx">为了说明 Python 和 NumPy 中尤其是在构建向量时。</span><span class="ts">01:26</span></p>
+<figure class="shot"><img src="img/P022/kf003.jpg" alt="画面 01:28" loading="lazy"><figcaption>画面 01:28</figcaption></figure>
+<p><span class="tx">的一些不太直观的效果让我来做个快速演示。</span><span class="ts">01:31</span></p>
+<figure class="shot"><img src="img/P022/kf004.jpg" alt="画面 01:33" loading="lazy"><figcaption>画面 01:33</figcaption></figure>
+<figure class="shot"><img src="img/P022/kf005.jpg" alt="画面 01:37" loading="lazy"><figcaption>画面 01:37</figcaption></figure>
+<p><span class="tx">这会产生5个高斯随机变量。</span><span class="ts">01:41</span></p>
+<p><span class="tx">并储存在数组 a 中。</span><span class="ts">01:46</span></p>
+<p><span class="tx">输入 print（a）结果表明。</span><span class="ts">01:50</span></p>
+<figure class="shot"><img src="img/P022/kf006.jpg" alt="画面 01:53" loading="lazy"><figcaption>画面 01:53</figcaption></figure>
+<p><span class="tx">a 的形状是这种（5，）的结构。</span><span class="ts">01:56</span></p>
+<figure class="shot"><img src="img/P022/kf007.jpg" alt="画面 02:00" loading="lazy"><figcaption>画面 02:00</figcaption></figure>
+<p><span class="tx">这在 Python 中叫做秩为1的数组。</span><span class="ts">02:03</span></p>
+<figure class="shot"><img src="img/P022/kf008.jpg" alt="画面 02:05" loading="lazy"><figcaption>画面 02:05</figcaption></figure>
+<p><span class="tx">它既不是行向量也不是列向量。</span><span class="ts">02:07</span></p>
+<p><span class="tx">这会略微导致一些不直观的影响。</span><span class="ts">02:10</span></p>
+<figure class="shot"><img src="img/P022/kf009.jpg" alt="画面 02:12" loading="lazy"><figcaption>画面 02:12</figcaption></figure>
+<p><span class="tx">比如我打印 a 的转置它的结果看上去和 a 一样。</span><span class="ts">02:13</span></p>
+<figure class="shot"><img src="img/P022/kf010.jpg" alt="画面 02:17" loading="lazy"><figcaption>画面 02:17</figcaption></figure>
+<p><span class="tx">所以 a 和 a 的转置看起来一样。</span><span class="ts">02:18</span></p>
+<figure class="shot"><img src="img/P022/kf011.jpg" alt="画面 02:20" loading="lazy"><figcaption>画面 02:20</figcaption></figure>
+<p><span class="tx">又如打印 a 和 a 转置的内积。</span><span class="ts">02:21</span></p>
+<figure class="shot"><img src="img/P022/kf012.jpg" alt="画面 02:23" loading="lazy"><figcaption>画面 02:23</figcaption></figure>
+<p><span class="tx">你也许认为 a 乘以 a 转置或者说 a 的外积是一个矩阵。</span><span class="ts">02:26</span></p>
+<figure class="shot"><img src="img/P022/kf013.jpg" alt="画面 02:28" loading="lazy"><figcaption>画面 02:28</figcaption></figure>
+<p><span class="tx">但如果我这样写得到的却是一个数字。</span><span class="ts">02:31</span></p>
+<figure class="shot"><img src="img/P022/kf014.jpg" alt="画面 02:34" loading="lazy"><figcaption>画面 02:34</figcaption></figure>
+<p><span class="tx">所以我建议你在编写神经网络时。</span><span class="ts">02:35</span></p>
+<figure class="shot"><img src="img/P022/kf015.jpg" alt="画面 02:37" loading="lazy"><figcaption>画面 02:37</figcaption></figure>
+<p><span class="tx">不要使用这种数据结构即形如（5，）或者（n，）这样的秩为1的数组。</span><span class="ts">02:40</span></p>
+<figure class="shot"><img src="img/P022/kf016.jpg" alt="画面 02:42" loading="lazy"><figcaption>画面 02:42</figcaption></figure>
+<p><span class="tx">而是令 a 的形状为（5.1。</span><span class="ts">02:47</span></p>
+<figure class="shot"><img src="img/P022/kf017.jpg" alt="画面 02:49" loading="lazy"><figcaption>画面 02:49</figcaption></figure>
+<p><span class="tx">这会使 a 成为一个5乘1的列向量。</span><span class="ts">02:53</span></p>
+<p><span class="tx">在之前 a 和 a 转置看起来是一样的。</span><span class="ts">02:59</span></p>
+<figure class="shot"><img src="img/P022/kf018.jpg" alt="画面 03:01" loading="lazy"><figcaption>画面 03:01</figcaption></figure>
+<p><span class="tx">而现在 a 的转置是一个行向量。</span><span class="ts">03:03</span></p>
+<figure class="shot"><img src="img/P022/kf019.jpg" alt="画面 03:06" loading="lazy"><figcaption>画面 03:06</figcaption></figure>
+<p><span class="tx">要注意这个细微的差别。</span><span class="ts">03:07</span></p>
+<p><span class="tx">使用这种数据结构时打印 a 转置的结果中有两个方括号。</span><span class="ts">03:09</span></p>
+<figure class="shot"><img src="img/P022/kf020.jpg" alt="画面 03:11" loading="lazy"><figcaption>画面 03:11</figcaption></figure>
+<p><span class="tx">而之前却只有一个方括号1。</span><span class="ts">03:13</span></p>
+<p><span class="tx">区别在于这是一个真正的1乘5的矩阵。</span><span class="ts">03:15</span></p>
+<figure class="shot"><img src="img/P022/kf021.jpg" alt="画面 03:17" loading="lazy"><figcaption>画面 03:17</figcaption></figure>
+<p><span class="tx">而之前的是秩为1的数组1。</span><span class="ts">03:20</span></p>
+<figure class="shot"><img src="img/P022/kf022.jpg" alt="画面 03:22" loading="lazy"><figcaption>画面 03:22</figcaption></figure>
+<p><span class="tx">并且如果你打印 a 和 a 转置的积。</span><span class="ts">03:24</span></p>
+<p><span class="tx">这样会得到向量的外积对吧？</span><span class="ts">03:29</span></p>
+<p><span class="tx">向量的外积是一个矩阵。</span><span class="ts">03:33</span></p>
+<figure class="shot"><img src="img/P022/kf023.jpg" alt="画面 03:33" loading="lazy"><figcaption>画面 03:33</figcaption></figure>
+<p><span class="tx">下面我们更深入地了解一下刚才看到的情况。</span><span class="ts">03:36</span></p>
+<figure class="shot"><img src="img/P022/kf024.jpg" alt="画面 03:38" loading="lazy"><figcaption>画面 03:38</figcaption></figure>
+<p><span class="tx">刚才我们运行的第一个命令是这个。</span><span class="ts">03:41</span></p>
+<figure class="shot"><img src="img/P022/kf025.jpg" alt="画面 03:43" loading="lazy"><figcaption>画面 03:43</figcaption></figure>
+<p><span class="tx">它创建了这样一个数据结构。</span><span class="ts">03:44</span></p>
+<p><span class="tx">a.shape 的值就是这个奇怪的（5。</span><span class="ts">03:48</span></p>
+<p><span class="tx">这称为秩为1的数组。</span><span class="ts">03:53</span></p>
+<p><span class="tx">这是个很奇怪的数据结构。</span><span class="ts">03:58</span></p>
+<p><span class="tx">它的行为并不总与行向量或者列向量相一致。</span><span class="ts">03:59</span></p>
+<figure class="shot"><img src="img/P022/kf026.jpg" alt="画面 04:01" loading="lazy"><figcaption>画面 04:01</figcaption></figure>
+<p><span class="tx">这使得它会带来一些不直观的影响。</span><span class="ts">04:04</span></p>
+<figure class="shot"><img src="img/P022/kf027.jpg" alt="画面 04:06" loading="lazy"><figcaption>画面 04:06</figcaption></figure>
+<p><span class="tx">所以我的建议是当你在做编程练习时。</span><span class="ts">04:07</span></p>
+<figure class="shot"><img src="img/P022/kf028.jpg" alt="画面 04:09" loading="lazy"><figcaption>画面 04:09</figcaption></figure>
+<p><span class="tx">或者准确地说在实现作业中的逻辑回归或神经网络时。</span><span class="ts">04:11</span></p>
+<figure class="shot"><img src="img/P022/kf029.jpg" alt="画面 04:13" loading="lazy"><figcaption>画面 04:13</figcaption></figure>
+<p><span class="tx">不要使用这种秩1为数组。</span><span class="ts">04:15</span></p>
+<figure class="shot"><img src="img/P022/kf030.jpg" alt="画面 04:17" loading="lazy"><figcaption>画面 04:17</figcaption></figure>
+<p><span class="tx">相反如果你在每次创建数组时。</span><span class="ts">04:21</span></p>
+<figure class="shot"><img src="img/P022/kf031.jpg" alt="画面 04:23" loading="lazy"><figcaption>画面 04:23</figcaption></figure>
+<p><span class="tx">都确保使它是一个列向量。</span><span class="ts">04:25</span></p>
+<figure class="shot"><img src="img/P022/kf032.jpg" alt="画面 04:27" loading="lazy"><figcaption>画面 04:27</figcaption></figure>
+<p><span class="tx">就像这样创建5乘1的向量或者确保它是一个行向量。</span><span class="ts">04:28</span></p>
+<figure class="shot"><img src="img/P022/kf033.jpg" alt="画面 04:30" loading="lazy"><figcaption>画面 04:30</figcaption></figure>
+<p><span class="tx">那么这些向量的行为将更容易理解。</span><span class="ts">04:33</span></p>
+<figure class="shot"><img src="img/P022/kf034.jpg" alt="画面 04:35" loading="lazy"><figcaption>画面 04:35</figcaption></figure>
+<figure class="shot"><img src="img/P022/kf035.jpg" alt="画面 04:39" loading="lazy"><figcaption>画面 04:39</figcaption></figure>
+<p><span class="tx">这实际上就是一个列向量。</span><span class="ts">04:44</span></p>
+<p><span class="tx">因此你可以把它当成5乘1的矩阵也就是列向量。</span><span class="ts">04:49</span></p>
+<figure class="shot"><img src="img/P022/kf036.jpg" alt="画面 04:51" loading="lazy"><figcaption>画面 04:51</figcaption></figure>
+<figure class="shot"><img src="img/P022/kf037.jpg" alt="画面 04:56" loading="lazy"><figcaption>画面 04:56</figcaption></figure>
+<p><span class="tx">它的行为始终和行向量一致。</span><span class="ts">04:57</span></p>
+<p><span class="tx">所以当你需要一个向量时可以二者择其一。</span><span class="ts">05:03</span></p>
+<figure class="shot"><img src="img/P022/kf038.jpg" alt="画面 05:05" loading="lazy"><figcaption>画面 05:05</figcaption></figure>
+<p><span class="tx">但不要用秩为1的数组。</span><span class="ts">05:07</span></p>
+<p><span class="tx">我在编程时还经常会做这样一件事。</span><span class="ts">05:08</span></p>
+<figure class="shot"><img src="img/P022/kf039.jpg" alt="画面 05:09" loading="lazy"><figcaption>画面 05:09</figcaption></figure>
+<p><span class="tx">三二如果我不太确定某一个向量的维度我通常会将其放入断言语句中。</span><span class="ts">05:13</span></p>
+<figure class="shot"><img src="img/P022/kf040.jpg" alt="画面 05:15" loading="lazy"><figcaption>画面 05:15</figcaption></figure>
+<p><span class="tx">三二就像在这里用来确保 a 是5乘1的向量。</span><span class="ts">05:17</span></p>
+<figure class="shot"><img src="img/P022/kf041.jpg" alt="画面 05:19" loading="lazy"><figcaption>画面 05:19</figcaption></figure>
+<p><span class="tx">三三所以它是个列向量。</span><span class="ts">05:22</span></p>
+<p><span class="tx">执行这些断言的成本很低。</span><span class="ts">05:24</span></p>
+<figure class="shot"><img src="img/P022/kf042.jpg" alt="画面 05:24" loading="lazy"><figcaption>画面 05:24</figcaption></figure>
+<p><span class="tx">二二并且还能充当代码的文档。</span><span class="ts">05:27</span></p>
+<p><span class="tx">三三当你觉得需要的时候就使用断言语句。</span><span class="ts">05:31</span></p>
+<figure class="shot"><img src="img/P022/kf043.jpg" alt="画面 05:33" loading="lazy"><figcaption>画面 05:33</figcaption></figure>
+<p><span class="tx">三三不要犹豫。</span><span class="ts">05:35</span></p>
+<p><span class="tx">三二最后如果出于某些原因你得到了一个秩1为数组。</span><span class="ts">05:36</span></p>
+<figure class="shot"><img src="img/P022/kf044.jpg" alt="画面 05:38" loading="lazy"><figcaption>画面 05:38</figcaption></figure>
+<figure class="shot"><img src="img/P022/kf045.jpg" alt="画面 05:42" loading="lazy"><figcaption>画面 05:42</figcaption></figure>
+<p><span class="tx">比如使其成为（5,1）或者（1,5）的数组。</span><span class="ts">05:44</span></p>
+<figure class="shot"><img src="img/P022/kf046.jpg" alt="画面 05:46" loading="lazy"><figcaption>画面 05:46</figcaption></figure>
+<p><span class="tx">三二这样它就会始终表现为列向量或者行向量。</span><span class="ts">05:49</span></p>
+<figure class="shot"><img src="img/P022/kf047.jpg" alt="画面 05:51" loading="lazy"><figcaption>画面 05:51</figcaption></figure>
+<p><span class="tx">三二我有时会见到学生因为这些秩为1的数组的不直观的行为。</span><span class="ts">05:54</span></p>
+<figure class="shot"><img src="img/P022/kf048.jpg" alt="画面 05:56" loading="lazy"><figcaption>画面 05:56</figcaption></figure>
+<p><span class="tx">二二出现一些很难找出的 bug。</span><span class="ts">05:58</span></p>
+<figure class="shot"><img src="img/P022/kf049.jpg" alt="画面 06:00" loading="lazy"><figcaption>画面 06:00</figcaption></figure>
+<p><span class="tx">三二通过在旧代码中消除秩为1的矩阵我觉得我的代码变得更简单了。</span><span class="ts">06:02</span></p>
+<figure class="shot"><img src="img/P022/kf050.jpg" alt="画面 06:04" loading="lazy"><figcaption>画面 06:04</figcaption></figure>
+<p><span class="tx">三二而且我并不觉得这样写会限制。</span><span class="ts">06:07</span></p>
+<figure class="shot"><img src="img/P022/kf051.jpg" alt="画面 06:09" loading="lazy"><figcaption>画面 06:09</figcaption></figure>
+<p><span class="tx">二二代码的表达。</span><span class="ts">06:10</span></p>
+<figure class="shot"><img src="img/P022/kf052.jpg" alt="画面 06:12" loading="lazy"><figcaption>画面 06:12</figcaption></figure>
+<p><span class="tx">三二要点是为了简化代码不要使用秩为1的数组。</span><span class="ts">06:13</span></p>
+<figure class="shot"><img src="img/P022/kf053.jpg" alt="画面 06:15" loading="lazy"><figcaption>画面 06:15</figcaption></figure>
+<p><span class="tx">二二始终使用 n 乘1的矩阵。</span><span class="ts">06:18</span></p>
+<p><span class="tx">三二本质上是列向量或者使用1乘 n 的矩阵本质上是行向量。</span><span class="ts">06:20</span></p>
+<figure class="shot"><img src="img/P022/kf054.jpg" alt="画面 06:22" loading="lazy"><figcaption>画面 06:22</figcaption></figure>
+<p><span class="tx">二三自由使用断言语句。</span><span class="ts">06:25</span></p>
+<p><span class="tx">二二来复查矩阵和数组的维度。</span><span class="ts">06:27</span></p>
+<figure class="shot"><img src="img/P022/kf055.jpg" alt="画面 06:27" loading="lazy"><figcaption>画面 06:27</figcaption></figure>
+<p><span class="tx">还有不要怕使用 reshape 操作。</span><span class="ts">06:30</span></p>
+<figure class="shot"><img src="img/P022/kf056.jpg" alt="画面 06:32" loading="lazy"><figcaption>画面 06:32</figcaption></figure>
+<p><span class="tx">三=来确保矩阵和向量是你所需要的维度。</span><span class="ts">06:35</span></p>
+<figure class="shot"><img src="img/P022/kf057.jpg" alt="画面 06:37" loading="lazy"><figcaption>画面 06:37</figcaption></figure>
+<p><span class="tx">由此。</span><span class="ts">06:39</span></p>
+<p><span class="tx">我希望这些建议能帮你从源头消除 Python 代码的 bug。</span><span class="ts">06:40</span></p>
+<p><span class="tx">也能让编程练习变得更容易。</span><span class="ts">06:45</span></p>
+<figure class="shot"><img src="img/P022/kf058.jpg" alt="画面 06:47" loading="lazy"><figcaption>画面 06:47</figcaption></figure>
+</main>
+<nav class="pager"><a href="P021.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P023.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 96 个带时间戳的段落、58 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P021.html" title="上一讲">↑</a><a href="P023.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

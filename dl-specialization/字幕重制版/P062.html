@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 62 讲 2.5 指数加权平均的偏差修正 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 改善深层神经网络</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 62 讲 2.5 指数加权平均的偏差修正</h1>
+<p class="lead"><span>课程二 改善深层神经网络</span><span>第二周</span><span>4:12</span><span>分 P 62</span><span>48 段</span><span>6 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P061.html">← 上一讲</a><span class="mid">第 62 / 184 讲</span><a class="next" href="P063.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">我们学习了如何运用指数加权平均。</span><span class="ts">00:01</span></p>
+<p><span class="tx">这里有一个技术细节称为偏差修正。</span><span class="ts">00:04</span></p>
+<p><span class="tx">它能帮助你更精确地计算平均值。</span><span class="ts">00:07</span></p>
+<p><span class="tx">让我们来看看这是如何工作的。</span><span class="ts">00:11</span></p>
+<p><span class="tx">在上一节课中这张图表示β=0.9。</span><span class="ts">00:12</span></p>
+<figure class="shot"><img src="img/P062/kf001.jpg" alt="画面 00:14" loading="lazy"><figcaption>画面 00:14</figcaption></figure>
+<p><span class="tx">这张图表示β=0.98。</span><span class="ts">00:16</span></p>
+<figure class="shot"><img src="img/P062/kf002.jpg" alt="画面 00:18" loading="lazy"><figcaption>画面 00:18</figcaption></figure>
+<p><span class="tx">可是当你使用屏幕上的公式。</span><span class="ts">00:19</span></p>
+<p><span class="tx">代入β=0.98却无法得到图上的绿色曲线。</span><span class="ts">00:25</span></p>
+<figure class="shot"><img src="img/P062/kf003.jpg" alt="画面 00:27" loading="lazy"><figcaption>画面 00:27</figcaption></figure>
+<p><span class="tx">你实际上得到的是这条紫色曲线。</span><span class="ts">00:30</span></p>
+<figure class="shot"><img src="img/P062/kf004.jpg" alt="画面 00:32" loading="lazy"><figcaption>画面 00:32</figcaption></figure>
+<p><span class="tx">你会发现紫色曲线的起点非常低。</span><span class="ts">00:33</span></p>
+<figure class="shot"><img src="img/P062/kf005.jpg" alt="画面 00:35" loading="lazy"><figcaption>画面 00:35</figcaption></figure>
+<p><span class="tx">接着我们来学习它会带来什么影响。</span><span class="ts">00:37</span></p>
+<p><span class="tx">当执行移动均值时初始设定为 V0=0。</span><span class="ts">00:39</span></p>
+<figure class="shot"><img src="img/P062/kf006.jpg" alt="画面 00:41" loading="lazy"><figcaption>画面 00:41</figcaption></figure>
+<p><span class="tx">但 V0=0所以这一项可移除。</span><span class="ts">00:51</span></p>
+<p><span class="tx">这就是为什么如果第一天的气温为40华氏度。</span><span class="ts">00:58</span></p>
+<p><span class="tx">所以你将在这里得到一个非常低的值。</span><span class="ts">01:08</span></p>
+<p><span class="tx">所以这并没有很好地预估第一天的气温。</span><span class="ts">01:11</span></p>
+<p><span class="tx">如果你代入 v1也就是下面这个值然后相乘。</span><span class="ts">01:21</span></p>
+<p><span class="tx">所以假设01和02是正数。</span><span class="ts">01:46</span></p>
+<p><span class="tx">计算时 v2将远小于01或02。</span><span class="ts">01:50</span></p>
+<p><span class="tx">因此 V2并没对头两天的气温做出很好地估计。</span><span class="ts">01:54</span></p>
+<p><span class="tx">所以事实证明有一种方式能更好地进行估计。</span><span class="ts">02:00</span></p>
+<p><span class="tx">使估计更精确。</span><span class="ts">02:03</span></p>
+<p><span class="tx">尤其在估计运算初期。</span><span class="ts">02:05</span></p>
+<p><span class="tx">就是此处的数值。</span><span class="ts">02:14</span></p>
+<p><span class="tx">我们来看一个具体的例子。</span><span class="ts">02:19</span></p>
+<p><span class="tx">等于1减0.98的平方。</span><span class="ts">02:26</span></p>
+<p><span class="tx">因此第二天的气温估计值。</span><span class="ts">02:38</span></p>
+<p><span class="tx">这两个数值加上分母0.03和6。</span><span class="ts">02:54</span></p>
+<p><span class="tx">这就成为01和02的加权平均值。</span><span class="ts">03:00</span></p>
+<p><span class="tx">消除了偏差。</span><span class="ts">03:03</span></p>
+<p><span class="tx">所以当 t 值变大 B 个 t 值将趋向于0。</span><span class="ts">03:06</span></p>
+<p><span class="tx">也就是当 t 值足够大时。</span><span class="ts">03:12</span></p>
+<p><span class="tx">偏差修正值对运算将基本没有影响。</span><span class="ts">03:15</span></p>
+<p><span class="tx">这也是为什么当 t 值增大紫线。</span><span class="ts">03:17</span></p>
+<p><span class="tx">和绿线基本重合。</span><span class="ts">03:20</span></p>
+<p><span class="tx">偏差修正值可以帮你更好地估计。</span><span class="ts">03:26</span></p>
+<p><span class="tx">这个气温值。</span><span class="ts">03:30</span></p>
+<p><span class="tx">偏差修正可以帮助你利用紫线值。</span><span class="ts">03:32</span></p>
+<p><span class="tx">得到绿线值。</span><span class="ts">03:35</span></p>
+<p><span class="tx">在机器学习中多数的指数加权平均运算。</span><span class="ts">03:37</span></p>
+<p><span class="tx">并不会使用偏差修正。</span><span class="ts">03:41</span></p>
+<p><span class="tx">因为大多数人更愿意在初始阶段。</span><span class="ts">03:46</span></p>
+<p><span class="tx">用一个稍带偏差的值进行运算。</span><span class="ts">03:49</span></p>
+<p><span class="tx">不过如果在指数加权移动平均仍处于预热阶段。</span><span class="ts">03:51</span></p>
+<p><span class="tx">的初始阶段就开始考虑偏差。</span><span class="ts">03:55</span></p>
+<p><span class="tx">偏差修正可以帮你尽早做出更好的估计。</span><span class="ts">03:58</span></p>
+<p><span class="tx">现在你了解了如何运用指数加权移动均值。</span><span class="ts">04:03</span></p>
+<p><span class="tx">接下来让我们利用这个来建立一些优化算法。</span><span class="ts">04:07</span></p>
+</main>
+<nav class="pager"><a href="P061.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P063.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 48 个带时间戳的段落、6 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P061.html" title="上一讲">↑</a><a href="P063.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

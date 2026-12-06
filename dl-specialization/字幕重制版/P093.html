@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 93 讲 2.3 快速构建你的第一个系统并进行迭代 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程三 结构化机器学习项目</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 93 讲 2.3 快速构建你的第一个系统并进行迭代</h1>
+<p class="lead"><span>课程三 结构化机器学习项目</span><span>第二周</span><span>5:26</span><span>分 P 93</span><span>95 段</span><span>53 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P092.html">← 上一讲</a><span class="mid">第 93 / 184 讲</span><a class="next" href="P094.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">如果你在研究一个全新的机器学习的应用。</span><span class="ts">00:00</span></p>
+<p><span class="tx">我常给人们提的一个建议是。</span><span class="ts">00:05</span></p>
+<p><span class="tx">你应该迅速构建你的第一个系统然后进行送代。</span><span class="ts">00:07</span></p>
+<p><span class="tx">让我来解释这是什么意思我研究语音识别很多年了。</span><span class="ts">00:11</span></p>
+<p><span class="tx">假设你正在考虑建立一个全新的语音识别系统。</span><span class="ts">00:15</span></p>
+<figure class="shot"><img src="img/P093/kf001.jpg" alt="画面 00:17" loading="lazy"><figcaption>画面 00:17</figcaption></figure>
+<p><span class="tx">实际上有很多方向可以做。</span><span class="ts">00:19</span></p>
+<p><span class="tx">很多事情你可以区分优先级。</span><span class="ts">00:21</span></p>
+<p><span class="tx">比如有很多技术可以让。</span><span class="ts">00:23</span></p>
+<figure class="shot"><img src="img/P093/kf002.jpg" alt="画面 00:25" loading="lazy"><figcaption>画面 00:25</figcaption></figure>
+<p><span class="tx">语音识别系统对背景噪音更加稳健。</span><span class="ts">00:26</span></p>
+<figure class="shot"><img src="img/P093/kf003.jpg" alt="画面 00:28" loading="lazy"><figcaption>画面 00:28</figcaption></figure>
+<p><span class="tx">背景噪音可能是咖啡馆的噪音。</span><span class="ts">00:30</span></p>
+<figure class="shot"><img src="img/P093/kf004.jpg" alt="画面 00:32" loading="lazy"><figcaption>画面 00:32</figcaption></figure>
+<p><span class="tx">比如很多人在背景里讲话或者是汽车噪音。</span><span class="ts">00:33</span></p>
+<figure class="shot"><img src="img/P093/kf005.jpg" alt="画面 00:35" loading="lazy"><figcaption>画面 00:35</figcaption></figure>
+<p><span class="tx">汽车的声音高速公路的声音或者其他类型的噪音。</span><span class="ts">00:36</span></p>
+<figure class="shot"><img src="img/P093/kf006.jpg" alt="画面 00:38" loading="lazy"><figcaption>画面 00:38</figcaption></figure>
+<p><span class="tx">有很多方法让语音识别系统对方言更加稳健。</span><span class="ts">00:39</span></p>
+<figure class="shot"><img src="img/P093/kf007.jpg" alt="画面 00:41" loading="lazy"><figcaption>画面 00:41</figcaption></figure>
+<p><span class="tx">有些问题与演讲者离麦克风太远有关。</span><span class="ts">00:44</span></p>
+<figure class="shot"><img src="img/P093/kf008.jpg" alt="画面 00:46" loading="lazy"><figcaption>画面 00:46</figcaption></figure>
+<p><span class="tx">这被称为远场语音识别。</span><span class="ts">00:49</span></p>
+<p><span class="tx">（识别）孩子的声音有特殊的挑战。</span><span class="ts">00:51</span></p>
+<figure class="shot"><img src="img/P093/kf009.jpg" alt="画面 00:51" loading="lazy"><figcaption>画面 00:51</figcaption></figure>
+<p><span class="tx">不仅因为他们对单词的发音。</span><span class="ts">00:54</span></p>
+<figure class="shot"><img src="img/P093/kf010.jpg" alt="画面 00:56" loading="lazy"><figcaption>画面 00:56</figcaption></figure>
+<p><span class="tx">也因为他们对单词的选择和他们常用的词库。</span><span class="ts">00:57</span></p>
+<figure class="shot"><img src="img/P093/kf011.jpg" alt="画面 00:59" loading="lazy"><figcaption>画面 00:59</figcaption></figure>
+<p><span class="tx">如果有些时候演讲者结巴或者他们用一些无意义的语言比如哦啊嗯。</span><span class="ts">01:00</span></p>
+<figure class="shot"><img src="img/P093/kf012.jpg" alt="画面 01:02" loading="lazy"><figcaption>画面 01:02</figcaption></figure>
+<p><span class="tx">有很多不同的选择。</span><span class="ts">01:08</span></p>
+<p><span class="tx">以及不同的技术来输出语音文本。</span><span class="ts">01:10</span></p>
+<figure class="shot"><img src="img/P093/kf013.jpg" alt="画面 01:12" loading="lazy"><figcaption>画面 01:12</figcaption></figure>
+<p><span class="tx">使得阅读更加流畅。</span><span class="ts">01:13</span></p>
+<figure class="shot"><img src="img/P093/kf014.jpg" alt="画面 01:15" loading="lazy"><figcaption>画面 01:15</figcaption></figure>
+<p><span class="tx">很多其他的事情你可以做来改善语音识别系统。</span><span class="ts">01:18</span></p>
+<figure class="shot"><img src="img/P093/kf015.jpg" alt="画面 01:20" loading="lazy"><figcaption>画面 01:20</figcaption></figure>
+<p><span class="tx">更普遍地来说对于几乎所有的机器学习应用。</span><span class="ts">01:23</span></p>
+<figure class="shot"><img src="img/P093/kf016.jpg" alt="画面 01:25" loading="lazy"><figcaption>画面 01:25</figcaption></figure>
+<p><span class="tx">可能有50个不同的方向去研究。</span><span class="ts">01:27</span></p>
+<figure class="shot"><img src="img/P093/kf017.jpg" alt="画面 01:29" loading="lazy"><figcaption>画面 01:29</figcaption></figure>
+<p><span class="tx">每个方向都是合理的会使你的系统更好。</span><span class="ts">01:30</span></p>
+<figure class="shot"><img src="img/P093/kf018.jpg" alt="画面 01:32" loading="lazy"><figcaption>画面 01:32</figcaption></figure>
+<p><span class="tx">但挑战之处在于。</span><span class="ts">01:35</span></p>
+<p><span class="tx">如何从中选择需要关注的问题。</span><span class="ts">01:36</span></p>
+<figure class="shot"><img src="img/P093/kf019.jpg" alt="画面 01:37" loading="lazy"><figcaption>画面 01:37</figcaption></figure>
+<p><span class="tx">即使我从事语音识别研究很多年了。</span><span class="ts">01:39</span></p>
+<figure class="shot"><img src="img/P093/kf020.jpg" alt="画面 01:41" loading="lazy"><figcaption>画面 01:41</figcaption></figure>
+<p><span class="tx">如果我要为一个全新的领域建立一个新的系统。</span><span class="ts">01:43</span></p>
+<figure class="shot"><img src="img/P093/kf021.jpg" alt="画面 01:45" loading="lazy"><figcaption>画面 01:45</figcaption></figure>
+<p><span class="tx">我还是会觉得如果不花费时间去思考这些问题。</span><span class="ts">01:47</span></p>
+<p><span class="tx">选择可能会有些困难。</span><span class="ts">01:49</span></p>
+<figure class="shot"><img src="img/P093/kf022.jpg" alt="画面 01:51" loading="lazy"><figcaption>画面 01:51</figcaption></figure>
+<p><span class="tx">所以我们的建议是。</span><span class="ts">01:53</span></p>
+<p><span class="tx">如果要构建一个全新的机器学习应用。</span><span class="ts">01:55</span></p>
+<figure class="shot"><img src="img/P093/kf023.jpg" alt="画面 01:57" loading="lazy"><figcaption>画面 01:57</figcaption></figure>
+<p><span class="tx">你要迅速构建第一个系统然后送代。</span><span class="ts">01:59</span></p>
+<figure class="shot"><img src="img/P093/kf024.jpg" alt="画面 02:01" loading="lazy"><figcaption>画面 02:01</figcaption></figure>
+<p><span class="tx">我的意思是我建议。</span><span class="ts">02:03</span></p>
+<p><span class="tx">你快速建立一个开发/测试集以及度量指标。</span><span class="ts">02:05</span></p>
+<figure class="shot"><img src="img/P093/kf025.jpg" alt="画面 02:07" loading="lazy"><figcaption>画面 02:07</figcaption></figure>
+<p><span class="tx">这就决定了你的目标在哪儿。</span><span class="ts">02:09</span></p>
+<figure class="shot"><img src="img/P093/kf026.jpg" alt="画面 02:11" loading="lazy"><figcaption>画面 02:11</figcaption></figure>
+<p><span class="tx">如果你发现出错了你始终可以往后移动目标。</span><span class="ts">02:13</span></p>
+<p><span class="tx">但是至少在某处设立一个目标。</span><span class="ts">02:15</span></p>
+<p><span class="tx">然后我建议你快速建立一个初步的简单的机器学习系统。</span><span class="ts">02:17</span></p>
+<figure class="shot"><img src="img/P093/kf027.jpg" alt="画面 02:19" loading="lazy"><figcaption>画面 02:19</figcaption></figure>
+<p><span class="tx">找到训练集训练它然后看结果如何。</span><span class="ts">02:21</span></p>
+<figure class="shot"><img src="img/P093/kf028.jpg" alt="画面 02:23" loading="lazy"><figcaption>画面 02:23</figcaption></figure>
+<p><span class="tx">开始观察并理解你的系统的。</span><span class="ts">02:24</span></p>
+<p><span class="tx">开发/训练集运行的如何以及价值和度量指标是多少。</span><span class="ts">02:26</span></p>
+<figure class="shot"><img src="img/P093/kf029.jpg" alt="画面 02:28" loading="lazy"><figcaption>画面 02:28</figcaption></figure>
+<p><span class="tx">当你构建了初步的系统。</span><span class="ts">02:30</span></p>
+<p><span class="tx">你就可以用偏差/方差分析这些我们之前谈论过 S。</span><span class="ts">02:33</span></p>
+<figure class="shot"><img src="img/P093/kf030.jpg" alt="画面 02:35" loading="lazy"><figcaption>画面 02:35</figcaption></figure>
+<p><span class="tx">还有在前几个视频里提过的错误分析。</span><span class="ts">02:38</span></p>
+<figure class="shot"><img src="img/P093/kf031.jpg" alt="画面 02:40" loading="lazy"><figcaption>画面 02:40</figcaption></figure>
+<p><span class="tx">去区分下几步工作的优先级。</span><span class="ts">02:43</span></p>
+<figure class="shot"><img src="img/P093/kf032.jpg" alt="画面 02:45" loading="lazy"><figcaption>画面 02:45</figcaption></figure>
+<p><span class="tx">具体来说如果错误分析。</span><span class="ts">02:46</span></p>
+<p><span class="tx">让你意识到很多错误是。</span><span class="ts">02:50</span></p>
+<p><span class="tx">由演讲者离麦克风太远导致的。</span><span class="ts">02:53</span></p>
+<p><span class="tx">这是语音识别的挑战。</span><span class="ts">02:56</span></p>
+<figure class="shot"><img src="img/P093/kf033.jpg" alt="画面 02:58" loading="lazy"><figcaption>画面 02:58</figcaption></figure>
+<p><span class="tx">那么这就给了你一个很好的理由。</span><span class="ts">02:59</span></p>
+<figure class="shot"><img src="img/P093/kf034.jpg" alt="画面 03:01" loading="lazy"><figcaption>画面 03:01</figcaption></figure>
+<p><span class="tx">去研究远场语音识别技术。</span><span class="ts">03:04</span></p>
+<figure class="shot"><img src="img/P093/kf035.jpg" alt="画面 03:06" loading="lazy"><figcaption>画面 03:06</figcaption></figure>
+<p><span class="tx">意思是处理当演讲者离麦克风很远时的问题。</span><span class="ts">03:07</span></p>
+<figure class="shot"><img src="img/P093/kf036.jpg" alt="画面 03:09" loading="lazy"><figcaption>画面 03:09</figcaption></figure>
+<p><span class="tx">建立这个初始系统的价值。</span><span class="ts">03:11</span></p>
+<figure class="shot"><img src="img/P093/kf037.jpg" alt="画面 03:13" loading="lazy"><figcaption>画面 03:13</figcaption></figure>
+<p><span class="tx">是作为一个迅速并且早期的实践。</span><span class="ts">03:15</span></p>
+<p><span class="tx">不要考虑太多。</span><span class="ts">03:17</span></p>
+<p><span class="tx">然而这些初始系统的价值在于有一些学习的系统。</span><span class="ts">03:19</span></p>
+<figure class="shot"><img src="img/P093/kf038.jpg" alt="画面 03:21" loading="lazy"><figcaption>画面 03:21</figcaption></figure>
+<p><span class="tx">有一些训练过的系统使得你能定位偏差/方差 S。</span><span class="ts">03:23</span></p>
+<figure class="shot"><img src="img/P093/kf039.jpg" alt="画面 03:25" loading="lazy"><figcaption>画面 03:25</figcaption></figure>
+<p><span class="tx">去区分下一步最该做什么。</span><span class="ts">03:27</span></p>
+<p><span class="tx">去做误差分析。</span><span class="ts">03:29</span></p>
+<figure class="shot"><img src="img/P093/kf040.jpg" alt="画面 03:29" loading="lazy"><figcaption>画面 03:29</figcaption></figure>
+<p><span class="tx">一些错误去研究。</span><span class="ts">03:31</span></p>
+<p><span class="tx">去找到不同的研究方向。</span><span class="ts">03:32</span></p>
+<p><span class="tx">这些价值才是真的值得的。</span><span class="ts">03:35</span></p>
+<p><span class="tx">回顾一下我的建议是快速构建你的第一个系统然后送代。</span><span class="ts">03:38</span></p>
+<figure class="shot"><img src="img/P093/kf041.jpg" alt="画面 03:42" loading="lazy"><figcaption>画面 03:42</figcaption></figure>
+<p><span class="tx">这个建议不那么适用如果你处于一个。</span><span class="ts">03:45</span></p>
+<figure class="shot"><img src="img/P093/kf042.jpg" alt="画面 03:47" loading="lazy"><figcaption>画面 03:47</figcaption></figure>
+<p><span class="tx">你经验丰富的领域。</span><span class="ts">03:48</span></p>
+<figure class="shot"><img src="img/P093/kf043.jpg" alt="画面 03:50" loading="lazy"><figcaption>画面 03:50</figcaption></figure>
+<p><span class="tx">这个建议同样也不适用于。</span><span class="ts">03:53</span></p>
+<p><span class="tx">当有很多可以参考的学术论文。</span><span class="ts">03:57</span></p>
+<p><span class="tx">针对你正在研究的几乎完全相同的问题。</span><span class="ts">03:59</span></p>
+<figure class="shot"><img src="img/P093/kf044.jpg" alt="画面 04:01" loading="lazy"><figcaption>画面 04:01</figcaption></figure>
+<p><span class="tx">比如说有很多学术文献研究人脸识别。</span><span class="ts">04:02</span></p>
+<figure class="shot"><img src="img/P093/kf045.jpg" alt="画面 04:04" loading="lazy"><figcaption>画面 04:04</figcaption></figure>
+<p><span class="tx">如果你正在尝试建立人脸识别系统。</span><span class="ts">04:06</span></p>
+<figure class="shot"><img src="img/P093/kf046.jpg" alt="画面 04:08" loading="lazy"><figcaption>画面 04:08</figcaption></figure>
+<p><span class="tx">你可以从一开始就打造一个复杂的系统。</span><span class="ts">04:09</span></p>
+<figure class="shot"><img src="img/P093/kf047.jpg" alt="画面 04:11" loading="lazy"><figcaption>画面 04:11</figcaption></figure>
+<p><span class="tx">依托于大量的学术文献。</span><span class="ts">04:12</span></p>
+<figure class="shot"><img src="img/P093/kf048.jpg" alt="画面 04:14" loading="lazy"><figcaption>画面 04:14</figcaption></figure>
+<p><span class="tx">但是如果你正在第一次研究一个新的问题。</span><span class="ts">04:17</span></p>
+<figure class="shot"><img src="img/P093/kf049.jpg" alt="画面 04:19" loading="lazy"><figcaption>画面 04:19</figcaption></figure>
+<figure class="shot"><img src="img/P093/kf050.jpg" alt="画面 04:22" loading="lazy"><figcaption>画面 04:22</figcaption></figure>
+<p><span class="tx">真的不要考虑太多也不要把你的第一个系统做得太复杂。</span><span class="ts">04:24</span></p>
+<figure class="shot"><img src="img/P093/kf051.jpg" alt="画面 04:26" loading="lazy"><figcaption>画面 04:26</figcaption></figure>
+<p><span class="tx">只要建立一个快速的早期的系统然后使用它。</span><span class="ts">04:27</span></p>
+<figure class="shot"><img src="img/P093/kf052.jpg" alt="画面 04:29" loading="lazy"><figcaption>画面 04:29</figcaption></figure>
+<p><span class="tx">来帮助你确定一个优先级如何来改善你的系统。</span><span class="ts">04:31</span></p>
+<figure class="shot"><img src="img/P093/kf053.jpg" alt="画面 04:33" loading="lazy"><figcaption>画面 04:33</figcaption></figure>
+<p><span class="tx">我见过很多机器学习的项目。</span><span class="ts">04:34</span></p>
+<p><span class="tx">我也见过很多团队考虑得太多建立很复杂的东西。</span><span class="ts">04:37</span></p>
+<p><span class="tx">我也见过一些团队考虑得太少然后建立太简单的东西。</span><span class="ts">04:41</span></p>
+<p><span class="tx">但总的来说我见过多得多的团队。</span><span class="ts">04:45</span></p>
+<p><span class="tx">考虑得太多构建太复杂的东西。</span><span class="ts">04:47</span></p>
+<p><span class="tx">只不过也有些构建过于简单的系统的团队。</span><span class="ts">04:50</span></p>
+<p><span class="tx">我希望这（对你们）有帮助。</span><span class="ts">04:53</span></p>
+<p><span class="tx">如果你正在将机器学习算法投入到一个新的应用。</span><span class="ts">04:54</span></p>
+<p><span class="tx">如果你的主要目标是构建可用的东西。</span><span class="ts">04:59</span></p>
+<p><span class="tx">而不是去发明一个。</span><span class="ts">05:02</span></p>
+<p><span class="tx">新的机器学习算法这是不同的目标。</span><span class="ts">05:05</span></p>
+<p><span class="tx">那么你的主要目标是建造运行得很好的东西。</span><span class="ts">05:08</span></p>
+<p><span class="tx">我会建议你建造快速的早期的东西。</span><span class="ts">05:12</span></p>
+<p><span class="tx">用它来进行偏差/方差分析。</span><span class="ts">05:14</span></p>
+<p><span class="tx">用它来做误差分析。</span><span class="ts">05:15</span></p>
+<p><span class="tx">并用这些分析的结果去帮助你辨别接下来最该做什么。</span><span class="ts">05:18</span></p>
+</main>
+<nav class="pager"><a href="P092.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P094.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 95 个带时间戳的段落、53 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P092.html" title="上一讲">↑</a><a href="P094.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

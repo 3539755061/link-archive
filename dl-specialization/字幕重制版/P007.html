@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 7 讲 1.7 Geoffrey Hinton 访谈（选修） · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程一 神经网络和深度学习</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 7 讲 1.7 Geoffrey Hinton 访谈（选修）</h1>
+<p class="lead"><span>课程一 神经网络和深度学习</span><span>第一周</span><span>40:22</span><span>分 P 7</span><span>512 段</span><span>126 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P006.html">← 上一讲</a><span class="mid">第 7 / 184 讲</span><a class="next" href="P008.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">作为 deeplearning.ai 这门课程的一部分。</span><span class="ts">00:01</span></p>
+<p><span class="tx">我希望不仅仅是教大家深度学习的技术思路，还能给大家。</span><span class="ts">00:04</span></p>
+<p><span class="tx">介绍一些对深度学习发展做出贡献的的英雄们。</span><span class="ts">00:08</span></p>
+<p><span class="tx">他们开创出了。</span><span class="ts">00:12</span></p>
+<p><span class="tx">许多你们会在这门课程或在这个系列中学习的想法。</span><span class="ts">00:14</span></p>
+<p><span class="tx">在这些视频中，我希望可以邀请这些深度学习领域的领袖们。</span><span class="ts">00:18</span></p>
+<p><span class="tx">提供关于如何进入深度学习领域的职业建议。</span><span class="ts">00:22</span></p>
+<p><span class="tx">提供关于如何可以从事深度学习的研究或者找到一份深度学习的工作的建议。</span><span class="ts">00:25</span></p>
+<p><span class="tx">作为本次采访系列的第一部分。</span><span class="ts">00:28</span></p>
+<p><span class="tx">我非常高兴向大家展示我们对杰弗里欣顿的采访。</span><span class="ts">00:31</span></p>
+<figure class="shot"><img src="img/P007/kf001.jpg" alt="画面 00:37" loading="lazy"><figcaption>画面 00:37</figcaption></figure>
+<p><span class="tx">欢迎杰夫，谢谢您接受 deeplearning.ai 的采访。</span><span class="ts">00:39</span></p>
+<p><span class="tx">感谢你的邀请。</span><span class="ts">00:45</span></p>
+<p><span class="tx">我想到目前为止世界范围内您提出了比任何其他人。</span><span class="ts">00:47</span></p>
+<p><span class="tx">都多的基于深度学习的思想。</span><span class="ts">00:51</span></p>
+<p><span class="tx">而且很多人已经开始称呼您为深度学习教父。</span><span class="ts">00:53</span></p>
+<p><span class="tx">尽管直到我们聊天的几分钟前。</span><span class="ts">00:58</span></p>
+<p><span class="tx">我才意识到你认为我是第一个这样称呼您的人，而我为此感到很高兴。</span><span class="ts">01:02</span></p>
+<p><span class="tx">但我想问的是，很多人都知道您是一个传奇。</span><span class="ts">01:07</span></p>
+<p><span class="tx">我想要问问您传奇背后的个人故事。</span><span class="ts">01:12</span></p>
+<p><span class="tx">您是如何参与并在此领域深耕多年。</span><span class="ts">01:15</span></p>
+<p><span class="tx">您是如何开始涉猎人工智能，机器学习，和神经网络的呢？</span><span class="ts">01:20</span></p>
+<p><span class="tx">在我上中学的时候，我有一个同学。</span><span class="ts">01:23</span></p>
+<p><span class="tx">他在任何方面都比我出色，他是一个卓越的数学家。</span><span class="ts">01:27</span></p>
+<p><span class="tx">一天他来到学校跟我说，你知道大脑使用全息图吗？</span><span class="ts">01:32</span></p>
+<p><span class="tx">我猜那是在1966年左右，我说我知道一些，然后问什么是全息图？</span><span class="ts">01:39</span></p>
+<p><span class="tx">他解释说道，在一个全息图里，你可以砍掉其中一半。</span><span class="ts">01:45</span></p>
+<p><span class="tx">之后你仍然能够看到整张图。</span><span class="ts">01:48</span></p>
+<p><span class="tx">而记忆在大脑里可能分布在整个大脑上。</span><span class="ts">01:50</span></p>
+<p><span class="tx">所以我猜他读过拉什利的实验。</span><span class="ts">01:54</span></p>
+<p><span class="tx">在实验中你砍掉一小部分老鼠的大脑然后。</span><span class="ts">01:56</span></p>
+<p><span class="tx">发现想要找到哪一小块大脑储存着哪一部分记忆是非常困难的。</span><span class="ts">01:58</span></p>
+<p><span class="tx">这就是我第一次对大脑如何存储记忆感兴趣的原因。</span><span class="ts">02:05</span></p>
+<p><span class="tx">等我上了大学之后。</span><span class="ts">02:11</span></p>
+<p><span class="tx">我开始学习生理学和物理学。</span><span class="ts">02:13</span></p>
+<p><span class="tx">我想当我在剑桥的时候。</span><span class="ts">02:17</span></p>
+<p><span class="tx">我是唯一个做生理学和物理学的本科生。</span><span class="ts">02:18</span></p>
+<p><span class="tx">接着我放弃了。</span><span class="ts">02:22</span></p>
+<p><span class="tx">然后试着去从事哲学，因为我认为这也许可以给我更多的启示。</span><span class="ts">02:26</span></p>
+<p><span class="tx">但实际上在我看来。</span><span class="ts">02:30</span></p>
+<p><span class="tx">哲学并不能很好的鉴别出某些人说出的错误的东西。</span><span class="ts">02:33</span></p>
+<p><span class="tx">所以之后我转向了心理学。</span><span class="ts">02:38</span></p>
+<p><span class="tx">然后在心理学里，他们只有非常非常简单的理论，而这个对我来说似乎。</span><span class="ts">02:42</span></p>
+<p><span class="tx">不足以去解释大脑在做什么。</span><span class="ts">02:46</span></p>
+<p><span class="tx">于是我抽出了一些时间，成为了一个木匠。</span><span class="ts">02:50</span></p>
+<p><span class="tx">然后我决定我想尝试一下人工智能，随后我去了爱丁堡。</span><span class="ts">02:53</span></p>
+<p><span class="tx">去跟朗格希金斯学习人工智能。</span><span class="ts">02:58</span></p>
+<p><span class="tx">他已经在神经网络上取得了可喜的进展。</span><span class="ts">03:00</span></p>
+<p><span class="tx">然而当时他刚好放弃了神经网络，并且在着手研究 Winograd 的论文。</span><span class="ts">03:03</span></p>
+<p><span class="tx">所以当我到爱丁堡的时候，他认为我在做那种过时的东西。</span><span class="ts">03:08</span></p>
+<p><span class="tx">他认为我应该从符号学的人工智能开始。</span><span class="ts">03:12</span></p>
+<p><span class="tx">我们有过很多的争论，但我一直在做着自己觉得对的事情。</span><span class="ts">03:15</span></p>
+<p><span class="tx">然后呢？</span><span class="ts">03:19</span></p>
+<p><span class="tx">我最终拿到了人工智能博土学位，然而我在英国找不到工作。</span><span class="ts">03:22</span></p>
+<figure class="shot"><img src="img/P007/kf002.jpg" alt="画面 03:24" loading="lazy"><figcaption>画面 03:24</figcaption></figure>
+<p><span class="tx">但是我看到了一个很棒的广告。</span><span class="ts">03:28</span></p>
+<figure class="shot"><img src="img/P007/kf003.jpg" alt="画面 03:30" loading="lazy"><figcaption>画面 03:30</figcaption></figure>
+<p><span class="tx">是关于加州的 Sloan 奖学金，我努力争取到手。</span><span class="ts">03:31</span></p>
+<figure class="shot"><img src="img/P007/kf004.jpg" alt="画面 03:33" loading="lazy"><figcaption>画面 03:33</figcaption></figure>
+<p><span class="tx">去了加州，在那里一切都与之前不同了。</span><span class="ts">03:37</span></p>
+<figure class="shot"><img src="img/P007/kf005.jpg" alt="画面 03:39" loading="lazy"><figcaption>画面 03:39</figcaption></figure>
+<p><span class="tx">在英国，神经网络被认为是种愚蠢的东西。</span><span class="ts">03:41</span></p>
+<figure class="shot"><img src="img/P007/kf006.jpg" alt="画面 03:43" loading="lazy"><figcaption>画面 03:43</figcaption></figure>
+<p><span class="tx">但是在加州唐诺曼和。</span><span class="ts">03:47</span></p>
+<figure class="shot"><img src="img/P007/kf007.jpg" alt="画面 03:49" loading="lazy"><figcaption>画面 03:49</figcaption></figure>
+<p><span class="tx">大卫鲁梅尔哈特都对神经网络持非常开放的态度。</span><span class="ts">03:51</span></p>
+<figure class="shot"><img src="img/P007/kf008.jpg" alt="画面 03:55" loading="lazy"><figcaption>画面 03:55</figcaption></figure>
+<p><span class="tx">这是我第一次在某个地方开始思考大脑是如何运作的。</span><span class="ts">03:57</span></p>
+<figure class="shot"><img src="img/P007/kf009.jpg" alt="画面 03:59" loading="lazy"><figcaption>画面 03:59</figcaption></figure>
+<p><span class="tx">同时思考这个问题如何与心理学联系起来。</span><span class="ts">04:01</span></p>
+<figure class="shot"><img src="img/P007/kf010.jpg" alt="画面 04:03" loading="lazy"><figcaption>画面 04:03</figcaption></figure>
+<p><span class="tx">这些问题被当作一个非常正面的事情。</span><span class="ts">04:04</span></p>
+<p><span class="tx">而且非常有趣。</span><span class="ts">04:06</span></p>
+<p><span class="tx">特别是跟大卫鲁梅尔哈特的合作非常的棒。</span><span class="ts">04:07</span></p>
+<figure class="shot"><img src="img/P007/kf011.jpg" alt="画面 04:09" loading="lazy"><figcaption>画面 04:09</figcaption></figure>
+<p><span class="tx">很好，所以这是当您在 UCSD。</span><span class="ts">04:10</span></p>
+<p><span class="tx">和儒大卫在1982年左右。</span><span class="ts">04:13</span></p>
+<p><span class="tx">起撰写反向传播会议论文的时候，对吧？一。</span><span class="ts">04:17</span></p>
+<p><span class="tx">实际情况比这更复杂。</span><span class="ts">04:21</span></p>
+<p><span class="tx">怎么了？</span><span class="ts">04:24</span></p>
+<p><span class="tx">我想是在1982年初。</span><span class="ts">04:25</span></p>
+<p><span class="tx">大卫鲁梅尔哈特，我和润威廉。</span><span class="ts">04:29</span></p>
+<p><span class="tx">一起开发逆传算法。</span><span class="ts">04:33</span></p>
+<p><span class="tx">这主要是大卫鲁梅尔哈特的主意。</span><span class="ts">04:38</span></p>
+<p><span class="tx">后来才发现很多其他人早就发明了它。</span><span class="ts">04:43</span></p>
+<p><span class="tx">戴维帕克发明过，也许在我们之后，但是在我们发表之前。</span><span class="ts">04:47</span></p>
+<p><span class="tx">保罗韦伯斯早几年前就已经发表了。</span><span class="ts">04:53</span></p>
+<p><span class="tx">但是没有人注意它。</span><span class="ts">04:57</span></p>
+<p><span class="tx">其他人研发了非常相似的算法。</span><span class="ts">04:59</span></p>
+<p><span class="tx">只是反向传播的定义还很模糊。</span><span class="ts">05:02</span></p>
+<p><span class="tx">但使用链式法则来求得导数并不是一个新奇的想法。</span><span class="ts">05:05</span></p>
+<p><span class="tx">我明白了，那为什么你认为是你的文章帮助了。</span><span class="ts">05:09</span></p>
+<p><span class="tx">学术圈理解反向传播呢？</span><span class="ts">05:13</span></p>
+<p><span class="tx">感觉您的文章就像感染一样传播并影响大家对算法的理解。</span><span class="ts">05:16</span></p>
+<p><span class="tx">不论是谁都接受它。</span><span class="ts">05:21</span></p>
+<p><span class="tx">所以我们在1986年的时候成功在 Nature 上面发了一篇文章。</span><span class="ts">05:23</span></p>
+<figure class="shot"><img src="img/P007/kf012.jpg" alt="画面 05:25" loading="lazy"><figcaption>画面 05:25</figcaption></figure>
+<p><span class="tx">我做了大量的政治工作，文章才得以通过。</span><span class="ts">05:27</span></p>
+<figure class="shot"><img src="img/P007/kf013.jpg" alt="画面 05:29" loading="lazy"><figcaption>画面 05:29</figcaption></figure>
+<p><span class="tx">我发现了其中一个审稿人可能会是斯图尔特萨德兰。</span><span class="ts">05:31</span></p>
+<figure class="shot"><img src="img/P007/kf014.jpg" alt="画面 05:33" loading="lazy"><figcaption>画面 05:33</figcaption></figure>
+<p><span class="tx">英国某著名心理学家。</span><span class="ts">05:35</span></p>
+<p><span class="tx">我跟他谈了很久。</span><span class="ts">05:37</span></p>
+<p><span class="tx">跟他精确地解释这到底是怎么一回事。</span><span class="ts">05:39</span></p>
+<figure class="shot"><img src="img/P007/kf015.jpg" alt="画面 05:41" loading="lazy"><figcaption>画面 05:41</figcaption></figure>
+<p><span class="tx">而他对这一事实印象深刻。</span><span class="ts">05:42</span></p>
+<figure class="shot"><img src="img/P007/kf016.jpg" alt="画面 05:44" loading="lazy"><figcaption>画面 05:44</figcaption></figure>
+<p><span class="tx">我们演示了逆传算法能够学习文字的表达。</span><span class="ts">05:45</span></p>
+<figure class="shot"><img src="img/P007/kf017.jpg" alt="画面 05:47" loading="lazy"><figcaption>画面 05:47</figcaption></figure>
+<p><span class="tx">你可以看一下这些表达，都是一些小的向量。</span><span class="ts">05:49</span></p>
+<figure class="shot"><img src="img/P007/kf018.jpg" alt="画面 05:51" loading="lazy"><figcaption>画面 05:51</figcaption></figure>
+<p><span class="tx">你能够理解这些个体特征的意义。</span><span class="ts">05:53</span></p>
+<figure class="shot"><img src="img/P007/kf019.jpg" alt="画面 05:55" loading="lazy"><figcaption>画面 05:55</figcaption></figure>
+<p><span class="tx">所以我们实际上用关于家庭族谱的三字组合来训练它。</span><span class="ts">05:56</span></p>
+<figure class="shot"><img src="img/P007/kf020.jpg" alt="画面 05:58" loading="lazy"><figcaption>画面 05:58</figcaption></figure>
+<p><span class="tx">比如玛丽有个妈妈叫维多利亚。</span><span class="ts">06:02</span></p>
+<figure class="shot"><img src="img/P007/kf021.jpg" alt="画面 06:04" loading="lazy"><figcaption>画面 06:04</figcaption></figure>
+<p><span class="tx">然后你给它前两个词，它就能够预测最后一个词。</span><span class="ts">06:07</span></p>
+<figure class="shot"><img src="img/P007/kf022.jpg" alt="画面 06:09" loading="lazy"><figcaption>画面 06:09</figcaption></figure>
+<p><span class="tx">在你训练它之后。</span><span class="ts">06:12</span></p>
+<p><span class="tx">你可以在单个词上看到所有的特征表达。</span><span class="ts">06:13</span></p>
+<figure class="shot"><img src="img/P007/kf023.jpg" alt="画面 06:15" loading="lazy"><figcaption>画面 06:15</figcaption></figure>
+<p><span class="tx">比如一个人的国籍。</span><span class="ts">06:18</span></p>
+<p><span class="tx">他们是哪一代，属于哪一个分支等等。</span><span class="ts">06:20</span></p>
+<figure class="shot"><img src="img/P007/kf024.jpg" alt="画面 06:22" loading="lazy"><figcaption>画面 06:22</figcaption></figure>
+<p><span class="tx">这个就是让斯图尔特萨瑟兰印象深刻的东西。</span><span class="ts">06:26</span></p>
+<p><span class="tx">我认为这就是这篇文章被采纳的原因。</span><span class="ts">06:28</span></p>
+<p><span class="tx">非常早期的词嵌入中，您就已经能看到一些特征。</span><span class="ts">06:30</span></p>
+<p><span class="tx">一些从训练算法中生成的语义特征。</span><span class="ts">06:34</span></p>
+<p><span class="tx">是的，从心理学的观点来看，有一点比较有趣就是。</span><span class="ts">06:39</span></p>
+<p><span class="tx">关于知识是什么样有两个完全不同的想法。</span><span class="ts">06:45</span></p>
+<p><span class="tx">老派心理学家认为概念只是。</span><span class="ts">06:50</span></p>
+<p><span class="tx">一大推捆绑的特征并由很多证据所组成。</span><span class="ts">06:54</span></p>
+<p><span class="tx">另一种对于时间的 AI 观点则是规范主义的。</span><span class="ts">06:57</span></p>
+<p><span class="tx">即某概念如何与其他概念进行关联。</span><span class="ts">07:03</span></p>
+<p><span class="tx">为了捕捉某概念，你必须做一些东西，例如图表结构或。</span><span class="ts">07:07</span></p>
+<p><span class="tx">语义网。</span><span class="ts">07:10</span></p>
+<p><span class="tx">反向传播的例子中展示的是你可以给它。</span><span class="ts">07:12</span></p>
+<p><span class="tx">信息让它进入到图形结构中或例子中的系谱。</span><span class="ts">07:16</span></p>
+<p><span class="tx">它能将信息转换成特征，使它能够。</span><span class="ts">07:23</span></p>
+<p><span class="tx">运用特征来获得新的一致信息，即一般化。</span><span class="ts">07:27</span></p>
+<p><span class="tx">但关键是这种来回之间的图形表示或。</span><span class="ts">07:34</span></p>
+<p><span class="tx">树形结构的系谱和。</span><span class="ts">07:39</span></p>
+<p><span class="tx">用来表征人的一个很大的特征向量。</span><span class="ts">07:43</span></p>
+<p><span class="tx">事实上，你可以从图形表征得到特征向量。</span><span class="ts">07:47</span></p>
+<p><span class="tx">从特征向量，你可以得到更多的图形代表。</span><span class="ts">07:52</span></p>
+<p><span class="tx">所以这是1986年？</span><span class="ts">07:55</span></p>
+<p><span class="tx">在90年代初，Bengio 表明你可以利用真实的数据。</span><span class="ts">07:58</span></p>
+<p><span class="tx">你可以采用英语文本，并应用相同的技术和。</span><span class="ts">08:03</span></p>
+<p><span class="tx">从英文文本中获取嵌入信息，这给人们留下了深刻印象。</span><span class="ts">08:08</span></p>
+<p><span class="tx">我想最近我们谈论了很多关于计算机像 gpu 和。</span><span class="ts">08:14</span></p>
+<p><span class="tx">超级计算机的快速运行速度正在如何推动深度学习。</span><span class="ts">08:19</span></p>
+<p><span class="tx">我没有意识到，1986和90年代初，这听起来像。</span><span class="ts">08:22</span></p>
+<p><span class="tx">你和 Benjio 是此趋势的发者。</span><span class="ts">08:27</span></p>
+<p><span class="tx">是的，这是个巨大的进步。</span><span class="ts">08:31</span></p>
+<p><span class="tx">在1986年，我用的是一台每秒浮点运算速度不到10万次的机器。</span><span class="ts">08:33</span></p>
+<figure class="shot"><img src="img/P007/kf025.jpg" alt="画面 08:35" loading="lazy"><figcaption>画面 08:35</figcaption></figure>
+<p><span class="tx">大约1993左右，人们可以见到每秒浮点运算次数在干万次级别的机器。</span><span class="ts">08:42</span></p>
+<figure class="shot"><img src="img/P007/kf026.jpg" alt="画面 08:44" loading="lazy"><figcaption>画面 08:44</figcaption></figure>
+<p><span class="tx">100倍的差别我明白了。</span><span class="ts">08:48</span></p>
+<p><span class="tx">使它容易使用。</span><span class="ts">08:50</span></p>
+<p><span class="tx">因为电脑变得越来越快。</span><span class="ts">08:52</span></p>
+<p><span class="tx">在过去的几十年里，你发明了。</span><span class="ts">08:54</span></p>
+<p><span class="tx">很多神经网络和深度学习。</span><span class="ts">08:57</span></p>
+<p><span class="tx">我真的很好奇你所发明的东西。</span><span class="ts">09:00</span></p>
+<p><span class="tx">哪一个仍使你最为兴奋？</span><span class="ts">09:03</span></p>
+<p><span class="tx">我认为最漂亮的一个是我。</span><span class="ts">09:07</span></p>
+<p><span class="tx">和特里谢诺夫斯基共同工作的玻尔兹曼机器。</span><span class="ts">09:10</span></p>
+<p><span class="tx">我们发现这真的是。</span><span class="ts">09:13</span></p>
+<p><span class="tx">非常非常简单的学习算法，但可以应用在很大的。</span><span class="ts">09:15</span></p>
+<p><span class="tx">密集连接的网络中，其中你只可以看到几个节点。</span><span class="ts">09:19</span></p>
+<p><span class="tx">它会学习隐藏代表，而且这是一个非常简单的算法。</span><span class="ts">09:24</span></p>
+<p><span class="tx">像这种事情应该可以在大脑中运行因为。</span><span class="ts">09:28</span></p>
+<p><span class="tx">每个突触只需要知道两个直接相连接。</span><span class="ts">09:32</span></p>
+<p><span class="tx">的神经元的行为。</span><span class="ts">09:35</span></p>
+<p><span class="tx">通过传播的信息也是一致的。</span><span class="ts">09:37</span></p>
+<p><span class="tx">它有两个不同的阶段，我们称之为唤醒和睡眠。</span><span class="ts">09:42</span></p>
+<p><span class="tx">但在两个不同的阶段中。</span><span class="ts">09:46</span></p>
+<p><span class="tx">你以同样的方式传播信息。</span><span class="ts">09:47</span></p>
+<p><span class="tx">就像反向传播一样，有正向传播和。</span><span class="ts">09:49</span></p>
+<p><span class="tx">反向传播，但他们的工作方式不同。</span><span class="ts">09:53</span></p>
+<p><span class="tx">他们发送不同种类的信号。</span><span class="ts">09:55</span></p>
+<p><span class="tx">所以我认为这是最美丽的东西。</span><span class="ts">09:59</span></p>
+<p><span class="tx">多年来，它给人的感觉像一个谜。</span><span class="ts">10:02</span></p>
+<p><span class="tx">因为看起来太慢了。</span><span class="ts">10:04</span></p>
+<p><span class="tx">但是后来，我去掉了一点点的优雅性，它开始。</span><span class="ts">10:07</span></p>
+<p><span class="tx">在一些稍简单的网络中，一次选代到最优状态。</span><span class="ts">10:11</span></p>
+<p><span class="tx">这给了玻尔兹曼机一些限制。</span><span class="ts">10:14</span></p>
+<p><span class="tx">但其实这种方法在应用中相当有效。</span><span class="ts">10:17</span></p>
+<p><span class="tx">例如，在 Netflix 的竞争中。</span><span class="ts">10:20</span></p>
+<p><span class="tx">受限的玻尔兹曼机是成功的开始。</span><span class="ts">10:22</span></p>
+<p><span class="tx">事实上，约2007开始，很多神经网络和。</span><span class="ts">10:27</span></p>
+<p><span class="tx">深度学习的回潮，是受限玻尔兹曼机。</span><span class="ts">10:31</span></p>
+<p><span class="tx">和非受限玻尔兹曼机引领的，这都是你和你的实验室的成果。</span><span class="ts">10:35</span></p>
+<p><span class="tx">是的，所以这是另一个我很满意的作品。</span><span class="ts">10:39</span></p>
+<p><span class="tx">你可以训练你的限制性玻尔兹曼机器，它只。</span><span class="ts">10:43</span></p>
+<p><span class="tx">有一层隐藏特征，你可以学习一层特征。</span><span class="ts">10:47</span></p>
+<p><span class="tx">然后，你可以把这些特征当做数据，并再做一次。</span><span class="ts">10:52</span></p>
+<p><span class="tx">然后你可以把你学到的新特征当作数据来处理。</span><span class="ts">10:55</span></p>
+<p><span class="tx">次数随你而定。</span><span class="ts">10:58</span></p>
+<p><span class="tx">所以这很好，而且它在实际中能实现。</span><span class="ts">11:00</span></p>
+<p><span class="tx">然后 UY 泰意识到，所有这些可以被视为单一的模型。</span><span class="ts">11:04</span></p>
+<p><span class="tx">但这是一种怪异的模式。</span><span class="ts">11:09</span></p>
+<p><span class="tx">这是一个在顶部有一台受限玻尔兹曼机，但。</span><span class="ts">11:12</span></p>
+<p><span class="tx">下面有 sigmoid 置信网络。</span><span class="ts">11:16</span></p>
+<p><span class="tx">而它在很多年前就已经被发明了。</span><span class="ts">11:21</span></p>
+<p><span class="tx">所以它是一个定向模型。</span><span class="ts">11:24</span></p>
+<p><span class="tx">我们发现训练这些受限玻尔兹曼机的。</span><span class="ts">11:25</span></p>
+<p><span class="tx">是在 Sigmoid 置信网络中进行后续推理的非常有效的方式。</span><span class="ts">11:29</span></p>
+<p><span class="tx">所以，在那个时候。</span><span class="ts">11:34</span></p>
+<p><span class="tx">有人做神经网络，他会使用密集连接网络，但。</span><span class="ts">11:37</span></p>
+<p><span class="tx">没有任何好的方法来做概率标记。</span><span class="ts">11:42</span></p>
+<p><span class="tx">你要让人做图形模型，只能用在疏用连接网络。</span><span class="ts">11:46</span></p>
+<p><span class="tx">不像我的孩子那样能正确地做推断。</span><span class="ts">11:51</span></p>
+<p><span class="tx">我们设法展示的是学习这些深度置信网络。</span><span class="ts">11:56</span></p>
+<p><span class="tx">是个非常快的推理近似形的方法。</span><span class="ts">12:02</span></p>
+<p><span class="tx">它只提交单一的前向路径，这是一种非常漂亮的结果。</span><span class="ts">12:07</span></p>
+<p><span class="tx">你可以保证，每次你学习额外层的特征。</span><span class="ts">12:11</span></p>
+<p><span class="tx">每次你学一个新层，你会得到了新的带。</span><span class="ts">12:16</span></p>
+<p><span class="tx">新的带总会比旧的带好。</span><span class="ts">12:20</span></p>
+<p><span class="tx">在你添加添加新网络层时会显示的那种变形带。</span><span class="ts">12:23</span></p>
+<p><span class="tx">是的，我记得那个视频。</span><span class="ts">12:26</span></p>
+<p><span class="tx">所以这是第二件令我非常兴奋的事。</span><span class="ts">12:27</span></p>
+<figure class="shot"><img src="img/P007/kf027.jpg" alt="画面 12:29" loading="lazy"><figcaption>画面 12:29</figcaption></figure>
+<p><span class="tx">我想第三件事就是我在变分方法上所做的工作。</span><span class="ts">12:30</span></p>
+<figure class="shot"><img src="img/P007/kf028.jpg" alt="画面 12:32" loading="lazy"><figcaption>画面 12:32</figcaption></figure>
+<p><span class="tx">实际上，搞统计学的人以前就做过类似的工作。</span><span class="ts">12:36</span></p>
+<figure class="shot"><img src="img/P007/kf029.jpg" alt="画面 12:38" loading="lazy"><figcaption>画面 12:38</figcaption></figure>
+<p><span class="tx">但我们之前并不知道。</span><span class="ts">12:41</span></p>
+<p><span class="tx">我们使得 EM。</span><span class="ts">12:45</span></p>
+<figure class="shot"><img src="img/P007/kf030.jpg" alt="画面 12:47" loading="lazy"><figcaption>画面 12:47</figcaption></figure>
+<p><span class="tx">却是通过证明你不需要在步骤 E（Expectation）的时候做得很好。</span><span class="ts">12:48</span></p>
+<figure class="shot"><img src="img/P007/kf031.jpg" alt="画面 12:50" loading="lazy"><figcaption>画面 12:50</figcaption></figure>
+<p><span class="tx">你可以做一个近似的步骤 E（Expectation。</span><span class="ts">12:51</span></p>
+<p><span class="tx">在统计学里，EM 是一个很重要的算法。</span><span class="ts">12:53</span></p>
+<p><span class="tx">我们展示了对 EM 的极大拓展。</span><span class="ts">12:56</span></p>
+<figure class="shot"><img src="img/P007/kf032.jpg" alt="画面 12:58" loading="lazy"><figcaption>画面 12:58</figcaption></figure>
+<figure class="shot"><img src="img/P007/kf033.jpg" alt="画面 13:01" loading="lazy"><figcaption>画面 13:01</figcaption></figure>
+<p><span class="tx">我写了一篇论文，我想是第一篇变分贝叶斯论文。</span><span class="ts">13:03</span></p>
+<figure class="shot"><img src="img/P007/kf034.jpg" alt="画面 13:07" loading="lazy"><figcaption>画面 13:07</figcaption></figure>
+<p><span class="tx">在那篇文章里我们展示了你实际上做的是一种贝叶斯学习。</span><span class="ts">13:08</span></p>
+<figure class="shot"><img src="img/P007/kf035.jpg" alt="画面 13:10" loading="lazy"><figcaption>画面 13:10</figcaption></figure>
+<p><span class="tx">通过用 Gaussian 来逼近真实后验概率，从而使它更易于处理。</span><span class="ts">13:13</span></p>
+<figure class="shot"><img src="img/P007/kf036.jpg" alt="画面 13:15" loading="lazy"><figcaption>画面 13:15</figcaption></figure>
+<p><span class="tx">你可以用神经网络来实现这个方法。</span><span class="ts">13:18</span></p>
+<figure class="shot"><img src="img/P007/kf037.jpg" alt="画面 13:20" loading="lazy"><figcaption>画面 13:20</figcaption></figure>
+<p><span class="tx">我对此非常兴奋。</span><span class="ts">13:21</span></p>
+<p><span class="tx">好的，我明白了。</span><span class="ts">13:23</span></p>
+<p><span class="tx">是的，我感觉我记得所有这些论文。</span><span class="ts">13:24</span></p>
+<p><span class="tx">"Neal 和 Hinton”那篇论文，逼近 EM 那篇，我花了好几个小时来读。</span><span class="ts">13:27</span></p>
+<p><span class="tx">我想你现在使用的一些算法。</span><span class="ts">13:33</span></p>
+<p><span class="tx">很多人几乎每天都使用的一些算法。</span><span class="ts">13:37</span></p>
+<p><span class="tx">像舍弃（Dropout）或 ReLu 激活，这些都是来自你的团队的吗？</span><span class="ts">13:42</span></p>
+<p><span class="tx">说是也是，说不是也不是。</span><span class="ts">13:47</span></p>
+<p><span class="tx">其他人也想过矫正线性单元（ReLu。</span><span class="ts">13:48</span></p>
+<figure class="shot"><img src="img/P007/kf038.jpg" alt="画面 13:50" loading="lazy"><figcaption>画面 13:50</figcaption></figure>
+<p><span class="tx">我们做了些受限玻尔兹曼机相关工作。</span><span class="ts">13:52</span></p>
+<figure class="shot"><img src="img/P007/kf039.jpg" alt="画面 13:54" loading="lazy"><figcaption>画面 13:54</figcaption></figure>
+<p><span class="tx">这些工作显示 ReLU 几乎完全等同于一堆逻辑单元。</span><span class="ts">13:57</span></p>
+<figure class="shot"><img src="img/P007/kf040.jpg" alt="画面 13:59" loading="lazy"><figcaption>画面 13:59</figcaption></figure>
+<p><span class="tx">这也是 ReLU 流行的原因之一。</span><span class="ts">14:03</span></p>
+<figure class="shot"><img src="img/P007/kf041.jpg" alt="画面 14:05" loading="lazy"><figcaption>画面 14:05</figcaption></figure>
+<p><span class="tx">我对这个非常好奇。</span><span class="ts">14:06</span></p>
+<p><span class="tx">ReLU 这篇论文有很多的数学公式，从而证明这个（ReLU）函数可以通过一个复杂的公式来近似表达。</span><span class="ts">14:08</span></p>
+<p><span class="tx">多的数学公式是为了能让你的论文登上学术会议还是因为这些数学上的东西确实影响了 max{0，×}这个函数的。</span><span class="ts">14:16</span></p>
+<p><span class="tx">这其实是一个典型例子。数学促进了此想法的产生。</span><span class="ts">14:27</span></p>
+<p><span class="tx">我之前就知道修正线性单元这个想法，也知道逻辑单元。</span><span class="ts">14:33</span></p>
+<p><span class="tx">也知道逻辑单元。</span><span class="ts">14:36</span></p>
+<p><span class="tx">基于玻尔兹曼机的研究工作，所有的基本工作都是由逻辑单元完成的。</span><span class="ts">14:37</span></p>
+<p><span class="tx">所以问题是，学习算法是否能在含有修正线性单元（ReLU）的某种东西上运作？</span><span class="ts">14:43</span></p>
+<p><span class="tx">通过证明 ReLU 几乎完全等价于一堆逻辑单元，我们展示出其他数学公式都成立。</span><span class="ts">14:50</span></p>
+<p><span class="tx">我明白了。</span><span class="ts">15:01</span></p>
+<p><span class="tx">此想法启发了很多当代人，很多人都在使用 ReLU。</span><span class="ts">15:02</span></p>
+<p><span class="tx">而且它确实管用，尽管人们不需要了解当时提出这个想法的动机。</span><span class="ts">15:06</span></p>
+<p><span class="tx">是的。后来，当我去谷歌的时候，我发现一件事。</span><span class="ts">15:14</span></p>
+<p><span class="tx">在2014年，我给 Google 做了一个演讲，关于如何使用 ReLU 和用单位矩阵初始化。</span><span class="ts">15:17</span></p>
+<figure class="shot"><img src="img/P007/kf042.jpg" alt="画面 15:19" loading="lazy"><figcaption>画面 15:19</figcaption></figure>
+<p><span class="tx">因为 ReLU 的好处是如果你反复地复制隐藏单元。</span><span class="ts">15:27</span></p>
+<figure class="shot"><img src="img/P007/kf043.jpg" alt="画面 15:29" loading="lazy"><figcaption>画面 15:29</figcaption></figure>
+<p><span class="tx">并且用单位阵来初始化。</span><span class="ts">15:31</span></p>
+<p><span class="tx">每一层就会简单地复制它下面那一层的模式。</span><span class="ts">15:33</span></p>
+<figure class="shot"><img src="img/P007/kf044.jpg" alt="画面 15:35" loading="lazy"><figcaption>画面 15:35</figcaption></figure>
+<p><span class="tx">篇文章里我写到，你可以训练某个有300个隐藏层的网络，并且如果用单位阵来初始化，你可以很快地训练它。</span><span class="ts">15:37</span></p>
+<figure class="shot"><img src="img/P007/kf045.jpg" alt="画面 15:39" loading="lazy"><figcaption>画面 15:39</figcaption></figure>
+<figure class="shot"><img src="img/P007/kf046.jpg" alt="画面 15:43" loading="lazy"><figcaption>画面 15:43</figcaption></figure>
+<p><span class="tx">但我当时没有做跟进的研究，我很后悔没有继续。</span><span class="ts">15:45</span></p>
+<figure class="shot"><img src="img/P007/kf047.jpg" alt="画面 15:47" loading="lazy"><figcaption>画面 15:47</figcaption></figure>
+<p><span class="tx">ocLe 一起发表了一篇文章，文章里写到你可以通过像 ReLU 一样的来初始化某个循环神经网络（Recurrent。</span><span class="ts">15:49</span></p>
+<figure class="shot"><img src="img/P007/kf048.jpg" alt="画面 15:51" loading="lazy"><figcaption>画面 15:51</figcaption></figure>
+<p><span class="tx">但我应该进一步跟进因为之后发表的那些残差网络其实就是类似的这些东西（ReLU。</span><span class="ts">15:56</span></p>
+<figure class="shot"><img src="img/P007/kf049.jpg" alt="画面 15:58" loading="lazy"><figcaption>画面 15:58</figcaption></figure>
+<p><span class="tx">因为之后发表的那些残差网络其实就是类似的这些东西（ReLU）但我应该进一步跟进。</span><span class="ts">16:01</span></p>
+<p><span class="tx">这些年来我听你讲了很多关于大脑的事。</span><span class="ts">16:04</span></p>
+<p><span class="tx">我听到你讲反向传播和大脑的关系。</span><span class="ts">16:07</span></p>
+<p><span class="tx">你现在对于这个问题的想法是什么？</span><span class="ts">16:10</span></p>
+<p><span class="tx">我现在正在写一个关于这方面的论文。</span><span class="ts">16:14</span></p>
+<p><span class="tx">我主要的想法是这样的。</span><span class="ts">16:19</span></p>
+<p><span class="tx">如果反向传播被证明是一个很好学习算法。</span><span class="ts">16:22</span></p>
+<p><span class="tx">那么，当然（自然）进化可能深谱如何执行。</span><span class="ts">16:27</span></p>
+<p><span class="tx">我的意思是，你携带着可以变成眼球或牙齿的细胞。</span><span class="ts">16:33</span></p>
+<p><span class="tx">如果细胞可以做到这些（变成眼球或牙齿），那么当然他们可以实现反向传播。</span><span class="ts">16:38</span></p>
+<p><span class="tx">想必做这个选择（眼球还是牙齿）的压力一定很大。</span><span class="ts">16:43</span></p>
+<p><span class="tx">一些神经学家认为这个想法似是而非，我觉得他们的想法才愚蠢。</span><span class="ts">16:46</span></p>
+<p><span class="tx">为了实现这一点，可能需要一些很微妙的方法。</span><span class="ts">16:51</span></p>
+<p><span class="tx">我认为大脑里可能存在一些很接近反向传播而不是反向传播的东西。</span><span class="ts">16:53</span></p>
+<p><span class="tx">这些年来，我有许多想法来解释其工作机制。</span><span class="ts">16:59</span></p>
+<p><span class="tx">我提出了再循环算法。</span><span class="ts">17:07</span></p>
+<p><span class="tx">主要的想法是这样，你在一个循环里发送信息。</span><span class="ts">17:12</span></p>
+<p><span class="tx">你试着让信息在这个循环里传送的时候不发生改变。</span><span class="ts">17:18</span></p>
+<p><span class="tx">一个最简单的版本是假设你有输入单元和隐藏单元。</span><span class="ts">17:23</span></p>
+<p><span class="tx">人输入（单元）发送到隐藏（单元），然后（信息）返回到输入，然后回到隐藏（单元）然后再回到输入，以。</span><span class="ts">17:27</span></p>
+<p><span class="tx">你想要训练一个自动编码器。</span><span class="ts">17:35</span></p>
+<p><span class="tx">但你不想通过反向传播来训练它。</span><span class="ts">17:38</span></p>
+<p><span class="tx">因此，你训练它使得它去除所有活动的变化。</span><span class="ts">17:43</span></p>
+<p><span class="tx">所以突触的学习规则是把权重改成正比于突触前输入并且正比于突触后输入的该变量。</span><span class="ts">17:48</span></p>
+<p><span class="tx">但在循环算法里，你试图使突触后输入变得更好，而突触前输入变得更差。</span><span class="ts">18:02</span></p>
+<p><span class="tx">所以你朝着这个方向改变。</span><span class="ts">18:09</span></p>
+<p><span class="tx">申经学家提出尖峰时间相关的可塑性（spike-timing-dependentplasticity）之前，我们就发明了这个算法。</span><span class="ts">18:11</span></p>
+<p><span class="tx">间相关的可塑性实际上是相同的算法，只不过颠倒了一下，在学习规则里新的东西是好的，而旧的东西是不好。</span><span class="ts">18:17</span></p>
+<p><span class="tx">所以你会权重比例改为正比于突触前的活动乘以新的突触后活动减去旧的活动。</span><span class="ts">18:27</span></p>
+<p><span class="tx">后来，在2007年我意识到，如果你训练一堆受限玻尔兹曼机。</span><span class="ts">18:38</span></p>
+<p><span class="tx">经过训练，你会得到刚好正确的条件来实现反向传播，只需要重建一下（输入。</span><span class="ts">18:48</span></p>
+<p><span class="tx">如果你看一下重建误差，它会告诉你判别结果的梯度。</span><span class="ts">18:57</span></p>
+<p><span class="tx">2007年，在 NIPS 的第一次深度学习研讨会上，我做了一个相关的演讲。</span><span class="ts">19:06</span></p>
+<p><span class="tx">这个演讲几乎完全被大家忽略了。</span><span class="ts">19:13</span></p>
+<p><span class="tx">后来，YoshuaBengio 把这个想法捡了起来。</span><span class="ts">19:17</span></p>
+<p><span class="tx">在这方面，他又做了相当多的工作。</span><span class="ts">19:20</span></p>
+<p><span class="tx">我自己也做了更多的工作。</span><span class="ts">19:25</span></p>
+<p><span class="tx">这么一个想法，如果你有一堆自动编码器，你可以通过把当前的活动反向传播并且观察重建误差来得到梯度。</span><span class="ts">19:27</span></p>
+<p><span class="tx">我认为这是一个非常有趣的想法。大脑很可能就是这么做的。</span><span class="ts">19:39</span></p>
+<p><span class="tx">还有一个的题目，我听说您致力于研究如何在深度学习中处理多时标（Multipletime-scale）问题。</span><span class="ts">19:43</span></p>
+<p><span class="tx">你能分享一下你的想法吗？</span><span class="ts">19:52</span></p>
+<p><span class="tx">好的。这可以追溯到我读研究生的前几年。</span><span class="ts">19:55</span></p>
+<figure class="shot"><img src="img/P007/kf050.jpg" alt="画面 19:57" loading="lazy"><figcaption>画面 19:57</figcaption></figure>
+<p><span class="tx">我举办的第一次讲座主题关于所谓的快速权重。</span><span class="ts">19:59</span></p>
+<figure class="shot"><img src="img/P007/kf051.jpg" alt="画面 20:01" loading="lazy"><figcaption>画面 20:01</figcaption></figure>
+<p><span class="tx">那种能迅速适应，但也会迅速衰减的权重。</span><span class="ts">20:05</span></p>
+<figure class="shot"><img src="img/P007/kf052.jpg" alt="画面 20:07" loading="lazy"><figcaption>画面 20:07</figcaption></figure>
+<p><span class="tx">因此这些权重可以保持短期记忆。</span><span class="ts">20:08</span></p>
+<p><span class="tx">在1973年我展示了一个非常简单的系统。</span><span class="ts">20:09</span></p>
+<figure class="shot"><img src="img/P007/kf053.jpg" alt="画面 20:11" loading="lazy"><figcaption>画面 20:11</figcaption></figure>
+<p><span class="tx">（在那个系统里）你可以用这些权重做真递归。</span><span class="ts">20:14</span></p>
+<figure class="shot"><img src="img/P007/kf054.jpg" alt="画面 20:16" loading="lazy"><figcaption>画面 20:16</figcaption></figure>
+<p><span class="tx">真递归的意思是那些被用来表示事物的神经元会被重新利用来表示递归核里的事物。</span><span class="ts">20:17</span></p>
+<figure class="shot"><img src="img/P007/kf055.jpg" alt="画面 20:19" loading="lazy"><figcaption>画面 20:19</figcaption></figure>
+<figure class="shot"><img src="img/P007/kf056.jpg" alt="画面 20:25" loading="lazy"><figcaption>画面 20:25</figcaption></figure>
+<p><span class="tx">递归核重新利用了那些用来表示知识的权重。</span><span class="ts">20:31</span></p>
+<figure class="shot"><img src="img/P007/kf057.jpg" alt="画面 20:34" loading="lazy"><figcaption>画面 20:34</figcaption></figure>
+<p><span class="tx">这就引出了一个问题：当你输出递归核的时候，你如何能记得在这个过程中它们是什么样子的？</span><span class="ts">20:35</span></p>
+<figure class="shot"><img src="img/P007/kf058.jpg" alt="画面 20:37" loading="lazy"><figcaption>画面 20:37</figcaption></figure>
+<p><span class="tx">这些记忆存在哪里？</span><span class="ts">20:42</span></p>
+<p><span class="tx">由于你把神经元用于递归核。</span><span class="ts">20:43</span></p>
+<p><span class="tx">答案是你可以把记忆放进快速权重里，然后通过它们还原神经元的活动状态。</span><span class="ts">20:47</span></p>
+<figure class="shot"><img src="img/P007/kf059.jpg" alt="画面 20:49" loading="lazy"><figcaption>画面 20:49</figcaption></figure>
+<p><span class="tx">更近的一段时间，我和 JimmyBa 合作。</span><span class="ts">20:54</span></p>
+<p><span class="tx">写了一篇 NIPS 的文章，在文章里我们把快速权重用在了递归上。</span><span class="ts">20:57</span></p>
+<figure class="shot"><img src="img/P007/kf060.jpg" alt="画面 20:59" loading="lazy"><figcaption>画面 20:59</figcaption></figure>
+<p><span class="tx">这中间隔了很长时间。</span><span class="ts">21:01</span></p>
+<figure class="shot"><img src="img/P007/kf061.jpg" alt="画面 21:03" loading="lazy"><figcaption>画面 21:03</figcaption></figure>
+<p><span class="tx">第一个模型在1973年未发布（完成但未公开发表。</span><span class="ts">21:05</span></p>
+<figure class="shot"><img src="img/P007/kf062.jpg" alt="画面 21:07" loading="lazy"><figcaption>画面 21:07</figcaption></figure>
+<figure class="shot"><img src="img/P007/kf063.jpg" alt="画面 21:11" loading="lazy"><figcaption>画面 21:11</figcaption></figure>
+<p><span class="tx">这大概是40年之后了。</span><span class="ts">21:15</span></p>
+<p><span class="tx">而且，还有一个我听你说了好几年的一个想法。</span><span class="ts">21:17</span></p>
+<p><span class="tx">大概有五年了，那就是“胶囊（网络）”这个想法。这个项目进展得怎么样了？</span><span class="ts">21:23</span></p>
+<p><span class="tx">我又回到了我之前的一个阶段，那就是我坚信我的一个想法，而其他人都不相信。</span><span class="ts">21:30</span></p>
+<figure class="shot"><img src="img/P007/kf064.jpg" alt="画面 21:33" loading="lazy"><figcaption>画面 21:33</figcaption></figure>
+<figure class="shot"><img src="img/P007/kf065.jpg" alt="画面 21:37" loading="lazy"><figcaption>画面 21:37</figcaption></figure>
+<p><span class="tx">我投过相关的论文，（但）它们都被拒收了。</span><span class="ts">21:40</span></p>
+<figure class="shot"><img src="img/P007/kf066.jpg" alt="画面 21:42" loading="lazy"><figcaption>画面 21:42</figcaption></figure>
+<p><span class="tx">但我非常相信这个想法，我会继续做下去。</span><span class="ts">21:43</span></p>
+<figure class="shot"><img src="img/P007/kf067.jpg" alt="画面 21:45" loading="lazy"><figcaption>画面 21:45</figcaption></figure>
+<p><span class="tx">它（胶囊网络）有几个主要的想法。</span><span class="ts">21:46</span></p>
+<figure class="shot"><img src="img/P007/kf068.jpg" alt="画面 21:48" loading="lazy"><figcaption>画面 21:48</figcaption></figure>
+<p><span class="tx">一个是如何表示多维的实体。</span><span class="ts">21:54</span></p>
+<figure class="shot"><img src="img/P007/kf069.jpg" alt="画面 21:56" loading="lazy"><figcaption>画面 21:56</figcaption></figure>
+<p><span class="tx">你可以通过一些后门活动来表示多维实体，只要你知道它们中的任何一个（活动。</span><span class="ts">22:00</span></p>
+<figure class="shot"><img src="img/P007/kf070.jpg" alt="画面 22:02" loading="lazy"><figcaption>画面 22:02</figcaption></figure>
+<p><span class="tx">这个想法是，在图像的每个区域里，假设只存在某一个特征。</span><span class="ts">22:08</span></p>
+<figure class="shot"><img src="img/P007/kf071.jpg" alt="画面 22:10" loading="lazy"><figcaption>画面 22:10</figcaption></figure>
+<p><span class="tx">然后你用一堆神经元和他们的活动来表示这个特征的不同方面。</span><span class="ts">22:16</span></p>
+<figure class="shot"><img src="img/P007/kf072.jpg" alt="画面 22:20" loading="lazy"><figcaption>画面 22:20</figcaption></figure>
+<p><span class="tx">比如在一个区域里，那个特征的 x 和 y 坐标是什么。</span><span class="ts">22:25</span></p>
+<p><span class="tx">它的方向是什么样？</span><span class="ts">22:28</span></p>
+<p><span class="tx">它移动的速度有多快？</span><span class="ts">22:29</span></p>
+<p><span class="tx">它是什么颜色的？</span><span class="ts">22:30</span></p>
+<p><span class="tx">它有多亮？</span><span class="ts">22:31</span></p>
+<p><span class="tx">所以你可以用一堆神经元来代表同一个事物不同维度（属性。</span><span class="ts">22:33</span></p>
+<figure class="shot"><img src="img/P007/kf073.jpg" alt="画面 22:35" loading="lazy"><figcaption>画面 22:35</figcaption></figure>
+<p><span class="tx">是一样的。</span><span class="ts">22:37</span></p>
+<p><span class="tx">但前提是，特征的某一个属性只（在这个区域里）存在一个。</span><span class="ts">22:38</span></p>
+<p><span class="tx">同平时我们用神经网络的用法不同，这是一个非常独特的研究表征的方法。</span><span class="ts">22:41</span></p>
+<figure class="shot"><img src="img/P007/kf074.jpg" alt="画面 22:43" loading="lazy"><figcaption>画面 22:43</figcaption></figure>
+<p><span class="tx">通常在神经网络里，我们只有一个很大的层，每个神经元做着他们自己的事情。</span><span class="ts">22:49</span></p>
+<figure class="shot"><img src="img/P007/kf075.jpg" alt="画面 22:52" loading="lazy"><figcaption>画面 22:52</figcaption></figure>
+<p><span class="tx">而不是把他们捆绑在一起，形成小的团队，来表示同一个事物的不同方面。</span><span class="ts">22:53</span></p>
+<figure class="shot"><img src="img/P007/kf076.jpg" alt="画面 22:55" loading="lazy"><figcaption>画面 22:55</figcaption></figure>
+<p><span class="tx">所以我认为这样一个额外的结构应该是存在的。</span><span class="ts">22:59</span></p>
+<p><span class="tx">还有一些从这个引申出的其他的想法。</span><span class="ts">23:03</span></p>
+<p><span class="tx">所以这意味着在分布表征里，你把这个表征拆分成更小的部分？</span><span class="ts">23:05</span></p>
+<p><span class="tx">是的。</span><span class="ts">23:12</span></p>
+<p><span class="tx">我把每个小部分称为胶囊。</span><span class="ts">23:14</span></p>
+<p><span class="tx">我明白了。</span><span class="ts">23:16</span></p>
+<p><span class="tx">这个想法就是一个胶囊代表一个特征，而且只有一个。</span><span class="ts">23:17</span></p>
+<p><span class="tx">这个胶囊可以表示这个特征不同的性质。</span><span class="ts">23:22</span></p>
+<p><span class="tx">这是一个有很多属性的特征，不同于普通的神经网络里的神经元，只有一个数值属性。</span><span class="ts">23:28</span></p>
+<p><span class="tx">对，我明白了。</span><span class="ts">23:35</span></p>
+<p><span class="tx">如果你有一个这样的神经网络，你可以做一些普通的神经网络不擅长的事情。</span><span class="ts">23:37</span></p>
+<p><span class="tx">这样的神经网络，你可以做一些普通的神经网络不擅长的事情。你可以做一个我称之为 routing-by-agreeme。</span><span class="ts">23:42</span></p>
+<p><span class="tx">假设你想做分割。你有某种可能是嘴巴的东西，还有某种可能是鼻子的东西。</span><span class="ts">23:49</span></p>
+<p><span class="tx">你想知道你是否应该把他们放在一起组成一个事物。</span><span class="ts">23:58</span></p>
+<p><span class="tx">这个想法是存在某种针对嘴巴的胶囊，此胶囊有针对嘴巴的参数。</span><span class="ts">24:03</span></p>
+<p><span class="tx">并且你还有某种针对鼻子的胶囊，此胶囊有针对鼻子的参数。</span><span class="ts">24:07</span></p>
+<p><span class="tx">决定是否把它们（嘴巴和鼻子）放在一起，你会让它们（胶囊）各自投票来决定针对一张脸的参数应该是什么。</span><span class="ts">24:11</span></p>
+<p><span class="tx">如果鼻子和嘴巴（的胶囊）有着正确的空间关系，它们的选择会是相同的。</span><span class="ts">24:20</span></p>
+<p><span class="tx">当你有两个在同一层的胶囊都选择了同一批参数来往上一层传输，那么你可以假设它们很可能是对的。</span><span class="ts">24:25</span></p>
+<p><span class="tx">这是因为在高维空间里能出现一致（的选择）是很少见的。</span><span class="ts">24:33</span></p>
+<p><span class="tx">这与我们在普通的神经网络里做滤波是很不同的。</span><span class="ts">24:37</span></p>
+<p><span class="tx">因此，我认为这个 routing-by-agreement 对于提高神经网络对有限数据的泛化能力来说是很重要的。</span><span class="ts">24:47</span></p>
+<p><span class="tx">我认为它（胶囊）会很擅长视角变化和分割。</span><span class="ts">24:57</span></p>
+<p><span class="tx">我觉得它比我们现在在神经网络上的工作要更高效。</span><span class="ts">25:02</span></p>
+<p><span class="tx">现在你如果想处理视角变化的问题，你做的不过是人为地改变视角，然后让神经网络在各个视角上训练。</span><span class="ts">25:07</span></p>
+<p><span class="tx">我明白了。与前向学习（feed-forwardlearning）和监督学习不同，你可以通过这种不一样的方式来学习。</span><span class="ts">25:12</span></p>
+<p><span class="tx">其实我还是打算用监督学习的方式来做，但是前向传播（forwardpass）的方式大有不同。</span><span class="ts">25:21</span></p>
+<p><span class="tx">这不是一个纯粹的前向传播，因为这里面涉及到一些循环。</span><span class="ts">25:28</span></p>
+<p><span class="tx">你认为你发现了嘴巴和鼻子，然后你做一些送代来决定它们是否应该合起来组成一张脸。</span><span class="ts">25:32</span></p>
+<p><span class="tx">你可以从那个选代中做反向传播。</span><span class="ts">25:43</span></p>
+<p><span class="tx">所以你可以尝试着把它用在判别上。</span><span class="ts">25:47</span></p>
+<p><span class="tx">我们在多伦多的组就在研究这个问题。</span><span class="ts">25:51</span></p>
+<p><span class="tx">我在多伦多有一个小的谷歌团队，是大脑团队（GoogleBrain）的一部分。</span><span class="ts">25:55</span></p>
+<p><span class="tx">这就是我现在所兴奋的。</span><span class="ts">26:01</span></p>
+<p><span class="tx">期待那篇论文。</span><span class="ts">26:03</span></p>
+<p><span class="tx">是的，如果它能发表。</span><span class="ts">26:06</span></p>
+<figure class="shot"><img src="img/P007/kf077.jpg" alt="画面 26:08" loading="lazy"><figcaption>画面 26:08</figcaption></figure>
+<p><span class="tx">你在深度学习这个领域工作了几十年。</span><span class="ts">26:11</span></p>
+<p><span class="tx">我很好奇你对于人工智能的想法和理解在这些年中是如何改变的？</span><span class="ts">26:14</span></p>
+<p><span class="tx">我想我过去很多工作都是围绕反向传播的，如何利用反向传播。</span><span class="ts">26:21</span></p>
+<figure class="shot"><img src="img/P007/kf078.jpg" alt="画面 26:23" loading="lazy"><figcaption>画面 26:23</figcaption></figure>
+<figure class="shot"><img src="img/P007/kf079.jpg" alt="画面 26:30" loading="lazy"><figcaption>画面 26:30</figcaption></figure>
+<p><span class="tx">首先，在80年代中期，我们用它来做判别学习，并且效果很好。</span><span class="ts">26:34</span></p>
+<figure class="shot"><img src="img/P007/kf080.jpg" alt="画面 26:36" loading="lazy"><figcaption>画面 26:36</figcaption></figure>
+<p><span class="tx">然后我在90年代初觉得实际上多数的人类学习是无监督学习。</span><span class="ts">26:41</span></p>
+<figure class="shot"><img src="img/P007/kf081.jpg" alt="画面 26:45" loading="lazy"><figcaption>画面 26:45</figcaption></figure>
+<p><span class="tx">后来我就对无监督学习产生了更大的兴趣，也就是那个时候我在研究 wake-sleep 算法。</span><span class="ts">26:47</span></p>
+<figure class="shot"><img src="img/P007/kf082.jpg" alt="画面 26:49" loading="lazy"><figcaption>画面 26:49</figcaption></figure>
+<p><span class="tx">你当时的评论也影响了我的想法。</span><span class="ts">26:55</span></p>
+<p><span class="tx">当我领导谷歌大脑，我们的第一个项目花了很多功夫在无监督学习上，正是因为你的影响。</span><span class="ts">26:59</span></p>
+<p><span class="tx">是的，但我也可能误导了你。</span><span class="ts">27:08</span></p>
+<p><span class="tx">但从长远来看，我认为无监督学习将是非常重要的。</span><span class="ts">27:10</span></p>
+<p><span class="tx">但你必须要面对现实。</span><span class="ts">27:16</span></p>
+<p><span class="tx">过去十年里，好用的是监督学习。</span><span class="ts">27:20</span></p>
+<p><span class="tx">像判别训练，你有标签，或者你想预测一系列事件中的下一件，那件事也可以当做标签。</span><span class="ts">27:25</span></p>
+<p><span class="tx">这个方向很成功。</span><span class="ts">27:32</span></p>
+<p><span class="tx">我仍然相信无监督学习将是至关重要的。</span><span class="ts">27:38</span></p>
+<p><span class="tx">当我们使得无监督学习运行合理的时候，无监督学习的效果会非常好。</span><span class="ts">27:43</span></p>
+<p><span class="tx">但我们还没有做到这点。</span><span class="ts">27:48</span></p>
+<p><span class="tx">是的。我觉得深度学习这个领域很多有资历的人，包括我自己，仍然对它（非监督学习）很感兴趣。</span><span class="ts">27:50</span></p>
+<p><span class="tx">只是我们谁也不知道怎么做。</span><span class="ts">27:57</span></p>
+<p><span class="tx">也许你知道，我不觉得我知道。</span><span class="ts">28:02</span></p>
+<p><span class="tx">变分自编码器用了重新参数化这个技巧，在我看来是一个不错的想法。</span><span class="ts">28:05</span></p>
+<figure class="shot"><img src="img/P007/kf083.jpg" alt="画面 28:07" loading="lazy"><figcaption>画面 28:07</figcaption></figure>
+<p><span class="tx">生成对抗网络在我看来也是一个不错的想法。</span><span class="ts">28:11</span></p>
+<figure class="shot"><img src="img/P007/kf084.jpg" alt="画面 28:13" loading="lazy"><figcaption>画面 28:13</figcaption></figure>
+<p><span class="tx">我认为生成对抗网络是深度学习领域里很创新的重大想法之一。</span><span class="ts">28:16</span></p>
+<figure class="shot"><img src="img/P007/kf085.jpg" alt="画面 28:18" loading="lazy"><figcaption>画面 28:18</figcaption></figure>
+<figure class="shot"><img src="img/P007/kf086.jpg" alt="画面 28:21" loading="lazy"><figcaption>画面 28:21</figcaption></figure>
+<p><span class="tx">我希望我能使胶囊（网络）成功，目前生成对抗网络是一个很大的突破。</span><span class="ts">28:24</span></p>
+<figure class="shot"><img src="img/P007/kf087.jpg" alt="画面 28:26" loading="lazy"><figcaption>画面 28:26</figcaption></figure>
+<figure class="shot"><img src="img/P007/kf088.jpg" alt="画面 28:29" loading="lazy"><figcaption>画面 28:29</figcaption></figure>
+<p><span class="tx">稀疏性和满特征是另外两个无监督学习的方法，它们现在怎么样了？</span><span class="ts">28:32</span></p>
+<p><span class="tx">我从来没有像你一样这么看重稀疏性。</span><span class="ts">28:42</span></p>
+<p><span class="tx">缓慢特性，我认为是一个错误，你不应该叫它”缓慢”。</span><span class="ts">28:48</span></p>
+<p><span class="tx">基本的想法是对的，但你不应该去找那些不发生变化的特征，你应该去找那些有规律变化的特征。</span><span class="ts">28:54</span></p>
+<p><span class="tx">无论你对何种事物进行建模，都需遵循某种基本原则。</span><span class="ts">29:02</span></p>
+<p><span class="tx">所以你不只是假装它是线性的，就像你用 Kalman 滤波器一样。</span><span class="ts">29:23</span></p>
+<p><span class="tx">而且你去寻找一种变换，从测量值到隐藏的变量。从那之后，你可以做线性运算，比如矩阵乘法。</span><span class="ts">29:27</span></p>
+<p><span class="tx">比如你想改变视角。</span><span class="ts">29:38</span></p>
+<p><span class="tx">如果你要从另一个视角生成图片，你需要做的是从像素变到空间坐标。</span><span class="ts">29:40</span></p>
+<p><span class="tx">当你得到了坐标表征（这也是我希望胶囊网络能实现的功能），你就可以通过矩阵乘法来改变视角。</span><span class="ts">29:48</span></p>
+<p><span class="tx">然后你可以把坐标表征变回到像素。</span><span class="ts">29:58</span></p>
+<p><span class="tx">我认为这是一个非常非常普遍的原则。</span><span class="ts">30:00</span></p>
+<p><span class="tx">这就是你做了那些人脸合成的工作的原因，对吗？</span><span class="ts">30:03</span></p>
+<p><span class="tx">你把人脸压缩到一个低维的向量，这样你可以处理它，然后得到其他人脸。</span><span class="ts">30:05</span></p>
+<p><span class="tx">我之前有一个学生做过那方面的工作，我自己没有做太多。</span><span class="ts">30:13</span></p>
+<figure class="shot"><img src="img/P007/kf089.jpg" alt="画面 30:15" loading="lazy"><figcaption>画面 30:15</figcaption></figure>
+<p><span class="tx">你一定经常被问到，如果一个人想开始研究深度学习，他应该怎么做。</span><span class="ts">30:18</span></p>
+<p><span class="tx">那你有什么建议？</span><span class="ts">30:24</span></p>
+<p><span class="tx">我相信你一定当面给了很多人建议。</span><span class="ts">30:26</span></p>
+<p><span class="tx">面对全世界正在看这个视频的观众，你对他们中想做深度学习的人有什么建议？</span><span class="ts">30:29</span></p>
+<p><span class="tx">我的建议是要读文献，但不要读得太多。</span><span class="ts">30:36</span></p>
+<p><span class="tx">这是我从导师那里得到的建议，这与大多数人所说的不同。</span><span class="ts">30:43</span></p>
+<p><span class="tx">大多数人都说，你应该花几年阅读文献，然后开始做你自己的工作。</span><span class="ts">30:48</span></p>
+<p><span class="tx">对于一些研究人员这可能是真的，但对于创造研究人员。</span><span class="ts">30:56</span></p>
+<p><span class="tx">你需要做的是读一些文献，然后注意到一些大家都做得不对的地方。</span><span class="ts">31:01</span></p>
+<p><span class="tx">这样说来，我是比较不合群的。</span><span class="ts">31:08</span></p>
+<p><span class="tx">当你看着这个地方的时候，你就是会觉得这个地方有什么不对。</span><span class="ts">31:11</span></p>
+<p><span class="tx">然后想办法用正确的方法去做。</span><span class="ts">31:14</span></p>
+<p><span class="tx">当然有人告诉你说这个方法不对的时候，继续做下去。</span><span class="ts">31:17</span></p>
+<p><span class="tx">我有一个很好的原则，来帮助人们坚持他们的想法。</span><span class="ts">31:23</span></p>
+<p><span class="tx">那就是，要么你的直觉是好的，要么不是。</span><span class="ts">31:27</span></p>
+<p><span class="tx">如果你的直觉是对的，你应该继续做下去，最终你会成功的。</span><span class="ts">31:30</span></p>
+<p><span class="tx">如果你的直觉不够好，那么你做什么都无所谓了。</span><span class="ts">31:35</span></p>
+<p><span class="tx">好的。</span><span class="ts">31:37</span></p>
+<p><span class="tx">非常鼓舞人心的建议，我也不妨这么去做。</span><span class="ts">31:41</span></p>
+<p><span class="tx">你也应该相信你的直觉。没有理由不信任你的直觉。</span><span class="ts">31:44</span></p>
+<p><span class="tx">好的。</span><span class="ts">31:48</span></p>
+<p><span class="tx">我通常建议人们不只是读文献，而要重复已经发表的工作。</span><span class="ts">31:50</span></p>
+<p><span class="tx">也许这会让你知道你的极限在哪，因为复制别人的工作是很费时间的。</span><span class="ts">31:56</span></p>
+<p><span class="tx">是的。当你试图复制别人的工作，你可以发现那些有用的小窍门。</span><span class="ts">32:02</span></p>
+<figure class="shot"><img src="img/P007/kf090.jpg" alt="画面 32:04" loading="lazy"><figcaption>画面 32:04</figcaption></figure>
+<figure class="shot"><img src="img/P007/kf091.jpg" alt="画面 32:08" loading="lazy"><figcaption>画面 32:08</figcaption></figure>
+<p><span class="tx">我的另外一个建议是，永远不要停止编程。</span><span class="ts">32:09</span></p>
+<p><span class="tx">因为如果你给学生一些事情做，如果他们水平差，他们会回来说，这行不通。</span><span class="ts">32:12</span></p>
+<figure class="shot"><img src="img/P007/kf092.jpg" alt="画面 32:14" loading="lazy"><figcaption>画面 32:14</figcaption></figure>
+<p><span class="tx">而这行不通的原因则是那个学生在一些很小的地方的失误，但他们并没有意识到这些小地方的重要性。</span><span class="ts">32:19</span></p>
+<figure class="shot"><img src="img/P007/kf093.jpg" alt="画面 32:21" loading="lazy"><figcaption>画面 32:21</figcaption></figure>
+<p><span class="tx">如果你把它给一个水平很高的学生，比如 A。</span><span class="ts">32:26</span></p>
+<figure class="shot"><img src="img/P007/kf094.jpg" alt="画面 32:28" loading="lazy"><figcaption>画面 32:28</figcaption></figure>
+<p><span class="tx">你可以让他做任何东西，而他会回来说，这行得通。</span><span class="ts">32:29</span></p>
+<figure class="shot"><img src="img/P007/kf095.jpg" alt="画面 32:31" loading="lazy"><figcaption>画面 32:31</figcaption></figure>
+<p><span class="tx">得这发生过一次。我当时说，慢着，A，自从上次我们讨论之后，我意识到这个想法是行不通的，理由是等等。</span><span class="ts">32:33</span></p>
+<figure class="shot"><img src="img/P007/kf096.jpg" alt="画面 32:35" loading="lazy"><figcaption>画面 32:35</figcaption></figure>
+<p><span class="tx">A 马上就说哦，是的，我也想到了，所以我以为你说的不是这件事儿。</span><span class="ts">32:41</span></p>
+<figure class="shot"><img src="img/P007/kf097.jpg" alt="画面 32:43" loading="lazy"><figcaption>画面 32:43</figcaption></figure>
+<p><span class="tx">好的。</span><span class="ts">32:44</span></p>
+<p><span class="tx">对想研究深度学习的人来说，还有其他的建议吗？</span><span class="ts">32:48</span></p>
+<p><span class="tx">大体上说就是，读足够的文献直到你开始产生自己的直觉。</span><span class="ts">32:58</span></p>
+<figure class="shot"><img src="img/P007/kf098.jpg" alt="画面 33:00" loading="lazy"><figcaption>画面 33:00</figcaption></figure>
+<p><span class="tx">然后，相信你的直觉，然后做下去。</span><span class="ts">33:02</span></p>
+<figure class="shot"><img src="img/P007/kf099.jpg" alt="画面 33:04" loading="lazy"><figcaption>画面 33:04</figcaption></figure>
+<p><span class="tx">即使别人都说这是无稽之谈，也不要担心。</span><span class="ts">33:06</span></p>
+<figure class="shot"><img src="img/P007/kf100.jpg" alt="画面 33:08" loading="lazy"><figcaption>画面 33:08</figcaption></figure>
+<p><span class="tx">想，当别人说这是无稽之谈的时候，你也不会知道这是对是错，直到你继续做下去，从而发现它（是对是错。</span><span class="ts">33:11</span></p>
+<p><span class="tx">对，有一件事，如果你认为这是一个绝妙的主意，而其他人告诉你这彻彻底底是一个无稽之谈。</span><span class="ts">33:20</span></p>
+<p><span class="tx">那你就明自其实你在做一件很大的事情。</span><span class="ts">33:28</span></p>
+<p><span class="tx">其中一个例子 RadfordNeal 和我第一次提出了变分法（应用在神经网络上。</span><span class="ts">33:30</span></p>
+<p><span class="tx">他给那些和他一起工作的人看（这封邮件），他们互称兄弟，我感觉他们是双胞胎。</span><span class="ts">33:44</span></p>
+<p><span class="tx">后来他告诉我他们说了什么，他们说，要么这家伙喝醉了，要么就是他很笨。</span><span class="ts">33:52</span></p>
+<p><span class="tx">他们真的认为这是无稽之谈。</span><span class="ts">34:01</span></p>
+<p><span class="tx">这可能有一部分的原因是我的描述的方式（不对），因为我用了很直观的表述。</span><span class="ts">34:05</span></p>
+<p><span class="tx">当你有一个你认为很好但是其他人认为是无用的想法的时候，那就是一个很好的想法的前兆。</span><span class="ts">34:10</span></p>
+<p><span class="tx">好的，至于研究课题，新的研究生应该去研究胶囊和无监督学习，还有其他的吗？</span><span class="ts">34:18</span></p>
+<p><span class="tx">对新的研究生的建议就是，尝试去找一个和你有相似想法的导师。</span><span class="ts">34:31</span></p>
+<p><span class="tx">因为如果你的工作你的导师很认可的话，你会从你的导师那里得到很多好的建议，他们会花时间在你身上。</span><span class="ts">34:39</span></p>
+<p><span class="tx">如果你的工作你的导师不感兴趣，你能得到一些建议，但并不会有多大帮助。</span><span class="ts">34:48</span></p>
+<p><span class="tx">好的。最后一个是给学生的建议。</span><span class="ts">34:56</span></p>
+<p><span class="tx">相比于在顶级公司或顶级的研究团队工作，你怎么看待读博？</span><span class="ts">34:59</span></p>
+<p><span class="tx">好的，这很复杂。</span><span class="ts">35:10</span></p>
+<p><span class="tx">现在没有足够的有深度学习经验的老师去教授需要学习（深度学习）的大学生。</span><span class="ts">35:14</span></p>
+<p><span class="tx">老师的数量不够多。</span><span class="ts">35:22</span></p>
+<p><span class="tx">我想这只是暂时的。</span><span class="ts">35:25</span></p>
+<p><span class="tx">大多数学校对现在所经历的变革了解很少。</span><span class="ts">35:28</span></p>
+<p><span class="tx">我同意你的看法，这谈不上是第二次工业革命，但也有差不多的规模。</span><span class="ts">35:35</span></p>
+<p><span class="tx">我们在经历巨大的变化，基本上是因为我们与电脑的关系发生了变化。</span><span class="ts">35:41</span></p>
+<p><span class="tx">我们现在不是编程让他们去做，而是给它们展示（数据），它们会自己去理解。</span><span class="ts">35:48</span></p>
+<p><span class="tx">这是一个完全不同的使用计算机的方式。</span><span class="ts">35:54</span></p>
+<p><span class="tx">计算机科学系是围绕计算机编程的思想而建立的。</span><span class="ts">35:57</span></p>
+<p><span class="tx">他们不理解，给计算机展示和给计算机输入指令是一样重要的。</span><span class="ts">36:02</span></p>
+<p><span class="tx">他们不明白，其实系里面一半的人应该去做展示给计算机这件事。</span><span class="ts">36:10</span></p>
+<p><span class="tx">我所在的系就拒绝承认它应该有很多的教授来做这件事。</span><span class="ts">36:17</span></p>
+<p><span class="tx">他们认为他们需要有一些这方面的老师，也许稍微多一点，但不要太多。</span><span class="ts">36:25</span></p>
+<p><span class="tx">在这种情况下，你必须提醒那些大公司去做更多的培训。</span><span class="ts">36:32</span></p>
+<p><span class="tx">所以 Google 现在正在训练人们，我们称之为”大脑居民”。</span><span class="ts">36:37</span></p>
+<p><span class="tx">我猜想大学最终会迎头赶上。</span><span class="ts">36:41</span></p>
+<p><span class="tx">好的，事实上很多学生都已经想通了。</span><span class="ts">36:44</span></p>
+<p><span class="tx">很多前顶级的博士项目，超过半数的申请者实际上是在研究“展示”而不是“编程”。</span><span class="ts">36:49</span></p>
+<p><span class="tx">是的。值得一提的是，deeplearning.ai 正在计划一个深度学习的专栏。</span><span class="ts">36:58</span></p>
+<p><span class="tx">据我所知，他们的第一次深度学习 MooC 实际上是你教的（http://mooc.org/另一个网络课堂。</span><span class="ts">37:05</span></p>
+<p><span class="tx">在2012年，也是你教的。</span><span class="ts">37:10</span></p>
+<p><span class="tx">有些奇怪（I 巧合）的是，那也是你发布的 RMSprop 算法的时候，虽然也很粗糙。</span><span class="ts">37:13</span></p>
+<p><span class="tx">对的。你也知道，那是因为你邀请我做 MOOC。</span><span class="ts">37:21</span></p>
+<figure class="shot"><img src="img/P007/kf101.jpg" alt="画面 37:23" loading="lazy"><figcaption>画面 37:23</figcaption></figure>
+<p><span class="tx">当时我非常怀疑 MOOC，而你不停地催我。</span><span class="ts">37:26</span></p>
+<figure class="shot"><img src="img/P007/kf102.jpg" alt="画面 37:28" loading="lazy"><figcaption>画面 37:28</figcaption></figure>
+<p><span class="tx">我最终做得很好，尽管工作量很大。</span><span class="ts">37:31</span></p>
+<figure class="shot"><img src="img/P007/kf103.jpg" alt="画面 37:33" loading="lazy"><figcaption>画面 37:33</figcaption></figure>
+<p><span class="tx">谢谢你能做那些工作。我记得当时你向我抱怨有那么多的工作要做。你经常做到深夜。</span><span class="ts">37:35</span></p>
+<p><span class="tx">但我想很多学生都从你的第一个 MOOC 课上收获了很多。所以我对此非常感激。</span><span class="ts">37:39</span></p>
+<p><span class="tx">这很好。</span><span class="ts">37:48</span></p>
+<p><span class="tx">这些年里，我见过你卷入对于人工智能范式的辩论中。</span><span class="ts">37:50</span></p>
+<p><span class="tx">对于人工智能的范式是否在发生变化。</span><span class="ts">37:54</span></p>
+<p><span class="tx">那么，你能分享你对这个问题的想法吗？</span><span class="ts">37:57</span></p>
+<p><span class="tx">当然。我认为在早期，50年代。</span><span class="ts">38:00</span></p>
+<figure class="shot"><img src="img/P007/kf104.jpg" alt="画面 38:05" loading="lazy"><figcaption>画面 38:05</figcaption></figure>
+<p><span class="tx">像 VonNeumann 等一些人并不相信符号（Symbolic）人工智能。</span><span class="ts">38:06</span></p>
+<figure class="shot"><img src="img/P007/kf105.jpg" alt="画面 38:08" loading="lazy"><figcaption>画面 38:08</figcaption></figure>
+<p><span class="tx">他们更受大脑的启发。</span><span class="ts">38:11</span></p>
+<figure class="shot"><img src="img/P007/kf106.jpg" alt="画面 38:13" loading="lazy"><figcaption>画面 38:13</figcaption></figure>
+<p><span class="tx">不幸的是，他们都英年早逝，所以人们并不知道他们的想法。</span><span class="ts">38:15</span></p>
+<figure class="shot"><img src="img/P007/kf107.jpg" alt="画面 38:17" loading="lazy"><figcaption>画面 38:17</figcaption></figure>
+<p><span class="tx">在人工智能的早期阶段。</span><span class="ts">38:21</span></p>
+<p><span class="tx">人们完全相信实现智能所需要的表达方式。</span><span class="ts">38:22</span></p>
+<figure class="shot"><img src="img/P007/kf108.jpg" alt="画面 38:24" loading="lazy"><figcaption>画面 38:24</figcaption></figure>
+<p><span class="tx">无非是某种形式的符号表达式。</span><span class="ts">38:27</span></p>
+<figure class="shot"><img src="img/P007/kf109.jpg" alt="画面 38:29" loading="lazy"><figcaption>画面 38:29</figcaption></figure>
+<p><span class="tx">一种被梳理好的逻辑。通过这些逻辑你可以做非单调的事情。</span><span class="ts">38:31</span></p>
+<figure class="shot"><img src="img/P007/kf110.jpg" alt="画面 38:33" loading="lazy"><figcaption>画面 38:33</figcaption></figure>
+<p><span class="tx">这些事情不是逻辑，但像逻辑。而智能的本质则是推理。</span><span class="ts">38:36</span></p>
+<figure class="shot"><img src="img/P007/kf111.jpg" alt="画面 38:38" loading="lazy"><figcaption>画面 38:38</figcaption></figure>
+<p><span class="tx">如今，存在另一种完全不同的看法。</span><span class="ts">38:42</span></p>
+<figure class="shot"><img src="img/P007/kf112.jpg" alt="画面 38:44" loading="lazy"><figcaption>画面 38:44</figcaption></figure>
+<p><span class="tx">这就是，思想其实是某种表示神经活动的很大的向量。</span><span class="ts">38:46</span></p>
+<figure class="shot"><img src="img/P007/kf113.jpg" alt="画面 38:48" loading="lazy"><figcaption>画面 38:48</figcaption></figure>
+<p><span class="tx">这与思想是某种符号表达的认识是不同的。</span><span class="ts">38:51</span></p>
+<figure class="shot"><img src="img/P007/kf114.jpg" alt="画面 38:53" loading="lazy"><figcaption>画面 38:53</figcaption></figure>
+<p><span class="tx">我认为那些认为思想是符号表达的人犯了一个大错误。</span><span class="ts">38:56</span></p>
+<figure class="shot"><img src="img/P007/kf115.jpg" alt="画面 38:58" loading="lazy"><figcaption>画面 38:58</figcaption></figure>
+<p><span class="tx">输入是一连串的单词，而输出也是一连串的单词。</span><span class="ts">39:02</span></p>
+<figure class="shot"><img src="img/P007/kf116.jpg" alt="画面 39:04" loading="lazy"><figcaption>画面 39:04</figcaption></figure>
+<p><span class="tx">因此，字符串显然是代表事物的方式。</span><span class="ts">39:09</span></p>
+<figure class="shot"><img src="img/P007/kf117.jpg" alt="画面 39:11" loading="lazy"><figcaption>画面 39:11</figcaption></figure>
+<p><span class="tx">所以他们认为在输入和输出之间也一定是一个字符串，或是像字符串的东西。</span><span class="ts">39:13</span></p>
+<figure class="shot"><img src="img/P007/kf118.jpg" alt="画面 39:15" loading="lazy"><figcaption>画面 39:15</figcaption></figure>
+<p><span class="tx">我认为之间的东西和字符串一点都不像。</span><span class="ts">39:19</span></p>
+<figure class="shot"><img src="img/P007/kf119.jpg" alt="画面 39:21" loading="lazy"><figcaption>画面 39:21</figcaption></figure>
+<p><span class="tx">为这种“思想一定需要某种语言来表达“的想法跟那些“对于空间的理解一定需要像素来表达”的想法一样愚。</span><span class="ts">39:22</span></p>
+<figure class="shot"><img src="img/P007/kf120.jpg" alt="画面 39:24" loading="lazy"><figcaption>画面 39:24</figcaption></figure>
+<p><span class="tx">必须以像素为单位，像素进入。</span><span class="ts">39:31</span></p>
+<figure class="shot"><img src="img/P007/kf121.jpg" alt="画面 39:33" loading="lazy"><figcaption>画面 39:33</figcaption></figure>
+<p><span class="tx">如果我们有一个点阵式打印机和人脑连接起来。</span><span class="ts">39:35</span></p>
+<figure class="shot"><img src="img/P007/kf122.jpg" alt="画面 39:37" loading="lazy"><figcaption>画面 39:37</figcaption></figure>
+<p><span class="tx">然后像素就会被打印出来，但介于两者之间的并不是像素。</span><span class="ts">39:38</span></p>
+<figure class="shot"><img src="img/P007/kf123.jpg" alt="画面 39:40" loading="lazy"><figcaption>画面 39:40</figcaption></figure>
+<p><span class="tx">所以我认为思想只是一些很大的向量。</span><span class="ts">39:44</span></p>
+<figure class="shot"><img src="img/P007/kf124.jpg" alt="画面 39:46" loading="lazy"><figcaption>画面 39:46</figcaption></figure>
+<p><span class="tx">这些向量有一些导致其他结果的能量。</span><span class="ts">39:47</span></p>
+<p><span class="tx">它们能诱导其他的向量。</span><span class="ts">39:49</span></p>
+<p><span class="tx">这完全不同于标准的人工智能观点，那就是思想是符号表达。</span><span class="ts">39:51</span></p>
+<figure class="shot"><img src="img/P007/kf125.jpg" alt="画面 39:53" loading="lazy"><figcaption>画面 39:53</figcaption></figure>
+<p><span class="tx">我想，人工智能一定是在往这个新的观点发展。</span><span class="ts">39:58</span></p>
+<p><span class="tx">其中一些是这样的。</span><span class="ts">40:02</span></p>
+<p><span class="tx">我想很多投身人工智能领域的人仍然认为思想一定是符号表达。</span><span class="ts">40:03</span></p>
+<figure class="shot"><img src="img/P007/kf126.jpg" alt="画面 40:07" loading="lazy"><figcaption>画面 40:07</figcaption></figure>
+<p><span class="tx">非常感谢你来做这次采访。</span><span class="ts">40:09</span></p>
+<p><span class="tx">能了解到深度学习这些年的演变非常有趣。</span><span class="ts">40:10</span></p>
+<p><span class="tx">也了解到了你现在是如何帮助深度学习往前推进的。谢谢你，杰夫。</span><span class="ts">40:13</span></p>
+<p><span class="tx">谢谢你给我这个机会。</span><span class="ts">40:18</span></p>
+<p><span class="tx">一谢谢你。</span><span class="ts">40:20</span></p>
+</main>
+<nav class="pager"><a href="P006.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P008.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 512 个带时间戳的段落、126 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P006.html" title="上一讲">↑</a><a href="P008.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

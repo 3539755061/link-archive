@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 72 讲 3.6 为什么 Batch Norm 有效 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 改善深层神经网络</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 72 讲 3.6 为什么 Batch Norm 有效</h1>
+<p class="lead"><span>课程二 改善深层神经网络</span><span>第三周</span><span>11:40</span><span>分 P 72</span><span>183 段</span><span>101 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P071.html">← 上一讲</a><span class="mid">第 72 / 184 讲</span><a class="next" href="P073.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">那么为什么选择 BN 算法呢。</span><span class="ts">00:00</span></p>
+<p><span class="tx">其中一个理由是我们看到经过归一化的输入特征（用 X 表示。</span><span class="ts">00:03</span></p>
+<p><span class="tx">它们的均值为0方差为1。</span><span class="ts">00:07</span></p>
+<p><span class="tx">这将大幅加速学习过程。</span><span class="ts">00:10</span></p>
+<p><span class="tx">所以与其含有某些在0到1范围内变动的特征。</span><span class="ts">00:11</span></p>
+<p><span class="tx">或在1到1000范围内变动的特征。</span><span class="ts">00:14</span></p>
+<p><span class="tx">通过归一化所有输入特征 X。</span><span class="ts">00:16</span></p>
+<p><span class="tx">让它们都拥有相同的变化范围将加速学习。</span><span class="ts">00:19</span></p>
+<p><span class="tx">所以 BN 算法有效的一个原因是。</span><span class="ts">00:23</span></p>
+<p><span class="tx">它在做类似的事情。</span><span class="ts">00:26</span></p>
+<p><span class="tx">只不过它应用于隐藏层的值而不是这里输入特征。</span><span class="ts">00:28</span></p>
+<p><span class="tx">现在我所描述的仅仅是 BN 算法所做的一部分。</span><span class="ts">00:33</span></p>
+<p><span class="tx">还有很多（关于 BN 算法的）进一步解释。</span><span class="ts">00:38</span></p>
+<p><span class="tx">这将有助于我们更深层一步地理解 BN 算法。</span><span class="ts">00:40</span></p>
+<p><span class="tx">我会在本视频中阐述它。</span><span class="ts">00:44</span></p>
+<p><span class="tx">BN 算法有效的第二个原因是。</span><span class="ts">00:47</span></p>
+<p><span class="tx">它产生权重（w 参数。</span><span class="ts">00:49</span></p>
+<figure class="shot"><img src="img/P072/kf001.jpg" alt="画面 00:49" loading="lazy"><figcaption>画面 00:49</figcaption></figure>
+<p><span class="tx">这比你的网络更后更深。</span><span class="ts">00:51</span></p>
+<p><span class="tx">假设在10层的参数 W。</span><span class="ts">00:53</span></p>
+<p><span class="tx">比神经网络初始的层级假设为0层更具稳健性。</span><span class="ts">00:57</span></p>
+<figure class="shot"><img src="img/P072/kf002.jpg" alt="画面 00:59" loading="lazy"><figcaption>画面 00:59</figcaption></figure>
+<p><span class="tx">为了解释我的意思。</span><span class="ts">01:01</span></p>
+<p><span class="tx">让我们参考这个生动的例子。</span><span class="ts">01:02</span></p>
+<figure class="shot"><img src="img/P072/kf003.jpg" alt="画面 01:03" loading="lazy"><figcaption>画面 01:03</figcaption></figure>
+<p><span class="tx">假设我们在某个网络上训练。</span><span class="ts">01:05</span></p>
+<p><span class="tx">可能是浅层网络。</span><span class="ts">01:07</span></p>
+<p><span class="tx">例如逻辑回归或者是神经网络。</span><span class="ts">01:08</span></p>
+<p><span class="tx">可能是浅层网络例如逻辑回归或者是。</span><span class="ts">01:12</span></p>
+<figure class="shot"><img src="img/P072/kf004.jpg" alt="画面 01:14" loading="lazy"><figcaption>画面 01:14</figcaption></figure>
+<p><span class="tx">著名的猫咪检测深度网络。</span><span class="ts">01:18</span></p>
+<figure class="shot"><img src="img/P072/kf005.jpg" alt="画面 01:20" loading="lazy"><figcaption>画面 01:20</figcaption></figure>
+<p><span class="tx">假设我们的数据集是在所有黑猫图片上训练得到的。</span><span class="ts">01:22</span></p>
+<figure class="shot"><img src="img/P072/kf006.jpg" alt="画面 01:24" loading="lazy"><figcaption>画面 01:24</figcaption></figure>
+<p><span class="tx">如果你现在尝试将这个网络应用到。</span><span class="ts">01:27</span></p>
+<figure class="shot"><img src="img/P072/kf007.jpg" alt="画面 01:30" loading="lazy"><figcaption>画面 01:30</figcaption></figure>
+<p><span class="tx">有色猫的数据中。</span><span class="ts">01:32</span></p>
+<p><span class="tx">所有的正确结果并不是左侧黑猫那样的。</span><span class="ts">01:34</span></p>
+<figure class="shot"><img src="img/P072/kf008.jpg" alt="画面 01:36" loading="lazy"><figcaption>画面 01:36</figcaption></figure>
+<p><span class="tx">而是像右边的有色猫那样。</span><span class="ts">01:37</span></p>
+<figure class="shot"><img src="img/P072/kf009.jpg" alt="画面 01:39" loading="lazy"><figcaption>画面 01:39</figcaption></figure>
+<p><span class="tx">那么我们的分类将会出错。</span><span class="ts">01:41</span></p>
+<p><span class="tx">所以对于图像如果我们的训练集像这样。</span><span class="ts">01:44</span></p>
+<figure class="shot"><img src="img/P072/kf010.jpg" alt="画面 01:46" loading="lazy"><figcaption>画面 01:46</figcaption></figure>
+<p><span class="tx">正确样本在这里错误样本又在这里。</span><span class="ts">01:48</span></p>
+<figure class="shot"><img src="img/P072/kf011.jpg" alt="画面 01:50" loading="lazy"><figcaption>画面 01:50</figcaption></figure>
+<p><span class="tx">但我们却把它概括成一个数据集。</span><span class="ts">01:53</span></p>
+<p><span class="tx">它的正确样本在这里而错误样本又在这里。</span><span class="ts">01:55</span></p>
+<figure class="shot"><img src="img/P072/kf012.jpg" alt="画面 01:57" loading="lazy"><figcaption>画面 01:57</figcaption></figure>
+<p><span class="tx">那么我们不要指望用左侧数据训练得到的模型适用于右侧。</span><span class="ts">02:03</span></p>
+<figure class="shot"><img src="img/P072/kf013.jpg" alt="画面 02:05" loading="lazy"><figcaption>画面 02:05</figcaption></figure>
+<figure class="shot"><img src="img/P072/kf014.jpg" alt="画面 02:08" loading="lazy"><figcaption>画面 02:08</figcaption></figure>
+<p><span class="tx">尽管这里可能存在着相同的有效函数。</span><span class="ts">02:10</span></p>
+<figure class="shot"><img src="img/P072/kf015.jpg" alt="画面 02:12" loading="lazy"><figcaption>画面 02:12</figcaption></figure>
+<p><span class="tx">但你就不要指望你的学习算法能找到那条绿色决策边界。</span><span class="ts">02:14</span></p>
+<figure class="shot"><img src="img/P072/kf016.jpg" alt="画面 02:16" loading="lazy"><figcaption>画面 02:16</figcaption></figure>
+<p><span class="tx">只需看看左侧的数据就知道了。</span><span class="ts">02:20</span></p>
+<p><span class="tx">所以我们的数据分布随着某种东西在变化。</span><span class="ts">02:22</span></p>
+<figure class="shot"><img src="img/P072/kf017.jpg" alt="画面 02:24" loading="lazy"><figcaption>画面 02:24</figcaption></figure>
+<p><span class="tx">也就是协变量。</span><span class="ts">02:27</span></p>
+<figure class="shot"><img src="img/P072/kf018.jpg" alt="画面 02:29" loading="lazy"><figcaption>画面 02:29</figcaption></figure>
+<p><span class="tx">这么说吧。</span><span class="ts">02:32</span></p>
+<p><span class="tx">如果我们学习了某种 x-y 映射。</span><span class="ts">02:34</span></p>
+<p><span class="tx">如果 x 的分布变化了。</span><span class="ts">02:36</span></p>
+<p><span class="tx">那么我们就得重新训练学习算法。</span><span class="ts">02:39</span></p>
+<figure class="shot"><img src="img/P072/kf019.jpg" alt="画面 02:41" loading="lazy"><figcaption>画面 02:41</figcaption></figure>
+<p><span class="tx">这是一定的。</span><span class="ts">02:42</span></p>
+<p><span class="tx">尽管 x-y 映射的真函数没变。</span><span class="ts">02:44</span></p>
+<p><span class="tx">如此例。</span><span class="ts">02:47</span></p>
+<p><span class="tx">因为真函数就是判断。</span><span class="ts">02:50</span></p>
+<p><span class="tx">该图是香是猫。</span><span class="ts">02:52</span></p>
+<figure class="shot"><img src="img/P072/kf020.jpg" alt="画面 02:52" loading="lazy"><figcaption>画面 02:52</figcaption></figure>
+<p><span class="tx">保持你的函数的需求会变得更加强烈。</span><span class="ts">02:54</span></p>
+<figure class="shot"><img src="img/P072/kf021.jpg" alt="画面 02:56" loading="lazy"><figcaption>画面 02:56</figcaption></figure>
+<p><span class="tx">或者如果真函数也在变它会变得更糟糕。</span><span class="ts">02:58</span></p>
+<figure class="shot"><img src="img/P072/kf022.jpg" alt="画面 03:00" loading="lazy"><figcaption>画面 03:00</figcaption></figure>
+<p><span class="tx">那么协变量问题如何影响神经网络。</span><span class="ts">03:04</span></p>
+<figure class="shot"><img src="img/P072/kf023.jpg" alt="画面 03:06" loading="lazy"><figcaption>画面 03:06</figcaption></figure>
+<p><span class="tx">假设一个如此的神经网络。</span><span class="ts">03:09</span></p>
+<p><span class="tx">让我们从这个层的角度来看待学习过程。</span><span class="ts">03:11</span></p>
+<figure class="shot"><img src="img/P072/kf024.jpg" alt="画面 03:13" loading="lazy"><figcaption>画面 03:13</figcaption></figure>
+<p><span class="tx">也就是第三层。</span><span class="ts">03:16</span></p>
+<p><span class="tx">假设网络已经学习得出了参数 w3和 b3。</span><span class="ts">03:17</span></p>
+<figure class="shot"><img src="img/P072/kf025.jpg" alt="画面 03:19" loading="lazy"><figcaption>画面 03:19</figcaption></figure>
+<p><span class="tx">从第三层的角度来看。</span><span class="ts">03:23</span></p>
+<p><span class="tx">它从前面层获得了某些值。</span><span class="ts">03:25</span></p>
+<figure class="shot"><img src="img/P072/kf026.jpg" alt="画面 03:25" loading="lazy"><figcaption>画面 03:25</figcaption></figure>
+<p><span class="tx">然后它会做些处理来使。</span><span class="ts">03:28</span></p>
+<p><span class="tx">输出 Y-ha 接近真实值 Y。</span><span class="ts">03:30</span></p>
+<figure class="shot"><img src="img/P072/kf027.jpg" alt="画面 03:32" loading="lazy"><figcaption>画面 03:32</figcaption></figure>
+<p><span class="tx">让我挡住左侧的节点一会儿。</span><span class="ts">03:35</span></p>
+<figure class="shot"><img src="img/P072/kf028.jpg" alt="画面 03:37" loading="lazy"><figcaption>画面 03:37</figcaption></figure>
+<p><span class="tx">所以从第三层角度来看。</span><span class="ts">03:39</span></p>
+<figure class="shot"><img src="img/P072/kf029.jpg" alt="画面 03:41" loading="lazy"><figcaption>画面 03:41</figcaption></figure>
+<p><span class="tx">它获得了某些值。</span><span class="ts">03:42</span></p>
+<figure class="shot"><img src="img/P072/kf030.jpg" alt="画面 03:47" loading="lazy"><figcaption>画面 03:47</figcaption></figure>
+<p><span class="tx">但是这些值可能和特征值 x1x2x3x4一样。</span><span class="ts">03:49</span></p>
+<figure class="shot"><img src="img/P072/kf031.jpg" alt="画面 03:51" loading="lazy"><figcaption>画面 03:51</figcaption></figure>
+<p><span class="tx">第三级隐藏层的作用就是。</span><span class="ts">03:58</span></p>
+<figure class="shot"><img src="img/P072/kf032.jpg" alt="画面 04:00" loading="lazy"><figcaption>画面 04:00</figcaption></figure>
+<p><span class="tx">以这些值做输入然后找到某种将它们映射到 Y-hat 的方法。</span><span class="ts">04:03</span></p>
+<figure class="shot"><img src="img/P072/kf033.jpg" alt="画面 04:05" loading="lazy"><figcaption>画面 04:05</figcaption></figure>
+<p><span class="tx">你可以假设做梯度衰减。</span><span class="ts">04:09</span></p>
+<p><span class="tx">那么这些参数 w3b3以及 w4b4。</span><span class="ts">04:11</span></p>
+<figure class="shot"><img src="img/P072/kf034.jpg" alt="画面 04:11" loading="lazy"><figcaption>画面 04:11</figcaption></figure>
+<p><span class="tx">甚至是 w5b5可能试图学习这些参数。</span><span class="ts">04:18</span></p>
+<figure class="shot"><img src="img/P072/kf035.jpg" alt="画面 04:20" loading="lazy"><figcaption>画面 04:20</figcaption></figure>
+<p><span class="tx">所以网络做得很好。</span><span class="ts">04:22</span></p>
+<p><span class="tx">它把我在左则画的值映射到输出值 Y-hat。</span><span class="ts">04:24</span></p>
+<figure class="shot"><img src="img/P072/kf036.jpg" alt="画面 04:26" loading="lazy"><figcaption>画面 04:26</figcaption></figure>
+<p><span class="tx">现在让我们再一次加入左侧网络。</span><span class="ts">04:30</span></p>
+<p><span class="tx">网络也会学习参数 w2b2以及 w1b1。</span><span class="ts">04:34</span></p>
+<figure class="shot"><img src="img/P072/kf037.jpg" alt="画面 04:36" loading="lazy"><figcaption>画面 04:36</figcaption></figure>
+<p><span class="tx">所以当这些参数变化时。</span><span class="ts">04:43</span></p>
+<figure class="shot"><img src="img/P072/kf038.jpg" alt="画面 04:45" loading="lazy"><figcaption>画面 04:45</figcaption></figure>
+<p><span class="tx">这些值如 a2也会变化。</span><span class="ts">04:46</span></p>
+<p><span class="tx">所以从第三级隐藏层角度来看。</span><span class="ts">04:50</span></p>
+<figure class="shot"><img src="img/P072/kf039.jpg" alt="画面 04:52" loading="lazy"><figcaption>画面 04:52</figcaption></figure>
+<p><span class="tx">这些隐藏单元值一直在变。</span><span class="ts">04:54</span></p>
+<figure class="shot"><img src="img/P072/kf040.jpg" alt="画面 04:55" loading="lazy"><figcaption>画面 04:55</figcaption></figure>
+<p><span class="tx">所以它受协变量问题影响。</span><span class="ts">04:57</span></p>
+<p><span class="tx">这在之前我们谈过。</span><span class="ts">05:00</span></p>
+<figure class="shot"><img src="img/P072/kf041.jpg" alt="画面 05:02" loading="lazy"><figcaption>画面 05:02</figcaption></figure>
+<p><span class="tx">所以 BN 算法所做的就是。</span><span class="ts">05:03</span></p>
+<p><span class="tx">它减少了这些隐藏单元值的分布的不稳定性。</span><span class="ts">05:05</span></p>
+<figure class="shot"><img src="img/P072/kf042.jpg" alt="画面 05:07" loading="lazy"><figcaption>画面 05:07</figcaption></figure>
+<p><span class="tx">假设我们想画出这些隐藏单元值的分布。</span><span class="ts">05:11</span></p>
+<figure class="shot"><img src="img/P072/kf043.jpg" alt="画面 05:13" loading="lazy"><figcaption>画面 05:13</figcaption></figure>
+<p><span class="tx">技术上讲就是归一化后的 z。</span><span class="ts">05:15</span></p>
+<figure class="shot"><img src="img/P072/kf044.jpg" alt="画面 05:17" loading="lazy"><figcaption>画面 05:17</figcaption></figure>
+<p><span class="tx">所以这实际上是 z21和 z22。</span><span class="ts">05:18</span></p>
+<p><span class="tx">我不画四个值就画两个值。</span><span class="ts">05:25</span></p>
+<figure class="shot"><img src="img/P072/kf045.jpg" alt="画面 05:27" loading="lazy"><figcaption>画面 05:27</figcaption></figure>
+<p><span class="tx">好使我们从2D 来看。</span><span class="ts">05:28</span></p>
+<p><span class="tx">BN 算法的意思是说。</span><span class="ts">05:30</span></p>
+<p><span class="tx">z21和 z22的值可以变化。</span><span class="ts">05:32</span></p>
+<figure class="shot"><img src="img/P072/kf046.jpg" alt="画面 05:32" loading="lazy"><figcaption>画面 05:32</figcaption></figure>
+<p><span class="tx">当神经网络刷新前几层参数时它们的确会变化。</span><span class="ts">05:36</span></p>
+<figure class="shot"><img src="img/P072/kf047.jpg" alt="画面 05:40" loading="lazy"><figcaption>画面 05:40</figcaption></figure>
+<p><span class="tx">但 BN 算法确保的是无论它怎么变。</span><span class="ts">05:42</span></p>
+<figure class="shot"><img src="img/P072/kf048.jpg" alt="画面 05:44" loading="lazy"><figcaption>画面 05:44</figcaption></figure>
+<p><span class="tx">z21和 z22的均值和方差将保持不变。</span><span class="ts">05:45</span></p>
+<p><span class="tx">民所以尽管 z21和 z22的值变化。</span><span class="ts">05:56</span></p>
+<figure class="shot"><img src="img/P072/kf049.jpg" alt="画面 05:58" loading="lazy"><figcaption>画面 05:58</figcaption></figure>
+<p><span class="tx">一二它们的均值一直为0方差一直为1。</span><span class="ts">06:00</span></p>
+<figure class="shot"><img src="img/P072/kf050.jpg" alt="画面 06:02" loading="lazy"><figcaption>画面 06:02</figcaption></figure>
+<p><span class="tx">或者并不一定是均值0方差1。</span><span class="ts">06:08</span></p>
+<p><span class="tx">但是它们的值由 beta2。</span><span class="ts">06:10</span></p>
+<figure class="shot"><img src="img/P072/kf051.jpg" alt="画面 06:12" loading="lazy"><figcaption>画面 06:12</figcaption></figure>
+<p><span class="tx">这两个参数由神经网络选定。</span><span class="ts">06:18</span></p>
+<p><span class="tx">所以可以使均值为0方差为1。</span><span class="ts">06:20</span></p>
+<figure class="shot"><img src="img/P072/kf052.jpg" alt="画面 06:22" loading="lazy"><figcaption>画面 06:22</figcaption></figure>
+<p><span class="tx">或者可以是其它任何均值和方差。</span><span class="ts">06:23</span></p>
+<p><span class="tx">但是这样做。</span><span class="ts">06:25</span></p>
+<p><span class="tx">限制了更新先前层中的参数。</span><span class="ts">06:27</span></p>
+<figure class="shot"><img src="img/P072/kf053.jpg" alt="画面 06:27" loading="lazy"><figcaption>画面 06:27</figcaption></figure>
+<p><span class="tx">对第三层现在所看到和要学习的值的分布的影响。</span><span class="ts">06:33</span></p>
+<figure class="shot"><img src="img/P072/kf054.jpg" alt="画面 06:35" loading="lazy"><figcaption>画面 06:35</figcaption></figure>
+<figure class="shot"><img src="img/P072/kf055.jpg" alt="画面 06:38" loading="lazy"><figcaption>画面 06:38</figcaption></figure>
+<p><span class="tx">所以 BN 算法减少输入值变化所产生的问题。</span><span class="ts">06:39</span></p>
+<figure class="shot"><img src="img/P072/kf056.jpg" alt="画面 06:41" loading="lazy"><figcaption>画面 06:41</figcaption></figure>
+<p><span class="tx">它的确使这些值变得稳定。</span><span class="ts">06:45</span></p>
+<figure class="shot"><img src="img/P072/kf057.jpg" alt="画面 06:47" loading="lazy"><figcaption>画面 06:47</figcaption></figure>
+<p><span class="tx">所以神经网络的后层可以有更加稳固的基础。</span><span class="ts">06:49</span></p>
+<figure class="shot"><img src="img/P072/kf058.jpg" alt="画面 06:51" loading="lazy"><figcaption>画面 06:51</figcaption></figure>
+<p><span class="tx">尽管输入分布变化了一点。</span><span class="ts">06:56</span></p>
+<p><span class="tx">它变化的更少实际是。</span><span class="ts">06:58</span></p>
+<figure class="shot"><img src="img/P072/kf059.jpg" alt="画面 06:58" loading="lazy"><figcaption>画面 06:58</figcaption></figure>
+<p><span class="tx">尽管前几层继续学习。</span><span class="ts">07:01</span></p>
+<p><span class="tx">后面层适应前面层变化的力量被减弱。</span><span class="ts">07:04</span></p>
+<p><span class="tx">如果你愿意 BN 算法削弱了。</span><span class="ts">07:11</span></p>
+<p><span class="tx">前面层参数和后层参数之间的耦合。</span><span class="ts">07:13</span></p>
+<figure class="shot"><img src="img/P072/kf060.jpg" alt="画面 07:15" loading="lazy"><figcaption>画面 07:15</figcaption></figure>
+<p><span class="tx">一1所以它允许网络的每一层独立学习。</span><span class="ts">07:18</span></p>
+<figure class="shot"><img src="img/P072/kf061.jpg" alt="画面 07:20" loading="lazy"><figcaption>画面 07:20</figcaption></figure>
+<p><span class="tx">有一点独立于其它层的意思。</span><span class="ts">07:23</span></p>
+<p><span class="tx">所以这将有效提升整个网络学习速度。</span><span class="ts">07:26</span></p>
+<p><span class="tx">所以我希望这做出了进一步解释。</span><span class="ts">07:30</span></p>
+<figure class="shot"><img src="img/P072/kf062.jpg" alt="画面 07:32" loading="lazy"><figcaption>画面 07:32</figcaption></figure>
+<p><span class="tx">但是结论是 BN 算法意味着。</span><span class="ts">07:33</span></p>
+<p><span class="tx">尤其是从神经网络某一后层角度来看。</span><span class="ts">07:36</span></p>
+<figure class="shot"><img src="img/P072/kf063.jpg" alt="画面 07:38" loading="lazy"><figcaption>画面 07:38</figcaption></figure>
+<p><span class="tx">前面的层的影响并不会很大。</span><span class="ts">07:39</span></p>
+<figure class="shot"><img src="img/P072/kf064.jpg" alt="画面 07:41" loading="lazy"><figcaption>画面 07:41</figcaption></figure>
+<p><span class="tx">因为它们被同一均值和方差所限制。</span><span class="ts">07:44</span></p>
+<figure class="shot"><img src="img/P072/kf065.jpg" alt="画面 07:46" loading="lazy"><figcaption>画面 07:46</figcaption></figure>
+<p><span class="tx">所以这使后层的学习工作变得更加简单。</span><span class="ts">07:47</span></p>
+<figure class="shot"><img src="img/P072/kf066.jpg" alt="画面 07:49" loading="lazy"><figcaption>画面 07:49</figcaption></figure>
+<p><span class="tx">BN 算法还有第二个效果。</span><span class="ts">07:51</span></p>
+<p><span class="tx">它具有轻微的正则化效果。</span><span class="ts">07:53</span></p>
+<figure class="shot"><img src="img/P072/kf067.jpg" alt="画面 07:55" loading="lazy"><figcaption>画面 07:55</figcaption></figure>
+<p><span class="tx">mini-batch 是 BN 算法中一个模糊的概念。</span><span class="ts">07:56</span></p>
+<figure class="shot"><img src="img/P072/kf068.jpg" alt="画面 07:58" loading="lazy"><figcaption>画面 07:58</figcaption></figure>
+<figure class="shot"><img src="img/P072/kf069.jpg" alt="画面 08:02" loading="lazy"><figcaption>画面 08:02</figcaption></figure>
+<p><span class="tx">拥有值 zt。</span><span class="ts">08:03</span></p>
+<p><span class="tx">均值和方差已经在该 min-batch 上归一化过了。</span><span class="ts">08:08</span></p>
+<figure class="shot"><img src="img/P072/kf070.jpg" alt="画面 08:10" loading="lazy"><figcaption>画面 08:10</figcaption></figure>
+<p><span class="tx">现在因为我们在该 min-batch 上计算了均值和方差。</span><span class="ts">08:13</span></p>
+<figure class="shot"><img src="img/P072/kf071.jpg" alt="画面 08:15" loading="lazy"><figcaption>画面 08:15</figcaption></figure>
+<p><span class="tx">而不是在整个数据集上计算。</span><span class="ts">08:16</span></p>
+<figure class="shot"><img src="img/P072/kf072.jpg" alt="画面 08:18" loading="lazy"><figcaption>画面 08:18</figcaption></figure>
+<p><span class="tx">所以该均值和方差包含有噪声。</span><span class="ts">08:21</span></p>
+<p><span class="tx">因为这仅仅是在尺寸为64或128或256或更多的训练例子的 mini-batch 上计算而来。</span><span class="ts">08:23</span></p>
+<figure class="shot"><img src="img/P072/kf073.jpg" alt="画面 08:25" loading="lazy"><figcaption>画面 08:25</figcaption></figure>
+<p><span class="tx">所以均值和方差有点噪声。</span><span class="ts">08:33</span></p>
+<figure class="shot"><img src="img/P072/kf074.jpg" alt="画面 08:35" loading="lazy"><figcaption>画面 08:35</figcaption></figure>
+<p><span class="tx">因为它是由相对较少的数据集评估得来该归一化过程。</span><span class="ts">08:36</span></p>
+<figure class="shot"><img src="img/P072/kf075.jpg" alt="画面 08:38" loading="lazy"><figcaption>画面 08:38</figcaption></figure>
+<p><span class="tx">从 z 到(带波浪号的)zl。</span><span class="ts">08:41</span></p>
+<figure class="shot"><img src="img/P072/kf076.jpg" alt="画面 08:43" loading="lazy"><figcaption>画面 08:43</figcaption></figure>
+<p><span class="tx">这个过程也会产生噪声。</span><span class="ts">08:44</span></p>
+<p><span class="tx">因为它是用带有一定噪声的均值和方差来计算的。</span><span class="ts">08:47</span></p>
+<figure class="shot"><img src="img/P072/kf077.jpg" alt="画面 08:49" loading="lazy"><figcaption>画面 08:49</figcaption></figure>
+<p><span class="tx">所以和 dropout 算法类似。</span><span class="ts">08:52</span></p>
+<figure class="shot"><img src="img/P072/kf078.jpg" alt="画面 08:54" loading="lazy"><figcaption>画面 08:54</figcaption></figure>
+<p><span class="tx">它会为每个隐藏层的激活函数增加一些噪声。</span><span class="ts">08:55</span></p>
+<figure class="shot"><img src="img/P072/kf079.jpg" alt="画面 08:57" loading="lazy"><figcaption>画面 08:57</figcaption></figure>
+<p><span class="tx">dropout 有噪声的原因是。</span><span class="ts">08:58</span></p>
+<p><span class="tx">它将隐藏单元以一定概率乘以0。</span><span class="ts">09:00</span></p>
+<figure class="shot"><img src="img/P072/kf080.jpg" alt="画面 09:02" loading="lazy"><figcaption>画面 09:02</figcaption></figure>
+<p><span class="tx">以一定概率乘以1。</span><span class="ts">09:05</span></p>
+<p><span class="tx">所以 dropout 有着许多噪声因为它要么乘以 o 要么乘以1。</span><span class="ts">09:07</span></p>
+<figure class="shot"><img src="img/P072/kf081.jpg" alt="画面 09:09" loading="lazy"><figcaption>画面 09:09</figcaption></figure>
+<p><span class="tx">然而 BN 算法有着许多噪声因为被标准方差归一化了。</span><span class="ts">09:13</span></p>
+<figure class="shot"><img src="img/P072/kf082.jpg" alt="画面 09:15" loading="lazy"><figcaption>画面 09:15</figcaption></figure>
+<p><span class="tx">此外因为减去均值 BN 算法还有附加噪声。</span><span class="ts">09:19</span></p>
+<figure class="shot"><img src="img/P072/kf083.jpg" alt="画面 09:21" loading="lazy"><figcaption>画面 09:21</figcaption></figure>
+<p><span class="tx">这里均值和标准方差的评估值都含有噪声。</span><span class="ts">09:22</span></p>
+<figure class="shot"><img src="img/P072/kf084.jpg" alt="画面 09:24" loading="lazy"><figcaption>画面 09:24</figcaption></figure>
+<p><span class="tx">所以和 dropout 类似。</span><span class="ts">09:26</span></p>
+<figure class="shot"><img src="img/P072/kf085.jpg" alt="画面 09:28" loading="lazy"><figcaption>画面 09:28</figcaption></figure>
+<p><span class="tx">BN 算法因此具有轻微的正则化效果。</span><span class="ts">09:30</span></p>
+<figure class="shot"><img src="img/P072/kf086.jpg" alt="画面 09:32" loading="lazy"><figcaption>画面 09:32</figcaption></figure>
+<p><span class="tx">通过在隐藏单元上增加噪声。</span><span class="ts">09:34</span></p>
+<p><span class="tx">它使后续的隐藏单元不要过度依赖其它隐藏单元。</span><span class="ts">09:36</span></p>
+<figure class="shot"><img src="img/P072/kf087.jpg" alt="画面 09:38" loading="lazy"><figcaption>画面 09:38</figcaption></figure>
+<p><span class="tx">所以和 dropout 类似。</span><span class="ts">09:42</span></p>
+<p><span class="tx">这增加了隐藏层噪声因此具有轻微的正则化效果。</span><span class="ts">09:43</span></p>
+<figure class="shot"><img src="img/P072/kf088.jpg" alt="画面 09:45" loading="lazy"><figcaption>画面 09:45</figcaption></figure>
+<p><span class="tx">因为加入的噪声太小。</span><span class="ts">09:48</span></p>
+<figure class="shot"><img src="img/P072/kf089.jpg" alt="画面 09:50" loading="lazy"><figcaption>画面 09:50</figcaption></figure>
+<p><span class="tx">这没有强大的正则化效果。</span><span class="ts">09:51</span></p>
+<p><span class="tx">那么你可以选择一起使用。</span><span class="ts">09:53</span></p>
+<p><span class="tx">如果你想获得更强大的正则化效果的话。</span><span class="ts">10:00</span></p>
+<figure class="shot"><img src="img/P072/kf090.jpg" alt="画面 10:02" loading="lazy"><figcaption>画面 10:02</figcaption></figure>
+<p><span class="tx">另一个模糊的效果是。</span><span class="ts">10:04</span></p>
+<figure class="shot"><img src="img/P072/kf091.jpg" alt="画面 10:06" loading="lazy"><figcaption>画面 10:06</figcaption></figure>
+<p><span class="tx">如果我们采用更大尺寸的 mini-batch。</span><span class="ts">10:07</span></p>
+<p><span class="tx">假设尺寸为。</span><span class="ts">10:09</span></p>
+<figure class="shot"><img src="img/P072/kf092.jpg" alt="画面 10:09" loading="lazy"><figcaption>画面 10:09</figcaption></figure>
+<p><span class="tx">通过使用更大尺寸的 mini-batch。</span><span class="ts">10:14</span></p>
+<p><span class="tx">我们可以减少噪声同时也减少了正则化效果。</span><span class="ts">10:16</span></p>
+<figure class="shot"><img src="img/P072/kf093.jpg" alt="画面 10:18" loading="lazy"><figcaption>画面 10:18</figcaption></figure>
+<p><span class="tx">所以这是 dropout 算法的一个奇怪特性。</span><span class="ts">10:21</span></p>
+<figure class="shot"><img src="img/P072/kf094.jpg" alt="画面 10:23" loading="lazy"><figcaption>画面 10:23</figcaption></figure>
+<p><span class="tx">那就是通过使用更大尺寸的 min-batch。</span><span class="ts">10:24</span></p>
+<figure class="shot"><img src="img/P072/kf095.jpg" alt="画面 10:26" loading="lazy"><figcaption>画面 10:26</figcaption></figure>
+<p><span class="tx">将会削弱正则化效果。</span><span class="ts">10:28</span></p>
+<p><span class="tx">说到这里我肯定不会用 BN 算法作为正则化项。</span><span class="ts">10:30</span></p>
+<figure class="shot"><img src="img/P072/kf096.jpg" alt="画面 10:32" loading="lazy"><figcaption>画面 10:32</figcaption></figure>
+<p><span class="tx">毕竟这不是 BN 算法的目的。</span><span class="ts">10:34</span></p>
+<figure class="shot"><img src="img/P072/kf097.jpg" alt="画面 10:36" loading="lazy"><figcaption>画面 10:36</figcaption></figure>
+<p><span class="tx">但是有时候它对我们的学习算法有着些额外的有意或无意的影响。</span><span class="ts">10:37</span></p>
+<figure class="shot"><img src="img/P072/kf098.jpg" alt="画面 10:39" loading="lazy"><figcaption>画面 10:39</figcaption></figure>
+<p><span class="tx">但是一定不要将 BN 算法看作是正则化方法。</span><span class="ts">10:45</span></p>
+<figure class="shot"><img src="img/P072/kf099.jpg" alt="画面 10:47" loading="lazy"><figcaption>画面 10:47</figcaption></figure>
+<p><span class="tx">而是把它用来作为归一化。</span><span class="ts">10:49</span></p>
+<p><span class="tx">隐藏单元激活函数用以加速学习的方法。</span><span class="ts">10:51</span></p>
+<figure class="shot"><img src="img/P072/kf100.jpg" alt="画面 10:53" loading="lazy"><figcaption>画面 10:53</figcaption></figure>
+<p><span class="tx">我认为正则化效果只是一种无意的副作用。</span><span class="ts">10:54</span></p>
+<figure class="shot"><img src="img/P072/kf101.jpg" alt="画面 10:56" loading="lazy"><figcaption>画面 10:56</figcaption></figure>
+<p><span class="tx">所以我希望这能帮助你们更好的理解 BN 算法的效果。</span><span class="ts">10:58</span></p>
+<p><span class="tx">在做 BN 算法总结前。</span><span class="ts">11:03</span></p>
+<p><span class="tx">还有一个我希望你们了解的细节。</span><span class="ts">11:05</span></p>
+<p><span class="tx">那就是 BN 算法中一个 mini-batch 处理一次数据。</span><span class="ts">11:07</span></p>
+<p><span class="tx">在该 mini-batch 上计算均值和方差。</span><span class="ts">11:12</span></p>
+<p><span class="tx">所以在测试时。</span><span class="ts">11:15</span></p>
+<p><span class="tx">当你尝试做出预测和评估神经网络时。</span><span class="ts">11:16</span></p>
+<p><span class="tx">你可能没有包含多个例子的 min-batch。</span><span class="ts">11:19</span></p>
+<p><span class="tx">你可能每次只处理一个例子。</span><span class="ts">11:21</span></p>
+<p><span class="tx">所以在测试时你需要做些变化。</span><span class="ts">11:24</span></p>
+<p><span class="tx">来确保你做出的预测准确。</span><span class="ts">11:27</span></p>
+<p><span class="tx">在下个也是最后一个关于 BN 算法的视频中。</span><span class="ts">11:30</span></p>
+<p><span class="tx">让我们来讨论使用 BN 算法训练神经网络以正确做出预测所要做的细节。</span><span class="ts">11:33</span></p>
+</main>
+<nav class="pager"><a href="P071.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P073.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 183 个带时间戳的段落、101 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P071.html" title="上一讲">↑</a><a href="P073.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

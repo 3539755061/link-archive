@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 54 讲 1.11 神经网络的权重初始化 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 改善深层神经网络</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 54 讲 1.11 神经网络的权重初始化</h1>
+<p class="lead"><span>课程二 改善深层神经网络</span><span>第一周</span><span>6:12</span><span>分 P 54</span><span>86 段</span><span>61 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P053.html">← 上一讲</a><span class="mid">第 54 / 184 讲</span><a class="next" href="P055.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">在上一个视频中你们看到了非常深的神经网络。</span><span class="ts">00:01</span></p>
+<figure class="shot"><img src="img/P054/kf001.jpg" alt="画面 00:03" loading="lazy"><figcaption>画面 00:03</figcaption></figure>
+<p><span class="tx">会出现梯度消失和梯度爆炸问题。</span><span class="ts">00:05</span></p>
+<figure class="shot"><img src="img/P054/kf002.jpg" alt="画面 00:07" loading="lazy"><figcaption>画面 00:07</figcaption></figure>
+<p><span class="tx">事实上有一种针对此问题的部分解决方法。</span><span class="ts">00:09</span></p>
+<p><span class="tx">虽然不能完全解决它但帮助很大。</span><span class="ts">00:12</span></p>
+<p><span class="tx">该方法就是更好更细致地随机初始化你的神经网络。</span><span class="ts">00:14</span></p>
+<p><span class="tx">为了理解这个方法我们从初始化单个神经元开始。</span><span class="ts">00:19</span></p>
+<p><span class="tx">然后再把它应用到深度网络中。</span><span class="ts">00:24</span></p>
+<figure class="shot"><img src="img/P054/kf003.jpg" alt="画面 00:26" loading="lazy"><figcaption>画面 00:26</figcaption></figure>
+<p><span class="tx">现在让我们从单个神经元的例子说起。</span><span class="ts">00:28</span></p>
+<p><span class="tx">稍后再去考虎深度神经网络。</span><span class="ts">00:31</span></p>
+<figure class="shot"><img src="img/P054/kf004.jpg" alt="画面 00:33" loading="lazy"><figcaption>画面 00:33</figcaption></figure>
+<p><span class="tx">单个的神经元可能会输入4个特征从×1到 x4。</span><span class="ts">00:34</span></p>
+<figure class="shot"><img src="img/P054/kf005.jpg" alt="画面 00:36" loading="lazy"><figcaption>画面 00:36</figcaption></figure>
+<p><span class="tx">然后用 a=g（z）激活最后得到 y。</span><span class="ts">00:40</span></p>
+<figure class="shot"><img src="img/P054/kf006.jpg" alt="画面 00:42" loading="lazy"><figcaption>画面 00:42</figcaption></figure>
+<p><span class="tx">稍后在更深的网络中你会发现这些输入是在些 al 层的右边。</span><span class="ts">00:43</span></p>
+<figure class="shot"><img src="img/P054/kf007.jpg" alt="画面 00:45" loading="lazy"><figcaption>画面 00:45</figcaption></figure>
+<p><span class="tx">但现在我们先把它当成 x。</span><span class="ts">00:47</span></p>
+<figure class="shot"><img src="img/P054/kf008.jpg" alt="画面 00:49" loading="lazy"><figcaption>画面 00:49</figcaption></figure>
+<figure class="shot"><img src="img/P054/kf009.jpg" alt="画面 00:54" loading="lazy"><figcaption>画面 00:54</figcaption></figure>
+<p><span class="tx">我们让 b 等于0因此在这里忽略 b 项。</span><span class="ts">01:00</span></p>
+<figure class="shot"><img src="img/P054/kf010.jpg" alt="画面 01:02" loading="lazy"><figcaption>画面 01:02</figcaption></figure>
+<p><span class="tx">因此为了不让 z 项太大或者太小。</span><span class="ts">01:09</span></p>
+<figure class="shot"><img src="img/P054/kf011.jpg" alt="画面 01:11" loading="lazy"><figcaption>画面 01:11</figcaption></figure>
+<p><span class="tx">你会注意到 n 项的数值越大。</span><span class="ts">01:13</span></p>
+<figure class="shot"><img src="img/P054/kf012.jpg" alt="画面 01:15" loading="lazy"><figcaption>画面 01:15</figcaption></figure>
+<p><span class="tx">你就会希望 Wi 的值越小对吗。</span><span class="ts">01:17</span></p>
+<p><span class="tx">因为 z 是 wi*xi 的加和。</span><span class="ts">01:23</span></p>
+<p><span class="tx">因此如果加和了很多这样的项就会希望每一项就尽可能地小。</span><span class="ts">01:26</span></p>
+<figure class="shot"><img src="img/P054/kf013.jpg" alt="画面 01:28" loading="lazy"><figcaption>画面 01:28</figcaption></figure>
+<p><span class="tx">一个合理的做法是让变量 wi 等于1/m。</span><span class="ts">01:31</span></p>
+<figure class="shot"><img src="img/P054/kf014.jpg" alt="画面 01:33" loading="lazy"><figcaption>画面 01:33</figcaption></figure>
+<p><span class="tx">这里的 n 是指输入一个神经元的特征数。</span><span class="ts">01:42</span></p>
+<figure class="shot"><img src="img/P054/kf015.jpg" alt="画面 01:44" loading="lazy"><figcaption>画面 01:44</figcaption></figure>
+<p><span class="tx">在实践中你可以使用 np.random.randn 函数。</span><span class="ts">01:46</span></p>
+<figure class="shot"><img src="img/P054/kf016.jpg" alt="画面 01:48" loading="lazy"><figcaption>画面 01:48</figcaption></figure>
+<p><span class="tx">去设置某一层的权重矩阵 W。</span><span class="ts">01:52</span></p>
+<figure class="shot"><img src="img/P054/kf017.jpg" alt="画面 01:54" loading="lazy"><figcaption>画面 01:54</figcaption></figure>
+<p><span class="tx">还要把矩阵的形状参数输入到这里。</span><span class="ts">01:59</span></p>
+<figure class="shot"><img src="img/P054/kf018.jpg" alt="画面 02:01" loading="lazy"><figcaption>画面 02:01</figcaption></figure>
+<figure class="shot"><img src="img/P054/kf019.jpg" alt="画面 02:05" loading="lazy"><figcaption>画面 02:05</figcaption></figure>
+<p><span class="tx">然后乘以（1/输入每个神经元的特征数）的平方根。</span><span class="ts">02:07</span></p>
+<figure class="shot"><img src="img/P054/kf020.jpg" alt="画面 02:09" loading="lazy"><figcaption>画面 02:09</figcaption></figure>
+<p><span class="tx">在这里就是 n[l-1]。</span><span class="ts">02:13</span></p>
+<p><span class="tx">人 M·因为这是我输入到第一层的每个单元的单位数量。</span><span class="ts">02:15</span></p>
+<figure class="shot"><img src="img/P054/kf021.jpg" alt="画面 02:17" loading="lazy"><figcaption>画面 02:17</figcaption></figure>
+<p><span class="tx">事实上如果你使用 ReLU 激活函数。</span><span class="ts">02:21</span></p>
+<figure class="shot"><img src="img/P054/kf022.jpg" alt="画面 02:23" loading="lazy"><figcaption>画面 02:23</figcaption></figure>
+<p><span class="tx">（就不要在这里使用1/n。</span><span class="ts">02:24</span></p>
+<figure class="shot"><img src="img/P054/kf023.jpg" alt="画面 02:26" loading="lazy"><figcaption>画面 02:26</figcaption></figure>
+<p><span class="tx">·而是把2/n 当做变量会工作地好些。</span><span class="ts">02:29</span></p>
+<figure class="shot"><img src="img/P054/kf024.jpg" alt="画面 02:31" loading="lazy"><figcaption>画面 02:31</figcaption></figure>
+<p><span class="tx">因此你会经常在初始化时看到这项。</span><span class="ts">02:33</span></p>
+<figure class="shot"><img src="img/P054/kf025.jpg" alt="画面 02:35" loading="lazy"><figcaption>画面 02:35</figcaption></figure>
+<p><span class="tx">特别是使用 ReLU 激活函数时此时 g（z)等于 ReLU（z)。</span><span class="ts">02:36</span></p>
+<figure class="shot"><img src="img/P054/kf026.jpg" alt="画面 02:38" loading="lazy"><figcaption>画面 02:38</figcaption></figure>
+<p><span class="tx">M·~当然这还取决于你对随机变量的熟悉程度。</span><span class="ts">02:43</span></p>
+<p><span class="tx">事实上。</span><span class="ts">02:45</span></p>
+<p><span class="tx">使用高斯随机变量并乘以这一项的平方根。</span><span class="ts">02:47</span></p>
+<figure class="shot"><img src="img/P054/kf027.jpg" alt="画面 02:49" loading="lazy"><figcaption>画面 02:49</figcaption></figure>
+<p><span class="tx">（就和2/M 这一项是相等的。</span><span class="ts">02:51</span></p>
+<figure class="shot"><img src="img/P054/kf028.jpg" alt="画面 02:53" loading="lazy"><figcaption>画面 02:53</figcaption></figure>
+<p><span class="tx">我在这儿写 nrl-11而不是 n 的原因是。</span><span class="ts">02:55</span></p>
+<figure class="shot"><img src="img/P054/kf029.jpg" alt="画面 02:57" loading="lazy"><figcaption>画面 02:57</figcaption></figure>
+<p><span class="tx">在这个例子中逻辑回归中有 n 个输入特征。</span><span class="ts">03:00</span></p>
+<figure class="shot"><img src="img/P054/kf030.jpg" alt="画面 03:02" loading="lazy"><figcaption>画面 03:02</figcaption></figure>
+<p><span class="tx">但是在更一般的例子中。</span><span class="ts">03:03</span></p>
+<figure class="shot"><img src="img/P054/kf031.jpg" alt="画面 03:05" loading="lazy"><figcaption>画面 03:05</figcaption></figure>
+<p><span class="tx">每层中的每个单元都有 n[l-1]个输入。</span><span class="ts">03:06</span></p>
+<p><span class="tx">所以如果输入经过激活的特征平均值为0并且标准差为1。</span><span class="ts">03:13</span></p>
+<figure class="shot"><img src="img/P054/kf032.jpg" alt="画面 03:15" loading="lazy"><figcaption>画面 03:15</figcaption></figure>
+<p><span class="tx">这就能使 z 项也呈现相同的分布性质。</span><span class="ts">03:20</span></p>
+<figure class="shot"><img src="img/P054/kf033.jpg" alt="画面 03:22" loading="lazy"><figcaption>画面 03:22</figcaption></figure>
+<p><span class="tx">（虽然这样不能完全解决问题。</span><span class="ts">03:23</span></p>
+<p><span class="tx">M·但它降低了梯度消失和梯度爆炸问题的程度。</span><span class="ts">03:27</span></p>
+<figure class="shot"><img src="img/P054/kf034.jpg" alt="画面 03:29" loading="lazy"><figcaption>画面 03:29</figcaption></figure>
+<p><span class="tx">因为这种做法通过设置权重矩阵 W。</span><span class="ts">03:31</span></p>
+<figure class="shot"><img src="img/P054/kf035.jpg" alt="画面 03:33" loading="lazy"><figcaption>画面 03:33</figcaption></figure>
+<p><span class="tx">使得 W 不会比1大很多。</span><span class="ts">03:34</span></p>
+<figure class="shot"><img src="img/P054/kf036.jpg" alt="画面 03:36" loading="lazy"><figcaption>画面 03:36</figcaption></figure>
+<p><span class="tx">小也不会比1小很多因此梯度不会过快地爆炸或者消失。</span><span class="ts">03:37</span></p>
+<figure class="shot"><img src="img/P054/kf037.jpg" alt="画面 03:39" loading="lazy"><figcaption>画面 03:39</figcaption></figure>
+<p><span class="tx">（我现在说一些其他的变体。</span><span class="ts">03:43</span></p>
+<figure class="shot"><img src="img/P054/kf038.jpg" alt="画面 03:45" loading="lazy"><figcaption>画面 03:45</figcaption></figure>
+<p><span class="tx">这里我刚刚描述的是假设使用 ReLU 作为激活函数。</span><span class="ts">03:46</span></p>
+<figure class="shot"><img src="img/P054/kf039.jpg" alt="画面 03:50" loading="lazy"><figcaption>画面 03:50</figcaption></figure>
+<p><span class="tx">些变体另外还有一。</span><span class="ts">03:52</span></p>
+<p><span class="tx">如果你使用 tanh 激活函数。</span><span class="ts">03:54</span></p>
+<figure class="shot"><img src="img/P054/kf040.jpg" alt="画面 03:54" loading="lazy"><figcaption>画面 03:54</figcaption></figure>
+<p><span class="tx">那么在一篇论文中显示与使用2做常数项不同的是。</span><span class="ts">03:58</span></p>
+<figure class="shot"><img src="img/P054/kf041.jpg" alt="画面 04:00" loading="lazy"><figcaption>画面 04:00</figcaption></figure>
+<p><span class="tx">使用1作为常数项更好。</span><span class="ts">04:03</span></p>
+<figure class="shot"><img src="img/P054/kf042.jpg" alt="画面 04:05" loading="lazy"><figcaption>画面 04:05</figcaption></figure>
+<p><span class="tx">小 m.1~因此用1而不是用21然后计算它的平方根。</span><span class="ts">04:07</span></p>
+<figure class="shot"><img src="img/P054/kf043.jpg" alt="画面 04:09" loading="lazy"><figcaption>画面 04:09</figcaption></figure>
+<p><span class="tx">这个平方根的项就代表了下面这一项。</span><span class="ts">04:13</span></p>
+<figure class="shot"><img src="img/P054/kf044.jpg" alt="画面 04:15" loading="lazy"><figcaption>画面 04:15</figcaption></figure>
+<p><span class="tx">当使用 tanh 激活函数的时候就应这样操作。</span><span class="ts">04:17</span></p>
+<figure class="shot"><img src="img/P054/kf045.jpg" alt="画面 04:19" loading="lazy"><figcaption>画面 04:19</figcaption></figure>
+<p><span class="tx">（这就是 Xavier 初始化方法。</span><span class="ts">04:24</span></p>
+<figure class="shot"><img src="img/P054/kf046.jpg" alt="画面 04:26" loading="lazy"><figcaption>画面 04:26</figcaption></figure>
+<p><span class="tx">是 YoshuaBengio 和他的同事发明的（心~还有另外一个版本。</span><span class="ts">04:27</span></p>
+<figure class="shot"><img src="img/P054/kf047.jpg" alt="画面 04:29" loading="lazy"><figcaption>画面 04:29</figcaption></figure>
+<p><span class="tx">你可能在一些论文中会见到。</span><span class="ts">04:31</span></p>
+<p><span class="tx">它是用这个公式一口。</span><span class="ts">04:33</span></p>
+<figure class="shot"><img src="img/P054/kf048.jpg" alt="画面 04:33" loading="lazy"><figcaption>画面 04:33</figcaption></figure>
+<p><span class="tx">这有一些理论证明。</span><span class="ts">04:37</span></p>
+<p><span class="tx">M 因此我想说如果你用 ReLU 这种更为常见的激活函数。</span><span class="ts">04:41</span></p>
+<figure class="shot"><img src="img/P054/kf049.jpg" alt="画面 04:43" loading="lazy"><figcaption>画面 04:43</figcaption></figure>
+<p><span class="tx">我会用这个公式一。</span><span class="ts">04:47</span></p>
+<p><span class="tx">如果你用 tanh 激活函数就尝试这个版本另外一些也会用到这个。</span><span class="ts">04:49</span></p>
+<figure class="shot"><img src="img/P054/kf050.jpg" alt="画面 04:51" loading="lazy"><figcaption>画面 04:51</figcaption></figure>
+<p><span class="tx">但是在实践中我认为所有的这些公式只是给你一个出发点一。</span><span class="ts">04:54</span></p>
+<figure class="shot"><img src="img/P054/kf051.jpg" alt="画面 04:56" loading="lazy"><figcaption>画面 04:56</figcaption></figure>
+<p><span class="tx">它让权重矩阵的初始化变量。</span><span class="ts">04:59</span></p>
+<figure class="shot"><img src="img/P054/kf052.jpg" alt="画面 05:01" loading="lazy"><figcaption>画面 05:01</figcaption></figure>
+<p><span class="tx">￥有一个默认值！一十。</span><span class="ts">05:02</span></p>
+<p><span class="tx">如果你希望有这些变量。</span><span class="ts">05:05</span></p>
+<p><span class="tx">这些变量参数可以成为超参数的一部分。</span><span class="ts">05:07</span></p>
+<figure class="shot"><img src="img/P054/kf053.jpg" alt="画面 05:09" loading="lazy"><figcaption>画面 05:09</figcaption></figure>
+<p><span class="tx">你可以通过调优确定使用哪个版本。</span><span class="ts">05:10</span></p>
+<figure class="shot"><img src="img/P054/kf054.jpg" alt="画面 05:12" loading="lazy"><figcaption>画面 05:12</figcaption></figure>
+<p><span class="tx">·因此你就有另外一个参数与这一个公式相乘。</span><span class="ts">05:14</span></p>
+<figure class="shot"><img src="img/P054/kf055.jpg" alt="画面 05:16" loading="lazy"><figcaption>画面 05:16</figcaption></figure>
+<p><span class="tx">·调优这个乘数作为超参数中的一部分。</span><span class="ts">05:17</span></p>
+<figure class="shot"><img src="img/P054/kf056.jpg" alt="画面 05:19" loading="lazy"><figcaption>画面 05:19</figcaption></figure>
+<p><span class="tx">·~有时候调优这个超参数会影响模型的规模。</span><span class="ts">05:22</span></p>
+<figure class="shot"><img src="img/P054/kf057.jpg" alt="画面 05:24" loading="lazy"><figcaption>画面 05:24</figcaption></figure>
+<p><span class="tx">这通常不是我要最先调优的超参数之一。</span><span class="ts">05:27</span></p>
+<figure class="shot"><img src="img/P054/kf058.jpg" alt="画面 05:29" loading="lazy"><figcaption>画面 05:29</figcaption></figure>
+<p><span class="tx">·但是我经常在调优它的时候遇到一些问题。</span><span class="ts">05:30</span></p>
+<figure class="shot"><img src="img/P054/kf059.jpg" alt="画面 05:32" loading="lazy"><figcaption>画面 05:32</figcaption></figure>
+<p><span class="tx">它会有一些帮助一。</span><span class="ts">05:34</span></p>
+<figure class="shot"><img src="img/P054/kf060.jpg" alt="画面 05:36" loading="lazy"><figcaption>画面 05:36</figcaption></figure>
+<p><span class="tx">但是相比于其他可以调优的参数它的帮助通常用处不大。</span><span class="ts">05:38</span></p>
+<figure class="shot"><img src="img/P054/kf061.jpg" alt="画面 05:40" loading="lazy"><figcaption>画面 05:40</figcaption></figure>
+<p><span class="tx">我希望这节课能给一些关于梯度消失或梯度爆炸问题。</span><span class="ts">05:43</span></p>
+<p><span class="tx">的直观感受。</span><span class="ts">05:48</span></p>
+<p><span class="tx">以及如果使用适合的方法去初始化权重。</span><span class="ts">05:50</span></p>
+<p><span class="tx">希望这些能使你的权重不会过快地爆炸或者消失。</span><span class="ts">05:53</span></p>
+<p><span class="tx">因此训练一个合适的。</span><span class="ts">05:56</span></p>
+<p><span class="tx">深度网络时。</span><span class="ts">05:59</span></p>
+<p><span class="tx">权重或者梯度不过度爆炸或消失。</span><span class="ts">06:02</span></p>
+<p><span class="tx">但你训练深度网络时这么做算是一个小技巧。</span><span class="ts">06:06</span></p>
+<p><span class="tx">可以帮助你更快地训练神经网络。</span><span class="ts">06:09</span></p>
+</main>
+<nav class="pager"><a href="P053.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P055.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 86 个带时间戳的段落、61 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P053.html" title="上一讲">↑</a><a href="P055.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

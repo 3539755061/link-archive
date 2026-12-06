@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 51 讲 1.8 其他正则化方法 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 改善深层神经网络</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 51 讲 1.8 其他正则化方法</h1>
+<p class="lead"><span>课程二 改善深层神经网络</span><span>第一周</span><span>8:24</span><span>分 P 51</span><span>138 段</span><span>101 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P050.html">← 上一讲</a><span class="mid">第 51 / 184 讲</span><a class="next" href="P052.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">除了 L2正则化和随机失活（dropout）正则化之外。</span><span class="ts">00:01</span></p>
+<p><span class="tx">还有一些其他方法可以减少神经网络的过拟合。</span><span class="ts">00:05</span></p>
+<p><span class="tx">让我们一起来看看。</span><span class="ts">00:09</span></p>
+<p><span class="tx">我们假设你正在拟合猫的图片分类器。</span><span class="ts">00:10</span></p>
+<p><span class="tx">如果你过拟合了可以增加训练数据。</span><span class="ts">00:11</span></p>
+<figure class="shot"><img src="img/P051/kf001.jpg" alt="画面 00:13" loading="lazy"><figcaption>画面 00:13</figcaption></figure>
+<p><span class="tx">但扩大训练集代价很高而且有时候就是无法得到更多数据。</span><span class="ts">00:16</span></p>
+<figure class="shot"><img src="img/P051/kf002.jpg" alt="画面 00:18" loading="lazy"><figcaption>画面 00:18</figcaption></figure>
+<p><span class="tx">但你可以通过像这样处理图片来扩增训练集。</span><span class="ts">00:21</span></p>
+<figure class="shot"><img src="img/P051/kf003.jpg" alt="画面 00:23" loading="lazy"><figcaption>画面 00:23</figcaption></figure>
+<p><span class="tx">比如把它水平翻转。</span><span class="ts">00:25</span></p>
+<p><span class="tx">然后也加到你的训练集当中。</span><span class="ts">00:28</span></p>
+<figure class="shot"><img src="img/P051/kf004.jpg" alt="画面 00:28" loading="lazy"><figcaption>画面 00:28</figcaption></figure>
+<p><span class="tx">现在你的训练集里不仅仅有这张图。</span><span class="ts">00:30</span></p>
+<figure class="shot"><img src="img/P051/kf005.jpg" alt="画面 00:32" loading="lazy"><figcaption>画面 00:32</figcaption></figure>
+<p><span class="tx">这一张也可以加进去。</span><span class="ts">00:33</span></p>
+<figure class="shot"><img src="img/P051/kf006.jpg" alt="画面 00:35" loading="lazy"><figcaption>画面 00:35</figcaption></figure>
+<p><span class="tx">所以通过水平翻转图像。</span><span class="ts">00:36</span></p>
+<p><span class="tx">你可以把训练集的数据量翻倍。</span><span class="ts">00:39</span></p>
+<p><span class="tx">因为你的训练集现在有些杂所以相比之下。</span><span class="ts">00:41</span></p>
+<figure class="shot"><img src="img/P051/kf007.jpg" alt="画面 00:43" loading="lazy"><figcaption>画面 00:43</figcaption></figure>
+<p><span class="tx">不如另收集全新独立的数据。</span><span class="ts">00:45</span></p>
+<figure class="shot"><img src="img/P051/kf008.jpg" alt="画面 00:47" loading="lazy"><figcaption>画面 00:47</figcaption></figure>
+<p><span class="tx">不过这种方法可以节省你出门。</span><span class="ts">00:51</span></p>
+<figure class="shot"><img src="img/P051/kf009.jpg" alt="画面 00:53" loading="lazy"><figcaption>画面 00:53</figcaption></figure>
+<p><span class="tx">拍更多猫照片的成本。</span><span class="ts">00:56</span></p>
+<p><span class="tx">除了水平翻转之外。</span><span class="ts">00:58</span></p>
+<figure class="shot"><img src="img/P051/kf010.jpg" alt="画面 00:58" loading="lazy"><figcaption>画面 00:58</figcaption></figure>
+<p><span class="tx">你也可以随机裁剪图片。</span><span class="ts">01:00</span></p>
+<p><span class="tx">这里我们旋转再放大了一下图片。</span><span class="ts">01:03</span></p>
+<figure class="shot"><img src="img/P051/kf011.jpg" alt="画面 01:05" loading="lazy"><figcaption>画面 01:05</figcaption></figure>
+<p><span class="tx">看上去仍然是一只猫。</span><span class="ts">01:07</span></p>
+<p><span class="tx">所以通过随机的扭曲变换图片。</span><span class="ts">01:08</span></p>
+<figure class="shot"><img src="img/P051/kf012.jpg" alt="画面 01:10" loading="lazy"><figcaption>画面 01:10</figcaption></figure>
+<p><span class="tx">你可以增强数据集做出额外的伪训练样本。</span><span class="ts">01:12</span></p>
+<figure class="shot"><img src="img/P051/kf013.jpg" alt="画面 01:14" loading="lazy"><figcaption>画面 01:14</figcaption></figure>
+<p><span class="tx">再次强调这些额外的伪训练样本它们能增加的信息量。</span><span class="ts">01:17</span></p>
+<figure class="shot"><img src="img/P051/kf014.jpg" alt="画面 01:19" loading="lazy"><figcaption>画面 01:19</figcaption></figure>
+<p><span class="tx">不如全新的独立的猫照片多。</span><span class="ts">01:21</span></p>
+<figure class="shot"><img src="img/P051/kf015.jpg" alt="画面 01:23" loading="lazy"><figcaption>画面 01:23</figcaption></figure>
+<p><span class="tx">但因为这么做是几乎不需要任何开销的。</span><span class="ts">01:26</span></p>
+<figure class="shot"><img src="img/P051/kf016.jpg" alt="画面 01:28" loading="lazy"><figcaption>画面 01:28</figcaption></figure>
+<p><span class="tx">只有一些计算代价。</span><span class="ts">01:29</span></p>
+<p><span class="tx">所以这是一个廉价的方式来为你的算法获得更多数据。</span><span class="ts">01:31</span></p>
+<figure class="shot"><img src="img/P051/kf017.jpg" alt="画面 01:33" loading="lazy"><figcaption>画面 01:33</figcaption></figure>
+<p><span class="tx">因此可以算作正则化而且减少了过拟合。</span><span class="ts">01:37</span></p>
+<figure class="shot"><img src="img/P051/kf018.jpg" alt="画面 01:39" loading="lazy"><figcaption>画面 01:39</figcaption></figure>
+<p><span class="tx">并且通过像这样的合成样本你实际上是在告诉你的算法。</span><span class="ts">01:43</span></p>
+<figure class="shot"><img src="img/P051/kf019.jpg" alt="画面 01:45" loading="lazy"><figcaption>画面 01:45</figcaption></figure>
+<p><span class="tx">如果这是一只猫那它水平翻转之后还是一只猫。</span><span class="ts">01:48</span></p>
+<figure class="shot"><img src="img/P051/kf020.jpg" alt="画面 01:50" loading="lazy"><figcaption>画面 01:50</figcaption></figure>
+<p><span class="tx">注意我并没有垂直翻转它。</span><span class="ts">01:52</span></p>
+<p><span class="tx">因为我们大概并不想要倒置的猫。</span><span class="ts">01:54</span></p>
+<p><span class="tx">随机放大图片的一部分。</span><span class="ts">01:56</span></p>
+<figure class="shot"><img src="img/P051/kf021.jpg" alt="画面 01:58" loading="lazy"><figcaption>画面 01:58</figcaption></figure>
+<p><span class="tx">这很可能仍然是一只猫。</span><span class="ts">01:59</span></p>
+<p><span class="tx">对于字符识别你也可以通过给数字加上随机的旋转和变形。</span><span class="ts">02:01</span></p>
+<figure class="shot"><img src="img/P051/kf022.jpg" alt="画面 02:03" loading="lazy"><figcaption>画面 02:03</figcaption></figure>
+<p><span class="tx">以扩增数据集。</span><span class="ts">02:05</span></p>
+<figure class="shot"><img src="img/P051/kf023.jpg" alt="画面 02:07" loading="lazy"><figcaption>画面 02:07</figcaption></figure>
+<p><span class="tx">所以如果把这些加到你的训练集里。</span><span class="ts">02:09</span></p>
+<figure class="shot"><img src="img/P051/kf024.jpg" alt="画面 02:11" loading="lazy"><figcaption>画面 02:11</figcaption></figure>
+<p><span class="tx">它们仍然是数字4。</span><span class="ts">02:12</span></p>
+<p><span class="tx">为了举例我用了一个很强的扭曲。</span><span class="ts">02:15</span></p>
+<figure class="shot"><img src="img/P051/kf025.jpg" alt="画面 02:17" loading="lazy"><figcaption>画面 02:17</figcaption></figure>
+<p><span class="tx">所以看上去是一个波纹4实际操作中。</span><span class="ts">02:19</span></p>
+<figure class="shot"><img src="img/P051/kf026.jpg" alt="画面 02:21" loading="lazy"><figcaption>画面 02:21</figcaption></figure>
+<p><span class="tx">你不需要把4扭曲的这么夸张比我这种再细微点就可以了。</span><span class="ts">02:24</span></p>
+<figure class="shot"><img src="img/P051/kf027.jpg" alt="画面 02:26" loading="lazy"><figcaption>画面 02:26</figcaption></figure>
+<p><span class="tx">这个例子是为了让你们看得更清楚。</span><span class="ts">02:28</span></p>
+<p><span class="tx">但实际中通常用比较细微的变形。</span><span class="ts">02:30</span></p>
+<figure class="shot"><img src="img/P051/kf028.jpg" alt="画面 02:32" loading="lazy"><figcaption>画面 02:32</figcaption></figure>
+<p><span class="tx">因为这个4看起来真的太扭曲了。</span><span class="ts">02:33</span></p>
+<figure class="shot"><img src="img/P051/kf029.jpg" alt="画面 02:35" loading="lazy"><figcaption>画面 02:35</figcaption></figure>
+<p><span class="tx">所以数据集扩增可以作为一种正则化技术。</span><span class="ts">02:36</span></p>
+<figure class="shot"><img src="img/P051/kf030.jpg" alt="画面 02:38" loading="lazy"><figcaption>画面 02:38</figcaption></figure>
+<p><span class="tx">准确地说是接近正则化。</span><span class="ts">02:41</span></p>
+<p><span class="tx">还有另一个常用的方法叫做早终止法。</span><span class="ts">02:43</span></p>
+<figure class="shot"><img src="img/P051/kf031.jpg" alt="画面 02:45" loading="lazy"><figcaption>画面 02:45</figcaption></figure>
+<p><span class="tx">你要做的是在运行梯度下降时。</span><span class="ts">02:47</span></p>
+<figure class="shot"><img src="img/P051/kf032.jpg" alt="画面 02:49" loading="lazy"><figcaption>画面 02:49</figcaption></figure>
+<p><span class="tx">画一张训练误差的图。</span><span class="ts">02:52</span></p>
+<p><span class="tx">可以用训练集的0-1分类误差。</span><span class="ts">02:54</span></p>
+<figure class="shot"><img src="img/P051/kf033.jpg" alt="画面 02:54" loading="lazy"><figcaption>画面 02:54</figcaption></figure>
+<p><span class="tx">或者把成本函数（也称代价函数）画出来。</span><span class="ts">02:58</span></p>
+<figure class="shot"><img src="img/P051/kf034.jpg" alt="画面 03:00" loading="lazy"><figcaption>画面 03:00</figcaption></figure>
+<p><span class="tx">它应该要单调递减像图中这样。</span><span class="ts">03:01</span></p>
+<figure class="shot"><img src="img/P051/kf035.jpg" alt="画面 03:03" loading="lazy"><figcaption>画面 03:03</figcaption></figure>
+<p><span class="tx">因为当你训练的时候。</span><span class="ts">03:05</span></p>
+<p><span class="tx">理想状况下你训练时的成本函数应该是递减的。</span><span class="ts">03:06</span></p>
+<figure class="shot"><img src="img/P051/kf036.jpg" alt="画面 03:08" loading="lazy"><figcaption>画面 03:08</figcaption></figure>
+<p><span class="tx">用早终止法你要做的是画出这个曲线。</span><span class="ts">03:10</span></p>
+<p><span class="tx">同时也画出开发集误差的曲线。</span><span class="ts">03:12</span></p>
+<figure class="shot"><img src="img/P051/kf037.jpg" alt="画面 03:14" loading="lazy"><figcaption>画面 03:14</figcaption></figure>
+<p><span class="tx">一样地可以是开发集的分类误差或者代价函数（成本函数。</span><span class="ts">03:17</span></p>
+<figure class="shot"><img src="img/P051/kf038.jpg" alt="画面 03:19" loading="lazy"><figcaption>画面 03:19</figcaption></figure>
+<p><span class="tx">比如开发集的对数损失函数。</span><span class="ts">03:21</span></p>
+<figure class="shot"><img src="img/P051/kf039.jpg" alt="画面 03:23" loading="lazy"><figcaption>画面 03:23</figcaption></figure>
+<p><span class="tx">现在你可以看出通常开发集误差会先下降一段。</span><span class="ts">03:26</span></p>
+<figure class="shot"><img src="img/P051/kf040.jpg" alt="画面 03:28" loading="lazy"><figcaption>画面 03:28</figcaption></figure>
+<p><span class="tx">然后接着开始增大。</span><span class="ts">03:30</span></p>
+<figure class="shot"><img src="img/P051/kf041.jpg" alt="画面 03:32" loading="lazy"><figcaption>画面 03:32</figcaption></figure>
+<p><span class="tx">所以早终止法做的就是。</span><span class="ts">03:33</span></p>
+<p><span class="tx">你会发现在那次送代附近你的神经网络表现得最好。</span><span class="ts">03:36</span></p>
+<figure class="shot"><img src="img/P051/kf042.jpg" alt="画面 03:38" loading="lazy"><figcaption>画面 03:38</figcaption></figure>
+<p><span class="tx">那我们想做的就是把神经网络的训练过程停住。</span><span class="ts">03:41</span></p>
+<figure class="shot"><img src="img/P051/kf043.jpg" alt="画面 03:43" loading="lazy"><figcaption>画面 03:43</figcaption></figure>
+<p><span class="tx">并且选取这个（最小）开发集误差所对应的值。</span><span class="ts">03:44</span></p>
+<figure class="shot"><img src="img/P051/kf044.jpg" alt="画面 03:46" loading="lazy"><figcaption>画面 03:46</figcaption></figure>
+<p><span class="tx">那么为什么这个方法是有用的呢？</span><span class="ts">03:48</span></p>
+<p><span class="tx">当你刚开始在神经网络上迭代时。</span><span class="ts">03:49</span></p>
+<figure class="shot"><img src="img/P051/kf045.jpg" alt="画面 03:51" loading="lazy"><figcaption>画面 03:51</figcaption></figure>
+<p><span class="tx">八你的参数 W 会接近于0。</span><span class="ts">03:52</span></p>
+<figure class="shot"><img src="img/P051/kf046.jpg" alt="画面 03:54" loading="lazy"><figcaption>画面 03:54</figcaption></figure>
+<p><span class="tx">八因为通过随机初始化很可能你给 w 的初始值是一个较小值。</span><span class="ts">03:56</span></p>
+<figure class="shot"><img src="img/P051/kf047.jpg" alt="画面 03:58" loading="lazy"><figcaption>画面 03:58</figcaption></figure>
+<p><span class="tx">八因此在训练足够长时间前 W 仍然很小。</span><span class="ts">04:00</span></p>
+<figure class="shot"><img src="img/P051/kf048.jpg" alt="画面 04:02" loading="lazy"><figcaption>画面 04:02</figcaption></figure>
+<p><span class="tx">八然后随着你继续送代训练 w 越来越大。</span><span class="ts">04:05</span></p>
+<figure class="shot"><img src="img/P051/kf049.jpg" alt="画面 04:07" loading="lazy"><figcaption>画面 04:07</figcaption></figure>
+<p><span class="tx">八直到这里可能你的神经网络就有一个很大的参数 w 了。</span><span class="ts">04:09</span></p>
+<figure class="shot"><img src="img/P051/kf050.jpg" alt="画面 04:11" loading="lazy"><figcaption>画面 04:11</figcaption></figure>
+<p><span class="tx">所以早终止法做的是通过停在半路。</span><span class="ts">04:15</span></p>
+<figure class="shot"><img src="img/P051/kf051.jpg" alt="画面 04:17" loading="lazy"><figcaption>画面 04:17</figcaption></figure>
+<p><span class="tx">你能得到一个不大不小的 w 值。</span><span class="ts">04:19</span></p>
+<p><span class="tx">这点和 L2正则化有点像通过选一个。</span><span class="ts">04:24</span></p>
+<figure class="shot"><img src="img/P051/kf052.jpg" alt="画面 04:26" loading="lazy"><figcaption>画面 04:26</figcaption></figure>
+<p><span class="tx">参数 w 范数较小的神经网络理想状况下就能少点过拟合了。</span><span class="ts">04:29</span></p>
+<figure class="shot"><img src="img/P051/kf053.jpg" alt="画面 04:31" loading="lazy"><figcaption>画面 04:31</figcaption></figure>
+<p><span class="tx">而早终止这个词就是指。</span><span class="ts">04:35</span></p>
+<figure class="shot"><img src="img/P051/kf054.jpg" alt="画面 04:37" loading="lazy"><figcaption>画面 04:37</figcaption></figure>
+<p><span class="tx">你会提前终止神经网络的训练。</span><span class="ts">04:38</span></p>
+<figure class="shot"><img src="img/P051/kf055.jpg" alt="画面 04:40" loading="lazy"><figcaption>画面 04:40</figcaption></figure>
+<p><span class="tx">八在训练神经网络时我有时候会用早终止法。</span><span class="ts">04:41</span></p>
+<figure class="shot"><img src="img/P051/kf056.jpg" alt="画面 04:43" loading="lazy"><figcaption>画面 04:43</figcaption></figure>
+<p><span class="tx">但它有个缺点我来解释一下。</span><span class="ts">04:44</span></p>
+<figure class="shot"><img src="img/P051/kf057.jpg" alt="画面 04:46" loading="lazy"><figcaption>画面 04:46</figcaption></figure>
+<p><span class="tx">我把机器学习过程看作几个不同的步骤。</span><span class="ts">04:47</span></p>
+<figure class="shot"><img src="img/P051/kf058.jpg" alt="画面 04:49" loading="lazy"><figcaption>画面 04:49</figcaption></figure>
+<p><span class="tx">八其中之一是你需要一个算法能够最优化成本函数 JJ。</span><span class="ts">04:51</span></p>
+<figure class="shot"><img src="img/P051/kf059.jpg" alt="画面 04:53" loading="lazy"><figcaption>画面 04:53</figcaption></figure>
+<p><span class="tx">八我们有很多工具可以做到这点比如梯度下降。</span><span class="ts">04:56</span></p>
+<figure class="shot"><img src="img/P051/kf060.jpg" alt="画面 04:58" loading="lazy"><figcaption>画面 04:58</figcaption></figure>
+<p><span class="tx">八之后我们会讲到其他算法比如 Momentum 算法 W)。</span><span class="ts">05:00</span></p>
+<figure class="shot"><img src="img/P051/kf061.jpg" alt="画面 05:02" loading="lazy"><figcaption>画面 05:02</figcaption></figure>
+<figure class="shot"><img src="img/P051/kf062.jpg" alt="画面 05:07" loading="lazy"><figcaption>画面 05:07</figcaption></figure>
+<p><span class="tx">八然而即便优化了成本函数你还是希望不要过拟合：J。</span><span class="ts">05:09</span></p>
+<figure class="shot"><img src="img/P051/kf063.jpg" alt="画面 05:11" loading="lazy"><figcaption>画面 05:11</figcaption></figure>
+<p><span class="tx">我们有些工具可以做到这点比如正则化。</span><span class="ts">05:16</span></p>
+<figure class="shot"><img src="img/P051/kf064.jpg" alt="画面 05:18" loading="lazy"><figcaption>画面 05:18</figcaption></figure>
+<p><span class="tx">获取更多数据等等。</span><span class="ts">05:20</span></p>
+<figure class="shot"><img src="img/P051/kf065.jpg" alt="画面 05:22" loading="lazy"><figcaption>画面 05:22</figcaption></figure>
+<p><span class="tx">八现在的机器学习中已经激增了很多超参数。</span><span class="ts">05:23</span></p>
+<figure class="shot"><img src="img/P051/kf066.jpg" alt="画面 05:25" loading="lazy"><figcaption>画面 05:25</figcaption></figure>
+<p><span class="tx">八在诸多可能的算法中选择已经相当复杂了。</span><span class="ts">05:27</span></p>
+<figure class="shot"><img src="img/P051/kf067.jpg" alt="画面 05:29" loading="lazy"><figcaption>画面 05:29</figcaption></figure>
+<p><span class="tx">因此我认为机器学习可以变得更简单。</span><span class="ts">05:32</span></p>
+<figure class="shot"><img src="img/P051/kf068.jpg" alt="画面 05:34" loading="lazy"><figcaption>画面 05:34</figcaption></figure>
+<p><span class="tx">如果你有一套工具来优化成本函数。</span><span class="ts">05:35</span></p>
+<figure class="shot"><img src="img/P051/kf069.jpg" alt="画面 05:37" loading="lazy"><figcaption>画面 05:37</figcaption></figure>
+<p><span class="tx">而当你专注于优化成本函数时。</span><span class="ts">05:38</span></p>
+<figure class="shot"><img src="img/P051/kf070.jpg" alt="画面 05:40" loading="lazy"><figcaption>画面 05:40</figcaption></figure>
+<p><span class="tx">八你在乎的只是找到合适的 w 和 b 使得（w，b）尽可能的小 lJ。</span><span class="ts">05:42</span></p>
+<figure class="shot"><img src="img/P051/kf071.jpg" alt="画面 05:44" loading="lazy"><figcaption>画面 05:44</figcaption></figure>
+<p><span class="tx">其他东西都不用考虑你只要减小它就好。</span><span class="ts">05:47</span></p>
+<figure class="shot"><img src="img/P051/kf072.jpg" alt="画面 05:49" loading="lazy"><figcaption>画面 05:49</figcaption></figure>
+<p><span class="tx">然后避免过拟合也可以说成减小方差。</span><span class="ts">05:50</span></p>
+<figure class="shot"><img src="img/P051/kf073.jpg" alt="画面 05:52" loading="lazy"><figcaption>画面 05:52</figcaption></figure>
+<p><span class="tx">就是另一项完全不同的任务。</span><span class="ts">05:56</span></p>
+<p><span class="tx">八套完全不同的工具来实现而你在做这件事的时候又有另。</span><span class="ts">05:58</span></p>
+<figure class="shot"><img src="img/P051/kf074.jpg" alt="画面 06:00" loading="lazy"><figcaption>画面 06:00</figcaption></figure>
+<p><span class="tx">这个原则我们有时候叫它正交化。</span><span class="ts">06:02</span></p>
+<figure class="shot"><img src="img/P051/kf075.jpg" alt="画面 06:04" loading="lazy"><figcaption>画面 06:04</figcaption></figure>
+<p><span class="tx">时间只考虑一个任务这概念就是指同一。</span><span class="ts">06:07</span></p>
+<figure class="shot"><img src="img/P051/kf076.jpg" alt="画面 06:09" loading="lazy"><figcaption>画面 06:09</figcaption></figure>
+<p><span class="tx">在之后的视频里我会再讲到正交化。</span><span class="ts">06:11</span></p>
+<figure class="shot"><img src="img/P051/kf077.jpg" alt="画面 06:13" loading="lazy"><figcaption>画面 06:13</figcaption></figure>
+<p><span class="tx">八如果你还没能完全理解这个概念也不需要太担心)。</span><span class="ts">06:15</span></p>
+<figure class="shot"><img src="img/P051/kf078.jpg" alt="画面 06:17" loading="lazy"><figcaption>画面 06:17</figcaption></figure>
+<p><span class="tx">但对我而言早终止法的主要缺点就是。</span><span class="ts">06:18</span></p>
+<figure class="shot"><img src="img/P051/kf079.jpg" alt="画面 06:20" loading="lazy"><figcaption>画面 06:20</figcaption></figure>
+<p><span class="tx">它把这两个任务结合了。</span><span class="ts">06:21</span></p>
+<figure class="shot"><img src="img/P051/kf080.jpg" alt="画面 06:23" loading="lazy"><figcaption>画面 06:23</figcaption></figure>
+<p><span class="tx">所以你无法分开解决这两个问题。</span><span class="ts">06:24</span></p>
+<figure class="shot"><img src="img/P051/kf081.jpg" alt="画面 06:26" loading="lazy"><figcaption>画面 06:26</figcaption></figure>
+<p><span class="tx">因为提早停止了梯度下降。</span><span class="ts">06:29</span></p>
+<p><span class="tx">意味着打断了优化成本函数的过程。</span><span class="ts">06:31</span></p>
+<figure class="shot"><img src="img/P051/kf082.jpg" alt="画面 06:33" loading="lazy"><figcaption>画面 06:33</figcaption></figure>
+<p><span class="tx">因为现在在降低成本函数这件事上。</span><span class="ts">06:35</span></p>
+<figure class="shot"><img src="img/P051/kf083.jpg" alt="画面 06:37" loading="lazy"><figcaption>画面 06:37</figcaption></figure>
+<p><span class="tx">你做得就不够好了。</span><span class="ts">06:38</span></p>
+<p><span class="tx">同时你文想做到避免过拟合。</span><span class="ts">06:40</span></p>
+<figure class="shot"><img src="img/P051/kf084.jpg" alt="画面 06:42" loading="lazy"><figcaption>画面 06:42</figcaption></figure>
+<p><span class="tx">所以你没有用不同方法来解决这两个问题。</span><span class="ts">06:44</span></p>
+<figure class="shot"><img src="img/P051/kf085.jpg" alt="画面 06:46" loading="lazy"><figcaption>画面 06:46</figcaption></figure>
+<p><span class="tx">而是用一个工具解决两个问题。</span><span class="ts">06:47</span></p>
+<p><span class="tx">这就意味着你要做的事情。</span><span class="ts">06:49</span></p>
+<figure class="shot"><img src="img/P051/kf086.jpg" alt="画面 06:49" loading="lazy"><figcaption>画面 06:49</figcaption></figure>
+<p><span class="tx">考虑起来更复杂了。</span><span class="ts">06:53</span></p>
+<figure class="shot"><img src="img/P051/kf087.jpg" alt="画面 06:55" loading="lazy"><figcaption>画面 06:55</figcaption></figure>
+<p><span class="tx">八如果不用早终止法可以替代的选择是 L2正则化。</span><span class="ts">06:57</span></p>
+<figure class="shot"><img src="img/P051/kf088.jpg" alt="画面 06:59" loading="lazy"><figcaption>画面 06:59</figcaption></figure>
+<p><span class="tx">那么你可以尽可能久的训练神经网络。</span><span class="ts">07:02</span></p>
+<figure class="shot"><img src="img/P051/kf089.jpg" alt="画面 07:04" loading="lazy"><figcaption>画面 07:04</figcaption></figure>
+<p><span class="tx">这样可以让超参数的搜索空间更易分解。</span><span class="ts">07:05</span></p>
+<figure class="shot"><img src="img/P051/kf090.jpg" alt="画面 07:07" loading="lazy"><figcaption>画面 07:07</figcaption></figure>
+<p><span class="tx">也因此更易搜索。</span><span class="ts">07:09</span></p>
+<p><span class="tx">但这么做的缺点是你可能必须尝试。</span><span class="ts">07:11</span></p>
+<figure class="shot"><img src="img/P051/kf091.jpg" alt="画面 07:13" loading="lazy"><figcaption>画面 07:13</figcaption></figure>
+<p><span class="tx">大量的正则化参数入的值。</span><span class="ts">07:15</span></p>
+<p><span class="tx">这使得搜索这么多入值的。</span><span class="ts">07:17</span></p>
+<figure class="shot"><img src="img/P051/kf092.jpg" alt="画面 07:19" loading="lazy"><figcaption>画面 07:19</figcaption></figure>
+<p><span class="tx">计算代价很高。</span><span class="ts">07:22</span></p>
+<p><span class="tx">八而早终止法的优势是只要运行一次梯度下降过程 L)。</span><span class="ts">07:23</span></p>
+<figure class="shot"><img src="img/P051/kf093.jpg" alt="画面 07:25" loading="lazy"><figcaption>画面 07:25</figcaption></figure>
+<p><span class="tx">你需要尝试小 w 值中等 w 值和大 w 值。</span><span class="ts">07:27</span></p>
+<figure class="shot"><img src="img/P051/kf094.jpg" alt="画面 07:29" loading="lazy"><figcaption>画面 07:29</figcaption></figure>
+<p><span class="tx">而不用尝试 L2正则化中。</span><span class="ts">07:31</span></p>
+<figure class="shot"><img src="img/P051/kf095.jpg" alt="画面 07:33" loading="lazy"><figcaption>画面 07:33</figcaption></figure>
+<p><span class="tx">超参数入的一大堆值。</span><span class="ts">07:36</span></p>
+<p><span class="tx">如果你自前还不能完全明白不用担心。</span><span class="ts">07:41</span></p>
+<figure class="shot"><img src="img/P051/kf096.jpg" alt="画面 07:43" loading="lazy"><figcaption>画面 07:43</figcaption></figure>
+<p><span class="tx">我们还会在之后的视频中。</span><span class="ts">07:44</span></p>
+<figure class="shot"><img src="img/P051/kf097.jpg" alt="画面 07:46" loading="lazy"><figcaption>画面 07:46</figcaption></figure>
+<p><span class="tx">八很详细的讲到正交化我想那时这个概念就更好理解了。</span><span class="ts">07:47</span></p>
+<figure class="shot"><img src="img/P051/kf098.jpg" alt="画面 07:49" loading="lazy"><figcaption>画面 07:49</figcaption></figure>
+<p><span class="tx">尽管有些缺点很多人还是在使用它。</span><span class="ts">07:50</span></p>
+<figure class="shot"><img src="img/P051/kf099.jpg" alt="画面 07:52" loading="lazy"><figcaption>画面 07:52</figcaption></figure>
+<p><span class="tx">我个人偏爱只用 L2正则化。</span><span class="ts">07:53</span></p>
+<p><span class="tx">并尝试不同的入值。</span><span class="ts">07:56</span></p>
+<p><span class="tx">这预设你的计算能力是足够的。</span><span class="ts">07:58</span></p>
+<p><span class="tx">但早终止法确实能够实现相近的效果。</span><span class="ts">08:01</span></p>
+<figure class="shot"><img src="img/P051/kf100.jpg" alt="画面 08:03" loading="lazy"><figcaption>画面 08:03</figcaption></figure>
+<p><span class="tx">而不用一个个尝试不同的入值。</span><span class="ts">08:04</span></p>
+<figure class="shot"><img src="img/P051/kf101.jpg" alt="画面 08:06" loading="lazy"><figcaption>画面 08:06</figcaption></figure>
+<p><span class="tx">所以你们现在已经知道了如何扩增数据集以及 e 使用早终止法。</span><span class="ts">08:07</span></p>
+<p><span class="tx">来减小方差或说是避免神经网络的过拟合。</span><span class="ts">08:13</span></p>
+<p><span class="tx">接下来我们要讲一些。</span><span class="ts">08:18</span></p>
+<p><span class="tx">优化问题的配置方法来加速训练过程。</span><span class="ts">08:20</span></p>
+</main>
+<nav class="pager"><a href="P050.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P052.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 138 个带时间戳的段落、101 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P050.html" title="上一讲">↑</a><a href="P052.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

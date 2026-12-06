@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 4 讲 1.4 为什么深度学习会兴起 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程一 神经网络和深度学习</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 4 讲 1.4 为什么深度学习会兴起</h1>
+<p class="lead"><span>课程一 神经网络和深度学习</span><span>第一周</span><span>10:21</span><span>分 P 4</span><span>211 段</span><span>54 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P003.html">← 上一讲</a><span class="mid">第 4 / 184 讲</span><a class="next" href="P005.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">如果说深度学习和神经网络。</span><span class="ts">00:01</span></p>
+<p><span class="tx">背后的基本思想。</span><span class="ts">00:04</span></p>
+<p><span class="tx">已经存在数十年了。</span><span class="ts">00:06</span></p>
+<p><span class="tx">为什么它们最近才风靡起来。</span><span class="ts">00:08</span></p>
+<p><span class="tx">在本次视频中，让我来回顾一下。</span><span class="ts">00:10</span></p>
+<p><span class="tx">深度学习崛起背后的一些主要驱动力量。</span><span class="ts">00:13</span></p>
+<p><span class="tx">因为我认为这能够帮助你更好地在你的工作单位内。</span><span class="ts">00:15</span></p>
+<p><span class="tx">发现最佳机会。</span><span class="ts">00:17</span></p>
+<p><span class="tx">来运用这些工具。</span><span class="ts">00:19</span></p>
+<p><span class="tx">这些年来，很多人问我。</span><span class="ts">00:21</span></p>
+<p><span class="tx">为什么深度学习。</span><span class="ts">00:23</span></p>
+<figure class="shot"><img src="img/P004/kf001.jpg" alt="画面 00:23" loading="lazy"><figcaption>画面 00:23</figcaption></figure>
+<p><span class="tx">突然间这么好使了。</span><span class="ts">00:25</span></p>
+<p><span class="tx">当我回答他们这个问题时。</span><span class="ts">00:27</span></p>
+<p><span class="tx">通常我会给他们画张图。</span><span class="ts">00:29</span></p>
+<p><span class="tx">让我们先来画个坐标图。</span><span class="ts">00:32</span></p>
+<p><span class="tx">横坐标表示，在某个任务上我们拥有的数据量。</span><span class="ts">00:34</span></p>
+<figure class="shot"><img src="img/P004/kf002.jpg" alt="画面 00:36" loading="lazy"><figcaption>画面 00:36</figcaption></figure>
+<p><span class="tx">纵坐标表示。</span><span class="ts">00:37</span></p>
+<figure class="shot"><img src="img/P004/kf003.jpg" alt="画面 00:39" loading="lazy"><figcaption>画面 00:39</figcaption></figure>
+<p><span class="tx">学习算法的性能。</span><span class="ts">00:40</span></p>
+<p><span class="tx">比如垃圾邮件分类器的准确率。</span><span class="ts">00:43</span></p>
+<p><span class="tx">或者广告点击预测的准确率。</span><span class="ts">00:45</span></p>
+<figure class="shot"><img src="img/P004/kf004.jpg" alt="画面 00:47" loading="lazy"><figcaption>画面 00:47</figcaption></figure>
+<p><span class="tx">或者对于自动驾驶来说。</span><span class="ts">00:49</span></p>
+<p><span class="tx">探测其他车子位置的。</span><span class="ts">00:52</span></p>
+<p><span class="tx">神经网络的准确率。</span><span class="ts">00:54</span></p>
+<p><span class="tx">如果你将传统的学习算法。</span><span class="ts">00:57</span></p>
+<p><span class="tx">比如支持向量或者逻辑回归。</span><span class="ts">00:59</span></p>
+<p><span class="tx">这些算法的性能来作为数据量的函数。</span><span class="ts">01:01</span></p>
+<p><span class="tx">来作图。</span><span class="ts">01:03</span></p>
+<p><span class="tx">你或许会得到如图的曲线。</span><span class="ts">01:05</span></p>
+<p><span class="tx">这个曲线里面，刚开始性能逐渐上升。</span><span class="ts">01:08</span></p>
+<p><span class="tx">但是随着数据增多。</span><span class="ts">01:10</span></p>
+<p><span class="tx">过了一段时间。</span><span class="ts">01:12</span></p>
+<figure class="shot"><img src="img/P004/kf005.jpg" alt="画面 01:12" loading="lazy"><figcaption>画面 01:12</figcaption></figure>
+<p><span class="tx">性能逐渐地趋于平坦。</span><span class="ts">01:15</span></p>
+<p><span class="tx">这本该是水平的线。</span><span class="ts">01:17</span></p>
+<p><span class="tx">我这画的不太好。</span><span class="ts">01:19</span></p>
+<p><span class="tx">他们不知道该如何处理大规模数据。</span><span class="ts">01:22</span></p>
+<p><span class="tx">但是过去10年。</span><span class="ts">01:26</span></p>
+<figure class="shot"><img src="img/P004/kf006.jpg" alt="画面 01:28" loading="lazy"><figcaption>画面 01:28</figcaption></figure>
+<p><span class="tx">我们社会发生的事情是。</span><span class="ts">01:29</span></p>
+<p><span class="tx">对于非常多的问题。</span><span class="ts">01:31</span></p>
+<p><span class="tx">我们从只有相对来说少量的数据。</span><span class="ts">01:33</span></p>
+<p><span class="tx">到相对大量的数据。</span><span class="ts">01:35</span></p>
+<figure class="shot"><img src="img/P004/kf007.jpg" alt="画面 01:37" loading="lazy"><figcaption>画面 01:37</figcaption></figure>
+<p><span class="tx">这些数据大多都是归功于社会的信息化。</span><span class="ts">01:39</span></p>
+<p><span class="tx">非常多的人类行为。</span><span class="ts">01:41</span></p>
+<figure class="shot"><img src="img/P004/kf008.jpg" alt="画面 01:43" loading="lazy"><figcaption>画面 01:43</figcaption></figure>
+<p><span class="tx">已经被电子化和信息化。</span><span class="ts">01:44</span></p>
+<p><span class="tx">我们在电脑上、网站上、手机 APP。</span><span class="ts">01:47</span></p>
+<p><span class="tx">花了大量的时间。</span><span class="ts">01:49</span></p>
+<p><span class="tx">这些在电子设备上的行为创造了数据。</span><span class="ts">01:52</span></p>
+<p><span class="tx">因为手机内置的相机。</span><span class="ts">01:55</span></p>
+<figure class="shot"><img src="img/P004/kf009.jpg" alt="画面 01:57" loading="lazy"><figcaption>画面 01:57</figcaption></figure>
+<p><span class="tx">还有加速计。</span><span class="ts">01:58</span></p>
+<p><span class="tx">还有各种物理网中的感应器。</span><span class="ts">02:01</span></p>
+<p><span class="tx">这些东西的普及。</span><span class="ts">02:03</span></p>
+<p><span class="tx">我们已经收集了越来越多的数据。</span><span class="ts">02:06</span></p>
+<p><span class="tx">所以在过去20年。</span><span class="ts">02:08</span></p>
+<p><span class="tx">我们已经积累了非常多的数据。</span><span class="ts">02:13</span></p>
+<p><span class="tx">超出了传统的学习算法。</span><span class="ts">02:14</span></p>
+<figure class="shot"><img src="img/P004/kf010.jpg" alt="画面 02:16" loading="lazy"><figcaption>画面 02:16</figcaption></figure>
+<p><span class="tx">所能有效利用的。</span><span class="ts">02:17</span></p>
+<p><span class="tx">而如果使用神经网络。</span><span class="ts">02:18</span></p>
+<p><span class="tx">你如果训练一个。</span><span class="ts">02:21</span></p>
+<p><span class="tx">小型的神经网络。</span><span class="ts">02:23</span></p>
+<p><span class="tx">那么它的性能也许看起来像这个样子。</span><span class="ts">02:27</span></p>
+<p><span class="tx">你如果训练一个稍微大点的神经网络。</span><span class="ts">02:29</span></p>
+<p><span class="tx">让我们叫它中型的神经网络。</span><span class="ts">02:32</span></p>
+<figure class="shot"><img src="img/P004/kf011.jpg" alt="画面 02:34" loading="lazy"><figcaption>画面 02:34</figcaption></figure>
+<p><span class="tx">它的性能会稍微好些。</span><span class="ts">02:35</span></p>
+<p><span class="tx">个你如果训练一个非常大的神经网络。</span><span class="ts">02:37</span></p>
+<figure class="shot"><img src="img/P004/kf012.jpg" alt="画面 02:39" loading="lazy"><figcaption>画面 02:39</figcaption></figure>
+<p><span class="tx">它的性能会越来越好。</span><span class="ts">02:40</span></p>
+<figure class="shot"><img src="img/P004/kf013.jpg" alt="画面 02:42" loading="lazy"><figcaption>画面 02:42</figcaption></figure>
+<p><span class="tx">所以观察到几个现象。</span><span class="ts">02:43</span></p>
+<p><span class="tx">第一，如果你想要达到如此高的性能。</span><span class="ts">02:45</span></p>
+<p><span class="tx">你需要2件事。</span><span class="ts">02:47</span></p>
+<figure class="shot"><img src="img/P004/kf014.jpg" alt="画面 02:47" loading="lazy"><figcaption>画面 02:47</figcaption></figure>
+<p><span class="tx">首先，你需要训练。</span><span class="ts">02:50</span></p>
+<p><span class="tx">足够大的网络。</span><span class="ts">02:53</span></p>
+<p><span class="tx">来利用大量的数据。</span><span class="ts">02:55</span></p>
+<p><span class="tx">其次，你需要。</span><span class="ts">02:58</span></p>
+<p><span class="tx">在 x 轴的这里，你需要非常多的数据。</span><span class="ts">03:00</span></p>
+<p><span class="tx">所以我们通常说。</span><span class="ts">03:02</span></p>
+<figure class="shot"><img src="img/P004/kf015.jpg" alt="画面 03:02" loading="lazy"><figcaption>画面 03:02</figcaption></figure>
+<p><span class="tx">规模，驱动深度学习进展。</span><span class="ts">03:06</span></p>
+<p><span class="tx">所谓规模，我的意思是。</span><span class="ts">03:08</span></p>
+<p><span class="tx">不仅仅是神经网络的规模。</span><span class="ts">03:11</span></p>
+<p><span class="tx">网络有着很多隐含单元、很多参数、很多连接。</span><span class="ts">03:13</span></p>
+<figure class="shot"><img src="img/P004/kf016.jpg" alt="画面 03:15" loading="lazy"><figcaption>画面 03:15</figcaption></figure>
+<p><span class="tx">还有数据规模。</span><span class="ts">03:16</span></p>
+<figure class="shot"><img src="img/P004/kf017.jpg" alt="画面 03:18" loading="lazy"><figcaption>画面 03:18</figcaption></figure>
+<p><span class="tx">事实上今天。</span><span class="ts">03:20</span></p>
+<p><span class="tx">个最可靠的方法之一。</span><span class="ts">03:25</span></p>
+<p><span class="tx">是要么训练一个大网络个。</span><span class="ts">03:26</span></p>
+<p><span class="tx">要么放更多的数据个个。</span><span class="ts">03:28</span></p>
+<p><span class="tx">然后这个在一定程度后也会达到瓶颈个。</span><span class="ts">03:30</span></p>
+<p><span class="tx">因为最终你会用光所有数据个。</span><span class="ts">03:32</span></p>
+<p><span class="tx">或者最终你的网络实在太大了个。</span><span class="ts">03:34</span></p>
+<figure class="shot"><img src="img/P004/kf018.jpg" alt="画面 03:34" loading="lazy"><figcaption>画面 03:34</figcaption></figure>
+<p><span class="tx">训练得花很长时间个。</span><span class="ts">03:36</span></p>
+<p><span class="tx">但是，光是改善规模就足以个。</span><span class="ts">03:38</span></p>
+<p><span class="tx">个帮助我们在深度学习里面前进一大步个个。</span><span class="ts">03:41</span></p>
+<p><span class="tx">为了让这个示意图个个。</span><span class="ts">03:43</span></p>
+<p><span class="tx">更加的准确，让我再加点东西。</span><span class="ts">03:46</span></p>
+<p><span class="tx">我在 X 轴上写了数据量。</span><span class="ts">03:49</span></p>
+<p><span class="tx">更准确地来说，这是被标记过的数据量。</span><span class="ts">03:50</span></p>
+<figure class="shot"><img src="img/P004/kf019.jpg" alt="画面 03:52" loading="lazy"><figcaption>画面 03:52</figcaption></figure>
+<p><span class="tx">被标记过的意思是个个。</span><span class="ts">03:54</span></p>
+<figure class="shot"><img src="img/P004/kf020.jpg" alt="画面 03:56" loading="lazy"><figcaption>画面 03:56</figcaption></figure>
+<p><span class="tx">对于训练集。</span><span class="ts">03:58</span></p>
+<p><span class="tx">我们同时有输入 X 和标记 Y 个个。</span><span class="ts">04:01</span></p>
+<p><span class="tx">个我来稍微介绍一下这门课。</span><span class="ts">04:04</span></p>
+<p><span class="tx">我们将用到的符号。</span><span class="ts">04:06</span></p>
+<p><span class="tx">我们将使用 m 来表示训练集的大小。</span><span class="ts">04:08</span></p>
+<figure class="shot"><img src="img/P004/kf021.jpg" alt="画面 04:10" loading="lazy"><figcaption>画面 04:10</figcaption></figure>
+<p><span class="tx">也就是训练样本的数量。</span><span class="ts">04:13</span></p>
+<p><span class="tx">这个小 m 就是水平坐标。</span><span class="ts">04:14</span></p>
+<p><span class="tx">这个图里还有一些细节个。</span><span class="ts">04:16</span></p>
+<p><span class="tx">人要说明个。</span><span class="ts">04:19</span></p>
+<p><span class="tx">在训练集的这个区间里。</span><span class="ts">04:21</span></p>
+<p><span class="tx">不同算法的顺序（排名。</span><span class="ts">04:24</span></p>
+<p><span class="tx">人是不规则的。</span><span class="ts">04:27</span></p>
+<p><span class="tx">如果你没有很大的数据集，个个。</span><span class="ts">04:30</span></p>
+<p><span class="tx">那么你自己提取出来的的特征很大程度上。</span><span class="ts">04:32</span></p>
+<figure class="shot"><img src="img/P004/kf022.jpg" alt="画面 04:34" loading="lazy"><figcaption>画面 04:34</figcaption></figure>
+<p><span class="tx">决定了算法的结果（性能，表现）个个。</span><span class="ts">04:35</span></p>
+<p><span class="tx">所以，很有可能发生这样的事。</span><span class="ts">04:37</span></p>
+<figure class="shot"><img src="img/P004/kf023.jpg" alt="画面 04:39" loading="lazy"><figcaption>画面 04:39</figcaption></figure>
+<p><span class="tx">有人用手工设计好的特征去训练。</span><span class="ts">04:40</span></p>
+<p><span class="tx">SVM（支持向量机）。</span><span class="ts">04:42</span></p>
+<figure class="shot"><img src="img/P004/kf024.jpg" alt="画面 04:42" loading="lazy"><figcaption>画面 04:42</figcaption></figure>
+<p><span class="tx">而有人在这个很小的训练集上个。</span><span class="ts">04:45</span></p>
+<p><span class="tx">训练一个很大网络。</span><span class="ts">04:47</span></p>
+<figure class="shot"><img src="img/P004/kf025.jpg" alt="画面 04:47" loading="lazy"><figcaption>画面 04:47</figcaption></figure>
+<p><span class="tx">SVM 可能会得到更好的结果。</span><span class="ts">04:49</span></p>
+<p><span class="tx">所以，不在这个图像左边的这个区域里。</span><span class="ts">04:51</span></p>
+<figure class="shot"><img src="img/P004/kf026.jpg" alt="画面 04:53" loading="lazy"><figcaption>画面 04:53</figcaption></figure>
+<p><span class="tx">不同算法的性能的排名。</span><span class="ts">04:55</span></p>
+<figure class="shot"><img src="img/P004/kf027.jpg" alt="画面 04:57" loading="lazy"><figcaption>画面 04:57</figcaption></figure>
+<p><span class="tx">人是不固定的。</span><span class="ts">04:58</span></p>
+<p><span class="tx">这个性能更多的是由你提取特征的能力。</span><span class="ts">05:00</span></p>
+<p><span class="tx">个个和算法的细节而决定的个。</span><span class="ts">05:02</span></p>
+<figure class="shot"><img src="img/P004/kf028.jpg" alt="画面 05:02" loading="lazy"><figcaption>画面 05:02</figcaption></figure>
+<p><span class="tx">只有在这个 m 很大的数据集的区域里。</span><span class="ts">05:04</span></p>
+<figure class="shot"><img src="img/P004/kf029.jpg" alt="画面 05:06" loading="lazy"><figcaption>画面 05:06</figcaption></figure>
+<figure class="shot"><img src="img/P004/kf030.jpg" alt="画面 05:11" loading="lazy"><figcaption>画面 05:11</figcaption></figure>
+<p><span class="tx">我们会经常看到很大的神经网络。</span><span class="ts">05:12</span></p>
+<figure class="shot"><img src="img/P004/kf031.jpg" alt="画面 05:14" loading="lazy"><figcaption>画面 05:14</figcaption></figure>
+<p><span class="tx">超过了其他方法。</span><span class="ts">05:15</span></p>
+<figure class="shot"><img src="img/P004/kf032.jpg" alt="画面 05:17" loading="lazy"><figcaption>画面 05:17</figcaption></figure>
+<p><span class="tx">个如果你的朋友问你。</span><span class="ts">05:18</span></p>
+<p><span class="tx">神经网络为什么现在才流行起来。</span><span class="ts">05:20</span></p>
+<p><span class="tx">我建议你可以把这个图个个。</span><span class="ts">05:22</span></p>
+<figure class="shot"><img src="img/P004/kf033.jpg" alt="画面 05:22" loading="lazy"><figcaption>画面 05:22</figcaption></figure>
+<p><span class="tx">给他们画出来。个个。</span><span class="ts">05:24</span></p>
+<p><span class="tx">在最近这次深度学习崛起的早期。</span><span class="ts">05:27</span></p>
+<p><span class="tx">两个不同的关于小脑学习的例子。</span><span class="ts">05:29</span></p>
+<figure class="shot"><img src="img/P004/kf034.jpg" alt="画面 05:29" loading="lazy"><figcaption>画面 05:29</figcaption></figure>
+<p><span class="tx">主要是靠大量的数据。</span><span class="ts">05:30</span></p>
+<p><span class="tx">和高效的计算能力。</span><span class="ts">05:33</span></p>
+<p><span class="tx">也就是我们训练网络的能力。</span><span class="ts">05:35</span></p>
+<p><span class="tx">无论是在 CPU 还是在 GPU 上。</span><span class="ts">05:37</span></p>
+<p><span class="tx">这个能力（的提升）让我们前进了很多。</span><span class="ts">05:40</span></p>
+<p><span class="tx">但是，我们在过去的几年里。</span><span class="ts">05:42</span></p>
+<figure class="shot"><img src="img/P004/kf035.jpg" alt="画面 05:42" loading="lazy"><figcaption>画面 05:42</figcaption></figure>
+<p><span class="tx">也看到了越来越多的。</span><span class="ts">05:44</span></p>
+<p><span class="tx">算法层面上的创新。</span><span class="ts">05:46</span></p>
+<p><span class="tx">所以我也不想忽略这一点。</span><span class="ts">05:49</span></p>
+<p><span class="tx">有趣的是。</span><span class="ts">05:51</span></p>
+<p><span class="tx">很多在算法层面上的创新。</span><span class="ts">05:54</span></p>
+<p><span class="tx">使得神经网络能运行得更快。</span><span class="ts">05:57</span></p>
+<p><span class="tx">举一个例子。</span><span class="ts">06:02</span></p>
+<p><span class="tx">神经网络里一个重大的突破。</span><span class="ts">06:04</span></p>
+<p><span class="tx">就是从 sigmoid 函数到 ReLU 函数的迁移。</span><span class="ts">06:06</span></p>
+<figure class="shot"><img src="img/P004/kf036.jpg" alt="画面 06:08" loading="lazy"><figcaption>画面 06:08</figcaption></figure>
+<figure class="shot"><img src="img/P004/kf037.jpg" alt="画面 06:11" loading="lazy"><figcaption>画面 06:11</figcaption></figure>
+<p><span class="tx">我们在之前的视频里已经讲过。</span><span class="ts">06:13</span></p>
+<p><span class="tx">如果你对我说的细节。</span><span class="ts">06:15</span></p>
+<p><span class="tx">并不是很了解。</span><span class="ts">06:19</span></p>
+<p><span class="tx">不要担心。</span><span class="ts">06:21</span></p>
+<p><span class="tx">（要知道的是）sigmoid 函数在机器学习里有一个问题。</span><span class="ts">06:23</span></p>
+<p><span class="tx">有一个问题。</span><span class="ts">06:25</span></p>
+<figure class="shot"><img src="img/P004/kf038.jpg" alt="画面 06:27" loading="lazy"><figcaption>画面 06:27</figcaption></figure>
+<p><span class="tx">这些梯度几乎为。</span><span class="ts">06:28</span></p>
+<p><span class="tx">那么学习的进度会变得非常慢。</span><span class="ts">06:31</span></p>
+<figure class="shot"><img src="img/P004/kf039.jpg" alt="画面 06:33" loading="lazy"><figcaption>画面 06:33</figcaption></figure>
+<p><span class="tx">因为当你用梯度下降法的时候。</span><span class="ts">06:36</span></p>
+<p><span class="tx">梯度（几乎）为0。</span><span class="ts">06:38</span></p>
+<p><span class="tx">那么参数会变得非常慢。</span><span class="ts">06:40</span></p>
+<p><span class="tx">而当我们把我们叫做。</span><span class="ts">06:42</span></p>
+<p><span class="tx">激活函数的这个东西。</span><span class="ts">06:45</span></p>
+<p><span class="tx">换成一个叫做 ReLU 的函数。</span><span class="ts">06:47</span></p>
+<figure class="shot"><img src="img/P004/kf040.jpg" alt="画面 06:51" loading="lazy"><figcaption>画面 06:51</figcaption></figure>
+<p><span class="tx">对于所有的正输入。</span><span class="ts">06:55</span></p>
+<figure class="shot"><img src="img/P004/kf041.jpg" alt="画面 06:57" loading="lazy"><figcaption>画面 06:57</figcaption></figure>
+<p><span class="tx">梯度都是1。</span><span class="ts">06:58</span></p>
+<p><span class="tx">那么梯度就不会慢慢变成。</span><span class="ts">07:01</span></p>
+<p><span class="tx">梯度在左边的时候为。</span><span class="ts">07:05</span></p>
+<p><span class="tx">结果证明。</span><span class="ts">07:08</span></p>
+<p><span class="tx">简单地把 sigmoid 函数换成 ReLU 函数。</span><span class="ts">07:10</span></p>
+<p><span class="tx">使得梯度下降算法的速度。</span><span class="ts">07:13</span></p>
+<p><span class="tx">提高很多。</span><span class="ts">07:15</span></p>
+<figure class="shot"><img src="img/P004/kf042.jpg" alt="画面 07:15" loading="lazy"><figcaption>画面 07:15</figcaption></figure>
+<p><span class="tx">确实大大提高了运算速度。</span><span class="ts">07:20</span></p>
+<p><span class="tx">还有很多这样的例子。</span><span class="ts">07:24</span></p>
+<p><span class="tx">我们改进了算法。</span><span class="ts">07:28</span></p>
+<p><span class="tx">使得我们的代码。</span><span class="ts">07:30</span></p>
+<p><span class="tx">可以更快的运行。</span><span class="ts">07:32</span></p>
+<p><span class="tx">从而我们可以训练更大的神经网络。</span><span class="ts">07:34</span></p>
+<p><span class="tx">当我们有一个很大的网络和很多的数据的时候。</span><span class="ts">07:38</span></p>
+<p><span class="tx">我们需要在合理的时间里去训练。</span><span class="ts">07:40</span></p>
+<figure class="shot"><img src="img/P004/kf043.jpg" alt="画面 07:42" loading="lazy"><figcaption>画面 07:42</figcaption></figure>
+<p><span class="tx">快速计算很重要的另一个原因是个。</span><span class="ts">07:43</span></p>
+<p><span class="tx">你训练一个神经网络的过程。</span><span class="ts">07:49</span></p>
+<figure class="shot"><img src="img/P004/kf044.jpg" alt="画面 07:51" loading="lazy"><figcaption>画面 07:51</figcaption></figure>
+<p><span class="tx">是一个循环。</span><span class="ts">07:52</span></p>
+<p><span class="tx">你有一个网络架构的想法。</span><span class="ts">07:54</span></p>
+<p><span class="tx">你去用代码实现。</span><span class="ts">07:57</span></p>
+<p><span class="tx">实现你的想法。</span><span class="ts">07:58</span></p>
+<p><span class="tx">之后让你。</span><span class="ts">08:02</span></p>
+<p><span class="tx">实验结果告诉你你的网络表现怎么样个。</span><span class="ts">08:03</span></p>
+<p><span class="tx">这样你可以回过头去修改。</span><span class="ts">08:06</span></p>
+<p><span class="tx">网络里面的细节。</span><span class="ts">08:08</span></p>
+<figure class="shot"><img src="img/P004/kf045.jpg" alt="画面 08:08" loading="lazy"><figcaption>画面 08:08</figcaption></figure>
+<p><span class="tx">然后重复这个循环。</span><span class="ts">08:10</span></p>
+<p><span class="tx">当你的神经网络需要花费很长时间训练的时候，大量时间就会消耗在在这个循环里。</span><span class="ts">08:13</span></p>
+<figure class="shot"><img src="img/P004/kf046.jpg" alt="画面 08:15" loading="lazy"><figcaption>画面 08:15</figcaption></figure>
+<p><span class="tx">在这中间，你的效率会受到很大的影响。</span><span class="ts">08:22</span></p>
+<p><span class="tx">比如你可以用10分钟或者最多一天尝试你的一个想法，看看它是否可行。</span><span class="ts">08:24</span></p>
+<figure class="shot"><img src="img/P004/kf047.jpg" alt="画面 08:26" loading="lazy"><figcaption>画面 08:26</figcaption></figure>
+<p><span class="tx">也许，你需要1个月去训练你的网络。</span><span class="ts">08:35</span></p>
+<figure class="shot"><img src="img/P004/kf048.jpg" alt="画面 08:37" loading="lazy"><figcaption>画面 08:37</figcaption></figure>
+<p><span class="tx">有的时候确实会发生这样的情况个。</span><span class="ts">08:40</span></p>
+<p><span class="tx">当你可以在10分钟或者1天之内得到结果的时候，你可以尝试很多想法。</span><span class="ts">08:41</span></p>
+<figure class="shot"><img src="img/P004/kf049.jpg" alt="画面 08:43" loading="lazy"><figcaption>画面 08:43</figcaption></figure>
+<p><span class="tx">这会让你更有可能去发现你的网络是否针对你的应用是可行的。</span><span class="ts">08:45</span></p>
+<figure class="shot"><img src="img/P004/kf050.jpg" alt="画面 08:47" loading="lazy"><figcaption>画面 08:47</figcaption></figure>
+<p><span class="tx">快速计算确实会提高你拿到实践结果的速度。</span><span class="ts">08:51</span></p>
+<figure class="shot"><img src="img/P004/kf051.jpg" alt="画面 08:53" loading="lazy"><figcaption>画面 08:53</figcaption></figure>
+<p><span class="tx">无论是对于追求实践的人还是对于科研人员来说！</span><span class="ts">09:00</span></p>
+<figure class="shot"><img src="img/P004/kf052.jpg" alt="画面 09:02" loading="lazy"><figcaption>画面 09:02</figcaption></figure>
+<p><span class="tx">这都可以加快其深度学习研究速度。</span><span class="ts">09:06</span></p>
+<figure class="shot"><img src="img/P004/kf053.jpg" alt="画面 09:08" loading="lazy"><figcaption>画面 09:08</figcaption></figure>
+<p><span class="tx">促进其想法创新。</span><span class="ts">09:11</span></p>
+<p><span class="tx">这些都会促进深度学习领域的大发展。八。</span><span class="ts">09:14</span></p>
+<p><span class="tx">这个领域的前沿有着不可思议的新算法和不断地发展。“。</span><span class="ts">09:19</span></p>
+<p><span class="tx">领域前沿不断更新，不可思议的新算法层出不穷。</span><span class="ts">09:21</span></p>
+<figure class="shot"><img src="img/P004/kf054.jpg" alt="画面 09:23" loading="lazy"><figcaption>画面 09:23</figcaption></figure>
+<p><span class="tx">这些都是使得深度学习不断发展的动力。</span><span class="ts">09:26</span></p>
+<p><span class="tx">好消息是这些动力如今仍然在推动者深度学习更加进步。</span><span class="ts">09:31</span></p>
+<p><span class="tx">比如说数据，这个领域产生的数据越来越多。</span><span class="ts">09:39</span></p>
+<p><span class="tx">比如说计算（能力。</span><span class="ts">09:42</span></p>
+<p><span class="tx">随着针对深度学习的硬件的发展，比如 GPU、高速网络、或其他的硬件。</span><span class="ts">09:44</span></p>
+<p><span class="tx">我很有信心，我们建造大型神经网络的能力会越来越强大。</span><span class="ts">09:49</span></p>
+<p><span class="tx">至于算法。</span><span class="ts">09:58</span></p>
+<p><span class="tx">整个深度学习领域一直都在不断创新。</span><span class="ts">10:01</span></p>
+<p><span class="tx">正因如此，我认为我们可以很乐观（至少我很乐观。</span><span class="ts">10:06</span></p>
+<p><span class="tx">深度学习会在未来的几年变得越来越好。</span><span class="ts">10:10</span></p>
+<p><span class="tx">那么，让我们继续下一期教程。</span><span class="ts">10:14</span></p>
+<p><span class="tx">在下一部分。</span><span class="ts">10:18</span></p>
+<p><span class="tx">我们将会讨论你能从课程中学到的知识。</span><span class="ts">10:19</span></p>
+</main>
+<nav class="pager"><a href="P003.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P005.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 211 个带时间戳的段落、54 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P003.html" title="上一讲">↑</a><a href="P005.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

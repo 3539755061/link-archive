@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 97 讲 2.8 多任务学习 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程三 结构化机器学习项目</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 97 讲 2.8 多任务学习</h1>
+<p class="lead"><span>课程三 结构化机器学习项目</span><span>第二周</span><span>12:59</span><span>分 P 97</span><span>195 段</span><span>130 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P096.html">← 上一讲</a><span class="mid">第 97 / 184 讲</span><a class="next" href="P098.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">迁移过程是有先后顺序的。</span><span class="ts">00:01</span></p>
+<p><span class="tx">从任务 A 中学习，然后将其迁移到任务 B。</span><span class="ts">00:04</span></p>
+<p><span class="tx">在多任务学习中，你将多个任务一起开始。</span><span class="ts">00:08</span></p>
+<p><span class="tx">尝试让一个神经网络同时做几件事。</span><span class="ts">00:11</span></p>
+<p><span class="tx">然后，每个任务将会帮助完成其他任务。</span><span class="ts">00:14</span></p>
+<p><span class="tx">让我们来看一个例子。</span><span class="ts">00:18</span></p>
+<p><span class="tx">假设你正在建造一辆自动驾驶汽车。</span><span class="ts">00:21</span></p>
+<figure class="shot"><img src="img/P097/kf001.jpg" alt="画面 00:23" loading="lazy"><figcaption>画面 00:23</figcaption></figure>
+<p><span class="tx">然后你的车将需要检测几个不同的。</span><span class="ts">00:25</span></p>
+<figure class="shot"><img src="img/P097/kf002.jpg" alt="画面 00:27" loading="lazy"><figcaption>画面 00:27</figcaption></figure>
+<p><span class="tx">事物如行人、其他车辆、停车标志。</span><span class="ts">00:29</span></p>
+<figure class="shot"><img src="img/P097/kf003.jpg" alt="画面 00:31" loading="lazy"><figcaption>画面 00:31</figcaption></figure>
+<figure class="shot"><img src="img/P097/kf004.jpg" alt="画面 00:37" loading="lazy"><figcaption>画面 00:37</figcaption></figure>
+<p><span class="tx">还有交通信号灯和其他的东西。</span><span class="ts">00:38</span></p>
+<figure class="shot"><img src="img/P097/kf005.jpg" alt="画面 00:40" loading="lazy"><figcaption>画面 00:40</figcaption></figure>
+<p><span class="tx">例如，在左边的例子中，图中有个停止路标。</span><span class="ts">00:44</span></p>
+<figure class="shot"><img src="img/P097/kf006.jpg" alt="画面 00:46" loading="lazy"><figcaption>画面 00:46</figcaption></figure>
+<p><span class="tx">这张照片里有一辆车，但没有行人或红绿灯。</span><span class="ts">00:48</span></p>
+<figure class="shot"><img src="img/P097/kf007.jpg" alt="画面 00:50" loading="lazy"><figcaption>画面 00:50</figcaption></figure>
+<p><span class="tx">如果这个图像作为输入，如 x（。</span><span class="ts">00:54</span></p>
+<figure class="shot"><img src="img/P097/kf008.jpg" alt="画面 00:56" loading="lazy"><figcaption>画面 00:56</figcaption></figure>
+<p><span class="tx">而输出并不是一个标签 y（）而是四个标签。</span><span class="ts">00:59</span></p>
+<figure class="shot"><img src="img/P097/kf009.jpg" alt="画面 01:01" loading="lazy"><figcaption>画面 01:01</figcaption></figure>
+<p><span class="tx">在这个例子中，没有行人，有一辆车。</span><span class="ts">01:03</span></p>
+<figure class="shot"><img src="img/P097/kf010.jpg" alt="画面 01:05" loading="lazy"><figcaption>画面 01:05</figcaption></figure>
+<p><span class="tx">有一个停车标志，没有红绿灯。</span><span class="ts">01:06</span></p>
+<figure class="shot"><img src="img/P097/kf011.jpg" alt="画面 01:08" loading="lazy"><figcaption>画面 01:08</figcaption></figure>
+<p><span class="tx">如果你试着发现其他的东西。</span><span class="ts">01:09</span></p>
+<p><span class="tx">y(i）可能会有更多的维度。</span><span class="ts">01:11</span></p>
+<p><span class="tx">但现在我们只用这四个。</span><span class="ts">01:13</span></p>
+<p><span class="tx">所以 y（0）是一个4x1的向量。</span><span class="ts">01:15</span></p>
+<figure class="shot"><img src="img/P097/kf012.jpg" alt="画面 01:17" loading="lazy"><figcaption>画面 01:17</figcaption></figure>
+<p><span class="tx">如果你把训练测试标签当成一个整体。</span><span class="ts">01:18</span></p>
+<figure class="shot"><img src="img/P097/kf013.jpg" alt="画面 01:20" loading="lazy"><figcaption>画面 01:20</figcaption></figure>
+<p><span class="tx">和之前一样，我们将训练数据的标签。</span><span class="ts">01:23</span></p>
+<figure class="shot"><img src="img/P097/kf014.jpg" alt="画面 01:25" loading="lazy"><figcaption>画面 01:25</figcaption></figure>
+<p><span class="tx">如下地进行水平堆栈，y（1）到 y（m）。</span><span class="ts">01:28</span></p>
+<figure class="shot"><img src="img/P097/kf015.jpg" alt="画面 01:30" loading="lazy"><figcaption>画面 01:30</figcaption></figure>
+<p><span class="tx">y（i）是4x1向量，所以每一个都是列向量。</span><span class="ts">01:33</span></p>
+<figure class="shot"><img src="img/P097/kf016.jpg" alt="画面 01:35" loading="lazy"><figcaption>画面 01:35</figcaption></figure>
+<p><span class="tx">所以矩阵 Y 现在是一个4×m 矩阵，而以前。</span><span class="ts">01:40</span></p>
+<figure class="shot"><img src="img/P097/kf017.jpg" alt="画面 01:42" loading="lazy"><figcaption>画面 01:42</figcaption></figure>
+<p><span class="tx">当 y 是单一实数时，是一个1xm 的矩阵。</span><span class="ts">01:46</span></p>
+<figure class="shot"><img src="img/P097/kf018.jpg" alt="画面 01:48" loading="lazy"><figcaption>画面 01:48</figcaption></figure>
+<p><span class="tx">你现在做的是训练一个神经网络来预测 y。</span><span class="ts">01:50</span></p>
+<figure class="shot"><img src="img/P097/kf019.jpg" alt="画面 01:52" loading="lazy"><figcaption>画面 01:52</figcaption></figure>
+<p><span class="tx">你可以有一个神经网络以 x 作为输入和。</span><span class="ts">01:56</span></p>
+<p><span class="tx">输出为四维的 y。</span><span class="ts">01:58</span></p>
+<figure class="shot"><img src="img/P097/kf020.jpg" alt="画面 01:58" loading="lazy"><figcaption>画面 01:58</figcaption></figure>
+<p><span class="tx">请注意这里的输出，我已经绘制了四节点。</span><span class="ts">02:01</span></p>
+<figure class="shot"><img src="img/P097/kf021.jpg" alt="画面 02:03" loading="lazy"><figcaption>画面 02:03</figcaption></figure>
+<p><span class="tx">第一个节点我们试图检测是否有行人。</span><span class="ts">02:05</span></p>
+<figure class="shot"><img src="img/P097/kf022.jpg" alt="画面 02:07" loading="lazy"><figcaption>画面 02:07</figcaption></figure>
+<p><span class="tx">在这张图片中。</span><span class="ts">02:09</span></p>
+<p><span class="tx">第二个输出会检测到是否有辆车。</span><span class="ts">02:11</span></p>
+<figure class="shot"><img src="img/P097/kf023.jpg" alt="画面 02:11" loading="lazy"><figcaption>画面 02:11</figcaption></figure>
+<p><span class="tx">还会检测到是否有个停车标志和红绿灯。</span><span class="ts">02:14</span></p>
+<figure class="shot"><img src="img/P097/kf024.jpg" alt="画面 02:16" loading="lazy"><figcaption>画面 02:16</figcaption></figure>
+<p><span class="tx">所以这里的 y 个是四维的。</span><span class="ts">02:21</span></p>
+<figure class="shot"><img src="img/P097/kf025.jpg" alt="画面 02:23" loading="lazy"><figcaption>画面 02:23</figcaption></figure>
+<figure class="shot"><img src="img/P097/kf026.jpg" alt="画面 02:26" loading="lazy"><figcaption>画面 02:26</figcaption></figure>
+<p><span class="tx">为了训练这个神经网络，你需要定义。</span><span class="ts">02:27</span></p>
+<figure class="shot"><img src="img/P097/kf027.jpg" alt="画面 02:29" loading="lazy"><figcaption>画面 02:29</figcaption></figure>
+<p><span class="tx">这个神经网络的损失函数。</span><span class="ts">02:31</span></p>
+<p><span class="tx">预测输出的 y 个（i）是4x1维的。</span><span class="ts">02:32</span></p>
+<figure class="shot"><img src="img/P097/kf028.jpg" alt="画面 02:33" loading="lazy"><figcaption>画面 02:33</figcaption></figure>
+<p><span class="tx">损失是整个训练集的平均损失。</span><span class="ts">02:40</span></p>
+<figure class="shot"><img src="img/P097/kf029.jpg" alt="画面 02:42" loading="lazy"><figcaption>画面 02:42</figcaption></figure>
+<p><span class="tx">为1除以 m，乘以从 i=1到 m 的总和。</span><span class="ts">02:44</span></p>
+<figure class="shot"><img src="img/P097/kf030.jpg" alt="画面 02:46" loading="lazy"><figcaption>画面 02:46</figcaption></figure>
+<p><span class="tx">从1到4各自预测的损失。</span><span class="ts">02:49</span></p>
+<figure class="shot"><img src="img/P097/kf031.jpg" alt="画面 02:51" loading="lazy"><figcaption>画面 02:51</figcaption></figure>
+<figure class="shot"><img src="img/P097/kf032.jpg" alt="画面 02:58" loading="lazy"><figcaption>画面 02:58</figcaption></figure>
+<p><span class="tx">它只是将4个部分行人、车、停车标志。</span><span class="ts">02:59</span></p>
+<figure class="shot"><img src="img/P097/kf033.jpg" alt="画面 03:01" loading="lazy"><figcaption>画面 03:01</figcaption></figure>
+<p><span class="tx">和红绿灯进行相加。</span><span class="ts">03:04</span></p>
+<p><span class="tx">这里的 L 是普通的 logistic 损失函数。</span><span class="ts">03:05</span></p>
+<figure class="shot"><img src="img/P097/kf034.jpg" alt="画面 03:07" loading="lazy"><figcaption>画面 03:07</figcaption></figure>
+<figure class="shot"><img src="img/P097/kf035.jpg" alt="画面 03:14" loading="lazy"><figcaption>画面 03:14</figcaption></figure>
+<p><span class="tx">把这写下来。</span><span class="ts">03:15</span></p>
+<figure class="shot"><img src="img/P097/kf036.jpg" alt="画面 03:17" loading="lazy"><figcaption>画面 03:17</figcaption></figure>
+<figure class="shot"><img src="img/P097/kf037.jpg" alt="画面 03:31" loading="lazy"><figcaption>画面 03:31</figcaption></figure>
+<p><span class="tx">与前面的分类示例相比，主要的区别是。</span><span class="ts">03:32</span></p>
+<figure class="shot"><img src="img/P097/kf038.jpg" alt="画面 03:34" loading="lazy"><figcaption>画面 03:34</figcaption></figure>
+<p><span class="tx">现在你将从1到4相加。</span><span class="ts">03:36</span></p>
+<figure class="shot"><img src="img/P097/kf039.jpg" alt="画面 03:38" loading="lazy"><figcaption>画面 03:38</figcaption></figure>
+<figure class="shot"><img src="img/P097/kf040.jpg" alt="画面 03:43" loading="lazy"><figcaption>画面 03:43</figcaption></figure>
+<p><span class="tx">回归，它将单个标签分配给单个示例。</span><span class="ts">03:46</span></p>
+<figure class="shot"><img src="img/P097/kf041.jpg" alt="画面 03:48" loading="lazy"><figcaption>画面 03:48</figcaption></figure>
+<p><span class="tx">这一个图像可以有多个标签。</span><span class="ts">03:51</span></p>
+<figure class="shot"><img src="img/P097/kf042.jpg" alt="画面 03:53" loading="lazy"><figcaption>画面 03:53</figcaption></figure>
+<p><span class="tx">所以你不说每个图像是一个行人图片，或。</span><span class="ts">03:56</span></p>
+<figure class="shot"><img src="img/P097/kf043.jpg" alt="画面 03:58" loading="lazy"><figcaption>画面 03:58</figcaption></figure>
+<p><span class="tx">汽车图片，停车标志图片，交通信号灯图片。</span><span class="ts">04:01</span></p>
+<figure class="shot"><img src="img/P097/kf044.jpg" alt="画面 04:03" loading="lazy"><figcaption>画面 04:03</figcaption></figure>
+<p><span class="tx">你看每张照片，它是否有行人，汽车，停车标志或。</span><span class="ts">04:05</span></p>
+<figure class="shot"><img src="img/P097/kf045.jpg" alt="画面 04:07" loading="lazy"><figcaption>画面 04:07</figcaption></figure>
+<p><span class="tx">红绿灯和多个对象出现在同一图像中。</span><span class="ts">04:09</span></p>
+<figure class="shot"><img src="img/P097/kf046.jpg" alt="画面 04:11" loading="lazy"><figcaption>画面 04:11</figcaption></figure>
+<p><span class="tx">在上一张幻灯片的例子中，有一辆车和。</span><span class="ts">04:12</span></p>
+<figure class="shot"><img src="img/P097/kf047.jpg" alt="画面 04:14" loading="lazy"><figcaption>画面 04:14</figcaption></figure>
+<p><span class="tx">有个停车标志，但没有行人和红绿灯。</span><span class="ts">04:17</span></p>
+<figure class="shot"><img src="img/P097/kf048.jpg" alt="画面 04:19" loading="lazy"><figcaption>画面 04:19</figcaption></figure>
+<p><span class="tx">所以你不是给图片分配一个标签。</span><span class="ts">04:20</span></p>
+<figure class="shot"><img src="img/P097/kf049.jpg" alt="画面 04:22" loading="lazy"><figcaption>画面 04:22</figcaption></figure>
+<p><span class="tx">你在查看不同的类别并且。</span><span class="ts">04:23</span></p>
+<figure class="shot"><img src="img/P097/kf050.jpg" alt="画面 04:25" loading="lazy"><figcaption>画面 04:25</figcaption></figure>
+<p><span class="tx">查看该类别是否在该图片中。</span><span class="ts">04:26</span></p>
+<figure class="shot"><img src="img/P097/kf051.jpg" alt="画面 04:28" loading="lazy"><figcaption>画面 04:28</figcaption></figure>
+<p><span class="tx">所以，这就是为什么我说，在这个设置下。</span><span class="ts">04:32</span></p>
+<figure class="shot"><img src="img/P097/kf052.jpg" alt="画面 04:34" loading="lazy"><figcaption>画面 04:34</figcaption></figure>
+<p><span class="tx">一张图片可以有多个标签。</span><span class="ts">04:35</span></p>
+<figure class="shot"><img src="img/P097/kf053.jpg" alt="画面 04:37" loading="lazy"><figcaption>画面 04:37</figcaption></figure>
+<p><span class="tx">如你训练神经网络来使损失函数最小。</span><span class="ts">04:38</span></p>
+<figure class="shot"><img src="img/P097/kf054.jpg" alt="画面 04:40" loading="lazy"><figcaption>画面 04:40</figcaption></figure>
+<p><span class="tx">你就是在进行多任务学习。</span><span class="ts">04:43</span></p>
+<figure class="shot"><img src="img/P097/kf055.jpg" alt="画面 04:45" loading="lazy"><figcaption>画面 04:45</figcaption></figure>
+<p><span class="tx">因为你在建一个单一的神经网络，通过。</span><span class="ts">04:46</span></p>
+<figure class="shot"><img src="img/P097/kf056.jpg" alt="画面 04:48" loading="lazy"><figcaption>画面 04:48</figcaption></figure>
+<p><span class="tx">张图片来解决4个问题。</span><span class="ts">04:51</span></p>
+<figure class="shot"><img src="img/P097/kf057.jpg" alt="画面 04:53" loading="lazy"><figcaption>画面 04:53</figcaption></figure>
+<p><span class="tx">它试图告诉你每个图像中是否含有那4个对象。</span><span class="ts">04:54</span></p>
+<figure class="shot"><img src="img/P097/kf058.jpg" alt="画面 04:56" loading="lazy"><figcaption>画面 04:56</figcaption></figure>
+<p><span class="tx">你还可以做的是训练4个独立的神经网络。</span><span class="ts">05:01</span></p>
+<figure class="shot"><img src="img/P097/kf059.jpg" alt="画面 05:03" loading="lazy"><figcaption>画面 05:03</figcaption></figure>
+<p><span class="tx">而不是训练一个网络做4件事。</span><span class="ts">05:04</span></p>
+<figure class="shot"><img src="img/P097/kf060.jpg" alt="画面 05:06" loading="lazy"><figcaption>画面 05:06</figcaption></figure>
+<p><span class="tx">但是在不同输出之间，神经网络。</span><span class="ts">05:07</span></p>
+<figure class="shot"><img src="img/P097/kf061.jpg" alt="画面 05:09" loading="lazy"><figcaption>画面 05:09</figcaption></figure>
+<p><span class="tx">前面的特征可以共享，那么你会发现。</span><span class="ts">05:12</span></p>
+<p><span class="tx">训练一个神经网络做4件事的结果比。</span><span class="ts">05:14</span></p>
+<figure class="shot"><img src="img/P097/kf062.jpg" alt="画面 05:16" loading="lazy"><figcaption>画面 05:16</figcaption></figure>
+<p><span class="tx">训练4个完全独立的神经网络的结果要好。</span><span class="ts">05:18</span></p>
+<figure class="shot"><img src="img/P097/kf063.jpg" alt="画面 05:20" loading="lazy"><figcaption>画面 05:20</figcaption></figure>
+<p><span class="tx">这就是多任务学习的力量。</span><span class="ts">05:24</span></p>
+<p><span class="tx">还有一个细节。</span><span class="ts">05:27</span></p>
+<p><span class="tx">到目前为止在算法中，好像每个图像都要标签。</span><span class="ts">05:29</span></p>
+<figure class="shot"><img src="img/P097/kf064.jpg" alt="画面 05:31" loading="lazy"><figcaption>画面 05:31</figcaption></figure>
+<p><span class="tx">其实在多任务学习中，即使一些图像。</span><span class="ts">05:34</span></p>
+<figure class="shot"><img src="img/P097/kf065.jpg" alt="画面 05:36" loading="lazy"><figcaption>画面 05:36</figcaption></figure>
+<p><span class="tx">只标记某些对象也能正常工作。</span><span class="ts">05:38</span></p>
+<p><span class="tx">在第一个训练例子，标注的人告诉你图片有。</span><span class="ts">05:40</span></p>
+<figure class="shot"><img src="img/P097/kf066.jpg" alt="画面 05:42" loading="lazy"><figcaption>画面 05:42</figcaption></figure>
+<p><span class="tx">行人，没有汽车，但他们没有标注是否。</span><span class="ts">05:44</span></p>
+<figure class="shot"><img src="img/P097/kf067.jpg" alt="画面 05:46" loading="lazy"><figcaption>画面 05:46</figcaption></figure>
+<p><span class="tx">有停车标志和红绿灯。</span><span class="ts">05:47</span></p>
+<figure class="shot"><img src="img/P097/kf068.jpg" alt="画面 05:49" loading="lazy"><figcaption>画面 05:49</figcaption></figure>
+<p><span class="tx">在第二个例子中，有行人和汽车。</span><span class="ts">05:50</span></p>
+<figure class="shot"><img src="img/P097/kf069.jpg" alt="画面 05:52" loading="lazy"><figcaption>画面 05:52</figcaption></figure>
+<p><span class="tx">但是标注的人看到图却没有标注。</span><span class="ts">05:53</span></p>
+<figure class="shot"><img src="img/P097/kf070.jpg" alt="画面 05:55" loading="lazy"><figcaption>画面 05:55</figcaption></figure>
+<p><span class="tx">有没有停车标志和有没有交通灯等等。</span><span class="ts">05:57</span></p>
+<figure class="shot"><img src="img/P097/kf071.jpg" alt="画面 05:59" loading="lazy"><figcaption>画面 05:59</figcaption></figure>
+<p><span class="tx">些例子也许一些例子是完全标记的，也许。</span><span class="ts">06:00</span></p>
+<figure class="shot"><img src="img/P097/kf072.jpg" alt="画面 06:02" loading="lazy"><figcaption>画面 06:02</figcaption></figure>
+<p><span class="tx">他们只是标注是否有汽车，所以。</span><span class="ts">06:04</span></p>
+<figure class="shot"><img src="img/P097/kf073.jpg" alt="画面 06:06" loading="lazy"><figcaption>画面 06:06</figcaption></figure>
+<p><span class="tx">会有些问号等等。</span><span class="ts">06:07</span></p>
+<p><span class="tx">拥有这样的数据集，你仍然可以训练你的算法。</span><span class="ts">06:09</span></p>
+<figure class="shot"><img src="img/P097/kf074.jpg" alt="画面 06:11" loading="lazy"><figcaption>画面 06:11</figcaption></figure>
+<p><span class="tx">进行同时完成4项任务，即使有些图像。</span><span class="ts">06:14</span></p>
+<figure class="shot"><img src="img/P097/kf075.jpg" alt="画面 06:16" loading="lazy"><figcaption>画面 06:16</figcaption></figure>
+<p><span class="tx">只有一些标志其他的可能是问号或不关心的项。</span><span class="ts">06:17</span></p>
+<figure class="shot"><img src="img/P097/kf076.jpg" alt="画面 06:19" loading="lazy"><figcaption>画面 06:19</figcaption></figure>
+<p><span class="tx">还有你训练算法的方式。</span><span class="ts">06:22</span></p>
+<figure class="shot"><img src="img/P097/kf077.jpg" alt="画面 06:24" loading="lazy"><figcaption>画面 06:24</figcaption></figure>
+<p><span class="tx">在从1到4中，即使这些标签中的。</span><span class="ts">06:25</span></p>
+<figure class="shot"><img src="img/P097/kf078.jpg" alt="画面 06:27" loading="lazy"><figcaption>画面 06:27</figcaption></figure>
+<p><span class="tx">些是问号或没有标注。</span><span class="ts">06:30</span></p>
+<figure class="shot"><img src="img/P097/kf079.jpg" alt="画面 06:32" loading="lazy"><figcaption>画面 06:32</figcaption></figure>
+<p><span class="tx">你只需要对标签为0或1的值求和。</span><span class="ts">06:35</span></p>
+<figure class="shot"><img src="img/P097/kf080.jpg" alt="画面 06:37" loading="lazy"><figcaption>画面 06:37</figcaption></figure>
+<p><span class="tx">每当有一个问号，你只省略该项求和。</span><span class="ts">06:42</span></p>
+<figure class="shot"><img src="img/P097/kf081.jpg" alt="画面 06:44" loading="lazy"><figcaption>画面 06:44</figcaption></figure>
+<p><span class="tx">只对有标签的值进行求和。</span><span class="ts">06:47</span></p>
+<figure class="shot"><img src="img/P097/kf082.jpg" alt="画面 06:49" loading="lazy"><figcaption>画面 06:49</figcaption></figure>
+<p><span class="tx">你可以这样使用数据集。</span><span class="ts">06:52</span></p>
+<p><span class="tx">那么什么时候进行多任务学习才有意义？</span><span class="ts">06:55</span></p>
+<figure class="shot"><img src="img/P097/kf083.jpg" alt="画面 06:57" loading="lazy"><figcaption>画面 06:57</figcaption></figure>
+<p><span class="tx">我会说它在以下三个条件下适用。</span><span class="ts">07:00</span></p>
+<figure class="shot"><img src="img/P097/kf084.jpg" alt="画面 07:02" loading="lazy"><figcaption>画面 07:02</figcaption></figure>
+<p><span class="tx">一是你要训练一系列的任务可以。</span><span class="ts">07:04</span></p>
+<figure class="shot"><img src="img/P097/kf085.jpg" alt="画面 07:06" loading="lazy"><figcaption>画面 07:06</figcaption></figure>
+<p><span class="tx">共享一些低层次的特征。</span><span class="ts">07:07</span></p>
+<p><span class="tx">自动驾驶的例子中，在识别交通灯。</span><span class="ts">07:09</span></p>
+<figure class="shot"><img src="img/P097/kf086.jpg" alt="画面 07:11" loading="lazy"><figcaption>画面 07:11</figcaption></figure>
+<p><span class="tx">汽车和行人时，都有相似的特征。</span><span class="ts">07:14</span></p>
+<figure class="shot"><img src="img/P097/kf087.jpg" alt="画面 07:16" loading="lazy"><figcaption>画面 07:16</figcaption></figure>
+<p><span class="tx">这可以帮你识别停车标志，因为他们都是道路特征。</span><span class="ts">07:17</span></p>
+<figure class="shot"><img src="img/P097/kf088.jpg" alt="画面 07:19" loading="lazy"><figcaption>画面 07:19</figcaption></figure>
+<p><span class="tx">其次一这不是硬性的规则所以不总是存在的。</span><span class="ts">07:24</span></p>
+<figure class="shot"><img src="img/P097/kf089.jpg" alt="画面 07:26" loading="lazy"><figcaption>画面 07:26</figcaption></figure>
+<p><span class="tx">但我看到很多成功的多任务学习，他们。</span><span class="ts">07:28</span></p>
+<figure class="shot"><img src="img/P097/kf090.jpg" alt="画面 07:30" loading="lazy"><figcaption>画面 07:30</figcaption></figure>
+<p><span class="tx">每个单项任务的数据量非常相似。</span><span class="ts">07:32</span></p>
+<figure class="shot"><img src="img/P097/kf091.jpg" alt="画面 07:34" loading="lazy"><figcaption>画面 07:34</figcaption></figure>
+<p><span class="tx">你会回想起迁移学习，从任务 A。</span><span class="ts">07:36</span></p>
+<figure class="shot"><img src="img/P097/kf092.jpg" alt="画面 07:38" loading="lazy"><figcaption>画面 07:38</figcaption></figure>
+<p><span class="tx">迁移到任务 B。</span><span class="ts">07:40</span></p>
+<p><span class="tx">如果任务 A 中100万个数据，任务 B 中有1000个。</span><span class="ts">07:42</span></p>
+<figure class="shot"><img src="img/P097/kf093.jpg" alt="画面 07:44" loading="lazy"><figcaption>画面 07:44</figcaption></figure>
+<p><span class="tx">数据，那么从百万个数据中训练的值。</span><span class="ts">07:47</span></p>
+<figure class="shot"><img src="img/P097/kf094.jpg" alt="画面 07:49" loading="lazy"><figcaption>画面 07:49</figcaption></figure>
+<p><span class="tx">能够帮助增强数据集较少的任务 B。</span><span class="ts">07:52</span></p>
+<figure class="shot"><img src="img/P097/kf095.jpg" alt="画面 07:54" loading="lazy"><figcaption>画面 07:54</figcaption></figure>
+<p><span class="tx">那么多任务学习呢？</span><span class="ts">07:57</span></p>
+<p><span class="tx">多任务学习中，你一般会有多于两项的任务。</span><span class="ts">07:59</span></p>
+<figure class="shot"><img src="img/P097/kf096.jpg" alt="画面 08:01" loading="lazy"><figcaption>画面 08:01</figcaption></figure>
+<p><span class="tx">前面例子中有四项，我们假设有100个任务。</span><span class="ts">08:02</span></p>
+<figure class="shot"><img src="img/P097/kf097.jpg" alt="画面 08:04" loading="lazy"><figcaption>画面 08:04</figcaption></figure>
+<p><span class="tx">你通过多任务学习，在同一时间内。</span><span class="ts">08:08</span></p>
+<figure class="shot"><img src="img/P097/kf098.jpg" alt="画面 08:10" loading="lazy"><figcaption>画面 08:10</figcaption></figure>
+<p><span class="tx">试图识别100个类别。</span><span class="ts">08:12</span></p>
+<p><span class="tx">每个任务中你有1000个例子。</span><span class="ts">08:13</span></p>
+<figure class="shot"><img src="img/P097/kf099.jpg" alt="画面 08:14" loading="lazy"><figcaption>画面 08:14</figcaption></figure>
+<p><span class="tx">如果你只关注一个任务的准确率。</span><span class="ts">08:18</span></p>
+<figure class="shot"><img src="img/P097/kf100.jpg" alt="画面 08:20" loading="lazy"><figcaption>画面 08:20</figcaption></figure>
+<p><span class="tx">让我们看第100个任务，把它叫做 A100。</span><span class="ts">08:21</span></p>
+<figure class="shot"><img src="img/P097/kf101.jpg" alt="画面 08:23" loading="lazy"><figcaption>画面 08:23</figcaption></figure>
+<p><span class="tx">如果你想单独地完成这项最后的任务。</span><span class="ts">08:26</span></p>
+<figure class="shot"><img src="img/P097/kf102.jpg" alt="画面 08:28" loading="lazy"><figcaption>画面 08:28</figcaption></figure>
+<p><span class="tx">你只有1000个例子来训练这一项任务。</span><span class="ts">08:29</span></p>
+<figure class="shot"><img src="img/P097/kf103.jpg" alt="画面 08:31" loading="lazy"><figcaption>画面 08:31</figcaption></figure>
+<p><span class="tx">这1个任务由其他99个任务进行训练。</span><span class="ts">08:33</span></p>
+<figure class="shot"><img src="img/P097/kf104.jpg" alt="画面 08:35" loading="lazy"><figcaption>画面 08:35</figcaption></figure>
+<p><span class="tx">有9.9万个样本是一个很大的推动。</span><span class="ts">08:38</span></p>
+<figure class="shot"><img src="img/P097/kf105.jpg" alt="画面 08:40" loading="lazy"><figcaption>画面 08:40</figcaption></figure>
+<p><span class="tx">它们可以给很多的信息来增强，否则在第。</span><span class="ts">08:43</span></p>
+<figure class="shot"><img src="img/P097/kf106.jpg" alt="画面 08:45" loading="lazy"><figcaption>画面 08:45</figcaption></figure>
+<p><span class="tx">100个任务中只靠相对较小的1000个数据。</span><span class="ts">08:47</span></p>
+<figure class="shot"><img src="img/P097/kf107.jpg" alt="画面 08:49" loading="lazy"><figcaption>画面 08:49</figcaption></figure>
+<p><span class="tx">同样地，其余99个任务也能提供一些数据。</span><span class="ts">08:53</span></p>
+<figure class="shot"><img src="img/P097/kf108.jpg" alt="画面 08:55" loading="lazy"><figcaption>画面 08:55</figcaption></figure>
+<p><span class="tx">或者提供一些知识来帮助这100个任务中的其他任务训练。</span><span class="ts">08:58</span></p>
+<figure class="shot"><img src="img/P097/kf109.jpg" alt="画面 09:00" loading="lazy"><figcaption>画面 09:00</figcaption></figure>
+<p><span class="tx">第二点不是硬性要求，但我更倾向于这样。</span><span class="ts">09:03</span></p>
+<figure class="shot"><img src="img/P097/kf110.jpg" alt="画面 09:05" loading="lazy"><figcaption>画面 09:05</figcaption></figure>
+<p><span class="tx">为了增强多任务学习，如果你集中在任一任务上。</span><span class="ts">09:08</span></p>
+<figure class="shot"><img src="img/P097/kf111.jpg" alt="画面 09:10" loading="lazy"><figcaption>画面 09:10</figcaption></figure>
+<p><span class="tx">其他任务比单一任务合计起来。</span><span class="ts">09:14</span></p>
+<figure class="shot"><img src="img/P097/kf112.jpg" alt="画面 09:16" loading="lazy"><figcaption>画面 09:16</figcaption></figure>
+<p><span class="tx">有更多的数据。</span><span class="ts">09:18</span></p>
+<p><span class="tx">一个方法是如果我们例子中有很多任务。</span><span class="ts">09:19</span></p>
+<figure class="shot"><img src="img/P097/kf113.jpg" alt="画面 09:21" loading="lazy"><figcaption>画面 09:21</figcaption></figure>
+<p><span class="tx">每个任务中的数据也相当相似。</span><span class="ts">09:23</span></p>
+<figure class="shot"><img src="img/P097/kf114.jpg" alt="画面 09:25" loading="lazy"><figcaption>画面 09:25</figcaption></figure>
+<p><span class="tx">但是关键是你在一个任务中已经有1000个例子。</span><span class="ts">09:27</span></p>
+<figure class="shot"><img src="img/P097/kf115.jpg" alt="画面 09:29" loading="lazy"><figcaption>画面 09:29</figcaption></figure>
+<p><span class="tx">在其他任务中合计有远超过1000的数据。</span><span class="ts">09:32</span></p>
+<figure class="shot"><img src="img/P097/kf116.jpg" alt="画面 09:34" loading="lazy"><figcaption>画面 09:34</figcaption></figure>
+<p><span class="tx">其他任务可帮助你在最后的任务表现更好。</span><span class="ts">09:37</span></p>
+<figure class="shot"><img src="img/P097/kf117.jpg" alt="画面 09:39" loading="lazy"><figcaption>画面 09:39</figcaption></figure>
+<p><span class="tx">多任务学习往往会更有意义，特别是当你训练一个。</span><span class="ts">09:41</span></p>
+<figure class="shot"><img src="img/P097/kf118.jpg" alt="画面 09:43" loading="lazy"><figcaption>画面 09:43</figcaption></figure>
+<p><span class="tx">很大的神经网络来使所有任务都有高准确度。</span><span class="ts">09:45</span></p>
+<figure class="shot"><img src="img/P097/kf119.jpg" alt="画面 09:47" loading="lazy"><figcaption>画面 09:47</figcaption></figure>
+<p><span class="tx">另一种多任务学习是。</span><span class="ts">09:48</span></p>
+<figure class="shot"><img src="img/P097/kf120.jpg" alt="画面 09:50" loading="lazy"><figcaption>画面 09:50</figcaption></figure>
+<p><span class="tx">为每个任务单独训练一个神经网络。</span><span class="ts">09:51</span></p>
+<p><span class="tx">与其为行人，汽车，停车标志，交通灯训练。</span><span class="ts">09:53</span></p>
+<figure class="shot"><img src="img/P097/kf121.jpg" alt="画面 09:55" loading="lazy"><figcaption>画面 09:55</figcaption></figure>
+<p><span class="tx">一个神经网络，你可以训练一个行人的神经网络。</span><span class="ts">09:57</span></p>
+<p><span class="tx">汽车的神经网络，停车标志。</span><span class="ts">09:59</span></p>
+<figure class="shot"><img src="img/P097/kf122.jpg" alt="画面 10:01" loading="lazy"><figcaption>画面 10:01</figcaption></figure>
+<p><span class="tx">的神经网络和交通灯的神经网络。</span><span class="ts">10:03</span></p>
+<figure class="shot"><img src="img/P097/kf123.jpg" alt="画面 10:05" loading="lazy"><figcaption>画面 10:05</figcaption></figure>
+<p><span class="tx">研究员 RichCarona 多年前发现。</span><span class="ts">10:07</span></p>
+<figure class="shot"><img src="img/P097/kf124.jpg" alt="画面 10:09" loading="lazy"><figcaption>画面 10:09</figcaption></figure>
+<p><span class="tx">如果神经网络不够大，多任务学习。</span><span class="ts">10:11</span></p>
+<figure class="shot"><img src="img/P097/kf125.jpg" alt="画面 10:13" loading="lazy"><figcaption>画面 10:13</figcaption></figure>
+<p><span class="tx">与单项训练相比会损害准确率。</span><span class="ts">10:15</span></p>
+<figure class="shot"><img src="img/P097/kf126.jpg" alt="画面 10:17" loading="lazy"><figcaption>画面 10:17</figcaption></figure>
+<p><span class="tx">但如果你训练足够大的神经网络，那多任务学习。</span><span class="ts">10:19</span></p>
+<figure class="shot"><img src="img/P097/kf127.jpg" alt="画面 10:21" loading="lazy"><figcaption>画面 10:21</figcaption></figure>
+<p><span class="tx">应该不会或很少影响性能。</span><span class="ts">10:23</span></p>
+<figure class="shot"><img src="img/P097/kf128.jpg" alt="画面 10:25" loading="lazy"><figcaption>画面 10:25</figcaption></figure>
+<p><span class="tx">与你分别单独训练不同任务相比。</span><span class="ts">10:27</span></p>
+<figure class="shot"><img src="img/P097/kf129.jpg" alt="画面 10:29" loading="lazy"><figcaption>画面 10:29</figcaption></figure>
+<p><span class="tx">它实际上能够提高性能。</span><span class="ts">10:30</span></p>
+<figure class="shot"><img src="img/P097/kf130.jpg" alt="画面 10:32" loading="lazy"><figcaption>画面 10:32</figcaption></figure>
+<p><span class="tx">这就是多任务学习。</span><span class="ts">10:34</span></p>
+<p><span class="tx">实际上多任务学习要比迁移学习用得少得多。</span><span class="ts">10:36</span></p>
+<p><span class="tx">我看到很多迁移学习的应用在那里。</span><span class="ts">10:41</span></p>
+<p><span class="tx">你想通过一个小数量的数据来解决问题。</span><span class="ts">10:44</span></p>
+<p><span class="tx">你找一个有大量数据的相关问题来学习。</span><span class="ts">10:47</span></p>
+<p><span class="tx">然后转移到这个新的问题。</span><span class="ts">10:50</span></p>
+<p><span class="tx">多任务学习用的更少，一般在你有大量任务。</span><span class="ts">10:52</span></p>
+<p><span class="tx">需要完成，你可以同时。</span><span class="ts">10:57</span></p>
+<p><span class="tx">训练所有这些任务。</span><span class="ts">10:58</span></p>
+<p><span class="tx">可能一个例子是计算机视觉。</span><span class="ts">11:01</span></p>
+<p><span class="tx">在对象检测中，有很多多任务学习的应用。</span><span class="ts">11:03</span></p>
+<p><span class="tx">一个神经网络可以同时检测到一大堆对象。</span><span class="ts">11:06</span></p>
+<p><span class="tx">这比多个不同的神经网络单独地检测物体好。</span><span class="ts">11:10</span></p>
+<p><span class="tx">但我要说的是，平均来说迁移学习要比多。</span><span class="ts">11:14</span></p>
+<p><span class="tx">任务学习用的更多，但是两者都是有用的工具。</span><span class="ts">11:18</span></p>
+<p><span class="tx">总结一下。</span><span class="ts">11:23</span></p>
+<p><span class="tx">多任务学习能训练一个神经网络来完成多任务。</span><span class="ts">11:24</span></p>
+<p><span class="tx">这可以使你的性能比单独执行任务时更好。</span><span class="ts">11:29</span></p>
+<p><span class="tx">请注意一点，实际上迁移学习。</span><span class="ts">11:33</span></p>
+<p><span class="tx">比多任务学习用得更多。</span><span class="ts">11:38</span></p>
+<p><span class="tx">所以如果你想解决一个机器学习问题。</span><span class="ts">11:40</span></p>
+<p><span class="tx">但你有一个相对较小得数据集，迁移学习可以帮助你。</span><span class="ts">11:44</span></p>
+<p><span class="tx">当你有个相关的问题有更大得数据集。</span><span class="ts">11:48</span></p>
+<p><span class="tx">你可以用来训练你的神经网络。</span><span class="ts">11:51</span></p>
+<p><span class="tx">然后迁移到小数据集的问题上。</span><span class="ts">11:53</span></p>
+<p><span class="tx">因此，迁移学习在今天使用得很多。</span><span class="ts">11:55</span></p>
+<p><span class="tx">当然也有很多多任务学习的应用。</span><span class="ts">11:58</span></p>
+<p><span class="tx">但是多任务学习与迁移学习相比要少。</span><span class="ts">12:02</span></p>
+<p><span class="tx">但是有一个例外就是计算机视觉物体检测。</span><span class="ts">12:06</span></p>
+<p><span class="tx">我在那看到了很多训练神经网络。</span><span class="ts">12:10</span></p>
+<p><span class="tx">用来检测不同物体的应用。</span><span class="ts">12:13</span></p>
+<p><span class="tx">这比训练单独的神经网络。</span><span class="ts">12:14</span></p>
+<p><span class="tx">来检测物体更有效。</span><span class="ts">12:17</span></p>
+<p><span class="tx">但我认为迁移学习和。</span><span class="ts">12:19</span></p>
+<p><span class="tx">多任务学习都以类似方式提出，实际上。</span><span class="ts">12:22</span></p>
+<p><span class="tx">我看到迁移学习比多任务学习应用更多。</span><span class="ts">12:27</span></p>
+<p><span class="tx">我想这是因为很难找到这么多不同。</span><span class="ts">12:31</span></p>
+<p><span class="tx">的任务要单独在单个神经网络上训练。</span><span class="ts">12:35</span></p>
+<p><span class="tx">再次，用计算机视觉的。</span><span class="ts">12:38</span></p>
+<p><span class="tx">物体检测是最为显著的例外。</span><span class="ts">12:40</span></p>
+<p><span class="tx">这就是多任务学习。</span><span class="ts">12:43</span></p>
+<p><span class="tx">多任务学习与。</span><span class="ts">12:46</span></p>
+<p><span class="tx">迁移学习是你的工具包中的重要工具。</span><span class="ts">12:47</span></p>
+<p><span class="tx">最后，我下次想讨论端到端的深度学习。</span><span class="ts">12:51</span></p>
+<p><span class="tx">让我们进入下一个视频，一起讨论端到端学习。</span><span class="ts">12:55</span></p>
+</main>
+<nav class="pager"><a href="P096.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P098.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 195 个带时间戳的段落、130 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P096.html" title="上一讲">↑</a><a href="P098.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 13 讲 2.7 计算图 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程一 神经网络和深度学习</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 13 讲 2.7 计算图</h1>
+<p class="lead"><span>课程一 神经网络和深度学习</span><span>第二周</span><span>3:34</span><span>分 P 13</span><span>41 段</span><span>5 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P012.html">← 上一讲</a><span class="mid">第 13 / 184 讲</span><a class="next" href="P014.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">你已经学习了神经网络的计算过程。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P013/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">由正向传播来进行前向计算。</span><span class="ts">00:04</span></p>
+<p><span class="tx">来计算神经网络的输出。</span><span class="ts">00:08</span></p>
+<p><span class="tx">以及反向传播计算。</span><span class="ts">00:10</span></p>
+<p><span class="tx">来计算梯度或微分。</span><span class="ts">00:14</span></p>
+<p><span class="tx">计算图解释了为什么以这种方式来组织。</span><span class="ts">00:17</span></p>
+<p><span class="tx">在这个视频中，我们来看一个例子。</span><span class="ts">00:22</span></p>
+<figure class="shot"><img src="img/P013/kf002.jpg" alt="画面 00:24" loading="lazy"><figcaption>画面 00:24</figcaption></figure>
+<p><span class="tx">为了演示计算图。</span><span class="ts">00:25</span></p>
+<figure class="shot"><img src="img/P013/kf003.jpg" alt="画面 00:27" loading="lazy"><figcaption>画面 00:27</figcaption></figure>
+<p><span class="tx">我们用一个简单的逻辑回归或单层神经网络。</span><span class="ts">00:29</span></p>
+<p><span class="tx">我们试图计算一个函数。</span><span class="ts">00:35</span></p>
+<figure class="shot"><img src="img/P013/kf004.jpg" alt="画面 00:37" loading="lazy"><figcaption>画面 00:37</figcaption></figure>
+<p><span class="tx">它有三个变量 a，b 和 c。</span><span class="ts">00:39</span></p>
+<p><span class="tx">计算这个函数分为三个步骤。</span><span class="ts">00:45</span></p>
+<p><span class="tx">首先你需要计算 bc。</span><span class="ts">00:50</span></p>
+<p><span class="tx">然后你需要计算 V=a+u。</span><span class="ts">00:56</span></p>
+<p><span class="tx">这是最终你需要计算的函数。</span><span class="ts">01:10</span></p>
+<p><span class="tx">接下来我们可以将这三个步骤画作计算图。</span><span class="ts">01:16</span></p>
+<figure class="shot"><img src="img/P013/kf005.jpg" alt="画面 01:20" loading="lazy"><figcaption>画面 01:20</figcaption></figure>
+<p><span class="tx">先画出三个变量 a，b，c。</span><span class="ts">01:21</span></p>
+<p><span class="tx">首先，计算 U=b*c。</span><span class="ts">01:27</span></p>
+<p><span class="tx">他的输入是 b 和 c。</span><span class="ts">01:35</span></p>
+<p><span class="tx">然后计算 V=a+u。</span><span class="ts">01:38</span></p>
+<p><span class="tx">刚刚计算的 u 和变量 a。</span><span class="ts">01:54</span></p>
+<p><span class="tx">最终我们得到 J=3V。</span><span class="ts">01:57</span></p>
+<p><span class="tx">举一个具体的例子。</span><span class="ts">02:05</span></p>
+<p><span class="tx">事实上，你也可以验证。</span><span class="ts">02:16</span></p>
+<p><span class="tx">就得到的值是33。</span><span class="ts">02:31</span></p>
+<p><span class="tx">所以，计算图用起来很方便。</span><span class="ts">02:35</span></p>
+<p><span class="tx">当有一些特殊的输出变量时。</span><span class="ts">02:38</span></p>
+<p><span class="tx">例如这个例子中。</span><span class="ts">02:42</span></p>
+<p><span class="tx">当然，J 是我们试图最小化的 cost 函数。</span><span class="ts">02:49</span></p>
+<p><span class="tx">我们在这个例子中看到的是。</span><span class="ts">02:54</span></p>
+<p><span class="tx">从左到右传播。</span><span class="ts">02:57</span></p>
+<p><span class="tx">可以计算的值。</span><span class="ts">02:59</span></p>
+<p><span class="tx">在下一组幻灯片中，我们可以看到。</span><span class="ts">03:02</span></p>
+<p><span class="tx">从右向左的这个过程。</span><span class="ts">03:06</span></p>
+<p><span class="tx">和这个蓝色箭头的过程相反。</span><span class="ts">03:10</span></p>
+<p><span class="tx">这会是用于计算导数最自然的方式。</span><span class="ts">03:15</span></p>
+<p><span class="tx">因此概括一下，流程图。</span><span class="ts">03:18</span></p>
+<p><span class="tx">是用蓝色箭头画出来的，从左向右的计算。</span><span class="ts">03:20</span></p>
+<p><span class="tx">看看下一个视频怎么做。</span><span class="ts">03:25</span></p>
+<p><span class="tx">这个反向红色箭头，也就是从右到左的导数计算。</span><span class="ts">03:26</span></p>
+<p><span class="tx">我们下一节再见。</span><span class="ts">03:32</span></p>
+</main>
+<nav class="pager"><a href="P012.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P014.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 41 个带时间戳的段落、5 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P012.html" title="上一讲">↑</a><a href="P014.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

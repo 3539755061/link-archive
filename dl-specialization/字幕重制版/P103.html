@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 103 讲 1.3 更多边缘检测内容 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程四 卷积神经网络</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 103 讲 1.3 更多边缘检测内容</h1>
+<p class="lead"><span>课程四 卷积神经网络</span><span>第一周</span><span>7:57</span><span>分 P 103</span><span>111 段</span><span>82 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P102.html">← 上一讲</a><span class="mid">第 103 / 184 讲</span><a class="next" href="P104.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">你已经了解了卷积操作是如何进行。</span><span class="ts">00:02</span></p>
+<figure class="shot"><img src="img/P103/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">垂直边缘检测的。</span><span class="ts">00:07</span></p>
+<p><span class="tx">在本视频中？你将会学会正边缘和负边缘的差别。</span><span class="ts">00:08</span></p>
+<p><span class="tx">即由亮变暗和由暗变亮的边缘过渡。</span><span class="ts">00:13</span></p>
+<p><span class="tx">你还将会看到其他几种边缘检测器。</span><span class="ts">00:17</span></p>
+<p><span class="tx">（这个边缘检测器）以及如何让算法来学习。</span><span class="ts">00:20</span></p>
+<p><span class="tx">而不是手动设定边缘检测器我们目前一直还是这样的。</span><span class="ts">00:22</span></p>
+<p><span class="tx">现在我们进入正题。</span><span class="ts">00:27</span></p>
+<p><span class="tx">这是我们在上一个视频中看到的例子有一个图片。</span><span class="ts">00:32</span></p>
+<figure class="shot"><img src="img/P103/kf002.jpg" alt="画面 00:34" loading="lazy"><figcaption>画面 00:34</figcaption></figure>
+<p><span class="tx">6x6大小?左边亮？右边暗。</span><span class="ts">00:37</span></p>
+<figure class="shot"><img src="img/P103/kf003.jpg" alt="画面 00:39" loading="lazy"><figcaption>画面 00:39</figcaption></figure>
+<p><span class="tx">将它与垂直边缘检测器进行卷积。</span><span class="ts">00:40</span></p>
+<figure class="shot"><img src="img/P103/kf004.jpg" alt="画面 00:42" loading="lazy"><figcaption>画面 00:42</figcaption></figure>
+<p><span class="tx">得到在图中间的垂直边缘。</span><span class="ts">00:44</span></p>
+<figure class="shot"><img src="img/P103/kf005.jpg" alt="画面 00:46" loading="lazy"><figcaption>画面 00:46</figcaption></figure>
+<p><span class="tx">如果将颜色翻转?将会发生什么。</span><span class="ts">00:48</span></p>
+<figure class="shot"><img src="img/P103/kf006.jpg" alt="画面 00:51" loading="lazy"><figcaption>画面 00:51</figcaption></figure>
+<p><span class="tx">即左边是暗的部分？右边是亮的部分。</span><span class="ts">00:52</span></p>
+<figure class="shot"><img src="img/P103/kf007.jpg" alt="画面 00:54" loading="lazy"><figcaption>画面 00:54</figcaption></figure>
+<p><span class="tx">因此?10现在在右半部分0现在在左半部分。</span><span class="ts">00:56</span></p>
+<figure class="shot"><img src="img/P103/kf008.jpg" alt="画面 00:58" loading="lazy"><figcaption>画面 00:58</figcaption></figure>
+<p><span class="tx">如果将它与相同的边缘检测器做卷积。</span><span class="ts">01:00</span></p>
+<figure class="shot"><img src="img/P103/kf009.jpg" alt="画面 01:02" loading="lazy"><figcaption>画面 01:02</figcaption></figure>
+<p><span class="tx">口你将会在中间部分得到-30而不是30。</span><span class="ts">01:04</span></p>
+<figure class="shot"><img src="img/P103/kf010.jpg" alt="画面 01:06" loading="lazy"><figcaption>画面 01:06</figcaption></figure>
+<p><span class="tx">你可以将结果画出来可能看起来是这样。</span><span class="ts">01:08</span></p>
+<figure class="shot"><img src="img/P103/kf011.jpg" alt="画面 01:10" loading="lazy"><figcaption>画面 01:10</figcaption></figure>
+<p><span class="tx">因为亮暗变化是反的。</span><span class="ts">01:13</span></p>
+<figure class="shot"><img src="img/P103/kf012.jpg" alt="画面 01:15" loading="lazy"><figcaption>画面 01:15</figcaption></figure>
+<p><span class="tx">这些30现在也反了。</span><span class="ts">01:16</span></p>
+<p><span class="tx">变为-30。</span><span class="ts">01:19</span></p>
+<p><span class="tx">表示由暗变亮而不是由亮变暗的转换。</span><span class="ts">01:22</span></p>
+<figure class="shot"><img src="img/P103/kf013.jpg" alt="画面 01:24" loading="lazy"><figcaption>画面 01:24</figcaption></figure>
+<p><span class="tx">如果你不在乎这两个的区别。</span><span class="ts">01:27</span></p>
+<figure class="shot"><img src="img/P103/kf014.jpg" alt="画面 01:29" loading="lazy"><figcaption>画面 01:29</figcaption></figure>
+<p><span class="tx">你可以取输出矩阵的绝对值。</span><span class="ts">01:31</span></p>
+<p><span class="tx">但是这个过滤器确实能够区分亮到暗的边界。</span><span class="ts">01:35</span></p>
+<figure class="shot"><img src="img/P103/kf015.jpg" alt="画面 01:37" loading="lazy"><figcaption>画面 01:37</figcaption></figure>
+<p><span class="tx">和暗到亮的边界。</span><span class="ts">01:40</span></p>
+<p><span class="tx">现在看更多边界检测的例子。</span><span class="ts">01:43</span></p>
+<p><span class="tx">我们已经学习了能够检测垂直边界的3乘3的过滤器。</span><span class="ts">01:46</span></p>
+<figure class="shot"><img src="img/P103/kf016.jpg" alt="画面 01:48" loading="lazy"><figcaption>画面 01:48</figcaption></figure>
+<p><span class="tx">因而你不会太惊讶于。</span><span class="ts">01:50</span></p>
+<figure class="shot"><img src="img/P103/kf017.jpg" alt="画面 01:52" loading="lazy"><figcaption>画面 01:52</figcaption></figure>
+<p><span class="tx">3乘3的过滤器同样能够检测水平的边界。</span><span class="ts">01:54</span></p>
+<figure class="shot"><img src="img/P103/kf018.jpg" alt="画面 01:56" loading="lazy"><figcaption>画面 01:56</figcaption></figure>
+<p><span class="tx">回顾一下？由这个过滤矩阵得到的垂直边界。</span><span class="ts">01:59</span></p>
+<figure class="shot"><img src="img/P103/kf019.jpg" alt="画面 02:01" loading="lazy"><figcaption>画面 02:01</figcaption></figure>
+<p><span class="tx">是个3乘3的区域?左边比较亮。</span><span class="ts">02:03</span></p>
+<figure class="shot"><img src="img/P103/kf020.jpg" alt="画面 02:05" loading="lazy"><figcaption>画面 02:05</figcaption></figure>
+<p><span class="tx">右边区域比较暗。</span><span class="ts">02:07</span></p>
+<p><span class="tx">同样的？一个水平边界也会是3乘3的区域。</span><span class="ts">02:09</span></p>
+<figure class="shot"><img src="img/P103/kf021.jpg" alt="画面 02:11" loading="lazy"><figcaption>画面 02:11</figcaption></figure>
+<p><span class="tx">其上方区域比较亮而下面比较暗。</span><span class="ts">02:14</span></p>
+<figure class="shot"><img src="img/P103/kf022.jpg" alt="画面 02:16" loading="lazy"><figcaption>画面 02:16</figcaption></figure>
+<p><span class="tx">现在有一个更加复杂的例子。</span><span class="ts">02:19</span></p>
+<figure class="shot"><img src="img/P103/kf023.jpg" alt="画面 02:22" loading="lazy"><figcaption>画面 02:22</figcaption></figure>
+<p><span class="tx">其左上方和右下方的元素全为10。</span><span class="ts">02:23</span></p>
+<figure class="shot"><img src="img/P103/kf024.jpg" alt="画面 02:25" loading="lazy"><figcaption>画面 02:25</figcaption></figure>
+<p><span class="tx">如果将之视为图片。</span><span class="ts">02:28</span></p>
+<figure class="shot"><img src="img/P103/kf025.jpg" alt="画面 02:30" loading="lazy"><figcaption>画面 02:30</figcaption></figure>
+<p><span class="tx">元素为0的区域会比较暗将这些暗的区域涂黑。</span><span class="ts">02:33</span></p>
+<figure class="shot"><img src="img/P103/kf026.jpg" alt="画面 02:35" loading="lazy"><figcaption>画面 02:35</figcaption></figure>
+<p><span class="tx">左上方和右下方比较亮。</span><span class="ts">02:38</span></p>
+<figure class="shot"><img src="img/P103/kf027.jpg" alt="画面 02:40" loading="lazy"><figcaption>画面 02:40</figcaption></figure>
+<p><span class="tx">如果用一个水平边界检测器来卷积你会得到这个矩阵。</span><span class="ts">02:42</span></p>
+<figure class="shot"><img src="img/P103/kf028.jpg" alt="画面 02:44" loading="lazy"><figcaption>画面 02:44</figcaption></figure>
+<p><span class="tx">拿几个例子来看。</span><span class="ts">02:49</span></p>
+<figure class="shot"><img src="img/P103/kf029.jpg" alt="画面 02:51" loading="lazy"><figcaption>画面 02:51</figcaption></figure>
+<p><span class="tx">这个30对应了这个3乘3的区域。</span><span class="ts">02:52</span></p>
+<p><span class="tx">在这个区域里?上方的像素比较亮下方的像素比较暗。</span><span class="ts">02:56</span></p>
+<figure class="shot"><img src="img/P103/kf030.jpg" alt="画面 02:58" loading="lazy"><figcaption>画面 02:58</figcaption></figure>
+<p><span class="tx">在这里。</span><span class="ts">03:02</span></p>
+<figure class="shot"><img src="img/P103/kf031.jpg" alt="画面 03:04" loading="lazy"><figcaption>画面 03:04</figcaption></figure>
+<p><span class="tx">检测器在这里找到了一个很强的正边界。</span><span class="ts">03:05</span></p>
+<figure class="shot"><img src="img/P103/kf032.jpg" alt="画面 03:07" loading="lazy"><figcaption>画面 03:07</figcaption></figure>
+<p><span class="tx">这个-30对应了这个3乘3的区域。</span><span class="ts">03:09</span></p>
+<figure class="shot"><img src="img/P103/kf033.jpg" alt="画面 03:11" loading="lazy"><figcaption>画面 03:11</figcaption></figure>
+<p><span class="tx">在这个区域里？上方的比较暗下方比较亮。</span><span class="ts">03:13</span></p>
+<figure class="shot"><img src="img/P103/kf034.jpg" alt="画面 03:15" loading="lazy"><figcaption>画面 03:15</figcaption></figure>
+<p><span class="tx">因此在这个例子里是一个负边界。</span><span class="ts">03:17</span></p>
+<figure class="shot"><img src="img/P103/kf035.jpg" alt="画面 03:19" loading="lazy"><figcaption>画面 03:19</figcaption></figure>
+<p><span class="tx">这是一个有些不实际的例子。</span><span class="ts">03:22</span></p>
+<figure class="shot"><img src="img/P103/kf036.jpg" alt="画面 03:24" loading="lazy"><figcaption>画面 03:24</figcaption></figure>
+<p><span class="tx">我们在考虑一个只有6乘6个像素的非常小的图片。</span><span class="ts">03:27</span></p>
+<figure class="shot"><img src="img/P103/kf037.jpg" alt="画面 03:29" loading="lazy"><figcaption>画面 03:29</figcaption></figure>
+<p><span class="tx">但是这些介于中间的值?像-10。</span><span class="ts">03:32</span></p>
+<figure class="shot"><img src="img/P103/kf038.jpg" alt="画面 03:34" loading="lazy"><figcaption>画面 03:34</figcaption></figure>
+<p><span class="tx">反映了过滤器捕捉到了。</span><span class="ts">03:35</span></p>
+<figure class="shot"><img src="img/P103/kf039.jpg" alt="画面 03:37" loading="lazy"><figcaption>画面 03:37</figcaption></figure>
+<p><span class="tx">左边正边界的一部分和右边负边界的一部分！</span><span class="ts">03:40</span></p>
+<figure class="shot"><img src="img/P103/kf040.jpg" alt="画面 03:42" loading="lazy"><figcaption>画面 03:42</figcaption></figure>
+<p><span class="tx">因此混合在一起从而得到介于两者之间的值！</span><span class="ts">03:44</span></p>
+<figure class="shot"><img src="img/P103/kf041.jpg" alt="画面 03:46" loading="lazy"><figcaption>画面 03:46</figcaption></figure>
+<p><span class="tx">如果这是一个非常大的图片。</span><span class="ts">03:48</span></p>
+<p><span class="tx">比方说这是一个1000乘1000的图片同样是棋盘形式0。</span><span class="ts">03:50</span></p>
+<figure class="shot"><img src="img/P103/kf042.jpg" alt="画面 03:52" loading="lazy"><figcaption>画面 03:52</figcaption></figure>
+<p><span class="tx">那么就不会有这些元素为10的过渡区域。</span><span class="ts">03:55</span></p>
+<figure class="shot"><img src="img/P103/kf043.jpg" alt="画面 03:57" loading="lazy"><figcaption>画面 03:57</figcaption></figure>
+<p><span class="tx">这些过渡值相对于图片的大小会非常小。</span><span class="ts">03:59</span></p>
+<figure class="shot"><img src="img/P103/kf044.jpg" alt="画面 04:01" loading="lazy"><figcaption>画面 04:01</figcaption></figure>
+<p><span class="tx">总而言之？不同的过滤器可以找到垂直和水平的边界。</span><span class="ts">04:03</span></p>
+<figure class="shot"><img src="img/P103/kf045.jpg" alt="画面 04:05" loading="lazy"><figcaption>画面 04:05</figcaption></figure>
+<p><span class="tx">事实上?这些3乘3的垂直边界检测器。</span><span class="ts">04:11</span></p>
+<figure class="shot"><img src="img/P103/kf046.jpg" alt="画面 04:13" loading="lazy"><figcaption>画面 04:13</figcaption></figure>
+<p><span class="tx">只是一个可能的选择。</span><span class="ts">04:16</span></p>
+<p><span class="tx">在计算机视觉的文献中。</span><span class="ts">04:18</span></p>
+<figure class="shot"><img src="img/P103/kf047.jpg" alt="画面 04:18" loading="lazy"><figcaption>画面 04:18</figcaption></figure>
+<p><span class="tx">对于用哪些数字组合是最好的仍然存在相当大的争议。</span><span class="ts">04:21</span></p>
+<figure class="shot"><img src="img/P103/kf048.jpg" alt="画面 04:23" loading="lazy"><figcaption>画面 04:23</figcaption></figure>
+<p><span class="tx">这里你也可以选择使用别的数字比如1？2。</span><span class="ts">04:25</span></p>
+<figure class="shot"><img src="img/P103/kf049.jpg" alt="画面 04:27" loading="lazy"><figcaption>画面 04:27</figcaption></figure>
+<figure class="shot"><img src="img/P103/kf050.jpg" alt="画面 04:32" loading="lazy"><figcaption>画面 04:32</figcaption></figure>
+<p><span class="tx">这个被称为 Sobel 过滤器。</span><span class="ts">04:33</span></p>
+<p><span class="tx">这个过滤器的优点在于它给中间行赋予了更大的权重。</span><span class="ts">04:36</span></p>
+<figure class="shot"><img src="img/P103/kf051.jpg" alt="画面 04:38" loading="lazy"><figcaption>画面 04:38</figcaption></figure>
+<p><span class="tx">从而可能使得它更加稳定。</span><span class="ts">04:41</span></p>
+<figure class="shot"><img src="img/P103/kf052.jpg" alt="画面 04:43" loading="lazy"><figcaption>画面 04:43</figcaption></figure>
+<p><span class="tx">计算机视觉的研究人员同样会使用其他的数字组合。</span><span class="ts">04:47</span></p>
+<figure class="shot"><img src="img/P103/kf053.jpg" alt="画面 04:49" loading="lazy"><figcaption>画面 04:49</figcaption></figure>
+<p><span class="tx">比方说可以使3？10?3而不是1?2？1。</span><span class="ts">04:51</span></p>
+<figure class="shot"><img src="img/P103/kf054.jpg" alt="画面 04:53" loading="lazy"><figcaption>画面 04:53</figcaption></figure>
+<figure class="shot"><img src="img/P103/kf055.jpg" alt="画面 04:57" loading="lazy"><figcaption>画面 04:57</figcaption></figure>
+<p><span class="tx">这个被称为 Scharr 过滤器。</span><span class="ts">05:00</span></p>
+<p><span class="tx">这个过滤器有些其他的略微不同的性质。</span><span class="ts">05:02</span></p>
+<figure class="shot"><img src="img/P103/kf056.jpg" alt="画面 05:04" loading="lazy"><figcaption>画面 05:04</figcaption></figure>
+<p><span class="tx">上面这个只是对于垂直边界检测器而言。</span><span class="ts">05:07</span></p>
+<figure class="shot"><img src="img/P103/kf057.jpg" alt="画面 05:09" loading="lazy"><figcaption>画面 05:09</figcaption></figure>
+<p><span class="tx">如果将上面这些矩阵旋转90度可以得到水平边界检测器。</span><span class="ts">05:11</span></p>
+<figure class="shot"><img src="img/P103/kf058.jpg" alt="画面 05:13" loading="lazy"><figcaption>画面 05:13</figcaption></figure>
+<p><span class="tx">随着深度学习的发展?我们发现。</span><span class="ts">05:14</span></p>
+<figure class="shot"><img src="img/P103/kf059.jpg" alt="画面 05:16" loading="lazy"><figcaption>画面 05:16</figcaption></figure>
+<p><span class="tx">如果你想要检测一些复杂图片的边界。</span><span class="ts">05:19</span></p>
+<figure class="shot"><img src="img/P103/kf060.jpg" alt="画面 05:21" loading="lazy"><figcaption>画面 05:21</figcaption></figure>
+<p><span class="tx">可能并不需要计算机视觉的研究人员挑选出这9个矩阵元素。</span><span class="ts">05:24</span></p>
+<figure class="shot"><img src="img/P103/kf061.jpg" alt="画面 05:26" loading="lazy"><figcaption>画面 05:26</figcaption></figure>
+<p><span class="tx">你可以把矩阵里的一这9个元素当做参数。</span><span class="ts">05:30</span></p>
+<figure class="shot"><img src="img/P103/kf062.jpg" alt="画面 05:32" loading="lazy"><figcaption>画面 05:32</figcaption></figure>
+<p><span class="tx">通过反向传播来学习得到他们的数值。</span><span class="ts">05:34</span></p>
+<figure class="shot"><img src="img/P103/kf063.jpg" alt="画面 05:36" loading="lazy"><figcaption>画面 05:36</figcaption></figure>
+<p><span class="tx">目标是要获得这9个参数一使得对6乘6的图片。</span><span class="ts">05:38</span></p>
+<figure class="shot"><img src="img/P103/kf064.jpg" alt="画面 05:40" loading="lazy"><figcaption>画面 05:40</figcaption></figure>
+<p><span class="tx">用这个3乘3的过滤器进行卷积。</span><span class="ts">05:43</span></p>
+<figure class="shot"><img src="img/P103/kf065.jpg" alt="画面 05:45" loading="lazy"><figcaption>画面 05:45</figcaption></figure>
+<p><span class="tx">能得到一个优良的边界检测器。</span><span class="ts">05:47</span></p>
+<p><span class="tx">在后面的视频中可以看到一将这9个元素当成参数学习。</span><span class="ts">05:50</span></p>
+<figure class="shot"><img src="img/P103/kf066.jpg" alt="画面 05:52" loading="lazy"><figcaption>画面 05:52</figcaption></figure>
+<p><span class="tx">如果需要的话?反向传播可以选择一学习得到1？1?1?0?0?0。</span><span class="ts">05:55</span></p>
+<figure class="shot"><img src="img/P103/kf067.jpg" alt="画面 05:57" loading="lazy"><figcaption>画面 05:57</figcaption></figure>
+<p><span class="tx">8-1?-1?或者是 Sobel 过滤器一或是 Scharr 过滤器。</span><span class="ts">06:00</span></p>
+<figure class="shot"><img src="img/P103/kf068.jpg" alt="画面 06:02" loading="lazy"><figcaption>画面 06:02</figcaption></figure>
+<p><span class="tx">2更有可能的是它能学到一比前述这些人为定义的过滤器。</span><span class="ts">06:05</span></p>
+<figure class="shot"><img src="img/P103/kf069.jpg" alt="画面 06:07" loading="lazy"><figcaption>画面 06:07</figcaption></figure>
+<p><span class="tx">8更加善于捕捉你的数据的一统计学特征的过滤器。</span><span class="ts">06:09</span></p>
+<figure class="shot"><img src="img/P103/kf070.jpg" alt="画面 06:11" loading="lazy"><figcaption>画面 06:11</figcaption></figure>
+<p><span class="tx">除了垂直和水平边界。</span><span class="ts">06:14</span></p>
+<figure class="shot"><img src="img/P103/kf071.jpg" alt="画面 06:16" loading="lazy"><figcaption>画面 06:16</figcaption></figure>
+<p><span class="tx">同样能够学习去检测45度的边界十。</span><span class="ts">06:17</span></p>
+<p><span class="tx">70度?或73度?无论什么角度。</span><span class="ts">06:22</span></p>
+<figure class="shot"><img src="img/P103/kf072.jpg" alt="画面 06:24" loading="lazy"><figcaption>画面 06:24</figcaption></figure>
+<p><span class="tx">通过将这个数字设成参数。</span><span class="ts">06:27</span></p>
+<figure class="shot"><img src="img/P103/kf073.jpg" alt="画面 06:29" loading="lazy"><figcaption>画面 06:29</figcaption></figure>
+<p><span class="tx">8从数据中自动学习得到一我们发现神经网络可以子了。</span><span class="ts">06:31</span></p>
+<figure class="shot"><img src="img/P103/kf074.jpg" alt="画面 06:33" loading="lazy"><figcaption>画面 06:33</figcaption></figure>
+<p><span class="tx">学习底层特征得很好？比如边界。</span><span class="ts">06:36</span></p>
+<figure class="shot"><img src="img/P103/kf075.jpg" alt="画面 06:38" loading="lazy"><figcaption>画面 06:38</figcaption></figure>
+<p><span class="tx">甚至比计算机视觉研究人员所精心选择的更加稳定。</span><span class="ts">06:40</span></p>
+<figure class="shot"><img src="img/P103/kf076.jpg" alt="画面 06:42" loading="lazy"><figcaption>画面 06:42</figcaption></figure>
+<p><span class="tx">但是这些计算仍旧是卷积运算。</span><span class="ts">06:46</span></p>
+<figure class="shot"><img src="img/P103/kf077.jpg" alt="画面 06:48" loading="lazy"><figcaption>画面 06:48</figcaption></figure>
+<p><span class="tx">这使得反向传播可以学习一任何所需的3乘3的过滤器。</span><span class="ts">06:52</span></p>
+<figure class="shot"><img src="img/P103/kf078.jpg" alt="画面 06:54" loading="lazy"><figcaption>画面 06:54</figcaption></figure>
+<p><span class="tx">并应用于整个图片的任何位置这里？这里子了。</span><span class="ts">06:57</span></p>
+<figure class="shot"><img src="img/P103/kf079.jpg" alt="画面 06:59" loading="lazy"><figcaption>画面 06:59</figcaption></figure>
+<p><span class="tx">从而得到所需要检测的特征。</span><span class="ts">07:03</span></p>
+<figure class="shot"><img src="img/P103/kf080.jpg" alt="画面 07:05" loading="lazy"><figcaption>画面 07:05</figcaption></figure>
+<p><span class="tx">无论是垂直边界?水平边界倾斜的边界。</span><span class="ts">07:09</span></p>
+<figure class="shot"><img src="img/P103/kf081.jpg" alt="画面 07:11" loading="lazy"><figcaption>画面 07:11</figcaption></figure>
+<p><span class="tx">些一还没有名字的过滤器 S 甚至是其他。</span><span class="ts">07:14</span></p>
+<figure class="shot"><img src="img/P103/kf082.jpg" alt="画面 07:16" loading="lazy"><figcaption>画面 07:16</figcaption></figure>
+<p><span class="tx">总之？将这9个数字当成参数去学习。</span><span class="ts">07:20</span></p>
+<p><span class="tx">是计算机视觉里的一个有用的想法。</span><span class="ts">07:23</span></p>
+<p><span class="tx">在本课程本周销后的课程里我们会讲到具体的细节。</span><span class="ts">07:27</span></p>
+<p><span class="tx">你将会学习如何通过反向传播来学习这9个数字。</span><span class="ts">07:32</span></p>
+<p><span class="tx">但首先？我们先讲讲。</span><span class="ts">07:37</span></p>
+<p><span class="tx">基本的卷积运算的一些细节和变化。</span><span class="ts">07:40</span></p>
+<p><span class="tx">在接下来的两个视频里？我想与大家讨论如何使用补白（padding）。</span><span class="ts">07:42</span></p>
+<p><span class="tx">和不同的步幅。</span><span class="ts">07:47</span></p>
+<p><span class="tx">这两个是卷积神经网络的卷积底层架构。</span><span class="ts">07:49</span></p>
+<p><span class="tx">非常重要的组成部分。</span><span class="ts">07:53</span></p>
+<p><span class="tx">让我们继续下一期教程。</span><span class="ts">07:56</span></p>
+</main>
+<nav class="pager"><a href="P102.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P104.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 111 个带时间戳的段落、82 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P102.html" title="上一讲">↑</a><a href="P104.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

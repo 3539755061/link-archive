@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 114 讲 2.4 残差网络为什么有用 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程四 卷积神经网络</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 114 讲 2.4 残差网络为什么有用</h1>
+<p class="lead"><span>课程四 卷积神经网络</span><span>第二周</span><span>9:12</span><span>分 P 114</span><span>120 段</span><span>87 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P113.html">← 上一讲</a><span class="mid">第 114 / 184 讲</span><a class="next" href="P115.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">那么为什么 ResNets 这么好用呢？</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P114/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">让我们通过一个例子来说明为什么 ResNets 工作得这么好。</span><span class="ts">00:03</span></p>
+<p><span class="tx">至少在这个意义上，你可以让他们更加深入，而又没有真正地。</span><span class="ts">00:08</span></p>
+<p><span class="tx">损害你最起码能让他们在训练集上好好工作的能力。</span><span class="ts">00:13</span></p>
+<p><span class="tx">你应该已经从这个课程系列的第三门课理解到。</span><span class="ts">00:18</span></p>
+<p><span class="tx">在训练集上的出色表现通常是。</span><span class="ts">00:23</span></p>
+<p><span class="tx">你出色地控制你在训练集上的深度的前提条件。</span><span class="ts">00:26</span></p>
+<p><span class="tx">所以训练 ResNet 使其能对付。</span><span class="ts">00:30</span></p>
+<p><span class="tx">训练集是第一步。我们来看一个例子。</span><span class="ts">00:34</span></p>
+<figure class="shot"><img src="img/P114/kf002.jpg" alt="画面 00:38" loading="lazy"><figcaption>画面 00:38</figcaption></figure>
+<p><span class="tx">从上一集视频中我们看到，如果你设计了更深层的网络。</span><span class="ts">00:39</span></p>
+<figure class="shot"><img src="img/P114/kf003.jpg" alt="画面 00:41" loading="lazy"><figcaption>画面 00:41</figcaption></figure>
+<p><span class="tx">它会使得你用训练集训练神经网络的能力下降。</span><span class="ts">00:44</span></p>
+<figure class="shot"><img src="img/P114/kf004.jpg" alt="画面 00:46" loading="lazy"><figcaption>画面 00:46</figcaption></figure>
+<p><span class="tx">这也是为什么有时你不希望有太深层的神经网络。</span><span class="ts">00:50</span></p>
+<figure class="shot"><img src="img/P114/kf005.jpg" alt="画面 00:52" loading="lazy"><figcaption>画面 00:52</figcaption></figure>
+<p><span class="tx">但当你训 l 练 ResNet 的时候就不一样了。</span><span class="ts">00:54</span></p>
+<figure class="shot"><img src="img/P114/kf006.jpg" alt="画面 00:56" loading="lazy"><figcaption>画面 00:56</figcaption></figure>
+<p><span class="tx">我们来看个例子。</span><span class="ts">00:59</span></p>
+<figure class="shot"><img src="img/P114/kf007.jpg" alt="画面 01:01" loading="lazy"><figcaption>画面 01:01</figcaption></figure>
+<p><span class="tx">如果你有 X 作为输入。</span><span class="ts">01:02</span></p>
+<p><span class="tx">输入到某个大型神经网络，并输出 a[1]。</span><span class="ts">01:05</span></p>
+<figure class="shot"><img src="img/P114/kf008.jpg" alt="画面 01:07" loading="lazy"><figcaption>画面 01:07</figcaption></figure>
+<p><span class="tx">如果在这里你要调整。</span><span class="ts">01:11</span></p>
+<figure class="shot"><img src="img/P114/kf009.jpg" alt="画面 01:13" loading="lazy"><figcaption>画面 01:13</figcaption></figure>
+<p><span class="tx">神经网络使其层数更深一点。</span><span class="ts">01:15</span></p>
+<p><span class="tx">我们将要再额外增加几层。</span><span class="ts">01:23</span></p>
+<p><span class="tx">先加一层，然后再一层。</span><span class="ts">01:29</span></p>
+<figure class="shot"><img src="img/P114/kf010.jpg" alt="画面 01:31" loading="lazy"><figcaption>画面 01:31</figcaption></figure>
+<p><span class="tx">我们把这个做成 ResNet 块。</span><span class="ts">01:39</span></p>
+<p><span class="tx">一个有着快捷路径的残差块。</span><span class="ts">01:41</span></p>
+<p><span class="tx">为了证明我们的观点。</span><span class="ts">01:47</span></p>
+<p><span class="tx">在这整个神经网络中我们用 Relu 激活函数。</span><span class="ts">01:48</span></p>
+<figure class="shot"><img src="img/P114/kf011.jpg" alt="画面 01:50" loading="lazy"><figcaption>画面 01:50</figcaption></figure>
+<p><span class="tx">那么所有激活（a）都将会大于等于0。</span><span class="ts">01:53</span></p>
+<figure class="shot"><img src="img/P114/kf012.jpg" alt="画面 01:55" loading="lazy"><figcaption>画面 01:55</figcaption></figure>
+<p><span class="tx">除了某些特定的输入 X。</span><span class="ts">01:59</span></p>
+<figure class="shot"><img src="img/P114/kf013.jpg" alt="画面 02:01" loading="lazy"><figcaption>画面 02:01</figcaption></figure>
+<p><span class="tx">因为激活输出的数只会是0或者正数。</span><span class="ts">02:02</span></p>
+<figure class="shot"><img src="img/P114/kf014.jpg" alt="画面 02:04" loading="lazy"><figcaption>画面 02:04</figcaption></figure>
+<p><span class="tx">现在我们来看 a【l+2]会是什么。</span><span class="ts">02:08</span></p>
+<figure class="shot"><img src="img/P114/kf015.jpg" alt="画面 02:10" loading="lazy"><figcaption>画面 02:10</figcaption></figure>
+<p><span class="tx">从之前的视频复制相同的表达式。</span><span class="ts">02:11</span></p>
+<figure class="shot"><img src="img/P114/kf016.jpg" alt="画面 02:13" loading="lazy"><figcaption>画面 02:13</figcaption></figure>
+<figure class="shot"><img src="img/P114/kf017.jpg" alt="画面 02:17" loading="lazy"><figcaption>画面 02:17</figcaption></figure>
+<p><span class="tx">再加上 a[心，这里加入的 a[山]。</span><span class="ts">02:22</span></p>
+<p><span class="tx">来自于我们之前添加的跳跃连接。</span><span class="ts">02:27</span></p>
+<figure class="shot"><img src="img/P114/kf018.jpg" alt="画面 02:29" loading="lazy"><figcaption>画面 02:29</figcaption></figure>
+<p><span class="tx">如果我们将其展开。</span><span class="ts">02:32</span></p>
+<p><span class="tx">就等于。</span><span class="ts">02:34</span></p>
+<figure class="shot"><img src="img/P114/kf019.jpg" alt="画面 02:34" loading="lazy"><figcaption>画面 02:34</figcaption></figure>
+<p><span class="tx">这里要注意一下，如果你这里用远离 K 的 L2正则化（regularisation）。</span><span class="ts">02:49</span></p>
+<figure class="shot"><img src="img/P114/kf020.jpg" alt="画面 02:51" loading="lazy"><figcaption>画面 02:51</figcaption></figure>
+<p><span class="tx">这将会减小 w[l+21的值。</span><span class="ts">02:54</span></p>
+<figure class="shot"><img src="img/P114/kf021.jpg" alt="画面 02:56" loading="lazy"><figcaption>画面 02:56</figcaption></figure>
+<p><span class="tx">如果你应用正则化于 b 的话也会导致 b 值减小。</span><span class="ts">02:59</span></p>
+<figure class="shot"><img src="img/P114/kf022.jpg" alt="画面 03:01" loading="lazy"><figcaption>画面 03:01</figcaption></figure>
+<p><span class="tx">尽管我觉得在现实中有时候并不总是需要应用于 b。</span><span class="ts">03:03</span></p>
+<figure class="shot"><img src="img/P114/kf023.jpg" alt="画面 03:05" loading="lazy"><figcaption>画面 03:05</figcaption></figure>
+<p><span class="tx">但在这里 w 才是最需要关注的项。</span><span class="ts">03:07</span></p>
+<figure class="shot"><img src="img/P114/kf024.jpg" alt="画面 03:09" loading="lazy"><figcaption>画面 03:09</figcaption></figure>
+<p><span class="tx">同时我们假设 b［+2]也等于0。</span><span class="ts">03:17</span></p>
+<p><span class="tx">那么这里所有的项都会消失因为它们都等于0。</span><span class="ts">03:21</span></p>
+<figure class="shot"><img src="img/P114/kf025.jpg" alt="画面 03:23" loading="lazy"><figcaption>画面 03:23</figcaption></figure>
+<p><span class="tx">就等于 a 心]，因为我们假设我们使用激活函数的值。</span><span class="ts">03:28</span></p>
+<figure class="shot"><img src="img/P114/kf026.jpg" alt="画面 03:30" loading="lazy"><figcaption>画面 03:30</figcaption></figure>
+<p><span class="tx">所有激活都不是负数，人。</span><span class="ts">03:37</span></p>
+<figure class="shot"><img src="img/P114/kf027.jpg" alt="画面 03:39" loading="lazy"><figcaption>画面 03:39</figcaption></figure>
+<p><span class="tx">那么 g（a[])会是对于非负数，人。</span><span class="ts">03:40</span></p>
+<figure class="shot"><img src="img/P114/kf028.jpg" alt="画面 03:42" loading="lazy"><figcaption>画面 03:42</figcaption></figure>
+<p><span class="tx">所以你就重新得到了 a[]。</span><span class="ts">03:44</span></p>
+<p><span class="tx">T 门这意味着残差块比较容易学习恒等函数。C 人。</span><span class="ts">03:47</span></p>
+<figure class="shot"><img src="img/P114/kf029.jpg" alt="画面 03:49" loading="lazy"><figcaption>画面 03:49</figcaption></figure>
+<p><span class="tx">T 文门由于这个跳跃连接也很容易得到 a[+2]等于 a[l]。</span><span class="ts">03:57</span></p>
+<figure class="shot"><img src="img/P114/kf030.jpg" alt="画面 03:59" loading="lazy"><figcaption>画面 03:59</figcaption></figure>
+<p><span class="tx">T 门这意味着将这两层加入到你的神经网络，人。</span><span class="ts">04:04</span></p>
+<figure class="shot"><img src="img/P114/kf031.jpg" alt="画面 04:06" loading="lazy"><figcaption>画面 04:06</figcaption></figure>
+<p><span class="tx">与上面这个没有这两层的网络相比。</span><span class="ts">04:09</span></p>
+<figure class="shot"><img src="img/P114/kf032.jpg" alt="画面 04:11" loading="lazy"><figcaption>画面 04:11</figcaption></figure>
+<p><span class="tx">并不会非常影响神经网络的能力。</span><span class="ts">04:12</span></p>
+<figure class="shot"><img src="img/P114/kf033.jpg" alt="画面 04:14" loading="lazy"><figcaption>画面 04:14</figcaption></figure>
+<p><span class="tx">因为对于它来说学习恒等函数非常容易。</span><span class="ts">04:17</span></p>
+<figure class="shot"><img src="img/P114/kf034.jpg" alt="画面 04:19" loading="lazy"><figcaption>画面 04:19</figcaption></figure>
+<p><span class="tx">T 文门只需要复制 a[山]到 a[+2]，即便它中间有额外两层。</span><span class="ts">04:21</span></p>
+<figure class="shot"><img src="img/P114/kf035.jpg" alt="画面 04:23" loading="lazy"><figcaption>画面 04:23</figcaption></figure>
+<p><span class="tx">所以这就是为什么添加这额外的两层。</span><span class="ts">04:27</span></p>
+<figure class="shot"><img src="img/P114/kf036.jpg" alt="画面 04:29" loading="lazy"><figcaption>画面 04:29</figcaption></figure>
+<p><span class="tx">这个残差块到大型神经网络。</span><span class="ts">04:31</span></p>
+<figure class="shot"><img src="img/P114/kf037.jpg" alt="画面 04:33" loading="lazy"><figcaption>画面 04:33</figcaption></figure>
+<p><span class="tx">T 门中间或者尾部并不会影响神经网络的表现。</span><span class="ts">04:35</span></p>
+<figure class="shot"><img src="img/P114/kf038.jpg" alt="画面 04:37" loading="lazy"><figcaption>画面 04:37</figcaption></figure>
+<p><span class="tx">T 文门当然我们的目标并不只是维持原有的表现。</span><span class="ts">04:41</span></p>
+<figure class="shot"><img src="img/P114/kf039.jpg" alt="画面 04:43" loading="lazy"><figcaption>画面 04:43</figcaption></figure>
+<p><span class="tx">T 文门而是帮助获得更好的表现，你可以想象当。</span><span class="ts">04:44</span></p>
+<figure class="shot"><img src="img/P114/kf040.jpg" alt="画面 04:46" loading="lazy"><figcaption>画面 04:46</figcaption></figure>
+<p><span class="tx">T 了这里所有项都学习到有意义的东西的话。</span><span class="ts">04:49</span></p>
+<figure class="shot"><img src="img/P114/kf041.jpg" alt="画面 04:51" loading="lazy"><figcaption>画面 04:51</figcaption></figure>
+<p><span class="tx">T 了可能要比学习恒等函数更好。</span><span class="ts">04:52</span></p>
+<figure class="shot"><img src="img/P114/kf042.jpg" alt="画面 04:54" loading="lazy"><figcaption>画面 04:54</figcaption></figure>
+<p><span class="tx">T 门而有极多层的神经网络里比较深层的平织网在没有。</span><span class="ts">04:56</span></p>
+<figure class="shot"><img src="img/P114/kf043.jpg" alt="画面 04:58" loading="lazy"><figcaption>画面 04:58</figcaption></figure>
+<p><span class="tx">T 文门这些残茶块代表的跳跃连接情况下，容易出错的地方是。</span><span class="ts">05:01</span></p>
+<figure class="shot"><img src="img/P114/kf044.jpg" alt="画面 05:03" loading="lazy"><figcaption>画面 05:03</figcaption></figure>
+<p><span class="tx">T 了当你的神经网络越来越深层。</span><span class="ts">05:04</span></p>
+<figure class="shot"><img src="img/P114/kf045.jpg" alt="画面 05:06" loading="lazy"><figcaption>画面 05:06</figcaption></figure>
+<p><span class="tx">T 门它就很难选择参数来学习。</span><span class="ts">05:07</span></p>
+<figure class="shot"><img src="img/P114/kf046.jpg" alt="画面 05:09" loading="lazy"><figcaption>画面 05:09</figcaption></figure>
+<p><span class="tx">T 门即便是恒等函数也很难，这也是为什么。</span><span class="ts">05:11</span></p>
+<figure class="shot"><img src="img/P114/kf047.jpg" alt="画面 05:13" loading="lazy"><figcaption>画面 05:13</figcaption></figure>
+<p><span class="tx">有很多层数会使你的结果更糟而不是更好。</span><span class="ts">05:15</span></p>
+<figure class="shot"><img src="img/P114/kf048.jpg" alt="画面 05:17" loading="lazy"><figcaption>画面 05:17</figcaption></figure>
+<p><span class="tx">我认为残差块网络有效的主要原因是。</span><span class="ts">05:19</span></p>
+<figure class="shot"><img src="img/P114/kf049.jpg" alt="画面 05:21" loading="lazy"><figcaption>画面 05:21</figcaption></figure>
+<p><span class="tx">这些额外层学习起恒等函数非常简单。</span><span class="ts">05:23</span></p>
+<figure class="shot"><img src="img/P114/kf050.jpg" alt="画面 05:25" loading="lazy"><figcaption>画面 05:25</figcaption></figure>
+<p><span class="tx">T 文门你几乎总能保证它不会影响总体的表现。</span><span class="ts">05:27</span></p>
+<figure class="shot"><img src="img/P114/kf051.jpg" alt="画面 05:29" loading="lazy"><figcaption>画面 05:29</figcaption></figure>
+<p><span class="tx">甚至许多时候幸运的话可以提升网络的表现。</span><span class="ts">05:31</span></p>
+<figure class="shot"><img src="img/P114/kf052.jpg" alt="画面 05:33" loading="lazy"><figcaption>画面 05:33</figcaption></figure>
+<p><span class="tx">至少有个合理的底线。</span><span class="ts">05:36</span></p>
+<figure class="shot"><img src="img/P114/kf053.jpg" alt="画面 05:38" loading="lazy"><figcaption>画面 05:38</figcaption></figure>
+<p><span class="tx">T 了不会影响其表现，然后梯度下降从这里开始可以改善最终的结果。</span><span class="ts">05:40</span></p>
+<figure class="shot"><img src="img/P114/kf054.jpg" alt="画面 05:42" loading="lazy"><figcaption>画面 05:42</figcaption></figure>
+<p><span class="tx">残差网络的另一个值得讨论的细节是。</span><span class="ts">05:45</span></p>
+<p><span class="tx">T 门在这一项中。</span><span class="ts">05:47</span></p>
+<figure class="shot"><img src="img/P114/kf055.jpg" alt="画面 05:49" loading="lazy"><figcaption>画面 05:49</figcaption></figure>
+<p><span class="tx">我们是在假定 z[l+2]和 a[]是在同一维度的。</span><span class="ts">05:51</span></p>
+<figure class="shot"><img src="img/P114/kf056.jpg" alt="画面 05:53" loading="lazy"><figcaption>画面 05:53</figcaption></figure>
+<p><span class="tx">所以你将会看到再 ResNet 中许多相同卷积的应用。</span><span class="ts">05:55</span></p>
+<figure class="shot"><img src="img/P114/kf057.jpg" alt="画面 05:57" loading="lazy"><figcaption>画面 05:57</figcaption></figure>
+<p><span class="tx">因此这里的维度。</span><span class="ts">06:02</span></p>
+<p><span class="tx">或者是输出层的维度相同。23和这里。</span><span class="ts">06:04</span></p>
+<figure class="shot"><img src="img/P114/kf058.jpg" alt="画面 06:06" loading="lazy"><figcaption>画面 06:06</figcaption></figure>
+<p><span class="tx">T 文门所以我们可以做这个快捷圈的连接。</span><span class="ts">06:09</span></p>
+<figure class="shot"><img src="img/P114/kf059.jpg" alt="画面 06:11" loading="lazy"><figcaption>画面 06:11</figcaption></figure>
+<p><span class="tx">T 文门因为相同的卷积会保留维度。</span><span class="ts">06:13</span></p>
+<figure class="shot"><img src="img/P114/kf060.jpg" alt="画面 06:15" loading="lazy"><figcaption>画面 06:15</figcaption></figure>
+<p><span class="tx">T 门也使你运算这个快捷圈。</span><span class="ts">06:16</span></p>
+<p><span class="tx">T 文门变得更方便，再运算这两个相同维度矢量的和。人。</span><span class="ts">06:20</span></p>
+<figure class="shot"><img src="img/P114/kf061.jpg" alt="画面 06:22" loading="lazy"><figcaption>画面 06:22</figcaption></figure>
+<p><span class="tx">T 文门如果输入和输出有不同的维度，比如这个例子。</span><span class="ts">06:26</span></p>
+<figure class="shot"><img src="img/P114/kf062.jpg" alt="画面 06:28" loading="lazy"><figcaption>画面 06:28</figcaption></figure>
+<p><span class="tx">T 文门如果这里是128维。</span><span class="ts">06:31</span></p>
+<figure class="shot"><img src="img/P114/kf063.jpg" alt="画面 06:33" loading="lazy"><figcaption>画面 06:33</figcaption></figure>
+<p><span class="tx">你需要做的是增加一个额外的矩阵，称它为 Ws，人。</span><span class="ts">06:41</span></p>
+<figure class="shot"><img src="img/P114/kf064.jpg" alt="画面 06:43" loading="lazy"><figcaption>画面 06:43</figcaption></figure>
+<p><span class="tx">那么这里 Ws 将会是一个256*128尺寸的矩阵。</span><span class="ts">06:47</span></p>
+<figure class="shot"><img src="img/P114/kf065.jpg" alt="画面 06:49" loading="lazy"><figcaption>画面 06:49</figcaption></figure>
+<p><span class="tx">使得 Ws 乘以 a[山1变为256维。</span><span class="ts">06:55</span></p>
+<figure class="shot"><img src="img/P114/kf066.jpg" alt="画面 06:57" loading="lazy"><figcaption>画面 06:57</figcaption></figure>
+<p><span class="tx">这时这边的加法运算。</span><span class="ts">07:00</span></p>
+<p><span class="tx">的矢量尺寸都为256维了，与此同时对于 Ws 你可以做一！些其他的事情，人。</span><span class="ts">07:02</span></p>
+<figure class="shot"><img src="img/P114/kf067.jpg" alt="画面 07:04" loading="lazy"><figcaption>画面 07:04</figcaption></figure>
+<p><span class="tx">它可以是一个包含已学习到的参数的矩阵。</span><span class="ts">07:06</span></p>
+<p><span class="tx">它可以是一个固定的矩阵。</span><span class="ts">07:08</span></p>
+<figure class="shot"><img src="img/P114/kf068.jpg" alt="画面 07:10" loading="lazy"><figcaption>画面 07:10</figcaption></figure>
+<p><span class="tx">其中包含许多0的项，即除了 a[]以外。</span><span class="ts">07:11</span></p>
+<p><span class="tx">T 文门由0来填满256维。这两种办法我觉得都会有效。C 人。</span><span class="ts">07:14</span></p>
+<figure class="shot"><img src="img/P114/kf069.jpg" alt="画面 07:16" loading="lazy"><figcaption>画面 07:16</figcaption></figure>
+<p><span class="tx">最后，让我们来看看 ResNet 在图像上的应用。</span><span class="ts">07:20</span></p>
+<figure class="shot"><img src="img/P114/kf070.jpg" alt="画面 07:22" loading="lazy"><figcaption>画面 07:22</figcaption></figure>
+<p><span class="tx">这些是我从 Harlow 文献中拿来的图像。</span><span class="ts">07:24</span></p>
+<figure class="shot"><img src="img/P114/kf071.jpg" alt="画面 07:26" loading="lazy"><figcaption>画面 07:26</figcaption></figure>
+<p><span class="tx">这是一个平铺网络的例子，在其中你输入一张图像。</span><span class="ts">07:28</span></p>
+<figure class="shot"><img src="img/P114/kf072.jpg" alt="画面 07:30" loading="lazy"><figcaption>画面 07:30</figcaption></figure>
+<p><span class="tx">然后有一系列卷基层。</span><span class="ts">07:36</span></p>
+<figure class="shot"><img src="img/P114/kf073.jpg" alt="画面 07:38" loading="lazy"><figcaption>画面 07:38</figcaption></figure>
+<p><span class="tx">直到最终你有一个 softmax 输出。</span><span class="ts">07:40</span></p>
+<figure class="shot"><img src="img/P114/kf074.jpg" alt="画面 07:42" loading="lazy"><figcaption>画面 07:42</figcaption></figure>
+<p><span class="tx">要把这个变成 ResNet。</span><span class="ts">07:45</span></p>
+<p><span class="tx">你需要添加那些额外的跳跃连接。</span><span class="ts">07:46</span></p>
+<figure class="shot"><img src="img/P114/kf075.jpg" alt="画面 07:49" loading="lazy"><figcaption>画面 07:49</figcaption></figure>
+<p><span class="tx">我只提及一小些细节。</span><span class="ts">07:51</span></p>
+<p><span class="tx">这里有许多3*3卷积，其中大部分。</span><span class="ts">07:54</span></p>
+<figure class="shot"><img src="img/P114/kf076.jpg" alt="画面 07:56" loading="lazy"><figcaption>画面 07:56</figcaption></figure>
+<p><span class="tx">都是相同的3*3卷积了 x 了。</span><span class="ts">07:58</span></p>
+<figure class="shot"><img src="img/P114/kf077.jpg" alt="画面 08:00" loading="lazy"><figcaption>画面 08:00</figcaption></figure>
+<p><span class="tx">这也是为什么你需要做相同维度矢量的相加。</span><span class="ts">08:02</span></p>
+<figure class="shot"><img src="img/P114/kf078.jpg" alt="画面 08:04" loading="lazy"><figcaption>画面 08:04</figcaption></figure>
+<p><span class="tx">所以与其说是相互充分连接的层。</span><span class="ts">08:06</span></p>
+<figure class="shot"><img src="img/P114/kf079.jpg" alt="画面 08:08" loading="lazy"><figcaption>画面 08:08</figcaption></figure>
+<p><span class="tx">还不如说这些是卷基层，但由于它们是相同的卷基层。</span><span class="ts">08:09</span></p>
+<figure class="shot"><img src="img/P114/kf080.jpg" alt="画面 08:11" loading="lazy"><figcaption>画面 08:11</figcaption></figure>
+<p><span class="tx">这里的维度相同，因此 z[+2]+a[山]相加的算数得以成立。</span><span class="ts">08:12</span></p>
+<figure class="shot"><img src="img/P114/kf081.jpg" alt="画面 08:14" loading="lazy"><figcaption>画面 08:14</figcaption></figure>
+<p><span class="tx">和你之前见过的许多 ResNet 相同的是。</span><span class="ts">08:22</span></p>
+<figure class="shot"><img src="img/P114/kf082.jpg" alt="画面 08:24" loading="lazy"><figcaption>画面 08:24</figcaption></figure>
+<p><span class="tx">你有一堆卷基层，然后。</span><span class="ts">08:26</span></p>
+<figure class="shot"><img src="img/P114/kf083.jpg" alt="画面 08:28" loading="lazy"><figcaption>画面 08:28</figcaption></figure>
+<p><span class="tx">偶尔有池化层或者类似池化的层。</span><span class="ts">08:30</span></p>
+<figure class="shot"><img src="img/P114/kf084.jpg" alt="画面 08:32" loading="lazy"><figcaption>画面 08:32</figcaption></figure>
+<p><span class="tx">每当这些事情发生时。</span><span class="ts">08:35</span></p>
+<p><span class="tx">你可以用我们之前提到的方法调整维度。</span><span class="ts">08:37</span></p>
+<figure class="shot"><img src="img/P114/kf085.jpg" alt="画面 08:39" loading="lazy"><figcaption>画面 08:39</figcaption></figure>
+<p><span class="tx">你可以用矩阵 WS。</span><span class="ts">08:43</span></p>
+<p><span class="tx">然后在这些网络中常见的是。</span><span class="ts">08:45</span></p>
+<figure class="shot"><img src="img/P114/kf086.jpg" alt="画面 08:47" loading="lazy"><figcaption>画面 08:47</figcaption></figure>
+<p><span class="tx">然后在最后你会有。</span><span class="ts">08:51</span></p>
+<p><span class="tx">个充分连接的层来最终用 softmax 来做出预测。</span><span class="ts">08:53</span></p>
+<figure class="shot"><img src="img/P114/kf087.jpg" alt="画面 08:55" loading="lazy"><figcaption>画面 08:55</figcaption></figure>
+<p><span class="tx">那么这就是 ResNet 了。</span><span class="ts">08:57</span></p>
+<p><span class="tx">接下来，会是一个非常有趣的概念。</span><span class="ts">08:59</span></p>
+<p><span class="tx">其中用到有1*1过滤，1*1卷积。</span><span class="ts">09:03</span></p>
+<p><span class="tx">的神经网络。</span><span class="ts">09:06</span></p>
+<p><span class="tx">所以什么是1*1卷积？如何使用它？</span><span class="ts">09:08</span></p>
+<p><span class="tx">我们会在下一个视频中提到。</span><span class="ts">09:11</span></p>
+</main>
+<nav class="pager"><a href="P113.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P115.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 120 个带时间戳的段落、87 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P113.html" title="上一讲">↑</a><a href="P115.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

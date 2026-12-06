@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 57 讲 1.14 关于梯度检验实现的须知 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 改善深层神经网络</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 57 讲 1.14 关于梯度检验实现的须知</h1>
+<p class="lead"><span>课程二 改善深层神经网络</span><span>第一周</span><span>5:18</span><span>分 P 57</span><span>74 段</span><span>59 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P056.html">← 上一讲</a><span class="mid">第 57 / 184 讲</span><a class="next" href="P058.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">在上一个视频中你已经了解了有关梯度检验的知识。</span><span class="ts">00:01</span></p>
+<p><span class="tx">在这个视频中我想向你展示一些实用的技巧。</span><span class="ts">00:04</span></p>
+<p><span class="tx">以及有关如何在你的神经网络中运用这些技巧的一些注意事项。</span><span class="ts">00:07</span></p>
+<figure class="shot"><img src="img/P057/kf001.jpg" alt="画面 00:10" loading="lazy"><figcaption>画面 00:10</figcaption></figure>
+<p><span class="tx">首先不要在训练中使用梯度检验而是仅仅在调试时使用。</span><span class="ts">00:11</span></p>
+<figure class="shot"><img src="img/P057/kf002.jpg" alt="画面 00:13" loading="lazy"><figcaption>画面 00:13</figcaption></figure>
+<figure class="shot"><img src="img/P057/kf003.jpg" alt="画面 00:17" loading="lazy"><figcaption>画面 00:17</figcaption></figure>
+<p><span class="tx">计算当取所有值的情况这是一个非常慢的计算过程。</span><span class="ts">00:20</span></p>
+<figure class="shot"><img src="img/P057/kf004.jpg" alt="画面 00:22" loading="lazy"><figcaption>画面 00:22</figcaption></figure>
+<p><span class="tx">所以当运用梯度下降时你会运用反向传播来计算 de。</span><span class="ts">00:23</span></p>
+<figure class="shot"><img src="img/P057/kf005.jpg" alt="画面 00:25" loading="lazy"><figcaption>画面 00:25</figcaption></figure>
+<p><span class="tx">也就是运用反向传播来计算导数。</span><span class="ts">00:27</span></p>
+<figure class="shot"><img src="img/P057/kf006.jpg" alt="画面 00:29" loading="lazy"><figcaption>画面 00:29</figcaption></figure>
+<p><span class="tx">只有当你在调试时你才会需要计算这个。</span><span class="ts">00:30</span></p>
+<figure class="shot"><img src="img/P057/kf007.jpg" alt="画面 00:32" loading="lazy"><figcaption>画面 00:32</figcaption></figure>
+<p><span class="tx">来保证它与 de 足够接近。</span><span class="ts">00:33</span></p>
+<p><span class="tx">但当你完成后你需要关掉梯度检验。</span><span class="ts">00:35</span></p>
+<figure class="shot"><img src="img/P057/kf008.jpg" alt="画面 00:37" loading="lazy"><figcaption>画面 00:37</figcaption></figure>
+<p><span class="tx">别在每一次进行梯度下降送代的时候都运行梯度检验。</span><span class="ts">00:38</span></p>
+<p><span class="tx">因为这是在是太慢了。</span><span class="ts">00:40</span></p>
+<p><span class="tx">第二如果一个算法没有通过梯度检验你需要检查它的组成。</span><span class="ts">00:42</span></p>
+<figure class="shot"><img src="img/P057/kf009.jpg" alt="画面 00:44" loading="lazy"><figcaption>画面 00:44</figcaption></figure>
+<p><span class="tx">检查每一个组成成分尝试找出漏洞。</span><span class="ts">00:46</span></p>
+<p><span class="tx">我的意思是如果 d（eapprox）与 de 差距很大的话。</span><span class="ts">00:48</span></p>
+<figure class="shot"><img src="img/P057/kf010.jpg" alt="画面 00:50" loading="lazy"><figcaption>画面 00:50</figcaption></figure>
+<p><span class="tx">我会这么做检查不同的值看看哪些。</span><span class="ts">00:53</span></p>
+<figure class="shot"><img src="img/P057/kf011.jpg" alt="画面 00:55" loading="lazy"><figcaption>画面 00:55</figcaption></figure>
+<p><span class="tx">d（eapprox)的值与 de 的值差距最大。</span><span class="ts">00:58</span></p>
+<figure class="shot"><img src="img/P057/kf012.jpg" alt="画面 01:00" loading="lazy"><figcaption>画面 01:00</figcaption></figure>
+<p><span class="tx">举个例子如果你发现某些日或者 de 的值。</span><span class="ts">01:03</span></p>
+<figure class="shot"><img src="img/P057/kf013.jpg" alt="画面 01:05" loading="lazy"><figcaption>画面 01:05</figcaption></figure>
+<p><span class="tx">差距非常大这与某一层或某些层的 db（l）有关。</span><span class="ts">01:07</span></p>
+<figure class="shot"><img src="img/P057/kf014.jpg" alt="画面 01:09" loading="lazy"><figcaption>画面 01:09</figcaption></figure>
+<p><span class="tx">但是 dw 的组成又很接近。</span><span class="ts">01:12</span></p>
+<figure class="shot"><img src="img/P057/kf015.jpg" alt="画面 01:14" loading="lazy"><figcaption>画面 01:14</figcaption></figure>
+<p><span class="tx">记得我们说过 theta 的不同组成与。</span><span class="ts">01:17</span></p>
+<figure class="shot"><img src="img/P057/kf016.jpg" alt="画面 01:19" loading="lazy"><figcaption>画面 01:19</figcaption></figure>
+<p><span class="tx">b 和 w 的不同组成有关。</span><span class="ts">01:21</span></p>
+<p><span class="tx">当你发现这点时那么你也许会发现漏洞。</span><span class="ts">01:22</span></p>
+<figure class="shot"><img src="img/P057/kf017.jpg" alt="画面 01:24" loading="lazy"><figcaption>画面 01:24</figcaption></figure>
+<p><span class="tx">就在你计算 db 的方法中即参数 b 的导数。</span><span class="ts">01:26</span></p>
+<figure class="shot"><img src="img/P057/kf018.jpg" alt="画面 01:28" loading="lazy"><figcaption>画面 01:28</figcaption></figure>
+<p><span class="tx">类似地反之亦同如果你发现这两个数相距非常远。</span><span class="ts">01:31</span></p>
+<figure class="shot"><img src="img/P057/kf019.jpg" alt="画面 01:33" loading="lazy"><figcaption>画面 01:33</figcaption></figure>
+<p><span class="tx">d（eapprox)的值与 de 差距非常大。</span><span class="ts">01:36</span></p>
+<figure class="shot"><img src="img/P057/kf020.jpg" alt="画面 01:38" loading="lazy"><figcaption>画面 01:38</figcaption></figure>
+<p><span class="tx">你会发现所有的原因都来自于某一层中的 dw。</span><span class="ts">01:40</span></p>
+<figure class="shot"><img src="img/P057/kf021.jpg" alt="画面 01:42" loading="lazy"><figcaption>画面 01:42</figcaption></figure>
+<p><span class="tx">这也许能帮你找到漏洞的位置。</span><span class="ts">01:45</span></p>
+<figure class="shot"><img src="img/P057/kf022.jpg" alt="画面 01:47" loading="lazy"><figcaption>画面 01:47</figcaption></figure>
+<p><span class="tx">这也许不能总是让你马上找到漏洞的位置。</span><span class="ts">01:49</span></p>
+<figure class="shot"><img src="img/P057/kf023.jpg" alt="画面 01:51" loading="lazy"><figcaption>画面 01:51</figcaption></figure>
+<p><span class="tx">但是有时候它能帮助你猜测你需要在哪里找到漏洞。</span><span class="ts">01:52</span></p>
+<figure class="shot"><img src="img/P057/kf024.jpg" alt="画面 01:54" loading="lazy"><figcaption>画面 01:54</figcaption></figure>
+<p><span class="tx">下一个当你在进行梯度检验时。</span><span class="ts">01:57</span></p>
+<figure class="shot"><img src="img/P057/kf025.jpg" alt="画面 01:59" loading="lazy"><figcaption>画面 01:59</figcaption></figure>
+<p><span class="tx">如果你使用了正则化别忘了你的正则项。</span><span class="ts">02:00</span></p>
+<figure class="shot"><img src="img/P057/kf026.jpg" alt="画面 02:02" loading="lazy"><figcaption>画面 02:02</figcaption></figure>
+<p><span class="tx">所以你的代价函数为 J（0）等于（1/m）乘上代价的和。</span><span class="ts">02:04</span></p>
+<figure class="shot"><img src="img/P057/kf027.jpg" alt="画面 02:06" loading="lazy"><figcaption>画面 02:06</figcaption></figure>
+<p><span class="tx">加上正则项。</span><span class="ts">02:11</span></p>
+<figure class="shot"><img src="img/P057/kf028.jpg" alt="画面 02:13" loading="lazy"><figcaption>画面 02:13</figcaption></figure>
+<p><span class="tx">再加上 IW（1）II^2关于 I 求和这就是 J 的定义。</span><span class="ts">02:16</span></p>
+<figure class="shot"><img src="img/P057/kf029.jpg" alt="画面 02:18" loading="lazy"><figcaption>画面 02:18</figcaption></figure>
+<p><span class="tx">还有 de 即关于 e 的倒数。</span><span class="ts">02:23</span></p>
+<figure class="shot"><img src="img/P057/kf030.jpg" alt="画面 02:25" loading="lazy"><figcaption>画面 02:25</figcaption></figure>
+<p><span class="tx">包括这个正则项。</span><span class="ts">02:28</span></p>
+<p><span class="tx">所以你需要记住加入这个项。</span><span class="ts">02:31</span></p>
+<p><span class="tx">接下来梯度检验不能与随机失活一起使用因为在每一次的送代中。</span><span class="ts">02:33</span></p>
+<figure class="shot"><img src="img/P057/kf031.jpg" alt="画面 02:35" loading="lazy"><figcaption>画面 02:35</figcaption></figure>
+<p><span class="tx">随机失活将随机消除隐藏层单元的不同子集。</span><span class="ts">02:38</span></p>
+<figure class="shot"><img src="img/P057/kf032.jpg" alt="画面 02:40" loading="lazy"><figcaption>画面 02:40</figcaption></figure>
+<p><span class="tx">在使用随机失活进行梯度下降的过程中。</span><span class="ts">02:42</span></p>
+<figure class="shot"><img src="img/P057/kf033.jpg" alt="画面 02:44" loading="lazy"><figcaption>画面 02:44</figcaption></figure>
+<p><span class="tx">并不存在一个容易计算的代价函数。</span><span class="ts">02:46</span></p>
+<figure class="shot"><img src="img/P057/kf034.jpg" alt="画面 02:48" loading="lazy"><figcaption>画面 02:48</figcaption></figure>
+<p><span class="tx">随机失活可以被视为对于代价函数的优化。</span><span class="ts">02:49</span></p>
+<figure class="shot"><img src="img/P057/kf035.jpg" alt="画面 02:51" loading="lazy"><figcaption>画面 02:51</figcaption></figure>
+<p><span class="tx">但是这个代价函数的定义是在每一次送代中对所有。</span><span class="ts">02:53</span></p>
+<figure class="shot"><img src="img/P057/kf036.jpg" alt="画面 02:55" loading="lazy"><figcaption>画面 02:55</figcaption></figure>
+<p><span class="tx">非常大的可消除节点集进行求和。</span><span class="ts">02:58</span></p>
+<figure class="shot"><img src="img/P057/kf037.jpg" alt="画面 03:00" loading="lazy"><figcaption>画面 03:00</figcaption></figure>
+<p><span class="tx">所以这个代价函数是很难计算的。</span><span class="ts">03:01</span></p>
+<figure class="shot"><img src="img/P057/kf038.jpg" alt="画面 03:03" loading="lazy"><figcaption>画面 03:03</figcaption></figure>
+<p><span class="tx">你只需要对代价函数进行抽样。</span><span class="ts">03:05</span></p>
+<figure class="shot"><img src="img/P057/kf039.jpg" alt="画面 03:07" loading="lazy"><figcaption>画面 03:07</figcaption></figure>
+<p><span class="tx">在那些使用随机失活的集合中每次消除不同的随机集合。</span><span class="ts">03:08</span></p>
+<figure class="shot"><img src="img/P057/kf040.jpg" alt="画面 03:10" loading="lazy"><figcaption>画面 03:10</figcaption></figure>
+<p><span class="tx">所以使用梯度检验来检查。</span><span class="ts">03:12</span></p>
+<figure class="shot"><img src="img/P057/kf041.jpg" alt="画面 03:14" loading="lazy"><figcaption>画面 03:14</figcaption></figure>
+<p><span class="tx">包含了随机失活的运算是很困难的。</span><span class="ts">03:15</span></p>
+<p><span class="tx">所以我常常在使用梯度检验的同时不使用随机失活。</span><span class="ts">03:17</span></p>
+<figure class="shot"><img src="img/P057/kf042.jpg" alt="画面 03:19" loading="lazy"><figcaption>画面 03:19</figcaption></figure>
+<p><span class="tx">如果你想试试你可以把 keep-prob 和 dropout 设为1.0。</span><span class="ts">03:21</span></p>
+<figure class="shot"><img src="img/P057/kf043.jpg" alt="画面 03:23" loading="lazy"><figcaption>画面 03:23</figcaption></figure>
+<p><span class="tx">然后实行随机失活并且期望你对于随机失活的使用是正确的。</span><span class="ts">03:26</span></p>
+<figure class="shot"><img src="img/P057/kf044.jpg" alt="画面 03:28" loading="lazy"><figcaption>画面 03:28</figcaption></figure>
+<p><span class="tx">还有一些别的事情可以做比如修正那些舍弃节点的模式。</span><span class="ts">03:31</span></p>
+<figure class="shot"><img src="img/P057/kf045.jpg" alt="画面 03:33" loading="lazy"><figcaption>画面 03:33</figcaption></figure>
+<p><span class="tx">并且使用梯度检验来检查它们的模式是香正确。</span><span class="ts">03:36</span></p>
+<figure class="shot"><img src="img/P057/kf046.jpg" alt="画面 03:38" loading="lazy"><figcaption>画面 03:38</figcaption></figure>
+<p><span class="tx">但实际上我通常不这样做。</span><span class="ts">03:40</span></p>
+<figure class="shot"><img src="img/P057/kf047.jpg" alt="画面 03:42" loading="lazy"><figcaption>画面 03:42</figcaption></figure>
+<p><span class="tx">所以我的建议是关掉随机失活使用梯度检验来检查你的算法。</span><span class="ts">03:44</span></p>
+<figure class="shot"><img src="img/P057/kf048.jpg" alt="画面 03:46" loading="lazy"><figcaption>画面 03:46</figcaption></figure>
+<p><span class="tx">在没有 dropout 的情况下至少是正确的然后再打开 dropout。</span><span class="ts">03:48</span></p>
+<figure class="shot"><img src="img/P057/kf049.jpg" alt="画面 03:50" loading="lazy"><figcaption>画面 03:50</figcaption></figure>
+<figure class="shot"><img src="img/P057/kf050.jpg" alt="画面 03:55" loading="lazy"><figcaption>画面 03:55</figcaption></figure>
+<figure class="shot"><img src="img/P057/kf051.jpg" alt="画面 03:58" loading="lazy"><figcaption>画面 03:58</figcaption></figure>
+<figure class="shot"><img src="img/P057/kf052.jpg" alt="画面 04:02" loading="lazy"><figcaption>画面 04:02</figcaption></figure>
+<figure class="shot"><img src="img/P057/kf053.jpg" alt="画面 04:09" loading="lazy"><figcaption>画面 04:09</figcaption></figure>
+<p><span class="tx">Runatrandomt 许你的反向传播算法在 w 和 b 接近 o 的时候是正确的 ometraining。</span><span class="ts">04:11</span></p>
+<figure class="shot"><img src="img/P057/kf054.jpg" alt="画面 04:13" loading="lazy"><figcaption>画面 04:13</figcaption></figure>
+<figure class="shot"><img src="img/P057/kf055.jpg" alt="画面 04:18" loading="lazy"><figcaption>画面 04:18</figcaption></figure>
+<figure class="shot"><img src="img/P057/kf056.jpg" alt="画面 04:21" loading="lazy"><figcaption>画面 04:21</figcaption></figure>
+<figure class="shot"><img src="img/P057/kf057.jpg" alt="画面 04:24" loading="lazy"><figcaption>画面 04:24</figcaption></figure>
+<p><span class="tx">段时间即很小的随机初始值。</span><span class="ts">04:28</span></p>
+<figure class="shot"><img src="img/P057/kf058.jpg" alt="画面 04:30" loading="lazy"><figcaption>画面 04:30</figcaption></figure>
+<p><span class="tx">Runatrandominit 在进行几次训练的选代后再运行梯度检验。</span><span class="ts">04:34</span></p>
+<figure class="shot"><img src="img/P057/kf059.jpg" alt="画面 04:36" loading="lazy"><figcaption>画面 04:36</figcaption></figure>
+<p><span class="tx">那么这就是梯度检验的全部内容。</span><span class="ts">04:38</span></p>
+<p><span class="tx">祝贺你来到了这一周内容的最后部分。</span><span class="ts">04:40</span></p>
+<p><span class="tx">在这一周中你学会了如何设置训练集开发集和测试集。</span><span class="ts">04:43</span></p>
+<p><span class="tx">如何分析高偏差/高方差的情况以及面对高偏差或者高方差。</span><span class="ts">04:48</span></p>
+<p><span class="tx">或者同时存在高偏差和高方差的情况。</span><span class="ts">04:52</span></p>
+<p><span class="tx">你也看到了如何运用不同形式的正则化。</span><span class="ts">04:55</span></p>
+<p><span class="tx">比如 L2正则化还有对你的神经网络进行随机失活。</span><span class="ts">04:58</span></p>
+<p><span class="tx">即一些加速神经网络训练的技巧。</span><span class="ts">05:03</span></p>
+<p><span class="tx">最后是梯度检验的内容。</span><span class="ts">05:06</span></p>
+<p><span class="tx">那么我想你在这一周看了很多内容。</span><span class="ts">05:08</span></p>
+<p><span class="tx">你会在这一周的编程训练中对于这些概念获得很多的锻炼。</span><span class="ts">05:11</span></p>
+<p><span class="tx">那么祝你好运。</span><span class="ts">05:15</span></p>
+<p><span class="tx">期待在第二周的视频中再见。</span><span class="ts">05:16</span></p>
+</main>
+<nav class="pager"><a href="P056.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P058.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 74 个带时间戳的段落、59 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P056.html" title="上一讲">↑</a><a href="P058.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

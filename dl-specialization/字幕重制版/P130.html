@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 130 讲 3.7 非极大值抑制 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程四 卷积神经网络</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 130 讲 3.7 非极大值抑制</h1>
+<p class="lead"><span>课程四 卷积神经网络</span><span>第三周</span><span>8:02</span><span>分 P 130</span><span>145 段</span><span>74 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P129.html">← 上一讲</a><span class="mid">第 130 / 184 讲</span><a class="next" href="P131.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">目前所学到的目标检测问题之一是。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P130/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">你的算法或许会对同一自标有多次检测。</span><span class="ts">00:04</span></p>
+<p><span class="tx">所以与其只检测到目标一次。</span><span class="ts">00:09</span></p>
+<p><span class="tx">或许会被检测到很多次。</span><span class="ts">00:12</span></p>
+<p><span class="tx">非极大值抑制是一种让你确保。</span><span class="ts">00:14</span></p>
+<p><span class="tx">你的算法只对每个对象得到一个检测的方法。</span><span class="ts">00:17</span></p>
+<p><span class="tx">我们来举一个例子。</span><span class="ts">00:20</span></p>
+<p><span class="tx">假设你想在这张图片中检测行人。</span><span class="ts">00:22</span></p>
+<p><span class="tx">车，和摩托车。</span><span class="ts">00:24</span></p>
+<figure class="shot"><img src="img/P130/kf002.jpg" alt="画面 00:24" loading="lazy"><figcaption>画面 00:24</figcaption></figure>
+<p><span class="tx">你会在图片上放置一个网格。</span><span class="ts">00:27</span></p>
+<p><span class="tx">这是一个19乘19的网格。</span><span class="ts">00:30</span></p>
+<figure class="shot"><img src="img/P130/kf003.jpg" alt="画面 00:32" loading="lazy"><figcaption>画面 00:32</figcaption></figure>
+<p><span class="tx">现在，从技术上来说这个车只有一个中间点。</span><span class="ts">00:34</span></p>
+<figure class="shot"><img src="img/P130/kf004.jpg" alt="画面 00:36" loading="lazy"><figcaption>画面 00:36</figcaption></figure>
+<p><span class="tx">那么它应该被分配到一个网格单元中。</span><span class="ts">00:37</span></p>
+<figure class="shot"><img src="img/P130/kf005.jpg" alt="画面 00:39" loading="lazy"><figcaption>画面 00:39</figcaption></figure>
+<p><span class="tx">同样，左边的车也应该只有一个中间点。</span><span class="ts">00:40</span></p>
+<figure class="shot"><img src="img/P130/kf006.jpg" alt="画面 00:42" loading="lazy"><figcaption>画面 00:42</figcaption></figure>
+<p><span class="tx">所以技术上来说只有一个单元格预测出有一辆车。</span><span class="ts">00:43</span></p>
+<figure class="shot"><img src="img/P130/kf007.jpg" alt="画面 00:45" loading="lazy"><figcaption>画面 00:45</figcaption></figure>
+<p><span class="tx">实际中，对每一个网格，你都进行。</span><span class="ts">00:49</span></p>
+<p><span class="tx">目标分类和定位算法。</span><span class="ts">00:51</span></p>
+<figure class="shot"><img src="img/P130/kf008.jpg" alt="画面 00:53" loading="lazy"><figcaption>画面 00:53</figcaption></figure>
+<p><span class="tx">那么很有可能。</span><span class="ts">00:56</span></p>
+<p><span class="tx">这个网格被认为是车的中心点。</span><span class="ts">00:58</span></p>
+<figure class="shot"><img src="img/P130/kf009.jpg" alt="画面 00:58" loading="lazy"><figcaption>画面 00:58</figcaption></figure>
+<p><span class="tx">而这个网格可能也是。</span><span class="ts">01:02</span></p>
+<p><span class="tx">还有这个，对左边的车也是一样的。</span><span class="ts">01:03</span></p>
+<p><span class="tx">可能不仅仅是这个网格。</span><span class="ts">01:06</span></p>
+<p><span class="tx">如果这是你之前看过的测试图片。</span><span class="ts">01:08</span></p>
+<p><span class="tx">不仅仅是那个网格决定了这是一辆车。</span><span class="ts">01:10</span></p>
+<figure class="shot"><img src="img/P130/kf010.jpg" alt="画面 01:12" loading="lazy"><figcaption>画面 01:12</figcaption></figure>
+<p><span class="tx">这个网格，和这个网格，也许其他的。</span><span class="ts">01:15</span></p>
+<p><span class="tx">也会认为这是辆车。</span><span class="ts">01:17</span></p>
+<figure class="shot"><img src="img/P130/kf011.jpg" alt="画面 01:17" loading="lazy"><figcaption>画面 01:17</figcaption></figure>
+<p><span class="tx">让我们通过一个例子一步步看一下，非极大值抑制是如何工作的。</span><span class="ts">01:20</span></p>
+<figure class="shot"><img src="img/P130/kf012.jpg" alt="画面 01:22" loading="lazy"><figcaption>画面 01:22</figcaption></figure>
+<p><span class="tx">因为你对每个网格。</span><span class="ts">01:25</span></p>
+<p><span class="tx">运行图像分类和定位的算法。</span><span class="ts">01:27</span></p>
+<figure class="shot"><img src="img/P130/kf013.jpg" alt="画面 01:27" loading="lazy"><figcaption>画面 01:27</figcaption></figure>
+<p><span class="tx">在这361个网格上。</span><span class="ts">01:32</span></p>
+<p><span class="tx">有可能许多网格会举手说。</span><span class="ts">01:35</span></p>
+<figure class="shot"><img src="img/P130/kf014.jpg" alt="画面 01:37" loading="lazy"><figcaption>画面 01:37</figcaption></figure>
+<p><span class="tx">我的 Pc 值很大，即有个目标极有可能在我的网格中。</span><span class="ts">01:39</span></p>
+<figure class="shot"><img src="img/P130/kf015.jpg" alt="画面 01:41" loading="lazy"><figcaption>画面 01:41</figcaption></figure>
+<p><span class="tx">而不是有二个网格。</span><span class="ts">01:44</span></p>
+<figure class="shot"><img src="img/P130/kf016.jpg" alt="画面 01:46" loading="lazy"><figcaption>画面 01:46</figcaption></figure>
+<p><span class="tx">在这19平方，361个网格中认为他们检测到了目标。</span><span class="ts">01:48</span></p>
+<figure class="shot"><img src="img/P130/kf017.jpg" alt="画面 01:50" loading="lazy"><figcaption>画面 01:50</figcaption></figure>
+<p><span class="tx">所以，当你运行算法时。</span><span class="ts">01:52</span></p>
+<p><span class="tx">对每个目标你也许会得到多个检测结果。</span><span class="ts">01:53</span></p>
+<figure class="shot"><img src="img/P130/kf018.jpg" alt="画面 01:55" loading="lazy"><figcaption>画面 01:55</figcaption></figure>
+<p><span class="tx">所以，非极大值抑制要做的是。</span><span class="ts">01:58</span></p>
+<p><span class="tx">清理这些检测。</span><span class="ts">02:00</span></p>
+<figure class="shot"><img src="img/P130/kf019.jpg" alt="画面 02:02" loading="lazy"><figcaption>画面 02:02</figcaption></figure>
+<p><span class="tx">这样每辆车只会得到一个检测结果。</span><span class="ts">02:03</span></p>
+<p><span class="tx">而不是多个结果。</span><span class="ts">02:07</span></p>
+<p><span class="tx">因此具体来说，它要做的。</span><span class="ts">02:10</span></p>
+<p><span class="tx">首先是看一看每个检测结果的相关概率。</span><span class="ts">02:12</span></p>
+<figure class="shot"><img src="img/P130/kf020.jpg" alt="画面 02:14" loading="lazy"><figcaption>画面 02:14</figcaption></figure>
+<p><span class="tx">说到候选者 PC，尽管。</span><span class="ts">02:17</span></p>
+<p><span class="tx">在这周的作业练习中你学到一些细节。</span><span class="ts">02:19</span></p>
+<p><span class="tx">是 Pc 乘以 C1。</span><span class="ts">02:21</span></p>
+<figure class="shot"><img src="img/P130/kf021.jpg" alt="画面 02:23" loading="lazy"><figcaption>画面 02:23</figcaption></figure>
+<p><span class="tx">但现在，我们认为 Pc 为一个检测到的概率。</span><span class="ts">02:25</span></p>
+<figure class="shot"><img src="img/P130/kf022.jpg" alt="画面 02:27" loading="lazy"><figcaption>画面 02:27</figcaption></figure>
+<p><span class="tx">首先它取其中最大那个。</span><span class="ts">02:30</span></p>
+<figure class="shot"><img src="img/P130/kf023.jpg" alt="画面 02:32" loading="lazy"><figcaption>画面 02:32</figcaption></figure>
+<p><span class="tx">在这个例子中是0.9，意味着。</span><span class="ts">02:33</span></p>
+<p><span class="tx">这是我最自信的检测结果了。</span><span class="ts">02:36</span></p>
+<p><span class="tx">那么让我们标明它，认为我在这里找到一辆车。</span><span class="ts">02:38</span></p>
+<figure class="shot"><img src="img/P130/kf024.jpg" alt="画面 02:40" loading="lazy"><figcaption>画面 02:40</figcaption></figure>
+<p><span class="tx">做完这一步，非极大值抑制再看。</span><span class="ts">02:42</span></p>
+<figure class="shot"><img src="img/P130/kf025.jpg" alt="画面 02:44" loading="lazy"><figcaption>画面 02:44</figcaption></figure>
+<p><span class="tx">所有的利下的方框以及所有和你刚输入的那个结果。</span><span class="ts">02:46</span></p>
+<figure class="shot"><img src="img/P130/kf026.jpg" alt="画面 02:48" loading="lazy"><figcaption>画面 02:48</figcaption></figure>
+<p><span class="tx">有着着多重叠的，有着高 IOU 值的方形区域。</span><span class="ts">02:50</span></p>
+<p><span class="tx">你得到的产出值将被抑制。</span><span class="ts">02:52</span></p>
+<figure class="shot"><img src="img/P130/kf027.jpg" alt="画面 02:54" loading="lazy"><figcaption>画面 02:54</figcaption></figure>
+<p><span class="tx">就是那二个概率为0，6和0.7的方框。</span><span class="ts">02:55</span></p>
+<figure class="shot"><img src="img/P130/kf028.jpg" alt="画面 02:57" loading="lazy"><figcaption>画面 02:57</figcaption></figure>
+<p><span class="tx">这二个和亮蓝色的方框重叠最多。</span><span class="ts">02:59</span></p>
+<figure class="shot"><img src="img/P130/kf029.jpg" alt="画面 03:01" loading="lazy"><figcaption>画面 03:01</figcaption></figure>
+<p><span class="tx">所以这些你将要做抑制。</span><span class="ts">03:03</span></p>
+<p><span class="tx">通过调暗他们来表明他们被抑制了。</span><span class="ts">03:04</span></p>
+<figure class="shot"><img src="img/P130/kf030.jpg" alt="画面 03:06" loading="lazy"><figcaption>画面 03:06</figcaption></figure>
+<p><span class="tx">接下来，你将要计算所有利余的方框。</span><span class="ts">03:08</span></p>
+<p><span class="tx">来找出有着最大概率的那个。</span><span class="ts">03:10</span></p>
+<p><span class="tx">即最高 Pc 值，在这个例子里是0.8这个。</span><span class="ts">03:12</span></p>
+<figure class="shot"><img src="img/P130/kf031.jpg" alt="画面 03:14" loading="lazy"><figcaption>画面 03:14</figcaption></figure>
+<p><span class="tx">因此让我们确定了它，认为。</span><span class="ts">03:16</span></p>
+<p><span class="tx">“哦，我在这里找到一辆车。</span><span class="ts">03:17</span></p>
+<figure class="shot"><img src="img/P130/kf032.jpg" alt="画面 03:18" loading="lazy"><figcaption>画面 03:18</figcaption></figure>
+<p><span class="tx">接着非极大值抑制部分。</span><span class="ts">03:19</span></p>
+<p><span class="tx">将去掉任何有着高 IOU 值的。</span><span class="ts">03:21</span></p>
+<p><span class="tx">那么现在，每个方框不是被高亮就是被调暗。</span><span class="ts">03:26</span></p>
+<figure class="shot"><img src="img/P130/kf033.jpg" alt="画面 03:28" loading="lazy"><figcaption>画面 03:28</figcaption></figure>
+<p><span class="tx">如果你只是去掉那些调暗的方框。</span><span class="ts">03:31</span></p>
+<figure class="shot"><img src="img/P130/kf034.jpg" alt="画面 03:33" loading="lazy"><figcaption>画面 03:33</figcaption></figure>
+<p><span class="tx">剩下的就是那些标记的。</span><span class="ts">03:34</span></p>
+<p><span class="tx">这是你的二个最终预测。</span><span class="ts">03:36</span></p>
+<p><span class="tx">所以这就是非极大值抑制。</span><span class="ts">03:40</span></p>
+<p><span class="tx">非极大值意思是你将要输出。</span><span class="ts">03:42</span></p>
+<figure class="shot"><img src="img/P130/kf035.jpg" alt="画面 03:42" loading="lazy"><figcaption>画面 03:42</figcaption></figure>
+<p><span class="tx">有着最大可能性的分类判断。</span><span class="ts">03:45</span></p>
+<figure class="shot"><img src="img/P130/kf036.jpg" alt="画面 03:47" loading="lazy"><figcaption>画面 03:47</figcaption></figure>
+<p><span class="tx">而抑制那些非最大可能性的邻近的方框。</span><span class="ts">03:49</span></p>
+<figure class="shot"><img src="img/P130/kf037.jpg" alt="画面 03:51" loading="lazy"><figcaption>画面 03:51</figcaption></figure>
+<p><span class="tx">因此叫做非极大值抑制。</span><span class="ts">03:52</span></p>
+<figure class="shot"><img src="img/P130/kf038.jpg" alt="画面 03:54" loading="lazy"><figcaption>画面 03:54</figcaption></figure>
+<p><span class="tx">现在我们来过一下这个算法的细节。</span><span class="ts">03:56</span></p>
+<figure class="shot"><img src="img/P130/kf039.jpg" alt="画面 03:58" loading="lazy"><figcaption>画面 03:58</figcaption></figure>
+<p><span class="tx">首先，在这个19乘19的网格中。</span><span class="ts">03:59</span></p>
+<p><span class="tx">你将会得到一个19乘19乘8输出量。</span><span class="ts">04:01</span></p>
+<figure class="shot"><img src="img/P130/kf040.jpg" alt="画面 04:03" loading="lazy"><figcaption>画面 04:03</figcaption></figure>
+<p><span class="tx">在这个例子中。</span><span class="ts">04:08</span></p>
+<p><span class="tx">我将简化问题为你只是做汽车检测。</span><span class="ts">04:10</span></p>
+<figure class="shot"><img src="img/P130/kf041.jpg" alt="画面 04:12" loading="lazy"><figcaption>画面 04:12</figcaption></figure>
+<p><span class="tx">让我们去掉 C1,C2。</span><span class="ts">04:14</span></p>
+<figure class="shot"><img src="img/P130/kf042.jpg" alt="画面 04:16" loading="lazy"><figcaption>画面 04:16</figcaption></figure>
+<p><span class="tx">每一个19乘19网格的输出。</span><span class="ts">04:19</span></p>
+<p><span class="tx">即361个网格的输出。</span><span class="ts">04:22</span></p>
+<p><span class="tx">19的平方。</span><span class="ts">04:24</span></p>
+<p><span class="tx">对这361个位置。</span><span class="ts">04:26</span></p>
+<p><span class="tx">你获得一个如下的输出预测。</span><span class="ts">04:27</span></p>
+<p><span class="tx">即包括了是否有目标的几率。</span><span class="ts">04:30</span></p>
+<p><span class="tx">和边界框。</span><span class="ts">04:32</span></p>
+<figure class="shot"><img src="img/P130/kf043.jpg" alt="画面 04:32" loading="lazy"><figcaption>画面 04:32</figcaption></figure>
+<p><span class="tx">而如果你只有一个目标。</span><span class="ts">04:33</span></p>
+<p><span class="tx">如果有多个目标会怎样呢。</span><span class="ts">04:39</span></p>
+<p><span class="tx">其中细节。</span><span class="ts">04:41</span></p>
+<p><span class="tx">我会放到编程练习中。</span><span class="ts">04:42</span></p>
+<p><span class="tx">本周结束你就会涉及到。</span><span class="ts">04:44</span></p>
+<p><span class="tx">那么，为了运用非极大值抑制。</span><span class="ts">04:48</span></p>
+<p><span class="tx">首先要做的是丢掉所有的方框。</span><span class="ts">04:51</span></p>
+<figure class="shot"><img src="img/P130/kf044.jpg" alt="画面 04:53" loading="lazy"><figcaption>画面 04:53</figcaption></figure>
+<p><span class="tx">丢掉所有预测值 Pc 小于或等于。</span><span class="ts">04:55</span></p>
+<figure class="shot"><img src="img/P130/kf045.jpg" alt="画面 04:57" loading="lazy"><figcaption>画面 04:57</figcaption></figure>
+<p><span class="tx">某个门限的边界框，例如0.6。</span><span class="ts">04:58</span></p>
+<figure class="shot"><img src="img/P130/kf046.jpg" alt="画面 05:00" loading="lazy"><figcaption>画面 05:00</figcaption></figure>
+<p><span class="tx">所以除非你认为至少有一个。</span><span class="ts">05:02</span></p>
+<p><span class="tx">概率为0.6机会认为目标在那里，所以我们选择直接去掉它。</span><span class="ts">05:05</span></p>
+<figure class="shot"><img src="img/P130/kf047.jpg" alt="画面 05:07" loading="lazy"><figcaption>画面 05:07</figcaption></figure>
+<p><span class="tx">这样就作用于所有的低概率输出框。</span><span class="ts">05:09</span></p>
+<figure class="shot"><img src="img/P130/kf048.jpg" alt="画面 05:11" loading="lazy"><figcaption>画面 05:11</figcaption></figure>
+<p><span class="tx">我们这么想，对这361位置的任意一个。</span><span class="ts">05:14</span></p>
+<figure class="shot"><img src="img/P130/kf049.jpg" alt="画面 05:16" loading="lazy"><figcaption>画面 05:16</figcaption></figure>
+<p><span class="tx">你输出了一个边界框和。</span><span class="ts">05:20</span></p>
+<figure class="shot"><img src="img/P130/kf050.jpg" alt="画面 05:22" loading="lazy"><figcaption>画面 05:22</figcaption></figure>
+<p><span class="tx">它含有目标的概率。</span><span class="ts">05:24</span></p>
+<p><span class="tx">所以，我们将去掉。</span><span class="ts">05:29</span></p>
+<p><span class="tx">所有有着低概率的边界框。</span><span class="ts">05:30</span></p>
+<figure class="shot"><img src="img/P130/kf051.jpg" alt="画面 05:32" loading="lazy"><figcaption>画面 05:32</figcaption></figure>
+<p><span class="tx">接下来，如果还有利下的边界框。</span><span class="ts">05:34</span></p>
+<p><span class="tx">还没有被去掉或处理的。</span><span class="ts">05:36</span></p>
+<figure class="shot"><img src="img/P130/kf052.jpg" alt="画面 05:38" loading="lazy"><figcaption>画面 05:38</figcaption></figure>
+<p><span class="tx">你将重复地选出有着最大概率。</span><span class="ts">05:42</span></p>
+<figure class="shot"><img src="img/P130/kf053.jpg" alt="画面 05:44" loading="lazy"><figcaption>画面 05:44</figcaption></figure>
+<p><span class="tx">最大 Pc 值的边界框。</span><span class="ts">05:46</span></p>
+<p><span class="tx">将它作为一个预测结果。</span><span class="ts">05:48</span></p>
+<figure class="shot"><img src="img/P130/kf054.jpg" alt="画面 05:48" loading="lazy"><figcaption>画面 05:48</figcaption></figure>
+<p><span class="tx">所以这就是前面一页讲到的过程。</span><span class="ts">05:51</span></p>
+<figure class="shot"><img src="img/P130/kf055.jpg" alt="画面 05:53" loading="lazy"><figcaption>画面 05:53</figcaption></figure>
+<p><span class="tx">选出一个边界框并用高光笔标记它。</span><span class="ts">05:55</span></p>
+<p><span class="tx">这里你一定可以得到有一辆车的预测。</span><span class="ts">05:57</span></p>
+<figure class="shot"><img src="img/P130/kf056.jpg" alt="画面 05:59" loading="lazy"><figcaption>画面 05:59</figcaption></figure>
+<p><span class="tx">接下来，你要丢掉其他剩余边界框。</span><span class="ts">06:03</span></p>
+<figure class="shot"><img src="img/P130/kf057.jpg" alt="画面 06:05" loading="lazy"><figcaption>画面 06:05</figcaption></figure>
+<p><span class="tx">即那些不被认为是预测结果的。</span><span class="ts">06:06</span></p>
+<figure class="shot"><img src="img/P130/kf058.jpg" alt="画面 06:08" loading="lazy"><figcaption>画面 06:08</figcaption></figure>
+<p><span class="tx">并且之前也没有被去掉的框。</span><span class="ts">06:09</span></p>
+<p><span class="tx">同上一步的计算有着着多重叠的因止此丢弃任何利余的。</span><span class="ts">06:11</span></p>
+<figure class="shot"><img src="img/P130/kf059.jpg" alt="画面 06:13" loading="lazy"><figcaption>画面 06:13</figcaption></figure>
+<p><span class="tx">高 IOU 值。</span><span class="ts">06:15</span></p>
+<figure class="shot"><img src="img/P130/kf060.jpg" alt="画面 06:17" loading="lazy"><figcaption>画面 06:17</figcaption></figure>
+<p><span class="tx">的边框。</span><span class="ts">06:20</span></p>
+<p><span class="tx">所以，这第二步的 while 循环就是在前面幻灯片中。</span><span class="ts">06:21</span></p>
+<figure class="shot"><img src="img/P130/kf061.jpg" alt="画面 06:23" loading="lazy"><figcaption>画面 06:23</figcaption></figure>
+<p><span class="tx">我们调暗那些利余的边框。</span><span class="ts">06:26</span></p>
+<figure class="shot"><img src="img/P130/kf062.jpg" alt="画面 06:28" loading="lazy"><figcaption>画面 06:28</figcaption></figure>
+<p><span class="tx">那些和之前高亮的边界框有着大量重叠的。</span><span class="ts">06:29</span></p>
+<figure class="shot"><img src="img/P130/kf063.jpg" alt="画面 06:31" loading="lazy"><figcaption>画面 06:31</figcaption></figure>
+<p><span class="tx">我们刚刚棕记的。</span><span class="ts">06:33</span></p>
+<p><span class="tx">所以只要还有未被处理的边界框。</span><span class="ts">06:35</span></p>
+<p><span class="tx">你需要重复这个过程。</span><span class="ts">06:37</span></p>
+<figure class="shot"><img src="img/P130/kf064.jpg" alt="画面 06:37" loading="lazy"><figcaption>画面 06:37</figcaption></figure>
+<p><span class="tx">直到每个边界框不是被输出为预测结果。</span><span class="ts">06:40</span></p>
+<figure class="shot"><img src="img/P130/kf065.jpg" alt="画面 06:42" loading="lazy"><figcaption>画面 06:42</figcaption></figure>
+<p><span class="tx">就是被丢弃掉，由于它们有着很大的重复。</span><span class="ts">06:46</span></p>
+<figure class="shot"><img src="img/P130/kf066.jpg" alt="画面 06:48" loading="lazy"><figcaption>画面 06:48</figcaption></figure>
+<p><span class="tx">或很高的 IOU 值。</span><span class="ts">06:49</span></p>
+<p><span class="tx">和你刚刚检测输出的目标检测。</span><span class="ts">06:51</span></p>
+<figure class="shot"><img src="img/P130/kf067.jpg" alt="画面 06:51" loading="lazy"><figcaption>画面 06:51</figcaption></figure>
+<p><span class="tx">来作为你检测到的自标相比。</span><span class="ts">06:54</span></p>
+<p><span class="tx">在这页幻灯片中我用单个目标来描述这个算法。</span><span class="ts">07:00</span></p>
+<figure class="shot"><img src="img/P130/kf068.jpg" alt="画面 07:02" loading="lazy"><figcaption>画面 07:02</figcaption></figure>
+<p><span class="tx">如果你实际上试着检测三种目标，例如行人。</span><span class="ts">07:07</span></p>
+<figure class="shot"><img src="img/P130/kf069.jpg" alt="画面 07:09" loading="lazy"><figcaption>画面 07:09</figcaption></figure>
+<p><span class="tx">车辆，和摩托车，那么输出向量将会有额外三部分。</span><span class="ts">07:11</span></p>
+<figure class="shot"><img src="img/P130/kf070.jpg" alt="画面 07:13" loading="lazy"><figcaption>画面 07:13</figcaption></figure>
+<p><span class="tx">而事实证明，正确的做法是。</span><span class="ts">07:17</span></p>
+<p><span class="tx">运行三次独立的非极大值抑制算法。</span><span class="ts">07:19</span></p>
+<figure class="shot"><img src="img/P130/kf071.jpg" alt="画面 07:21" loading="lazy"><figcaption>画面 07:21</figcaption></figure>
+<p><span class="tx">每次针对一种输出分类。</span><span class="ts">07:23</span></p>
+<figure class="shot"><img src="img/P130/kf072.jpg" alt="画面 07:25" loading="lazy"><figcaption>画面 07:25</figcaption></figure>
+<p><span class="tx">但是细节我会留到。</span><span class="ts">07:27</span></p>
+<p><span class="tx">本周的编程练习中，练习中你将自己。</span><span class="ts">07:30</span></p>
+<figure class="shot"><img src="img/P130/kf073.jpg" alt="画面 07:32" loading="lazy"><figcaption>画面 07:32</figcaption></figure>
+<p><span class="tx">实现多个目标检测的非极大值抑制算法。</span><span class="ts">07:34</span></p>
+<figure class="shot"><img src="img/P130/kf074.jpg" alt="画面 07:36" loading="lazy"><figcaption>画面 07:36</figcaption></figure>
+<p><span class="tx">那么这就是非极大值抑制。</span><span class="ts">07:39</span></p>
+<p><span class="tx">如果你实现我们所叙述的目标检测算法。</span><span class="ts">07:42</span></p>
+<p><span class="tx">你将会得到相当不错的结果。</span><span class="ts">07:46</span></p>
+<p><span class="tx">但是在结束 YOLO 算法讨论之前。</span><span class="ts">07:49</span></p>
+<p><span class="tx">我还要分享最后一件事。</span><span class="ts">07:52</span></p>
+<p><span class="tx">将会使算法更好的工作。</span><span class="ts">07:55</span></p>
+<p><span class="tx">就是使用锚盒。</span><span class="ts">07:58</span></p>
+</main>
+<nav class="pager"><a href="P129.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P131.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 145 个带时间戳的段落、74 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P129.html" title="上一讲">↑</a><a href="P131.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

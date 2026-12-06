@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 10 讲 2.4 梯度下降法 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程一 神经网络和深度学习</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 10 讲 2.4 梯度下降法</h1>
+<p class="lead"><span>课程一 神经网络和深度学习</span><span>第二周</span><span>11:24</span><span>分 P 10</span><span>162 段</span><span>123 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P009.html">← 上一讲</a><span class="mid">第 10 / 184 讲</span><a class="next" href="P011.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">我们已经讲了逻辑回归模型。</span><span class="ts">00:01</span></p>
+<p><span class="tx">我们已经讲了如何通过损失函数来界定你的模型。</span><span class="ts">00:04</span></p>
+<p><span class="tx">对单一样本的训练效果。</span><span class="ts">00:07</span></p>
+<p><span class="tx">我们还讲了代价函数，代价函数。</span><span class="ts">00:09</span></p>
+<p><span class="tx">可以用来衡量参数 w 与 b 在你设计的整个模型中的作用效果。</span><span class="ts">00:14</span></p>
+<p><span class="tx">现在，我们继续来看看如何使用梯度下降模型去训练。</span><span class="ts">00:17</span></p>
+<p><span class="tx">或者去学习，来调整你的训练集中的参数 w 和 b。</span><span class="ts">00:22</span></p>
+<p><span class="tx">总的来说，这里有一个我们已经熟悉的逻辑回归算法。</span><span class="ts">00:26</span></p>
+<figure class="shot"><img src="img/P010/kf001.jpg" alt="画面 00:28" loading="lazy"><figcaption>画面 00:28</figcaption></figure>
+<p><span class="tx">在第二行我们看到了代价函数？J。</span><span class="ts">00:32</span></p>
+<figure class="shot"><img src="img/P010/kf002.jpg" alt="画面 00:34" loading="lazy"><figcaption>画面 00:34</figcaption></figure>
+<p><span class="tx">代价函数有参数 w 和 b。</span><span class="ts">00:35</span></p>
+<figure class="shot"><img src="img/P010/kf003.jpg" alt="画面 00:37" loading="lazy"><figcaption>画面 00:37</figcaption></figure>
+<p><span class="tx">并且定义为平均值。</span><span class="ts">00:38</span></p>
+<p><span class="tx">计算从1到 m 的损失函数之和。</span><span class="ts">00:40</span></p>
+<p><span class="tx">损失函数可以衡量你的算法的效果。</span><span class="ts">00:45</span></p>
+<figure class="shot"><img src="img/P010/kf004.jpg" alt="画面 00:47" loading="lazy"><figcaption>画面 00:47</figcaption></figure>
+<p><span class="tx">对每一个训练样例都输出 y 个（i。</span><span class="ts">00:49</span></p>
+<figure class="shot"><img src="img/P010/kf005.jpg" alt="画面 00:51" loading="lazy"><figcaption>画面 00:51</figcaption></figure>
+<p><span class="tx">对每一个训练样例上的真实结果 y（i）进行比较。</span><span class="ts">00:54</span></p>
+<figure class="shot"><img src="img/P010/kf006.jpg" alt="画面 00:56" loading="lazy"><figcaption>画面 00:56</figcaption></figure>
+<p><span class="tx">完整的公式在等号右边展开。</span><span class="ts">00:58</span></p>
+<figure class="shot"><img src="img/P010/kf007.jpg" alt="画面 01:00" loading="lazy"><figcaption>画面 01:00</figcaption></figure>
+<p><span class="tx">所以代价函数可以衡量你的参数 w 和。</span><span class="ts">01:01</span></p>
+<figure class="shot"><img src="img/P010/kf008.jpg" alt="画面 01:03" loading="lazy"><figcaption>画面 01:03</figcaption></figure>
+<p><span class="tx">b 在训练集上的效果。</span><span class="ts">01:05</span></p>
+<p><span class="tx">要使得参数 w 和 b 的设置变得合理。</span><span class="ts">01:07</span></p>
+<figure class="shot"><img src="img/P010/kf009.jpg" alt="画面 01:09" loading="lazy"><figcaption>画面 01:09</figcaption></figure>
+<p><span class="tx">自然地想到要去找到使得代价函数?J（w，?b）尽可能小所对应的 w 和 b。</span><span class="ts">01:12</span></p>
+<figure class="shot"><img src="img/P010/kf010.jpg" alt="画面 01:14" loading="lazy"><figcaption>画面 01:14</figcaption></figure>
+<p><span class="tx">接下来给出梯度下降法（gradient?descent)的说明。</span><span class="ts">01:18</span></p>
+<figure class="shot"><img src="img/P010/kf011.jpg" alt="画面 01:20" loading="lazy"><figcaption>画面 01:20</figcaption></figure>
+<p><span class="tx">在这个图中横轴表示。</span><span class="ts">01:22</span></p>
+<figure class="shot"><img src="img/P010/kf012.jpg" alt="画面 01:24" loading="lazy"><figcaption>画面 01:24</figcaption></figure>
+<p><span class="tx">你的空间参数 w 和 b。</span><span class="ts">01:26</span></p>
+<p><span class="tx">在实践中 w 可以是更高的维度，但是为了更好地绘图。</span><span class="ts">01:29</span></p>
+<figure class="shot"><img src="img/P010/kf013.jpg" alt="画面 01:31" loading="lazy"><figcaption>画面 01:31</figcaption></figure>
+<p><span class="tx">我们定义 w 和 b 都是单一实数。</span><span class="ts">01:33</span></p>
+<figure class="shot"><img src="img/P010/kf014.jpg" alt="画面 01:35" loading="lazy"><figcaption>画面 01:35</figcaption></figure>
+<p><span class="tx">代价函数 J（w,b）是在。</span><span class="ts">01:39</span></p>
+<p><span class="tx">水平轴 w 和 b 上的曲面。</span><span class="ts">01:41</span></p>
+<figure class="shot"><img src="img/P010/kf015.jpg" alt="画面 01:41" loading="lazy"><figcaption>画面 01:41</figcaption></figure>
+<p><span class="tx">因此曲面的高度就是？J（w，b）在某一点的值。</span><span class="ts">01:46</span></p>
+<figure class="shot"><img src="img/P010/kf016.jpg" alt="画面 01:48" loading="lazy"><figcaption>画面 01:48</figcaption></figure>
+<p><span class="tx">我们所想要做的就是找到这样的 w 和 b。</span><span class="ts">01:51</span></p>
+<figure class="shot"><img src="img/P010/kf017.jpg" alt="画面 01:53" loading="lazy"><figcaption>画面 01:53</figcaption></figure>
+<p><span class="tx">使得对应的代价函数值是最小值。</span><span class="ts">01:56</span></p>
+<figure class="shot"><img src="img/P010/kf018.jpg" alt="画面 01:58" loading="lazy"><figcaption>画面 01:58</figcaption></figure>
+<p><span class="tx">我们可以看到代价函数是一个凸函数（convex?function。</span><span class="ts">02:01</span></p>
+<figure class="shot"><img src="img/P010/kf019.jpg" alt="画面 02:03" loading="lazy"><figcaption>画面 02:03</figcaption></figure>
+<p><span class="tx">像这样的一个大碗，因此这是一个凸函数。</span><span class="ts">02:07</span></p>
+<figure class="shot"><img src="img/P010/kf020.jpg" alt="画面 02:09" loading="lazy"><figcaption>画面 02:09</figcaption></figure>
+<p><span class="tx">并且这与看起来像这样的函数相反。</span><span class="ts">02:11</span></p>
+<figure class="shot"><img src="img/P010/kf021.jpg" alt="画面 02:13" loading="lazy"><figcaption>画面 02:13</figcaption></figure>
+<p><span class="tx">它是非凸的，并且有很多不同的局部最优。</span><span class="ts">02:14</span></p>
+<figure class="shot"><img src="img/P010/kf022.jpg" alt="画面 02:16" loading="lazy"><figcaption>画面 02:16</figcaption></figure>
+<p><span class="tx">因此我们的成本函数（w，b），之所以定义为凸函数。</span><span class="ts">02:19</span></p>
+<figure class="shot"><img src="img/P010/kf023.jpg" alt="画面 02:21" loading="lazy"><figcaption>画面 02:21</figcaption></figure>
+<p><span class="tx">个个个个一个重要原因是我们使用对于逻辑回归。</span><span class="ts">02:23</span></p>
+<figure class="shot"><img src="img/P010/kf024.jpg" alt="画面 02:25" loading="lazy"><figcaption>画面 02:25</figcaption></figure>
+<p><span class="tx">这个特殊代价函数造成的。</span><span class="ts">02:27</span></p>
+<figure class="shot"><img src="img/P010/kf025.jpg" alt="画面 02:29" loading="lazy"><figcaption>画面 02:29</figcaption></figure>
+<p><span class="tx">个个为了去找到优的参数值。</span><span class="ts">02:30</span></p>
+<p><span class="tx">个个个个些初始值来初始化 w 和 b 我们将会用。</span><span class="ts">02:34</span></p>
+<figure class="shot"><img src="img/P010/kf026.jpg" alt="画面 02:36" loading="lazy"><figcaption>画面 02:36</figcaption></figure>
+<p><span class="tx">个可能是用那个小红点表示的。</span><span class="ts">02:40</span></p>
+<figure class="shot"><img src="img/P010/kf027.jpg" alt="画面 02:42" loading="lazy"><figcaption>画面 02:42</figcaption></figure>
+<p><span class="tx">个对于逻辑回归几乎所有的初始化方法都有效。</span><span class="ts">02:44</span></p>
+<figure class="shot"><img src="img/P010/kf028.jpg" alt="画面 02:46" loading="lazy"><figcaption>画面 02:46</figcaption></figure>
+<p><span class="tx">个通常用0来进行初始化。</span><span class="ts">02:48</span></p>
+<figure class="shot"><img src="img/P010/kf029.jpg" alt="画面 02:50" loading="lazy"><figcaption>画面 02:50</figcaption></figure>
+<p><span class="tx">个随机初始化也有效。</span><span class="ts">02:51</span></p>
+<p><span class="tx">个但是对于逻辑回归我们通常不这么做。</span><span class="ts">02:53</span></p>
+<p><span class="tx">个个个但是因为函数是凸函数，无论在哪里初始化。</span><span class="ts">02:56</span></p>
+<figure class="shot"><img src="img/P010/kf030.jpg" alt="画面 02:58" loading="lazy"><figcaption>画面 02:58</figcaption></figure>
+<p><span class="tx">个个你应该达到同一点或大致相同的点。</span><span class="ts">03:00</span></p>
+<figure class="shot"><img src="img/P010/kf031.jpg" alt="画面 03:02" loading="lazy"><figcaption>画面 03:02</figcaption></figure>
+<p><span class="tx">个个梯度下降法以初始点开始。</span><span class="ts">03:03</span></p>
+<figure class="shot"><img src="img/P010/kf032.jpg" alt="画面 03:05" loading="lazy"><figcaption>画面 03:05</figcaption></figure>
+<p><span class="tx">个然后朝最陡的下坡方向走一步。</span><span class="ts">03:07</span></p>
+<figure class="shot"><img src="img/P010/kf033.jpg" alt="画面 03:09" loading="lazy"><figcaption>画面 03:09</figcaption></figure>
+<p><span class="tx">个个因此在梯度下降法一步后，你或许会停在那里。</span><span class="ts">03:11</span></p>
+<figure class="shot"><img src="img/P010/kf034.jpg" alt="画面 03:13" loading="lazy"><figcaption>画面 03:13</figcaption></figure>
+<p><span class="tx">个↑因为它正试图沿着最陡下降的方向走下坡路。</span><span class="ts">03:16</span></p>
+<figure class="shot"><img src="img/P010/kf035.jpg" alt="画面 03:18" loading="lazy"><figcaption>画面 03:18</figcaption></figure>
+<p><span class="tx">个或者尽可能快地下坡。</span><span class="ts">03:20</span></p>
+<p><span class="tx">个这是梯度下降的一次送代。</span><span class="ts">03:22</span></p>
+<figure class="shot"><img src="img/P010/kf036.jpg" alt="画面 03:22" loading="lazy"><figcaption>画面 03:22</figcaption></figure>
+<p><span class="tx">个个个个两次选代或许会到达那里。</span><span class="ts">03:24</span></p>
+<p><span class="tx">个三次或更多。</span><span class="ts">03:28</span></p>
+<p><span class="tx">个个我猜想这是隐藏在曲线后面。</span><span class="ts">03:29</span></p>
+<p><span class="tx">个个个人希望你收敛到这个全局最优值或接近全局最优值。</span><span class="ts">03:33</span></p>
+<figure class="shot"><img src="img/P010/kf037.jpg" alt="画面 03:35" loading="lazy"><figcaption>画面 03:35</figcaption></figure>
+<p><span class="tx">所以这张图片说明了梯度下降模型。</span><span class="ts">03:39</span></p>
+<figure class="shot"><img src="img/P010/kf038.jpg" alt="画面 03:41" loading="lazy"><figcaption>画面 03:41</figcaption></figure>
+<p><span class="tx">让我们多说一些细节。</span><span class="ts">03:43</span></p>
+<p><span class="tx">为了更好地说明，让我们来看一些函数。</span><span class="ts">03:45</span></p>
+<figure class="shot"><img src="img/P010/kf039.jpg" alt="画面 03:47" loading="lazy"><figcaption>画面 03:47</figcaption></figure>
+<p><span class="tx">你想要找到 J（w）的最小值，可能函数会看起来像这样。</span><span class="ts">03:48</span></p>
+<figure class="shot"><img src="img/P010/kf040.jpg" alt="画面 03:50" loading="lazy"><figcaption>画面 03:50</figcaption></figure>
+<p><span class="tx">为了画起来容易些，我现在忽略 b。</span><span class="ts">03:52</span></p>
+<figure class="shot"><img src="img/P010/kf041.jpg" alt="画面 03:54" loading="lazy"><figcaption>画面 03:54</figcaption></figure>
+<p><span class="tx">仅仅是用一维曲线代替多维曲线。</span><span class="ts">03:55</span></p>
+<figure class="shot"><img src="img/P010/kf042.jpg" alt="画面 03:57" loading="lazy"><figcaption>画面 03:57</figcaption></figure>
+<p><span class="tx">梯度下降是这样做的。</span><span class="ts">04:00</span></p>
+<p><span class="tx">我们将重复执行以下更新的操作。</span><span class="ts">04:02</span></p>
+<figure class="shot"><img src="img/P010/kf043.jpg" alt="画面 04:04" loading="lazy"><figcaption>画面 04:04</figcaption></figure>
+<p><span class="tx">我们更新 w 的值。</span><span class="ts">04:07</span></p>
+<p><span class="tx">使用表示 w 进行送代。</span><span class="ts">04:10</span></p>
+<p><span class="tx">在算法收敛之前我会重复这样做。</span><span class="ts">04:23</span></p>
+<figure class="shot"><img src="img/P010/kf044.jpg" alt="画面 04:25" loading="lazy"><figcaption>画面 04:25</figcaption></figure>
+<p><span class="tx">公式中有两点是我要提一下的，首先在这里的 a 表示学习率（learning?rate。</span><span class="ts">04:27</span></p>
+<figure class="shot"><img src="img/P010/kf045.jpg" alt="画面 04:29" loading="lazy"><figcaption>画面 04:29</figcaption></figure>
+<p><span class="tx">学习率可以控制我们在每一次送代或者梯度下降法中步长大小。</span><span class="ts">04:31</span></p>
+<figure class="shot"><img src="img/P010/kf046.jpg" alt="画面 04:33" loading="lazy"><figcaption>画面 04:33</figcaption></figure>
+<p><span class="tx">我们之后讨论如何选择学习率α。</span><span class="ts">04:37</span></p>
+<figure class="shot"><img src="img/P010/kf047.jpg" alt="画面 04:39" loading="lazy"><figcaption>画面 04:39</figcaption></figure>
+<p><span class="tx">其次在这里的这个数是导数。</span><span class="ts">04:42</span></p>
+<figure class="shot"><img src="img/P010/kf048.jpg" alt="画面 04:44" loading="lazy"><figcaption>画面 04:44</figcaption></figure>
+<p><span class="tx">这就是对参数 w 的基本更新或者改变。</span><span class="ts">04:45</span></p>
+<figure class="shot"><img src="img/P010/kf049.jpg" alt="画面 04:47" loading="lazy"><figcaption>画面 04:47</figcaption></figure>
+<p><span class="tx">当我们开始编写代码来实现梯度下降。</span><span class="ts">04:48</span></p>
+<figure class="shot"><img src="img/P010/kf050.jpg" alt="画面 04:50" loading="lazy"><figcaption>画面 04:50</figcaption></figure>
+<p><span class="tx">我们将使用代码中变量名的约定。</span><span class="ts">04:53</span></p>
+<figure class="shot"><img src="img/P010/kf051.jpg" alt="画面 04:55" loading="lazy"><figcaption>画面 04:55</figcaption></figure>
+<p><span class="tx">dw 表示导数。</span><span class="ts">04:59</span></p>
+<figure class="shot"><img src="img/P010/kf052.jpg" alt="画面 05:01" loading="lazy"><figcaption>画面 05:01</figcaption></figure>
+<p><span class="tx">因此你会像这样编写代码。</span><span class="ts">05:03</span></p>
+<p><span class="tx">我们用 dw 作为导数的变量名。</span><span class="ts">05:11</span></p>
+<p><span class="tx">现在我们确保梯度下降法更新是有意义的。</span><span class="ts">05:15</span></p>
+<figure class="shot"><img src="img/P010/kf053.jpg" alt="画面 05:17" loading="lazy"><figcaption>画面 05:17</figcaption></figure>
+<p><span class="tx">W 在这。</span><span class="ts">05:20</span></p>
+<p><span class="tx">对应的代价函数（w）在曲线上的这一点。</span><span class="ts">05:22</span></p>
+<figure class="shot"><img src="img/P010/kf054.jpg" alt="画面 05:22" loading="lazy"><figcaption>画面 05:22</figcaption></figure>
+<p><span class="tx">记住导数的定义。</span><span class="ts">05:27</span></p>
+<figure class="shot"><img src="img/P010/kf055.jpg" alt="画面 05:29" loading="lazy"><figcaption>画面 05:29</figcaption></figure>
+<p><span class="tx">是函数在这个点上的斜率。</span><span class="ts">05:30</span></p>
+<p><span class="tx">而函数的斜率是高除宽。</span><span class="ts">05:32</span></p>
+<figure class="shot"><img src="img/P010/kf056.jpg" alt="画面 05:34" loading="lazy"><figcaption>画面 05:34</figcaption></figure>
+<p><span class="tx">在这个点相切于?J（w）的一个小三角形。</span><span class="ts">05:37</span></p>
+<figure class="shot"><img src="img/P010/kf057.jpg" alt="画面 05:39" loading="lazy"><figcaption>画面 05:39</figcaption></figure>
+<p><span class="tx">在这里导数是正的。</span><span class="ts">05:41</span></p>
+<figure class="shot"><img src="img/P010/kf058.jpg" alt="画面 05:43" loading="lazy"><figcaption>画面 05:43</figcaption></figure>
+<p><span class="tx">w 通过 w 自身减去学习率乘导数来更新。</span><span class="ts">05:44</span></p>
+<figure class="shot"><img src="img/P010/kf059.jpg" alt="画面 05:46" loading="lazy"><figcaption>画面 05:46</figcaption></figure>
+<p><span class="tx">导数是正的所以你每一次从 w 中减去这个乘积。</span><span class="ts">05:49</span></p>
+<figure class="shot"><img src="img/P010/kf060.jpg" alt="画面 05:51" loading="lazy"><figcaption>画面 05:51</figcaption></figure>
+<p><span class="tx">接着每一次都向左边走一步。</span><span class="ts">05:54</span></p>
+<p><span class="tx">如果在一开始你参数 w 的值就非常的大的话。</span><span class="ts">05:56</span></p>
+<figure class="shot"><img src="img/P010/kf061.jpg" alt="画面 05:58" loading="lazy"><figcaption>画面 05:58</figcaption></figure>
+<p><span class="tx">像这样梯度下降法会使你的算法渐渐地减小这个参数 W。</span><span class="ts">06:00</span></p>
+<figure class="shot"><img src="img/P010/kf062.jpg" alt="画面 06:02" loading="lazy"><figcaption>画面 06:02</figcaption></figure>
+<p><span class="tx">另一个例子，如果 w 的位置是在这里。</span><span class="ts">06:05</span></p>
+<figure class="shot"><img src="img/P010/kf063.jpg" alt="画面 06:07" loading="lazy"><figcaption>画面 06:07</figcaption></figure>
+<p><span class="tx">这个点处的斜率 dJ/dw 将会是负的。</span><span class="ts">06:09</span></p>
+<figure class="shot"><img src="img/P010/kf064.jpg" alt="画面 06:11" loading="lazy"><figcaption>画面 06:11</figcaption></figure>
+<p><span class="tx">并且梯度下降法在更新参数时 w 将会减去α乘上一个负数。</span><span class="ts">06:16</span></p>
+<figure class="shot"><img src="img/P010/kf065.jpg" alt="画面 06:18" loading="lazy"><figcaption>画面 06:18</figcaption></figure>
+<p><span class="tx">并慢慢地使得参数 w 增加。</span><span class="ts">06:23</span></p>
+<figure class="shot"><img src="img/P010/kf066.jpg" alt="画面 06:25" loading="lazy"><figcaption>画面 06:25</figcaption></figure>
+<p><span class="tx">所以这样的送代和梯度下降法会使得参数 w 逐步变大。</span><span class="ts">06:28</span></p>
+<figure class="shot"><img src="img/P010/kf067.jpg" alt="画面 06:30" loading="lazy"><figcaption>画面 06:30</figcaption></figure>
+<p><span class="tx">无论你初始化的位置是在左边还是右边。</span><span class="ts">06:32</span></p>
+<figure class="shot"><img src="img/P010/kf068.jpg" alt="画面 06:34" loading="lazy"><figcaption>画面 06:34</figcaption></figure>
+<p><span class="tx">梯度下降法会朝着全局最小值方向移动。</span><span class="ts">06:35</span></p>
+<figure class="shot"><img src="img/P010/kf069.jpg" alt="画面 06:37" loading="lazy"><figcaption>画面 06:37</figcaption></figure>
+<p><span class="tx">如果你不熟悉导数或者微积分。</span><span class="ts">06:39</span></p>
+<figure class="shot"><img src="img/P010/kf070.jpg" alt="画面 06:41" loading="lazy"><figcaption>画面 06:41</figcaption></figure>
+<p><span class="tx">你也不熟悉 dJ（w)/dw 的含义，别急。</span><span class="ts">06:44</span></p>
+<figure class="shot"><img src="img/P010/kf071.jpg" alt="画面 06:46" loading="lazy"><figcaption>画面 06:46</figcaption></figure>
+<p><span class="tx">在下一节课我们会讨论更多关于导数的知识。</span><span class="ts">06:50</span></p>
+<figure class="shot"><img src="img/P010/kf072.jpg" alt="画面 06:52" loading="lazy"><figcaption>画面 06:52</figcaption></figure>
+<p><span class="tx">如果你深入了解过微积分。</span><span class="ts">06:54</span></p>
+<figure class="shot"><img src="img/P010/kf073.jpg" alt="画面 06:56" loading="lazy"><figcaption>画面 06:56</figcaption></figure>
+<p><span class="tx">你应该可以对神经网络如何工作有更深刻更直观的认识。</span><span class="ts">06:57</span></p>
+<figure class="shot"><img src="img/P010/kf074.jpg" alt="画面 06:59" loading="lazy"><figcaption>画面 06:59</figcaption></figure>
+<p><span class="tx">但是即使你并不熟悉微积分。</span><span class="ts">07:03</span></p>
+<figure class="shot"><img src="img/P010/kf075.jpg" alt="画面 07:05" loading="lazy"><figcaption>画面 07:05</figcaption></figure>
+<p><span class="tx">通过下面的几节课，我们也会对导数。</span><span class="ts">07:06</span></p>
+<figure class="shot"><img src="img/P010/kf076.jpg" alt="画面 07:08" loading="lazy"><figcaption>画面 07:08</figcaption></figure>
+<p><span class="tx">和微积分有足够直接的认识使你能够有效的使用神经网络。</span><span class="ts">07:11</span></p>
+<figure class="shot"><img src="img/P010/kf077.jpg" alt="画面 07:13" loading="lazy"><figcaption>画面 07:13</figcaption></figure>
+<p><span class="tx">但是现在所有的直观认识。</span><span class="ts">07:15</span></p>
+<p><span class="tx">便是这个术语，表示的是函数的斜率。</span><span class="ts">07:17</span></p>
+<figure class="shot"><img src="img/P010/kf078.jpg" alt="画面 07:19" loading="lazy"><figcaption>画面 07:19</figcaption></figure>
+<p><span class="tx">并且我们希望知道在当前的参数条件下，斜率是怎样的。</span><span class="ts">07:22</span></p>
+<figure class="shot"><img src="img/P010/kf079.jpg" alt="画面 07:24" loading="lazy"><figcaption>画面 07:24</figcaption></figure>
+<p><span class="tx">所以我们可以采用下降速度最快的步长。</span><span class="ts">07:27</span></p>
+<figure class="shot"><img src="img/P010/kf080.jpg" alt="画面 07:29" loading="lazy"><figcaption>画面 07:29</figcaption></figure>
+<p><span class="tx">我们也可以知道下一步更新的方向让代价函数逐渐减小。</span><span class="ts">07:32</span></p>
+<figure class="shot"><img src="img/P010/kf081.jpg" alt="画面 07:34" loading="lazy"><figcaption>画面 07:34</figcaption></figure>
+<p><span class="tx">因此目前对于（w）J 的梯度下降法我们写出来的参数中假设了只有 W。</span><span class="ts">07:37</span></p>
+<figure class="shot"><img src="img/P010/kf082.jpg" alt="画面 07:39" loading="lazy"><figcaption>画面 07:39</figcaption></figure>
+<p><span class="tx">在逻辑回归中你的代价函数是一个含有 w 和 b 的函数。</span><span class="ts">07:43</span></p>
+<figure class="shot"><img src="img/P010/kf083.jpg" alt="画面 07:45" loading="lazy"><figcaption>画面 07:45</figcaption></figure>
+<p><span class="tx">在这种情况下，梯度下降的内部循环就是这里的。</span><span class="ts">07:48</span></p>
+<figure class="shot"><img src="img/P010/kf084.jpg" alt="画面 07:50" loading="lazy"><figcaption>画面 07:50</figcaption></figure>
+<p><span class="tx">这个公式，你需要不断重复送代。</span><span class="ts">07:51</span></p>
+<figure class="shot"><img src="img/P010/kf085.jpg" alt="画面 07:53" loading="lazy"><figcaption>画面 07:53</figcaption></figure>
+<p><span class="tx">我们可以把 w 的送代公式写成这样。</span><span class="ts">07:54</span></p>
+<figure class="shot"><img src="img/P010/kf086.jpg" alt="画面 07:56" loading="lazy"><figcaption>画面 07:56</figcaption></figure>
+<p><span class="tx">以及把 b 的选代公式写成这样。</span><span class="ts">08:02</span></p>
+<figure class="shot"><img src="img/P010/kf087.jpg" alt="画面 08:04" loading="lazy"><figcaption>画面 08:04</figcaption></figure>
+<p><span class="tx">这两个等式是你实际迭代更新参数时进行的操作。</span><span class="ts">08:13</span></p>
+<figure class="shot"><img src="img/P010/kf088.jpg" alt="画面 08:15" loading="lazy"><figcaption>画面 08:15</figcaption></figure>
+<p><span class="tx">另外我想提到的是，在微积分的符号约定中。</span><span class="ts">08:18</span></p>
+<figure class="shot"><img src="img/P010/kf089.jpg" alt="画面 08:20" loading="lazy"><figcaption>画面 08:20</figcaption></figure>
+<p><span class="tx">某些符号可能会让人疑惑。：二。</span><span class="ts">08:23</span></p>
+<p><span class="tx">我不认为目前理解微积分（符号约定）是非常重要的。</span><span class="ts">08:25</span></p>
+<figure class="shot"><img src="img/P010/kf090.jpg" alt="画面 08:27" loading="lazy"><figcaption>画面 08:27</figcaption></figure>
+<p><span class="tx">如果你看到这些希望你不要想太多。</span><span class="ts">08:29</span></p>
+<figure class="shot"><img src="img/P010/kf091.jpg" alt="画面 08:31" loading="lazy"><figcaption>画面 08:31</figcaption></figure>
+<p><span class="tx">b：=在微积分中在这的术语。</span><span class="ts">08:33</span></p>
+<figure class="shot"><img src="img/P010/kf092.jpg" alt="画面 08:35" loading="lazy"><figcaption>画面 08:35</figcaption></figure>
+<p><span class="tx">作为这一有趣的花体标志我们实际上这么写，（如图所写的是偏微分符号，读作 round。</span><span class="ts">08:36</span></p>
+<figure class="shot"><img src="img/P010/kf093.jpg" alt="画面 08:38" loading="lazy"><figcaption>画面 08:38</figcaption></figure>
+<p><span class="tx">.所以这个符号这实际上只是一个小写 d。</span><span class="ts">08:41</span></p>
+<figure class="shot"><img src="img/P010/kf094.jpg" alt="画面 08:43" loading="lazy"><figcaption>画面 08:43</figcaption></figure>
+<p><span class="tx">当你看到这个表达式的时候用一个花哨的、样式化的字体。</span><span class="ts">08:47</span></p>
+<figure class="shot"><img src="img/P010/kf095.jpg" alt="画面 08:49" loading="lazy"><figcaption>画面 08:49</figcaption></figure>
+<p><span class="tx">所有的含义都是 J（w,b）的导数或者函数（w，b）的斜率。</span><span class="ts">08:52</span></p>
+<figure class="shot"><img src="img/P010/kf096.jpg" alt="画面 08:54" loading="lazy"><figcaption>画面 08:54</figcaption></figure>
+<p><span class="tx">也即是函数在 w 这一点的斜率。</span><span class="ts">08:57</span></p>
+<figure class="shot"><img src="img/P010/kf097.jpg" alt="画面 08:59" loading="lazy"><figcaption>画面 08:59</figcaption></figure>
+<p><span class="tx">在微积分中这个符号的规则我认为并不是完全符合逻辑的。</span><span class="ts">09:02</span></p>
+<figure class="shot"><img src="img/P010/kf098.jpg" alt="画面 09:04" loading="lazy"><figcaption>画面 09:04</figcaption></figure>
+<p><span class="tx">同时对于微积分中这个符号的规则我认为会让理解变得。</span><span class="ts">09:07</span></p>
+<figure class="shot"><img src="img/P010/kf099.jpg" alt="画面 09:09" loading="lazy"><figcaption>画面 09:09</figcaption></figure>
+<p><span class="tx">更为困难。也就是说当函数有两个以上的变量量（使用偏导数符号。</span><span class="ts">09:12</span></p>
+<figure class="shot"><img src="img/P010/kf100.jpg" alt="画面 09:14" loading="lazy"><figcaption>画面 09:14</figcaption></figure>
+<p><span class="tx">我们不使用小写字母 d 而使用更加花哨的符号。</span><span class="ts">09:17</span></p>
+<figure class="shot"><img src="img/P010/kf101.jpg" alt="画面 09:19" loading="lazy"><figcaption>画面 09:19</figcaption></figure>
+<p><span class="tx">：=-这个就称作偏导数符号。</span><span class="ts">09:22</span></p>
+<figure class="shot"><img src="img/P010/kf102.jpg" alt="画面 09:24" loading="lazy"><figcaption>画面 09:24</figcaption></figure>
+<p><span class="tx">但是别担心。</span><span class="ts">09:25</span></p>
+<p><span class="tx">如果 J 只有一个变量就使用小写字母 d。</span><span class="ts">09:27</span></p>
+<figure class="shot"><img src="img/P010/kf103.jpg" alt="画面 09:29" loading="lazy"><figcaption>画面 09:29</figcaption></figure>
+<p><span class="tx">：唯一的区别就是你是用偏导数符号。</span><span class="ts">09:32</span></p>
+<p><span class="tx">还是小写字母 d：二 b 一。</span><span class="ts">09:34</span></p>
+<figure class="shot"><img src="img/P010/kf104.jpg" alt="画面 09:36" loading="lazy"><figcaption>画面 09:36</figcaption></figure>
+<p><span class="tx">取决于你的函数是否含有两个以上的变量。</span><span class="ts">09:39</span></p>
+<figure class="shot"><img src="img/P010/kf105.jpg" alt="画面 09:41" loading="lazy"><figcaption>画面 09:41</figcaption></figure>
+<p><span class="tx">：变量超过两个，就使用偏导数符号。</span><span class="ts">09:42</span></p>
+<figure class="shot"><img src="img/P010/kf106.jpg" alt="画面 09:44" loading="lazy"><figcaption>画面 09:44</figcaption></figure>
+<p><span class="tx">如果你的函数只有一个变量你就使用小写字母 d。</span><span class="ts">09:46</span></p>
+<figure class="shot"><img src="img/P010/kf107.jpg" alt="画面 09:48" loading="lazy"><figcaption>画面 09:48</figcaption></figure>
+<p><span class="tx">这是在微积分上一个有趣的符号规则。</span><span class="ts">09:52</span></p>
+<figure class="shot"><img src="img/P010/kf108.jpg" alt="画面 09:54" loading="lazy"><figcaption>画面 09:54</figcaption></figure>
+<p><span class="tx">我认为它使学习和理解变得更加复杂了。</span><span class="ts">09:56</span></p>
+<figure class="shot"><img src="img/P010/kf109.jpg" alt="画面 09:58" loading="lazy"><figcaption>画面 09:58</figcaption></figure>
+<p><span class="tx">但是如果你看到了偏导数符号其含义就是计算函数。</span><span class="ts">09:59</span></p>
+<figure class="shot"><img src="img/P010/kf110.jpg" alt="画面 10:01" loading="lazy"><figcaption>画面 10:01</figcaption></figure>
+<p><span class="tx">关于其中一个变量在对应点处的斜率。</span><span class="ts">10:04</span></p>
+<figure class="shot"><img src="img/P010/kf111.jpg" alt="画面 10:06" loading="lazy"><figcaption>画面 10:06</figcaption></figure>
+<p><span class="tx">类似在这里，这里的微积分符号正式地写的话。</span><span class="ts">10:08</span></p>
+<figure class="shot"><img src="img/P010/kf112.jpg" alt="画面 10:10" loading="lazy"><figcaption>画面 10:10</figcaption></figure>
+<p><span class="tx">应该改用另一个数学符号因为在这里有两个输入参数而不是一个。</span><span class="ts">10:13</span></p>
+<figure class="shot"><img src="img/P010/kf113.jpg" alt="画面 10:15" loading="lazy"><figcaption>画面 10:15</figcaption></figure>
+<p><span class="tx">屏幕底部的这个东西应该用这个偏导数来写。</span><span class="ts">10:19</span></p>
+<figure class="shot"><img src="img/P010/kf114.jpg" alt="画面 10:21" loading="lazy"><figcaption>画面 10:21</figcaption></figure>
+<p><span class="tx">但是这其实表达了和小写字母 d 同样的含义。</span><span class="ts">10:23</span></p>
+<figure class="shot"><img src="img/P010/kf115.jpg" alt="画面 10:25" loading="lazy"><figcaption>画面 10:25</figcaption></figure>
+<p><span class="tx">最后当你编写代码想要实现（~。</span><span class="ts">10:29</span></p>
+<figure class="shot"><img src="img/P010/kf116.jpg" alt="画面 10:31" loading="lazy"><figcaption>画面 10:31</figcaption></figure>
+<p><span class="tx">我们屏幕写出的这个公式时通常在迭代更新 w 的值的时候。</span><span class="ts">10:32</span></p>
+<figure class="shot"><img src="img/P010/kf117.jpg" alt="画面 10:34" loading="lazy"><figcaption>画面 10:34</figcaption></figure>
+<p><span class="tx">我们会用 dw 这个变量来代替这个式子。</span><span class="ts">10:37</span></p>
+<figure class="shot"><img src="img/P010/kf118.jpg" alt="画面 10:39" loading="lazy"><figcaption>画面 10:39</figcaption></figure>
+<p><span class="tx">同样的情况还有下面这个公式（。</span><span class="ts">10:42</span></p>
+<figure class="shot"><img src="img/P010/kf119.jpg" alt="画面 10:44" loading="lazy"><figcaption>画面 10:44</figcaption></figure>
+<p><span class="tx">b：=b-当你想去更新 b 的数值（)。</span><span class="ts">10:45</span></p>
+<figure class="shot"><img src="img/P010/kf120.jpg" alt="画面 10:47" loading="lazy"><figcaption>画面 10:47</figcaption></figure>
+<p><span class="tx">我们将会用 db 这个变量来代表下面这个公式。</span><span class="ts">10:48</span></p>
+<figure class="shot"><img src="img/P010/kf121.jpg" alt="画面 10:50" loading="lazy"><figcaption>画面 10:50</figcaption></figure>
+<p><span class="tx">所以，这就是梯度下降法的实现方法。</span><span class="ts">10:51</span></p>
+<p><span class="tx">如果现在你已经有很多年没接触微积分了。</span><span class="ts">10:56</span></p>
+<p><span class="tx">我明白你看到这个视频中一黑板的导数公式会有些焦虑。</span><span class="ts">11:00</span></p>
+<figure class="shot"><img src="img/P010/kf122.jpg" alt="画面 11:02" loading="lazy"><figcaption>画面 11:02</figcaption></figure>
+<p><span class="tx">如果你有这种感觉，不要担心。</span><span class="ts">11:04</span></p>
+<p><span class="tx">我们会在下一个教程中，给你更多关于导数的解释。</span><span class="ts">11:07</span></p>
+<p><span class="tx">甚至不用通过深度数学知识来理解微积分。</span><span class="ts">11:11</span></p>
+<p><span class="tx">而是通过直观图示来理解微积分。</span><span class="ts">11:14</span></p>
+<p><span class="tx">这样学习完后，你将会更容易理解什么是神经网络。</span><span class="ts">11:17</span></p>
+<figure class="shot"><img src="img/P010/kf123.jpg" alt="画面 11:19" loading="lazy"><figcaption>画面 11:19</figcaption></figure>
+<p><span class="tx">让我们进入下一个视频，我们会讨论导数的知识。</span><span class="ts">11:20</span></p>
+</main>
+<nav class="pager"><a href="P009.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P011.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 162 个带时间戳的段落、123 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P009.html" title="上一讲">↑</a><a href="P011.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

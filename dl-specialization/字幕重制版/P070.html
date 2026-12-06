@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 70 讲 3.3 参数调整过程 熊猫 VS 鱼子酱 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程二 改善深层神经网络</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 70 讲 3.3 参数调整过程 熊猫 VS 鱼子酱</h1>
+<p class="lead"><span>课程二 改善深层神经网络</span><span>第三周</span><span>6:52</span><span>分 P 70</span><span>115 段</span><span>85 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P069.html">← 上一讲</a><span class="mid">第 70 / 184 讲</span><a class="next" href="P071.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">到现在我们已经学习了如何探寻合适的超参数。</span><span class="ts">00:01</span></p>
+<p><span class="tx">在对超参数探寻的各种方式进行总结之前。</span><span class="ts">00:05</span></p>
+<p><span class="tx">我想和大家分享一些关于如何有规划地。</span><span class="ts">00:09</span></p>
+<p><span class="tx">探寻合适超参数的小技巧。</span><span class="ts">00:12</span></p>
+<p><span class="tx">现在深度学习已经被应用在生活中的方方面面。</span><span class="ts">00:15</span></p>
+<figure class="shot"><img src="img/P070/kf001.jpg" alt="画面 00:17" loading="lazy"><figcaption>画面 00:17</figcaption></figure>
+<p><span class="tx">而涉及某一个领域的超参数设置。</span><span class="ts">00:20</span></p>
+<figure class="shot"><img src="img/P070/kf002.jpg" alt="画面 00:22" loading="lazy"><figcaption>画面 00:22</figcaption></figure>
+<p><span class="tx">对于其它领域来说可能碰巧适合但也可能不适合。</span><span class="ts">00:25</span></p>
+<p><span class="tx">有许多不同领域可以抽象出很多共同点。</span><span class="ts">00:27</span></p>
+<figure class="shot"><img src="img/P070/kf003.jpg" alt="画面 00:29" loading="lazy"><figcaption>画面 00:29</figcaption></figure>
+<p><span class="tx">例如为计算机视觉识别领域建立模型的某些思路。</span><span class="ts">00:32</span></p>
+<figure class="shot"><img src="img/P070/kf004.jpg" alt="画面 00:34" loading="lazy"><figcaption>画面 00:34</figcaption></figure>
+<p><span class="tx">比如 Confonets 和 ResNets 我们在之后的课程中会提及。</span><span class="ts">00:37</span></p>
+<figure class="shot"><img src="img/P070/kf005.jpg" alt="画面 00:39" loading="lazy"><figcaption>画面 00:39</figcaption></figure>
+<p><span class="tx">同样适用于演讲领域。</span><span class="ts">00:41</span></p>
+<p><span class="tx">我曾见证过在演讲领域发挥作用的构思同样被成功应用于 NLP。</span><span class="ts">00:43</span></p>
+<figure class="shot"><img src="img/P070/kf006.jpg" alt="画面 00:45" loading="lazy"><figcaption>画面 00:45</figcaption></figure>
+<p><span class="tx">所以在深度学习领域有一个良好的发展趋势。</span><span class="ts">00:48</span></p>
+<figure class="shot"><img src="img/P070/kf007.jpg" alt="画面 00:50" loading="lazy"><figcaption>画面 00:50</figcaption></figure>
+<p><span class="tx">不同领域的研究者通过参考日益增多的其他领域的论文。</span><span class="ts">00:53</span></p>
+<figure class="shot"><img src="img/P070/kf008.jpg" alt="画面 00:55" loading="lazy"><figcaption>画面 00:55</figcaption></figure>
+<p><span class="tx">可以跨领域找到灵感。</span><span class="ts">00:58</span></p>
+<figure class="shot"><img src="img/P070/kf009.jpg" alt="画面 01:00" loading="lazy"><figcaption>画面 01:00</figcaption></figure>
+<p><span class="tx">在超参数设置的问题上。</span><span class="ts">01:01</span></p>
+<p><span class="tx">无论是直觉还是思路都应该与时俱进。</span><span class="ts">01:02</span></p>
+<figure class="shot"><img src="img/P070/kf010.jpg" alt="画面 01:04" loading="lazy"><figcaption>画面 01:04</figcaption></figure>
+<p><span class="tx">哪怕你只研究某一个问题例如逻辑学并且。</span><span class="ts">01:07</span></p>
+<figure class="shot"><img src="img/P070/kf011.jpg" alt="画面 01:09" loading="lazy"><figcaption>画面 01:09</figcaption></figure>
+<p><span class="tx">你已经找了到最优超参数设置用来持续优化你的算法。</span><span class="ts">01:12</span></p>
+<figure class="shot"><img src="img/P070/kf012.jpg" alt="画面 01:14" loading="lazy"><figcaption>画面 01:14</figcaption></figure>
+<p><span class="tx">或许在过去几个月中你在逐渐改变你的数据集。</span><span class="ts">01:16</span></p>
+<figure class="shot"><img src="img/P070/kf013.jpg" alt="画面 01:18" loading="lazy"><figcaption>画面 01:18</figcaption></figure>
+<p><span class="tx">或者你的数据中心有了更先进的服务器。</span><span class="ts">01:21</span></p>
+<figure class="shot"><img src="img/P070/kf014.jpg" alt="画面 01:23" loading="lazy"><figcaption>画面 01:23</figcaption></figure>
+<p><span class="tx">基于以上这些改变。</span><span class="ts">01:26</span></p>
+<p><span class="tx">原先那些被你定义为最优的超参数很可能已经成为明日黄花。</span><span class="ts">01:27</span></p>
+<figure class="shot"><img src="img/P070/kf015.jpg" alt="画面 01:29" loading="lazy"><figcaption>画面 01:29</figcaption></figure>
+<p><span class="tx">所以我建议至少每隔几个月重新检测或者。</span><span class="ts">01:30</span></p>
+<p><span class="tx">重新评估一次你认为最优的超参数。</span><span class="ts">01:32</span></p>
+<figure class="shot"><img src="img/P070/kf016.jpg" alt="画面 01:34" loading="lazy"><figcaption>画面 01:34</figcaption></figure>
+<p><span class="tx">以此来确保这些数值依然是最优解。</span><span class="ts">01:36</span></p>
+<figure class="shot"><img src="img/P070/kf017.jpg" alt="画面 01:38" loading="lazy"><figcaption>画面 01:38</figcaption></figure>
+<p><span class="tx">现在我们进入正题关于如何探寻超参数的问题。</span><span class="ts">01:40</span></p>
+<figure class="shot"><img src="img/P070/kf018.jpg" alt="画面 01:42" loading="lazy"><figcaption>画面 01:42</figcaption></figure>
+<p><span class="tx">我曾见过两种主流思想。</span><span class="ts">01:43</span></p>
+<figure class="shot"><img src="img/P070/kf019.jpg" alt="画面 01:45" loading="lazy"><figcaption>画面 01:45</figcaption></figure>
+<p><span class="tx">或者说两种不同途径。</span><span class="ts">01:47</span></p>
+<p><span class="tx">其中一种场景是你精心照料某个单一的模型。</span><span class="ts">01:51</span></p>
+<p><span class="tx">通常你需要处理一个非常庞大的数据集但没有充足的计算资源。</span><span class="ts">01:53</span></p>
+<figure class="shot"><img src="img/P070/kf020.jpg" alt="画面 01:55" loading="lazy"><figcaption>画面 01:55</figcaption></figure>
+<p><span class="tx">比如没有很多 CPU 没有很多 GPU。</span><span class="ts">01:58</span></p>
+<figure class="shot"><img src="img/P070/kf021.jpg" alt="画面 02:00" loading="lazy"><figcaption>画面 02:00</figcaption></figure>
+<p><span class="tx">那你只能一次训练一个或者非常少量的模型。</span><span class="ts">02:02</span></p>
+<figure class="shot"><img src="img/P070/kf022.jpg" alt="画面 02:04" loading="lazy"><figcaption>画面 02:04</figcaption></figure>
+<p><span class="tx">这种情况下即使枯燥的训练你也要盯着。</span><span class="ts">02:06</span></p>
+<figure class="shot"><img src="img/P070/kf023.jpg" alt="画面 02:08" loading="lazy"><figcaption>画面 02:08</figcaption></figure>
+<p><span class="tx">例如在某一天你把参数进行随机初始化。</span><span class="ts">02:12</span></p>
+<figure class="shot"><img src="img/P070/kf024.jpg" alt="画面 02:14" loading="lazy"><figcaption>画面 02:14</figcaption></figure>
+<p><span class="tx">然后开始训练。</span><span class="ts">02:16</span></p>
+<p><span class="tx">你会紧盯着你的学习曲线或许是代价函数。</span><span class="ts">02:17</span></p>
+<figure class="shot"><img src="img/P070/kf025.jpg" alt="画面 02:19" loading="lazy"><figcaption>画面 02:19</figcaption></figure>
+<p><span class="tx">或许是数据集误差或者其它曲线在第一天逐渐下降。</span><span class="ts">02:22</span></p>
+<figure class="shot"><img src="img/P070/kf026.jpg" alt="画面 02:24" loading="lazy"><figcaption>画面 02:24</figcaption></figure>
+<p><span class="tx">然后第一天结束你或许会说哇我真是天才。</span><span class="ts">02:28</span></p>
+<figure class="shot"><img src="img/P070/kf027.jpg" alt="画面 02:30" loading="lazy"><figcaption>画面 02:30</figcaption></figure>
+<p><span class="tx">现在我要增加一点学习率看看是不是能锦上添花。</span><span class="ts">02:32</span></p>
+<figure class="shot"><img src="img/P070/kf028.jpg" alt="画面 02:34" loading="lazy"><figcaption>画面 02:34</figcaption></figure>
+<p><span class="tx">然后这个曲线可能变得更优美了。</span><span class="ts">02:35</span></p>
+<figure class="shot"><img src="img/P070/kf029.jpg" alt="画面 02:37" loading="lazy"><figcaption>画面 02:37</figcaption></figure>
+<p><span class="tx">假设这是第二天的性能表现。</span><span class="ts">02:38</span></p>
+<p><span class="tx">两天过后你可能会说我果然是个天才。</span><span class="ts">02:39</span></p>
+<figure class="shot"><img src="img/P070/kf030.jpg" alt="画面 02:41" loading="lazy"><figcaption>画面 02:41</figcaption></figure>
+<p><span class="tx">或许我可以尝试一下动量方法或者减少一点学习率。</span><span class="ts">02:43</span></p>
+<figure class="shot"><img src="img/P070/kf031.jpg" alt="画面 02:45" loading="lazy"><figcaption>画面 02:45</figcaption></figure>
+<p><span class="tx">然后我们来到了第三天。</span><span class="ts">02:47</span></p>
+<p><span class="tx">就像这样你每天都在照看你的模型尝试微调参数。</span><span class="ts">02:48</span></p>
+<figure class="shot"><img src="img/P070/kf032.jpg" alt="画面 02:50" loading="lazy"><figcaption>画面 02:50</figcaption></figure>
+<p><span class="tx">或许某天你突然发现学习率设置得太大了。</span><span class="ts">02:53</span></p>
+<figure class="shot"><img src="img/P070/kf033.jpg" alt="画面 02:55" loading="lazy"><figcaption>画面 02:55</figcaption></figure>
+<p><span class="tx">所以你会换回几天前模型继续跑下去或者类似这样的做法。</span><span class="ts">02:56</span></p>
+<figure class="shot"><img src="img/P070/kf034.jpg" alt="画面 02:58" loading="lazy"><figcaption>画面 02:58</figcaption></figure>
+<p><span class="tx">你就这样每天精心照料着你的模型。</span><span class="ts">02:59</span></p>
+<figure class="shot"><img src="img/P070/kf035.jpg" alt="画面 03:01" loading="lazy"><figcaption>画面 03:01</figcaption></figure>
+<p><span class="tx">即使是在好几天甚至几周的训练过程中都不离不弃。</span><span class="ts">03:04</span></p>
+<figure class="shot"><img src="img/P070/kf036.jpg" alt="画面 03:06" loading="lazy"><figcaption>画面 03:06</figcaption></figure>
+<p><span class="tx">这是通常我们在照料一个模型的时候都会做的事情。</span><span class="ts">03:09</span></p>
+<figure class="shot"><img src="img/P070/kf037.jpg" alt="画面 03:11" loading="lazy"><figcaption>画面 03:11</figcaption></figure>
+<p><span class="tx">照看着模型观察性能曲线耐心地微调学习率。</span><span class="ts">03:12</span></p>
+<figure class="shot"><img src="img/P070/kf038.jpg" alt="画面 03:14" loading="lazy"><figcaption>画面 03:14</figcaption></figure>
+<p><span class="tx">这通常发生在你没有足够的计算资源。</span><span class="ts">03:18</span></p>
+<figure class="shot"><img src="img/P070/kf039.jpg" alt="画面 03:20" loading="lazy"><figcaption>画面 03:20</figcaption></figure>
+<p><span class="tx">同时训练几个模型的情况下。</span><span class="ts">03:21</span></p>
+<figure class="shot"><img src="img/P070/kf040.jpg" alt="画面 03:23" loading="lazy"><figcaption>画面 03:23</figcaption></figure>
+<p><span class="tx">另外一种情形就是并行训练许多个模型。</span><span class="ts">03:25</span></p>
+<figure class="shot"><img src="img/P070/kf041.jpg" alt="画面 03:27" loading="lazy"><figcaption>画面 03:27</figcaption></figure>
+<p><span class="tx">这种情况下你可能设置一些超参数。</span><span class="ts">03:29</span></p>
+<figure class="shot"><img src="img/P070/kf042.jpg" alt="画面 03:31" loading="lazy"><figcaption>画面 03:31</figcaption></figure>
+<p><span class="tx">然后让模型自己运行一天或几天。</span><span class="ts">03:32</span></p>
+<figure class="shot"><img src="img/P070/kf043.jpg" alt="画面 03:34" loading="lazy"><figcaption>画面 03:34</figcaption></figure>
+<p><span class="tx">然后你可以得到像这样的学习曲线。</span><span class="ts">03:37</span></p>
+<p><span class="tx">这可能是损失函数或者训练的错误率。</span><span class="ts">03:39</span></p>
+<figure class="shot"><img src="img/P070/kf044.jpg" alt="画面 03:41" loading="lazy"><figcaption>画面 03:41</figcaption></figure>
+<p><span class="tx">或者数据集错误率基本都是你会关心的指标。</span><span class="ts">03:43</span></p>
+<figure class="shot"><img src="img/P070/kf045.jpg" alt="画面 03:45" loading="lazy"><figcaption>画面 03:45</figcaption></figure>
+<p><span class="tx">与此同时你可能会使用完全不同的超参数。</span><span class="ts">03:46</span></p>
+<figure class="shot"><img src="img/P070/kf046.jpg" alt="画面 03:48" loading="lazy"><figcaption>画面 03:48</figcaption></figure>
+<p><span class="tx">开始运行另一个不同的模型。</span><span class="ts">03:49</span></p>
+<p><span class="tx">而第二个模型可能会反馈一条不同的学习曲线。</span><span class="ts">03:51</span></p>
+<figure class="shot"><img src="img/P070/kf047.jpg" alt="画面 03:53" loading="lazy"><figcaption>画面 03:53</figcaption></figure>
+<p><span class="tx">或许看上去是这样的。</span><span class="ts">03:54</span></p>
+<p><span class="tx">这条看上去似乎好一些。</span><span class="ts">03:56</span></p>
+<figure class="shot"><img src="img/P070/kf048.jpg" alt="画面 03:56" loading="lazy"><figcaption>画面 03:56</figcaption></figure>
+<p><span class="tx">同时你可能开始训练第三个模型。</span><span class="ts">03:58</span></p>
+<p><span class="tx">然后会生成这样一条学习曲线看上去这样。</span><span class="ts">04:00</span></p>
+<figure class="shot"><img src="img/P070/kf049.jpg" alt="画面 04:02" loading="lazy"><figcaption>画面 04:02</figcaption></figure>
+<p><span class="tx">或许有些发散的结果看上去这样或者其他结果。</span><span class="ts">04:04</span></p>
+<figure class="shot"><img src="img/P070/kf050.jpg" alt="画面 04:06" loading="lazy"><figcaption>画面 04:06</figcaption></figure>
+<p><span class="tx">或许你会同时运行许多不同的模型。</span><span class="ts">04:07</span></p>
+<figure class="shot"><img src="img/P070/kf051.jpg" alt="画面 04:09" loading="lazy"><figcaption>画面 04:09</figcaption></figure>
+<p><span class="tx">在这里我用橙色曲线表示不同的模型。</span><span class="ts">04:11</span></p>
+<figure class="shot"><img src="img/P070/kf052.jpg" alt="画面 04:13" loading="lazy"><figcaption>画面 04:13</figcaption></figure>
+<p><span class="tx">用这样的方式你就可以尝试不同的超参数设置。</span><span class="ts">04:14</span></p>
+<figure class="shot"><img src="img/P070/kf053.jpg" alt="画面 04:16" loading="lazy"><figcaption>画面 04:16</figcaption></figure>
+<p><span class="tx">这可以让超参数选择变得简单只要找一个最终结果最好的就行了。</span><span class="ts">04:17</span></p>
+<figure class="shot"><img src="img/P070/kf054.jpg" alt="画面 04:19" loading="lazy"><figcaption>画面 04:19</figcaption></figure>
+<p><span class="tx">在这个例子里可能这条曲线代表的模型最好。</span><span class="ts">04:22</span></p>
+<figure class="shot"><img src="img/P070/kf055.jpg" alt="画面 04:24" loading="lazy"><figcaption>画面 04:24</figcaption></figure>
+<p><span class="tx">如果要用一个形象的比喻。</span><span class="ts">04:26</span></p>
+<p><span class="tx">我认为左边这个形式比较像熊猫。</span><span class="ts">04:28</span></p>
+<p><span class="tx">当熊猫产子时往往数量很稀少。</span><span class="ts">04:31</span></p>
+<figure class="shot"><img src="img/P070/kf056.jpg" alt="画面 04:33" loading="lazy"><figcaption>画面 04:33</figcaption></figure>
+<p><span class="tx">通常一次都只有一个。</span><span class="ts">04:34</span></p>
+<p><span class="tx">它们就会投入全部精力确保自已的孩子能平安成长。</span><span class="ts">04:36</span></p>
+<figure class="shot"><img src="img/P070/kf057.jpg" alt="画面 04:38" loading="lazy"><figcaption>画面 04:38</figcaption></figure>
+<p><span class="tx">非常无微不至。</span><span class="ts">04:41</span></p>
+<p><span class="tx">你的模型就像你的熊猫宝宝。</span><span class="ts">04:42</span></p>
+<figure class="shot"><img src="img/P070/kf058.jpg" alt="画面 04:43" loading="lazy"><figcaption>画面 04:43</figcaption></figure>
+<p><span class="tx">右边这个模式则更像鱼类的行为。</span><span class="ts">04:45</span></p>
+<figure class="shot"><img src="img/P070/kf059.jpg" alt="画面 04:47" loading="lazy"><figcaption>画面 04:47</figcaption></figure>
+<p><span class="tx">为了简单易懂我称之为鱼子酱策略。</span><span class="ts">04:48</span></p>
+<figure class="shot"><img src="img/P070/kf060.jpg" alt="画面 04:50" loading="lazy"><figcaption>画面 04:50</figcaption></figure>
+<p><span class="tx">有许多鱼在交配季节能产下一亿枚卵。</span><span class="ts">04:51</span></p>
+<figure class="shot"><img src="img/P070/kf061.jpg" alt="画面 04:53" loading="lazy"><figcaption>画面 04:53</figcaption></figure>
+<p><span class="tx">鱼类的繁殖方式就是产下数之不尽的卵。</span><span class="ts">04:56</span></p>
+<figure class="shot"><img src="img/P070/kf062.jpg" alt="画面 04:58" loading="lazy"><figcaption>画面 04:58</figcaption></figure>
+<p><span class="tx">然后无需投入太多精力去照看某个鱼卵。</span><span class="ts">04:59</span></p>
+<figure class="shot"><img src="img/P070/kf063.jpg" alt="画面 05:01" loading="lazy"><figcaption>画面 05:01</figcaption></figure>
+<p><span class="tx">只希望其中一个或者一部分能够存活。</span><span class="ts">05:02</span></p>
+<figure class="shot"><img src="img/P070/kf064.jpg" alt="画面 05:04" loading="lazy"><figcaption>画面 05:04</figcaption></figure>
+<p><span class="tx">所以我觉得这两种方式就是哺乳动物。</span><span class="ts">05:06</span></p>
+<figure class="shot"><img src="img/P070/kf065.jpg" alt="画面 05:08" loading="lazy"><figcaption>画面 05:08</figcaption></figure>
+<p><span class="tx">和鱼类以及爬虫类繁衍方式的区别之处。</span><span class="ts">05:11</span></p>
+<figure class="shot"><img src="img/P070/kf066.jpg" alt="画面 05:13" loading="lazy"><figcaption>画面 05:13</figcaption></figure>
+<p><span class="tx">所以为了增添趣味性从而让这两种方式变得更容易记忆。</span><span class="ts">05:15</span></p>
+<figure class="shot"><img src="img/P070/kf067.jpg" alt="画面 05:17" loading="lazy"><figcaption>画面 05:17</figcaption></figure>
+<p><span class="tx">我将它们分别称之为熊猫模式和鱼子酱模式。</span><span class="ts">05:18</span></p>
+<figure class="shot"><img src="img/P070/kf068.jpg" alt="画面 05:20" loading="lazy"><figcaption>画面 05:20</figcaption></figure>
+<p><span class="tx">那么如何挑选适合你的模式。</span><span class="ts">05:21</span></p>
+<figure class="shot"><img src="img/P070/kf069.jpg" alt="画面 05:23" loading="lazy"><figcaption>画面 05:23</figcaption></figure>
+<p><span class="tx">取决于你有多少计算资源。</span><span class="ts">05:24</span></p>
+<figure class="shot"><img src="img/P070/kf070.jpg" alt="画面 05:26" loading="lazy"><figcaption>画面 05:26</figcaption></figure>
+<p><span class="tx">如果你有足够的计算机来并行训练很多模型。</span><span class="ts">05:27</span></p>
+<figure class="shot"><img src="img/P070/kf071.jpg" alt="画面 05:29" loading="lazy"><figcaption>画面 05:29</figcaption></figure>
+<p><span class="tx">那不用考虑别的采用鱼子酱模式就行了。</span><span class="ts">05:32</span></p>
+<figure class="shot"><img src="img/P070/kf072.jpg" alt="画面 05:34" loading="lazy"><figcaption>画面 05:34</figcaption></figure>
+<p><span class="tx">尝试大量不同的超参数看看结果如何。</span><span class="ts">05:35</span></p>
+<figure class="shot"><img src="img/P070/kf073.jpg" alt="画面 05:37" loading="lazy"><figcaption>画面 05:37</figcaption></figure>
+<p><span class="tx">但是在某些应用领域例如在线广告设置。</span><span class="ts">05:38</span></p>
+<figure class="shot"><img src="img/P070/kf074.jpg" alt="画面 05:40" loading="lazy"><figcaption>画面 05:40</figcaption></figure>
+<p><span class="tx">以及计算机视觉识别。</span><span class="ts">05:43</span></p>
+<figure class="shot"><img src="img/P070/kf075.jpg" alt="画面 05:45" loading="lazy"><figcaption>画面 05:45</figcaption></figure>
+<p><span class="tx">都有海量的数据和大量的模型需要去训练。</span><span class="ts">05:46</span></p>
+<figure class="shot"><img src="img/P070/kf076.jpg" alt="画面 05:48" loading="lazy"><figcaption>画面 05:48</figcaption></figure>
+<p><span class="tx">而同时训练大量模型是极其困难的事情。</span><span class="ts">05:49</span></p>
+<figure class="shot"><img src="img/P070/kf077.jpg" alt="画面 05:51" loading="lazy"><figcaption>画面 05:51</figcaption></figure>
+<p><span class="tx">这实际上是由行业性质所决定的。</span><span class="ts">05:54</span></p>
+<p><span class="tx">然而我看到很多研究小组更喜欢使用熊猫模式。</span><span class="ts">05:56</span></p>
+<figure class="shot"><img src="img/P070/kf078.jpg" alt="画面 05:58" loading="lazy"><figcaption>画面 05:58</figcaption></figure>
+<p><span class="tx">他们对单个模型的处理过程犹如照看一个婴儿。</span><span class="ts">06:01</span></p>
+<figure class="shot"><img src="img/P070/kf079.jpg" alt="画面 06:03" loading="lazy"><figcaption>画面 06:03</figcaption></figure>
+<p><span class="tx">对参数进行微调尝试能让它有期望的结果。</span><span class="ts">06:04</span></p>
+<figure class="shot"><img src="img/P070/kf080.jpg" alt="画面 06:06" loading="lazy"><figcaption>画面 06:06</figcaption></figure>
+<p><span class="tx">尽管熊猫模式的本质是训练一个单一模型。</span><span class="ts">06:09</span></p>
+<figure class="shot"><img src="img/P070/kf081.jpg" alt="画面 06:11" loading="lazy"><figcaption>画面 06:11</figcaption></figure>
+<p><span class="tx">然后判断是香可行结果却可能是二到三周之后。</span><span class="ts">06:13</span></p>
+<figure class="shot"><img src="img/P070/kf082.jpg" alt="画面 06:15" loading="lazy"><figcaption>画面 06:15</figcaption></figure>
+<p><span class="tx">发现要重新初始化一个不同的模型然后重新照料它。</span><span class="ts">06:16</span></p>
+<figure class="shot"><img src="img/P070/kf083.jpg" alt="画面 06:18" loading="lazy"><figcaption>画面 06:18</figcaption></figure>
+<p><span class="tx">就像熊猫那样我猜熊猫即使一次只生一个或几个孩子。</span><span class="ts">06:20</span></p>
+<figure class="shot"><img src="img/P070/kf084.jpg" alt="画面 06:22" loading="lazy"><figcaption>画面 06:22</figcaption></figure>
+<p><span class="tx">它一生也会有好多的孩子。</span><span class="ts">06:24</span></p>
+<figure class="shot"><img src="img/P070/kf085.jpg" alt="画面 06:26" loading="lazy"><figcaption>画面 06:26</figcaption></figure>
+<p><span class="tx">希望通过这节课的学习能让你对于探寻超参数的方式。</span><span class="ts">06:29</span></p>
+<p><span class="tx">有一个印象深刻的概念。</span><span class="ts">06:33</span></p>
+<p><span class="tx">现在有一种技术。</span><span class="ts">06:35</span></p>
+<p><span class="tx">可以让你的神经网络对于超参数的选择更加稳健。</span><span class="ts">06:38</span></p>
+<p><span class="tx">这可能没法普及至所有神经网络但是一旦奏效。</span><span class="ts">06:42</span></p>
+<p><span class="tx">能够让超参数探寻过程变得更容易也可以让训练过程缩短许多。</span><span class="ts">06:45</span></p>
+<p><span class="tx">让我们在下个视频中讨论这个技术。</span><span class="ts">06:49</span></p>
+</main>
+<nav class="pager"><a href="P069.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P071.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 115 个带时间戳的段落、85 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P069.html" title="上一讲">↑</a><a href="P071.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

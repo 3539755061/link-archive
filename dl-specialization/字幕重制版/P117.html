@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 117 讲 2.7 Inception 网络 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程四 卷积神经网络</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 117 讲 2.7 Inception 网络</h1>
+<p class="lead"><span>课程四 卷积神经网络</span><span>第二周</span><span>8:46</span><span>分 P 117</span><span>116 段</span><span>77 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P116.html">← 上一讲</a><span class="mid">第 117 / 184 讲</span><a class="next" href="P118.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">在之前的视频中。</span><span class="ts">00:01</span></p>
+<p><span class="tx">你已经学到了所有构建 lnception 网络的基本模块。</span><span class="ts">00:02</span></p>
+<p><span class="tx">在这个视频中我们把这些基本模块连接起来。</span><span class="ts">00:07</span></p>
+<p><span class="tx">从而建立自己的 lnception 网络。</span><span class="ts">00:11</span></p>
+<p><span class="tx">Inception 模块的输入一般是激活值。</span><span class="ts">00:14</span></p>
+<p><span class="tx">或者是来自上次层的输出。</span><span class="ts">00:18</span></p>
+<figure class="shot"><img src="img/P117/kf001.jpg" alt="画面 00:20" loading="lazy"><figcaption>画面 00:20</figcaption></figure>
+<p><span class="tx">比如我们有28×28x192（的输入。</span><span class="ts">00:21</span></p>
+<figure class="shot"><img src="img/P117/kf002.jpg" alt="画面 00:23" loading="lazy"><figcaption>画面 00:23</figcaption></figure>
+<p><span class="tx">等同上一个视频中的例子。</span><span class="ts">00:26</span></p>
+<p><span class="tx">那个例子中首先是1×1的卷积核然后是5x5卷积核。</span><span class="ts">00:28</span></p>
+<figure class="shot"><img src="img/P117/kf003.jpg" alt="画面 00:32" loading="lazy"><figcaption>画面 00:32</figcaption></figure>
+<p><span class="tx">可能1x1的卷积核有16个通道。</span><span class="ts">00:36</span></p>
+<figure class="shot"><img src="img/P117/kf004.jpg" alt="画面 00:38" loading="lazy"><figcaption>画面 00:38</figcaption></figure>
+<p><span class="tx">5x5的卷积核输出28x28x32个通道。</span><span class="ts">00:42</span></p>
+<figure class="shot"><img src="img/P117/kf005.jpg" alt="画面 00:44" loading="lazy"><figcaption>画面 00:44</figcaption></figure>
+<p><span class="tx">这是前面视频中我们讲的例子。</span><span class="ts">00:50</span></p>
+<figure class="shot"><img src="img/P117/kf006.jpg" alt="画面 00:52" loading="lazy"><figcaption>画面 00:52</figcaption></figure>
+<p><span class="tx">这里为了节省3x3的卷积计算我们也可以做同样的事情。</span><span class="ts">00:55</span></p>
+<figure class="shot"><img src="img/P117/kf007.jpg" alt="画面 00:58" loading="lazy"><figcaption>画面 00:58</figcaption></figure>
+<figure class="shot"><img src="img/P117/kf008.jpg" alt="画面 01:05" loading="lazy"><figcaption>画面 01:05</figcaption></figure>
+<p><span class="tx">如果你考虑一个1×1的卷积。</span><span class="ts">01:10</span></p>
+<figure class="shot"><img src="img/P117/kf009.jpg" alt="画面 01:14" loading="lazy"><figcaption>画面 01:14</figcaption></figure>
+<p><span class="tx">我们没有必要去做两个连续的1×1的卷积。</span><span class="ts">01:15</span></p>
+<figure class="shot"><img src="img/P117/kf010.jpg" alt="画面 01:17" loading="lazy"><figcaption>画面 01:17</figcaption></figure>
+<p><span class="tx">这里只需要一步比如这里输出是28x28x64。</span><span class="ts">01:19</span></p>
+<figure class="shot"><img src="img/P117/kf011.jpg" alt="画面 01:21" loading="lazy"><figcaption>画面 01:21</figcaption></figure>
+<p><span class="tx">3×3接着最后是池化层。</span><span class="ts">01:24</span></p>
+<figure class="shot"><img src="img/P117/kf012.jpg" alt="画面 01:26" loading="lazy"><figcaption>画面 01:26</figcaption></figure>
+<p><span class="tx">这里我们可以做一些有意思的操作。</span><span class="ts">01:34</span></p>
+<p><span class="tx">为了把最后所有的输出合并起来。</span><span class="ts">01:36</span></p>
+<figure class="shot"><img src="img/P117/kf013.jpg" alt="画面 01:38" loading="lazy"><figcaption>画面 01:38</figcaption></figure>
+<p><span class="tx">我们将会用同样的 padding 来做池化。</span><span class="ts">01:41</span></p>
+<figure class="shot"><img src="img/P117/kf014.jpg" alt="画面 01:43" loading="lazy"><figcaption>画面 01:43</figcaption></figure>
+<p><span class="tx">因此这里的输出的高和宽维度仍旧是28x28。</span><span class="ts">01:45</span></p>
+<figure class="shot"><img src="img/P117/kf015.jpg" alt="画面 01:47" loading="lazy"><figcaption>画面 01:47</figcaption></figure>
+<p><span class="tx">所以我们能把其他的所有输出都连接起来。</span><span class="ts">01:48</span></p>
+<figure class="shot"><img src="img/P117/kf016.jpg" alt="画面 01:50" loading="lazy"><figcaption>画面 01:50</figcaption></figure>
+<p><span class="tx">这里需要注意的是如果你做最大化池化即使用了一样的 padding。</span><span class="ts">01:54</span></p>
+<figure class="shot"><img src="img/P117/kf017.jpg" alt="画面 01:56" loading="lazy"><figcaption>画面 01:56</figcaption></figure>
+<p><span class="tx">这里的输出是28x28x192。</span><span class="ts">02:00</span></p>
+<figure class="shot"><img src="img/P117/kf018.jpg" alt="画面 02:02" loading="lazy"><figcaption>画面 02:02</figcaption></figure>
+<p><span class="tx">3×3，它的通道的个数。</span><span class="ts">02:07</span></p>
+<p><span class="tx">以及深度和我们给的输入是一样的。</span><span class="ts">02:11</span></p>
+<p><span class="tx">这个看上去好像有很多通道。</span><span class="ts">02:16</span></p>
+<figure class="shot"><img src="img/P117/kf019.jpg" alt="画面 02:18" loading="lazy"><figcaption>画面 02:18</figcaption></figure>
+<p><span class="tx">因此我们要做的是加一个1×1的卷积层。</span><span class="ts">02:20</span></p>
+<figure class="shot"><img src="img/P117/kf020.jpg" alt="画面 02:22" loading="lazy"><figcaption>画面 02:22</figcaption></figure>
+<p><span class="tx">像之前我们在1×1卷积神经核的视频中看到的一样。</span><span class="ts">02:24</span></p>
+<figure class="shot"><img src="img/P117/kf021.jpg" alt="画面 02:26" loading="lazy"><figcaption>画面 02:26</figcaption></figure>
+<p><span class="tx">3×3来增强通道的个数。</span><span class="ts">02:29</span></p>
+<figure class="shot"><img src="img/P117/kf022.jpg" alt="画面 02:31" loading="lazy"><figcaption>画面 02:31</figcaption></figure>
+<p><span class="tx">因此这样我们得到了28x28x32。</span><span class="ts">02:32</span></p>
+<figure class="shot"><img src="img/P117/kf023.jpg" alt="画面 02:34" loading="lazy"><figcaption>画面 02:34</figcaption></figure>
+<p><span class="tx">这样我们用32个过滤器。</span><span class="ts">02:38</span></p>
+<p><span class="tx">他们的维度是1x1x192。</span><span class="ts">02:45</span></p>
+<figure class="shot"><img src="img/P117/kf024.jpg" alt="画面 02:47" loading="lazy"><figcaption>画面 02:47</figcaption></figure>
+<p><span class="tx">这就是为什么输出的维度缩减到了32个通道。</span><span class="ts">02:50</span></p>
+<figure class="shot"><img src="img/P117/kf025.jpg" alt="画面 02:52" loading="lazy"><figcaption>画面 02:52</figcaption></figure>
+<p><span class="tx">这样的话我们避免了在最后的输出中把所有的。</span><span class="ts">02:55</span></p>
+<figure class="shot"><img src="img/P117/kf026.jpg" alt="画面 02:57" loading="lazy"><figcaption>画面 02:57</figcaption></figure>
+<p><span class="tx">3×3通道到加到池化层。</span><span class="ts">02:59</span></p>
+<p><span class="tx">最后所有的模块都用来做渠道连接。</span><span class="ts">03:03</span></p>
+<figure class="shot"><img src="img/P117/kf027.jpg" alt="画面 03:05" loading="lazy"><figcaption>画面 03:05</figcaption></figure>
+<figure class="shot"><img src="img/P117/kf028.jpg" alt="画面 03:11" loading="lazy"><figcaption>画面 03:11</figcaption></figure>
+<p><span class="tx">然后加起来以后你会得到。</span><span class="ts">03:13</span></p>
+<figure class="shot"><img src="img/P117/kf029.jpg" alt="画面 03:15" loading="lazy"><figcaption>画面 03:15</figcaption></figure>
+<p><span class="tx">渠道链接就是像我们在前面的视频中提到的链接这些模块。</span><span class="ts">03:25</span></p>
+<figure class="shot"><img src="img/P117/kf030.jpg" alt="画面 03:28" loading="lazy"><figcaption>画面 03:28</figcaption></figure>
+<figure class="shot"><img src="img/P117/kf031.jpg" alt="画面 03:33" loading="lazy"><figcaption>画面 03:33</figcaption></figure>
+<figure class="shot"><img src="img/P117/kf032.jpg" alt="画面 03:36" loading="lazy"><figcaption>画面 03:36</figcaption></figure>
+<p><span class="tx">差不多就是把这些模块放在一起。</span><span class="ts">03:40</span></p>
+<figure class="shot"><img src="img/P117/kf033.jpg" alt="画面 03:42" loading="lazy"><figcaption>画面 03:42</figcaption></figure>
+<figure class="shot"><img src="img/P117/kf034.jpg" alt="画面 03:48" loading="lazy"><figcaption>画面 03:48</figcaption></figure>
+<figure class="shot"><img src="img/P117/kf035.jpg" alt="画面 03:53" loading="lazy"><figcaption>画面 03:53</figcaption></figure>
+<p><span class="tx">你可能已经看到了在这个图里有很多重复的模块一。</span><span class="ts">03:54</span></p>
+<figure class="shot"><img src="img/P117/kf036.jpg" alt="画面 03:56" loading="lazy"><figcaption>画面 03:56</figcaption></figure>
+<p><span class="tx">可能这个图片看起来很复杂。</span><span class="ts">03:57</span></p>
+<p><span class="tx">不过如果你看只看其中一个模块的化这个模块基本上就是。</span><span class="ts">03:59</span></p>
+<figure class="shot"><img src="img/P117/kf037.jpg" alt="画面 04:01" loading="lazy"><figcaption>画面 04:01</figcaption></figure>
+<p><span class="tx">前一张图中的一个 inception 模块。</span><span class="ts">04:04</span></p>
+<figure class="shot"><img src="img/P117/kf038.jpg" alt="画面 04:06" loading="lazy"><figcaption>画面 04:06</figcaption></figure>
+<figure class="shot"><img src="img/P117/kf039.jpg" alt="画面 04:10" loading="lazy"><figcaption>画面 04:10</figcaption></figure>
+<p><span class="tx">至于其中的小细节我就不详细讲了比方这是另一个 inception 模块。</span><span class="ts">04:11</span></p>
+<figure class="shot"><img src="img/P117/kf040.jpg" alt="画面 04:13" loading="lazy"><figcaption>画面 04:13</figcaption></figure>
+<p><span class="tx">这里是另一个 inception 模块。</span><span class="ts">04:18</span></p>
+<p><span class="tx">这里还有一些额外的最大池化层来改变高度。</span><span class="ts">04:20</span></p>
+<figure class="shot"><img src="img/P117/kf041.jpg" alt="画面 04:22" loading="lazy"><figcaption>画面 04:22</figcaption></figure>
+<p><span class="tx">的维度的。</span><span class="ts">04:25</span></p>
+<p><span class="tx">但是这也是另一个 inception 模块。</span><span class="ts">04:26</span></p>
+<figure class="shot"><img src="img/P117/kf042.jpg" alt="画面 04:27" loading="lazy"><figcaption>画面 04:27</figcaption></figure>
+<p><span class="tx">还有另一个池化层来改变高和宽的维度。</span><span class="ts">04:29</span></p>
+<p><span class="tx">基本上来说者还是一个 inception 模块。</span><span class="ts">04:31</span></p>
+<figure class="shot"><img src="img/P117/kf043.jpg" alt="画面 04:33" loading="lazy"><figcaption>画面 04:33</figcaption></figure>
+<p><span class="tx">但是 inception 网络不过就是很多这些我们刚学到的模块一。</span><span class="ts">04:34</span></p>
+<figure class="shot"><img src="img/P117/kf044.jpg" alt="画面 04:36" loading="lazy"><figcaption>画面 04:36</figcaption></figure>
+<p><span class="tx">重复在这个网络的不同位置。</span><span class="ts">04:38</span></p>
+<figure class="shot"><img src="img/P117/kf045.jpg" alt="画面 04:40" loading="lazy"><figcaption>画面 04:40</figcaption></figure>
+<p><span class="tx">你从前一节已经理解了 inception 模块。</span><span class="ts">04:41</span></p>
+<figure class="shot"><img src="img/P117/kf046.jpg" alt="画面 04:43" loading="lazy"><figcaption>画面 04:43</figcaption></figure>
+<p><span class="tx">因此这里你会相应的理解 inception 网络。</span><span class="ts">04:45</span></p>
+<figure class="shot"><img src="img/P117/kf047.jpg" alt="画面 04:49" loading="lazy"><figcaption>画面 04:49</figcaption></figure>
+<p><span class="tx">最后一个细节就是加入你读了选读的。</span><span class="ts">04:50</span></p>
+<figure class="shot"><img src="img/P117/kf048.jpg" alt="画面 04:52" loading="lazy"><figcaption>画面 04:52</figcaption></figure>
+<p><span class="tx">论文。</span><span class="ts">04:54</span></p>
+<p><span class="tx">里面有讲到这些额外的旁枝我们刚加上。</span><span class="ts">04:56</span></p>
+<figure class="shot"><img src="img/P117/kf049.jpg" alt="画面 04:58" loading="lazy"><figcaption>画面 04:58</figcaption></figure>
+<p><span class="tx">那么体育数据分析员们怎么应对呢？</span><span class="ts">05:02</span></p>
+<p><span class="tx">这个网络的最后这些层是一个完全连接层。</span><span class="ts">05:04</span></p>
+<figure class="shot"><img src="img/P117/kf050.jpg" alt="画面 05:06" loading="lazy"><figcaption>画面 05:06</figcaption></figure>
+<p><span class="tx">接着是一个 softmax 层用来做预测。</span><span class="ts">05:08</span></p>
+<figure class="shot"><img src="img/P117/kf051.jpg" alt="画面 05:10" loading="lazy"><figcaption>画面 05:10</figcaption></figure>
+<p><span class="tx">那么这个旁枝的作用就是它把隐藏层作为输入。</span><span class="ts">05:12</span></p>
+<figure class="shot"><img src="img/P117/kf052.jpg" alt="画面 05:14" loading="lazy"><figcaption>画面 05:14</figcaption></figure>
+<p><span class="tx">来做预测。</span><span class="ts">05:16</span></p>
+<p><span class="tx">因此这是一个 softmax 输出。</span><span class="ts">05:18</span></p>
+<figure class="shot"><img src="img/P117/kf053.jpg" alt="画面 05:18" loading="lazy"><figcaption>画面 05:18</figcaption></figure>
+<p><span class="tx">这里另一个旁枝。</span><span class="ts">05:23</span></p>
+<p><span class="tx">也是把一个隐藏层作为输入经过一些层比方一些连接层。</span><span class="ts">05:24</span></p>
+<figure class="shot"><img src="img/P117/kf054.jpg" alt="画面 05:26" loading="lazy"><figcaption>画面 05:26</figcaption></figure>
+<p><span class="tx">然后通过 softmax 方程来预测输出的种类。</span><span class="ts">05:30</span></p>
+<figure class="shot"><img src="img/P117/kf055.jpg" alt="画面 05:32" loading="lazy"><figcaption>画面 05:32</figcaption></figure>
+<p><span class="tx">你可以把这个看作是 inception 网络的。</span><span class="ts">05:36</span></p>
+<figure class="shot"><img src="img/P117/kf056.jpg" alt="画面 05:38" loading="lazy"><figcaption>画面 05:38</figcaption></figure>
+<p><span class="tx">另一个细节。</span><span class="ts">05:39</span></p>
+<p><span class="tx">但是它的作用是用来保证所计算的特征值。</span><span class="ts">05:40</span></p>
+<figure class="shot"><img src="img/P117/kf057.jpg" alt="画面 05:42" loading="lazy"><figcaption>画面 05:42</figcaption></figure>
+<p><span class="tx">即使他们是在最头部的单元里或者在中间层里。</span><span class="ts">05:45</span></p>
+<figure class="shot"><img src="img/P117/kf058.jpg" alt="画面 05:47" loading="lazy"><figcaption>画面 05:47</figcaption></figure>
+<p><span class="tx">他们对于预测结果来说不算太差一。</span><span class="ts">05:49</span></p>
+<figure class="shot"><img src="img/P117/kf059.jpg" alt="画面 05:51" loading="lazy"><figcaption>画面 05:51</figcaption></figure>
+<p><span class="tx">这是对 inception 网络的正则化。</span><span class="ts">05:53</span></p>
+<figure class="shot"><img src="img/P117/kf060.jpg" alt="画面 05:55" loading="lazy"><figcaption>画面 05:55</figcaption></figure>
+<p><span class="tx">用来防止这个网络的过度学习。</span><span class="ts">05:57</span></p>
+<figure class="shot"><img src="img/P117/kf061.jpg" alt="画面 05:59" loading="lazy"><figcaption>画面 05:59</figcaption></figure>
+<figure class="shot"><img src="img/P117/kf062.jpg" alt="画面 06:02" loading="lazy"><figcaption>画面 06:02</figcaption></figure>
+<p><span class="tx">顺便这里的这个 inception 网络。</span><span class="ts">06:04</span></p>
+<figure class="shot"><img src="img/P117/kf063.jpg" alt="画面 06:06" loading="lazy"><figcaption>画面 06:06</figcaption></figure>
+<p><span class="tx">是 google 的工程师开发的。</span><span class="ts">06:08</span></p>
+<figure class="shot"><img src="img/P117/kf064.jpg" alt="画面 06:10" loading="lazy"><figcaption>画面 06:10</figcaption></figure>
+<p><span class="tx">把它称作 GoogleNet 为了致敬我们之前。</span><span class="ts">06:12</span></p>
+<figure class="shot"><img src="img/P117/kf065.jpg" alt="画面 06:14" loading="lazy"><figcaption>画面 06:14</figcaption></figure>
+<p><span class="tx">在前一节中学习的 LeNet。</span><span class="ts">06:19</span></p>
+<figure class="shot"><img src="img/P117/kf066.jpg" alt="画面 06:21" loading="lazy"><figcaption>画面 06:21</figcaption></figure>
+<p><span class="tx">因此我觉得非常好的就是深度学习的社区非常。</span><span class="ts">06:24</span></p>
+<figure class="shot"><img src="img/P117/kf067.jpg" alt="画面 06:26" loading="lazy"><figcaption>画面 06:26</figcaption></figure>
+<p><span class="tx">合作。</span><span class="ts">06:30</span></p>
+<p><span class="tx">并展现了对社区中其他人的工作。</span><span class="ts">06:31</span></p>
+<p><span class="tx">积极健康的尊重。</span><span class="ts">06:33</span></p>
+<figure class="shot"><img src="img/P117/kf068.jpg" alt="画面 06:35" loading="lazy"><figcaption>画面 06:35</figcaption></figure>
+<p><span class="tx">最后一个有趣的实习是。</span><span class="ts">06:36</span></p>
+<p><span class="tx">这个名字 inception 网络是从哪里来的呢。</span><span class="ts">06:38</span></p>
+<figure class="shot"><img src="img/P117/kf069.jpg" alt="画面 06:40" loading="lazy"><figcaption>画面 06:40</figcaption></figure>
+<p><span class="tx">发表 lnception 的论文实际上提到了一个 meme：我们需要深度。</span><span class="ts">06:42</span></p>
+<figure class="shot"><img src="img/P117/kf070.jpg" alt="画面 06:44" loading="lazy"><figcaption>画面 06:44</figcaption></figure>
+<p><span class="tx">并且论文里有这个。</span><span class="ts">06:48</span></p>
+<figure class="shot"><img src="img/P117/kf071.jpg" alt="画面 06:50" loading="lazy"><figcaption>画面 06:50</figcaption></figure>
+<p><span class="tx">图片的链接。</span><span class="ts">06:53</span></p>
+<p><span class="tx">假如你看过电影 lnception 的化。</span><span class="ts">06:55</span></p>
+<figure class="shot"><img src="img/P117/kf072.jpg" alt="画面 06:57" loading="lazy"><figcaption>画面 06:57</figcaption></figure>
+<p><span class="tx">可能你会对这个 Meme 有同感。</span><span class="ts">06:58</span></p>
+<p><span class="tx">但是这些作者们实际上把这个图片当做了。</span><span class="ts">07:01</span></p>
+<figure class="shot"><img src="img/P117/kf073.jpg" alt="画面 07:03" loading="lazy"><figcaption>画面 07:03</figcaption></figure>
+<p><span class="tx">构建更加有深度的神经网络的动机。</span><span class="ts">07:06</span></p>
+<figure class="shot"><img src="img/P117/kf074.jpg" alt="画面 07:08" loading="lazy"><figcaption>画面 07:08</figcaption></figure>
+<p><span class="tx">这就是他们提出了 inceptipn 架构的背后的故事。</span><span class="ts">07:10</span></p>
+<figure class="shot"><img src="img/P117/kf075.jpg" alt="画面 07:12" loading="lazy"><figcaption>画面 07:12</figcaption></figure>
+<p><span class="tx">我想这里论文中引 l 用网络 meme 的例子可能不常见。</span><span class="ts">07:13</span></p>
+<figure class="shot"><img src="img/P117/kf076.jpg" alt="画面 07:15" loading="lazy"><figcaption>画面 07:15</figcaption></figure>
+<p><span class="tx">在他们的引文中。</span><span class="ts">07:18</span></p>
+<p><span class="tx">可是在这个例子中它（网络 meme）的作用还是很明显的。</span><span class="ts">07:19</span></p>
+<figure class="shot"><img src="img/P117/kf077.jpg" alt="画面 07:21" loading="lazy"><figcaption>画面 07:21</figcaption></figure>
+<p><span class="tx">这里我们来总结一下如果你理解了 inception 模块的化。</span><span class="ts">07:24</span></p>
+<p><span class="tx">这里你也会相应的理解 inception 网络。</span><span class="ts">07:27</span></p>
+<p><span class="tx">所谓的 inception 网络就是重复多次使用 inception 模块。</span><span class="ts">07:30</span></p>
+<p><span class="tx">的网络结构。</span><span class="ts">07:34</span></p>
+<p><span class="tx">自从 inception 模块开发以来。</span><span class="ts">07:36</span></p>
+<p><span class="tx">其作者和其他的研究人员也开发了不同版本的 inception 网络。</span><span class="ts">07:40</span></p>
+<p><span class="tx">有一些的新的 inception 算法在不同的研究论文提出。</span><span class="ts">07:44</span></p>
+<p><span class="tx">可能有时候你会看到有人会使用最新版本的算法。</span><span class="ts">07:50</span></p>
+<p><span class="tx">另外有一个版本的 inception 网络。</span><span class="ts">07:58</span></p>
+<p><span class="tx">结合了 resonant 的想法来跳过一些连接层。</span><span class="ts">08:00</span></p>
+<p><span class="tx">有时候会有更好的效果。</span><span class="ts">08:03</span></p>
+<p><span class="tx">但是这些不同的版本都是建立在我们在之前的视频中。</span><span class="ts">08:06</span></p>
+<p><span class="tx">学习到的 inception 模块的基本思想之上。</span><span class="ts">08:11</span></p>
+<p><span class="tx">然后叠加了一定数目的 inception 模块。</span><span class="ts">08:15</span></p>
+<p><span class="tx">通过这个视频你应该能够。</span><span class="ts">08:18</span></p>
+<p><span class="tx">还有其他介绍新的版本的 inception 算法的论文。</span><span class="ts">08:24</span></p>
+<p><span class="tx">这就是我们今天要讲的。</span><span class="ts">08:29</span></p>
+<p><span class="tx">你已经学习了一定数量的神经网络。</span><span class="ts">08:30</span></p>
+<p><span class="tx">在下一个视频中我会展示一些使用的技巧。</span><span class="ts">08:35</span></p>
+<p><span class="tx">这些算法可以用来构建你自己的计算机视觉系统。</span><span class="ts">08:40</span></p>
+<p><span class="tx">我们下一节再见。</span><span class="ts">08:44</span></p>
+</main>
+<nav class="pager"><a href="P116.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P118.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 116 个带时间戳的段落、77 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P116.html" title="上一讲">↑</a><a href="P118.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>
