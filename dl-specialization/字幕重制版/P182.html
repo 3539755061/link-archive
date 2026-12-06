@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 182 讲 3.13 多头注意力机制 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程五 序列模型</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 182 讲 3.13 多头注意力机制</h1>
+<p class="lead"><span>课程五 序列模型</span><span>第三周</span><span>8:20</span><span>分 P 182</span><span>150 段</span><span>64 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P181.html">← 上一讲</a><span class="mid">第 182 / 184 讲</span><a class="next" href="P183.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">这次我们要学习的内容是。</span><span class="ts">00:03</span></p>
+<p><span class="tx">多头注意力机制。</span><span class="ts">00:06</span></p>
+<p><span class="tx">多头注意力机制的表达方式有点复杂。</span><span class="ts">00:08</span></p>
+<p><span class="tx">不过，需要记住的是。</span><span class="ts">00:11</span></p>
+<p><span class="tx">在上一视频中我们。</span><span class="ts">00:12</span></p>
+<p><span class="tx">学过的自注意力机制。</span><span class="ts">00:15</span></p>
+<p><span class="tx">有一个大的 for 循环。</span><span class="ts">00:17</span></p>
+<p><span class="tx">让我们来看一看吧。</span><span class="ts">00:19</span></p>
+<p><span class="tx">七每计算一次序列中的自注意力。</span><span class="ts">00:20</span></p>
+<figure class="shot"><img src="img/P182/kf001.jpg" alt="画面 00:21" loading="lazy"><figcaption>画面 00:21</figcaption></figure>
+<p><span class="tx">1就算一个头。</span><span class="ts">00:23</span></p>
+<p><span class="tx">倘若按照上一视频所说的去做。</span><span class="ts">00:29</span></p>
+<p><span class="tx">那么多头注意力指。</span><span class="ts">00:31</span></p>
+<p><span class="tx">要多次计算自注意力。</span><span class="ts">00:33</span></p>
+<p><span class="tx">visi 我们将逐步阐述多头注意力机制的工作原理。</span><span class="ts">00:34</span></p>
+<p><span class="tx">1A 请记住。</span><span class="ts">00:36</span></p>
+<figure class="shot"><img src="img/P182/kf002.jpg" alt="画面 00:38" loading="lazy"><figcaption>画面 00:38</figcaption></figure>
+<p><span class="tx">每一个输入项乘以这些变量。</span><span class="ts">00:41</span></p>
+<p><span class="tx">可以得到每一个输入项的向量 Q，K 和 V。</span><span class="ts">00:48</span></p>
+<p><span class="tx">在多头注意力机制中。</span><span class="ts">00:51</span></p>
+<p><span class="tx">可以取同样的 query、key 和 yalue 的向量集作为输入数据。</span><span class="ts">00:53</span></p>
+<figure class="shot"><img src="img/P182/kf003.jpg" alt="画面 00:55" loading="lazy"><figcaption>画面 00:55</figcaption></figure>
+<p><span class="tx">七写下 Qr 飞和 V 的值。</span><span class="ts">00:57</span></p>
+<figure class="shot"><img src="img/P182/kf004.jpg" alt="画面 00:59" loading="lazy"><figcaption>画面 00:59</figcaption></figure>
+<p><span class="tx">并计算多个自注意力。</span><span class="ts">01:00</span></p>
+<p><span class="tx">我们从第一个开始。</span><span class="ts">01:04</span></p>
+<p><span class="tx">用 QAK 和 V 的矩阵值。</span><span class="ts">01:07</span></p>
+<p><span class="tx">这三个值就是第一个单词的新向量集 n。</span><span class="ts">01:18</span></p>
+<figure class="shot"><img src="img/P182/kf005.jpg" alt="画面 01:20" loading="lazy"><figcaption>画面 01:20</figcaption></figure>
+<figure class="shot"><img src="img/P182/kf006.jpg" alt="画面 01:25" loading="lazy"><figcaption>画面 01:25</figcaption></figure>
+<p><span class="tx">vi 并以此类推，算出其他每一个单词的新向量集。</span><span class="ts">01:27</span></p>
+<figure class="shot"><img src="img/P182/kf007.jpg" alt="画面 01:29" loading="lazy"><figcaption>画面 01:29</figcaption></figure>
+<p><span class="tx">1为方便理解。</span><span class="ts">01:32</span></p>
+<p><span class="tx">七1非常有用。</span><span class="ts">01:38</span></p>
+<figure class="shot"><img src="img/P182/kf008.jpg" alt="画面 01:40" loading="lazy"><figcaption>画面 01:40</figcaption></figure>
+<p><span class="tx">因为它们有助于提出和回答问题，en。</span><span class="ts">01:42</span></p>
+<p><span class="tx">七即那里发生了什么？</span><span class="ts">01:44</span></p>
+<p><span class="tx">也就是在前面视频所讲述的。</span><span class="ts">01:48</span></p>
+<figure class="shot"><img src="img/P182/kf009.jpg" alt="画面 01:50" loading="lazy"><figcaption>画面 01:50</figcaption></figure>
+<p><span class="tx">自注意力的范例。</span><span class="ts">01:53</span></p>
+<figure class="shot"><img src="img/P182/kf010.jpg" alt="画面 01:55" loading="lazy"><figcaption>画面 01:55</figcaption></figure>
+<p><span class="tx">在完成计算之后。</span><span class="ts">01:56</span></p>
+<p><span class="tx">七可以帮助你提出和回答问题。</span><span class="ts">02:01</span></p>
+<p><span class="tx">七即发生了什么？</span><span class="ts">02:04</span></p>
+<figure class="shot"><img src="img/P182/kf011.jpg" alt="画面 02:06" loading="lazy"><figcaption>画面 02:06</figcaption></figure>
+<p><span class="tx">通过这次计算。</span><span class="ts">02:08</span></p>
+<p><span class="tx">七单词 Visite 提供了。</span><span class="ts">02:11</span></p>
+<p><span class="tx">七 visite 关于发生了什么这个问题的最佳答案：n。</span><span class="ts">02:14</span></p>
+<figure class="shot"><img src="img/P182/kf012.jpg" alt="画面 02:16" loading="lazy"><figcaption>画面 02:16</figcaption></figure>
+<p><span class="tx">这就是为什么我在此处。</span><span class="ts">02:17</span></p>
+<figure class="shot"><img src="img/P182/kf013.jpg" alt="画面 02:19" loading="lazy"><figcaption>画面 02:19</figcaption></figure>
+<p><span class="tx">七用蓝色箭头进行突出的原因。</span><span class="ts">02:21</span></p>
+<figure class="shot"><img src="img/P182/kf014.jpg" alt="画面 02:23" loading="lazy"><figcaption>画面 02:23</figcaption></figure>
+<p><span class="tx">1具有最大值。</span><span class="ts">02:27</span></p>
+<figure class="shot"><img src="img/P182/kf015.jpg" alt="画面 02:27" loading="lazy"><figcaption>画面 02:27</figcaption></figure>
+<p><span class="tx">这便是我们的第一个问题。</span><span class="ts">02:29</span></p>
+<p><span class="tx">1上面所述的是。</span><span class="ts">02:31</span></p>
+<p><span class="tx">单词 lAfrigue 获取表达的过程。</span><span class="ts">02:34</span></p>
+<figure class="shot"><img src="img/P182/kf016.jpg" alt="画面 02:36" loading="lazy"><figcaption>画面 02:36</figcaption></figure>
+<figure class="shot"><img src="img/P182/kf017.jpg" alt="画面 02:39" loading="lazy"><figcaption>画面 02:39</figcaption></figure>
+<p><span class="tx">要获取相应的表达也需如此。</span><span class="ts">02:40</span></p>
+<p><span class="tx">最终：可以得出这个句子中五个单词的五个向量集。</span><span class="ts">02:42</span></p>
+<p><span class="tx">这是在多头注意力机制下。</span><span class="ts">02:44</span></p>
+<figure class="shot"><img src="img/P182/kf018.jpg" alt="画面 02:46" loading="lazy"><figcaption>画面 02:46</figcaption></figure>
+<p><span class="tx">visite 就几个头中的第一个 e 所进行的计算。n。</span><span class="ts">02:48</span></p>
+<figure class="shot"><img src="img/P182/kf019.jpg" alt="画面 02:50" loading="lazy"><figcaption>画面 02:50</figcaption></figure>
+<p><span class="tx">至于其他单词。</span><span class="ts">02:53</span></p>
+<p><span class="tx">1也需要进行。</span><span class="ts">02:55</span></p>
+<p><span class="tx">与单词 liAfriguee 样的计算。</span><span class="ts">02:57</span></p>
+<p><span class="tx">最终得出的注意力值。</span><span class="ts">02:59</span></p>
+<p><span class="tx">要与我们在前面视频中所见的一致，en。</span><span class="ts">03:02</span></p>
+<p><span class="tx">不过，在多头注意力机制中：我们不只进行一次计算。</span><span class="ts">03:07</span></p>
+<figure class="shot"><img src="img/P182/kf020.jpg" alt="画面 03:09" loading="lazy"><figcaption>画面 03:09</figcaption></figure>
+<p><span class="tx">而是进行许多次。</span><span class="ts">03:10</span></p>
+<p><span class="tx">1比起一个头。</span><span class="ts">03:12</span></p>
+<figure class="shot"><img src="img/P182/kf021.jpg" alt="画面 03:12" loading="lazy"><figcaption>画面 03:12</figcaption></figure>
+<p><span class="tx">我们现在可能有八个头。</span><span class="ts">03:15</span></p>
+<p><span class="tx">1A 就意味着。</span><span class="ts">03:17</span></p>
+<p><span class="tx">整个计算过程要进行八次。</span><span class="ts">03:18</span></p>
+<p><span class="tx">1到目前为止。</span><span class="ts">03:22</span></p>
+<figure class="shot"><img src="img/P182/kf022.jpg" alt="画面 03:24" loading="lazy"><figcaption>画面 03:24</figcaption></figure>
+<p><span class="tx">我们已经计算了注意力数量。</span><span class="ts">03:27</span></p>
+<p><span class="tx">vi 使用第一个头由如图所示的矩阵下的1所表示。</span><span class="ts">03:30</span></p>
+<figure class="shot"><img src="img/P182/kf023.jpg" alt="画面 03:32" loading="lazy"><figcaption>画面 03:32</figcaption></figure>
+<p><span class="tx">注意力方程式如图所示。</span><span class="ts">03:34</span></p>
+<figure class="shot"><img src="img/P182/kf024.jpg" alt="画面 03:36" loading="lazy"><figcaption>画面 03:36</figcaption></figure>
+<p><span class="tx">与在前一视频中所见的一样。</span><span class="ts">03:37</span></p>
+<figure class="shot"><img src="img/P182/kf025.jpg" alt="画面 03:39" loading="lazy"><figcaption>画面 03:39</figcaption></figure>
+<p><span class="tx">现在，我们要进行第二个头的计算。</span><span class="ts">03:40</span></p>
+<figure class="shot"><img src="img/P182/kf026.jpg" alt="画面 03:42" loading="lazy"><figcaption>画面 03:42</figcaption></figure>
+<p><span class="tx">第二个头将有一个新矩阵集。</span><span class="ts">03:44</span></p>
+<figure class="shot"><img src="img/P182/kf027.jpg" alt="画面 03:46" loading="lazy"><figcaption>画面 03:46</figcaption></figure>
+<p><span class="tx">它们允许这个机制回答第二个问题。</span><span class="ts">03:57</span></p>
+<figure class="shot"><img src="img/P182/kf028.jpg" alt="画面 03:59" loading="lazy"><figcaption>画面 03:59</figcaption></figure>
+<p><span class="tx">第一个问题是发生了什么？</span><span class="ts">04:01</span></p>
+<figure class="shot"><img src="img/P182/kf029.jpg" alt="画面 04:03" loading="lazy"><figcaption>画面 04:03</figcaption></figure>
+<p><span class="tx">也许第二个问题是什么时候发生的？en。</span><span class="ts">04:04</span></p>
+<figure class="shot"><img src="img/P182/kf030.jpg" alt="画面 04:06" loading="lazy"><figcaption>画面 04:06</figcaption></figure>
+<p><span class="tx">七1通常情况下。</span><span class="ts">04:10</span></p>
+<figure class="shot"><img src="img/P182/kf031.jpg" alt="画面 04:12" loading="lazy"><figcaption>画面 04:12</figcaption></figure>
+<p><span class="tx">在这里有 W_。</span><span class="ts">04:13</span></p>
+<p><span class="tx">现在我们要在第一个头的后面。</span><span class="ts">04:17</span></p>
+<p><span class="tx">叠加第二个头。</span><span class="ts">04:19</span></p>
+<p><span class="tx">第二个头用红色表示。</span><span class="ts">04:20</span></p>
+<figure class="shot"><img src="img/P182/kf032.jpg" alt="画面 04:22" loading="lazy"><figcaption>画面 04:22</figcaption></figure>
+<p><span class="tx">再重复进行一次。</span><span class="ts">04:23</span></p>
+<p><span class="tx">七与第一个头进行一样的计算。</span><span class="ts">04:25</span></p>
+<p><span class="tx">visite 不过，这次是与新矩阵集起进行的.n。</span><span class="ts">04:28</span></p>
+<p><span class="tx">在这种情况下。</span><span class="ts">04:30</span></p>
+<figure class="shot"><img src="img/P182/kf033.jpg" alt="画面 04:32" loading="lazy"><figcaption>画面 04:32</figcaption></figure>
+<p><span class="tx">1的最大值。</span><span class="ts">04:39</span></p>
+<p><span class="tx">我们用红色箭头来突显。</span><span class="ts">04:42</span></p>
+<p><span class="tx">1Af 以表明。</span><span class="ts">04:44</span></p>
+<p><span class="tx">Septembre 的值将在 lAfrigue 的表达的第二部分中。</span><span class="ts">04:48</span></p>
+<p><span class="tx">发挥着举足轻重的作用。</span><span class="ts">04:50</span></p>
+<figure class="shot"><img src="img/P182/kf034.jpg" alt="画面 04:52" loading="lazy"><figcaption>画面 04:52</figcaption></figure>
+<p><span class="tx">也许我们想问的。</span><span class="ts">04:55</span></p>
+<figure class="shot"><img src="img/P182/kf035.jpg" alt="画面 04:57" loading="lazy"><figcaption>画面 04:57</figcaption></figure>
+<p><span class="tx">1第三个问题。</span><span class="ts">04:58</span></p>
+<figure class="shot"><img src="img/P182/kf036.jpg" alt="画面 05:00" loading="lazy"><figcaption>画面 05:00</figcaption></figure>
+<figure class="shot"><img src="img/P182/kf037.jpg" alt="画面 05:05" loading="lazy"><figcaption>画面 05:05</figcaption></figure>
+<p><span class="tx">即，1谁与非洲有关系？</span><span class="ts">05:09</span></p>
+<p><span class="tx">在这种情况下。</span><span class="ts">05:11</span></p>
+<p><span class="tx">七当进行人第三次）计算时。</span><span class="ts">05:13</span></p>
+<figure class="shot"><img src="img/P182/kf038.jpg" alt="画面 05:15" loading="lazy"><figcaption>画面 05:15</figcaption></figure>
+<p><span class="tx">或许 Jane 的 key 向量。</span><span class="ts">05:16</span></p>
+<p><span class="tx">与 lAfrique 的 query 向量之间的内积。</span><span class="ts">05:18</span></p>
+<p><span class="tx">会具有最太值。</span><span class="ts">05:21</span></p>
+<figure class="shot"><img src="img/P182/kf039.jpg" alt="画面 05:23" loading="lazy"><figcaption>画面 05:23</figcaption></figure>
+<p><span class="tx">七因此我要突出这里的黑色箭头。</span><span class="ts">05:25</span></p>
+<p><span class="tx">这样 riJane 的值。</span><span class="ts">05:27</span></p>
+<figure class="shot"><img src="img/P182/kf040.jpg" alt="画面 05:27" loading="lazy"><figcaption>画面 05:27</figcaption></figure>
+<p><span class="tx">将在这个表达中具有最大的权重。</span><span class="ts">05:30</span></p>
+<p><span class="tx">这个权重在后面有统计数据。</span><span class="ts">05:32</span></p>
+<figure class="shot"><img src="img/P182/kf041.jpg" alt="画面 05:34" loading="lazy"><figcaption>画面 05:34</figcaption></figure>
+<p><span class="tx">1在文献中。</span><span class="ts">05:37</span></p>
+<p><span class="tx">1A 头的数目。</span><span class="ts">05:39</span></p>
+<figure class="shot"><img src="img/P182/kf042.jpg" alt="画面 05:39" loading="lazy"><figcaption>画面 05:39</figcaption></figure>
+<p><span class="tx">通常用小写字母 h 来表示。</span><span class="ts">05:40</span></p>
+<p><span class="tx">1即 h 气头数。</span><span class="ts">05:42</span></p>
+<figure class="shot"><img src="img/P182/kf043.jpg" alt="画面 05:44" loading="lazy"><figcaption>画面 05:44</figcaption></figure>
+<p><span class="tx">七1在本例中。</span><span class="ts">05:46</span></p>
+<figure class="shot"><img src="img/P182/kf044.jpg" alt="画面 05:48" loading="lazy"><figcaption>画面 05:48</figcaption></figure>
+<p><span class="tx">我画出了1g2:3个头。</span><span class="ts">05:50</span></p>
+<figure class="shot"><img src="img/P182/kf045.jpg" alt="画面 05:52" loading="lazy"><figcaption>画面 05:52</figcaption></figure>
+<p><span class="tx">但更典型的是。</span><span class="ts">05:55</span></p>
+<p><span class="tx">在文献中八个头也是相当常见的。</span><span class="ts">05:56</span></p>
+<figure class="shot"><img src="img/P182/kf046.jpg" alt="画面 05:57" loading="lazy"><figcaption>画面 05:57</figcaption></figure>
+<p><span class="tx">七1在先用3个头。</span><span class="ts">05:58</span></p>
+<p><span class="tx">七或8个头的进行相关计算后。</span><span class="ts">06:01</span></p>
+<p><span class="tx">（当然也可以是别的数量的头。</span><span class="ts">06:03</span></p>
+<p><span class="tx">1A 把这3个值。</span><span class="ts">06:05</span></p>
+<figure class="shot"><img src="img/P182/kf047.jpg" alt="画面 06:07" loading="lazy"><figcaption>画面 06:07</figcaption></figure>
+<p><span class="tx">或8个值串联起来。</span><span class="ts">06:09</span></p>
+<p><span class="tx">再并行计算多头注意力的输出数据。</span><span class="ts">06:11</span></p>
+<figure class="shot"><img src="img/P182/kf048.jpg" alt="画面 06:13" loading="lazy"><figcaption>画面 06:13</figcaption></figure>
+<p><span class="tx">1A 最后的值。</span><span class="ts">06:14</span></p>
+<p><span class="tx">是对所有这些头的分解。</span><span class="ts">06:19</span></p>
+<figure class="shot"><img src="img/P182/kf049.jpg" alt="画面 06:21" loading="lazy"><figcaption>画面 06:21</figcaption></figure>
+<p><span class="tx">然后，最后的值将乘以一个矩阵 W。en。</span><span class="ts">06:26</span></p>
+<figure class="shot"><img src="img/P182/kf050.jpg" alt="画面 06:28" loading="lazy"><figcaption>画面 06:28</figcaption></figure>
+<p><span class="tx">现在，还有六个细节值得大家记住。</span><span class="ts">06:30</span></p>
+<figure class="shot"><img src="img/P182/kf051.jpg" alt="画面 06:32" loading="lazy"><figcaption>画面 06:32</figcaption></figure>
+<p><span class="tx">即在多头注意力的描述中。</span><span class="ts">06:34</span></p>
+<figure class="shot"><img src="img/P182/kf052.jpg" alt="画面 06:36" loading="lazy"><figcaption>画面 06:36</figcaption></figure>
+<p><span class="tx">我提到了计算不同头的不同值。</span><span class="ts">06:37</span></p>
+<figure class="shot"><img src="img/P182/kf053.jpg" alt="画面 06:39" loading="lazy"><figcaption>画面 06:39</figcaption></figure>
+<p><span class="tx">这好比是在一个太的 For 循环中。</span><span class="ts">06:40</span></p>
+<p><span class="tx">进行计算一样。</span><span class="ts">06:42</span></p>
+<figure class="shot"><img src="img/P182/kf054.jpg" alt="画面 06:42" loading="lazy"><figcaption>画面 06:42</figcaption></figure>
+<p><span class="tx">从概念上讲 fr 思考一下就行了。</span><span class="ts">06:45</span></p>
+<figure class="shot"><img src="img/P182/kf055.jpg" alt="画面 06:47" loading="lazy"><figcaption>画面 06:47</figcaption></figure>
+<p><span class="tx">但在实际操作中。</span><span class="ts">06:48</span></p>
+<p><span class="tx">1需要并行计算。</span><span class="ts">06:50</span></p>
+<p><span class="tx">这些不同头的值。</span><span class="ts">06:51</span></p>
+<p><span class="tx">因为这些头的值之间。</span><span class="ts">06:54</span></p>
+<p><span class="tx">没有什么依存关系。</span><span class="ts">06:56</span></p>
+<p><span class="tx">实际上就操作流程而言。</span><span class="ts">06:58</span></p>
+<p><span class="tx">要并行计算所有头的值。</span><span class="ts">07:01</span></p>
+<p><span class="tx">而不是按顺序计算。</span><span class="ts">07:02</span></p>
+<p><span class="tx">七然后把它们连起来。</span><span class="ts">07:06</span></p>
+<p><span class="tx">再乘以 W_OA 就是多头注意力的值。</span><span class="ts">07:07</span></p>
+<figure class="shot"><img src="img/P182/kf056.jpg" alt="画面 07:09" loading="lazy"><figcaption>画面 07:09</figcaption></figure>
+<p><span class="tx">这张幻灯片的内容相当丰富。</span><span class="ts">07:12</span></p>
+<figure class="shot"><img src="img/P182/kf057.jpg" alt="画面 07:14" loading="lazy"><figcaption>画面 07:14</figcaption></figure>
+<p><span class="tx">感谢你们坚持听下来。</span><span class="ts">07:15</span></p>
+<p><span class="tx">观看完本视频。</span><span class="ts">07:17</span></p>
+<figure class="shot"><img src="img/P182/kf058.jpg" alt="画面 07:17" loading="lazy"><figcaption>画面 07:17</figcaption></figure>
+<p><span class="tx">七在下一视频中。</span><span class="ts">07:19</span></p>
+<p><span class="tx">七我将使用简化的图标。</span><span class="ts">07:21</span></p>
+<p><span class="tx">1A 即小图表。</span><span class="ts">07:23</span></p>
+<figure class="shot"><img src="img/P182/kf059.jpg" alt="画面 07:25" loading="lazy"><figcaption>画面 07:25</figcaption></figure>
+<p><span class="tx">来表示这种多头计算。</span><span class="ts">07:27</span></p>
+<p><span class="tx">把下面这些 Q1eK 和 V 的值。</span><span class="ts">07:32</span></p>
+<p><span class="tx">作为输入矩阵。</span><span class="ts">07:34</span></p>
+<figure class="shot"><img src="img/P182/kf060.jpg" alt="画面 07:34" loading="lazy"><figcaption>画面 07:34</figcaption></figure>
+<p><span class="tx">算出来的值在上面这里，如图所示。</span><span class="ts">07:37</span></p>
+<figure class="shot"><img src="img/P182/kf061.jpg" alt="画面 07:39" loading="lazy"><figcaption>画面 07:39</figcaption></figure>
+<p><span class="tx">在下六视频中。</span><span class="ts">07:41</span></p>
+<p><span class="tx">当我们把多头注意力机制引 l 入前向 Transformer 网络时。</span><span class="ts">07:43</span></p>
+<figure class="shot"><img src="img/P182/kf062.jpg" alt="画面 07:45" loading="lazy"><figcaption>画面 07:45</figcaption></figure>
+<p><span class="tx">要使用这张小图。</span><span class="ts">07:46</span></p>
+<figure class="shot"><img src="img/P182/kf063.jpg" alt="画面 07:48" loading="lazy"><figcaption>画面 07:48</figcaption></figure>
+<p><span class="tx">visite 来表示这张幻灯片上的所有计算过程。n。</span><span class="ts">07:49</span></p>
+<figure class="shot"><img src="img/P182/kf064.jpg" alt="画面 07:51" loading="lazy"><figcaption>画面 07:51</figcaption></figure>
+<p><span class="tx">恭喜各位，在上一视频中。</span><span class="ts">07:55</span></p>
+<p><span class="tx">你们学习了自注意力机制的知识。</span><span class="ts">07:58</span></p>
+<p><span class="tx">并通过几次实际操作。</span><span class="ts">08:00</span></p>
+<p><span class="tx">理解了多头注意力机制的内容。</span><span class="ts">08:03</span></p>
+<p><span class="tx">这样你可以对每一个单词提出好几个问题。</span><span class="ts">08:06</span></p>
+<p><span class="tx">还可以为每一个单词写出更丰富。</span><span class="ts">08:09</span></p>
+<p><span class="tx">更好的表达。</span><span class="ts">08:12</span></p>
+<p><span class="tx">现在，我们要总结所学的知识。</span><span class="ts">08:14</span></p>
+<p><span class="tx">这就是下一视频的内容，让我们下次再会。</span><span class="ts">08:18</span></p>
+</main>
+<nav class="pager"><a href="P181.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P183.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 150 个带时间戳的段落、64 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P181.html" title="上一讲">↑</a><a href="P183.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

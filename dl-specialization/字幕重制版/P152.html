@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 152 讲 1.4 沿着时间方向的反向传播 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程五 序列模型</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 152 讲 1.4 沿着时间方向的反向传播</h1>
+<p class="lead"><span>课程五 序列模型</span><span>第一周</span><span>6:11</span><span>分 P 152</span><span>91 段</span><span>42 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P151.html">← 上一讲</a><span class="mid">第 152 / 184 讲</span><a class="next" href="P153.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">你已经学习了一些 RNN 的基础知识。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P152/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">在这个视频中我将介绍反向传播在循环神经网络是如何工作的。</span><span class="ts">00:04</span></p>
+<p><span class="tx">像往常一样，当你在一个编程框架中实现此方法时。</span><span class="ts">00:09</span></p>
+<p><span class="tx">通常，编程框架将自动处理反向。</span><span class="ts">00:13</span></p>
+<p><span class="tx">但我认为，对 backprop 在 RNNs 的工作方式有一个粗略的了解还是有用的。</span><span class="ts">00:17</span></p>
+<p><span class="tx">让我们一起来看看。</span><span class="ts">00:22</span></p>
+<p><span class="tx">你已经看到了反向传播如何工作。</span><span class="ts">00:24</span></p>
+<p><span class="tx">从左向右计算这些激活值，如神经网络中所示。</span><span class="ts">00:26</span></p>
+<figure class="shot"><img src="img/P152/kf002.jpg" alt="画面 00:28" loading="lazy"><figcaption>画面 00:28</figcaption></figure>
+<p><span class="tx">之后将会输出所有的预测值。</span><span class="ts">00:34</span></p>
+<figure class="shot"><img src="img/P152/kf003.jpg" alt="画面 00:36" loading="lazy"><figcaption>画面 00:36</figcaption></figure>
+<p><span class="tx">在反向传播中，你可能已经猜到了。</span><span class="ts">00:38</span></p>
+<p><span class="tx">最后在如图中。</span><span class="ts">00:41</span></p>
+<p><span class="tx">向前的箭头的相反方向。</span><span class="ts">00:43</span></p>
+<p><span class="tx">保留反向传播的值。</span><span class="ts">00:47</span></p>
+<p><span class="tx">让我们看一下前向传播计算的过程。</span><span class="ts">00:50</span></p>
+<figure class="shot"><img src="img/P152/kf004.jpg" alt="画面 00:51" loading="lazy"><figcaption>画面 00:51</figcaption></figure>
+<p><span class="tx">得到这个输入序列×_1，×2。</span><span class="ts">00:53</span></p>
+<figure class="shot"><img src="img/P152/kf005.jpg" alt="画面 00:55" loading="lazy"><figcaption>画面 00:55</figcaption></figure>
+<p><span class="tx">然后×_1激活值表示为 a0。</span><span class="ts">01:02</span></p>
+<p><span class="tx">计算激励值，和这个值相乘。</span><span class="ts">01:07</span></p>
+<p><span class="tx">然后，x2和 a_1一起用来计算 a_2,。</span><span class="ts">01:12</span></p>
+<figure class="shot"><img src="img/P152/kf006.jpg" alt="画面 01:14" loading="lazy"><figcaption>画面 01:14</figcaption></figure>
+<figure class="shot"><img src="img/P152/kf007.jpg" alt="画面 01:20" loading="lazy"><figcaption>画面 01:20</figcaption></figure>
+<p><span class="tx">好吧实际上计算的是 a_1。</span><span class="ts">01:25</span></p>
+<p><span class="tx">你还需要参数。</span><span class="ts">01:28</span></p>
+<p><span class="tx">我们把这个画成绿色的 W_a 和 b_a。</span><span class="ts">01:30</span></p>
+<p><span class="tx">这些是用于计算参数 a1的。</span><span class="ts">01:33</span></p>
+<figure class="shot"><img src="img/P152/kf008.jpg" alt="画面 01:35" loading="lazy"><figcaption>画面 01:35</figcaption></figure>
+<p><span class="tx">然后，这些参数实际上用于每一步计算。</span><span class="ts">01:36</span></p>
+<figure class="shot"><img src="img/P152/kf009.jpg" alt="画面 01:38" loading="lazy"><figcaption>画面 01:38</figcaption></figure>
+<figure class="shot"><img src="img/P152/kf010.jpg" alt="画面 01:42" loading="lazy"><figcaption>画面 01:42</figcaption></figure>
+<p><span class="tx">等等，直到最后一个，所有激活值的计算都取决于参数 W_a 和 b_a。</span><span class="ts">01:46</span></p>
+<figure class="shot"><img src="img/P152/kf011.jpg" alt="画面 01:48" loading="lazy"><figcaption>画面 01:48</figcaption></figure>
+<p><span class="tx">让我们继续充实这个图表。</span><span class="ts">01:53</span></p>
+<figure class="shot"><img src="img/P152/kf012.jpg" alt="画面 01:55" loading="lazy"><figcaption>画面 01:55</figcaption></figure>
+<p><span class="tx">现在，给定 a_1，你的神经网络可以计算第一个预测值，y-hat_1。</span><span class="ts">01:56</span></p>
+<figure class="shot"><img src="img/P152/kf013.jpg" alt="画面 01:58" loading="lazy"><figcaption>画面 01:58</figcaption></figure>
+<figure class="shot"><img src="img/P152/kf014.jpg" alt="画面 02:04" loading="lazy"><figcaption>画面 02:04</figcaption></figure>
+<p><span class="tx">就这样下去，得到 y-hat_ty。</span><span class="ts">02:08</span></p>
+<p><span class="tx">再用一个不同颜色写一个参数。</span><span class="ts">02:15</span></p>
+<figure class="shot"><img src="img/P152/kf015.jpg" alt="画面 02:17" loading="lazy"><figcaption>画面 02:17</figcaption></figure>
+<p><span class="tx">所以，为了计算 y.hat。</span><span class="ts">02:19</span></p>
+<p><span class="tx">这一次进入这个节点以及其他所有节点。</span><span class="ts">02:28</span></p>
+<p><span class="tx">我也要用绿色画这个。</span><span class="ts">02:33</span></p>
+<p><span class="tx">接下来，为了计算反向。</span><span class="ts">02:35</span></p>
+<figure class="shot"><img src="img/P152/kf016.jpg" alt="画面 02:35" loading="lazy"><figcaption>画面 02:35</figcaption></figure>
+<p><span class="tx">你需要一个损失函数。</span><span class="ts">02:37</span></p>
+<p><span class="tx">一因此，让我们定义一个逐元素的损失值。</span><span class="ts">02:40</span></p>
+<figure class="shot"><img src="img/P152/kf017.jpg" alt="画面 02:42" loading="lazy"><figcaption>画面 02:42</figcaption></figure>
+<p><span class="tx">一假设序列中一个确定的词。</span><span class="ts">02:43</span></p>
+<p><span class="tx">它是一个人的名字。</span><span class="ts">02:46</span></p>
+<p><span class="tx">一你的神经网络输出是一些概率值。</span><span class="ts">02:49</span></p>
+<p><span class="tx">或许特定词是一个人的名字的概率是0.1。</span><span class="ts">02:52</span></p>
+<figure class="shot"><img src="img/P152/kf018.jpg" alt="画面 02:54" loading="lazy"><figcaption>画面 02:54</figcaption></figure>
+<p><span class="tx">把它定义为标准的逻辑回归损失。</span><span class="ts">02:56</span></p>
+<figure class="shot"><img src="img/P152/kf019.jpg" alt="画面 02:58" loading="lazy"><figcaption>画面 02:58</figcaption></figure>
+<p><span class="tx">也称为交叉熵损失。</span><span class="ts">03:01</span></p>
+<figure class="shot"><img src="img/P152/kf020.jpg" alt="画面 03:03" loading="lazy"><figcaption>画面 03:03</figcaption></figure>
+<p><span class="tx">这可能要和我们以前看过的很眼熟。</span><span class="ts">03:05</span></p>
+<figure class="shot"><img src="img/P152/kf021.jpg" alt="画面 03:07" loading="lazy"><figcaption>画面 03:07</figcaption></figure>
+<p><span class="tx">像是一个二分类问题。</span><span class="ts">03:08</span></p>
+<p><span class="tx">所以这是一个词在一个位置。</span><span class="ts">03:11</span></p>
+<p><span class="tx">或在一个时间集合 t 中。</span><span class="ts">03:13</span></p>
+<p><span class="tx">与一个预测相关的损失。</span><span class="ts">03:16</span></p>
+<p><span class="tx">现在让我们定义整个序列的整体损失。</span><span class="ts">03:18</span></p>
+<figure class="shot"><img src="img/P152/kf022.jpg" alt="画面 03:20" loading="lazy"><figcaption>画面 03:20</figcaption></figure>
+<p><span class="tx">所以我将 L 定义为,t 从 i 到。</span><span class="ts">03:22</span></p>
+<figure class="shot"><img src="img/P152/kf023.jpg" alt="画面 03:24" loading="lazy"><figcaption>画面 03:24</figcaption></figure>
+<p><span class="tx">Tx 或 TY 的求和。</span><span class="ts">03:29</span></p>
+<p><span class="tx">在这个例子中 T_x 等于 Ty。</span><span class="ts">03:30</span></p>
+<figure class="shot"><img src="img/P152/kf024.jpg" alt="画面 03:32" loading="lazy"><figcaption>画面 03:32</figcaption></figure>
+<p><span class="tx">对于单个时间步的损失，y.t。</span><span class="ts">03:34</span></p>
+<p><span class="tx">然后，值取 L 值，不需要。</span><span class="ts">03:39</span></p>
+<p><span class="tx">上标 T。这是整个序列的损失。</span><span class="ts">03:43</span></p>
+<p><span class="tx">一所以，在计算图中，七。</span><span class="ts">03:48</span></p>
+<p><span class="tx">为了计算给定 y-hat_1的损失。</span><span class="ts">03:49</span></p>
+<p><span class="tx">个时间步可以通过给定的第。</span><span class="ts">03:53</span></p>
+<p><span class="tx">来计算出第二个时间步的损失值。</span><span class="ts">03:55</span></p>
+<figure class="shot"><img src="img/P152/kf025.jpg" alt="画面 03:57" loading="lazy"><figcaption>画面 03:57</figcaption></figure>
+<p><span class="tx">一以及第三个时间步的损失。</span><span class="ts">04:00</span></p>
+<figure class="shot"><img src="img/P152/kf026.jpg" alt="画面 04:02" loading="lazy"><figcaption>画面 04:02</figcaption></figure>
+<p><span class="tx">直到最后个时间步的损失。</span><span class="ts">04:04</span></p>
+<p><span class="tx">最后，计算整体损失值。</span><span class="ts">04:08</span></p>
+<p><span class="tx">我们将把这些所有的计算值求和使用该方程计算最终的 L。</span><span class="ts">04:12</span></p>
+<figure class="shot"><img src="img/P152/kf027.jpg" alt="画面 04:14" loading="lazy"><figcaption>画面 04:14</figcaption></figure>
+<p><span class="tx">L 是每一步时间步的损失总和。七=。</span><span class="ts">04:20</span></p>
+<figure class="shot"><img src="img/P152/kf028.jpg" alt="画面 04:22" loading="lazy"><figcaption>画面 04:22</figcaption></figure>
+<p><span class="tx">所以，这是一个计算问题。</span><span class="ts">04:24</span></p>
+<p><span class="tx">从以前见过的反向传播的例子来看。</span><span class="ts">04:26</span></p>
+<figure class="shot"><img src="img/P152/kf029.jpg" alt="画面 04:28" loading="lazy"><figcaption>画面 04:28</figcaption></figure>
+<p><span class="tx">显而易见，反向传播要求。</span><span class="ts">04:30</span></p>
+<figure class="shot"><img src="img/P152/kf030.jpg" alt="画面 04:32" loading="lazy"><figcaption>画面 04:32</figcaption></figure>
+<p><span class="tx">在相反的方向进行计算和传递信息。</span><span class="ts">04:35</span></p>
+<figure class="shot"><img src="img/P152/kf031.jpg" alt="画面 04:37" loading="lazy"><figcaption>画面 04:37</figcaption></figure>
+<p><span class="tx">所有的四个反向传播箭头。</span><span class="ts">04:40</span></p>
+<figure class="shot"><img src="img/P152/kf032.jpg" alt="画面 04:42" loading="lazy"><figcaption>画面 04:42</figcaption></figure>
+<p><span class="tx">最终这样来处理。</span><span class="ts">04:44</span></p>
+<p><span class="tx">这么做可以计算所有适当的数量参数。</span><span class="ts">04:47</span></p>
+<figure class="shot"><img src="img/P152/kf033.jpg" alt="画面 04:49" loading="lazy"><figcaption>画面 04:49</figcaption></figure>
+<p><span class="tx">一然后，京就像铆钉枪一样逐个计算所有参数。</span><span class="ts">04:54</span></p>
+<p><span class="tx">并使用梯度下降法来更新参数。</span><span class="ts">04:56</span></p>
+<figure class="shot"><img src="img/P152/kf034.jpg" alt="画面 04:58" loading="lazy"><figcaption>画面 04:58</figcaption></figure>
+<p><span class="tx">在这个反向传播的过程中。</span><span class="ts">05:00</span></p>
+<figure class="shot"><img src="img/P152/kf035.jpg" alt="画面 05:02" loading="lazy"><figcaption>画面 05:02</figcaption></figure>
+<p><span class="tx">最重要的信息传递和递归计算是这一步。</span><span class="ts">05:03</span></p>
+<figure class="shot"><img src="img/P152/kf036.jpg" alt="画面 05:05" loading="lazy"><figcaption>画面 05:05</figcaption></figure>
+<p><span class="tx">一从右向左计算。</span><span class="ts">05:09</span></p>
+<figure class="shot"><img src="img/P152/kf037.jpg" alt="画面 05:11" loading="lazy"><figcaption>画面 05:11</figcaption></figure>
+<p><span class="tx">这就是它提出这个算法的原因。</span><span class="ts">05:12</span></p>
+<p><span class="tx">一个非常快速的计算方法，全名叫“基于时间的反向传播算法”。</span><span class="ts">05:14</span></p>
+<figure class="shot"><img src="img/P152/kf038.jpg" alt="画面 05:16" loading="lazy"><figcaption>画面 05:16</figcaption></figure>
+<p><span class="tx">一取这个名字的动机来源是“前馈传播”。</span><span class="ts">05:18</span></p>
+<figure class="shot"><img src="img/P152/kf039.jpg" alt="画面 05:20" loading="lazy"><figcaption>画面 05:20</figcaption></figure>
+<p><span class="tx">从左向右扫描。</span><span class="ts">05:21</span></p>
+<p><span class="tx">增加的时间变量，t，七。</span><span class="ts">05:23</span></p>
+<figure class="shot"><img src="img/P152/kf040.jpg" alt="画面 05:23" loading="lazy"><figcaption>画面 05:23</figcaption></figure>
+<p><span class="tx">与此相反，反向传播从右向左计算。</span><span class="ts">05:26</span></p>
+<p><span class="tx">有点像是时间倒退的样子。</span><span class="ts">05:28</span></p>
+<p><span class="tx">一所以收这些的启发，我想起了一个很酷的名字。</span><span class="ts">05:30</span></p>
+<p><span class="tx">基于时间的反向传播算法?沿时间轴反向传播。</span><span class="ts">05:32</span></p>
+<figure class="shot"><img src="img/P152/kf041.jpg" alt="画面 05:34" loading="lazy"><figcaption>画面 05:34</figcaption></figure>
+<p><span class="tx">这个命名听起来就像是你需要一个时间机器来实现这个输出。</span><span class="ts">05:37</span></p>
+<figure class="shot"><img src="img/P152/kf042.jpg" alt="画面 05:39" loading="lazy"><figcaption>画面 05:39</figcaption></figure>
+<p><span class="tx">但我，我觉得“基于时间的反向传播。</span><span class="ts">05:41</span></p>
+<p><span class="tx">只是算法中最酷的名字之一。</span><span class="ts">05:43</span></p>
+<p><span class="tx">我希望这些能给你一个关于 RNN 前馈传播和反向传播的认识。</span><span class="ts">05:46</span></p>
+<p><span class="tx">到目前为止，你只看到了 RNN 的一个主要的启发性例子。</span><span class="ts">05:51</span></p>
+<p><span class="tx">其中输入序列的长度等于输出序列的长度。</span><span class="ts">05:55</span></p>
+<p><span class="tx">在下一个视频中。</span><span class="ts">06:01</span></p>
+<p><span class="tx">我想向你展示更广泛的 RNN 体系结构。</span><span class="ts">06:02</span></p>
+<p><span class="tx">因此，这将让你可以处理更广泛的应用集。让我们继续下一堂课。</span><span class="ts">06:06</span></p>
+</main>
+<nav class="pager"><a href="P151.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P153.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 91 个带时间戳的段落、42 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P151.html" title="上一讲">↑</a><a href="P153.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

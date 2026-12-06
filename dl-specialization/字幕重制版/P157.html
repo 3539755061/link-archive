@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 157 讲 1.10 长短期记忆（LSTM） · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程五 序列模型</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 157 讲 1.10 长短期记忆（LSTM）</h1>
+<p class="lead"><span>课程五 序列模型</span><span>第一周</span><span>9:54</span><span>分 P 157</span><span>147 段</span><span>81 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P156.html">← 上一讲</a><span class="mid">第 157 / 184 讲</span><a class="next" href="P158.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">在上一个视频中，你了解了 GRU。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P157/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">门控循环单元。</span><span class="ts">00:03</span></p>
+<p><span class="tx">以及 GRU 如何使你能在序列中学习较长的（序列）链接。</span><span class="ts">00:05</span></p>
+<p><span class="tx">另外一种允许你很好的处理（长距离序列链接）的。</span><span class="ts">00:10</span></p>
+<p><span class="tx">是 LSTM，或者长短期记忆单元。</span><span class="ts">00:13</span></p>
+<p><span class="tx">这个方法比 GRU 更强大让我们来看一下。</span><span class="ts">00:16</span></p>
+<p><span class="tx">这里是前一个视频里面看到的关于 GRU 的等式。</span><span class="ts">00:21</span></p>
+<figure class="shot"><img src="img/P157/kf002.jpg" alt="画面 00:23" loading="lazy"><figcaption>画面 00:23</figcaption></figure>
+<figure class="shot"><img src="img/P157/kf003.jpg" alt="画面 00:26" loading="lazy"><figcaption>画面 00:26</figcaption></figure>
+<p><span class="tx">和两个门：更新门和相关性门 C~t。</span><span class="ts">00:28</span></p>
+<p><span class="tx">是替代记忆单元的候选数值。</span><span class="ts">00:32</span></p>
+<figure class="shot"><img src="img/P157/kf004.jpg" alt="画面 00:34" loading="lazy"><figcaption>画面 00:34</figcaption></figure>
+<p><span class="tx">然后我们使用更新门 gamma。</span><span class="ts">00:35</span></p>
+<p><span class="tx">来决定是否要使用 c~t 来修正 ct。</span><span class="ts">00:39</span></p>
+<p><span class="tx">LSTM 比 GRU 强大一些，并且更为泛化。</span><span class="ts">00:44</span></p>
+<figure class="shot"><img src="img/P157/kf005.jpg" alt="画面 00:46" loading="lazy"><figcaption>画面 00:46</figcaption></figure>
+<figure class="shot"><img src="img/P157/kf006.jpg" alt="画面 00:52" loading="lazy"><figcaption>画面 00:52</figcaption></figure>
+<p><span class="tx">这篇论文是一篇真正的开创性的论文。</span><span class="ts">00:56</span></p>
+<p><span class="tx">对序列模型产生了巨大的影响。</span><span class="ts">00:58</span></p>
+<figure class="shot"><img src="img/P157/kf007.jpg" alt="画面 01:00" loading="lazy"><figcaption>画面 01:00</figcaption></figure>
+<p><span class="tx">我认为这篇论文属于众多艰涩难懂的论文中的一篇。</span><span class="ts">01:02</span></p>
+<figure class="shot"><img src="img/P157/kf008.jpg" alt="画面 01:04" loading="lazy"><figcaption>画面 01:04</figcaption></figure>
+<p><span class="tx">这篇论文用很大篇幅来论述梯度消失理论。</span><span class="ts">01:05</span></p>
+<figure class="shot"><img src="img/P157/kf009.jpg" alt="画面 01:07" loading="lazy"><figcaption>画面 01:07</figcaption></figure>
+<p><span class="tx">因此，我觉得更多的人是通过别的渠道来学习。</span><span class="ts">01:09</span></p>
+<figure class="shot"><img src="img/P157/kf010.jpg" alt="画面 01:11" loading="lazy"><figcaption>画面 01:11</figcaption></figure>
+<p><span class="tx">LSTM 的细节而不是通过这篇特定的文章。</span><span class="ts">01:13</span></p>
+<figure class="shot"><img src="img/P157/kf011.jpg" alt="画面 01:15" loading="lazy"><figcaption>画面 01:15</figcaption></figure>
+<p><span class="tx">这篇论文对深度学习领域产生了深厚的影响。</span><span class="ts">01:16</span></p>
+<figure class="shot"><img src="img/P157/kf012.jpg" alt="画面 01:18" loading="lazy"><figcaption>画面 01:18</figcaption></figure>
+<p><span class="tx">然这里的等式便是 LSTM 的核心。</span><span class="ts">01:20</span></p>
+<figure class="shot"><img src="img/P157/kf013.jpg" alt="画面 01:22" loading="lazy"><figcaption>画面 01:22</figcaption></figure>
+<p><span class="tx">我们继续看记忆单元 C。</span><span class="ts">01:24</span></p>
+<p><span class="tx">以及用作其修正值的候选数层 C_~t。</span><span class="ts">01:27</span></p>
+<p><span class="tx">是这个。</span><span class="ts">01:31</span></p>
+<p><span class="tx">不会再出现 at 等于 ct 的情况出现。</span><span class="ts">01:39</span></p>
+<p><span class="tx">因止此这个是我们使用的。</span><span class="ts">01:46</span></p>
+<p><span class="tx">这个只是左边的等式，除了现在。</span><span class="ts">01:48</span></p>
+<figure class="shot"><img src="img/P157/kf014.jpg" alt="画面 01:54" loading="lazy"><figcaption>画面 01:54</figcaption></figure>
+<p><span class="tx">以及我们不再使用 gamma 或者这个相关性门。</span><span class="ts">01:57</span></p>
+<figure class="shot"><img src="img/P157/kf015.jpg" alt="画面 01:59" loading="lazy"><figcaption>画面 01:59</figcaption></figure>
+<p><span class="tx">虽然有 LSTM 的变体会把这些因子重新包括进去。</span><span class="ts">02:00</span></p>
+<figure class="shot"><img src="img/P157/kf016.jpg" alt="画面 02:02" loading="lazy"><figcaption>画面 02:02</figcaption></figure>
+<p><span class="tx">但是通常形式的 LSTM。</span><span class="ts">02:04</span></p>
+<figure class="shot"><img src="img/P157/kf017.jpg" alt="画面 02:06" loading="lazy"><figcaption>画面 02:06</figcaption></figure>
+<p><span class="tx">不会那么做。</span><span class="ts">02:07</span></p>
+<p><span class="tx">接着我们和前面一样使用更新门。</span><span class="ts">02:08</span></p>
+<figure class="shot"><img src="img/P157/kf018.jpg" alt="画面 02:15" loading="lazy"><figcaption>画面 02:15</figcaption></figure>
+<p><span class="tx">LSTM 的一个新特性是。</span><span class="ts">02:22</span></p>
+<figure class="shot"><img src="img/P157/kf019.jpg" alt="画面 02:24" loading="lazy"><figcaption>画面 02:24</figcaption></figure>
+<p><span class="tx">不再使用一个单一的更新门控。</span><span class="ts">02:26</span></p>
+<p><span class="tx">包括这两个项。</span><span class="ts">02:29</span></p>
+<p><span class="tx">我们将采用两个不同的项。</span><span class="ts">02:30</span></p>
+<p><span class="tx">我们这里会使用 gamma。</span><span class="ts">02:36</span></p>
+<p><span class="tx">并将遗忘门控称作 gamma。</span><span class="ts">02:38</span></p>
+<p><span class="tx">因此这个门控，gamma。</span><span class="ts">02:42</span></p>
+<p><span class="tx">个关于 x+是。</span><span class="ts">02:44</span></p>
+<figure class="shot"><img src="img/P157/kf020.jpg" alt="画面 02:46" loading="lazy"><figcaption>画面 02:46</figcaption></figure>
+<p><span class="tx">就像你预料的一样。</span><span class="ts">02:49</span></p>
+<figure class="shot"><img src="img/P157/kf021.jpg" alt="画面 02:51" loading="lazy"><figcaption>画面 02:51</figcaption></figure>
+<p><span class="tx">我们将会得到一个新的输出门控关于 Wo 的 sigma 函数。</span><span class="ts">02:55</span></p>
+<figure class="shot"><img src="img/P157/kf022.jpg" alt="画面 02:57" loading="lazy"><figcaption>画面 02:57</figcaption></figure>
+<p><span class="tx">然后就像你们的预期一样，加上 b。</span><span class="ts">03:02</span></p>
+<figure class="shot"><img src="img/P157/kf023.jpg" alt="画面 03:04" loading="lazy"><figcaption>画面 03:04</figcaption></figure>
+<p><span class="tx">记忆单元的更新值将是 ct 等于 gamma。</span><span class="ts">03:10</span></p>
+<figure class="shot"><img src="img/P157/kf024.jpg" alt="画面 03:12" loading="lazy"><figcaption>画面 03:12</figcaption></figure>
+<p><span class="tx">这个星号表示元素积/点积操作。</span><span class="ts">03:18</span></p>
+<figure class="shot"><img src="img/P157/kf025.jpg" alt="画面 03:20" loading="lazy"><figcaption>画面 03:20</figcaption></figure>
+<p><span class="tx">这个是向量-向量点积操作。</span><span class="ts">03:22</span></p>
+<figure class="shot"><img src="img/P157/kf026.jpg" alt="画面 03:24" loading="lazy"><figcaption>画面 03:24</figcaption></figure>
+<p><span class="tx">而且，用于代替1-gamma。</span><span class="ts">03:25</span></p>
+<figure class="shot"><img src="img/P157/kf027.jpg" alt="画面 03:27" loading="lazy"><figcaption>画面 03:27</figcaption></figure>
+<p><span class="tx">我们将另外得到一个独立的遗忘门控，gamma。</span><span class="ts">03:28</span></p>
+<figure class="shot"><img src="img/P157/kf028.jpg" alt="画面 03:30" loading="lazy"><figcaption>画面 03:30</figcaption></figure>
+<figure class="shot"><img src="img/P157/kf029.jpg" alt="画面 03:33" loading="lazy"><figcaption>画面 03:33</figcaption></figure>
+<p><span class="tx">这为记忆单元提供了一个新的选项来。</span><span class="ts">03:35</span></p>
+<figure class="shot"><img src="img/P157/kf030.jpg" alt="画面 03:37" loading="lazy"><figcaption>画面 03:37</figcaption></figure>
+<p><span class="tx">保留老的值 ct-1并且加上（前面的项。</span><span class="ts">03:38</span></p>
+<figure class="shot"><img src="img/P157/kf031.jpg" alt="画面 03:40" loading="lazy"><figcaption>画面 03:40</figcaption></figure>
+<p><span class="tx">这个新值 C_~t。</span><span class="ts">03:42</span></p>
+<p><span class="tx">使用不同的更新和遗忘门。</span><span class="ts">03:44</span></p>
+<figure class="shot"><img src="img/P157/kf032.jpg" alt="画面 03:44" loading="lazy"><figcaption>画面 03:44</figcaption></figure>
+<p><span class="tx">这个表示更新，遗忘和输出门。</span><span class="ts">03:49</span></p>
+<p><span class="tx">最后，a_t 不再等于 c_t。</span><span class="ts">03:54</span></p>
+<p><span class="tx">t 等于输出门和 c 的点积。</span><span class="ts">04:03</span></p>
+<p><span class="tx">七&gt;这些便是 LSTM 的核心等式。</span><span class="ts">04:11</span></p>
+<figure class="shot"><img src="img/P157/kf033.jpg" alt="画面 04:13" loading="lazy"><figcaption>画面 04:13</figcaption></figure>
+<p><span class="tx">七&gt;你可以发现它们具有三个控制门而不是两个。</span><span class="ts">04:14</span></p>
+<figure class="shot"><img src="img/P157/kf034.jpg" alt="画面 04:16" loading="lazy"><figcaption>画面 04:16</figcaption></figure>
+<p><span class="tx">七&gt;（LSTM）相对复杂一点，这个它将门控放置在略为不同的地方。</span><span class="ts">04:19</span></p>
+<figure class="shot"><img src="img/P157/kf035.jpg" alt="画面 04:21" loading="lazy"><figcaption>画面 04:21</figcaption></figure>
+<p><span class="tx">七&gt;这里就是控制 LSTM 行为的核心等式。</span><span class="ts">04:23</span></p>
+<figure class="shot"><img src="img/P157/kf036.jpg" alt="画面 04:26" loading="lazy"><figcaption>画面 04:26</figcaption></figure>
+<p><span class="tx">再强调一次使用图来解释事物是一种常用的方式。</span><span class="ts">04:30</span></p>
+<figure class="shot"><img src="img/P157/kf037.jpg" alt="画面 04:33" loading="lazy"><figcaption>画面 04:33</figcaption></figure>
+<p><span class="tx">因此让我在这里画个示意图。</span><span class="ts">04:34</span></p>
+<p><span class="tx">如果图形太复杂，不用担心。</span><span class="ts">04:36</span></p>
+<figure class="shot"><img src="img/P157/kf038.jpg" alt="画面 04:36" loading="lazy"><figcaption>画面 04:36</figcaption></figure>
+<p><span class="tx">我个人认为等式比图画更为容易理解。</span><span class="ts">04:39</span></p>
+<figure class="shot"><img src="img/P157/kf039.jpg" alt="画面 04:41" loading="lazy"><figcaption>画面 04:41</figcaption></figure>
+<p><span class="tx">但是我将通过图形来传递其直观的含义。</span><span class="ts">04:43</span></p>
+<figure class="shot"><img src="img/P157/kf040.jpg" alt="画面 04:45" loading="lazy"><figcaption>画面 04:45</figcaption></figure>
+<p><span class="tx">这个大图的灵感来源于 ChrisOla 的一篇博客文章。</span><span class="ts">04:47</span></p>
+<figure class="shot"><img src="img/P157/kf041.jpg" alt="画面 04:49" loading="lazy"><figcaption>画面 04:49</figcaption></figure>
+<p><span class="tx">文章的题目是“理解 LSTM 网络”这里画的图形。</span><span class="ts">04:53</span></p>
+<p><span class="tx">和他在博客文章里画的很相似。</span><span class="ts">04:55</span></p>
+<figure class="shot"><img src="img/P157/kf042.jpg" alt="画面 04:57" loading="lazy"><figcaption>画面 04:57</figcaption></figure>
+<p><span class="tx">从这图里面能够学习到的重要信息是。</span><span class="ts">04:59</span></p>
+<figure class="shot"><img src="img/P157/kf043.jpg" alt="画面 05:01" loading="lazy"><figcaption>画面 05:01</figcaption></figure>
+<p><span class="tx">你使用 at-1和 xt 来计算所有门控的数值。</span><span class="ts">05:03</span></p>
+<figure class="shot"><img src="img/P157/kf044.jpg" alt="画面 05:05" loading="lazy"><figcaption>画面 05:05</figcaption></figure>
+<p><span class="tx">在图中，你有 at-1。</span><span class="ts">05:07</span></p>
+<p><span class="tx">和×t 被一起用来计算遗忘门。</span><span class="ts">05:09</span></p>
+<figure class="shot"><img src="img/P157/kf045.jpg" alt="画面 05:09" loading="lazy"><figcaption>画面 05:09</figcaption></figure>
+<p><span class="tx">更新门以及。</span><span class="ts">05:12</span></p>
+<p><span class="tx">输出门的数值。</span><span class="ts">05:14</span></p>
+<p><span class="tx">他们同样使用一个 tanh 函数得到 c_~t。</span><span class="ts">05:17</span></p>
+<figure class="shot"><img src="img/P157/kf046.jpg" alt="画面 05:19" loading="lazy"><figcaption>画面 05:19</figcaption></figure>
+<p><span class="tx">这些数据通过。</span><span class="ts">05:22</span></p>
+<p><span class="tx">点积计算等复杂的方式被揉合在一起。</span><span class="ts">05:24</span></p>
+<figure class="shot"><img src="img/P157/kf047.jpg" alt="画面 05:26" loading="lazy"><figcaption>画面 05:26</figcaption></figure>
+<p><span class="tx">并从 ct-1中计算得到 ct。</span><span class="ts">05:28</span></p>
+<figure class="shot"><img src="img/P157/kf048.jpg" alt="画面 05:30" loading="lazy"><figcaption>画面 05:30</figcaption></figure>
+<p><span class="tx">有个很有趣的事情是，你可以生成一堆类似的单元。</span><span class="ts">05:33</span></p>
+<figure class="shot"><img src="img/P157/kf049.jpg" alt="画面 05:35" loading="lazy"><figcaption>画面 05:35</figcaption></figure>
+<p><span class="tx">这里是其中一个，你把他们连接起来。</span><span class="ts">05:37</span></p>
+<figure class="shot"><img src="img/P157/kf050.jpg" alt="画面 05:39" loading="lazy"><figcaption>画面 05:39</figcaption></figure>
+<p><span class="tx">你可以根据时序将他们连接起来。</span><span class="ts">05:40</span></p>
+<p><span class="tx">它先处理 x1然后处理×2×3。</span><span class="ts">05:42</span></p>
+<figure class="shot"><img src="img/P157/kf051.jpg" alt="画面 05:42" loading="lazy"><figcaption>画面 05:42</figcaption></figure>
+<p><span class="tx">你可以把这些单元根据以下方式结合起来2&gt;。</span><span class="ts">05:46</span></p>
+<figure class="shot"><img src="img/P157/kf052.jpg" alt="画面 05:48" loading="lazy"><figcaption>画面 05:48</figcaption></figure>
+<p><span class="tx">前一个时间点的（单元）输出 a 是下一个时间点的（单元）输入 a。</span><span class="ts">05:51</span></p>
+<figure class="shot"><img src="img/P157/kf053.jpg" alt="画面 05:53" loading="lazy"><figcaption>画面 05:53</figcaption></figure>
+<p><span class="tx">c 也是同样的计算。我在下图中将其简化。2&gt;。</span><span class="ts">05:57</span></p>
+<figure class="shot"><img src="img/P157/kf054.jpg" alt="画面 05:59" loading="lazy"><figcaption>画面 05:59</figcaption></figure>
+<p><span class="tx">你可能意识到一个很酷的事实是。</span><span class="ts">06:01</span></p>
+<figure class="shot"><img src="img/P157/kf055.jpg" alt="画面 06:03" loading="lazy"><figcaption>画面 06:03</figcaption></figure>
+<p><span class="tx">图中上部有一条流程直线表示如何计算&lt;2&gt;。</span><span class="ts">06:04</span></p>
+<figure class="shot"><img src="img/P157/kf056.jpg" alt="画面 06:06" loading="lazy"><figcaption>画面 06:06</figcaption></figure>
+<p><span class="tx">只要你恰当的设置了遗忘和更新门。</span><span class="ts">06:08</span></p>
+<figure class="shot"><img src="img/P157/kf057.jpg" alt="画面 06:10" loading="lazy"><figcaption>画面 06:10</figcaption></figure>
+<p><span class="tx">LSTM 可以相对简单的将。</span><span class="ts">06:13</span></p>
+<figure class="shot"><img src="img/P157/kf058.jpg" alt="画面 06:15" loading="lazy"><figcaption>画面 06:15</figcaption></figure>
+<p><span class="tx">CO 值传递到图的有侧。</span><span class="ts">06:16</span></p>
+<figure class="shot"><img src="img/P157/kf059.jpg" alt="画面 06:18" loading="lazy"><figcaption>画面 06:18</figcaption></figure>
+<p><span class="tx">例如使得 c3等于 C。</span><span class="ts">06:22</span></p>
+<p><span class="tx">这就是为什么 LSTM。</span><span class="ts">06:24</span></p>
+<p><span class="tx">可以长时间很好的记住某些数值。</span><span class="ts">06:27</span></p>
+<p><span class="tx">对于存储在记忆单元的某些实数值（记忆）可以维持很多步骤。</span><span class="ts">06:32</span></p>
+<figure class="shot"><img src="img/P157/kf060.jpg" alt="画面 06:34" loading="lazy"><figcaption>画面 06:34</figcaption></figure>
+<p><span class="tx">这就是关于 LSTM 的内容。</span><span class="ts">06:40</span></p>
+<p><span class="tx">你可以想象。</span><span class="ts">06:42</span></p>
+<figure class="shot"><img src="img/P157/kf061.jpg" alt="画面 06:42" loading="lazy"><figcaption>画面 06:42</figcaption></figure>
+<p><span class="tx">a&lt;人们同时使用几种 LSTM 变体。</span><span class="ts">06:45</span></p>
+<figure class="shot"><img src="img/P157/kf062.jpg" alt="画面 06:47" loading="lazy"><figcaption>画面 06:47</figcaption></figure>
+<p><span class="tx">最普遍常用的变体可能是。</span><span class="ts">06:49</span></p>
+<figure class="shot"><img src="img/P157/kf063.jpg" alt="画面 06:51" loading="lazy"><figcaption>画面 06:51</figcaption></figure>
+<p><span class="tx">门控的值不仅仅取决于 at-1，×t。</span><span class="ts">06:53</span></p>
+<figure class="shot"><img src="img/P157/kf064.jpg" alt="画面 06:55" loading="lazy"><figcaption>画面 06:55</figcaption></figure>
+<p><span class="tx">有时候人们会把 ct-1的值也用上。</span><span class="ts">06:58</span></p>
+<figure class="shot"><img src="img/P157/kf065.jpg" alt="画面 07:00" loading="lazy"><figcaption>画面 07:00</figcaption></figure>
+<p><span class="tx">这个叫做窥孔连接。</span><span class="ts">07:06</span></p>
+<figure class="shot"><img src="img/P157/kf066.jpg" alt="画面 07:08" loading="lazy"><figcaption>画面 07:08</figcaption></figure>
+<p><span class="tx">这不是一个很好的名称，但是你可以看到。</span><span class="ts">07:11</span></p>
+<figure class="shot"><img src="img/P157/kf067.jpg" alt="画面 07:13" loading="lazy"><figcaption>画面 07:13</figcaption></figure>
+<p><span class="tx">问控数值不仅仅取决于 a，t-1，×t 窥孔连接的意思是。</span><span class="ts">07:14</span></p>
+<figure class="shot"><img src="img/P157/kf068.jpg" alt="画面 07:16" loading="lazy"><figcaption>画面 07:16</figcaption></figure>
+<p><span class="tx">同时也和前面记忆单元的值相关。</span><span class="ts">07:20</span></p>
+<figure class="shot"><img src="img/P157/kf069.jpg" alt="画面 07:22" loading="lazy"><figcaption>画面 07:22</figcaption></figure>
+<p><span class="tx">窥孔连接可以用作所有这三个门控的计算中去。</span><span class="ts">07:24</span></p>
+<figure class="shot"><img src="img/P157/kf070.jpg" alt="画面 07:26" loading="lazy"><figcaption>画面 07:26</figcaption></figure>
+<p><span class="tx">a1这是一个常见的 LSTM 变体。</span><span class="ts">07:29</span></p>
+<figure class="shot"><img src="img/P157/kf071.jpg" alt="画面 07:31" loading="lazy"><figcaption>画面 07:31</figcaption></figure>
+<p><span class="tx">个技术细节是，例如这个是一个100维的向量。</span><span class="ts">07:33</span></p>
+<figure class="shot"><img src="img/P157/kf072.jpg" alt="画面 07:35" loading="lazy"><figcaption>画面 07:35</figcaption></figure>
+<p><span class="tx">因此你有一个100维的隐藏记忆单元。</span><span class="ts">07:39</span></p>
+<figure class="shot"><img src="img/P157/kf073.jpg" alt="画面 07:41" loading="lazy"><figcaption>画面 07:41</figcaption></figure>
+<p><span class="tx">例如，第五个元素。</span><span class="ts">07:42</span></p>
+<figure class="shot"><img src="img/P157/kf074.jpg" alt="画面 07:44" loading="lazy"><figcaption>画面 07:44</figcaption></figure>
+<p><span class="tx">的 ct-1只会影响相关门控的第五个元素。</span><span class="ts">07:47</span></p>
+<figure class="shot"><img src="img/P157/kf075.jpg" alt="画面 07:49" loading="lazy"><figcaption>画面 07:49</figcaption></figure>
+<p><span class="tx">a 因此，广他们的关系是一对一的。</span><span class="ts">07:52</span></p>
+<figure class="shot"><img src="img/P157/kf076.jpg" alt="画面 07:54" loading="lazy"><figcaption>画面 07:54</figcaption></figure>
+<p><span class="tx">不是每一个关于。</span><span class="ts">07:55</span></p>
+<p><span class="tx">100维 ct-1的元素能够影响到门控单元的元素。</span><span class="ts">07:57</span></p>
+<figure class="shot"><img src="img/P157/kf077.jpg" alt="画面 07:59" loading="lazy"><figcaption>画面 07:59</figcaption></figure>
+<p><span class="tx">因此，Ct-1的第一个元素影响门控的第一个元素。</span><span class="ts">08:00</span></p>
+<figure class="shot"><img src="img/P157/kf078.jpg" alt="画面 08:02" loading="lazy"><figcaption>画面 08:02</figcaption></figure>
+<p><span class="tx">第二个元素影响第二个元素，以此类推。</span><span class="ts">08:05</span></p>
+<figure class="shot"><img src="img/P157/kf079.jpg" alt="画面 08:07" loading="lazy"><figcaption>画面 08:07</figcaption></figure>
+<p><span class="tx">当你在科技论文中读到窥孔连接的时候。</span><span class="ts">08:08</span></p>
+<figure class="shot"><img src="img/P157/kf080.jpg" alt="画面 08:10" loading="lazy"><figcaption>画面 08:10</figcaption></figure>
+<p><span class="tx">他们表达的意思是，Ct1会被用来影响门控数值。</span><span class="ts">08:11</span></p>
+<figure class="shot"><img src="img/P157/kf081.jpg" alt="画面 08:13" loading="lazy"><figcaption>画面 08:13</figcaption></figure>
+<p><span class="tx">这就是 LSTM。</span><span class="ts">08:17</span></p>
+<p><span class="tx">什么时候你应该使用 GRU？</span><span class="ts">08:20</span></p>
+<p><span class="tx">什么时候你应该使用 LSTM？</span><span class="ts">08:22</span></p>
+<p><span class="tx">现在没有一个普适一致的观点。</span><span class="ts">08:24</span></p>
+<p><span class="tx">虽然我首先介绍了 GRU。</span><span class="ts">08:26</span></p>
+<p><span class="tx">但在深度学习的历史中。</span><span class="ts">08:29</span></p>
+<p><span class="tx">LSTM 要远远早于 GRU。</span><span class="ts">08:31</span></p>
+<p><span class="tx">GRU 是一个相对近期的发明。</span><span class="ts">08:33</span></p>
+<p><span class="tx">用来作为复杂的 LSTM 模型的简化。</span><span class="ts">08:38</span></p>
+<p><span class="tx">研究者在多种不同的问题上使用这两种方法。</span><span class="ts">08:42</span></p>
+<p><span class="tx">在不同的问题上。</span><span class="ts">08:45</span></p>
+<p><span class="tx">不同的算法各有干秋。</span><span class="ts">08:47</span></p>
+<p><span class="tx">所以，不存在一个普适的优秀算法。</span><span class="ts">08:48</span></p>
+<p><span class="tx">这就是我为什么要把这两种方法都介绍给大家的原因。</span><span class="ts">08:52</span></p>
+<p><span class="tx">当我使用这些方法的时候。</span><span class="ts">08:54</span></p>
+<p><span class="tx">GRU 的优点是其模型的简单性。</span><span class="ts">08:57</span></p>
+<p><span class="tx">因此更适用于构建较大的网络。</span><span class="ts">09:01</span></p>
+<p><span class="tx">它只有两个门控。</span><span class="ts">09:04</span></p>
+<p><span class="tx">从计算角度看，它的效率更高。</span><span class="ts">09:05</span></p>
+<p><span class="tx">它的可扩展性有利于构筑较大的模型。</span><span class="ts">09:07</span></p>
+<p><span class="tx">但是 LSTM 更加的强大和灵活，因为它具有三个门控。</span><span class="ts">09:11</span></p>
+<p><span class="tx">如果你要从两中方法中选取一个。</span><span class="ts">09:16</span></p>
+<p><span class="tx">我认为 LSTM 是经过历史检验的方法。</span><span class="ts">09:18</span></p>
+<p><span class="tx">因此，如果你要选取一个。</span><span class="ts">09:22</span></p>
+<p><span class="tx">我认为大多数人会把 LSTM 作为默认第一个去尝试的方法。</span><span class="ts">09:23</span></p>
+<p><span class="tx">虽然，在过去几年。</span><span class="ts">09:29</span></p>
+<p><span class="tx">GRU 的势头越来越猛，我感觉越来越多的团队。</span><span class="ts">09:31</span></p>
+<p><span class="tx">同时也用 GRU，因为其简单而且效果还不错。</span><span class="ts">09:36</span></p>
+<p><span class="tx">可以更容易的将其扩展到更大的问题。</span><span class="ts">09:40</span></p>
+<p><span class="tx">LSTM 就介绍到这里。</span><span class="ts">09:44</span></p>
+<p><span class="tx">不管用是 GRU 还是 LSTM。</span><span class="ts">09:47</span></p>
+<p><span class="tx">你可以用他们来构筑一个可以获取更长范围相关性的神经网络。</span><span class="ts">09:49</span></p>
+</main>
+<nav class="pager"><a href="P156.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P158.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 147 个带时间戳的段落、81 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P156.html" title="上一讲">↑</a><a href="P158.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

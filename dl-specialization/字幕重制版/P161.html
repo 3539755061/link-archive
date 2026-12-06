@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 161 讲 2.2 使用词嵌入 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程五 序列模型</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 161 讲 2.2 使用词嵌入</h1>
+<p class="lead"><span>课程五 序列模型</span><span>第二周</span><span>9:22</span><span>分 P 161</span><span>127 段</span><span>108 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P160.html">← 上一讲</a><span class="mid">第 161 / 184 讲</span><a class="next" href="P162.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">在最后的视频中，你了解到了。</span><span class="ts">00:01</span></p>
+<figure class="shot"><img src="img/P161/kf001.jpg" alt="画面 00:03" loading="lazy"><figcaption>画面 00:03</figcaption></figure>
+<p><span class="tx">学习不同单词的特征化表示的意义。</span><span class="ts">00:04</span></p>
+<figure class="shot"><img src="img/P161/kf002.jpg" alt="画面 00:06" loading="lazy"><figcaption>画面 00:06</figcaption></figure>
+<p><span class="tx">在本视频中，你可以看到如何利用这些表示。</span><span class="ts">00:07</span></p>
+<p><span class="tx">并将它们应用到 NLP 中。</span><span class="ts">00:11</span></p>
+<p><span class="tx">让我们从一个例子开始。</span><span class="ts">00:13</span></p>
+<p><span class="tx">继续以人名识别为例。</span><span class="ts">00:14</span></p>
+<figure class="shot"><img src="img/P161/kf003.jpg" alt="画面 00:16" loading="lazy"><figcaption>画面 00:16</figcaption></figure>
+<p><span class="tx">假设你想检测出人的名字。</span><span class="ts">00:17</span></p>
+<p><span class="tx">萨莉约翰逊是一个种橙子的农夫”，希望。</span><span class="ts">00:20</span></p>
+<figure class="shot"><img src="img/P161/kf004.jpg" alt="画面 00:22" loading="lazy"><figcaption>画面 00:22</figcaption></figure>
+<p><span class="tx">你能知道，萨莉约翰逊是人的名字，因此，输出这样的1。</span><span class="ts">00:25</span></p>
+<figure class="shot"><img src="img/P161/kf005.jpg" alt="画面 00:27" loading="lazy"><figcaption>画面 00:27</figcaption></figure>
+<p><span class="tx">为确保萨莉约翰逊必须是个人。</span><span class="ts">00:31</span></p>
+<figure class="shot"><img src="img/P161/kf006.jpg" alt="画面 00:33" loading="lazy"><figcaption>画面 00:33</figcaption></figure>
+<p><span class="tx">而不是公司名字的一种方法就是你知道 orangefarmer 种橙子的农民是个人。</span><span class="ts">00:35</span></p>
+<figure class="shot"><img src="img/P161/kf007.jpg" alt="画面 00:37" loading="lazy"><figcaption>画面 00:37</figcaption></figure>
+<p><span class="tx">之前，我们谈到了 onehot 的表示法，来表示这些单词。</span><span class="ts">00:40</span></p>
+<figure class="shot"><img src="img/P161/kf008.jpg" alt="画面 00:42" loading="lazy"><figcaption>画面 00:42</figcaption></figure>
+<p><span class="tx">但如果你现在使用特征化表示法。</span><span class="ts">00:47</span></p>
+<figure class="shot"><img src="img/P161/kf009.jpg" alt="画面 00:47" loading="lazy"><figcaption>画面 00:47</figcaption></figure>
+<p><span class="tx">即在上个视频中所谈到的嵌入向量。</span><span class="ts">00:51</span></p>
+<figure class="shot"><img src="img/P161/kf010.jpg" alt="画面 00:53" loading="lazy"><figcaption>画面 00:53</figcaption></figure>
+<p><span class="tx">那么模型在训练使用单词嵌入作为输入之后。</span><span class="ts">00:55</span></p>
+<figure class="shot"><img src="img/P161/kf011.jpg" alt="画面 00:57" loading="lazy"><figcaption>画面 00:57</figcaption></figure>
+<p><span class="tx">如果现在看到一个新的输入。</span><span class="ts">01:00</span></p>
+<figure class="shot"><img src="img/P161/kf012.jpg" alt="画面 01:02" loading="lazy"><figcaption>画面 01:02</figcaption></figure>
+<p><span class="tx">已知橙子和苹果非常相似，这将使。</span><span class="ts">01:03</span></p>
+<figure class="shot"><img src="img/P161/kf013.jpg" alt="画面 01:05" loading="lazy"><figcaption>画面 01:05</figcaption></figure>
+<p><span class="tx">学习算法更好地推广，以找出 RobertLin 罗伯特林是。</span><span class="ts">01:08</span></p>
+<figure class="shot"><img src="img/P161/kf014.jpg" alt="画面 01:10" loading="lazy"><figcaption>画面 01:10</figcaption></figure>
+<p><span class="tx">人，也是人的名字。</span><span class="ts">01:13</span></p>
+<figure class="shot"><img src="img/P161/kf015.jpg" alt="画面 01:15" loading="lazy"><figcaption>画面 01:15</figcaption></figure>
+<p><span class="tx">最有趣的情况之一是，如果在测试集中，你看到的。</span><span class="ts">01:16</span></p>
+<figure class="shot"><img src="img/P161/kf016.jpg" alt="画面 01:18" loading="lazy"><figcaption>画面 01:18</figcaption></figure>
+<p><span class="tx">不是“RobertLinisanapplefarmer 罗伯特.林是个苹果农夫”，而是不那么常见的词语呢？</span><span class="ts">01:21</span></p>
+<figure class="shot"><img src="img/P161/kf017.jpg" alt="画面 01:23" loading="lazy"><figcaption>画面 01:23</figcaption></figure>
+<p><span class="tx">如果是。</span><span class="ts">01:26</span></p>
+<figure class="shot"><img src="img/P161/kf018.jpg" alt="画面 01:28" loading="lazy"><figcaption>画面 01:28</figcaption></figure>
+<p><span class="tx">榴莲是一种罕见的水果，在新加坡和其他少数节国家很流行。</span><span class="ts">01:32</span></p>
+<figure class="shot"><img src="img/P161/kf019.jpg" alt="画面 01:34" loading="lazy"><figcaption>画面 01:34</figcaption></figure>
+<p><span class="tx">但如果你为人名识别任务设置了一个小的标签训练集。</span><span class="ts">01:39</span></p>
+<figure class="shot"><img src="img/P161/kf020.jpg" alt="画面 01:41" loading="lazy"><figcaption>画面 01:41</figcaption></figure>
+<p><span class="tx">你可能根本没有在你的训练集中看到。</span><span class="ts">01:44</span></p>
+<p><span class="tx">单词。</span><span class="ts">01:46</span></p>
+<figure class="shot"><img src="img/P161/kf021.jpg" alt="画面 01:48" loading="lazy"><figcaption>画面 01:48</figcaption></figure>
+<p><span class="tx">我想严格来说，应该是“aduriancultivator 一位种榴莲的耕种者”。</span><span class="ts">01:50</span></p>
+<figure class="shot"><img src="img/P161/kf022.jpg" alt="画面 01:52" loading="lazy"><figcaption>画面 01:52</figcaption></figure>
+<p><span class="tx">但如果你学了一个单词嵌入，它告诉你榴莲是一种水果。</span><span class="ts">01:54</span></p>
+<figure class="shot"><img src="img/P161/kf023.jpg" alt="画面 01:56" loading="lazy"><figcaption>画面 01:56</figcaption></figure>
+<p><span class="tx">它就像橙子一样，并且告诉你耕种者和农民类似。</span><span class="ts">01:59</span></p>
+<figure class="shot"><img src="img/P161/kf024.jpg" alt="画面 02:01" loading="lazy"><figcaption>画面 02:01</figcaption></figure>
+<p><span class="tx">然后，你可能在训练集中见过 orangefarmer 种橙子的果民。</span><span class="ts">02:05</span></p>
+<figure class="shot"><img src="img/P161/kf025.jpg" alt="画面 02:07" loading="lazy"><figcaption>画面 02:07</figcaption></figure>
+<figure class="shot"><img src="img/P161/kf026.jpg" alt="画面 02:12" loading="lazy"><figcaption>画面 02:12</figcaption></figure>
+<p><span class="tx">因此，单词嵌入能够做到这一点的原因之一是。</span><span class="ts">02:15</span></p>
+<figure class="shot"><img src="img/P161/kf027.jpg" alt="画面 02:17" loading="lazy"><figcaption>画面 02:17</figcaption></figure>
+<p><span class="tx">学习单词嵌入的算法可以检查大量的文本主体。</span><span class="ts">02:19</span></p>
+<figure class="shot"><img src="img/P161/kf028.jpg" alt="画面 02:21" loading="lazy"><figcaption>画面 02:21</figcaption></figure>
+<p><span class="tx">也许是在网上找到的这些文本。</span><span class="ts">02:24</span></p>
+<p><span class="tx">所以你可以检查非常大的数据集，也许会达到10亿字。</span><span class="ts">02:25</span></p>
+<figure class="shot"><img src="img/P161/kf029.jpg" alt="画面 02:27" loading="lazy"><figcaption>画面 02:27</figcaption></figure>
+<p><span class="tx">甚至多达1000亿字，这也是相当合理的。</span><span class="ts">02:30</span></p>
+<figure class="shot"><img src="img/P161/kf030.jpg" alt="画面 02:32" loading="lazy"><figcaption>画面 02:32</figcaption></figure>
+<p><span class="tx">大量的只含未标记文本的训练集。</span><span class="ts">02:34</span></p>
+<figure class="shot"><img src="img/P161/kf031.jpg" alt="画面 02:36" loading="lazy"><figcaption>画面 02:36</figcaption></figure>
+<p><span class="tx">通过检查大量的未标记的文本，这些文本是可以免费下载的。</span><span class="ts">02:39</span></p>
+<figure class="shot"><img src="img/P161/kf032.jpg" alt="画面 02:41" loading="lazy"><figcaption>画面 02:41</figcaption></figure>
+<p><span class="tx">你可以弄清楚，橙子和榴莲是类似的。</span><span class="ts">02:45</span></p>
+<figure class="shot"><img src="img/P161/kf033.jpg" alt="画面 02:47" loading="lazy"><figcaption>画面 02:47</figcaption></figure>
+<p><span class="tx">农夫和耕种者是类似的，因此。</span><span class="ts">02:50</span></p>
+<figure class="shot"><img src="img/P161/kf034.jpg" alt="画面 02:52" loading="lazy"><figcaption>画面 02:52</figcaption></figure>
+<figure class="shot"><img src="img/P161/kf035.jpg" alt="画面 02:55" loading="lazy"><figcaption>画面 02:55</figcaption></figure>
+<p><span class="tx">橙子和榴莲都是水果。</span><span class="ts">02:59</span></p>
+<figure class="shot"><img src="img/P161/kf036.jpg" alt="画面 03:01" loading="lazy"><figcaption>画面 03:01</figcaption></figure>
+<p><span class="tx">你可以做的是，采取这个词嵌入，并将其应用到你的命名。</span><span class="ts">03:05</span></p>
+<figure class="shot"><img src="img/P161/kf037.jpg" alt="画面 03:07" loading="lazy"><figcaption>画面 03:07</figcaption></figure>
+<p><span class="tx">识别任务中，你的训练集可能会小些。</span><span class="ts">03:09</span></p>
+<figure class="shot"><img src="img/P161/kf038.jpg" alt="画面 03:11" loading="lazy"><figcaption>画面 03:11</figcaption></figure>
+<p><span class="tx">也许只有10万字，甚至更小。</span><span class="ts">03:13</span></p>
+<figure class="shot"><img src="img/P161/kf039.jpg" alt="画面 03:15" loading="lazy"><figcaption>画面 03:15</figcaption></figure>
+<p><span class="tx">并且这可以让你进行学习迁移。</span><span class="ts">03:18</span></p>
+<figure class="shot"><img src="img/P161/kf040.jpg" alt="画面 03:20" loading="lazy"><figcaption>画面 03:20</figcaption></figure>
+<p><span class="tx">你可以利用来自文本的信息。</span><span class="ts">03:22</span></p>
+<p><span class="tx">这些大量未标记的文本可从网络上免费得到。</span><span class="ts">03:26</span></p>
+<figure class="shot"><img src="img/P161/kf041.jpg" alt="画面 03:28" loading="lazy"><figcaption>画面 03:28</figcaption></figure>
+<figure class="shot"><img src="img/P161/kf042.jpg" alt="画面 03:32" loading="lazy"><figcaption>画面 03:32</figcaption></figure>
+<p><span class="tx">然后将该知识迁移到任务上，如命名实体识别。</span><span class="ts">03:36</span></p>
+<figure class="shot"><img src="img/P161/kf043.jpg" alt="画面 03:38" loading="lazy"><figcaption>画面 03:38</figcaption></figure>
+<p><span class="tx">对于这个任务，你可能有较小的已标记的训练集。</span><span class="ts">03:41</span></p>
+<figure class="shot"><img src="img/P161/kf044.jpg" alt="画面 03:43" loading="lazy"><figcaption>画面 03:43</figcaption></figure>
+<figure class="shot"><img src="img/P161/kf045.jpg" alt="画面 03:48" loading="lazy"><figcaption>画面 03:48</figcaption></figure>
+<p><span class="tx">如果你确实要执行命名识别任务，则应该。</span><span class="ts">03:50</span></p>
+<figure class="shot"><img src="img/P161/kf046.jpg" alt="画面 03:52" loading="lazy"><figcaption>画面 03:52</figcaption></figure>
+<p><span class="tx">使用双向 RNN，而不是我画的简单 RNN。</span><span class="ts">03:55</span></p>
+<figure class="shot"><img src="img/P161/kf047.jpg" alt="画面 03:57" loading="lazy"><figcaption>画面 03:57</figcaption></figure>
+<p><span class="tx">但总而言之。</span><span class="ts">03:59</span></p>
+<p><span class="tx">这就是如何使用单词嵌入来进行学习迁移。</span><span class="ts">04:01</span></p>
+<figure class="shot"><img src="img/P161/kf048.jpg" alt="画面 04:03" loading="lazy"><figcaption>画面 04:03</figcaption></figure>
+<p><span class="tx">第一步是从大量的文本语料库学习单词嵌入。</span><span class="ts">04:06</span></p>
+<figure class="shot"><img src="img/P161/kf049.jpg" alt="画面 04:08" loading="lazy"><figcaption>画面 04:08</figcaption></figure>
+<p><span class="tx">或者可以从网上下载已经训练好的单词嵌入。</span><span class="ts">04:11</span></p>
+<figure class="shot"><img src="img/P161/kf050.jpg" alt="画面 04:13" loading="lazy"><figcaption>画面 04:13</figcaption></figure>
+<p><span class="tx">在有许可证的情况下。</span><span class="ts">04:17</span></p>
+<figure class="shot"><img src="img/P161/kf051.jpg" alt="画面 04:19" loading="lazy"><figcaption>画面 04:19</figcaption></figure>
+<p><span class="tx">你可以在网上找到几种单词嵌入。</span><span class="ts">04:20</span></p>
+<figure class="shot"><img src="img/P161/kf052.jpg" alt="画面 04:22" loading="lazy"><figcaption>画面 04:22</figcaption></figure>
+<p><span class="tx">然后你可以把这些单词嵌入迁移。</span><span class="ts">04:24</span></p>
+<p><span class="tx">到有着更小的已标记训练集的任务上。</span><span class="ts">04:26</span></p>
+<figure class="shot"><img src="img/P161/kf053.jpg" alt="画面 04:28" loading="lazy"><figcaption>画面 04:28</figcaption></figure>
+<p><span class="tx">然后用这个300维的词嵌入，来代表单词。</span><span class="ts">04:31</span></p>
+<figure class="shot"><img src="img/P161/kf054.jpg" alt="画面 04:33" loading="lazy"><figcaption>画面 04:33</figcaption></figure>
+<p><span class="tx">还有一点好处是你现在可以使用。</span><span class="ts">04:36</span></p>
+<figure class="shot"><img src="img/P161/kf055.jpg" alt="画面 04:38" loading="lazy"><figcaption>画面 04:38</figcaption></figure>
+<p><span class="tx">相对较低维的特征向量。</span><span class="ts">04:41</span></p>
+<p><span class="tx">相比起1万维的 onehot 向量。</span><span class="ts">04:44</span></p>
+<p><span class="tx">你现在可以改用300维向量。</span><span class="ts">04:49</span></p>
+<figure class="shot"><img src="img/P161/kf056.jpg" alt="画面 04:51" loading="lazy"><figcaption>画面 04:51</figcaption></figure>
+<p><span class="tx">而用于嵌入的300维向量虽然 onehot 矢量很快，T。</span><span class="ts">04:54</span></p>
+<figure class="shot"><img src="img/P161/kf057.jpg" alt="画面 04:56" loading="lazy"><figcaption>画面 04:56</figcaption></figure>
+<p><span class="tx">是一个密集的向量。</span><span class="ts">04:58</span></p>
+<figure class="shot"><img src="img/P161/kf058.jpg" alt="画面 05:00" loading="lazy"><figcaption>画面 05:00</figcaption></figure>
+<p><span class="tx">最后，当你在新任务上训练你的模型时。</span><span class="ts">05:02</span></p>
+<figure class="shot"><img src="img/P161/kf059.jpg" alt="画面 05:04" loading="lazy"><figcaption>画面 05:04</figcaption></figure>
+<p><span class="tx">比如，在较小标签数据集的命名识别任务上。</span><span class="ts">05:07</span></p>
+<figure class="shot"><img src="img/P161/kf060.jpg" alt="画面 05:09" loading="lazy"><figcaption>画面 05:09</figcaption></figure>
+<p><span class="tx">你可以选择性的去继续微调参数。</span><span class="ts">05:11</span></p>
+<figure class="shot"><img src="img/P161/kf061.jpg" alt="画面 05:13" loading="lazy"><figcaption>画面 05:13</figcaption></figure>
+<p><span class="tx">继续用新数据调整单词嵌入。</span><span class="ts">05:15</span></p>
+<figure class="shot"><img src="img/P161/kf062.jpg" alt="画面 05:17" loading="lazy"><figcaption>画面 05:17</figcaption></figure>
+<p><span class="tx">实战中，只有任务2具有相当大的数据集时，才会执行此操作。</span><span class="ts">05:21</span></p>
+<figure class="shot"><img src="img/P161/kf063.jpg" alt="画面 05:23" loading="lazy"><figcaption>画面 05:23</figcaption></figure>
+<p><span class="tx">如果第二步带标签的数据集很小，那么通常。</span><span class="ts">05:26</span></p>
+<figure class="shot"><img src="img/P161/kf064.jpg" alt="画面 05:28" loading="lazy"><figcaption>画面 05:28</figcaption></figure>
+<p><span class="tx">我不会继续微调单词嵌入。</span><span class="ts">05:31</span></p>
+<figure class="shot"><img src="img/P161/kf065.jpg" alt="画面 05:33" loading="lazy"><figcaption>画面 05:33</figcaption></figure>
+<p><span class="tx">所以单词嵌入发挥最大影响的时候，是在你的任务。</span><span class="ts">05:36</span></p>
+<figure class="shot"><img src="img/P161/kf066.jpg" alt="画面 05:38" loading="lazy"><figcaption>画面 05:38</figcaption></figure>
+<p><span class="tx">有一个相对较小的训练集时。</span><span class="ts">05:40</span></p>
+<figure class="shot"><img src="img/P161/kf067.jpg" alt="画面 05:42" loading="lazy"><figcaption>画面 05:42</figcaption></figure>
+<p><span class="tx">因此它对于许多 NLP 任务是有用的。</span><span class="ts">05:45</span></p>
+<figure class="shot"><img src="img/P161/kf068.jpg" alt="画面 05:47" loading="lazy"><figcaption>画面 05:47</figcaption></figure>
+<p><span class="tx">如果你不知道这些术语，没关系。</span><span class="ts">05:48</span></p>
+<p><span class="tx">它对命名实体识别、文本摘要。</span><span class="ts">05:51</span></p>
+<figure class="shot"><img src="img/P161/kf069.jpg" alt="画面 05:53" loading="lazy"><figcaption>画面 05:53</figcaption></figure>
+<p><span class="tx">指代消解和语法分析都很有用。</span><span class="ts">05:55</span></p>
+<figure class="shot"><img src="img/P161/kf070.jpg" alt="画面 05:57" loading="lazy"><figcaption>画面 05:57</figcaption></figure>
+<p><span class="tx">这些都是非常标准的 NLP 任务。</span><span class="ts">05:58</span></p>
+<figure class="shot"><img src="img/P161/kf071.jpg" alt="画面 06:00" loading="lazy"><figcaption>画面 06:00</figcaption></figure>
+<p><span class="tx">在语言建模、机器翻译上也有用处。</span><span class="ts">06:01</span></p>
+<figure class="shot"><img src="img/P161/kf072.jpg" alt="画面 06:03" loading="lazy"><figcaption>画面 06:03</figcaption></figure>
+<p><span class="tx">尤其是在执行语言建模或机器翻译任务时。</span><span class="ts">06:05</span></p>
+<figure class="shot"><img src="img/P161/kf073.jpg" alt="画面 06:07" loading="lazy"><figcaption>画面 06:07</figcaption></figure>
+<p><span class="tx">你的大量数据专用于这些任务。</span><span class="ts">06:09</span></p>
+<figure class="shot"><img src="img/P161/kf074.jpg" alt="画面 06:11" loading="lazy"><figcaption>画面 06:11</figcaption></figure>
+<p><span class="tx">因此，如同在其他迁移学习设置中看到的。</span><span class="ts">06:12</span></p>
+<figure class="shot"><img src="img/P161/kf075.jpg" alt="画面 06:14" loading="lazy"><figcaption>画面 06:14</figcaption></figure>
+<p><span class="tx">如果您正在尝试从某个任务 a 转移到某个任务 B。</span><span class="ts">06:16</span></p>
+<figure class="shot"><img src="img/P161/kf076.jpg" alt="画面 06:18" loading="lazy"><figcaption>画面 06:18</figcaption></figure>
+<p><span class="tx">迁移学习过程在这种情况下最有用的，就是当你碰巧。</span><span class="ts">06:20</span></p>
+<figure class="shot"><img src="img/P161/kf077.jpg" alt="画面 06:22" loading="lazy"><figcaption>画面 06:22</figcaption></figure>
+<p><span class="tx">对 A 有很多数据集，B 有相对更少的数据集。</span><span class="ts">06:24</span></p>
+<figure class="shot"><img src="img/P161/kf078.jpg" alt="画面 06:26" loading="lazy"><figcaption>画面 06:26</figcaption></figure>
+<p><span class="tx">对于许多 NLP 任务，这是正确的，然而对于。</span><span class="ts">06:29</span></p>
+<figure class="shot"><img src="img/P161/kf079.jpg" alt="画面 06:31" loading="lazy"><figcaption>画面 06:31</figcaption></figure>
+<p><span class="tx">些语言建模和机器翻译，就不一定了。</span><span class="ts">06:34</span></p>
+<figure class="shot"><img src="img/P161/kf080.jpg" alt="画面 06:36" loading="lazy"><figcaption>画面 06:36</figcaption></figure>
+<p><span class="tx">最后，单词嵌入与人脸编码有着有趣的关联。</span><span class="ts">06:38</span></p>
+<figure class="shot"><img src="img/P161/kf081.jpg" alt="画面 06:40" loading="lazy"><figcaption>画面 06:40</figcaption></figure>
+<p><span class="tx">就是你在上节课中了解到的编码思想。</span><span class="ts">06:43</span></p>
+<figure class="shot"><img src="img/P161/kf082.jpg" alt="画面 06:45" loading="lazy"><figcaption>画面 06:45</figcaption></figure>
+<p><span class="tx">如果你上了卷积神经网络课程的话。</span><span class="ts">06:47</span></p>
+<figure class="shot"><img src="img/P161/kf083.jpg" alt="画面 06:49" loading="lazy"><figcaption>画面 06:49</figcaption></figure>
+<p><span class="tx">你就会记得.对于人脸识别。</span><span class="ts">06:51</span></p>
+<figure class="shot"><img src="img/P161/kf084.jpg" alt="画面 06:53" loading="lazy"><figcaption>画面 06:53</figcaption></figure>
+<p><span class="tx">我们训 l 练这个 Siamese 网络来学习。</span><span class="ts">06:54</span></p>
+<figure class="shot"><img src="img/P161/kf085.jpg" alt="画面 06:56" loading="lazy"><figcaption>画面 06:56</figcaption></figure>
+<p><span class="tx">比如说，一个128维向量来表示不同的面孔。</span><span class="ts">06:58</span></p>
+<figure class="shot"><img src="img/P161/kf086.jpg" alt="画面 07:00" loading="lazy"><figcaption>画面 07:00</figcaption></figure>
+<p><span class="tx">然后你可以比较这些编码.然后识别。</span><span class="ts">07:03</span></p>
+<figure class="shot"><img src="img/P161/kf087.jpg" alt="画面 07:05" loading="lazy"><figcaption>画面 07:05</figcaption></figure>
+<p><span class="tx">这两张照片是不是同一张脸。</span><span class="ts">07:08</span></p>
+<figure class="shot"><img src="img/P161/kf088.jpg" alt="画面 07:10" loading="lazy"><figcaption>画面 07:10</figcaption></figure>
+<p><span class="tx">编码和嵌入的意思相近。</span><span class="ts">07:11</span></p>
+<p><span class="tx">所以在人脸识别中，人们也使用术语。</span><span class="ts">07:17</span></p>
+<figure class="shot"><img src="img/P161/kf089.jpg" alt="画面 07:19" loading="lazy"><figcaption>画面 07:19</figcaption></figure>
+<figure class="shot"><img src="img/P161/kf090.jpg" alt="画面 07:24" loading="lazy"><figcaption>画面 07:24</figcaption></figure>
+<p><span class="tx">人脸识别与。</span><span class="ts">07:28</span></p>
+<figure class="shot"><img src="img/P161/kf091.jpg" alt="画面 07:30" loading="lazy"><figcaption>画面 07:30</figcaption></figure>
+<p><span class="tx">在 word 嵌入中所做的区别是，对于人脸的识别来说。</span><span class="ts">07:31</span></p>
+<figure class="shot"><img src="img/P161/kf092.jpg" alt="画面 07:33" loading="lazy"><figcaption>画面 07:33</figcaption></figure>
+<figure class="shot"><img src="img/P161/kf093.jpg" alt="画面 07:37" loading="lazy"><figcaption>画面 07:37</figcaption></figure>
+<p><span class="tx">甚至是一张你从未见过的照片。</span><span class="ts">07:41</span></p>
+<p><span class="tx">你的神经网络将会计算这张新图片的编码。</span><span class="ts">07:43</span></p>
+<figure class="shot"><img src="img/P161/kf094.jpg" alt="画面 07:45" loading="lazy"><figcaption>画面 07:45</figcaption></figure>
+<p><span class="tx">而我们要做什么，在我们学习。</span><span class="ts">07:47</span></p>
+<figure class="shot"><img src="img/P161/kf095.jpg" alt="画面 07:49" loading="lazy"><figcaption>画面 07:49</figcaption></figure>
+<p><span class="tx">你会更加了解为了学习词嵌入，我们要做的是。</span><span class="ts">07:51</span></p>
+<figure class="shot"><img src="img/P161/kf096.jpg" alt="画面 07:53" loading="lazy"><figcaption>画面 07:53</figcaption></figure>
+<p><span class="tx">有一个固定的词汇库，比方说，1万词汇的词汇库。</span><span class="ts">07:55</span></p>
+<figure class="shot"><img src="img/P161/kf097.jpg" alt="画面 07:57" loading="lazy"><figcaption>画面 07:57</figcaption></figure>
+<p><span class="tx">我们将学习向量 e1到。</span><span class="ts">07:59</span></p>
+<figure class="shot"><img src="img/P161/kf098.jpg" alt="画面 08:01" loading="lazy"><figcaption>画面 08:01</figcaption></figure>
+<p><span class="tx">e10.000，这只是学习一个固定的编码。</span><span class="ts">08:03</span></p>
+<figure class="shot"><img src="img/P161/kf099.jpg" alt="画面 08:05" loading="lazy"><figcaption>画面 08:05</figcaption></figure>
+<p><span class="tx">或者说对于词汇中的每一个词的固定的单词嵌入。</span><span class="ts">08:07</span></p>
+<figure class="shot"><img src="img/P161/kf100.jpg" alt="画面 08:09" loading="lazy"><figcaption>画面 08:09</figcaption></figure>
+<p><span class="tx">所以，人脸识别中的想法和。</span><span class="ts">08:13</span></p>
+<figure class="shot"><img src="img/P161/kf101.jpg" alt="画面 08:15" loading="lazy"><figcaption>画面 08:15</figcaption></figure>
+<p><span class="tx">在接下来的视频中要讨论的算法的区别。</span><span class="ts">08:18</span></p>
+<figure class="shot"><img src="img/P161/kf102.jpg" alt="画面 08:20" loading="lazy"><figcaption>画面 08:20</figcaption></figure>
+<p><span class="tx">但术语编码和嵌入有时被互换使用。</span><span class="ts">08:22</span></p>
+<figure class="shot"><img src="img/P161/kf103.jpg" alt="画面 08:24" loading="lazy"><figcaption>画面 08:24</figcaption></figure>
+<p><span class="tx">所以，我刚才描述的差异不是术语表述。</span><span class="ts">08:27</span></p>
+<figure class="shot"><img src="img/P161/kf104.jpg" alt="画面 08:29" loading="lazy"><figcaption>画面 08:29</figcaption></figure>
+<p><span class="tx">的差异。</span><span class="ts">08:31</span></p>
+<p><span class="tx">这只是我们需要如何在人脸识别中使用这些算法的差异。</span><span class="ts">08:32</span></p>
+<figure class="shot"><img src="img/P161/kf105.jpg" alt="画面 08:34" loading="lazy"><figcaption>画面 08:34</figcaption></figure>
+<p><span class="tx">在未来你可以看到无限的图片海洋。</span><span class="ts">08:37</span></p>
+<figure class="shot"><img src="img/P161/kf106.jpg" alt="画面 08:39" loading="lazy"><figcaption>画面 08:39</figcaption></figure>
+<p><span class="tx">在自然语言处理中，可能只有一个固定的词汇表。</span><span class="ts">08:41</span></p>
+<figure class="shot"><img src="img/P161/kf107.jpg" alt="画面 08:43" loading="lazy"><figcaption>画面 08:43</figcaption></figure>
+<p><span class="tx">而其他类似的东西我们只是将其作为一个未知的词。</span><span class="ts">08:46</span></p>
+<figure class="shot"><img src="img/P161/kf108.jpg" alt="画面 08:48" loading="lazy"><figcaption>画面 08:48</figcaption></figure>
+<p><span class="tx">所以在这个视频中，你看到了如何使用单词嵌入。</span><span class="ts">08:51</span></p>
+<p><span class="tx">去实施这种方式的迁移学习。</span><span class="ts">08:55</span></p>
+<p><span class="tx">以及如何通过替换我们之前使用的 onehot 向量，和嵌入向量。</span><span class="ts">08:57</span></p>
+<p><span class="tx">来更好的推广你的算法。</span><span class="ts">09:02</span></p>
+<p><span class="tx">或者可以学习更少的标签数据。</span><span class="ts">09:06</span></p>
+<p><span class="tx">接下来，我想向你展示这些单词嵌入的一些属性。</span><span class="ts">09:08</span></p>
+<p><span class="tx">然后，我们将讨论。</span><span class="ts">09:12</span></p>
+<p><span class="tx">一些算法来学习这些单词嵌入。</span><span class="ts">09:14</span></p>
+<p><span class="tx">让我们继续下一个视频。</span><span class="ts">09:17</span></p>
+<p><span class="tx">你会看到单词嵌入是如何帮助推理类比的。</span><span class="ts">09:18</span></p>
+</main>
+<nav class="pager"><a href="P160.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P162.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 127 个带时间戳的段落、108 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P160.html" title="上一讲">↑</a><a href="P162.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

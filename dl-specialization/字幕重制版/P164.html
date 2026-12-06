@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 164 讲 2.5 学习词嵌入 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程五 序列模型</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 164 讲 2.5 学习词嵌入</h1>
+<p class="lead"><span>课程五 序列模型</span><span>第二周</span><span>10:09</span><span>分 P 164</span><span>171 段</span><span>104 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P163.html">← 上一讲</a><span class="mid">第 164 / 184 讲</span><a class="next" href="P165.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">这节课中，你会开始学习。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P164/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">些具体的词嵌入学习算法。</span><span class="ts">00:02</span></p>
+<figure class="shot"><img src="img/P164/kf002.jpg" alt="画面 00:04" loading="lazy"><figcaption>画面 00:04</figcaption></figure>
+<p><span class="tx">在深度学习的发展历史中，学习词嵌入的过程也一样。</span><span class="ts">00:05</span></p>
+<p><span class="tx">人们其实是从相对复杂的算法开始的。</span><span class="ts">00:10</span></p>
+<p><span class="tx">随着时间的推移。</span><span class="ts">00:14</span></p>
+<p><span class="tx">研究人员发现他们可以使用。</span><span class="ts">00:15</span></p>
+<p><span class="tx">更简单的算法，并且仍然。</span><span class="ts">00:17</span></p>
+<p><span class="tx">可以得到很好的结果，尤其是对大数据集来说。</span><span class="ts">00:19</span></p>
+<p><span class="tx">但事实是。</span><span class="ts">00:22</span></p>
+<p><span class="tx">现在最流行的一些算法。</span><span class="ts">00:24</span></p>
+<p><span class="tx">它们是如此的简单以至于如果我先提出来。</span><span class="ts">00:26</span></p>
+<p><span class="tx">看起来似乎有点不可思议。</span><span class="ts">00:29</span></p>
+<p><span class="tx">为什么这么简单的算法也可以发挥作用。</span><span class="ts">00:31</span></p>
+<p><span class="tx">因此我将会从一些。</span><span class="ts">00:34</span></p>
+<p><span class="tx">稍微更复杂的算法开始，因为我认为它们。</span><span class="ts">00:36</span></p>
+<p><span class="tx">可以工作的原因能够被更容易直观地理解。</span><span class="ts">00:39</span></p>
+<p><span class="tx">然后我们会继续简化这些算法并展示。</span><span class="ts">00:42</span></p>
+<p><span class="tx">些虽然简单却可以获得很好结果的算法。</span><span class="ts">00:45</span></p>
+<p><span class="tx">那我们开始吧。</span><span class="ts">00:49</span></p>
+<p><span class="tx">假设你正在使用神经网络。</span><span class="ts">00:51</span></p>
+<figure class="shot"><img src="img/P164/kf003.jpg" alt="画面 00:53" loading="lazy"><figcaption>画面 00:53</figcaption></figure>
+<p><span class="tx">来建立一个语言模型。</span><span class="ts">01:01</span></p>
+<p><span class="tx">因此，在训练的过程中，你可能会想让你的神经网络做一些类似输入之类的工作。</span><span class="ts">01:05</span></p>
+<figure class="shot"><img src="img/P164/kf004.jpg" alt="画面 01:07" loading="lazy"><figcaption>画面 01:07</figcaption></figure>
+<p><span class="tx">我想要一杯橙汁。</span><span class="ts">01:09</span></p>
+<p><span class="tx">然后预测序列中的下一个单词。</span><span class="ts">01:11</span></p>
+<figure class="shot"><img src="img/P164/kf005.jpg" alt="画面 01:11" loading="lazy"><figcaption>画面 01:11</figcaption></figure>
+<p><span class="tx">在每个单词下面。</span><span class="ts">01:14</span></p>
+<p><span class="tx">我还在不同单词的词汇表上写下了索引。</span><span class="ts">01:15</span></p>
+<figure class="shot"><img src="img/P164/kf006.jpg" alt="画面 01:17" loading="lazy"><figcaption>画面 01:17</figcaption></figure>
+<p><span class="tx">所以事实上。</span><span class="ts">01:22</span></p>
+<p><span class="tx">构建神经网络语言模型是学习嵌入集合的一个小巧的方式。</span><span class="ts">01:23</span></p>
+<figure class="shot"><img src="img/P164/kf007.jpg" alt="画面 01:25" loading="lazy"><figcaption>画面 01:25</figcaption></figure>
+<p><span class="tx">我在这张幻灯片上提出的想法源于 YoshuaBengio。</span><span class="ts">01:29</span></p>
+<figure class="shot"><img src="img/P164/kf008.jpg" alt="画面 01:31" loading="lazy"><figcaption>画面 01:31</figcaption></figure>
+<figure class="shot"><img src="img/P164/kf009.jpg" alt="画面 01:34" loading="lazy"><figcaption>画面 01:34</figcaption></figure>
+<p><span class="tx">这是如何通过建立一个神经网络来预测序列中的下一个词。</span><span class="ts">01:37</span></p>
+<figure class="shot"><img src="img/P164/kf010.jpg" alt="画面 01:39" loading="lazy"><figcaption>画面 01:39</figcaption></figure>
+<p><span class="tx">让我把这些单词列出来。</span><span class="ts">01:44</span></p>
+<p><span class="tx">我想要一杯橙汁。</span><span class="ts">01:45</span></p>
+<figure class="shot"><img src="img/P164/kf011.jpg" alt="画面 01:46" loading="lazy"><figcaption>画面 01:46</figcaption></figure>
+<p><span class="tx">我们从第一个单词一开始。</span><span class="ts">01:47</span></p>
+<p><span class="tx">所以我要构造一个对应于单词！的添加向量。</span><span class="ts">01:50</span></p>
+<figure class="shot"><img src="img/P164/kf012.jpg" alt="画面 01:52" loading="lazy"><figcaption>画面 01:52</figcaption></figure>
+<p><span class="tx">所以有一个添加向量与1在位置4343。</span><span class="ts">01:54</span></p>
+<figure class="shot"><img src="img/P164/kf013.jpg" alt="画面 01:56" loading="lazy"><figcaption>画面 01:56</figcaption></figure>
+<p><span class="tx">这将会是一个10.000维的向量。</span><span class="ts">02:00</span></p>
+<figure class="shot"><img src="img/P164/kf014.jpg" alt="画面 02:02" loading="lazy"><figcaption>画面 02:02</figcaption></figure>
+<p><span class="tx">我们接下来要做的是获得一个参数矩阵 E。</span><span class="ts">02:03</span></p>
+<figure class="shot"><img src="img/P164/kf015.jpg" alt="画面 02:05" loading="lazy"><figcaption>画面 02:05</figcaption></figure>
+<p><span class="tx">然后用 E 和0相乘来得到一个嵌入向量 e4343。</span><span class="ts">02:08</span></p>
+<figure class="shot"><img src="img/P164/kf016.jpg" alt="画面 02:10" loading="lazy"><figcaption>画面 02:10</figcaption></figure>
+<p><span class="tx">这一步真正意味着。</span><span class="ts">02:16</span></p>
+<p><span class="tx">e4343是由矩阵 E 和一个添加向量43相乘得到的。</span><span class="ts">02:18</span></p>
+<figure class="shot"><img src="img/P164/kf017.jpg" alt="画面 02:20" loading="lazy"><figcaption>画面 02:20</figcaption></figure>
+<p><span class="tx">然后，我们会对所有其他的单词进行同样的操作。</span><span class="ts">02:25</span></p>
+<figure class="shot"><img src="img/P164/kf018.jpg" alt="画面 02:27" loading="lazy"><figcaption>画面 02:27</figcaption></figure>
+<p><span class="tx">所以这个词想要的，是9665，一个添加向量的地方。</span><span class="ts">02:29</span></p>
+<figure class="shot"><img src="img/P164/kf019.jpg" alt="画面 02:31" loading="lazy"><figcaption>画面 02:31</figcaption></figure>
+<p><span class="tx">乘以 E 来得到嵌入向量。</span><span class="ts">02:33</span></p>
+<figure class="shot"><img src="img/P164/kf020.jpg" alt="画面 02:35" loading="lazy"><figcaption>画面 02:35</figcaption></figure>
+<p><span class="tx">对于其他单词也类似。</span><span class="ts">02:36</span></p>
+<p><span class="tx">A 是字典里的第一个单词。</span><span class="ts">02:38</span></p>
+<p><span class="tx">在字母表中最先出现，所以是01，得到这个 E1。</span><span class="ts">02:40</span></p>
+<figure class="shot"><img src="img/P164/kf021.jpg" alt="画面 02:42" loading="lazy"><figcaption>画面 02:42</figcaption></figure>
+<p><span class="tx">对于这个句子中的其他单词也类似。</span><span class="ts">02:44</span></p>
+<figure class="shot"><img src="img/P164/kf022.jpg" alt="画面 02:46" loading="lazy"><figcaption>画面 02:46</figcaption></figure>
+<p><span class="tx">些三维的嵌入现在你有了。</span><span class="ts">02:51</span></p>
+<figure class="shot"><img src="img/P164/kf023.jpg" alt="画面 02:53" loading="lazy"><figcaption>画面 02:53</figcaption></figure>
+<p><span class="tx">个都是一个300维的嵌入向量所以每。</span><span class="ts">02:55</span></p>
+<figure class="shot"><img src="img/P164/kf024.jpg" alt="画面 02:57" loading="lazy"><figcaption>画面 02:57</figcaption></figure>
+<p><span class="tx">然后我们能做的。</span><span class="ts">03:01</span></p>
+<p><span class="tx">就是把这些全部填入一个神经网络，这里就是神经网络层。</span><span class="ts">03:02</span></p>
+<figure class="shot"><img src="img/P164/kf025.jpg" alt="画面 03:04" loading="lazy"><figcaption>画面 03:04</figcaption></figure>
+<p><span class="tx">然后把这个神经网络接到。</span><span class="ts">03:08</span></p>
+<figure class="shot"><img src="img/P164/kf026.jpg" alt="画面 03:10" loading="lazy"><figcaption>画面 03:10</figcaption></figure>
+<p><span class="tx">它同样也有自己的参数。</span><span class="ts">03:13</span></p>
+<figure class="shot"><img src="img/P164/kf027.jpg" alt="画面 03:15" loading="lazy"><figcaption>画面 03:15</figcaption></figure>
+<p><span class="tx">而且 softmax 会在词汇表1万种可能的输出中分类出。</span><span class="ts">03:18</span></p>
+<figure class="shot"><img src="img/P164/kf028.jpg" alt="画面 03:20" loading="lazy"><figcaption>画面 03:20</figcaption></figure>
+<p><span class="tx">那些我们试图预测出的最终单词。</span><span class="ts">03:22</span></p>
+<figure class="shot"><img src="img/P164/kf029.jpg" alt="画面 03:24" loading="lazy"><figcaption>画面 03:24</figcaption></figure>
+<p><span class="tx">因此，如果在训练过程中我们看到单词 juice。</span><span class="ts">03:27</span></p>
+<figure class="shot"><img src="img/P164/kf030.jpg" alt="画面 03:29" loading="lazy"><figcaption>画面 03:29</figcaption></figure>
+<p><span class="tx">那么 softmax 重复培训的目标应该是预测。</span><span class="ts">03:30</span></p>
+<figure class="shot"><img src="img/P164/kf031.jpg" alt="画面 03:32" loading="lazy"><figcaption>画面 03:32</figcaption></figure>
+<p><span class="tx">紧接着的另一个单词就是 juice。</span><span class="ts">03:33</span></p>
+<figure class="shot"><img src="img/P164/kf032.jpg" alt="画面 03:35" loading="lazy"><figcaption>画面 03:35</figcaption></figure>
+<p><span class="tx">所以这个隐含单词会有自己的参数。</span><span class="ts">03:37</span></p>
+<figure class="shot"><img src="img/P164/kf033.jpg" alt="画面 03:39" loading="lazy"><figcaption>画面 03:39</figcaption></figure>
+<p><span class="tx">所以我将用 W1和 B1来表示。</span><span class="ts">03:40</span></p>
+<figure class="shot"><img src="img/P164/kf034.jpg" alt="画面 03:42" loading="lazy"><figcaption>画面 03:42</figcaption></figure>
+<p><span class="tx">softmax 自有的参数用 W2和 B2表示。</span><span class="ts">03:44</span></p>
+<p><span class="tx">他们使用的是300维的词嵌入。</span><span class="ts">03:46</span></p>
+<figure class="shot"><img src="img/P164/kf035.jpg" alt="画面 03:48" loading="lazy"><figcaption>画面 03:48</figcaption></figure>
+<p><span class="tx">这里我们有六个词。</span><span class="ts">03:52</span></p>
+<p><span class="tx">也就是6乘以300。</span><span class="ts">03:55</span></p>
+<p><span class="tx">所以这层或者这个输入就会是1800维的向量。</span><span class="ts">03:59</span></p>
+<figure class="shot"><img src="img/P164/kf036.jpg" alt="画面 04:01" loading="lazy"><figcaption>画面 04:01</figcaption></figure>
+<p><span class="tx">由6个嵌入向量堆叠在-起得到。</span><span class="ts">04:04</span></p>
+<figure class="shot"><img src="img/P164/kf037.jpg" alt="画面 04:06" loading="lazy"><figcaption>画面 04:06</figcaption></figure>
+<p><span class="tx">实际上，更常见的做法是拥有一个固定的历史窗口。</span><span class="ts">04:10</span></p>
+<figure class="shot"><img src="img/P164/kf038.jpg" alt="画面 04:12" loading="lazy"><figcaption>画面 04:12</figcaption></figure>
+<p><span class="tx">比如，你可能决定总是想预测。</span><span class="ts">04:16</span></p>
+<figure class="shot"><img src="img/P164/kf039.jpg" alt="画面 04:18" loading="lazy"><figcaption>画面 04:18</figcaption></figure>
+<p><span class="tx">下一个单词，譬如基于前四个单词。</span><span class="ts">04:19</span></p>
+<figure class="shot"><img src="img/P164/kf040.jpg" alt="画面 04:21" loading="lazy"><figcaption>画面 04:21</figcaption></figure>
+<p><span class="tx">这里四就是算法的超参数。</span><span class="ts">04:22</span></p>
+<figure class="shot"><img src="img/P164/kf041.jpg" alt="画面 04:24" loading="lazy"><figcaption>画面 04:24</figcaption></figure>
+<p><span class="tx">这就是你如何调整算法来应对。</span><span class="ts">04:25</span></p>
+<p><span class="tx">很长或者很短的句子的方法，或者你决定。</span><span class="ts">04:26</span></p>
+<figure class="shot"><img src="img/P164/kf042.jpg" alt="画面 04:28" loading="lazy"><figcaption>画面 04:28</figcaption></figure>
+<p><span class="tx">总是只看前四个单词。</span><span class="ts">04:29</span></p>
+<figure class="shot"><img src="img/P164/kf043.jpg" alt="画面 04:31" loading="lazy"><figcaption>画面 04:31</figcaption></figure>
+<p><span class="tx">所以你说，我还是会用那四个单词。</span><span class="ts">04:32</span></p>
+<p><span class="tx">所以，我们先不看这些。</span><span class="ts">04:35</span></p>
+<figure class="shot"><img src="img/P164/kf044.jpg" alt="画面 04:37" loading="lazy"><figcaption>画面 04:37</figcaption></figure>
+<p><span class="tx">因此如果你总是使用包含四个单词的历史。</span><span class="ts">04:38</span></p>
+<figure class="shot"><img src="img/P164/kf045.jpg" alt="画面 04:40" loading="lazy"><figcaption>画面 04:40</figcaption></figure>
+<p><span class="tx">这意味着你的神经网络总是输入一个1200维的特征向量。</span><span class="ts">04:42</span></p>
+<figure class="shot"><img src="img/P164/kf046.jpg" alt="画面 04:44" loading="lazy"><figcaption>画面 04:44</figcaption></figure>
+<p><span class="tx">进入这一层。</span><span class="ts">04:49</span></p>
+<p><span class="tx">然后有一个 softmax 来试图预测输出。</span><span class="ts">04:50</span></p>
+<figure class="shot"><img src="img/P164/kf047.jpg" alt="画面 04:52" loading="lazy"><figcaption>画面 04:52</figcaption></figure>
+<p><span class="tx">再次，各种选择。</span><span class="ts">04:53</span></p>
+<p><span class="tx">使用一个固定的历史，只意味着你可以处理任意。</span><span class="ts">04:57</span></p>
+<figure class="shot"><img src="img/P164/kf048.jpg" alt="画面 04:59" loading="lazy"><figcaption>画面 04:59</figcaption></figure>
+<p><span class="tx">长度的句子，因为输入大小总是固定的。</span><span class="ts">05:00</span></p>
+<figure class="shot"><img src="img/P164/kf049.jpg" alt="画面 05:02" loading="lazy"><figcaption>画面 05:02</figcaption></figure>
+<p><span class="tx">因此，这个模型的参数就是矩阵 E。</span><span class="ts">05:05</span></p>
+<figure class="shot"><img src="img/P164/kf050.jpg" alt="画面 05:07" loading="lazy"><figcaption>画面 05:07</figcaption></figure>
+<p><span class="tx">然后对于所有的单词使用相同的矩阵 E。</span><span class="ts">05:09</span></p>
+<figure class="shot"><img src="img/P164/kf051.jpg" alt="画面 05:11" loading="lazy"><figcaption>画面 05:11</figcaption></figure>
+<p><span class="tx">所以你没有和。</span><span class="ts">05:12</span></p>
+<p><span class="tx">前面四个单词不同位置的不同矩阵。</span><span class="ts">05:14</span></p>
+<figure class="shot"><img src="img/P164/kf052.jpg" alt="画面 05:14" loading="lazy"><figcaption>画面 05:14</figcaption></figure>
+<p><span class="tx">他们是相同的矩阵 E。然后。</span><span class="ts">05:17</span></p>
+<figure class="shot"><img src="img/P164/kf053.jpg" alt="画面 05:19" loading="lazy"><figcaption>画面 05:19</figcaption></figure>
+<p><span class="tx">这些权值就是算法的参数。</span><span class="ts">05:20</span></p>
+<figure class="shot"><img src="img/P164/kf054.jpg" alt="画面 05:22" loading="lazy"><figcaption>画面 05:22</figcaption></figure>
+<p><span class="tx">你可以使用这批单词来进行梯度计算。</span><span class="ts">05:24</span></p>
+<figure class="shot"><img src="img/P164/kf055.jpg" alt="画面 05:26" loading="lazy"><figcaption>画面 05:26</figcaption></figure>
+<p><span class="tx">使得你的训练集的出现可能性最大化。</span><span class="ts">05:28</span></p>
+<figure class="shot"><img src="img/P164/kf056.jpg" alt="画面 05:30" loading="lazy"><figcaption>画面 05:30</figcaption></figure>
+<p><span class="tx">来重复地基于序列中给定的四个单词进行预测。</span><span class="ts">05:31</span></p>
+<figure class="shot"><img src="img/P164/kf057.jpg" alt="画面 05:33" loading="lazy"><figcaption>画面 05:33</figcaption></figure>
+<p><span class="tx">你的文本语料库中的下一个单词是什么。</span><span class="ts">05:35</span></p>
+<figure class="shot"><img src="img/P164/kf058.jpg" alt="画面 05:37" loading="lazy"><figcaption>画面 05:37</figcaption></figure>
+<p><span class="tx">结果表明，这个算法我们将学习到相当恰当的词嵌入。</span><span class="ts">05:39</span></p>
+<figure class="shot"><img src="img/P164/kf059.jpg" alt="画面 05:41" loading="lazy"><figcaption>画面 05:41</figcaption></figure>
+<p><span class="tx">原因是，如果你还记得我们的橙汁，苹果汁的例子。</span><span class="ts">05:44</span></p>
+<figure class="shot"><img src="img/P164/kf060.jpg" alt="画面 05:46" loading="lazy"><figcaption>画面 05:46</figcaption></figure>
+<p><span class="tx">是在算法的激励下学习。</span><span class="ts">05:50</span></p>
+<p><span class="tx">对于橙和苹果来说非常相似的词嵌入。</span><span class="ts">05:52</span></p>
+<figure class="shot"><img src="img/P164/kf061.jpg" alt="画面 05:54" loading="lazy"><figcaption>画面 05:54</figcaption></figure>
+<p><span class="tx">因为这样做可以使它更好地拟合。</span><span class="ts">05:56</span></p>
+<p><span class="tx">训练集，因为偶尔会看到橙汁。</span><span class="ts">05:58</span></p>
+<figure class="shot"><img src="img/P164/kf062.jpg" alt="画面 06:00" loading="lazy"><figcaption>画面 06:00</figcaption></figure>
+<p><span class="tx">或者苹果汁，所以。</span><span class="ts">06:02</span></p>
+<figure class="shot"><img src="img/P164/kf063.jpg" alt="画面 06:04" loading="lazy"><figcaption>画面 06:04</figcaption></figure>
+<p><span class="tx">如果你只有一个300维的特征向量来表示所有的单词。</span><span class="ts">06:06</span></p>
+<figure class="shot"><img src="img/P164/kf064.jpg" alt="画面 06:08" loading="lazy"><figcaption>画面 06:08</figcaption></figure>
+<p><span class="tx">算法会发现它可以很快地拟合训练集。</span><span class="ts">06:10</span></p>
+<figure class="shot"><img src="img/P164/kf065.jpg" alt="画面 06:12" loading="lazy"><figcaption>画面 06:12</figcaption></figure>
+<p><span class="tx">如果苹果，橙，葡萄和梨。</span><span class="ts">06:14</span></p>
+<p><span class="tx">等等并且甚至一种很少见的水果榴莲。</span><span class="ts">06:16</span></p>
+<figure class="shot"><img src="img/P164/kf066.jpg" alt="画面 06:16" loading="lazy"><figcaption>画面 06:16</figcaption></figure>
+<p><span class="tx">它们都有相似的特征向量。</span><span class="ts">06:19</span></p>
+<figure class="shot"><img src="img/P164/kf067.jpg" alt="画面 06:21" loading="lazy"><figcaption>画面 06:21</figcaption></figure>
+<p><span class="tx">所以这就是一种较早的相当成功的算法。</span><span class="ts">06:23</span></p>
+<figure class="shot"><img src="img/P164/kf068.jpg" alt="画面 06:25" loading="lazy"><figcaption>画面 06:25</figcaption></figure>
+<p><span class="tx">来学习词嵌入。</span><span class="ts">06:26</span></p>
+<p><span class="tx">以及学习矩阵 E。但现在让我们。</span><span class="ts">06:28</span></p>
+<figure class="shot"><img src="img/P164/kf069.jpg" alt="画面 06:28" loading="lazy"><figcaption>画面 06:28</figcaption></figure>
+<p><span class="tx">泛化这个算法来看看我们怎样得到更简单的算法。</span><span class="ts">06:31</span></p>
+<figure class="shot"><img src="img/P164/kf070.jpg" alt="画面 06:33" loading="lazy"><figcaption>画面 06:33</figcaption></figure>
+<p><span class="tx">所以，我想说明其他算法。</span><span class="ts">06:36</span></p>
+<p><span class="tx">用一个更复杂的句子作为我们的例子。</span><span class="ts">06:38</span></p>
+<figure class="shot"><img src="img/P164/kf071.jpg" alt="画面 06:40" loading="lazy"><figcaption>画面 06:40</figcaption></figure>
+<p><span class="tx">假设在你的训练集中。</span><span class="ts">06:42</span></p>
+<p><span class="tx">你有这样一个更长的句子。</span><span class="ts">06:44</span></p>
+<p><span class="tx">我想要一杯橙汁作为我的麦片伴侣。</span><span class="ts">06:45</span></p>
+<figure class="shot"><img src="img/P164/kf072.jpg" alt="画面 06:47" loading="lazy"><figcaption>画面 06:47</figcaption></figure>
+<p><span class="tx">在前一张幻灯片我们看到的是。</span><span class="ts">06:48</span></p>
+<figure class="shot"><img src="img/P164/kf073.jpg" alt="画面 06:50" loading="lazy"><figcaption>画面 06:50</figcaption></figure>
+<p><span class="tx">这个算法的工作是预测一。</span><span class="ts">06:52</span></p>
+<figure class="shot"><img src="img/P164/kf074.jpg" alt="画面 06:54" loading="lazy"><figcaption>画面 06:54</figcaption></figure>
+<p><span class="tx">我们把它叫做目标词。</span><span class="ts">06:55</span></p>
+<figure class="shot"><img src="img/P164/kf075.jpg" alt="画面 06:57" loading="lazy"><figcaption>画面 06:57</figcaption></figure>
+<p><span class="tx">并且给定了一些上下文也就是最后四个单词。</span><span class="ts">06:58</span></p>
+<figure class="shot"><img src="img/P164/kf076.jpg" alt="画面 07:00" loading="lazy"><figcaption>画面 07:00</figcaption></figure>
+<p><span class="tx">因此如果你的目标是学习。</span><span class="ts">07:06</span></p>
+<p><span class="tx">嵌入，对此我已经实验了许多不同类型的上下文的研究人员的嵌入。</span><span class="ts">07:08</span></p>
+<figure class="shot"><img src="img/P164/kf077.jpg" alt="画面 07:10" loading="lazy"><figcaption>画面 07:10</figcaption></figure>
+<p><span class="tx">如果我们要建立一个语言模型那么。</span><span class="ts">07:14</span></p>
+<figure class="shot"><img src="img/P164/kf078.jpg" alt="画面 07:16" loading="lazy"><figcaption>画面 07:16</figcaption></figure>
+<p><span class="tx">很自然地我们会用目标词前面的几个单词作为上下文。</span><span class="ts">07:17</span></p>
+<figure class="shot"><img src="img/P164/kf079.jpg" alt="画面 07:19" loading="lazy"><figcaption>画面 07:19</figcaption></figure>
+<p><span class="tx">但是如果你的目标是学习语言模型本身。</span><span class="ts">07:21</span></p>
+<figure class="shot"><img src="img/P164/kf080.jpg" alt="画面 07:23" loading="lazy"><figcaption>画面 07:23</figcaption></figure>
+<p><span class="tx">那么你可以选择其他的上下文。</span><span class="ts">07:24</span></p>
+<p><span class="tx">例如，你可以构造一个学习问题。</span><span class="ts">07:26</span></p>
+<figure class="shot"><img src="img/P164/kf081.jpg" alt="画面 07:26" loading="lazy"><figcaption>画面 07:26</figcaption></figure>
+<p><span class="tx">其中上下文是左右两边的四个单词。</span><span class="ts">07:28</span></p>
+<figure class="shot"><img src="img/P164/kf082.jpg" alt="画面 07:30" loading="lazy"><figcaption>画面 07:30</figcaption></figure>
+<p><span class="tx">所以你就可以把左右四个单词作为上下文。</span><span class="ts">07:32</span></p>
+<figure class="shot"><img src="img/P164/kf083.jpg" alt="画面 07:34" loading="lazy"><figcaption>画面 07:34</figcaption></figure>
+<p><span class="tx">这也就意味着我们构造了一个学习问题。</span><span class="ts">07:37</span></p>
+<p><span class="tx">会把左边的四个单词提供给算法。</span><span class="ts">07:39</span></p>
+<figure class="shot"><img src="img/P164/kf084.jpg" alt="画面 07:41" loading="lazy"><figcaption>画面 07:41</figcaption></figure>
+<p><span class="tx">以及右边的四个单词。</span><span class="ts">07:45</span></p>
+<p><span class="tx">这里需要预测的是中间的单词。</span><span class="ts">07:50</span></p>
+<p><span class="tx">构造一个像这样的学习算法，也就是你有。</span><span class="ts">07:53</span></p>
+<figure class="shot"><img src="img/P164/kf085.jpg" alt="画面 07:55" loading="lazy"><figcaption>画面 07:55</figcaption></figure>
+<p><span class="tx">左边四个单词以及右边四个单词的词嵌入输入到神经网络中。</span><span class="ts">07:57</span></p>
+<figure class="shot"><img src="img/P164/kf086.jpg" alt="画面 07:59" loading="lazy"><figcaption>画面 07:59</figcaption></figure>
+<p><span class="tx">和你在之前的幻灯片中看到的类似。</span><span class="ts">08:01</span></p>
+<figure class="shot"><img src="img/P164/kf087.jpg" alt="画面 08:03" loading="lazy"><figcaption>画面 08:03</figcaption></figure>
+<p><span class="tx">试图预测中间的单词。</span><span class="ts">08:04</span></p>
+<p><span class="tx">试着把目标单词放在中间。</span><span class="ts">08:06</span></p>
+<p><span class="tx">这也可以用来学习词嵌入。</span><span class="ts">08:08</span></p>
+<p><span class="tx">或者你想用一个更简单的上下文。</span><span class="ts">08:11</span></p>
+<p><span class="tx">也许你只用最后一个词。</span><span class="ts">08:14</span></p>
+<p><span class="tx">那么只给你单词 orange。</span><span class="ts">08:16</span></p>
+<p><span class="tx">什么单词会接在 orange 之后呢。</span><span class="ts">08:18</span></p>
+<p><span class="tx">所以这就会是不同的学习问题，你告诉它一个单词。</span><span class="ts">08:20</span></p>
+<figure class="shot"><img src="img/P164/kf088.jpg" alt="画面 08:22" loading="lazy"><figcaption>画面 08:22</figcaption></figure>
+<p><span class="tx">orange 然后说好吧。</span><span class="ts">08:24</span></p>
+<p><span class="tx">你认为下一个单词是什么。</span><span class="ts">08:25</span></p>
+<figure class="shot"><img src="img/P164/kf089.jpg" alt="画面 08:26" loading="lazy"><figcaption>画面 08:26</figcaption></figure>
+<p><span class="tx">你可以建立一个神经网络只输入一个单词。</span><span class="ts">08:27</span></p>
+<figure class="shot"><img src="img/P164/kf090.jpg" alt="画面 08:29" loading="lazy"><figcaption>画面 08:29</figcaption></figure>
+<p><span class="tx">前一个字或嵌入。</span><span class="ts">08:30</span></p>
+<figure class="shot"><img src="img/P164/kf091.jpg" alt="画面 08:32" loading="lazy"><figcaption>画面 08:32</figcaption></figure>
+<p><span class="tx">到神经网络中，当你试图预测下一个单词时。</span><span class="ts">08:33</span></p>
+<figure class="shot"><img src="img/P164/kf092.jpg" alt="画面 08:35" loading="lazy"><figcaption>画面 08:35</figcaption></figure>
+<p><span class="tx">或者，一件令人惊讶的事情是只取相邻的一个单词。</span><span class="ts">08:37</span></p>
+<figure class="shot"><img src="img/P164/kf093.jpg" alt="画面 08:39" loading="lazy"><figcaption>画面 08:39</figcaption></figure>
+<p><span class="tx">有些可能会告诉你，那么好吧。</span><span class="ts">08:43</span></p>
+<figure class="shot"><img src="img/P164/kf094.jpg" alt="画面 08:45" loading="lazy"><figcaption>画面 08:45</figcaption></figure>
+<p><span class="tx">单词 glass 然后有另一个词靠近 glass。</span><span class="ts">08:49</span></p>
+<figure class="shot"><img src="img/P164/kf095.jpg" alt="画面 08:51" loading="lazy"><figcaption>画面 08:51</figcaption></figure>
+<p><span class="tx">你认为这个词是什么。</span><span class="ts">08:53</span></p>
+<p><span class="tx">那么将会使用相邻的一个词作为上下文。</span><span class="ts">08:54</span></p>
+<figure class="shot"><img src="img/P164/kf096.jpg" alt="画面 08:56" loading="lazy"><figcaption>画面 08:56</figcaption></figure>
+<p><span class="tx">我们会在下一个视频中正式说明这个，但这就是 Skip-Gram 模型的想法。</span><span class="ts">08:58</span></p>
+<figure class="shot"><img src="img/P164/kf097.jpg" alt="画面 09:00" loading="lazy"><figcaption>画面 09:00</figcaption></figure>
+<p><span class="tx">只是一个简单的算法的例子，其中的上下文现在更简单。</span><span class="ts">09:04</span></p>
+<figure class="shot"><img src="img/P164/kf098.jpg" alt="画面 09:06" loading="lazy"><figcaption>画面 09:06</figcaption></figure>
+<p><span class="tx">只有一个单词而不是之前的四个。</span><span class="ts">09:09</span></p>
+<figure class="shot"><img src="img/P164/kf099.jpg" alt="画面 09:11" loading="lazy"><figcaption>画面 09:11</figcaption></figure>
+<p><span class="tx">但是这个效果也很好。</span><span class="ts">09:12</span></p>
+<p><span class="tx">所以研究人员发现，如果你真的想建立一个语言模型。</span><span class="ts">09:14</span></p>
+<figure class="shot"><img src="img/P164/kf100.jpg" alt="画面 09:16" loading="lazy"><figcaption>画面 09:16</figcaption></figure>
+<p><span class="tx">用最后几个单词作为上下文语境是很自然的。</span><span class="ts">09:18</span></p>
+<figure class="shot"><img src="img/P164/kf101.jpg" alt="画面 09:20" loading="lazy"><figcaption>画面 09:20</figcaption></figure>
+<p><span class="tx">但是，如果你的主要目标是真正学习词嵌入。</span><span class="ts">09:21</span></p>
+<figure class="shot"><img src="img/P164/kf102.jpg" alt="画面 09:23" loading="lazy"><figcaption>画面 09:23</figcaption></figure>
+<p><span class="tx">那么你可以使用所有这些其他的上下文并且他们。</span><span class="ts">09:26</span></p>
+<figure class="shot"><img src="img/P164/kf103.jpg" alt="画面 09:28" loading="lazy"><figcaption>画面 09:28</figcaption></figure>
+<p><span class="tx">也会产生非常有意义的词嵌入。</span><span class="ts">09:29</span></p>
+<figure class="shot"><img src="img/P164/kf104.jpg" alt="画面 09:31" loading="lazy"><figcaption>画面 09:31</figcaption></figure>
+<p><span class="tx">在接下来的视频中我会详细介绍具体细节。</span><span class="ts">09:32</span></p>
+<p><span class="tx">我们会讨论 Word2VEC 模型。</span><span class="ts">09:34</span></p>
+<p><span class="tx">综上所述，在这个视频中你们看到了语言建模问题。</span><span class="ts">09:36</span></p>
+<p><span class="tx">这导致机器学习问题的不同角度。</span><span class="ts">09:43</span></p>
+<p><span class="tx">你输入像最后四个单词这样的上下文，然后预测一些目标词。</span><span class="ts">09:46</span></p>
+<p><span class="tx">如何看待这个问题让你可以学习输入词嵌入。</span><span class="ts">09:50</span></p>
+<p><span class="tx">下节课。</span><span class="ts">09:52</span></p>
+<p><span class="tx">你们将看到如何使用更简单的上下文。</span><span class="ts">09:55</span></p>
+<p><span class="tx">甚至更简单的学习算法来从上下文到目标词进行标记。</span><span class="ts">09:58</span></p>
+<p><span class="tx">并基于此训练出一个有用的词嵌入。</span><span class="ts">10:02</span></p>
+<p><span class="tx">下一节，我们将讨论 Word2VEC 模型。</span><span class="ts">10:04</span></p>
+</main>
+<nav class="pager"><a href="P163.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P165.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 171 个带时间戳的段落、104 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P163.html" title="上一讲">↑</a><a href="P165.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

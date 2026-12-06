@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 154 讲 1.6 语言模型和序列生成 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程五 序列模型</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 154 讲 1.6 语言模型和序列生成</h1>
+<p class="lead"><span>课程五 序列模型</span><span>第一周</span><span>12:01</span><span>分 P 154</span><span>156 段</span><span>124 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P153.html">← 上一讲</a><span class="mid">第 154 / 184 讲</span><a class="next" href="P155.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">语言建模（languagemodeling）是自然语言处理中。</span><span class="ts">00:01</span></p>
+<p><span class="tx">最基础和最重要的任务之一。</span><span class="ts">00:03</span></p>
+<p><span class="tx">同时也是 RNN 非常擅长的领域。</span><span class="ts">00:07</span></p>
+<p><span class="tx">这一节你会学到如何用 RNN 构建一个语言模型。</span><span class="ts">00:10</span></p>
+<p><span class="tx">其内容将把我们带到本周有趣的编程作业。</span><span class="ts">00:15</span></p>
+<p><span class="tx">在作业中你将构建一个语言模型。</span><span class="ts">00:19</span></p>
+<p><span class="tx">使其生成莎士比亚风格或其他风格的文字。</span><span class="ts">00:21</span></p>
+<p><span class="tx">让我们开始吧。</span><span class="ts">00:25</span></p>
+<p><span class="tx">那么什么是语言模型？</span><span class="ts">00:26</span></p>
+<figure class="shot"><img src="img/P154/kf001.jpg" alt="画面 00:28" loading="lazy"><figcaption>画面 00:28</figcaption></figure>
+<p><span class="tx">假设你正在构建一个语音识别系统。</span><span class="ts">00:29</span></p>
+<figure class="shot"><img src="img/P154/kf002.jpg" alt="画面 00:33" loading="lazy"><figcaption>画面 00:33</figcaption></figure>
+<p><span class="tx">我刚刚说的是什么？</span><span class="ts">00:35</span></p>
+<figure class="shot"><img src="img/P154/kf003.jpg" alt="画面 00:37" loading="lazy"><figcaption>画面 00:37</figcaption></figure>
+<figure class="shot"><img src="img/P154/kf004.jpg" alt="画面 00:40" loading="lazy"><figcaption>画面 00:40</figcaption></figure>
+<p><span class="tx">你也许会认为第二个句子的可能性大得多。</span><span class="ts">00:46</span></p>
+<figure class="shot"><img src="img/P154/kf005.jpg" alt="画面 00:48" loading="lazy"><figcaption>画面 00:48</figcaption></figure>
+<p><span class="tx">实际上，高质量语音识别系统能帮助你。</span><span class="ts">00:50</span></p>
+<figure class="shot"><img src="img/P154/kf006.jpg" alt="画面 00:52" loading="lazy"><figcaption>画面 00:52</figcaption></figure>
+<p><span class="tx">即便在这两个句子听起来一模一样的时候。</span><span class="ts">00:53</span></p>
+<figure class="shot"><img src="img/P154/kf007.jpg" alt="画面 00:55" loading="lazy"><figcaption>画面 00:55</figcaption></figure>
+<p><span class="tx">语音识别系统之所以能够挑选出第二个句子。</span><span class="ts">00:59</span></p>
+<p><span class="tx">正是因为它使用了语言模型（languagemodel）。</span><span class="ts">01:01</span></p>
+<figure class="shot"><img src="img/P154/kf008.jpg" alt="画面 01:03" loading="lazy"><figcaption>画面 01:03</figcaption></figure>
+<p><span class="tx">该模型给出这两个句子的概率。</span><span class="ts">01:04</span></p>
+<figure class="shot"><img src="img/P154/kf009.jpg" alt="画面 01:06" loading="lazy"><figcaption>画面 01:06</figcaption></figure>
+<p><span class="tx">例如，一个语言模型可能会说。</span><span class="ts">01:09</span></p>
+<figure class="shot"><img src="img/P154/kf010.jpg" alt="画面 01:11" loading="lazy"><figcaption>画面 01:11</figcaption></figure>
+<p><span class="tx">第一个句子的概率是3.2*10个（-13）。</span><span class="ts">01:13</span></p>
+<figure class="shot"><img src="img/P154/kf011.jpg" alt="画面 01:15" loading="lazy"><figcaption>画面 01:15</figcaption></figure>
+<p><span class="tx">第二个句子的概率是5.7*10个（-10）。</span><span class="ts">01:16</span></p>
+<p><span class="tx">依照这两个概率，第二个句子的可能性要大得多。</span><span class="ts">01:22</span></p>
+<figure class="shot"><img src="img/P154/kf012.jpg" alt="画面 01:24" loading="lazy"><figcaption>画面 01:24</figcaption></figure>
+<p><span class="tx">有10个3倍的差距。</span><span class="ts">01:28</span></p>
+<figure class="shot"><img src="img/P154/kf013.jpg" alt="画面 01:30" loading="lazy"><figcaption>画面 01:30</figcaption></figure>
+<p><span class="tx">所以语音识别系统会选择第二个选项。</span><span class="ts">01:33</span></p>
+<figure class="shot"><img src="img/P154/kf014.jpg" alt="画面 01:35" loading="lazy"><figcaption>画面 01:35</figcaption></figure>
+<p><span class="tx">所以语言模型的功能在于给定任意句子。</span><span class="ts">01:37</span></p>
+<figure class="shot"><img src="img/P154/kf015.jpg" alt="画面 01:39" loading="lazy"><figcaption>画面 01:39</figcaption></figure>
+<p><span class="tx">它都会给出这个特定句子的概率。</span><span class="ts">01:43</span></p>
+<figure class="shot"><img src="img/P154/kf016.jpg" alt="画面 01:45" loading="lazy"><figcaption>画面 01:45</figcaption></figure>
+<p><span class="tx">句子的概率的意思是，如果你随意拿起一份报纸。</span><span class="ts">01:47</span></p>
+<figure class="shot"><img src="img/P154/kf017.jpg" alt="画面 01:49" loading="lazy"><figcaption>画面 01:49</figcaption></figure>
+<p><span class="tx">或打开一份电邮或打开一个网页。</span><span class="ts">01:52</span></p>
+<figure class="shot"><img src="img/P154/kf018.jpg" alt="画面 01:54" loading="lazy"><figcaption>画面 01:54</figcaption></figure>
+<p><span class="tx">听到别人或朋友随意的话语。</span><span class="ts">01:55</span></p>
+<figure class="shot"><img src="img/P154/kf019.jpg" alt="画面 01:57" loading="lazy"><figcaption>画面 01:57</figcaption></figure>
+<p><span class="tx">即在整个时空中你听到的下一包特定的话是。</span><span class="ts">01:58</span></p>
+<figure class="shot"><img src="img/P154/kf020.jpg" alt="画面 02:00" loading="lazy"><figcaption>画面 02:00</figcaption></figure>
+<figure class="shot"><img src="img/P154/kf021.jpg" alt="画面 02:05" loading="lazy"><figcaption>画面 02:05</figcaption></figure>
+<p><span class="tx">这是语音识别和。</span><span class="ts">02:07</span></p>
+<figure class="shot"><img src="img/P154/kf022.jpg" alt="画面 02:09" loading="lazy"><figcaption>画面 02:09</figcaption></figure>
+<p><span class="tx">机器翻译的基础构成。</span><span class="ts">02:12</span></p>
+<figure class="shot"><img src="img/P154/kf023.jpg" alt="画面 02:14" loading="lazy"><figcaption>画面 02:14</figcaption></figure>
+<p><span class="tx">因为机器翻译系统需要过滤出合适的翻译。</span><span class="ts">02:17</span></p>
+<figure class="shot"><img src="img/P154/kf024.jpg" alt="画面 02:19" loading="lazy"><figcaption>画面 02:19</figcaption></figure>
+<p><span class="tx">所以语言模型的工作是，输入一个句子。</span><span class="ts">02:22</span></p>
+<figure class="shot"><img src="img/P154/kf025.jpg" alt="画面 02:24" loading="lazy"><figcaption>画面 02:24</figcaption></figure>
+<figure class="shot"><img src="img/P154/kf026.jpg" alt="画面 02:30" loading="lazy"><figcaption>画面 02:30</figcaption></figure>
+<p><span class="tx">语言模型将被作用于输出值 y。</span><span class="ts">02:35</span></p>
+<figure class="shot"><img src="img/P154/kf027.jpg" alt="画面 02:37" loading="lazy"><figcaption>画面 02:37</figcaption></figure>
+<p><span class="tx">使之表达成一个句子而不是作用于输入值 x。</span><span class="ts">02:38</span></p>
+<figure class="shot"><img src="img/P154/kf028.jpg" alt="画面 02:40" loading="lazy"><figcaption>画面 02:40</figcaption></figure>
+<p><span class="tx">但是语言模型所做的就是估计。</span><span class="ts">02:43</span></p>
+<figure class="shot"><img src="img/P154/kf029.jpg" alt="画面 02:45" loading="lazy"><figcaption>画面 02:45</figcaption></figure>
+<p><span class="tx">特定单词序列的概率。</span><span class="ts">02:47</span></p>
+<figure class="shot"><img src="img/P154/kf030.jpg" alt="画面 02:51" loading="lazy"><figcaption>画面 02:51</figcaption></figure>
+<p><span class="tx">那么如何构建一个语言模型？</span><span class="ts">02:54</span></p>
+<figure class="shot"><img src="img/P154/kf031.jpg" alt="画面 02:58" loading="lazy"><figcaption>画面 02:58</figcaption></figure>
+<p><span class="tx">用 RNN 构建一个语言模型。</span><span class="ts">02:59</span></p>
+<figure class="shot"><img src="img/P154/kf032.jpg" alt="画面 03:01" loading="lazy"><figcaption>画面 03:01</figcaption></figure>
+<p><span class="tx">你首先需要一个由一个语料库（corpus）构成的训 l 练集。</span><span class="ts">03:02</span></p>
+<figure class="shot"><img src="img/P154/kf033.jpg" alt="画面 03:04" loading="lazy"><figcaption>画面 03:04</figcaption></figure>
+<p><span class="tx">可以是英语或任意你想构建语言模型的语言。</span><span class="ts">03:07</span></p>
+<figure class="shot"><img src="img/P154/kf034.jpg" alt="画面 03:09" loading="lazy"><figcaption>画面 03:09</figcaption></figure>
+<p><span class="tx">语料库（corpus）这个词是 NLP 的术语表示。</span><span class="ts">03:11</span></p>
+<figure class="shot"><img src="img/P154/kf035.jpg" alt="画面 03:13" loading="lazy"><figcaption>画面 03:13</figcaption></figure>
+<p><span class="tx">大体量的或海量英语语句构成的英语文本（text）的集合。</span><span class="ts">03:16</span></p>
+<figure class="shot"><img src="img/P154/kf036.jpg" alt="画面 03:18" loading="lazy"><figcaption>画面 03:18</figcaption></figure>
+<p><span class="tx">假设你的训练集中有这样一包话。</span><span class="ts">03:20</span></p>
+<figure class="shot"><img src="img/P154/kf037.jpg" alt="画面 03:22" loading="lazy"><figcaption>画面 03:22</figcaption></figure>
+<p><span class="tx">（猫平均每天睡15个小时。</span><span class="ts">03:24</span></p>
+<p><span class="tx">你要做的第一件事是将这个句子标记化（tokenize）。</span><span class="ts">03:26</span></p>
+<figure class="shot"><img src="img/P154/kf038.jpg" alt="画面 03:28" loading="lazy"><figcaption>画面 03:28</figcaption></figure>
+<p><span class="tx">从而得到一个你在之前的视频中见过的单词表。</span><span class="ts">03:30</span></p>
+<figure class="shot"><img src="img/P154/kf039.jpg" alt="画面 03:32" loading="lazy"><figcaption>画面 03:32</figcaption></figure>
+<p><span class="tx">然后将各个单词映射到一个?一位有效矢量（onehotvector）。</span><span class="ts">03:36</span></p>
+<figure class="shot"><img src="img/P154/kf040.jpg" alt="画面 03:38" loading="lazy"><figcaption>画面 03:38</figcaption></figure>
+<p><span class="tx">将对应索引值的矢量元素值置一。</span><span class="ts">03:41</span></p>
+<figure class="shot"><img src="img/P154/kf041.jpg" alt="画面 03:43" loading="lazy"><figcaption>画面 03:43</figcaption></figure>
+<p><span class="tx">另外要做的就是标记句子的结束。</span><span class="ts">03:45</span></p>
+<figure class="shot"><img src="img/P154/kf042.jpg" alt="画面 03:47" loading="lazy"><figcaption>画面 03:47</figcaption></figure>
+<p><span class="tx">通常我们会加一个叫做 EoS（EndOfSentence）的标记。</span><span class="ts">03:49</span></p>
+<figure class="shot"><img src="img/P154/kf043.jpg" alt="画面 03:51" loading="lazy"><figcaption>画面 03:51</figcaption></figure>
+<p><span class="tx">它将帮助你定位句子的结束。</span><span class="ts">03:54</span></p>
+<figure class="shot"><img src="img/P154/kf044.jpg" alt="画面 03:56" loading="lazy"><figcaption>画面 03:56</figcaption></figure>
+<p><span class="tx">在后面的课程中我们再讨论这个。</span><span class="ts">04:01</span></p>
+<p><span class="tx">但是如果你想让你的模型明确捕获每个句子的结尾。</span><span class="ts">04:02</span></p>
+<figure class="shot"><img src="img/P154/kf045.jpg" alt="画面 04:04" loading="lazy"><figcaption>画面 04:04</figcaption></figure>
+<p><span class="tx">可以把 EOS 标记加在训练集中每个句子的后面。</span><span class="ts">04:07</span></p>
+<figure class="shot"><img src="img/P154/kf046.jpg" alt="画面 04:09" loading="lazy"><figcaption>画面 04:09</figcaption></figure>
+<p><span class="tx">本周的练习我们不会用到 EOS。</span><span class="ts">04:12</span></p>
+<figure class="shot"><img src="img/P154/kf047.jpg" alt="画面 04:14" loading="lazy"><figcaption>画面 04:14</figcaption></figure>
+<p><span class="tx">但是某些应用场景中你可能会需要。</span><span class="ts">04:16</span></p>
+<figure class="shot"><img src="img/P154/kf048.jpg" alt="画面 04:18" loading="lazy"><figcaption>画面 04:18</figcaption></figure>
+<p><span class="tx">后面的课程中我们会看到使用它的时候。</span><span class="ts">04:20</span></p>
+<figure class="shot"><img src="img/P154/kf049.jpg" alt="画面 04:22" loading="lazy"><figcaption>画面 04:22</figcaption></figure>
+<figure class="shot"><img src="img/P154/kf050.jpg" alt="画面 04:25" loading="lazy"><figcaption>画面 04:25</figcaption></figure>
+<p><span class="tx">加上 EOS 标记一共9个输入。</span><span class="ts">04:28</span></p>
+<figure class="shot"><img src="img/P154/kf051.jpg" alt="画面 04:30" loading="lazy"><figcaption>画面 04:30</figcaption></figure>
+<p><span class="tx">在标记化这一步骤中，你可以决定。</span><span class="ts">04:34</span></p>
+<p><span class="tx">是否计入句号标记。</span><span class="ts">04:36</span></p>
+<figure class="shot"><img src="img/P154/kf052.jpg" alt="画面 04:38" loading="lazy"><figcaption>画面 04:38</figcaption></figure>
+<p><span class="tx">这个例子中，我们忽略标点。</span><span class="ts">04:39</span></p>
+<p><span class="tx">所以我将?day?当作一个标记（token）。</span><span class="ts">04:42</span></p>
+<p><span class="tx">并忽略句号，如果你想将句号或其他标点作为标记。</span><span class="ts">04:44</span></p>
+<figure class="shot"><img src="img/P154/kf053.jpg" alt="画面 04:46" loading="lazy"><figcaption>画面 04:46</figcaption></figure>
+<p><span class="tx">你可以将句号加入你的单词表。</span><span class="ts">04:49</span></p>
+<figure class="shot"><img src="img/P154/kf054.jpg" alt="画面 04:51" loading="lazy"><figcaption>画面 04:51</figcaption></figure>
+<p><span class="tx">现在另一个细节是，如果有些单词在你的训练集中。</span><span class="ts">04:55</span></p>
+<figure class="shot"><img src="img/P154/kf055.jpg" alt="画面 04:57" loading="lazy"><figcaption>画面 04:57</figcaption></figure>
+<p><span class="tx">但不在单词表中，要怎么处理。</span><span class="ts">04:59</span></p>
+<p><span class="tx">如果你的单词表有10.000个单词。</span><span class="ts">05:00</span></p>
+<figure class="shot"><img src="img/P154/kf056.jpg" alt="画面 05:02" loading="lazy"><figcaption>画面 05:02</figcaption></figure>
+<p><span class="tx">也许是最常用的10.000个英语单词。那么 Mau 这个词 Egyptian?Mau 是一个猫的品种。</span><span class="ts">05:05</span></p>
+<figure class="shot"><img src="img/P154/kf057.jpg" alt="画面 05:07" loading="lazy"><figcaption>画面 05:07</figcaption></figure>
+<p><span class="tx">可能不在你的10.000个最常用的标记中。</span><span class="ts">05:09</span></p>
+<figure class="shot"><img src="img/P154/kf058.jpg" alt="画面 05:11" loading="lazy"><figcaption>画面 05:11</figcaption></figure>
+<p><span class="tx">这种情况下你可以把 Mau 用一个全局唯一的标记代替。</span><span class="ts">05:13</span></p>
+<figure class="shot"><img src="img/P154/kf059.jpg" alt="画面 05:15" loading="lazy"><figcaption>画面 05:15</figcaption></figure>
+<p><span class="tx">叫做 UNK?表示未知单词。</span><span class="ts">05:17</span></p>
+<figure class="shot"><img src="img/P154/kf060.jpg" alt="画面 05:19" loading="lazy"><figcaption>画面 05:19</figcaption></figure>
+<p><span class="tx">并对 UNK 的概率建模，而不是对某个特定未知词建模。</span><span class="ts">05:22</span></p>
+<figure class="shot"><img src="img/P154/kf061.jpg" alt="画面 05:24" loading="lazy"><figcaption>画面 05:24</figcaption></figure>
+<p><span class="tx">完成标记化的步骤基本上就是。</span><span class="ts">05:26</span></p>
+<figure class="shot"><img src="img/P154/kf062.jpg" alt="画面 05:28" loading="lazy"><figcaption>画面 05:28</figcaption></figure>
+<p><span class="tx">将输入句子映射成各个标记。</span><span class="ts">05:31</span></p>
+<figure class="shot"><img src="img/P154/kf063.jpg" alt="画面 05:33" loading="lazy"><figcaption>画面 05:33</figcaption></figure>
+<p><span class="tx">或单词表中单词的集合。</span><span class="ts">05:34</span></p>
+<p><span class="tx">下面我们构建 RNN 来为这些不向序列的概率建模。</span><span class="ts">05:37</span></p>
+<figure class="shot"><img src="img/P154/kf064.jpg" alt="画面 05:39" loading="lazy"><figcaption>画面 05:39</figcaption></figure>
+<p><span class="tx">页 ppt 将体现的一点是。</span><span class="ts">05:42</span></p>
+<figure class="shot"><img src="img/P154/kf065.jpg" alt="画面 05:44" loading="lazy"><figcaption>画面 05:44</figcaption></figure>
+<p><span class="tx">最终你将输入×（&lt;t&gt;）等于 y（&lt;t-1&gt;）你会看到这-。</span><span class="ts">05:47</span></p>
+<figure class="shot"><img src="img/P154/kf066.jpg" alt="画面 05:49" loading="lazy"><figcaption>画面 05:49</figcaption></figure>
+<p><span class="tx">那么我们来构建这个 RNN 模型。</span><span class="ts">05:54</span></p>
+<p><span class="tx">我将继续用这个句子作为样例。</span><span class="ts">05:57</span></p>
+<figure class="shot"><img src="img/P154/kf067.jpg" alt="画面 05:59" loading="lazy"><figcaption>画面 05:59</figcaption></figure>
+<p><span class="tx">这是 RNN 架构。</span><span class="ts">06:02</span></p>
+<p><span class="tx">在时间0?你需要计算一些激活 a1作为一些输入 x1的函数。</span><span class="ts">06:04</span></p>
+<figure class="shot"><img src="img/P154/kf068.jpg" alt="画面 06:06" loading="lazy"><figcaption>画面 06:06</figcaption></figure>
+<p><span class="tx">X1将被置为全0即0矢量。</span><span class="ts">06:14</span></p>
+<figure class="shot"><img src="img/P154/kf069.jpg" alt="画面 06:16" loading="lazy"><figcaption>画面 06:16</figcaption></figure>
+<p><span class="tx">前面的 a0按照惯例，也置为全0矢量。</span><span class="ts">06:20</span></p>
+<figure class="shot"><img src="img/P154/kf070.jpg" alt="画面 06:22" loading="lazy"><figcaption>画面 06:22</figcaption></figure>
+<figure class="shot"><img src="img/P154/kf071.jpg" alt="画面 06:28" loading="lazy"><figcaption>画面 06:28</figcaption></figure>
+<p><span class="tx">尝试得到第一个单词 y 的概率。</span><span class="ts">06:31</span></p>
+<p><span class="tx">这一步实际上就是用 softmax 尝试预测。</span><span class="ts">06:41</span></p>
+<figure class="shot"><img src="img/P154/kf072.jpg" alt="画面 06:43" loading="lazy"><figcaption>画面 06:43</figcaption></figure>
+<p><span class="tx">单词表中每个单词的概率。</span><span class="ts">06:46</span></p>
+<figure class="shot"><img src="img/P154/kf073.jpg" alt="画面 06:48" loading="lazy"><figcaption>画面 06:48</figcaption></figure>
+<p><span class="tx">第一个是 a，这个词是 Aaron 的概率？</span><span class="ts">06:50</span></p>
+<figure class="shot"><img src="img/P154/kf074.jpg" alt="画面 06:52" loading="lazy"><figcaption>画面 06:52</figcaption></figure>
+<p><span class="tx">是 cats 的概率?。</span><span class="ts">06:54</span></p>
+<figure class="shot"><img src="img/P154/kf075.jpg" alt="画面 06:56" loading="lazy"><figcaption>画面 06:56</figcaption></figure>
+<p><span class="tx">直到最后一个单词 Zulu 的概率。</span><span class="ts">06:59</span></p>
+<figure class="shot"><img src="img/P154/kf076.jpg" alt="画面 07:01" loading="lazy"><figcaption>画面 07:01</figcaption></figure>
+<p><span class="tx">或者它是 UNK 的概率是多少？</span><span class="ts">07:02</span></p>
+<figure class="shot"><img src="img/P154/kf077.jpg" alt="画面 07:04" loading="lazy"><figcaption>画面 07:04</figcaption></figure>
+<p><span class="tx">或者说这个句子第一个单词。</span><span class="ts">07:05</span></p>
+<figure class="shot"><img src="img/P154/kf078.jpg" alt="画面 07:07" loading="lazy"><figcaption>画面 07:07</figcaption></figure>
+<p><span class="tx">的概率分布是怎样的？</span><span class="ts">07:10</span></p>
+<p><span class="tx">所以 y^1输出到 softmax，它给出。</span><span class="ts">07:11</span></p>
+<figure class="shot"><img src="img/P154/kf079.jpg" alt="画面 07:12" loading="lazy"><figcaption>画面 07:12</figcaption></figure>
+<p><span class="tx">第一个单词的概率的预测，不论它最后是哪个单词。</span><span class="ts">07:16</span></p>
+<figure class="shot"><img src="img/P154/kf080.jpg" alt="画面 07:18" loading="lazy"><figcaption>画面 07:18</figcaption></figure>
+<p><span class="tx">我们的例子中，这个单词是 cats。</span><span class="ts">07:20</span></p>
+<figure class="shot"><img src="img/P154/kf081.jpg" alt="画面 07:22" loading="lazy"><figcaption>画面 07:22</figcaption></figure>
+<p><span class="tx">所以如果单词表有10，000个单词这将是一个10.000路 softmax 输出。</span><span class="ts">07:25</span></p>
+<figure class="shot"><img src="img/P154/kf082.jpg" alt="画面 07:27" loading="lazy"><figcaption>画面 07:27</figcaption></figure>
+<p><span class="tx">或者10.002?我想 UNK 和 EOS 也算在内。</span><span class="ts">07:30</span></p>
+<figure class="shot"><img src="img/P154/kf083.jpg" alt="画面 07:32" loading="lazy"><figcaption>画面 07:32</figcaption></figure>
+<p><span class="tx">作为额外两个标记。</span><span class="ts">07:34</span></p>
+<p><span class="tx">然后，RNN 前向推进到下一步。</span><span class="ts">07:36</span></p>
+<figure class="shot"><img src="img/P154/kf084.jpg" alt="画面 07:36" loading="lazy"><figcaption>画面 07:36</figcaption></figure>
+<p><span class="tx">运行某个激活函数，得到 a&lt;1&gt;输入给下一步。</span><span class="ts">07:40</span></p>
+<figure class="shot"><img src="img/P154/kf085.jpg" alt="画面 07:42" loading="lazy"><figcaption>画面 07:42</figcaption></figure>
+<p><span class="tx">在这一步，它试图算出第二个单词是什么。</span><span class="ts">07:44</span></p>
+<figure class="shot"><img src="img/P154/kf086.jpg" alt="画面 07:46" loading="lazy"><figcaption>画面 07:46</figcaption></figure>
+<p><span class="tx">同时我们也给它第一个单词正确项。</span><span class="ts">07:49</span></p>
+<figure class="shot"><img src="img/P154/kf087.jpg" alt="画面 07:51" loading="lazy"><figcaption>画面 07:51</figcaption></figure>
+<p><span class="tx">所以我们将告诉他，实际上。</span><span class="ts">07:55</span></p>
+<figure class="shot"><img src="img/P154/kf088.jpg" alt="画面 07:57" loading="lazy"><figcaption>画面 07:57</figcaption></figure>
+<p><span class="tx">第一个单词其实是 Cats 也就是 y1。</span><span class="ts">07:58</span></p>
+<p><span class="tx">告诉它 cats，也就是为什么 y1=x2。</span><span class="ts">08:02</span></p>
+<p><span class="tx">第二步的输出仍然由 softmax 预测出来。</span><span class="ts">08:07</span></p>
+<figure class="shot"><img src="img/P154/kf089.jpg" alt="画面 08:09" loading="lazy"><figcaption>画面 08:09</figcaption></figure>
+<p><span class="tx">RNN 要做的是预测某个单词的概率，无论这个单词是什么。</span><span class="ts">08:15</span></p>
+<figure class="shot"><img src="img/P154/kf090.jpg" alt="画面 08:17" loading="lazy"><figcaption>画面 08:17</figcaption></figure>
+<figure class="shot"><img src="img/P154/kf091.jpg" alt="画面 08:21" loading="lazy"><figcaption>画面 08:21</figcaption></figure>
+<p><span class="tx">可以是任意之前在单词表中给出的单词。</span><span class="ts">08:24</span></p>
+<figure class="shot"><img src="img/P154/kf092.jpg" alt="画面 08:26" loading="lazy"><figcaption>画面 08:26</figcaption></figure>
+<p><span class="tx">所以在这种情况下。</span><span class="ts">08:27</span></p>
+<p><span class="tx">我猜正确的答案是 average，因为这句话的开头是 catsaverage。</span><span class="ts">08:28</span></p>
+<figure class="shot"><img src="img/P154/kf093.jpg" alt="画面 08:30" loading="lazy"><figcaption>画面 08:30</figcaption></figure>
+<p><span class="tx">然后继续 RNN 的下一步。</span><span class="ts">08:34</span></p>
+<figure class="shot"><img src="img/P154/kf094.jpg" alt="画面 08:36" loading="lazy"><figcaption>画面 08:36</figcaption></figure>
+<p><span class="tx">现在要计算 a3。</span><span class="ts">08:37</span></p>
+<p><span class="tx">但是要预测第三个单词即。</span><span class="ts">08:40</span></p>
+<p><span class="tx">我们现在可以给它前面2个单词。</span><span class="ts">08:43</span></p>
+<p><span class="tx">我们告诉它前2个单词是 catsaverage。</span><span class="ts">08:45</span></p>
+<figure class="shot"><img src="img/P154/kf095.jpg" alt="画面 08:47" loading="lazy"><figcaption>画面 08:47</figcaption></figure>
+<p><span class="tx">那么下一个输入有 x&lt;3&gt;=y&lt;2&gt;即单词 average 是输入。</span><span class="ts">08:49</span></p>
+<figure class="shot"><img src="img/P154/kf096.jpg" alt="画面 08:51" loading="lazy"><figcaption>画面 08:51</figcaption></figure>
+<p><span class="tx">它要做的是要给出这个序列的下一个单词。</span><span class="ts">08:55</span></p>
+<figure class="shot"><img src="img/P154/kf097.jpg" alt="画面 08:57" loading="lazy"><figcaption>画面 08:57</figcaption></figure>
+<p><span class="tx">换句话说要做的就是给定前面的单词是 catsaverage 的条件下。</span><span class="ts">09:00</span></p>
+<figure class="shot"><img src="img/P154/kf098.jpg" alt="画面 09:02" loading="lazy"><figcaption>画面 09:02</figcaption></figure>
+<p><span class="tx">字典中任意单词作为下一个单词的概率。</span><span class="ts">09:04</span></p>
+<figure class="shot"><img src="img/P154/kf099.jpg" alt="画面 09:06" loading="lazy"><figcaption>画面 09:06</figcaption></figure>
+<p><span class="tx">是什么，对吗？</span><span class="ts">09:09</span></p>
+<p><span class="tx">这个例子中，正确答案是然后继续下一个单词。</span><span class="ts">09:11</span></p>
+<figure class="shot"><img src="img/P154/kf100.jpg" alt="画面 09:13" loading="lazy"><figcaption>画面 09:13</figcaption></figure>
+<p><span class="tx">直到最后，我猜是在第9步。</span><span class="ts">09:15</span></p>
+<figure class="shot"><img src="img/P154/kf101.jpg" alt="画面 09:17" loading="lazy"><figcaption>画面 09:17</figcaption></figure>
+<p><span class="tx">即单词 day。</span><span class="ts">09:26</span></p>
+<p><span class="tx">则它得到 a&lt;9&gt;，然后它要输出 y^9。</span><span class="ts">09:32</span></p>
+<p><span class="tx">也就正好是 EOS。</span><span class="ts">09:38</span></p>
+<figure class="shot"><img src="img/P154/kf102.jpg" alt="画面 09:40" loading="lazy"><figcaption>画面 09:40</figcaption></figure>
+<p><span class="tx">在所有已知条件下，民即给出所有前面的单词。</span><span class="ts">09:41</span></p>
+<figure class="shot"><img src="img/P154/kf103.jpg" alt="画面 09:43" loading="lazy"><figcaption>画面 09:43</figcaption></figure>
+<p><span class="tx">希望它会预测出这些单词 EOS 还有句子标记。</span><span class="ts">09:46</span></p>
+<figure class="shot"><img src="img/P154/kf104.jpg" alt="画面 09:48" loading="lazy"><figcaption>画面 09:48</figcaption></figure>
+<p><span class="tx">高概率的结果。</span><span class="ts">09:50</span></p>
+<p><span class="tx">所以，RNN 的每一步都会看之前的几组单词，例如。</span><span class="ts">09:51</span></p>
+<figure class="shot"><img src="img/P154/kf105.jpg" alt="画面 09:53" loading="lazy"><figcaption>画面 09:53</figcaption></figure>
+<p><span class="tx">给出前3个单词，第四个单词的分布概率是什么？</span><span class="ts">09:56</span></p>
+<figure class="shot"><img src="img/P154/kf106.jpg" alt="画面 09:58" loading="lazy"><figcaption>画面 09:58</figcaption></figure>
+<p><span class="tx">即 RNN 学习从左至右每次预测一个单词。</span><span class="ts">10:02</span></p>
+<figure class="shot"><img src="img/P154/kf107.jpg" alt="画面 10:04" loading="lazy"><figcaption>画面 10:04</figcaption></figure>
+<p><span class="tx">接下来，为了训练这个神经网络，我们要定义一个代价函数。</span><span class="ts">10:07</span></p>
+<figure class="shot"><img src="img/P154/kf108.jpg" alt="画面 10:09" loading="lazy"><figcaption>画面 10:09</figcaption></figure>
+<p><span class="tx">三二在任一给定时间 t，如果真实值为 yt。</span><span class="ts">10:11</span></p>
+<figure class="shot"><img src="img/P154/kf109.jpg" alt="画面 10:13" loading="lazy"><figcaption>画面 10:13</figcaption></figure>
+<p><span class="tx">三二神经网络 softmax 预测值为 y^t。</span><span class="ts">10:15</span></p>
+<figure class="shot"><img src="img/P154/kf110.jpg" alt="画面 10:17" loading="lazy"><figcaption>画面 10:17</figcaption></figure>
+<p><span class="tx">=一它就是 softmax 的代价函数，你应该已经熟悉这个函数了。</span><span class="ts">10:19</span></p>
+<figure class="shot"><img src="img/P154/kf111.jpg" alt="画面 10:21" loading="lazy"><figcaption>画面 10:21</figcaption></figure>
+<p><span class="tx">三二整体损失就是所有时间步骤单个预测的二。</span><span class="ts">10:25</span></p>
+<figure class="shot"><img src="img/P154/kf112.jpg" alt="画面 10:27" loading="lazy"><figcaption>画面 10:27</figcaption></figure>
+<p><span class="tx">三二损失总和。</span><span class="ts">10:30</span></p>
+<figure class="shot"><img src="img/P154/kf113.jpg" alt="画面 10:32" loading="lazy"><figcaption>画面 10:32</figcaption></figure>
+<p><span class="tx">三二如果你用上一个训练集训练 RNN。</span><span class="ts">10:33</span></p>
+<figure class="shot"><img src="img/P154/kf114.jpg" alt="画面 10:38" loading="lazy"><figcaption>画面 10:38</figcaption></figure>
+<p><span class="tx">三二它能预测下一个单词的概率分布。</span><span class="ts">10:42</span></p>
+<figure class="shot"><img src="img/P154/kf115.jpg" alt="画面 10:44" loading="lazy"><figcaption>画面 10:44</figcaption></figure>
+<p><span class="tx">三二。</span><span class="ts">10:49</span></p>
+<figure class="shot"><img src="img/P154/kf116.jpg" alt="画面 10:51" loading="lazy"><figcaption>画面 10:51</figcaption></figure>
+<p><span class="tx">三二简单一些的话，只有这三个单词。</span><span class="ts">10:53</span></p>
+<p><span class="tx">三二你能给出整个句子的概率分布的方法是。</span><span class="ts">10:56</span></p>
+<figure class="shot"><img src="img/P154/kf117.jpg" alt="画面 10:58" loading="lazy"><figcaption>画面 10:58</figcaption></figure>
+<p><span class="tx">三二第一个 softmax 告诉你 y（1）的概率分布。</span><span class="ts">11:02</span></p>
+<figure class="shot"><img src="img/P154/kf118.jpg" alt="画面 11:04" loading="lazy"><figcaption>画面 11:04</figcaption></figure>
+<p><span class="tx">三二这是第一个输出。</span><span class="ts">11:07</span></p>
+<p><span class="tx">=一第三个 softmax 告诉你给定 y（1）y（2）的条件下 y（3）的概率分布。</span><span class="ts">11:09</span></p>
+<figure class="shot"><img src="img/P154/kf119.jpg" alt="画面 11:11" loading="lazy"><figcaption>画面 11:11</figcaption></figure>
+<figure class="shot"><img src="img/P154/kf120.jpg" alt="画面 11:18" loading="lazy"><figcaption>画面 11:18</figcaption></figure>
+<p><span class="tx">三二然后将这三个概率相乘。</span><span class="ts">11:24</span></p>
+<figure class="shot"><img src="img/P154/kf121.jpg" alt="画面 11:26" loading="lazy"><figcaption>画面 11:26</figcaption></figure>
+<p><span class="tx">你应该已经在之前的练习中了解到更多细节了三。</span><span class="ts">11:28</span></p>
+<figure class="shot"><img src="img/P154/kf122.jpg" alt="画面 11:30" loading="lazy"><figcaption>画面 11:30</figcaption></figure>
+<p><span class="tx">三二通过这3个的乘积最终得到这。</span><span class="ts">11:32</span></p>
+<figure class="shot"><img src="img/P154/kf123.jpg" alt="画面 11:34" loading="lazy"><figcaption>画面 11:34</figcaption></figure>
+<p><span class="tx">三二三个单词组成三个句子的概率。</span><span class="ts">11:37</span></p>
+<figure class="shot"><img src="img/P154/kf124.jpg" alt="画面 11:39" loading="lazy"><figcaption>画面 11:39</figcaption></figure>
+<p><span class="tx">这是如何使用 RNN 训练语言模型的基本结构。</span><span class="ts">11:40</span></p>
+<p><span class="tx">如果这些理论看上去有些抽象，不必担心。</span><span class="ts">11:46</span></p>
+<p><span class="tx">你将会在编程练习中运用这些概念。</span><span class="ts">11:50</span></p>
+<p><span class="tx">下一节将会是语言模型运用中最有趣的部分。</span><span class="ts">11:53</span></p>
+<p><span class="tx">我们就在下一个视频中看看它是怎么工作的吧。</span><span class="ts">12:00</span></p>
+</main>
+<nav class="pager"><a href="P153.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P155.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 156 个带时间戳的段落、124 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P153.html" title="上一讲">↑</a><a href="P155.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

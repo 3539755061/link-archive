@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 169 讲 2.10 词嵌入除偏 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程五 序列模型</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 169 讲 2.10 词嵌入除偏</h1>
+<p class="lead"><span>课程五 序列模型</span><span>第二周</span><span>11:08</span><span>分 P 169</span><span>136 段</span><span>123 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P168.html">← 上一讲</a><span class="mid">第 169 / 184 讲</span><a class="next" href="P170.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">机器学习和 AI 算法越来越受人信任。</span><span class="ts">00:01</span></p>
+<figure class="shot"><img src="img/P169/kf001.jpg" alt="画面 00:03" loading="lazy"><figcaption>画面 00:03</figcaption></figure>
+<p><span class="tx">可以用来帮人做出非常重要的决策。</span><span class="ts">00:06</span></p>
+<p><span class="tx">所以我们需要尽可能确保。</span><span class="ts">00:08</span></p>
+<p><span class="tx">算法中没有我们不希望看到的偏见，如性别偏见、种族偏见等。</span><span class="ts">00:12</span></p>
+<p><span class="tx">这节课我想教你一些方法。</span><span class="ts">00:17</span></p>
+<figure class="shot"><img src="img/P169/kf002.jpg" alt="画面 00:19" loading="lazy"><figcaption>画面 00:19</figcaption></figure>
+<p><span class="tx">来减少或消除在词嵌入中的这些形式的偏差。</span><span class="ts">00:21</span></p>
+<figure class="shot"><img src="img/P169/kf003.jpg" alt="画面 00:23" loading="lazy"><figcaption>画面 00:23</figcaption></figure>
+<p><span class="tx">当我用术语偏差时，我指的不是“偏差”这个变量。</span><span class="ts">00:25</span></p>
+<figure class="shot"><img src="img/P169/kf004.jpg" alt="画面 00:27" loading="lazy"><figcaption>画面 00:27</figcaption></figure>
+<p><span class="tx">不是说数据偏离，我指的是性别、种族、性取向的偏差。</span><span class="ts">00:29</span></p>
+<figure class="shot"><img src="img/P169/kf005.jpg" alt="画面 00:31" loading="lazy"><figcaption>画面 00:31</figcaption></figure>
+<p><span class="tx">这两者之间的意思是不同的，这里就指的不是我在技术方面提到的偏差。</span><span class="ts">00:34</span></p>
+<figure class="shot"><img src="img/P169/kf006.jpg" alt="画面 00:36" loading="lazy"><figcaption>画面 00:36</figcaption></figure>
+<p><span class="tx">也就是在机器学习方面。</span><span class="ts">00:39</span></p>
+<p><span class="tx">而关于词偏差方面的问题，我们要讲的是。</span><span class="ts">00:41</span></p>
+<figure class="shot"><img src="img/P169/kf007.jpg" alt="画面 00:41" loading="lazy"><figcaption>画面 00:41</figcaption></figure>
+<p><span class="tx">如何让词嵌入学习相似性，如男人对应女人，国王对应皇后。</span><span class="ts">00:44</span></p>
+<figure class="shot"><img src="img/P169/kf008.jpg" alt="画面 00:46" loading="lazy"><figcaption>画面 00:46</figcaption></figure>
+<p><span class="tx">但如果你说男人对应程序猿，那么女人对应什么呢？</span><span class="ts">00:48</span></p>
+<figure class="shot"><img src="img/P169/kf009.jpg" alt="画面 00:50" loading="lazy"><figcaption>画面 00:50</figcaption></figure>
+<figure class="shot"><img src="img/P169/kf010.jpg" alt="画面 00:55" loading="lazy"><figcaption>画面 00:55</figcaption></figure>
+<figure class="shot"><img src="img/P169/kf011.jpg" alt="画面 00:59" loading="lazy"><figcaption>画面 00:59</figcaption></figure>
+<p><span class="tx">AdamKalai 找到一种很奇特的方法，使得词嵌入可以做到。</span><span class="ts">01:01</span></p>
+<figure class="shot"><img src="img/P169/kf012.jpg" alt="画面 01:03" loading="lazy"><figcaption>画面 01:03</figcaption></figure>
+<p><span class="tx">这样的输出：男人对应程序猿，女人对应家庭主妇。</span><span class="ts">01:07</span></p>
+<figure class="shot"><img src="img/P169/kf013.jpg" alt="画面 01:09" loading="lazy"><figcaption>画面 01:09</figcaption></figure>
+<p><span class="tx">而这看起来还是错的，因为这导致了一个不正常的性别刻板印象。</span><span class="ts">01:11</span></p>
+<figure class="shot"><img src="img/P169/kf014.jpg" alt="画面 01:13" loading="lazy"><figcaption>画面 01:13</figcaption></figure>
+<p><span class="tx">比较好的算法应该是可以得出：男人对应程序猿。</span><span class="ts">01:18</span></p>
+<figure class="shot"><img src="img/P169/kf015.jpg" alt="画面 01:20" loading="lazy"><figcaption>画面 01:20</figcaption></figure>
+<p><span class="tx">而女人也对应程序猿。</span><span class="ts">01:21</span></p>
+<p><span class="tx">同时他们还发现，父亲对应医生，那母亲对应什么呢？</span><span class="ts">01:23</span></p>
+<figure class="shot"><img src="img/P169/kf016.jpg" alt="画面 01:25" loading="lazy"><figcaption>画面 01:25</figcaption></figure>
+<p><span class="tx">不幸的是，一些训练好的词嵌入会产生这样的输出。</span><span class="ts">01:28</span></p>
+<figure class="shot"><img src="img/P169/kf017.jpg" alt="画面 01:30" loading="lazy"><figcaption>画面 01:30</figcaption></figure>
+<p><span class="tx">母亲对应护士。</span><span class="ts">01:33</span></p>
+<p><span class="tx">所以词嵌入会反应性别、种族、年龄。</span><span class="ts">01:35</span></p>
+<figure class="shot"><img src="img/P169/kf018.jpg" alt="画面 01:37" loading="lazy"><figcaption>画面 01:37</figcaption></figure>
+<p><span class="tx">性取向，以及其他的一些偏差用来训练模型。</span><span class="ts">01:39</span></p>
+<figure class="shot"><img src="img/P169/kf019.jpg" alt="画面 01:41" loading="lazy"><figcaption>画面 01:41</figcaption></figure>
+<p><span class="tx">其中有一个我特别感兴趣的是社会经济学地位的偏差。</span><span class="ts">01:43</span></p>
+<figure class="shot"><img src="img/P169/kf020.jpg" alt="画面 01:45" loading="lazy"><figcaption>画面 01:45</figcaption></figure>
+<p><span class="tx">我认为每个人，无论你是来自富有的家庭。</span><span class="ts">01:49</span></p>
+<figure class="shot"><img src="img/P169/kf021.jpg" alt="画面 01:51" loading="lazy"><figcaption>画面 01:51</figcaption></figure>
+<p><span class="tx">还是低收入的家庭，或者之间。</span><span class="ts">01:53</span></p>
+<p><span class="tx">我认为每个人都应该有很大的机会来发展自己。</span><span class="ts">01:55</span></p>
+<figure class="shot"><img src="img/P169/kf022.jpg" alt="画面 01:57" loading="lazy"><figcaption>画面 01:57</figcaption></figure>
+<p><span class="tx">并且因为机器学习算法能够用来做出许多重要的。</span><span class="ts">01:58</span></p>
+<figure class="shot"><img src="img/P169/kf023.jpg" alt="画面 02:00" loading="lazy"><figcaption>画面 02:00</figcaption></figure>
+<p><span class="tx">决定。</span><span class="ts">02:03</span></p>
+<p><span class="tx">这些算法能影响每件事，从学校申请到求职。</span><span class="ts">02:04</span></p>
+<figure class="shot"><img src="img/P169/kf024.jpg" alt="画面 02:06" loading="lazy"><figcaption>画面 02:06</figcaption></figure>
+<p><span class="tx">再到申请贷款，无论你申请贷款有没有被批准。</span><span class="ts">02:09</span></p>
+<figure class="shot"><img src="img/P169/kf025.jpg" alt="画面 02:11" loading="lazy"><figcaption>画面 02:11</figcaption></figure>
+<p><span class="tx">再到司法系统里，来量刑审判罪犯。</span><span class="ts">02:14</span></p>
+<figure class="shot"><img src="img/P169/kf026.jpg" alt="画面 02:16" loading="lazy"><figcaption>画面 02:16</figcaption></figure>
+<p><span class="tx">学习算法都在做出非常重要的决策，所以我认为。</span><span class="ts">02:18</span></p>
+<figure class="shot"><img src="img/P169/kf027.jpg" alt="画面 02:20" loading="lazy"><figcaption>画面 02:20</figcaption></figure>
+<p><span class="tx">尽量消除算法中的这些偏差是很重要的。</span><span class="ts">02:23</span></p>
+<figure class="shot"><img src="img/P169/kf028.jpg" alt="画面 02:25" loading="lazy"><figcaption>画面 02:25</figcaption></figure>
+<p><span class="tx">更明确来讲，是消除这些不想看到的偏差结果。</span><span class="ts">02:29</span></p>
+<figure class="shot"><img src="img/P169/kf029.jpg" alt="画面 02:31" loading="lazy"><figcaption>画面 02:31</figcaption></figure>
+<p><span class="tx">目前的单词嵌入可以找出偏差的文本用来。</span><span class="ts">02:34</span></p>
+<figure class="shot"><img src="img/P169/kf030.jpg" alt="画面 02:36" loading="lazy"><figcaption>画面 02:36</figcaption></figure>
+<p><span class="tx">训练模型，而这些找出来的偏差。</span><span class="ts">02:39</span></p>
+<figure class="shot"><img src="img/P169/kf031.jpg" alt="画面 02:41" loading="lazy"><figcaption>画面 02:41</figcaption></figure>
+<p><span class="tx">是由人的行为所影响的。</span><span class="ts">02:43</span></p>
+<p><span class="tx">几十年间，几个世纪间。</span><span class="ts">02:49</span></p>
+<p><span class="tx">我认为人类在减少这类偏差方面有了很大的进步。</span><span class="ts">02:51</span></p>
+<figure class="shot"><img src="img/P169/kf032.jpg" alt="画面 02:53" loading="lazy"><figcaption>画面 02:53</figcaption></figure>
+<p><span class="tx">对 AI 而言幸运的是，相比起人造成的偏差。</span><span class="ts">02:56</span></p>
+<figure class="shot"><img src="img/P169/kf033.jpg" alt="画面 02:58" loading="lazy"><figcaption>画面 02:58</figcaption></figure>
+<p><span class="tx">我们有更好的方法。</span><span class="ts">03:00</span></p>
+<figure class="shot"><img src="img/P169/kf034.jpg" alt="画面 03:02" loading="lazy"><figcaption>画面 03:02</figcaption></figure>
+<p><span class="tx">来更快地减少由 AI 造成的偏差。</span><span class="ts">03:03</span></p>
+<p><span class="tx">尽管我们从未说 AI 已经发展得很好了。</span><span class="ts">03:06</span></p>
+<figure class="shot"><img src="img/P169/kf035.jpg" alt="画面 03:08" loading="lazy"><figcaption>画面 03:08</figcaption></figure>
+<p><span class="tx">仍然有许多研究要做。</span><span class="ts">03:10</span></p>
+<figure class="shot"><img src="img/P169/kf036.jpg" alt="画面 03:12" loading="lazy"><figcaption>画面 03:12</figcaption></figure>
+<p><span class="tx">我们需要很多操作来减少这些在我们算法中的这些偏差。</span><span class="ts">03:13</span></p>
+<figure class="shot"><img src="img/P169/kf037.jpg" alt="画面 03:15" loading="lazy"><figcaption>画面 03:15</figcaption></figure>
+<p><span class="tx">但在这个视频中我想分享一个例子。</span><span class="ts">03:17</span></p>
+<figure class="shot"><img src="img/P169/kf038.jpg" alt="画面 03:19" loading="lazy"><figcaption>画面 03:19</figcaption></figure>
+<p><span class="tx">这个例子参考了 Bolukbasi。</span><span class="ts">03:21</span></p>
+<figure class="shot"><img src="img/P169/kf039.jpg" alt="画面 03:23" loading="lazy"><figcaption>画面 03:23</figcaption></figure>
+<p><span class="tx">和其他一些人在减少词嵌入误差方面的研究。</span><span class="ts">03:25</span></p>
+<figure class="shot"><img src="img/P169/kf040.jpg" alt="画面 03:27" loading="lazy"><figcaption>画面 03:27</figcaption></figure>
+<p><span class="tx">接下来我们来学习其中的原理。</span><span class="ts">03:31</span></p>
+<p><span class="tx">假设我们已经得到一个训练好的词嵌入模型。</span><span class="ts">03:33</span></p>
+<figure class="shot"><img src="img/P169/kf041.jpg" alt="画面 03:35" loading="lazy"><figcaption>画面 03:35</figcaption></figure>
+<figure class="shot"><img src="img/P169/kf042.jpg" alt="画面 03:41" loading="lazy"><figcaption>画面 03:41</figcaption></figure>
+<p><span class="tx">可能 girl 在这，boy 在这。</span><span class="ts">03:53</span></p>
+<p><span class="tx">she 在这 he 在这。</span><span class="ts">03:57</span></p>
+<figure class="shot"><img src="img/P169/kf043.jpg" alt="画面 03:59" loading="lazy"><figcaption>画面 03:59</figcaption></figure>
+<p><span class="tx">因止此，我们首先要识别。</span><span class="ts">04:02</span></p>
+<p><span class="tx">需要减少或消除的特定偏见的方向。</span><span class="ts">04:08</span></p>
+<figure class="shot"><img src="img/P169/kf044.jpg" alt="画面 04:10" loading="lazy"><figcaption>画面 04:10</figcaption></figure>
+<p><span class="tx">这里我将用性别偏见为例。</span><span class="ts">04:12</span></p>
+<figure class="shot"><img src="img/P169/kf045.jpg" alt="画面 04:14" loading="lazy"><figcaption>画面 04:14</figcaption></figure>
+<p><span class="tx">但这些思路可以应用到其他所有。</span><span class="ts">04:16</span></p>
+<figure class="shot"><img src="img/P169/kf046.jpg" alt="画面 04:18" loading="lazy"><figcaption>画面 04:18</figcaption></figure>
+<p><span class="tx">之前 ppt 上提到的偏见类型。</span><span class="ts">04:19</span></p>
+<figure class="shot"><img src="img/P169/kf047.jpg" alt="画面 04:21" loading="lazy"><figcaption>画面 04:21</figcaption></figure>
+<figure class="shot"><img src="img/P169/kf048.jpg" alt="画面 04:24" loading="lazy"><figcaption>画面 04:24</figcaption></figure>
+<p><span class="tx">那如何才可以明确对应偏见的方向呢？</span><span class="ts">04:27</span></p>
+<figure class="shot"><img src="img/P169/kf049.jpg" alt="画面 04:29" loading="lazy"><figcaption>画面 04:29</figcaption></figure>
+<p><span class="tx">对性别而言，我们可以将词向量 he。</span><span class="ts">04:31</span></p>
+<figure class="shot"><img src="img/P169/kf050.jpg" alt="画面 04:33" loading="lazy"><figcaption>画面 04:33</figcaption></figure>
+<p><span class="tx">减去词向量 she，因为他们是按性别来区分不同的。</span><span class="ts">04:36</span></p>
+<figure class="shot"><img src="img/P169/kf051.jpg" alt="画面 04:38" loading="lazy"><figcaption>画面 04:38</figcaption></figure>
+<figure class="shot"><img src="img/P169/kf052.jpg" alt="画面 04:44" loading="lazy"><figcaption>画面 04:44</figcaption></figure>
+<p><span class="tx">取相类似的，然后取平均值对吧。</span><span class="ts">04:47</span></p>
+<figure class="shot"><img src="img/P169/kf053.jpg" alt="画面 04:51" loading="lazy"><figcaption>画面 04:51</figcaption></figure>
+<p><span class="tx">这能让你明白在这个案例中应该得出一个怎样的结果。</span><span class="ts">04:52</span></p>
+<figure class="shot"><img src="img/P169/kf054.jpg" alt="画面 04:54" loading="lazy"><figcaption>画面 04:54</figcaption></figure>
+<p><span class="tx">这个方向是性别的方向，即偏差方向。</span><span class="ts">04:57</span></p>
+<figure class="shot"><img src="img/P169/kf055.jpg" alt="画面 04:59" loading="lazy"><figcaption>画面 04:59</figcaption></figure>
+<p><span class="tx">然而这个方向和我们希望得到的偏差方向不一致。</span><span class="ts">05:03</span></p>
+<figure class="shot"><img src="img/P169/kf056.jpg" alt="画面 05:05" loading="lazy"><figcaption>画面 05:05</figcaption></figure>
+<p><span class="tx">所以这个是无偏差方向。</span><span class="ts">05:11</span></p>
+<figure class="shot"><img src="img/P169/kf057.jpg" alt="画面 05:13" loading="lazy"><figcaption>画面 05:13</figcaption></figure>
+<p><span class="tx">按这个例子中，把这个偏差方向视为1维的子空间。</span><span class="ts">05:17</span></p>
+<figure class="shot"><img src="img/P169/kf058.jpg" alt="画面 05:19" loading="lazy"><figcaption>画面 05:19</figcaption></figure>
+<p><span class="tx">然而一个无偏差方向，即299维的子空间。</span><span class="ts">05:22</span></p>
+<figure class="shot"><img src="img/P169/kf059.jpg" alt="画面 05:24" loading="lazy"><figcaption>画面 05:24</figcaption></figure>
+<p><span class="tx">我将简要的描述。</span><span class="ts">05:28</span></p>
+<figure class="shot"><img src="img/P169/kf060.jpg" alt="画面 05:30" loading="lazy"><figcaption>画面 05:30</figcaption></figure>
+<p><span class="tx">偏差方向可以比1维要高。</span><span class="ts">05:32</span></p>
+<figure class="shot"><img src="img/P169/kf061.jpg" alt="画面 05:34" loading="lazy"><figcaption>画面 05:34</figcaption></figure>
+<p><span class="tx">而不是取平均，这里实际上会用到。</span><span class="ts">05:35</span></p>
+<figure class="shot"><img src="img/P169/kf062.jpg" alt="画面 05:37" loading="lazy"><figcaption>画面 05:37</figcaption></figure>
+<figure class="shot"><img src="img/P169/kf063.jpg" alt="画面 05:41" loading="lazy"><figcaption>画面 05:41</figcaption></figure>
+<p><span class="tx">这个和 PCA 很类似。</span><span class="ts">05:43</span></p>
+<p><span class="tx">如果你熟悉主成分分析。</span><span class="ts">05:45</span></p>
+<figure class="shot"><img src="img/P169/kf064.jpg" alt="画面 05:45" loading="lazy"><figcaption>画面 05:45</figcaption></figure>
+<p><span class="tx">它使用的方法类似于这个 PCA。</span><span class="ts">05:49</span></p>
+<figure class="shot"><img src="img/P169/kf065.jpg" alt="画面 05:51" loading="lazy"><figcaption>画面 05:51</figcaption></figure>
+<p><span class="tx">在此之后，下一步就是中立化。</span><span class="ts">05:54</span></p>
+<figure class="shot"><img src="img/P169/kf066.jpg" alt="画面 05:57" loading="lazy"><figcaption>画面 05:57</figcaption></figure>
+<p><span class="tx">对于每一个没有定义的词，通过映射来摆脱偏差。</span><span class="ts">05:58</span></p>
+<figure class="shot"><img src="img/P169/kf067.jpg" alt="画面 06:00" loading="lazy"><figcaption>画面 06:00</figcaption></figure>
+<p><span class="tx">有些词本来就带有性别的含义。</span><span class="ts">06:03</span></p>
+<figure class="shot"><img src="img/P169/kf068.jpg" alt="画面 06:05" loading="lazy"><figcaption>画面 06:05</figcaption></figure>
+<figure class="shot"><img src="img/P169/kf069.jpg" alt="画面 06:11" loading="lazy"><figcaption>画面 06:11</figcaption></figure>
+<p><span class="tx">然而像其他的词，如 doctor。</span><span class="ts">06:14</span></p>
+<figure class="shot"><img src="img/P169/kf070.jpg" alt="画面 06:16" loading="lazy"><figcaption>画面 06:16</figcaption></figure>
+<p><span class="tx">babysitter，这些词是性别中性词。</span><span class="ts">06:17</span></p>
+<p><span class="tx">在很多情况下，你也许希望 doctor。</span><span class="ts">06:20</span></p>
+<figure class="shot"><img src="img/P169/kf071.jpg" alt="画面 06:22" loading="lazy"><figcaption>画面 06:22</figcaption></figure>
+<p><span class="tx">babysitter 是中性的或者说是性别导向为中立的。</span><span class="ts">06:24</span></p>
+<figure class="shot"><img src="img/P169/kf072.jpg" alt="画面 06:26" loading="lazy"><figcaption>画面 06:26</figcaption></figure>
+<p><span class="tx">我们现在以性别为例。</span><span class="ts">06:29</span></p>
+<figure class="shot"><img src="img/P169/kf073.jpg" alt="画面 06:31" loading="lazy"><figcaption>画面 06:31</figcaption></figure>
+<p><span class="tx">到目前为止每个词都是没有定义的。</span><span class="ts">06:33</span></p>
+<figure class="shot"><img src="img/P169/kf074.jpg" alt="画面 06:35" loading="lazy"><figcaption>画面 06:35</figcaption></figure>
+<figure class="shot"><img src="img/P169/kf075.jpg" alt="画面 06:38" loading="lazy"><figcaption>画面 06:38</figcaption></figure>
+<p><span class="tx">这类词，它们有包含性别的组成部分。</span><span class="ts">06:40</span></p>
+<figure class="shot"><img src="img/P169/kf076.jpg" alt="画面 06:42" loading="lazy"><figcaption>画面 06:42</figcaption></figure>
+<figure class="shot"><img src="img/P169/kf077.jpg" alt="画面 06:47" loading="lazy"><figcaption>画面 06:47</figcaption></figure>
+<figure class="shot"><img src="img/P169/kf078.jpg" alt="画面 06:51" loading="lazy"><figcaption>画面 06:51</figcaption></figure>
+<p><span class="tx">让我们把他们映射到这个轴来减少他们的组成部分。</span><span class="ts">06:52</span></p>
+<figure class="shot"><img src="img/P169/kf079.jpg" alt="画面 06:54" loading="lazy"><figcaption>画面 06:54</figcaption></figure>
+<p><span class="tx">或者消除他们在偏差方向的组成部分。</span><span class="ts">06:57</span></p>
+<figure class="shot"><img src="img/P169/kf080.jpg" alt="画面 06:59" loading="lazy"><figcaption>画面 06:59</figcaption></figure>
+<p><span class="tx">所以要在这个水平方向上减少组成部分。</span><span class="ts">07:01</span></p>
+<figure class="shot"><img src="img/P169/kf081.jpg" alt="画面 07:03" loading="lazy"><figcaption>画面 07:03</figcaption></figure>
+<p><span class="tx">这是第二步的“中立步骤。</span><span class="ts">07:07</span></p>
+<p><span class="tx">最后一步叫均匀化。</span><span class="ts">07:09</span></p>
+<figure class="shot"><img src="img/P169/kf082.jpg" alt="画面 07:09" loading="lazy"><figcaption>画面 07:09</figcaption></figure>
+<p><span class="tx">你有一对词，比如 grandmother 和。</span><span class="ts">07:14</span></p>
+<figure class="shot"><img src="img/P169/kf083.jpg" alt="画面 07:16" loading="lazy"><figcaption>画面 07:16</figcaption></figure>
+<figure class="shot"><img src="img/P169/kf084.jpg" alt="画面 07:20" loading="lazy"><figcaption>画面 07:20</figcaption></figure>
+<p><span class="tx">词嵌入中唯一的差别是性别。</span><span class="ts">07:23</span></p>
+<figure class="shot"><img src="img/P169/kf085.jpg" alt="画面 07:25" loading="lazy"><figcaption>画面 07:25</figcaption></figure>
+<p><span class="tx">那为什么你想这么做呢？</span><span class="ts">07:28</span></p>
+<p><span class="tx">在这个例子中，距离也就是相似度。</span><span class="ts">07:31</span></p>
+<figure class="shot"><img src="img/P169/kf086.jpg" alt="画面 07:36" loading="lazy"><figcaption>画面 07:36</figcaption></figure>
+<figure class="shot"><img src="img/P169/kf087.jpg" alt="画面 07:41" loading="lazy"><figcaption>画面 07:41</figcaption></figure>
+<p><span class="tx">这会加强一种不健康。</span><span class="ts">07:43</span></p>
+<figure class="shot"><img src="img/P169/kf088.jpg" alt="画面 07:45" loading="lazy"><figcaption>画面 07:45</figcaption></figure>
+<p><span class="tx">不希望看到的偏差。</span><span class="ts">07:47</span></p>
+<figure class="shot"><img src="img/P169/kf089.jpg" alt="画面 07:49" loading="lazy"><figcaption>画面 07:49</figcaption></figure>
+<p><span class="tx">所以在最后平均化这一步中。</span><span class="ts">07:51</span></p>
+<figure class="shot"><img src="img/P169/kf090.jpg" alt="画面 07:53" loading="lazy"><figcaption>画面 07:53</figcaption></figure>
+<p><span class="tx">我们希望确保的是像 grandmother。</span><span class="ts">07:54</span></p>
+<figure class="shot"><img src="img/P169/kf091.jpg" alt="画面 07:56" loading="lazy"><figcaption>画面 07:56</figcaption></figure>
+<p><span class="tx">一有相似性，有相同的距离。</span><span class="ts">07:58</span></p>
+<figure class="shot"><img src="img/P169/kf092.jpg" alt="画面 08:00" loading="lazy"><figcaption>画面 08:00</figcaption></figure>
+<p><span class="tx">比如都是性别中立的，比如 babysitter 之于 doctor。</span><span class="ts">08:02</span></p>
+<figure class="shot"><img src="img/P169/kf093.jpg" alt="画面 08:04" loading="lazy"><figcaption>画面 08:04</figcaption></figure>
+<p><span class="tx">些线性代数的方法来解决对这问题有一！</span><span class="ts">08:07</span></p>
+<figure class="shot"><img src="img/P169/kf094.jpg" alt="画面 08:09" loading="lazy"><figcaption>画面 08:09</figcaption></figure>
+<p><span class="tx">基本要做的是移动 grandmothert 一。</span><span class="ts">08:10</span></p>
+<figure class="shot"><img src="img/P169/kf095.jpg" alt="画面 08:12" loading="lazy"><figcaption>画面 08:12</figcaption></figure>
+<p><span class="tx">使得两点到中间轴的距离相等。</span><span class="ts">08:14</span></p>
+<figure class="shot"><img src="img/P169/kf096.jpg" alt="画面 08:16" loading="lazy"><figcaption>画面 08:16</figcaption></figure>
+<figure class="shot"><img src="img/P169/kf097.jpg" alt="画面 08:23" loading="lazy"><figcaption>画面 08:23</figcaption></figure>
+<p><span class="tx">到这两点的距离相等。</span><span class="ts">08:25</span></p>
+<figure class="shot"><img src="img/P169/kf098.jpg" alt="画面 08:27" loading="lazy"><figcaption>画面 08:27</figcaption></figure>
+<p><span class="tx">通常有许多对这样的词，比如。</span><span class="ts">08:30</span></p>
+<figure class="shot"><img src="img/P169/kf099.jpg" alt="画面 08:32" loading="lazy"><figcaption>画面 08:32</figcaption></figure>
+<figure class="shot"><img src="img/P169/kf100.jpg" alt="画面 08:36" loading="lazy"><figcaption>画面 08:36</figcaption></figure>
+<figure class="shot"><img src="img/P169/kf101.jpg" alt="画面 08:41" loading="lazy"><figcaption>画面 08:41</figcaption></figure>
+<p><span class="tx">一你可能需要对这些都完成平均化。</span><span class="ts">08:45</span></p>
+<figure class="shot"><img src="img/P169/kf102.jpg" alt="画面 08:47" loading="lazy"><figcaption>画面 08:47</figcaption></figure>
+<p><span class="tx">最后一个细节是，你如何决定什么词需要中立化？</span><span class="ts">08:50</span></p>
+<figure class="shot"><img src="img/P169/kf103.jpg" alt="画面 08:52" loading="lazy"><figcaption>画面 08:52</figcaption></figure>
+<p><span class="tx">比如，doctor 就是应该性别中立的一个词一。</span><span class="ts">08:55</span></p>
+<figure class="shot"><img src="img/P169/kf104.jpg" alt="画面 08:57" loading="lazy"><figcaption>画面 08:57</figcaption></figure>
+<p><span class="tx">一使其没有性别特征或种族特征。</span><span class="ts">09:00</span></p>
+<figure class="shot"><img src="img/P169/kf105.jpg" alt="画面 09:02" loading="lazy"><figcaption>画面 09:02</figcaption></figure>
+<p><span class="tx">一应该有性别特征。</span><span class="ts">09:07</span></p>
+<figure class="shot"><img src="img/P169/kf106.jpg" alt="画面 09:07" loading="lazy"><figcaption>画面 09:07</figcaption></figure>
+<p><span class="tx">而像 beard 这类词。</span><span class="ts">09:10</span></p>
+<figure class="shot"><img src="img/P169/kf107.jpg" alt="画面 09:12" loading="lazy"><figcaption>画面 09:12</figcaption></figure>
+<p><span class="tx">一只是一个统计事实，男性比。</span><span class="ts">09:13</span></p>
+<p><span class="tx">女性可能有更多胡须，所以也许胡须应该更加接近男性。</span><span class="ts">09:17</span></p>
+<figure class="shot"><img src="img/P169/kf108.jpg" alt="画面 09:19" loading="lazy"><figcaption>画面 09:19</figcaption></figure>
+<p><span class="tx">一而作者做的是训练一个分类器来试着明白。</span><span class="ts">09:22</span></p>
+<figure class="shot"><img src="img/P169/kf109.jpg" alt="画面 09:24" loading="lazy"><figcaption>画面 09:24</figcaption></figure>
+<p><span class="tx">哪些词需要定义。</span><span class="ts">09:27</span></p>
+<figure class="shot"><img src="img/P169/kf110.jpg" alt="画面 09:29" loading="lazy"><figcaption>画面 09:29</figcaption></figure>
+<p><span class="tx">哪些词需要性别特征，哪些不要一。</span><span class="ts">09:30</span></p>
+<figure class="shot"><img src="img/P169/kf111.jpg" alt="画面 09:32" loading="lazy"><figcaption>画面 09:32</figcaption></figure>
+<p><span class="tx">得出的结论是大多数英语单词不需要定义一。</span><span class="ts">09:35</span></p>
+<figure class="shot"><img src="img/P169/kf112.jpg" alt="画面 09:37" loading="lazy"><figcaption>画面 09:37</figcaption></figure>
+<p><span class="tx">这意味着性别是不需要定义的。</span><span class="ts">09:40</span></p>
+<figure class="shot"><img src="img/P169/kf113.jpg" alt="画面 09:44" loading="lazy"><figcaption>画面 09:44</figcaption></figure>
+<figure class="shot"><img src="img/P169/kf114.jpg" alt="画面 09:50" loading="lazy"><figcaption>画面 09:50</figcaption></figure>
+<p><span class="tx">所以一个线性分类器能告诉你什么词要经历。</span><span class="ts">09:54</span></p>
+<figure class="shot"><img src="img/P169/kf115.jpg" alt="画面 09:56" loading="lazy"><figcaption>画面 09:56</figcaption></figure>
+<p><span class="tx">一中立化步骤来映射偏差方向。</span><span class="ts">09:59</span></p>
+<figure class="shot"><img src="img/P169/kf116.jpg" alt="画面 10:01" loading="lazy"><figcaption>画面 10:01</figcaption></figure>
+<p><span class="tx">一来映射到这个299维的子空间。</span><span class="ts">10:03</span></p>
+<figure class="shot"><img src="img/P169/kf117.jpg" alt="画面 10:05" loading="lazy"><figcaption>画面 10:05</figcaption></figure>
+<p><span class="tx">一有多少对词需要平均化。</span><span class="ts">10:08</span></p>
+<figure class="shot"><img src="img/P169/kf118.jpg" alt="画面 10:10" loading="lazy"><figcaption>画面 10:10</figcaption></figure>
+<p><span class="tx">事实上这些词相对较少。</span><span class="ts">10:13</span></p>
+<figure class="shot"><img src="img/P169/kf119.jpg" alt="画面 10:15" loading="lazy"><figcaption>画面 10:15</figcaption></figure>
+<p><span class="tx">这是很灵活的，来手动找出你想平均化的凡对词。</span><span class="ts">10:18</span></p>
+<figure class="shot"><img src="img/P169/kf120.jpg" alt="画面 10:20" loading="lazy"><figcaption>画面 10:20</figcaption></figure>
+<p><span class="tx">其实整个算法是比我现在所陈述的更为复杂的。</span><span class="ts">10:23</span></p>
+<figure class="shot"><img src="img/P169/kf121.jpg" alt="画面 10:25" loading="lazy"><figcaption>画面 10:25</figcaption></figure>
+<p><span class="tx">一你可以看看论文里的所有细节。</span><span class="ts">10:27</span></p>
+<figure class="shot"><img src="img/P169/kf122.jpg" alt="画面 10:29" loading="lazy"><figcaption>画面 10:29</figcaption></figure>
+<p><span class="tx">你也会用到这些方法。</span><span class="ts">10:30</span></p>
+<figure class="shot"><img src="img/P169/kf123.jpg" alt="画面 10:32" loading="lazy"><figcaption>画面 10:32</figcaption></figure>
+<p><span class="tx">在之后的编程练习中一。</span><span class="ts">10:33</span></p>
+<p><span class="tx">总结一下，我认为减少或消除算法中的偏差。</span><span class="ts">10:36</span></p>
+<p><span class="tx">是非常重要的问题，因为这些算法是用来。</span><span class="ts">10:40</span></p>
+<p><span class="tx">帮我们做出决策的。</span><span class="ts">10:45</span></p>
+<p><span class="tx">在这个视频中，我只是分享了一个想法。</span><span class="ts">10:49</span></p>
+<p><span class="tx">如何试着说出这个问题。</span><span class="ts">10:52</span></p>
+<p><span class="tx">但这仍然是一个正在继续进行的研究方向。</span><span class="ts">10:54</span></p>
+<p><span class="tx">所以这周我们就先讲到这里。</span><span class="ts">11:01</span></p>
+<p><span class="tx">祝你这周的编程练习顺利。</span><span class="ts">11:04</span></p>
+<p><span class="tx">我期待下周还能见到你。</span><span class="ts">11:07</span></p>
+</main>
+<nav class="pager"><a href="P168.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P170.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 136 个带时间戳的段落、123 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P168.html" title="上一讲">↑</a><a href="P170.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

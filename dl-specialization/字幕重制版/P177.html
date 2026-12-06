@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 177 讲 3.8 注意力模型 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程五 序列模型</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 177 讲 3.8 注意力模型</h1>
+<p class="lead"><span>课程五 序列模型</span><span>第三周</span><span>12:23</span><span>分 P 177</span><span>164 段</span><span>119 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P176.html">← 上一讲</a><span class="mid">第 177 / 184 讲</span><a class="next" href="P178.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">在上一个视频中，你了解到注意力模型如何让。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P177/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">神经网络在生成翻译时。</span><span class="ts">00:05</span></p>
+<p><span class="tx">只注意输入句子的某一部分。</span><span class="ts">00:07</span></p>
+<p><span class="tx">就更像人工翻译人员所做的那样。</span><span class="ts">00:12</span></p>
+<p><span class="tx">现在让我们将这种直觉形式化为。</span><span class="ts">00:15</span></p>
+<p><span class="tx">关于如何实现注意模型的具体细节。</span><span class="ts">00:17</span></p>
+<p><span class="tx">与之前的视频相同。</span><span class="ts">00:21</span></p>
+<figure class="shot"><img src="img/P177/kf002.jpg" alt="画面 00:23" loading="lazy"><figcaption>画面 00:23</figcaption></figure>
+<p><span class="tx">假设你有一个输入句子，并且使用双向循环神经网络。</span><span class="ts">00:24</span></p>
+<figure class="shot"><img src="img/P177/kf003.jpg" alt="画面 00:26" loading="lazy"><figcaption>画面 00:26</figcaption></figure>
+<p><span class="tx">来计算每一个单词的特征。或者长短时记忆网络（LSTM）或者双向门控制循环单元（GRU）。</span><span class="ts">00:31</span></p>
+<figure class="shot"><img src="img/P177/kf004.jpg" alt="画面 00:33" loading="lazy"><figcaption>画面 00:33</figcaption></figure>
+<p><span class="tx">实际上 GRUs 和 LSTMS 经常用在这里。</span><span class="ts">00:36</span></p>
+<figure class="shot"><img src="img/P177/kf005.jpg" alt="画面 00:38" loading="lazy"><figcaption>画面 00:38</figcaption></figure>
+<p><span class="tx">些或许 LSTMS 会更普遍。</span><span class="ts">00:41</span></p>
+<figure class="shot"><img src="img/P177/kf006.jpg" alt="画面 00:43" loading="lazy"><figcaption>画面 00:43</figcaption></figure>
+<p><span class="tx">因此，对向前发生的传播。</span><span class="ts">00:44</span></p>
+<figure class="shot"><img src="img/P177/kf007.jpg" alt="画面 00:46" loading="lazy"><figcaption>画面 00:46</figcaption></figure>
+<p><span class="tx">你有一个向前的第一次时间步骤。</span><span class="ts">00:47</span></p>
+<figure class="shot"><img src="img/P177/kf008.jpg" alt="画面 00:49" loading="lazy"><figcaption>画面 00:49</figcaption></figure>
+<p><span class="tx">的第一次时间步长。</span><span class="ts">00:52</span></p>
+<figure class="shot"><img src="img/P177/kf009.jpg" alt="画面 00:54" loading="lazy"><figcaption>画面 00:54</figcaption></figure>
+<p><span class="tx">的第二次时间步长。激活向前传播。</span><span class="ts">00:56</span></p>
+<figure class="shot"><img src="img/P177/kf010.jpg" alt="画面 00:58" loading="lazy"><figcaption>画面 00:58</figcaption></figure>
+<p><span class="tx">激活向后的传播等。</span><span class="ts">00:59</span></p>
+<figure class="shot"><img src="img/P177/kf011.jpg" alt="画面 01:01" loading="lazy"><figcaption>画面 01:01</figcaption></figure>
+<p><span class="tx">对于仅在向前传播和向后传播的第五时间步长。</span><span class="ts">01:03</span></p>
+<figure class="shot"><img src="img/P177/kf012.jpg" alt="画面 01:05" loading="lazy"><figcaption>画面 01:05</figcaption></figure>
+<p><span class="tx">我们有一个零点，我想我们也可以有。</span><span class="ts">01:10</span></p>
+<figure class="shot"><img src="img/P177/kf013.jpg" alt="画面 01:12" loading="lazy"><figcaption>画面 01:12</figcaption></figure>
+<p><span class="tx">一个向后的第六个全是零的因子。</span><span class="ts">01:14</span></p>
+<figure class="shot"><img src="img/P177/kf014.jpg" alt="画面 01:16" loading="lazy"><figcaption>画面 01:16</figcaption></figure>
+<p><span class="tx">实际上这个因子全部由零组成。</span><span class="ts">01:20</span></p>
+<figure class="shot"><img src="img/P177/kf015.jpg" alt="画面 01:22" loading="lazy"><figcaption>画面 01:22</figcaption></figure>
+<p><span class="tx">接下来，为了简化每个时间步长的符号。</span><span class="ts">01:23</span></p>
+<figure class="shot"><img src="img/P177/kf016.jpg" alt="画面 01:25" loading="lazy"><figcaption>画面 01:25</figcaption></figure>
+<p><span class="tx">即使你有通过在双向 RNN 中。</span><span class="ts">01:30</span></p>
+<p><span class="tx">向前和向后传播中计算得到的所有特征。</span><span class="ts">01:32</span></p>
+<figure class="shot"><img src="img/P177/kf017.jpg" alt="画面 01:34" loading="lazy"><figcaption>画面 01:34</figcaption></figure>
+<p><span class="tx">起我只是想用 a&lt;t&gt;标示这两个激活单元连接在。</span><span class="ts">01:38</span></p>
+<figure class="shot"><img src="img/P177/kf018.jpg" alt="画面 01:40" loading="lazy"><figcaption>画面 01:40</figcaption></figure>
+<p><span class="tx">所以，a&lt;t&gt;是一个在时间步长 t 的特征向量。</span><span class="ts">01:47</span></p>
+<figure class="shot"><img src="img/P177/kf019.jpg" alt="画面 01:49" loading="lazy"><figcaption>画面 01:49</figcaption></figure>
+<p><span class="tx">尽管为了保持符号一致。</span><span class="ts">01:51</span></p>
+<figure class="shot"><img src="img/P177/kf020.jpg" alt="画面 01:53" loading="lazy"><figcaption>画面 01:53</figcaption></figure>
+<p><span class="tx">我们把第二个激活单元用 t 来表示。</span><span class="ts">01:56</span></p>
+<figure class="shot"><img src="img/P177/kf021.jpg" alt="画面 01:58" loading="lazy"><figcaption>画面 01:58</figcaption></figure>
+<p><span class="tx">实际上！，t 用来表示法语句子中的单词。</span><span class="ts">01:59</span></p>
+<figure class="shot"><img src="img/P177/kf022.jpg" alt="画面 02:01" loading="lazy"><figcaption>画面 02:01</figcaption></figure>
+<p><span class="tx">接下来，我们只有一个向前的传播。</span><span class="ts">02:05</span></p>
+<figure class="shot"><img src="img/P177/kf023.jpg" alt="画面 02:07" loading="lazy"><figcaption>画面 02:07</figcaption></figure>
+<p><span class="tx">所以这个单独的双向 RNN 的状态 S 是来产生翻译结果的。</span><span class="ts">02:09</span></p>
+<figure class="shot"><img src="img/P177/kf024.jpg" alt="画面 02:11" loading="lazy"><figcaption>画面 02:11</figcaption></figure>
+<p><span class="tx">所以在第一次时间步长。</span><span class="ts">02:17</span></p>
+<p><span class="tx">它应该产生 y1，只是将文本 c 作为输入。</span><span class="ts">02:19</span></p>
+<figure class="shot"><img src="img/P177/kf025.jpg" alt="画面 02:21" loading="lazy"><figcaption>画面 02:21</figcaption></figure>
+<p><span class="tx">如果你想用时间索引它。</span><span class="ts">02:25</span></p>
+<figure class="shot"><img src="img/P177/kf026.jpg" alt="画面 02:27" loading="lazy"><figcaption>画面 02:27</figcaption></figure>
+<p><span class="tx">但是有时候我只是写没有上标1的 C。我想你可以写作 c1。</span><span class="ts">02:30</span></p>
+<figure class="shot"><img src="img/P177/kf027.jpg" alt="画面 02:32" loading="lazy"><figcaption>画面 02:32</figcaption></figure>
+<p><span class="tx">这将取决于注意力参数 a&lt;1,1&gt;。</span><span class="ts">02:37</span></p>
+<figure class="shot"><img src="img/P177/kf028.jpg" alt="画面 02:39" loading="lazy"><figcaption>画面 02:39</figcaption></figure>
+<p><span class="tx">a&lt;1,2&gt;等等，这些注意力参数α。</span><span class="ts">02:44</span></p>
+<figure class="shot"><img src="img/P177/kf029.jpg" alt="画面 02:46" loading="lazy"><figcaption>画面 02:46</figcaption></figure>
+<p><span class="tx">将告诉我们有多少的上下文取决于。</span><span class="ts">02:51</span></p>
+<figure class="shot"><img src="img/P177/kf030.jpg" alt="画面 02:53" loading="lazy"><figcaption>画面 02:53</figcaption></figure>
+<p><span class="tx">我们从不同的时间步长中。</span><span class="ts">02:58</span></p>
+<figure class="shot"><img src="img/P177/kf031.jpg" alt="画面 03:00" loading="lazy"><figcaption>画面 03:00</figcaption></figure>
+<p><span class="tx">获得的激活函数。</span><span class="ts">03:02</span></p>
+<p><span class="tx">所以，我们定义的上下文实际上只是一种方法。</span><span class="ts">03:06</span></p>
+<figure class="shot"><img src="img/P177/kf032.jpg" alt="画面 03:08" loading="lazy"><figcaption>画面 03:08</figcaption></figure>
+<p><span class="tx">来等待不同的时间步长的注意力特征。</span><span class="ts">03:11</span></p>
+<figure class="shot"><img src="img/P177/kf033.jpg" alt="画面 03:13" loading="lazy"><figcaption>画面 03:13</figcaption></figure>
+<p><span class="tx">因此，这些注意力（attentionwaits）会满足这一点，它们都是非负的。</span><span class="ts">03:17</span></p>
+<figure class="shot"><img src="img/P177/kf034.jpg" alt="画面 03:19" loading="lazy"><figcaption>画面 03:19</figcaption></figure>
+<p><span class="tx">因此，这将是一个零正数，它们的和等于1七。</span><span class="ts">03:26</span></p>
+<figure class="shot"><img src="img/P177/kf035.jpg" alt="画面 03:28" loading="lazy"><figcaption>画面 03:28</figcaption></figure>
+<p><span class="tx">稍后我们会介绍如何确保这一点。</span><span class="ts">03:29</span></p>
+<figure class="shot"><img src="img/P177/kf036.jpg" alt="画面 03:31" loading="lazy"><figcaption>画面 03:31</figcaption></figure>
+<p><span class="tx">我们将获得在时间1的内容。</span><span class="ts">03:33</span></p>
+<figure class="shot"><img src="img/P177/kf037.jpg" alt="画面 03:35" loading="lazy"><figcaption>画面 03:35</figcaption></figure>
+<p><span class="tx">经常删除上标，这将是 t 的总和。</span><span class="ts">03:37</span></p>
+<figure class="shot"><img src="img/P177/kf038.jpg" alt="画面 03:39" loading="lazy"><figcaption>画面 03:39</figcaption></figure>
+<p><span class="tx">所有的 t’的注意力权重。</span><span class="ts">03:42</span></p>
+<p><span class="tx">这些激活的总和。</span><span class="ts">03:46</span></p>
+<p><span class="tx">所以这里的这个部分是注意力权重，这个部分来自这里。</span><span class="ts">03:55</span></p>
+<figure class="shot"><img src="img/P177/kf039.jpg" alt="画面 03:57" loading="lazy"><figcaption>画面 03:57</figcaption></figure>
+<figure class="shot"><img src="img/P177/kf040.jpg" alt="画面 04:06" loading="lazy"><figcaption>画面 04:06</figcaption></figure>
+<p><span class="tx">是 yt 应给的关注度。</span><span class="ts">04:15</span></p>
+<p><span class="tx">换言之。</span><span class="ts">04:27</span></p>
+<p><span class="tx">在生成输出词的 t 时。</span><span class="ts">04:28</span></p>
+<p><span class="tx">你应该注意 t’输入字多少呢。</span><span class="ts">04:31</span></p>
+<figure class="shot"><img src="img/P177/kf041.jpg" alt="画面 04:33" loading="lazy"><figcaption>画面 04:33</figcaption></figure>
+<p><span class="tx">因此，这是生成输出的一个步骤，然后在下一次步骤中。</span><span class="ts">04:36</span></p>
+<figure class="shot"><img src="img/P177/kf042.jpg" alt="画面 04:38" loading="lazy"><figcaption>画面 04:38</figcaption></figure>
+<p><span class="tx">你生成第二个输出，并再次执行。</span><span class="ts">04:42</span></p>
+<figure class="shot"><img src="img/P177/kf043.jpg" alt="画面 04:44" loading="lazy"><figcaption>画面 04:44</figcaption></figure>
+<p><span class="tx">现在你有了一组新的注意力权重，他们要找到一个新的方法来求和。</span><span class="ts">04:48</span></p>
+<figure class="shot"><img src="img/P177/kf044.jpg" alt="画面 04:50" loading="lazy"><figcaption>画面 04:50</figcaption></figure>
+<p><span class="tx">这样生成一个新的内容。</span><span class="ts">04:53</span></p>
+<figure class="shot"><img src="img/P177/kf045.jpg" alt="画面 04:55" loading="lazy"><figcaption>画面 04:55</figcaption></figure>
+<p><span class="tx">这也是输入，允许你生成第二个单词。</span><span class="ts">04:56</span></p>
+<figure class="shot"><img src="img/P177/kf046.jpg" alt="画面 04:58" loading="lazy"><figcaption>画面 04:58</figcaption></figure>
+<p><span class="tx">只是现在这样的总和成为。</span><span class="ts">05:01</span></p>
+<figure class="shot"><img src="img/P177/kf047.jpg" alt="画面 05:03" loading="lazy"><figcaption>画面 05:03</figcaption></figure>
+<p><span class="tx">第二时间点的内容，t’alpha（2,t"）的总和。</span><span class="ts">05:06</span></p>
+<figure class="shot"><img src="img/P177/kf048.jpg" alt="画面 05:08" loading="lazy"><figcaption>画面 05:08</figcaption></figure>
+<p><span class="tx">因此，使用这些内容向量。</span><span class="ts">05:13</span></p>
+<figure class="shot"><img src="img/P177/kf049.jpg" alt="画面 05:15" loading="lazy"><figcaption>画面 05:15</figcaption></figure>
+<p><span class="tx">C1就在那后面。</span><span class="ts">05:17</span></p>
+<p><span class="tx">这里的网络看起来像一个相当标准的 RNN 序列。</span><span class="ts">05:25</span></p>
+<figure class="shot"><img src="img/P177/kf050.jpg" alt="画面 05:27" loading="lazy"><figcaption>画面 05:27</figcaption></figure>
+<p><span class="tx">以内容向量作为输出，我们。</span><span class="ts">05:31</span></p>
+<figure class="shot"><img src="img/P177/kf051.jpg" alt="画面 05:33" loading="lazy"><figcaption>画面 05:33</figcaption></figure>
+<p><span class="tx">一次只能生成一个单词的翻译。</span><span class="ts">05:34</span></p>
+<figure class="shot"><img src="img/P177/kf052.jpg" alt="画面 05:36" loading="lazy"><figcaption>画面 05:36</figcaption></figure>
+<p><span class="tx">我们还定义了如何根据这些注意力权重。</span><span class="ts">05:38</span></p>
+<figure class="shot"><img src="img/P177/kf053.jpg" alt="画面 05:40" loading="lazy"><figcaption>画面 05:40</figcaption></figure>
+<p><span class="tx">和输入句子的那些特征计算内容向量。</span><span class="ts">05:43</span></p>
+<figure class="shot"><img src="img/P177/kf054.jpg" alt="画面 05:45" loading="lazy"><figcaption>画面 05:45</figcaption></figure>
+<p><span class="tx">所以利下的事就是。</span><span class="ts">05:47</span></p>
+<figure class="shot"><img src="img/P177/kf055.jpg" alt="画面 05:49" loading="lazy"><figcaption>画面 05:49</figcaption></figure>
+<p><span class="tx">定义如何实际计算这些注意力权重。</span><span class="ts">05:50</span></p>
+<figure class="shot"><img src="img/P177/kf056.jpg" alt="画面 05:52" loading="lazy"><figcaption>画面 05:52</figcaption></figure>
+<p><span class="tx">让我们在下一张幻灯片上这样做。</span><span class="ts">05:54</span></p>
+<p><span class="tx">所以重述一遍，alpha（t,）。</span><span class="ts">05:55</span></p>
+<p><span class="tx">t"）是你应该对 a（t）付出的关注力。</span><span class="ts">05:58</span></p>
+<figure class="shot"><img src="img/P177/kf057.jpg" alt="画面 05:58" loading="lazy"><figcaption>画面 05:58</figcaption></figure>
+<p><span class="tx">当你试图在输出翻译中生成 t 的单词时。</span><span class="ts">06:02</span></p>
+<figure class="shot"><img src="img/P177/kf058.jpg" alt="画面 06:04" loading="lazy"><figcaption>画面 06:04</figcaption></figure>
+<p><span class="tx">所以，让我把公式写下来，并探讨它是如何工作的。</span><span class="ts">06:08</span></p>
+<figure class="shot"><img src="img/P177/kf059.jpg" alt="画面 06:10" loading="lazy"><figcaption>画面 06:10</figcaption></figure>
+<p><span class="tx">这是公式，你可以使用计算 alpha（t）。</span><span class="ts">06:12</span></p>
+<figure class="shot"><img src="img/P177/kf060.jpg" alt="画面 06:14" loading="lazy"><figcaption>画面 06:14</figcaption></figure>
+<p><span class="tx">t"）这将计算这些术语 e（t）。</span><span class="ts">06:15</span></p>
+<figure class="shot"><img src="img/P177/kf061.jpg" alt="画面 06:17" loading="lazy"><figcaption>画面 06:17</figcaption></figure>
+<p><span class="tx">t"），然后使用软最大化，以确保。</span><span class="ts">06:19</span></p>
+<figure class="shot"><img src="img/P177/kf062.jpg" alt="画面 06:21" loading="lazy"><figcaption>画面 06:21</figcaption></figure>
+<p><span class="tx">如果您对 t”求和，这些权重和为1。</span><span class="ts">06:22</span></p>
+<figure class="shot"><img src="img/P177/kf063.jpg" alt="画面 06:24" loading="lazy"><figcaption>画面 06:24</figcaption></figure>
+<p><span class="tx">所以对于每一个固定值的 t。</span><span class="ts">06:26</span></p>
+<p><span class="tx">如果你对 t°的求和，这些东西加起来为1。</span><span class="ts">06:29</span></p>
+<figure class="shot"><img src="img/P177/kf064.jpg" alt="画面 06:31" loading="lazy"><figcaption>画面 06:31</figcaption></figure>
+<p><span class="tx">使用这个软最大优先级。</span><span class="ts">06:35</span></p>
+<figure class="shot"><img src="img/P177/kf065.jpg" alt="画面 06:37" loading="lazy"><figcaption>画面 06:37</figcaption></figure>
+<p><span class="tx">来确保这和为1。</span><span class="ts">06:39</span></p>
+<p><span class="tx">现在，我们如何计算这些因素。</span><span class="ts">06:42</span></p>
+<p><span class="tx">一个方法是使用如下的一个小的神经网络。</span><span class="ts">06:45</span></p>
+<figure class="shot"><img src="img/P177/kf066.jpg" alt="画面 06:47" loading="lazy"><figcaption>画面 06:47</figcaption></figure>
+<p><span class="tx">所以 S（t-1）是神经网络的前一步。</span><span class="ts">06:49</span></p>
+<figure class="shot"><img src="img/P177/kf067.jpg" alt="画面 06:51" loading="lazy"><figcaption>画面 06:51</figcaption></figure>
+<p><span class="tx">所以这里是我们的网络。</span><span class="ts">06:57</span></p>
+<figure class="shot"><img src="img/P177/kf068.jpg" alt="画面 06:59" loading="lazy"><figcaption>画面 06:59</figcaption></figure>
+<p><span class="tx">是进入 St 的前一步如果你试图生成 yt，那么 S（t-1）是。</span><span class="ts">07:00</span></p>
+<figure class="shot"><img src="img/P177/kf069.jpg" alt="画面 07:02" loading="lazy"><figcaption>画面 07:02</figcaption></figure>
+<p><span class="tx">的隐藏状态。</span><span class="ts">07:05</span></p>
+<figure class="shot"><img src="img/P177/kf070.jpg" alt="画面 07:07" loading="lazy"><figcaption>画面 07:07</figcaption></figure>
+<p><span class="tx">这是一个非常小的神经网络的输入。</span><span class="ts">07:08</span></p>
+<p><span class="tx">通常，神经网络只有一个隐藏层，因为你需要计算很多。</span><span class="ts">07:12</span></p>
+<p><span class="tx">然后 a（t）时间步长 t°的特征是另一个输入。</span><span class="ts">07:17</span></p>
+<figure class="shot"><img src="img/P177/kf071.jpg" alt="画面 07:19" loading="lazy"><figcaption>画面 07:19</figcaption></figure>
+<p><span class="tx">直觉上来讲。</span><span class="ts">07:23</span></p>
+<p><span class="tx">如果你想决定对 t?激活需要注意多少程度。</span><span class="ts">07:25</span></p>
+<figure class="shot"><img src="img/P177/kf072.jpg" alt="画面 07:27" loading="lazy"><figcaption>画面 07:27</figcaption></figure>
+<p><span class="tx">看起来它应该主要取决于。</span><span class="ts">07:32</span></p>
+<figure class="shot"><img src="img/P177/kf073.jpg" alt="画面 07:34" loading="lazy"><figcaption>画面 07:34</figcaption></figure>
+<p><span class="tx">你自己的人上一次的时间步骤的隐藏状态激活。</span><span class="ts">07:36</span></p>
+<figure class="shot"><img src="img/P177/kf074.jpg" alt="画面 07:38" loading="lazy"><figcaption>画面 07:38</figcaption></figure>
+<p><span class="tx">你还没有当前状态激活。</span><span class="ts">07:40</span></p>
+<p><span class="tx">因为上下文输入到这里，所以你还没有计算它。</span><span class="ts">07:42</span></p>
+<p><span class="tx">但无论你的隐藏状态是什么看看 RNN 的阶段生成的。</span><span class="ts">07:44</span></p>
+<figure class="shot"><img src="img/P177/kf075.jpg" alt="画面 07:46" loading="lazy"><figcaption>画面 07:46</figcaption></figure>
+<p><span class="tx">上部翻译然后。</span><span class="ts">07:48</span></p>
+<p><span class="tx">看每个位置每个单词的特征。</span><span class="ts">07:52</span></p>
+<p><span class="tx">所以这看起来很自然，alpha（t）。</span><span class="ts">07:54</span></p>
+<figure class="shot"><img src="img/P177/kf076.jpg" alt="画面 07:54" loading="lazy"><figcaption>画面 07:54</figcaption></figure>
+<p><span class="tx">t"）和 e（t，t）应取决于这两个数量。</span><span class="ts">07:58</span></p>
+<figure class="shot"><img src="img/P177/kf077.jpg" alt="画面 08:00" loading="lazy"><figcaption>画面 08:00</figcaption></figure>
+<p><span class="tx">但我们不知道这个函数是什么。</span><span class="ts">08:03</span></p>
+<p><span class="tx">所以有一件事你可以做的是只训练一个非常小的神经网络。</span><span class="ts">08:05</span></p>
+<figure class="shot"><img src="img/P177/kf078.jpg" alt="画面 08:07" loading="lazy"><figcaption>画面 08:07</figcaption></figure>
+<p><span class="tx">学习这个功能应该是什么。</span><span class="ts">08:08</span></p>
+<figure class="shot"><img src="img/P177/kf079.jpg" alt="画面 08:10" loading="lazy"><figcaption>画面 08:10</figcaption></figure>
+<p><span class="tx">并且相信反向传播算法通过梯度下降法会找到对的函数。</span><span class="ts">08:11</span></p>
+<figure class="shot"><img src="img/P177/kf080.jpg" alt="画面 08:13" loading="lazy"><figcaption>画面 08:13</figcaption></figure>
+<p><span class="tx">事实证明如果你实现了。</span><span class="ts">08:19</span></p>
+<figure class="shot"><img src="img/P177/kf081.jpg" alt="画面 08:21" loading="lazy"><figcaption>画面 08:21</figcaption></figure>
+<p><span class="tx">这整个模型，用梯度下降训练它。</span><span class="ts">08:22</span></p>
+<p><span class="tx">整个过程真的管用。</span><span class="ts">08:26</span></p>
+<p><span class="tx">这个小神经网络可以很好的告诉你。</span><span class="ts">08:28</span></p>
+<figure class="shot"><img src="img/P177/kf082.jpg" alt="画面 08:30" loading="lazy"><figcaption>画面 08:30</figcaption></figure>
+<p><span class="tx">应给 a（t）多少关注。</span><span class="ts">08:32</span></p>
+<figure class="shot"><img src="img/P177/kf083.jpg" alt="画面 08:34" loading="lazy"><figcaption>画面 08:34</figcaption></figure>
+<p><span class="tx">并且这个公式可以确保。</span><span class="ts">08:36</span></p>
+<p><span class="tx">注意力总和等于1，然后当你在每次产生一个单词时。</span><span class="ts">08:40</span></p>
+<figure class="shot"><img src="img/P177/kf084.jpg" alt="画面 08:42" loading="lazy"><figcaption>画面 08:42</figcaption></figure>
+<p><span class="tx">这个神经网络实际上关注的是正确的部分。</span><span class="ts">08:46</span></p>
+<figure class="shot"><img src="img/P177/kf085.jpg" alt="画面 08:48" loading="lazy"><figcaption>画面 08:48</figcaption></figure>
+<p><span class="tx">的输入语句，通过使用梯度下降自动学习所有这一切。</span><span class="ts">08:51</span></p>
+<figure class="shot"><img src="img/P177/kf086.jpg" alt="画面 08:53" loading="lazy"><figcaption>画面 08:53</figcaption></figure>
+<p><span class="tx">现在，这个算法的一个缺点是。</span><span class="ts">08:55</span></p>
+<figure class="shot"><img src="img/P177/kf087.jpg" alt="画面 08:57" loading="lazy"><figcaption>画面 08:57</figcaption></figure>
+<p><span class="tx">运行该算法需要二次时间或二次成本。</span><span class="ts">08:59</span></p>
+<figure class="shot"><img src="img/P177/kf088.jpg" alt="画面 09:01" loading="lazy"><figcaption>画面 09:01</figcaption></figure>
+<p><span class="tx">如果你有 tx 个输入词和 ty 个。</span><span class="ts">09:04</span></p>
+<figure class="shot"><img src="img/P177/kf089.jpg" alt="画面 09:06" loading="lazy"><figcaption>画面 09:06</figcaption></figure>
+<p><span class="tx">输出那么注意力参数总数。</span><span class="ts">09:10</span></p>
+<figure class="shot"><img src="img/P177/kf090.jpg" alt="画面 09:12" loading="lazy"><figcaption>画面 09:12</figcaption></figure>
+<p><span class="tx">将是 tx 乘以 ty。</span><span class="ts">09:13</span></p>
+<p><span class="tx">因此，该算法以二次成本运行。</span><span class="ts">09:17</span></p>
+<p><span class="tx">虽然在机器翻译应用中。</span><span class="ts">09:22</span></p>
+<p><span class="tx">输入和输出语包都不。</span><span class="ts">09:27</span></p>
+<p><span class="tx">长，所以也许二次成本实际上是可接受的。</span><span class="ts">09:30</span></p>
+<figure class="shot"><img src="img/P177/kf091.jpg" alt="画面 09:32" loading="lazy"><figcaption>画面 09:32</figcaption></figure>
+<p><span class="tx">虽然也有一些研究工作试图降低成本。</span><span class="ts">09:34</span></p>
+<figure class="shot"><img src="img/P177/kf092.jpg" alt="画面 09:36" loading="lazy"><figcaption>画面 09:36</figcaption></figure>
+<p><span class="tx">到目前为止我们讲了在注意力算法下进行机器翻译。</span><span class="ts">09:39</span></p>
+<figure class="shot"><img src="img/P177/kf093.jpg" alt="画面 09:41" loading="lazy"><figcaption>画面 09:41</figcaption></figure>
+<p><span class="tx">不用深入细节，这个想法也可以被应用到其他问题上。</span><span class="ts">09:48</span></p>
+<figure class="shot"><img src="img/P177/kf094.jpg" alt="画面 09:50" loading="lazy"><figcaption>画面 09:50</figcaption></figure>
+<p><span class="tx">比如图像字幕。</span><span class="ts">09:54</span></p>
+<p><span class="tx">因此在图像字幕问题中，任务是。</span><span class="ts">09:56</span></p>
+<figure class="shot"><img src="img/P177/kf095.jpg" alt="画面 09:56" loading="lazy"><figcaption>画面 09:56</figcaption></figure>
+<p><span class="tx">查看图片并为该图片写一个描述。</span><span class="ts">09:59</span></p>
+<p><span class="tx">所以在这篇文章中，KevinChu。</span><span class="ts">10:03</span></p>
+<figure class="shot"><img src="img/P177/kf096.jpg" alt="画面 10:05" loading="lazy"><figcaption>画面 10:05</figcaption></figure>
+<figure class="shot"><img src="img/P177/kf097.jpg" alt="画面 10:08" loading="lazy"><figcaption>画面 10:08</figcaption></figure>
+<figure class="shot"><img src="img/P177/kf098.jpg" alt="画面 10:11" loading="lazy"><figcaption>画面 10:11</figcaption></figure>
+<p><span class="tx">和 AndrewBenjo 也表明，你可以有一个非常相似的架构。</span><span class="ts">10:12</span></p>
+<figure class="shot"><img src="img/P177/kf099.jpg" alt="画面 10:14" loading="lazy"><figcaption>画面 10:14</figcaption></figure>
+<p><span class="tx">当你在为图片写标题时，看着图片。</span><span class="ts">10:17</span></p>
+<figure class="shot"><img src="img/P177/kf100.jpg" alt="画面 10:19" loading="lazy"><figcaption>画面 10:19</figcaption></figure>
+<p><span class="tx">一次只注意图片的一部分。</span><span class="ts">10:22</span></p>
+<figure class="shot"><img src="img/P177/kf101.jpg" alt="画面 10:24" loading="lazy"><figcaption>画面 10:24</figcaption></figure>
+<p><span class="tx">所以，如果你有兴趣，那么我鼓励你去看看那篇论文。</span><span class="ts">10:27</span></p>
+<figure class="shot"><img src="img/P177/kf102.jpg" alt="画面 10:29" loading="lazy"><figcaption>画面 10:29</figcaption></figure>
+<p><span class="tx">在编程练习中，你可以使用所有这些。</span><span class="ts">10:31</span></p>
+<figure class="shot"><img src="img/P177/kf103.jpg" alt="画面 10:33" loading="lazy"><figcaption>画面 10:33</figcaption></figure>
+<p><span class="tx">尽管机器翻译是一个非常复杂的问题，在练习中，你。</span><span class="ts">10:37</span></p>
+<figure class="shot"><img src="img/P177/kf104.jpg" alt="画面 10:39" loading="lazy"><figcaption>画面 10:39</figcaption></figure>
+<p><span class="tx">将实施和发挥的注意力算法以及你。</span><span class="ts">10:43</span></p>
+<p><span class="tx">自己的目期标准化问题。</span><span class="ts">10:45</span></p>
+<figure class="shot"><img src="img/P177/kf105.jpg" alt="画面 10:47" loading="lazy"><figcaption>画面 10:47</figcaption></figure>
+<p><span class="tx">所以这个问题将输入这样的日期。</span><span class="ts">10:48</span></p>
+<p><span class="tx">这实际上有一个阿波罗月球着陆的目期把它标准化成。</span><span class="ts">10:51</span></p>
+<figure class="shot"><img src="img/P177/kf106.jpg" alt="画面 10:53" loading="lazy"><figcaption>画面 10:53</figcaption></figure>
+<p><span class="tx">标准格式或这样的日期，并获取一个神经网络。</span><span class="ts">10:56</span></p>
+<figure class="shot"><img src="img/P177/kf107.jpg" alt="画面 10:58" loading="lazy"><figcaption>画面 10:58</figcaption></figure>
+<p><span class="tx">序列模型将其规范化为此格式。</span><span class="ts">11:02</span></p>
+<figure class="shot"><img src="img/P177/kf108.jpg" alt="画面 11:04" loading="lazy"><figcaption>画面 11:04</figcaption></figure>
+<p><span class="tx">这是威廉.莎士比亚的生日。</span><span class="ts">11:05</span></p>
+<figure class="shot"><img src="img/P177/kf109.jpg" alt="画面 11:07" loading="lazy"><figcaption>画面 11:07</figcaption></figure>
+<p><span class="tx">它当然也被认为是。</span><span class="ts">11:08</span></p>
+<p><span class="tx">和你在练习中看到的，你可以训练。</span><span class="ts">11:10</span></p>
+<p><span class="tx">一个神经网络输入任何格式目期。</span><span class="ts">11:13</span></p>
+<figure class="shot"><img src="img/P177/kf110.jpg" alt="画面 11:15" loading="lazy"><figcaption>画面 11:15</figcaption></figure>
+<p><span class="tx">令它使用注意模型。</span><span class="ts">11:16</span></p>
+<p><span class="tx">为这些日期生成规范化格式。</span><span class="ts">11:19</span></p>
+<p><span class="tx">另一件有趣的事是。</span><span class="ts">11:24</span></p>
+<p><span class="tx">看看可视化的注意力权重。</span><span class="ts">11:27</span></p>
+<figure class="shot"><img src="img/P177/kf111.jpg" alt="画面 11:29" loading="lazy"><figcaption>画面 11:29</figcaption></figure>
+<p><span class="tx">这里有一个机器翻译的例子，这里绘制了不同的颜色。</span><span class="ts">11:30</span></p>
+<figure class="shot"><img src="img/P177/kf112.jpg" alt="画面 11:33" loading="lazy"><figcaption>画面 11:33</figcaption></figure>
+<p><span class="tx">有不同注意力的权重大小。</span><span class="ts">11:37</span></p>
+<figure class="shot"><img src="img/P177/kf113.jpg" alt="画面 11:39" loading="lazy"><figcaption>画面 11:39</figcaption></figure>
+<p><span class="tx">我不想花太多的时间在这一点上，但你发现。</span><span class="ts">11:40</span></p>
+<figure class="shot"><img src="img/P177/kf114.jpg" alt="画面 11:42" loading="lazy"><figcaption>画面 11:42</figcaption></figure>
+<p><span class="tx">相应的输入和输出词。</span><span class="ts">11:43</span></p>
+<figure class="shot"><img src="img/P177/kf115.jpg" alt="画面 11:45" loading="lazy"><figcaption>画面 11:45</figcaption></figure>
+<p><span class="tx">你会发现注意力权重将会很高。</span><span class="ts">11:47</span></p>
+<p><span class="tx">因此，建议当它在输出中生成一个特定的词时。</span><span class="ts">11:52</span></p>
+<figure class="shot"><img src="img/P177/kf116.jpg" alt="画面 11:54" loading="lazy"><figcaption>画面 11:54</figcaption></figure>
+<p><span class="tx">通常注意输入的正确的词和所有这一切，包括。</span><span class="ts">11:56</span></p>
+<figure class="shot"><img src="img/P177/kf117.jpg" alt="画面 11:58" loading="lazy"><figcaption>画面 11:58</figcaption></figure>
+<p><span class="tx">使用传播模型与注意模型来学习。</span><span class="ts">12:02</span></p>
+<figure class="shot"><img src="img/P177/kf118.jpg" alt="画面 12:04" loading="lazy"><figcaption>画面 12:04</figcaption></figure>
+<p><span class="tx">什么时候该注意什么什么时候全部学完了。</span><span class="ts">12:05</span></p>
+<figure class="shot"><img src="img/P177/kf119.jpg" alt="画面 12:07" loading="lazy"><figcaption>画面 12:07</figcaption></figure>
+<p><span class="tx">所以这就是注意模型。</span><span class="ts">12:09</span></p>
+<p><span class="tx">它真的是深入学习中最有力的思想之一。</span><span class="ts">12:12</span></p>
+<p><span class="tx">我希望你能够在本周的编程练习中。</span><span class="ts">12:16</span></p>
+<p><span class="tx">实施这些想法。</span><span class="ts">12:19</span></p>
+</main>
+<nav class="pager"><a href="P176.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P178.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 164 个带时间戳的段落、119 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P176.html" title="上一讲">↑</a><a href="P178.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

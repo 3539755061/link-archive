@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 170 讲 3.1 基础模型 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程五 序列模型</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 170 讲 3.1 基础模型</h1>
+<p class="lead"><span>课程五 序列模型</span><span>第三周</span><span>6:18</span><span>分 P 170</span><span>78 段</span><span>56 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P169.html">← 上一讲</a><span class="mid">第 170 / 184 讲</span><a class="next" href="P171.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">嗨，欢迎学习这门课最后一周的内容。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P170/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">同时也是深度学习系列。</span><span class="ts">00:04</span></p>
+<p><span class="tx">最后一周的课程内容。</span><span class="ts">00:06</span></p>
+<figure class="shot"><img src="img/P170/kf002.jpg" alt="画面 00:06" loading="lazy"><figcaption>画面 00:06</figcaption></figure>
+<p><span class="tx">你们即将到达终点线。</span><span class="ts">00:10</span></p>
+<p><span class="tx">该模型对实施机器翻译和语言识别很有帮助。</span><span class="ts">00:15</span></p>
+<p><span class="tx">现在我们先引入基本模型，在之后的课程中。</span><span class="ts">00:20</span></p>
+<p><span class="tx">你将会学到集束搜索（BeamSearch）。</span><span class="ts">00:23</span></p>
+<p><span class="tx">最后讨论如何对语音数据建模作为收尾。</span><span class="ts">00:26</span></p>
+<p><span class="tx">如何对数据进行运算。</span><span class="ts">00:30</span></p>
+<figure class="shot"><img src="img/P170/kf003.jpg" alt="画面 00:35" loading="lazy"><figcaption>画面 00:35</figcaption></figure>
+<p><span class="tx">然后你想把这包法语翻译成英文。</span><span class="ts">00:39</span></p>
+<figure class="shot"><img src="img/P170/kf004.jpg" alt="画面 00:41" loading="lazy"><figcaption>画面 00:41</figcaption></figure>
+<figure class="shot"><img src="img/P170/kf005.jpg" alt="画面 00:44" loading="lazy"><figcaption>画面 00:44</figcaption></figure>
+<p><span class="tx">像之前那样，我们用×&lt;1&gt;到。</span><span class="ts">00:45</span></p>
+<figure class="shot"><img src="img/P170/kf006.jpg" alt="画面 00:47" loading="lazy"><figcaption>画面 00:47</figcaption></figure>
+<p><span class="tx">来表示作为输入的这句法语句子里面的每个单词。</span><span class="ts">00:50</span></p>
+<figure class="shot"><img src="img/P170/kf007.jpg" alt="画面 00:52" loading="lazy"><figcaption>画面 00:52</figcaption></figure>
+<p><span class="tx">然后我们用 y&lt;1&gt;到 y&lt;6&gt;来表达输出句子里每个单词。</span><span class="ts">00:53</span></p>
+<figure class="shot"><img src="img/P170/kf008.jpg" alt="画面 00:55" loading="lazy"><figcaption>画面 00:55</figcaption></figure>
+<p><span class="tx">现在你该如何构造一个神经网络，使得输入是序列 X，输出是序列 y 呢？</span><span class="ts">00:59</span></p>
+<figure class="shot"><img src="img/P170/kf009.jpg" alt="画面 01:01" loading="lazy"><figcaption>画面 01:01</figcaption></figure>
+<p><span class="tx">对于这个问题，你可以这么做。</span><span class="ts">01:06</span></p>
+<p><span class="tx">顺便一提，我接下去要说的这个方法主要由 Sutskever。</span><span class="ts">01:08</span></p>
+<figure class="shot"><img src="img/P170/kf010.jpg" alt="画面 01:10" loading="lazy"><figcaption>画面 01:10</figcaption></figure>
+<figure class="shot"><img src="img/P170/kf011.jpg" alt="画面 01:17" loading="lazy"><figcaption>画面 01:17</figcaption></figure>
+<figure class="shot"><img src="img/P170/kf012.jpg" alt="画面 01:25" loading="lazy"><figcaption>画面 01:25</figcaption></figure>
+<figure class="shot"><img src="img/P170/kf013.jpg" alt="画面 01:28" loading="lazy"><figcaption>画面 01:28</figcaption></figure>
+<p><span class="tx">首先我们先定义一个神经网络。</span><span class="ts">01:29</span></p>
+<p><span class="tx">该网络使用 RNN 模型来搭建一个编码器网络。</span><span class="ts">01:32</span></p>
+<figure class="shot"><img src="img/P170/kf014.jpg" alt="画面 01:34" loading="lazy"><figcaption>画面 01:34</figcaption></figure>
+<p><span class="tx">这部分可能是 GRU 或者 LSTM。</span><span class="ts">01:39</span></p>
+<figure class="shot"><img src="img/P170/kf015.jpg" alt="画面 01:41" loading="lazy"><figcaption>画面 01:41</figcaption></figure>
+<p><span class="tx">每次向模型喂入一个法语单词。</span><span class="ts">01:42</span></p>
+<figure class="shot"><img src="img/P170/kf016.jpg" alt="画面 01:44" loading="lazy"><figcaption>画面 01:44</figcaption></figure>
+<p><span class="tx">然后通过理解输入序列的内容。</span><span class="ts">01:45</span></p>
+<figure class="shot"><img src="img/P170/kf017.jpg" alt="画面 01:47" loading="lazy"><figcaption>画面 01:47</figcaption></figure>
+<p><span class="tx">随后 RNN 将输出一个向量来表示输入序列。</span><span class="ts">01:50</span></p>
+<figure class="shot"><img src="img/P170/kf018.jpg" alt="画面 01:52" loading="lazy"><figcaption>画面 01:52</figcaption></figure>
+<p><span class="tx">在此之后，需要再建立一个解码器网络。</span><span class="ts">01:56</span></p>
+<figure class="shot"><img src="img/P170/kf019.jpg" alt="画面 01:58" loading="lazy"><figcaption>画面 01:58</figcaption></figure>
+<p><span class="tx">该网络将编码器的输出作为输入。</span><span class="ts">02:01</span></p>
+<p><span class="tx">也就是图中黑色部分画出的部分。</span><span class="ts">02:03</span></p>
+<figure class="shot"><img src="img/P170/kf020.jpg" alt="画面 02:05" loading="lazy"><figcaption>画面 02:05</figcaption></figure>
+<p><span class="tx">而这些输入将通过神经网络进行训练。</span><span class="ts">02:08</span></p>
+<figure class="shot"><img src="img/P170/kf021.jpg" alt="画面 02:10" loading="lazy"><figcaption>画面 02:10</figcaption></figure>
+<p><span class="tx">并且按一次一个单词的顺序。</span><span class="ts">02:11</span></p>
+<p><span class="tx">将翻译结果输出。</span><span class="ts">02:16</span></p>
+<p><span class="tx">而当解码器停止时，也就意味着句子翻译结束。</span><span class="ts">02:23</span></p>
+<figure class="shot"><img src="img/P170/kf022.jpg" alt="画面 02:25" loading="lazy"><figcaption>画面 02:25</figcaption></figure>
+<p><span class="tx">像之前一样，我们可以将每一次产生的输出。</span><span class="ts">02:26</span></p>
+<figure class="shot"><img src="img/P170/kf023.jpg" alt="画面 02:28" loading="lazy"><figcaption>画面 02:28</figcaption></figure>
+<p><span class="tx">作为后一个产生单词的 RNN 模型的输入。</span><span class="ts">02:30</span></p>
+<figure class="shot"><img src="img/P170/kf024.jpg" alt="画面 02:32" loading="lazy"><figcaption>画面 02:32</figcaption></figure>
+<p><span class="tx">就像我们之前在序列中用语言模型合成文本一样。</span><span class="ts">02:35</span></p>
+<figure class="shot"><img src="img/P170/kf025.jpg" alt="画面 02:37" loading="lazy"><figcaption>画面 02:37</figcaption></figure>
+<p><span class="tx">在深度学习中应用证明这个方法是有效的。</span><span class="ts">02:40</span></p>
+<figure class="shot"><img src="img/P170/kf026.jpg" alt="画面 02:42" loading="lazy"><figcaption>画面 02:42</figcaption></figure>
+<p><span class="tx">当给到你是够多的，且一一对应的法语和英语句子。</span><span class="ts">02:46</span></p>
+<figure class="shot"><img src="img/P170/kf027.jpg" alt="画面 02:48" loading="lazy"><figcaption>画面 02:48</figcaption></figure>
+<p><span class="tx">如果你训练一个模型，输入一包法语句子。</span><span class="ts">02:50</span></p>
+<figure class="shot"><img src="img/P170/kf028.jpg" alt="画面 02:52" loading="lazy"><figcaption>画面 02:52</figcaption></figure>
+<p><span class="tx">然后输出一个相应的英语翻译。</span><span class="ts">02:53</span></p>
+<figure class="shot"><img src="img/P170/kf029.jpg" alt="画面 02:55" loading="lazy"><figcaption>画面 02:55</figcaption></figure>
+<p><span class="tx">这个方法目前看来确实是行之有效的。</span><span class="ts">02:58</span></p>
+<p><span class="tx">并且这个模型仅仅用了一个编码器网络。</span><span class="ts">03:00</span></p>
+<figure class="shot"><img src="img/P170/kf030.jpg" alt="画面 03:02" loading="lazy"><figcaption>画面 03:02</figcaption></figure>
+<p><span class="tx">它的作用是将输入的法语句子先编码。</span><span class="ts">03:04</span></p>
+<figure class="shot"><img src="img/P170/kf031.jpg" alt="画面 03:06" loading="lazy"><figcaption>画面 03:06</figcaption></figure>
+<p><span class="tx">再然后用解码器将来产生相应的英语翻译。</span><span class="ts">03:09</span></p>
+<p><span class="tx">同样相似的结构也可以用在图像标注。</span><span class="ts">03:14</span></p>
+<figure class="shot"><img src="img/P170/kf032.jpg" alt="画面 03:18" loading="lazy"><figcaption>画面 03:18</figcaption></figure>
+<p><span class="tx">比如给出这样一张照片。</span><span class="ts">03:19</span></p>
+<figure class="shot"><img src="img/P170/kf033.jpg" alt="画面 03:21" loading="lazy"><figcaption>画面 03:21</figcaption></figure>
+<p><span class="tx">也许希望可以自动辨识出这张图里，一只猫坐在椅子上。</span><span class="ts">03:25</span></p>
+<figure class="shot"><img src="img/P170/kf034.jpg" alt="画面 03:27" loading="lazy"><figcaption>画面 03:27</figcaption></figure>
+<p><span class="tx">那么你该如何构建一个神经网络，通过输入一张图片。</span><span class="ts">03:30</span></p>
+<figure class="shot"><img src="img/P170/kf035.jpg" alt="画面 03:32" loading="lazy"><figcaption>画面 03:32</figcaption></figure>
+<p><span class="tx">再输出一段辨识文字：acatsittingonachair（一只猫坐在椅子上）。</span><span class="ts">03:33</span></p>
+<figure class="shot"><img src="img/P170/kf036.jpg" alt="画面 03:35" loading="lazy"><figcaption>画面 03:35</figcaption></figure>
+<p><span class="tx">你可以这样做：在之前讲卷积网络时。</span><span class="ts">03:39</span></p>
+<figure class="shot"><img src="img/P170/kf037.jpg" alt="画面 03:41" loading="lazy"><figcaption>画面 03:41</figcaption></figure>
+<p><span class="tx">你学会了如何输入一张图片到卷积网络中去。</span><span class="ts">03:44</span></p>
+<figure class="shot"><img src="img/P170/kf038.jpg" alt="画面 03:46" loading="lazy"><figcaption>画面 03:46</figcaption></figure>
+<p><span class="tx">也许是预训 l 练好的 AlexNet。</span><span class="ts">03:49</span></p>
+<p><span class="tx">并且 AlexNet 能够学习输入图片的编码结果或一系列特征。</span><span class="ts">03:51</span></p>
+<figure class="shot"><img src="img/P170/kf039.jpg" alt="画面 03:53" loading="lazy"><figcaption>画面 03:53</figcaption></figure>
+<p><span class="tx">所以。</span><span class="ts">03:57</span></p>
+<p><span class="tx">这是 AlexNet 模型，如果我们不要这最后的 Softmax 部分。</span><span class="ts">03:58</span></p>
+<figure class="shot"><img src="img/P170/kf040.jpg" alt="画面 04:00" loading="lazy"><figcaption>画面 04:00</figcaption></figure>
+<p><span class="tx">预训练好的 AlexNet 模型最后可以得到。</span><span class="ts">04:05</span></p>
+<p><span class="tx">一个4096维的特征向量来表达这张关于猫的图像。</span><span class="ts">04:07</span></p>
+<figure class="shot"><img src="img/P170/kf041.jpg" alt="画面 04:09" loading="lazy"><figcaption>画面 04:09</figcaption></figure>
+<p><span class="tx">现在这个预训练好的网络可以作为该图片的编码器网路部分。</span><span class="ts">04:13</span></p>
+<figure class="shot"><img src="img/P170/kf042.jpg" alt="画面 04:15" loading="lazy"><figcaption>画面 04:15</figcaption></figure>
+<p><span class="tx">而你将有一个4096维的向量来表示这张图。</span><span class="ts">04:19</span></p>
+<figure class="shot"><img src="img/P170/kf043.jpg" alt="画面 04:21" loading="lazy"><figcaption>画面 04:21</figcaption></figure>
+<p><span class="tx">你可以将这个向量喂入 RNN 模型。</span><span class="ts">04:26</span></p>
+<figure class="shot"><img src="img/P170/kf044.jpg" alt="画面 04:28" loading="lazy"><figcaption>画面 04:28</figcaption></figure>
+<p><span class="tx">其作用是每次产生一个说明文字。</span><span class="ts">04:29</span></p>
+<figure class="shot"><img src="img/P170/kf045.jpg" alt="画面 04:31" loading="lazy"><figcaption>画面 04:31</figcaption></figure>
+<p><span class="tx">类似于我们看到的机器翻译，从法语到英语的翻译。</span><span class="ts">04:37</span></p>
+<figure class="shot"><img src="img/P170/kf046.jpg" alt="画面 04:39" loading="lazy"><figcaption>画面 04:39</figcaption></figure>
+<p><span class="tx">你现在可以输入一个特征向量来描述输入。</span><span class="ts">04:44</span></p>
+<figure class="shot"><img src="img/P170/kf047.jpg" alt="画面 04:46" loading="lazy"><figcaption>画面 04:46</figcaption></figure>
+<p><span class="tx">随后产生一个输出集，或者说一个文字输出序列并且是每次一个单词。</span><span class="ts">04:51</span></p>
+<figure class="shot"><img src="img/P170/kf048.jpg" alt="画面 04:53" loading="lazy"><figcaption>画面 04:53</figcaption></figure>
+<p><span class="tx">这个方法对图像标识而言，效果不错。</span><span class="ts">04:59</span></p>
+<figure class="shot"><img src="img/P170/kf049.jpg" alt="画面 05:01" loading="lazy"><figcaption>画面 05:01</figcaption></figure>
+<p><span class="tx">尤其是当产生的说明文字不长的时候。</span><span class="ts">05:02</span></p>
+<figure class="shot"><img src="img/P170/kf050.jpg" alt="画面 05:04" loading="lazy"><figcaption>画面 05:04</figcaption></figure>
+<p><span class="tx">据我所知。</span><span class="ts">05:05</span></p>
+<figure class="shot"><img src="img/P170/kf051.jpg" alt="画面 05:07" loading="lazy"><figcaption>画面 05:07</figcaption></figure>
+<figure class="shot"><img src="img/P170/kf052.jpg" alt="画面 05:15" loading="lazy"><figcaption>画面 05:15</figcaption></figure>
+<p><span class="tx">尽管有很多研究组互相独立。</span><span class="ts">05:19</span></p>
+<p><span class="tx">同时独立地提出了相似的模型。</span><span class="ts">05:20</span></p>
+<figure class="shot"><img src="img/P170/kf053.jpg" alt="画面 05:22" loading="lazy"><figcaption>画面 05:22</figcaption></figure>
+<p><span class="tx">另外两个研究组在同一时间。</span><span class="ts">05:26</span></p>
+<figure class="shot"><img src="img/P170/kf054.jpg" alt="画面 05:28" loading="lazy"><figcaption>画面 05:28</figcaption></figure>
+<p><span class="tx">做了相似的工作他们是 OriolVinyals。</span><span class="ts">05:30</span></p>
+<figure class="shot"><img src="img/P170/kf055.jpg" alt="画面 05:32" loading="lazy"><figcaption>画面 05:32</figcaption></figure>
+<figure class="shot"><img src="img/P170/kf056.jpg" alt="画面 05:37" loading="lazy"><figcaption>画面 05:37</figcaption></figure>
+<p><span class="tx">现在你已经看到一个基本的 Seq2seq 模型是如何运行的。</span><span class="ts">05:39</span></p>
+<p><span class="tx">以及基本的图像-序列（图像标识）模型是如何建立的。</span><span class="ts">05:46</span></p>
+<p><span class="tx">但在你跑这样一个模型来产生一个序列。</span><span class="ts">05:50</span></p>
+<p><span class="tx">和用语言模型合成文本相比。</span><span class="ts">05:54</span></p>
+<p><span class="tx">仍然有很大的区别。</span><span class="ts">05:57</span></p>
+<p><span class="tx">关键区别之一是。</span><span class="ts">06:01</span></p>
+<p><span class="tx">你不希望输出一个随意的翻译。</span><span class="ts">06:03</span></p>
+<p><span class="tx">你希望输出一个你想要的翻译结果。</span><span class="ts">06:05</span></p>
+<p><span class="tx">或者说你不希望输出一个随意的图片标识。</span><span class="ts">06:08</span></p>
+<p><span class="tx">你希望输出一个最好，或者说最符合的标识。</span><span class="ts">06:11</span></p>
+<p><span class="tx">下节课我将告诉你，你该如何获得你想要的结果。</span><span class="ts">06:14</span></p>
+</main>
+<nav class="pager"><a href="P169.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P171.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 78 个带时间戳的段落、56 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P169.html" title="上一讲">↑</a><a href="P171.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

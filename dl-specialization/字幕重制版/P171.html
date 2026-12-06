@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 171 讲 3.2 选择最有可能的句子 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程五 序列模型</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 171 讲 3.2 选择最有可能的句子</h1>
+<p class="lead"><span>课程五 序列模型</span><span>第三周</span><span>8:56</span><span>分 P 171</span><span>119 段</span><span>79 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P170.html">← 上一讲</a><span class="mid">第 171 / 184 讲</span><a class="next" href="P172.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">序列与序列机器翻译模型与。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P171/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">本课程第一周所了解到的语言模型，有相似之处。</span><span class="ts">00:06</span></p>
+<p><span class="tx">但同时也存在着一些显著的差异。</span><span class="ts">00:12</span></p>
+<p><span class="tx">让我们来看一看，你可以。</span><span class="ts">00:15</span></p>
+<p><span class="tx">将机器翻译看做是建立有条件的语言模型。</span><span class="ts">00:17</span></p>
+<figure class="shot"><img src="img/P171/kf002.jpg" alt="画面 00:19" loading="lazy"><figcaption>画面 00:19</figcaption></figure>
+<p><span class="tx">我的意思是，在语言建模中。</span><span class="ts">00:21</span></p>
+<figure class="shot"><img src="img/P171/kf003.jpg" alt="画面 00:23" loading="lazy"><figcaption>画面 00:23</figcaption></figure>
+<p><span class="tx">这是我们在第一周中建立的网络。</span><span class="ts">00:24</span></p>
+<figure class="shot"><img src="img/P171/kf004.jpg" alt="画面 00:26" loading="lazy"><figcaption>画面 00:26</figcaption></figure>
+<p><span class="tx">这个模型可以估算一个句子的概率。</span><span class="ts">00:28</span></p>
+<figure class="shot"><img src="img/P171/kf005.jpg" alt="画面 00:30" loading="lazy"><figcaption>画面 00:30</figcaption></figure>
+<p><span class="tx">这就是语言模型的功能。</span><span class="ts">00:36</span></p>
+<figure class="shot"><img src="img/P171/kf006.jpg" alt="画面 00:38" loading="lazy"><figcaption>画面 00:38</figcaption></figure>
+<p><span class="tx">你也可以用它来产生新的句子。</span><span class="ts">00:39</span></p>
+<p><span class="tx">有时候，当你在这里写×1和×2时。</span><span class="ts">00:43</span></p>
+<figure class="shot"><img src="img/P171/kf007.jpg" alt="画面 00:45" loading="lazy"><figcaption>画面 00:45</figcaption></figure>
+<p><span class="tx">在这个例子中。</span><span class="ts">00:47</span></p>
+<p><span class="tx">x2等于 y1或等于 y^，这只是个反馈。</span><span class="ts">00:48</span></p>
+<p><span class="tx">但×1、x2等等都不重要。</span><span class="ts">00:54</span></p>
+<figure class="shot"><img src="img/P171/kf008.jpg" alt="画面 00:56" loading="lazy"><figcaption>画面 00:56</figcaption></figure>
+<p><span class="tx">那就为了这张幻灯片清理一下。</span><span class="ts">00:57</span></p>
+<p><span class="tx">我要把这些都戏划去。</span><span class="ts">00:58</span></p>
+<p><span class="tx">X1可以是全零向量，x2向量。</span><span class="ts">01:00</span></p>
+<p><span class="tx">X3都只是之前你生成的输出。</span><span class="ts">01:03</span></p>
+<p><span class="tx">这就是语言模型。</span><span class="ts">01:07</span></p>
+<p><span class="tx">机器翻译模型如下所示。</span><span class="ts">01:10</span></p>
+<figure class="shot"><img src="img/P171/kf009.jpg" alt="画面 01:12" loading="lazy"><figcaption>画面 01:12</figcaption></figure>
+<p><span class="tx">我要用几种不同的颜色。</span><span class="ts">01:13</span></p>
+<p><span class="tx">绿色和紫色，分别表示。</span><span class="ts">01:15</span></p>
+<p><span class="tx">编码网络（绿色）和解码网络（紫色。</span><span class="ts">01:18</span></p>
+<figure class="shot"><img src="img/P171/kf010.jpg" alt="画面 01:20" loading="lazy"><figcaption>画面 01:20</figcaption></figure>
+<p><span class="tx">你会注意到解码网络看起来。</span><span class="ts">01:23</span></p>
+<figure class="shot"><img src="img/P171/kf011.jpg" alt="画面 01:25" loading="lazy"><figcaption>画面 01:25</figcaption></figure>
+<p><span class="tx">与我们上面的语言模型相似。</span><span class="ts">01:28</span></p>
+<figure class="shot"><img src="img/P171/kf012.jpg" alt="画面 01:30" loading="lazy"><figcaption>画面 01:30</figcaption></figure>
+<p><span class="tx">所以机器翻译模型。</span><span class="ts">01:34</span></p>
+<p><span class="tx">与语言模型非常相似。</span><span class="ts">01:36</span></p>
+<figure class="shot"><img src="img/P171/kf013.jpg" alt="画面 01:36" loading="lazy"><figcaption>画面 01:36</figcaption></figure>
+<p><span class="tx">但是，它不总是以全零向量开始。</span><span class="ts">01:39</span></p>
+<figure class="shot"><img src="img/P171/kf014.jpg" alt="画面 01:41" loading="lazy"><figcaption>画面 01:41</figcaption></figure>
+<p><span class="tx">而是有一个编码的网络。</span><span class="ts">01:44</span></p>
+<figure class="shot"><img src="img/P171/kf015.jpg" alt="画面 01:46" loading="lazy"><figcaption>画面 01:46</figcaption></figure>
+<p><span class="tx">它算出了输入句子的一些表示。</span><span class="ts">01:47</span></p>
+<figure class="shot"><img src="img/P171/kf016.jpg" alt="画面 01:49" loading="lazy"><figcaption>画面 01:49</figcaption></figure>
+<p><span class="tx">它处理输入包，并在启动解码网络时。</span><span class="ts">01:50</span></p>
+<figure class="shot"><img src="img/P171/kf017.jpg" alt="画面 01:52" loading="lazy"><figcaption>画面 01:52</figcaption></figure>
+<p><span class="tx">使用输入句子的表示而不是以全零向量。</span><span class="ts">01:55</span></p>
+<figure class="shot"><img src="img/P171/kf018.jpg" alt="画面 01:57" loading="lazy"><figcaption>画面 01:57</figcaption></figure>
+<p><span class="tx">因此，这就是为什么我称之为有条件的语言模型。</span><span class="ts">02:02</span></p>
+<figure class="shot"><img src="img/P171/kf019.jpg" alt="画面 02:04" loading="lazy"><figcaption>画面 02:04</figcaption></figure>
+<p><span class="tx">而非以所有句子的概率去建模。</span><span class="ts">02:08</span></p>
+<figure class="shot"><img src="img/P171/kf020.jpg" alt="画面 02:10" loading="lazy"><figcaption>画面 02:10</figcaption></figure>
+<p><span class="tx">它现在建模的是。</span><span class="ts">02:12</span></p>
+<p><span class="tx">输出的英语翻译的概率。</span><span class="ts">02:15</span></p>
+<p><span class="tx">在一些法语句子输入的条件下。</span><span class="ts">02:18</span></p>
+<p><span class="tx">换句话说，就是你正在试图估计出英语翻译的可能性。</span><span class="ts">02:23</span></p>
+<figure class="shot"><img src="img/P171/kf021.jpg" alt="画面 02:25" loading="lazy"><figcaption>画面 02:25</figcaption></figure>
+<p><span class="tx">（简在9月要访问非洲"），的可能性。</span><span class="ts">02:29</span></p>
+<figure class="shot"><img src="img/P171/kf022.jpg" alt="画面 02:31" loading="lazy"><figcaption>画面 02:31</figcaption></figure>
+<p><span class="tx">但在输入法语审查的条件下。</span><span class="ts">02:34</span></p>
+<figure class="shot"><img src="img/P171/kf023.jpg" alt="画面 02:36" loading="lazy"><figcaption>画面 02:36</figcaption></figure>
+<p><span class="tx">简在9月要访问1作。</span><span class="ts">02:39</span></p>
+<figure class="shot"><img src="img/P171/kf024.jpg" alt="画面 02:41" loading="lazy"><figcaption>画面 02:41</figcaption></figure>
+<p><span class="tx">那么，这才是翻译为英语句子的概率。</span><span class="ts">02:43</span></p>
+<figure class="shot"><img src="img/P171/kf025.jpg" alt="画面 02:45" loading="lazy"><figcaption>画面 02:45</figcaption></figure>
+<p><span class="tx">在输入是法语句子的条件下，这就是为什么它是一个有条件的语言模型。</span><span class="ts">02:47</span></p>
+<figure class="shot"><img src="img/P171/kf026.jpg" alt="画面 02:49" loading="lazy"><figcaption>画面 02:49</figcaption></figure>
+<p><span class="tx">现在，如果你想把这个模型应用到实际中。</span><span class="ts">02:52</span></p>
+<figure class="shot"><img src="img/P171/kf027.jpg" alt="画面 02:54" loading="lazy"><figcaption>画面 02:54</figcaption></figure>
+<p><span class="tx">把法语的一包话翻译成英语。</span><span class="ts">02:55</span></p>
+<figure class="shot"><img src="img/P171/kf028.jpg" alt="画面 02:57" loading="lazy"><figcaption>画面 02:57</figcaption></figure>
+<p><span class="tx">有了这个法语句子作为输入。</span><span class="ts">02:59</span></p>
+<figure class="shot"><img src="img/P171/kf029.jpg" alt="画面 03:01" loading="lazy"><figcaption>画面 03:01</figcaption></figure>
+<p><span class="tx">模型可能会告诉你。</span><span class="ts">03:03</span></p>
+<p><span class="tx">英语翻译的概率差异。</span><span class="ts">03:06</span></p>
+<p><span class="tx">那么，x 是法语句。</span><span class="ts">03:09</span></p>
+<p><span class="tx">（法语）（简在9月要访问1非。</span><span class="ts">03:12</span></p>
+<p><span class="tx">现在.这会告诉你。</span><span class="ts">03:14</span></p>
+<figure class="shot"><img src="img/P171/kf030.jpg" alt="画面 03:16" loading="lazy"><figcaption>画面 03:16</figcaption></figure>
+<p><span class="tx">法语句不同英语翻译的概率。</span><span class="ts">03:18</span></p>
+<p><span class="tx">你需要的不是随机抽样输出。</span><span class="ts">03:23</span></p>
+<p><span class="tx">如果你从这个分布中取样的话。</span><span class="ts">03:29</span></p>
+<p><span class="tx">P(ylx)，也许某一次你得到的翻译质量很好。</span><span class="ts">03:32</span></p>
+<figure class="shot"><img src="img/P171/kf031.jpg" alt="画面 03:34" loading="lazy"><figcaption>画面 03:34</figcaption></figure>
+<p><span class="tx">简在9月访问非洲。</span><span class="ts">03:37</span></p>
+<p><span class="tx">但是，也许下一次你的翻译就会不一样。</span><span class="ts">03:39</span></p>
+<p><span class="tx">“简将在9月访问非洲州。</span><span class="ts">03:41</span></p>
+<p><span class="tx">听起来有点尴尬，但不是个非常差的翻译。</span><span class="ts">03:43</span></p>
+<figure class="shot"><img src="img/P171/kf032.jpg" alt="画面 03:45" loading="lazy"><figcaption>画面 03:45</figcaption></figure>
+<p><span class="tx">只是不是最好的翻译方式。</span><span class="ts">03:47</span></p>
+<p><span class="tx">有时，偶尔。</span><span class="ts">03:49</span></p>
+<figure class="shot"><img src="img/P171/kf033.jpg" alt="画面 03:49" loading="lazy"><figcaption>画面 03:49</figcaption></figure>
+<figure class="shot"><img src="img/P171/kf034.jpg" alt="画面 03:52" loading="lazy"><figcaption>画面 03:52</figcaption></figure>
+<p><span class="tx">也许只是凑巧了。</span><span class="ts">03:55</span></p>
+<p><span class="tx">有时会合成一个非常糟糕的翻译。</span><span class="ts">03:56</span></p>
+<figure class="shot"><img src="img/P171/kf035.jpg" alt="画面 03:57" loading="lazy"><figcaption>画面 03:57</figcaption></figure>
+<figure class="shot"><img src="img/P171/kf036.jpg" alt="画面 04:00" loading="lazy"><figcaption>画面 04:00</figcaption></figure>
+<p><span class="tx">因此，当你使用这个模型进行机器翻译时。</span><span class="ts">04:01</span></p>
+<figure class="shot"><img src="img/P171/kf037.jpg" alt="画面 04:03" loading="lazy"><figcaption>画面 04:03</figcaption></figure>
+<p><span class="tx">你不是要从这个分布随机抽样。</span><span class="ts">04:05</span></p>
+<figure class="shot"><img src="img/P171/kf038.jpg" alt="画面 04:07" loading="lazy"><figcaption>画面 04:07</figcaption></figure>
+<p><span class="tx">而是找到英语句子 y。</span><span class="ts">04:09</span></p>
+<figure class="shot"><img src="img/P171/kf039.jpg" alt="画面 04:11" loading="lazy"><figcaption>画面 04:11</figcaption></figure>
+<p><span class="tx">使条件概率最大化。</span><span class="ts">04:14</span></p>
+<p><span class="tx">因此在开发机器翻译系统时。</span><span class="ts">04:17</span></p>
+<p><span class="tx">出一个算法找到你需要做的一件事就是给出。</span><span class="ts">04:21</span></p>
+<figure class="shot"><img src="img/P171/kf040.jpg" alt="画面 04:23" loading="lazy"><figcaption>画面 04:23</figcaption></figure>
+<p><span class="tx">y 的值，把它在这里最大化。</span><span class="ts">04:26</span></p>
+<figure class="shot"><img src="img/P171/kf041.jpg" alt="画面 04:28" loading="lazy"><figcaption>画面 04:28</figcaption></figure>
+<p><span class="tx">最常用的算法是 beam search（定向搜索），</span><span class="ts">04:32</span></p>
+<figure class="shot"><img src="img/P171/kf042.jpg" alt="画面 04:34" loading="lazy"><figcaption>画面 04:34</figcaption></figure>
+<p><span class="tx">你在下一个视频中会看到相关内容。</span><span class="ts">04:35</span></p>
+<figure class="shot"><img src="img/P171/kf043.jpg" alt="画面 04:37" loading="lazy"><figcaption>画面 04:37</figcaption></figure>
+<p><span class="tx">你可能在想为什么不用 greedy search（贪婪搜索机制）？那么，什么是 greedy search（贪婪搜索机制）呢？</span><span class="ts">04:40</span></p>
+<figure class="shot"><img src="img/P171/kf044.jpg" alt="画面 04:42" loading="lazy"><figcaption>画面 04:42</figcaption></figure>
+<p><span class="tx">greedysearch（贪婪搜索机制）是计算机科学的一种算法。</span><span class="ts">04:44</span></p>
+<figure class="shot"><img src="img/P171/kf045.jpg" alt="画面 04:46" loading="lazy"><figcaption>画面 04:46</figcaption></figure>
+<p><span class="tx">就是第一个字挑的是可能性最大的单词。</span><span class="ts">04:50</span></p>
+<p><span class="tx">基于你的有条件的语言模型。</span><span class="ts">04:51</span></p>
+<figure class="shot"><img src="img/P171/kf046.jpg" alt="画面 04:53" loading="lazy"><figcaption>画面 04:53</figcaption></figure>
+<p><span class="tx">进入机器翻译模型，选择了第一个单词之后。</span><span class="ts">04:56</span></p>
+<figure class="shot"><img src="img/P171/kf047.jpg" alt="画面 04:58" loading="lazy"><figcaption>画面 04:58</figcaption></figure>
+<p><span class="tx">然后挑出可能性最高的第二个单词。</span><span class="ts">05:02</span></p>
+<figure class="shot"><img src="img/P171/kf048.jpg" alt="画面 05:04" loading="lazy"><figcaption>画面 05:04</figcaption></figure>
+<figure class="shot"><img src="img/P171/kf049.jpg" alt="画面 05:07" loading="lazy"><figcaption>画面 05:07</figcaption></figure>
+<p><span class="tx">（贪婪搜索机制。</span><span class="ts">05:08</span></p>
+<figure class="shot"><img src="img/P171/kf050.jpg" alt="画面 05:10" loading="lazy"><figcaption>画面 05:10</figcaption></figure>
+<p><span class="tx">而且，你真正要的是选择整个序列的单词，y1.y2。</span><span class="ts">05:11</span></p>
+<figure class="shot"><img src="img/P171/kf051.jpg" alt="画面 05:13" loading="lazy"><figcaption>画面 05:13</figcaption></figure>
+<figure class="shot"><img src="img/P171/kf052.jpg" alt="画面 05:19" loading="lazy"><figcaption>画面 05:19</figcaption></figure>
+<p><span class="tx">使整个句子的联合概率最大化。</span><span class="ts">05:22</span></p>
+<p><span class="tx">事实证明，贪婪搜索机制。</span><span class="ts">05:28</span></p>
+<p><span class="tx">就是选出最佳的第一个单词。</span><span class="ts">05:31</span></p>
+<p><span class="tx">在选择后。</span><span class="ts">05:32</span></p>
+<p><span class="tx">试着选出最好的第二个单词。</span><span class="ts">05:35</span></p>
+<p><span class="tx">然后。</span><span class="ts">05:37</span></p>
+<p><span class="tx">试着选出最好的第三个单词。</span><span class="ts">05:38</span></p>
+<p><span class="tx">这种方法真的行不通。</span><span class="ts">05:40</span></p>
+<p><span class="tx">为了证明这一点，让我们考虑以下两个翻译。</span><span class="ts">05:42</span></p>
+<figure class="shot"><img src="img/P171/kf053.jpg" alt="画面 05:44" loading="lazy"><figcaption>画面 05:44</figcaption></figure>
+<figure class="shot"><img src="img/P171/kf054.jpg" alt="画面 05:47" loading="lazy"><figcaption>画面 05:47</figcaption></figure>
+<p><span class="tx">在给定 x 更大时 p(y)是第一个句子的概率。</span><span class="ts">05:51</span></p>
+<figure class="shot"><img src="img/P171/kf055.jpg" alt="画面 05:53" loading="lazy"><figcaption>画面 05:53</figcaption></figure>
+<p><span class="tx">这是一个较好的更简洁的法语翻译。</span><span class="ts">05:57</span></p>
+<figure class="shot"><img src="img/P171/kf056.jpg" alt="画面 05:59" loading="lazy"><figcaption>画面 05:59</figcaption></figure>
+<figure class="shot"><img src="img/P171/kf057.jpg" alt="画面 06:02" loading="lazy"><figcaption>画面 06:02</figcaption></figure>
+<p><span class="tx">但是如果算法选择了“jane is”作为前两个字。</span><span class="ts">06:06</span></p>
+<figure class="shot"><img src="img/P171/kf058.jpg" alt="画面 06:08" loading="lazy"><figcaption>画面 06:08</figcaption></figure>
+<p><span class="tx">因为“going”是一个更常见的英语单词。</span><span class="ts">06:11</span></p>
+<figure class="shot"><img src="img/P171/kf059.jpg" alt="画面 06:13" loading="lazy"><figcaption>画面 06:13</figcaption></figure>
+<p><span class="tx">对于特定的法语输入，“Jane is going,”的可能性。</span><span class="ts">06:15</span></p>
+<figure class="shot"><img src="img/P171/kf060.jpg" alt="画面 06:17" loading="lazy"><figcaption>画面 06:17</figcaption></figure>
+<figure class="shot"><img src="img/P171/kf061.jpg" alt="画面 06:24" loading="lazy"><figcaption>画面 06:24</figcaption></figure>
+<figure class="shot"><img src="img/P171/kf062.jpg" alt="画面 06:29" loading="lazy"><figcaption>画面 06:29</figcaption></figure>
+<p><span class="tx">在前三个单词最大的概率基础上，去选择第三个单词。</span><span class="ts">06:36</span></p>
+<figure class="shot"><img src="img/P171/kf063.jpg" alt="画面 06:38" loading="lazy"><figcaption>画面 06:38</figcaption></figure>
+<p><span class="tx">最后很有可能会选择第二个翻译。</span><span class="ts">06:41</span></p>
+<figure class="shot"><img src="img/P171/kf064.jpg" alt="画面 06:43" loading="lazy"><figcaption>画面 06:43</figcaption></figure>
+<p><span class="tx">但这最终会得出一个不太理想的句子。</span><span class="ts">06:44</span></p>
+<figure class="shot"><img src="img/P171/kf065.jpg" alt="画面 06:46" loading="lazy"><figcaption>画面 06:46</figcaption></figure>
+<p><span class="tx">在这个模型中 y_i 给定 x 时，由 y 的可能性 p 来比较。</span><span class="ts">06:51</span></p>
+<figure class="shot"><img src="img/P171/kf066.jpg" alt="画面 06:53" loading="lazy"><figcaption>画面 06:53</figcaption></figure>
+<figure class="shot"><img src="img/P171/kf067.jpg" alt="画面 06:58" loading="lazy"><figcaption>画面 06:58</figcaption></figure>
+<p><span class="tx">但是这是一个更广泛的现象例子。</span><span class="ts">07:02</span></p>
+<figure class="shot"><img src="img/P171/kf068.jpg" alt="画面 07:04" loading="lazy"><figcaption>画面 07:04</figcaption></figure>
+<p><span class="tx">一直到最后的一个词使联合概率最大化。</span><span class="ts">07:09</span></p>
+<figure class="shot"><img src="img/P171/kf069.jpg" alt="画面 07:11" loading="lazy"><figcaption>画面 07:11</figcaption></figure>
+<p><span class="tx">每次只选一个单词并不总是最好的。</span><span class="ts">07:14</span></p>
+<figure class="shot"><img src="img/P171/kf070.jpg" alt="画面 07:16" loading="lazy"><figcaption>画面 07:16</figcaption></figure>
+<p><span class="tx">当然英语句子中的单词组合总数。</span><span class="ts">07:18</span></p>
+<figure class="shot"><img src="img/P171/kf071.jpg" alt="画面 07:20" loading="lazy"><figcaption>画面 07:20</figcaption></figure>
+<figure class="shot"><img src="img/P171/kf072.jpg" alt="画面 07:24" loading="lazy"><figcaption>画面 07:24</figcaption></figure>
+<p><span class="tx">所以如果你只有1万字的字典，然后你。</span><span class="ts">07:26</span></p>
+<figure class="shot"><img src="img/P171/kf073.jpg" alt="画面 07:28" loading="lazy"><figcaption>画面 07:28</figcaption></figure>
+<figure class="shot"><img src="img/P171/kf074.jpg" alt="画面 07:33" loading="lazy"><figcaption>画面 07:33</figcaption></figure>
+<p><span class="tx">然后有10000的10次方这些可能的句子（句子含有十个单词）。</span><span class="ts">07:36</span></p>
+<figure class="shot"><img src="img/P171/kf075.jpg" alt="画面 07:38" loading="lazy"><figcaption>画面 07:38</figcaption></figure>
+<figure class="shot"><img src="img/P171/kf076.jpg" alt="画面 07:45" loading="lazy"><figcaption>画面 07:45</figcaption></figure>
+<p><span class="tx">所以句子空间的可能性是巨大的。</span><span class="ts">07:48</span></p>
+<p><span class="tx">这就是为什么最常见的事情是使用近似搜索。</span><span class="ts">07:54</span></p>
+<figure class="shot"><img src="img/P171/kf077.jpg" alt="画面 07:56" loading="lazy"><figcaption>画面 07:56</figcaption></figure>
+<figure class="shot"><img src="img/P171/kf078.jpg" alt="画面 08:03" loading="lazy"><figcaption>画面 08:03</figcaption></figure>
+<p><span class="tx">而且，即使它不保证找出 y 使概率最大化。</span><span class="ts">08:12</span></p>
+<figure class="shot"><img src="img/P171/kf079.jpg" alt="画面 08:14" loading="lazy"><figcaption>画面 08:14</figcaption></figure>
+<p><span class="tx">综上所述，在这个视频中。</span><span class="ts">08:19</span></p>
+<p><span class="tx">您看到了如何将机器翻译作为条件语言建模问题来考虑。</span><span class="ts">08:21</span></p>
+<p><span class="tx">但这和早期的语言建模问题的。</span><span class="ts">08:27</span></p>
+<p><span class="tx">一个主要区别是。</span><span class="ts">08:29</span></p>
+<p><span class="tx">相比起随机生成一个句子。</span><span class="ts">08:32</span></p>
+<p><span class="tx">你可能想试着找到最有可能的英语句子。</span><span class="ts">08:35</span></p>
+<p><span class="tx">最有可能的英语翻译。</span><span class="ts">08:38</span></p>
+<p><span class="tx">但一定长度的所有英语句子的集合。</span><span class="ts">08:41</span></p>
+<p><span class="tx">太大，无法详尽地列举出。</span><span class="ts">08:44</span></p>
+<p><span class="tx">所以，我们必须求助于搜索算法。</span><span class="ts">08:48</span></p>
+<p><span class="tx">所以，让我们去到下一个视频。</span><span class="ts">08:52</span></p>
+<p><span class="tx">你将学习定向搜索算法（beamsearch）。</span><span class="ts">08:54</span></p>
+</main>
+<nav class="pager"><a href="P170.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P172.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 119 个带时间戳的段落、79 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P170.html" title="上一讲">↑</a><a href="P172.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

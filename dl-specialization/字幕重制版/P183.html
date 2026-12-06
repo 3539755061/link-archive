@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 183 讲 3.14 Transformer 网络 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程五 序列模型</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 183 讲 3.14 Transformer 网络</h1>
+<p class="lead"><span>课程五 序列模型</span><span>第三周</span><span>13:11</span><span>分 P 183</span><span>230 段</span><span>109 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P182.html">← 上一讲</a><span class="mid">第 183 / 184 讲</span><a class="next" href="P184.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">你们已学过自注意力。</span><span class="ts">00:03</span></p>
+<figure class="shot"><img src="img/P183/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">和多头注意力的相关知识。</span><span class="ts">00:05</span></p>
+<p><span class="tx">现在，我们要运用这些知识。</span><span class="ts">00:08</span></p>
+<p><span class="tx">在本视频中。</span><span class="ts">00:11</span></p>
+<figure class="shot"><img src="img/P183/kf002.jpg" alt="画面 00:13" loading="lazy"><figcaption>画面 00:13</figcaption></figure>
+<p><span class="tx">你们将学到如何。</span><span class="ts">00:14</span></p>
+<p><span class="tx">通过模仿前面视频所见过的注意力机制。</span><span class="ts">00:16</span></p>
+<p><span class="tx">让我们再次使用 Jane。</span><span class="ts">00:22</span></p>
+<p><span class="tx">这个句子及其对应的嵌入来开始这个过程。</span><span class="ts">00:27</span></p>
+<p><span class="tx">我将详述。</span><span class="ts">00:29</span></p>
+<p><span class="tx">把这句话从法语翻译成英语的过程。</span><span class="ts">00:31</span></p>
+<figure class="shot"><img src="img/P183/kf003.jpg" alt="画面 00:31" loading="lazy"><figcaption>画面 00:31</figcaption></figure>
+<p><span class="tx">在句子的开头和结尾。</span><span class="ts">00:34</span></p>
+<p><span class="tx">我分别添加了标记 SOS 和 EOS。</span><span class="ts">00:37</span></p>
+<p><span class="tx">到目前为止。</span><span class="ts">00:40</span></p>
+<p><span class="tx">为了简单起见。</span><span class="ts">00:42</span></p>
+<p><span class="tx">我只谈论。</span><span class="ts">00:43</span></p>
+<p><span class="tx">句子中单词的嵌入。</span><span class="ts">00:45</span></p>
+<p><span class="tx">不过，在许多序列翻译任务中。</span><span class="ts">00:47</span></p>
+<p><span class="tx">我在本例中。</span><span class="ts">00:52</span></p>
+<p><span class="tx">所用的句子开头（SOS）。</span><span class="ts">00:56</span></p>
+<p><span class="tx">和句子结尾（EOS）标识。</span><span class="ts">00:58</span></p>
+<p><span class="tx">也都是非常有用。</span><span class="ts">01:00</span></p>
+<figure class="shot"><img src="img/P183/kf004.jpg" alt="画面 01:05" loading="lazy"><figcaption>画面 01:05</figcaption></figure>
+<p><span class="tx">就是把这些嵌入。</span><span class="ts">01:08</span></p>
+<p><span class="tx">输入到一个具有多头注意力层的编码器中。</span><span class="ts">01:10</span></p>
+<figure class="shot"><img src="img/P183/kf005.jpg" alt="画面 01:10" loading="lazy"><figcaption>画面 01:10</figcaption></figure>
+<p><span class="tx">这正是你们在上一张幻灯片中所看到的。</span><span class="ts">01:13</span></p>
+<figure class="shot"><img src="img/P183/kf006.jpg" alt="画面 01:15" loading="lazy"><figcaption>画面 01:15</figcaption></figure>
+<p><span class="tx">然后，向多头注意力层。</span><span class="ts">01:17</span></p>
+<figure class="shot"><img src="img/P183/kf007.jpg" alt="画面 01:19" loading="lazy"><figcaption>画面 01:19</figcaption></figure>
+<p><span class="tx">输入从嵌入和加权矩阵 W 中。</span><span class="ts">01:22</span></p>
+<p><span class="tx">计算出来的 Q、K 和 V 的值。</span><span class="ts">01:26</span></p>
+<p><span class="tx">该层会生成。</span><span class="ts">01:29</span></p>
+<p><span class="tx">一个能传输到前馈神经网络的矩阵。</span><span class="ts">01:32</span></p>
+<figure class="shot"><img src="img/P183/kf008.jpg" alt="画面 01:34" loading="lazy"><figcaption>画面 01:34</figcaption></figure>
+<p><span class="tx">该网络有助于。</span><span class="ts">01:36</span></p>
+<figure class="shot"><img src="img/P183/kf009.jpg" alt="画面 01:38" loading="lazy"><figcaption>画面 01:38</figcaption></figure>
+<p><span class="tx">确定句子中有哪些有趣的特征。</span><span class="ts">01:39</span></p>
+<p><span class="tx">据 Transformer 的相关文献介绍。</span><span class="ts">01:41</span></p>
+<p><span class="tx">这个编码器要重复进行 N 次这种操作。</span><span class="ts">01:43</span></p>
+<p><span class="tx">其中最常见的是要重复6次。</span><span class="ts">01:48</span></p>
+<p><span class="tx">经过6次编码器的操作后。</span><span class="ts">01:54</span></p>
+<figure class="shot"><img src="img/P183/kf010.jpg" alt="画面 01:56" loading="lazy"><figcaption>画面 01:56</figcaption></figure>
+<p><span class="tx">这个编码器的输出数据会被。</span><span class="ts">01:58</span></p>
+<figure class="shot"><img src="img/P183/kf011.jpg" alt="画面 02:00" loading="lazy"><figcaption>画面 02:00</figcaption></figure>
+<p><span class="tx">输入到一个解码器里。</span><span class="ts">02:01</span></p>
+<p><span class="tx">让我们开始构建这个解码器吧。</span><span class="ts">02:04</span></p>
+<p><span class="tx">解码器的作用。</span><span class="ts">02:07</span></p>
+<figure class="shot"><img src="img/P183/kf012.jpg" alt="画面 02:08" loading="lazy"><figcaption>画面 02:08</figcaption></figure>
+<p><span class="tx">就是输出英语译文。</span><span class="ts">02:10</span></p>
+<p><span class="tx">第一个输出。</span><span class="ts">02:13</span></p>
+<figure class="shot"><img src="img/P183/kf013.jpg" alt="画面 02:15" loading="lazy"><figcaption>画面 02:15</figcaption></figure>
+<p><span class="tx">将是我写在这里的句子开头的标识。</span><span class="ts">02:16</span></p>
+<figure class="shot"><img src="img/P183/kf014.jpg" alt="画面 02:18" loading="lazy"><figcaption>画面 02:18</figcaption></figure>
+<p><span class="tx">无论我们生成的翻译内容是什么。</span><span class="ts">02:19</span></p>
+<p><span class="tx">解码器每一次。</span><span class="ts">02:21</span></p>
+<p><span class="tx">都要输入前几个词。</span><span class="ts">02:25</span></p>
+<p><span class="tx">一旦开始工作。</span><span class="ts">02:28</span></p>
+<p><span class="tx">我们唯一知道的事情。</span><span class="ts">02:30</span></p>
+<figure class="shot"><img src="img/P183/kf015.jpg" alt="画面 02:30" loading="lazy"><figcaption>画面 02:30</figcaption></figure>
+<p><span class="tx">就是翻译将从句子的开头标识开始。</span><span class="ts">02:33</span></p>
+<p><span class="tx">因此,。</span><span class="ts">02:35</span></p>
+<p><span class="tx">要把句子的开头标识即 SOS。</span><span class="ts">02:38</span></p>
+<p><span class="tx">输入多头注意力区块。</span><span class="ts">02:41</span></p>
+<p><span class="tx">便可生成。</span><span class="ts">02:44</span></p>
+<p><span class="tx">多头注意力区块的。</span><span class="ts">02:47</span></p>
+<p><span class="tx">K 和 V 值。</span><span class="ts">02:50</span></p>
+<p><span class="tx">第一个区块的输出可用于生成。</span><span class="ts">02:54</span></p>
+<figure class="shot"><img src="img/P183/kf016.jpg" alt="画面 02:57" loading="lazy"><figcaption>画面 02:57</figcaption></figure>
+<p><span class="tx">下一多头注意力区块的 Q 矩阵。</span><span class="ts">03:01</span></p>
+<figure class="shot"><img src="img/P183/kf017.jpg" alt="画面 03:03" loading="lazy"><figcaption>画面 03:03</figcaption></figure>
+<p><span class="tx">而解码器的输出。</span><span class="ts">03:05</span></p>
+<figure class="shot"><img src="img/P183/kf018.jpg" alt="画面 03:07" loading="lazy"><figcaption>画面 03:07</figcaption></figure>
+<p><span class="tx">则用于生成 K 和 V 值。</span><span class="ts">03:10</span></p>
+<figure class="shot"><img src="img/P183/kf019.jpg" alt="画面 03:12" loading="lazy"><figcaption>画面 03:12</figcaption></figure>
+<p><span class="tx">这就是第二个多头注意力区块的。</span><span class="ts">03:14</span></p>
+<figure class="shot"><img src="img/P183/kf020.jpg" alt="画面 03:16" loading="lazy"><figcaption>画面 03:16</figcaption></figure>
+<p><span class="tx">K 和 V 值。</span><span class="ts">03:18</span></p>
+<p><span class="tx">为什么是这样的构造呢？</span><span class="ts">03:20</span></p>
+<figure class="shot"><img src="img/P183/kf021.jpg" alt="画面 03:20" loading="lazy"><figcaption>画面 03:20</figcaption></figure>
+<p><span class="tx">或许一个直观图可以帮助理解。</span><span class="ts">03:23</span></p>
+<figure class="shot"><img src="img/P183/kf022.jpg" alt="画面 03:25" loading="lazy"><figcaption>画面 03:25</figcaption></figure>
+<p><span class="tx">这里的输入是。</span><span class="ts">03:26</span></p>
+<figure class="shot"><img src="img/P183/kf023.jpg" alt="画面 03:28" loading="lazy"><figcaption>画面 03:28</figcaption></figure>
+<p><span class="tx">到目前为止，你把这句话翻译成什么？</span><span class="ts">03:29</span></p>
+<figure class="shot"><img src="img/P183/kf024.jpg" alt="画面 03:31" loading="lazy"><figcaption>画面 03:31</figcaption></figure>
+<p><span class="tx">会使 query 提出。</span><span class="ts">03:32</span></p>
+<p><span class="tx">这句话的开始是什么？</span><span class="ts">03:34</span></p>
+<figure class="shot"><img src="img/P183/kf025.jpg" alt="画面 03:34" loading="lazy"><figcaption>画面 03:34</figcaption></figure>
+<p><span class="tx">接下来我们要用 k 和 v 中。</span><span class="ts">03:36</span></p>
+<p><span class="tx">提取来自于法文句子的上下文。</span><span class="ts">03:40</span></p>
+<p><span class="tx">并据此尝试决定。</span><span class="ts">03:41</span></p>
+<p><span class="tx">序列中要生成的下一个单词。</span><span class="ts">03:43</span></p>
+<p><span class="tx">是什么。</span><span class="ts">03:45</span></p>
+<p><span class="tx">要结束解码器区块的工作。</span><span class="ts">03:47</span></p>
+<figure class="shot"><img src="img/P183/kf026.jpg" alt="画面 03:49" loading="lazy"><figcaption>画面 03:49</figcaption></figure>
+<p><span class="tx">多头注意力区块。</span><span class="ts">03:51</span></p>
+<p><span class="tx">会将输出值传递到一个前馈神经网络中。</span><span class="ts">03:53</span></p>
+<figure class="shot"><img src="img/P183/kf027.jpg" alt="画面 03:55" loading="lazy"><figcaption>画面 03:55</figcaption></figure>
+<p><span class="tx">解码器区块同样会重复此操作 n 次。</span><span class="ts">03:57</span></p>
+<p><span class="tx">也许是六次。</span><span class="ts">03:59</span></p>
+<figure class="shot"><img src="img/P183/kf028.jpg" alt="画面 04:01" loading="lazy"><figcaption>画面 04:01</figcaption></figure>
+<p><span class="tx">你需要在此过程中从前馈神经网络中提取输出值。</span><span class="ts">04:02</span></p>
+<p><span class="tx">再把输出值传递给输入中。</span><span class="ts">04:04</span></p>
+<figure class="shot"><img src="img/P183/kf029.jpg" alt="画面 04:06" loading="lazy"><figcaption>画面 04:06</figcaption></figure>
+<p><span class="tx">这种操作也要进行六次。</span><span class="ts">04:07</span></p>
+<p><span class="tx">这个神经网络的作用。</span><span class="ts">04:09</span></p>
+<p><span class="tx">是预测句子中的下一个单词。</span><span class="ts">04:11</span></p>
+<p><span class="tx">我们希望。</span><span class="ts">04:14</span></p>
+<p><span class="tx">它将决定英语译文的第一个单词是 Jane。</span><span class="ts">04:17</span></p>
+<figure class="shot"><img src="img/P183/kf030.jpg" alt="画面 04:19" loading="lazy"><figcaption>画面 04:19</figcaption></figure>
+<p><span class="tx">我们要做的是把 Jane 同样传递给输入。</span><span class="ts">04:20</span></p>
+<figure class="shot"><img src="img/P183/kf031.jpg" alt="画面 04:22" loading="lazy"><figcaption>画面 04:22</figcaption></figure>
+<p><span class="tx">并提出。</span><span class="ts">04:27</span></p>
+<figure class="shot"><img src="img/P183/kf032.jpg" alt="画面 04:29" loading="lazy"><figcaption>画面 04:29</figcaption></figure>
+<p><span class="tx">接下来最合适的词是会什么？</span><span class="ts">04:33</span></p>
+<figure class="shot"><img src="img/P183/kf033.jpg" alt="画面 04:35" loading="lazy"><figcaption>画面 04:35</figcaption></figure>
+<p><span class="tx">我们要找到正确的 key 和 value。</span><span class="ts">04:37</span></p>
+<figure class="shot"><img src="img/P183/kf034.jpg" alt="画面 04:39" loading="lazy"><figcaption>画面 04:39</figcaption></figure>
+<p><span class="tx">希望会生成 visits。</span><span class="ts">04:41</span></p>
+<p><span class="tx">然后，我们在此运行这个神经网络，得到了 Afica。</span><span class="ts">04:43</span></p>
+<figure class="shot"><img src="img/P183/kf035.jpg" alt="画面 04:45" loading="lazy"><figcaption>画面 04:45</figcaption></figure>
+<p><span class="tx">再我们将 Africa 传递回输入。</span><span class="ts">04:47</span></p>
+<figure class="shot"><img src="img/P183/kf036.jpg" alt="画面 04:49" loading="lazy"><figcaption>画面 04:49</figcaption></figure>
+<p><span class="tx">以此类推，得出 in。</span><span class="ts">04:52</span></p>
+<figure class="shot"><img src="img/P183/kf037.jpg" alt="画面 04:54" loading="lazy"><figcaption>画面 04:54</figcaption></figure>
+<figure class="shot"><img src="img/P183/kf038.jpg" alt="画面 04:58" loading="lazy"><figcaption>画面 04:58</figcaption></figure>
+<p><span class="tx">在理想状态下，通过这种方法。</span><span class="ts">05:01</span></p>
+<p><span class="tx">就可以生成句子结尾的标识，这时翻译任务便完成了。</span><span class="ts">05:03</span></p>
+<figure class="shot"><img src="img/P183/kf039.jpg" alt="画面 05:05" loading="lazy"><figcaption>画面 05:05</figcaption></figure>
+<p><span class="tx">这就是编码器和解码器区块。</span><span class="ts">05:07</span></p>
+<p><span class="tx">至于它们如何组合。</span><span class="ts">05:09</span></p>
+<figure class="shot"><img src="img/P183/kf040.jpg" alt="画面 05:09" loading="lazy"><figcaption>画面 05:09</figcaption></figure>
+<p><span class="tx">来完成一系列翻译任务。</span><span class="ts">05:11</span></p>
+<figure class="shot"><img src="img/P183/kf041.jpg" alt="画面 05:15" loading="lazy"><figcaption>画面 05:15</figcaption></figure>
+<p><span class="tx">在这种情况下。</span><span class="ts">05:16</span></p>
+<figure class="shot"><img src="img/P183/kf042.jpg" alt="画面 05:18" loading="lazy"><figcaption>画面 05:18</figcaption></figure>
+<p><span class="tx">通过把输入的句子。</span><span class="ts">05:19</span></p>
+<p><span class="tx">翻译成另一种语言的句子。</span><span class="ts">05:21</span></p>
+<p><span class="tx">你们大致清楚了。</span><span class="ts">05:23</span></p>
+<p><span class="tx">神经网络中的注意力。</span><span class="ts">05:26</span></p>
+<p><span class="tx">是如何组合起来进行同步运算的。</span><span class="ts">05:29</span></p>
+<p><span class="tx">不过，除了弄懂 Transformer 架构的主要内容外。</span><span class="ts">05:32</span></p>
+<p><span class="tx">还需变换一些花里胡哨的附内容。</span><span class="ts">05:34</span></p>
+<figure class="shot"><img src="img/P183/kf043.jpg" alt="画面 05:36" loading="lazy"><figcaption>画面 05:36</figcaption></figure>
+<p><span class="tx">让我来简单地逐步变换。</span><span class="ts">05:37</span></p>
+<figure class="shot"><img src="img/P183/kf044.jpg" alt="画面 05:39" loading="lazy"><figcaption>画面 05:39</figcaption></figure>
+<p><span class="tx">这些内容。</span><span class="ts">05:40</span></p>
+<p><span class="tx">使 Transformer 网络工作得更好。</span><span class="ts">05:42</span></p>
+<figure class="shot"><img src="img/P183/kf045.jpg" alt="画面 05:42" loading="lazy"><figcaption>画面 05:42</figcaption></figure>
+<p><span class="tx">首先是输入的位置编码。</span><span class="ts">05:45</span></p>
+<figure class="shot"><img src="img/P183/kf046.jpg" alt="画面 05:47" loading="lazy"><figcaption>画面 05:47</figcaption></figure>
+<p><span class="tx">倘若你回想起自注意力方程式。</span><span class="ts">05:50</span></p>
+<figure class="shot"><img src="img/P183/kf047.jpg" alt="画面 05:52" loading="lazy"><figcaption>画面 05:52</figcaption></figure>
+<p><span class="tx">就明自它可以标识单词的位置。</span><span class="ts">05:53</span></p>
+<figure class="shot"><img src="img/P183/kf048.jpg" alt="画面 05:55" loading="lazy"><figcaption>画面 05:55</figcaption></figure>
+<p><span class="tx">从而指出。</span><span class="ts">05:57</span></p>
+<figure class="shot"><img src="img/P183/kf049.jpg" alt="画面 05:59" loading="lazy"><figcaption>画面 05:59</figcaption></figure>
+<p><span class="tx">这个词是位于句子的句首、句中还是句末？</span><span class="ts">06:00</span></p>
+<figure class="shot"><img src="img/P183/kf050.jpg" alt="画面 06:02" loading="lazy"><figcaption>画面 06:02</figcaption></figure>
+<p><span class="tx">由此可见，单词在句子中的位置。</span><span class="ts">06:03</span></p>
+<p><span class="tx">对于翻译来说至关重要。</span><span class="ts">06:05</span></p>
+<p><span class="tx">对输入元素的位置。</span><span class="ts">06:07</span></p>
+<figure class="shot"><img src="img/P183/kf051.jpg" alt="画面 06:07" loading="lazy"><figcaption>画面 06:07</figcaption></figure>
+<p><span class="tx">进行编码的方式。</span><span class="ts">06:09</span></p>
+<p><span class="tx">是这些正弦和余弦方程式的组合。</span><span class="ts">06:12</span></p>
+<figure class="shot"><img src="img/P183/kf052.jpg" alt="画面 06:14" loading="lazy"><figcaption>画面 06:14</figcaption></figure>
+<p><span class="tx">例如，假设你的词嵌入。</span><span class="ts">06:18</span></p>
+<p><span class="tx">是一个具有四个值的向量。</span><span class="ts">06:20</span></p>
+<figure class="shot"><img src="img/P183/kf053.jpg" alt="画面 06:22" loading="lazy"><figcaption>画面 06:22</figcaption></figure>
+<p><span class="tx">在这种情况下。</span><span class="ts">06:25</span></p>
+<figure class="shot"><img src="img/P183/kf054.jpg" alt="画面 06:27" loading="lazy"><figcaption>画面 06:27</figcaption></figure>
+<p><span class="tx">这个词嵌入的维度 D 是4。</span><span class="ts">06:28</span></p>
+<p><span class="tx">其他向量分别是 x1。</span><span class="ts">06:33</span></p>
+<figure class="shot"><img src="img/P183/kf055.jpg" alt="画面 06:35" loading="lazy"><figcaption>画面 06:35</figcaption></figure>
+<p><span class="tx">这些是四维向量。</span><span class="ts">06:38</span></p>
+<p><span class="tx">在本例中。</span><span class="ts">06:41</span></p>
+<p><span class="tx">也是四维的。</span><span class="ts">06:46</span></p>
+<figure class="shot"><img src="img/P183/kf056.jpg" alt="画面 06:48" loading="lazy"><figcaption>画面 06:48</figcaption></figure>
+<p><span class="tx">我把这个位置嵌入。</span><span class="ts">06:49</span></p>
+<p><span class="tx">称为 P1。</span><span class="ts">06:52</span></p>
+<p><span class="tx">它代表了 pos 下面这个方程中。</span><span class="ts">06:56</span></p>
+<p><span class="tx">单词 Jane 的位置嵌入。</span><span class="ts">06:59</span></p>
+<figure class="shot"><img src="img/P183/kf057.jpg" alt="画面 07:01" loading="lazy"><figcaption>画面 07:01</figcaption></figure>
+<p><span class="tx">position 表示该词的数字位置。</span><span class="ts">07:04</span></p>
+<figure class="shot"><img src="img/P183/kf058.jpg" alt="画面 07:06" loading="lazy"><figcaption>画面 07:06</figcaption></figure>
+<p><span class="tx">就单词 Jane 而言，其 pos 等于1。</span><span class="ts">07:08</span></p>
+<p><span class="tx">这里的 i（如图所示。</span><span class="ts">07:16</span></p>
+<p><span class="tx">是指编码的不同维度。</span><span class="ts">07:19</span></p>
+<p><span class="tx">与第一个元素对应的等于0。</span><span class="ts">07:23</span></p>
+<figure class="shot"><img src="img/P183/kf059.jpg" alt="画面 07:25" loading="lazy"><figcaption>画面 07:25</figcaption></figure>
+<p><span class="tx">这个元素 i 也可以是。</span><span class="ts">07:28</span></p>
+<p><span class="tx">因为 pos 和都是变量。</span><span class="ts">07:35</span></p>
+<figure class="shot"><img src="img/P183/kf060.jpg" alt="画面 07:37" loading="lazy"><figcaption>画面 07:37</figcaption></figure>
+<p><span class="tx">在下面的这些方程式中。</span><span class="ts">07:39</span></p>
+<figure class="shot"><img src="img/P183/kf061.jpg" alt="画面 07:41" loading="lazy"><figcaption>画面 07:41</figcaption></figure>
+<p><span class="tx">pos 指单词的位置。</span><span class="ts">07:42</span></p>
+<p><span class="tx">可以从0到3。</span><span class="ts">07:45</span></p>
+<figure class="shot"><img src="img/P183/kf062.jpg" alt="画面 07:47" loading="lazy"><figcaption>画面 07:47</figcaption></figure>
+<p><span class="tx">d=4是指这个向量的维度。</span><span class="ts">07:49</span></p>
+<p><span class="tx">含有正弦和余弦函数的位置编码的目的是。</span><span class="ts">07:54</span></p>
+<figure class="shot"><img src="img/P183/kf063.jpg" alt="画面 07:56" loading="lazy"><figcaption>画面 07:56</figcaption></figure>
+<p><span class="tx">创建一个独一无二的位置编码向量。</span><span class="ts">07:58</span></p>
+<figure class="shot"><img src="img/P183/kf064.jpg" alt="画面 08:00" loading="lazy"><figcaption>画面 08:00</figcaption></figure>
+<p><span class="tx">每一个单词的向量都是唯一的。</span><span class="ts">08:02</span></p>
+<figure class="shot"><img src="img/P183/kf065.jpg" alt="画面 08:04" loading="lazy"><figcaption>画面 08:04</figcaption></figure>
+<p><span class="tx">向量 P3编码了 lAfrique 的位置。</span><span class="ts">08:06</span></p>
+<figure class="shot"><img src="img/P183/kf066.jpg" alt="画面 08:08" loading="lazy"><figcaption>画面 08:08</figcaption></figure>
+<p><span class="tx">第三个单词也有四个值。</span><span class="ts">08:13</span></p>
+<figure class="shot"><img src="img/P183/kf067.jpg" alt="画面 08:15" loading="lazy"><figcaption>画面 08:15</figcaption></figure>
+<p><span class="tx">但与对第一个单词 Jane。</span><span class="ts">08:17</span></p>
+<figure class="shot"><img src="img/P183/kf068.jpg" alt="画面 08:19" loading="lazy"><figcaption>画面 08:19</figcaption></figure>
+<p><span class="tx">的位置进行编码的四个值有所不同。</span><span class="ts">08:20</span></p>
+<figure class="shot"><img src="img/P183/kf069.jpg" alt="画面 08:22" loading="lazy"><figcaption>画面 08:22</figcaption></figure>
+<p><span class="tx">这是正弦和余弦曲线的样子。</span><span class="ts">08:23</span></p>
+<figure class="shot"><img src="img/P183/kf070.jpg" alt="画面 08:25" loading="lazy"><figcaption>画面 08:25</figcaption></figure>
+<p><span class="tx">由于下面方程式中的项和分母。</span><span class="ts">08:36</span></p>
+<p><span class="tx">嘬终等于0。</span><span class="ts">08:39</span></p>
+<p><span class="tx">我们就会得到正弦曲线。</span><span class="ts">08:45</span></p>
+<figure class="shot"><img src="img/P183/kf071.jpg" alt="画面 08:47" loading="lazy"><figcaption>画面 08:47</figcaption></figure>
+<p><span class="tx">会有对应的余弦曲线。</span><span class="ts">08:52</span></p>
+<p><span class="tx">相位差9度。</span><span class="ts">08:58</span></p>
+<figure class="shot"><img src="img/P183/kf072.jpg" alt="画面 09:00" loading="lazy"><figcaption>画面 09:00</figcaption></figure>
+<p><span class="tx">当 i=2时，会得到低频正弦波。</span><span class="ts">09:02</span></p>
+<figure class="shot"><img src="img/P183/kf073.jpg" alt="画面 09:04" loading="lazy"><figcaption>画面 09:04</figcaption></figure>
+<p><span class="tx">而当 i=3时。</span><span class="ts">09:09</span></p>
+<figure class="shot"><img src="img/P183/kf074.jpg" alt="画面 09:11" loading="lazy"><figcaption>画面 09:11</figcaption></figure>
+<p><span class="tx">会得到相应的余弦曲线。</span><span class="ts">09:13</span></p>
+<p><span class="tx">就位置1而言。</span><span class="ts">09:19</span></p>
+<figure class="shot"><img src="img/P183/kf075.jpg" alt="画面 09:21" loading="lazy"><figcaption>画面 09:21</figcaption></figure>
+<p><span class="tx">要读取该位置的值来填充这里的四个值（如图所示。</span><span class="ts">09:25</span></p>
+<figure class="shot"><img src="img/P183/kf076.jpg" alt="画面 09:27" loading="lazy"><figcaption>画面 09:27</figcaption></figure>
+<p><span class="tx">不同的单词。</span><span class="ts">09:29</span></p>
+<p><span class="tx">在句中有不同的位置。</span><span class="ts">09:31</span></p>
+<figure class="shot"><img src="img/P183/kf077.jpg" alt="画面 09:31" loading="lazy"><figcaption>画面 09:31</figcaption></figure>
+<p><span class="tx">比如现在水平轴上的位置数是3。</span><span class="ts">09:33</span></p>
+<p><span class="tx">就会有不同的一组值。</span><span class="ts">09:35</span></p>
+<figure class="shot"><img src="img/P183/kf078.jpg" alt="画面 09:37" loading="lazy"><figcaption>画面 09:37</figcaption></figure>
+<p><span class="tx">请注意，前两个值非常相似。</span><span class="ts">09:38</span></p>
+<p><span class="tx">因为它们的高度大致相同。</span><span class="ts">09:40</span></p>
+<figure class="shot"><img src="img/P183/kf079.jpg" alt="画面 09:42" loading="lazy"><figcaption>画面 09:42</figcaption></figure>
+<p><span class="tx">通过使用这些多重正弦和余弦函数。</span><span class="ts">09:43</span></p>
+<figure class="shot"><img src="img/P183/kf080.jpg" alt="画面 09:45" loading="lazy"><figcaption>画面 09:45</figcaption></figure>
+<p><span class="tx">再看看这四个值。</span><span class="ts">09:46</span></p>
+<figure class="shot"><img src="img/P183/kf081.jpg" alt="画面 09:48" loading="lazy"><figcaption>画面 09:48</figcaption></figure>
+<p><span class="tx">就可以看出 P3和 P1有着不同的向量。</span><span class="ts">09:49</span></p>
+<p><span class="tx">由于位置编码 P1。</span><span class="ts">09:53</span></p>
+<figure class="shot"><img src="img/P183/kf082.jpg" alt="画面 09:55" loading="lazy"><figcaption>画面 09:55</figcaption></figure>
+<p><span class="tx">是直接添加到 X1输入的。</span><span class="ts">09:58</span></p>
+<p><span class="tx">因此。</span><span class="ts">10:02</span></p>
+<p><span class="tx">单词的向量。</span><span class="ts">10:06</span></p>
+<p><span class="tx">也受到单词在句中位置的影响。</span><span class="ts">10:08</span></p>
+<p><span class="tx">除了把位置编码。</span><span class="ts">10:12</span></p>
+<p><span class="tx">添加到嵌入外?。</span><span class="ts">10:15</span></p>
+<figure class="shot"><img src="img/P183/kf083.jpg" alt="画面 10:17" loading="lazy"><figcaption>画面 10:17</figcaption></figure>
+<p><span class="tx">还可以利用残差连接。</span><span class="ts">10:18</span></p>
+<p><span class="tx">将它们传递到网络中。</span><span class="ts">10:19</span></p>
+<figure class="shot"><img src="img/P183/kf084.jpg" alt="画面 10:21" loading="lazy"><figcaption>画面 10:21</figcaption></figure>
+<p><span class="tx">这些残差连接。</span><span class="ts">10:22</span></p>
+<figure class="shot"><img src="img/P183/kf085.jpg" alt="画面 10:24" loading="lazy"><figcaption>画面 10:24</figcaption></figure>
+<p><span class="tx">与你们之前在 ResNet 中看到的类似。</span><span class="ts">10:25</span></p>
+<figure class="shot"><img src="img/P183/kf086.jpg" alt="画面 10:27" loading="lazy"><figcaption>画面 10:27</figcaption></figure>
+<p><span class="tx">在这种情况下。</span><span class="ts">10:28</span></p>
+<p><span class="tx">它们的目的是通过整个架构传递位置信息。</span><span class="ts">10:30</span></p>
+<figure class="shot"><img src="img/P183/kf087.jpg" alt="画面 10:32" loading="lazy"><figcaption>画面 10:32</figcaption></figure>
+<p><span class="tx">除了位置编码外！</span><span class="ts">10:34</span></p>
+<figure class="shot"><img src="img/P183/kf088.jpg" alt="画面 10:36" loading="lazy"><figcaption>画面 10:36</figcaption></figure>
+<p><span class="tx">还使用一个称为 Add&amp;Norm 层。</span><span class="ts">10:38</span></p>
+<p><span class="tx">它非常类似于。</span><span class="ts">10:40</span></p>
+<figure class="shot"><img src="img/P183/kf089.jpg" alt="画面 10:42" loading="lazy"><figcaption>画面 10:42</figcaption></figure>
+<p><span class="tx">就本视频而言。</span><span class="ts">10:44</span></p>
+<p><span class="tx">请不用担心这些区别。</span><span class="ts">10:46</span></p>
+<p><span class="tx">只要把它视为。</span><span class="ts">10:47</span></p>
+<p><span class="tx">它可以加快我们的学习速度。</span><span class="ts">10:52</span></p>
+<figure class="shot"><img src="img/P183/kf090.jpg" alt="画面 10:54" loading="lazy"><figcaption>画面 10:54</figcaption></figure>
+<p><span class="tx">在整个架构中。</span><span class="ts">10:56</span></p>
+<figure class="shot"><img src="img/P183/kf091.jpg" alt="画面 11:00" loading="lazy"><figcaption>画面 11:00</figcaption></figure>
+<p><span class="tx">最后，就解码器区块的输出而言。</span><span class="ts">11:01</span></p>
+<figure class="shot"><img src="img/P183/kf092.jpg" alt="画面 11:03" loading="lazy"><figcaption>画面 11:03</figcaption></figure>
+<p><span class="tx">实际上还存在一个线性层。</span><span class="ts">11:05</span></p>
+<figure class="shot"><img src="img/P183/kf093.jpg" alt="画面 11:07" loading="lazy"><figcaption>画面 11:07</figcaption></figure>
+<p><span class="tx">每次只能预测一个单词。</span><span class="ts">11:09</span></p>
+<p><span class="tx">俏若你阅读了。</span><span class="ts">11:12</span></p>
+<p><span class="tx">你可能听说过。</span><span class="ts">11:16</span></p>
+<p><span class="tx">种所谓的掩码多头注意力机制。</span><span class="ts">11:19</span></p>
+<p><span class="tx">你可以在这里看到它（如图所示。</span><span class="ts">11:22</span></p>
+<p><span class="tx">只有在用一个正确的法英翻译数据集。</span><span class="ts">11:24</span></p>
+<figure class="shot"><img src="img/P183/kf094.jpg" alt="画面 11:24" loading="lazy"><figcaption>画面 11:24</figcaption></figure>
+<figure class="shot"><img src="img/P183/kf095.jpg" alt="画面 11:28" loading="lazy"><figcaption>画面 11:28</figcaption></figure>
+<p><span class="tx">才能显示出掩码多头注意力机制。</span><span class="ts">11:29</span></p>
+<figure class="shot"><img src="img/P183/kf096.jpg" alt="画面 11:31" loading="lazy"><figcaption>画面 11:31</figcaption></figure>
+<p><span class="tx">的重要性。</span><span class="ts">11:32</span></p>
+<figure class="shot"><img src="img/P183/kf097.jpg" alt="画面 11:34" loading="lazy"><figcaption>画面 11:34</figcaption></figure>
+<p><span class="tx">前面我们介绍了。</span><span class="ts">11:36</span></p>
+<p><span class="tx">Transformer 网络如何一次预测一个单词。</span><span class="ts">11:38</span></p>
+<figure class="shot"><img src="img/P183/kf098.jpg" alt="画面 11:40" loading="lazy"><figcaption>画面 11:40</figcaption></figure>
+<p><span class="tx">那么，掩码多头注意力机制是如何训练的呢?&gt;。</span><span class="ts">11:42</span></p>
+<p><span class="tx">假设你的数据集。</span><span class="ts">11:44</span></p>
+<figure class="shot"><img src="img/P183/kf099.jpg" alt="画面 11:46" loading="lazy"><figcaption>画面 11:46</figcaption></figure>
+<figure class="shot"><img src="img/P183/kf100.jpg" alt="画面 11:49" loading="lazy"><figcaption>画面 11:49</figcaption></figure>
+<p><span class="tx">在训练时。</span><span class="ts">11:53</span></p>
+<p><span class="tx">你需要访问完整的正确英语译文。</span><span class="ts">11:55</span></p>
+<figure class="shot"><img src="img/P183/kf101.jpg" alt="画面 11:57" loading="lazy"><figcaption>画面 11:57</figcaption></figure>
+<p><span class="tx">正确的输出和正确的输入。</span><span class="ts">11:58</span></p>
+<figure class="shot"><img src="img/P183/kf102.jpg" alt="画面 12:00" loading="lazy"><figcaption>画面 12:00</figcaption></figure>
+<p><span class="tx">由于数据集中含有完整的、正确的译文输出。</span><span class="ts">12:03</span></p>
+<figure class="shot"><img src="img/P183/kf103.jpg" alt="画面 12:05" loading="lazy"><figcaption>画面 12:05</figcaption></figure>
+<p><span class="tx">因此在测试过程中。</span><span class="ts">12:07</span></p>
+<p><span class="tx">你不需要一次生成一个译文。</span><span class="ts">12:09</span></p>
+<figure class="shot"><img src="img/P183/kf104.jpg" alt="画面 12:11" loading="lazy"><figcaption>画面 12:11</figcaption></figure>
+<p><span class="tx">相反。</span><span class="ts">12:12</span></p>
+<p><span class="tx">卡 s 掩码的作用。</span><span class="ts">12:14</span></p>
+<figure class="shot"><img src="img/P183/kf105.jpg" alt="画面 12:14" loading="lazy"><figcaption>画面 12:14</figcaption></figure>
+<p><span class="tx">是屏蔽句子的最后部分。</span><span class="ts">12:16</span></p>
+<p><span class="tx">卡 s 以便模拟网络在测试时。</span><span class="ts">12:19</span></p>
+<p><span class="tx">需要做出的预测。</span><span class="ts">12:21</span></p>
+<p><span class="tx">换句话说。</span><span class="ts">12:23</span></p>
+<p><span class="tx">掩码多头注意力机制的工作。</span><span class="ts">12:24</span></p>
+<p><span class="tx">就是先反复伴装。</span><span class="ts">12:28</span></p>
+<p><span class="tx">网络已经做出了翻译。</span><span class="ts">12:30</span></p>
+<figure class="shot"><img src="img/P183/kf106.jpg" alt="画面 12:32" loading="lazy"><figcaption>画面 12:32</figcaption></figure>
+<p><span class="tx">然后翻译前面几个词。</span><span class="ts">12:34</span></p>
+<p><span class="tx">屏蔽余下的词。</span><span class="ts">12:37</span></p>
+<figure class="shot"><img src="img/P183/kf107.jpg" alt="画面 12:39" loading="lazy"><figcaption>画面 12:39</figcaption></figure>
+<p><span class="tx">查看前面的部分是否翻译很不错。</span><span class="ts">12:42</span></p>
+<figure class="shot"><img src="img/P183/kf108.jpg" alt="画面 12:44" loading="lazy"><figcaption>画面 12:44</figcaption></figure>
+<p><span class="tx">再看看新网络是香可以准确地。</span><span class="ts">12:45</span></p>
+<figure class="shot"><img src="img/P183/kf109.jpg" alt="画面 12:47" loading="lazy"><figcaption>画面 12:47</figcaption></figure>
+<p><span class="tx">预测出序列中下一个单词的含义。</span><span class="ts">12:49</span></p>
+<p><span class="tx">虽说还有许多细节。</span><span class="ts">12:52</span></p>
+<p><span class="tx">有待了解。</span><span class="ts">12:54</span></p>
+<p><span class="tx">但你已对 Transformer 网络的主要组成部分。</span><span class="ts">12:57</span></p>
+<p><span class="tx">有了很好的认识。</span><span class="ts">12:59</span></p>
+<p><span class="tx">因此在做本周练习时。</span><span class="ts">13:01</span></p>
+<p><span class="tx">请多多使用所学知识。</span><span class="ts">13:04</span></p>
+<p><span class="tx">因为只有活学活用。</span><span class="ts">13:06</span></p>
+<p><span class="tx">才能对知识有更深刻的理解。</span><span class="ts">13:09</span></p>
+</main>
+<nav class="pager"><a href="P182.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P184.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 230 个带时间戳的段落、109 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P182.html" title="上一讲">↑</a><a href="P184.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

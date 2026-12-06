@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 178 讲 3.9 语音识别 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程五 序列模型</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 178 讲 3.9 语音识别</h1>
+<p class="lead"><span>课程五 序列模型</span><span>第三周</span><span>8:54</span><span>分 P 178</span><span>130 段</span><span>82 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P177.html">← 上一讲</a><span class="mid">第 178 / 184 讲</span><a class="next" href="P179.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">序列到序列模型的其中一个激动人心的进展。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P178/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">是非常准确的语音识别的出现。</span><span class="ts">00:04</span></p>
+<figure class="shot"><img src="img/P178/kf002.jpg" alt="画面 00:06" loading="lazy"><figcaption>画面 00:06</figcaption></figure>
+<p><span class="tx">我们的课程接近尾声。</span><span class="ts">00:09</span></p>
+<p><span class="tx">我想借几个视频来介绍一下。</span><span class="ts">00:11</span></p>
+<p><span class="tx">序列到序列模型是如何运用到声音数据的（例如语音。</span><span class="ts">00:14</span></p>
+<p><span class="tx">那么什么是语音识别呢？</span><span class="ts">00:20</span></p>
+<figure class="shot"><img src="img/P178/kf003.jpg" alt="画面 00:22" loading="lazy"><figcaption>画面 00:22</figcaption></figure>
+<p><span class="tx">给定一个声音片段×。</span><span class="ts">00:23</span></p>
+<p><span class="tx">你的任务是自动找出相应的文字 y。</span><span class="ts">00:25</span></p>
+<figure class="shot"><img src="img/P178/kf004.jpg" alt="画面 00:27" loading="lazy"><figcaption>画面 00:27</figcaption></figure>
+<p><span class="tx">那么你对一个声音片段。</span><span class="ts">00:32</span></p>
+<p><span class="tx">这样作图表示。</span><span class="ts">00:33</span></p>
+<figure class="shot"><img src="img/P178/kf005.jpg" alt="画面 00:34" loading="lazy"><figcaption>画面 00:34</figcaption></figure>
+<p><span class="tx">横坐标是时间轴。</span><span class="ts">00:35</span></p>
+<p><span class="tx">麦克风的作用是测量气压的微小变化。</span><span class="ts">00:38</span></p>
+<figure class="shot"><img src="img/P178/kf006.jpg" alt="画面 00:40" loading="lazy"><figcaption>画面 00:40</figcaption></figure>
+<p><span class="tx">现在你之所以听到我的声音。</span><span class="ts">00:44</span></p>
+<figure class="shot"><img src="img/P178/kf007.jpg" alt="画面 00:46" loading="lazy"><figcaption>画面 00:46</figcaption></figure>
+<p><span class="tx">是因为你的耳朵探测到。</span><span class="ts">00:47</span></p>
+<p><span class="tx">由扬声器或耳机生成的微小的气压变化。</span><span class="ts">00:51</span></p>
+<figure class="shot"><img src="img/P178/kf008.jpg" alt="画面 00:53" loading="lazy"><figcaption>画面 00:53</figcaption></figure>
+<p><span class="tx">这种音频图是用气压对时间作图。</span><span class="ts">00:56</span></p>
+<figure class="shot"><img src="img/P178/kf009.jpg" alt="画面 00:58" loading="lazy"><figcaption>画面 00:58</figcaption></figure>
+<p><span class="tx">如果这段声频片段是我在说。</span><span class="ts">01:02</span></p>
+<figure class="shot"><img src="img/P178/kf010.jpg" alt="画面 01:04" loading="lazy"><figcaption>画面 01:04</figcaption></figure>
+<p><span class="tx">那只飞快的棕色狐狸。</span><span class="ts">01:07</span></p>
+<p><span class="tx">那么语音识别算法就可以用个声频片段作为输入然后输出对应文本。</span><span class="ts">01:09</span></p>
+<figure class="shot"><img src="img/P178/kf011.jpg" alt="画面 01:11" loading="lazy"><figcaption>画面 01:11</figcaption></figure>
+<p><span class="tx">即使人的耳朵也不处理原始的声波形式。</span><span class="ts">01:15</span></p>
+<figure class="shot"><img src="img/P178/kf012.jpg" alt="画面 01:17" loading="lazy"><figcaption>画面 01:17</figcaption></figure>
+<p><span class="tx">人的耳朵有生理结构。</span><span class="ts">01:19</span></p>
+<p><span class="tx">能够测量不同频率的强度。</span><span class="ts">01:22</span></p>
+<figure class="shot"><img src="img/P178/kf013.jpg" alt="画面 01:22" loading="lazy"><figcaption>画面 01:22</figcaption></figure>
+<p><span class="tx">所以一个常见的声频数据的预处理步骤是。</span><span class="ts">01:26</span></p>
+<figure class="shot"><img src="img/P178/kf014.jpg" alt="画面 01:28" loading="lazy"><figcaption>画面 01:28</figcaption></figure>
+<p><span class="tx">用声频片段生成一个频谱图。</span><span class="ts">01:30</span></p>
+<figure class="shot"><img src="img/P178/kf015.jpg" alt="画面 01:32" loading="lazy"><figcaption>画面 01:32</figcaption></figure>
+<p><span class="tx">这个图里横坐标是时间。</span><span class="ts">01:35</span></p>
+<figure class="shot"><img src="img/P178/kf016.jpg" alt="画面 01:37" loading="lazy"><figcaption>画面 01:37</figcaption></figure>
+<p><span class="tx">纵坐标是频率。</span><span class="ts">01:40</span></p>
+<p><span class="tx">不同颜色的深浅表示能量大小。</span><span class="ts">01:43</span></p>
+<p><span class="tx">在不同的时间、不同的频率下，音量大小是多少？</span><span class="ts">01:47</span></p>
+<figure class="shot"><img src="img/P178/kf017.jpg" alt="画面 01:49" loading="lazy"><figcaption>画面 01:49</figcaption></figure>
+<p><span class="tx">这种频谱图。</span><span class="ts">01:52</span></p>
+<figure class="shot"><img src="img/P178/kf018.jpg" alt="画面 01:54" loading="lazy"><figcaption>画面 01:54</figcaption></figure>
+<figure class="shot"><img src="img/P178/kf019.jpg" alt="画面 01:58" loading="lazy"><figcaption>画面 01:58</figcaption></figure>
+<p><span class="tx">是常用的。</span><span class="ts">01:59</span></p>
+<figure class="shot"><img src="img/P178/kf020.jpg" alt="画面 02:01" loading="lazy"><figcaption>画面 02:01</figcaption></figure>
+<p><span class="tx">把音频输入到算法之前的预处理步骤。</span><span class="ts">02:02</span></p>
+<figure class="shot"><img src="img/P178/kf021.jpg" alt="画面 02:04" loading="lazy"><figcaption>画面 02:04</figcaption></figure>
+<p><span class="tx">这种预处理步骤也与人耳的一个计算步骤非常相似。</span><span class="ts">02:07</span></p>
+<figure class="shot"><img src="img/P178/kf022.jpg" alt="画面 02:09" loading="lazy"><figcaption>画面 02:09</figcaption></figure>
+<p><span class="tx">语音识别的其中一个最激动人心的趋势是。</span><span class="ts">02:13</span></p>
+<figure class="shot"><img src="img/P178/kf023.jpg" alt="画面 02:15" loading="lazy"><figcaption>画面 02:15</figcaption></figure>
+<p><span class="tx">以前。</span><span class="ts">02:19</span></p>
+<p><span class="tx">语音识别系统的构建是基于音素。</span><span class="ts">02:20</span></p>
+<figure class="shot"><img src="img/P178/kf024.jpg" alt="画面 02:22" loading="lazy"><figcaption>画面 02:22</figcaption></figure>
+<p><span class="tx">我想说，那是手工设计的细胞基本单元。</span><span class="ts">02:28</span></p>
+<figure class="shot"><img src="img/P178/kf025.jpg" alt="画面 02:30" loading="lazy"><figcaption>画面 02:30</figcaption></figure>
+<p><span class="tx">"飞快的棕色狐狸?用音素表示。</span><span class="ts">02:32</span></p>
+<figure class="shot"><img src="img/P178/kf026.jpg" alt="画面 02:34" loading="lazy"><figcaption>画面 02:34</figcaption></figure>
+<p><span class="tx">我要简化一下。</span><span class="ts">02:35</span></p>
+<figure class="shot"><img src="img/P178/kf027.jpg" alt="画面 02:37" loading="lazy"><figcaption>画面 02:37</figcaption></figure>
+<p><span class="tx">语言学家写下这些基本的声音单元。</span><span class="ts">02:43</span></p>
+<figure class="shot"><img src="img/P178/kf028.jpg" alt="画面 02:45" loading="lazy"><figcaption>画面 02:45</figcaption></figure>
+<p><span class="tx">并尝试把语言拆分为这些基本的声音单元。</span><span class="ts">02:47</span></p>
+<figure class="shot"><img src="img/P178/kf029.jpg" alt="画面 02:49" loading="lazy"><figcaption>画面 02:49</figcaption></figure>
+<p><span class="tx">“棕色的”这些那么。</span><span class="ts">02:51</span></p>
+<p><span class="tx">不是用更复杂的符号写的官方音素。</span><span class="ts">02:53</span></p>
+<figure class="shot"><img src="img/P178/kf030.jpg" alt="画面 02:53" loading="lazy"><figcaption>画面 02:53</figcaption></figure>
+<p><span class="tx">但语言学家假设。</span><span class="ts">02:58</span></p>
+<figure class="shot"><img src="img/P178/kf031.jpg" alt="画面 03:00" loading="lazy"><figcaption>画面 03:00</figcaption></figure>
+<p><span class="tx">用音素（声音的基本单元）来表示音频。</span><span class="ts">03:03</span></p>
+<p><span class="tx">是语音识别的最佳方式。</span><span class="ts">03:05</span></p>
+<figure class="shot"><img src="img/P178/kf032.jpg" alt="画面 03:07" loading="lazy"><figcaption>画面 03:07</figcaption></figure>
+<p><span class="tx">然而，用端到端的深度学习。</span><span class="ts">03:09</span></p>
+<p><span class="tx">我们发现用音素表示声音不再是必要的。</span><span class="ts">03:11</span></p>
+<figure class="shot"><img src="img/P178/kf033.jpg" alt="画面 03:13" loading="lazy"><figcaption>画面 03:13</figcaption></figure>
+<p><span class="tx">你可以开发一个系统，输入一个音频片段。</span><span class="ts">03:16</span></p>
+<figure class="shot"><img src="img/P178/kf034.jpg" alt="画面 03:18" loading="lazy"><figcaption>画面 03:18</figcaption></figure>
+<p><span class="tx">并直接输出文字而不需要使用像这样的手工设计的表示方法。</span><span class="ts">03:21</span></p>
+<figure class="shot"><img src="img/P178/kf035.jpg" alt="画面 03:23" loading="lazy"><figcaption>画面 03:23</figcaption></figure>
+<p><span class="tx">使这成为可能的事情之一是要更大的数据集。</span><span class="ts">03:28</span></p>
+<figure class="shot"><img src="img/P178/kf036.jpg" alt="画面 03:30" loading="lazy"><figcaption>画面 03:30</figcaption></figure>
+<p><span class="tx">语音识别的学术数据集可能是300小时长在学术界。</span><span class="ts">03:34</span></p>
+<figure class="shot"><img src="img/P178/kf037.jpg" alt="画面 03:36" loading="lazy"><figcaption>画面 03:36</figcaption></figure>
+<p><span class="tx">3000小时的音频数据集将被认为是合理的大小。</span><span class="ts">03:44</span></p>
+<figure class="shot"><img src="img/P178/kf038.jpg" alt="画面 03:46" loading="lazy"><figcaption>画面 03:46</figcaption></figure>
+<p><span class="tx">很多研究。</span><span class="ts">03:50</span></p>
+<p><span class="tx">很多学术论文，是基于上干个小时的数据集的。</span><span class="ts">03:51</span></p>
+<figure class="shot"><img src="img/P178/kf039.jpg" alt="画面 03:53" loading="lazy"><figcaption>画面 03:53</figcaption></figure>
+<p><span class="tx">但是，最好的商业性的系统是在。</span><span class="ts">03:57</span></p>
+<figure class="shot"><img src="img/P178/kf040.jpg" alt="画面 03:59" loading="lazy"><figcaption>画面 03:59</figcaption></figure>
+<p><span class="tx">超过1万小时有时超过10万小时的音频数据集上训练的。</span><span class="ts">04:00</span></p>
+<figure class="shot"><img src="img/P178/kf041.jpg" alt="画面 04:02" loading="lazy"><figcaption>画面 04:02</figcaption></figure>
+<p><span class="tx">而且，音频数据集还会越来越大。</span><span class="ts">04:05</span></p>
+<figure class="shot"><img src="img/P178/kf042.jpg" alt="画面 04:07" loading="lazy"><figcaption>画面 04:07</figcaption></figure>
+<p><span class="tx">和深度学习算法。</span><span class="ts">04:13</span></p>
+<figure class="shot"><img src="img/P178/kf043.jpg" alt="画面 04:13" loading="lazy"><figcaption>画面 04:13</figcaption></figure>
+<p><span class="tx">很大地推动语音识别地进步。</span><span class="ts">04:16</span></p>
+<p><span class="tx">那么，如何开发一个语音识别系统呢。</span><span class="ts">04:19</span></p>
+<figure class="shot"><img src="img/P178/kf044.jpg" alt="画面 04:21" loading="lazy"><figcaption>画面 04:21</figcaption></figure>
+<p><span class="tx">上个视频中。</span><span class="ts">04:23</span></p>
+<p><span class="tx">我们说到注意力模型。</span><span class="ts">04:24</span></p>
+<p><span class="tx">所以，你可以做的一件事就是。</span><span class="ts">04:26</span></p>
+<p><span class="tx">在横坐标上。</span><span class="ts">04:29</span></p>
+<figure class="shot"><img src="img/P178/kf045.jpg" alt="画面 04:29" loading="lazy"><figcaption>画面 04:29</figcaption></figure>
+<p><span class="tx">你输入不同时间帧的音频。</span><span class="ts">04:31</span></p>
+<p><span class="tx">然后你有一个注意力机制尝试输出文字。</span><span class="ts">04:35</span></p>
+<figure class="shot"><img src="img/P178/kf046.jpg" alt="画面 04:37" loading="lazy"><figcaption>画面 04:37</figcaption></figure>
+<p><span class="tx">比如“那只飞快的棕色狐狸。</span><span class="ts">04:39</span></p>
+<p><span class="tx">或者什么其它的。</span><span class="ts">04:41</span></p>
+<figure class="shot"><img src="img/P178/kf047.jpg" alt="画面 04:41" loading="lazy"><figcaption>画面 04:41</figcaption></figure>
+<p><span class="tx">另一个似乎很好的方法是使用 CTC 损失函数来做语音识别。</span><span class="ts">04:43</span></p>
+<figure class="shot"><img src="img/P178/kf048.jpg" alt="画面 04:45" loading="lazy"><figcaption>画面 04:45</figcaption></figure>
+<p><span class="tx">CTC 代表的是联结主义时间分类，是由 AlexGraves。</span><span class="ts">04:48</span></p>
+<figure class="shot"><img src="img/P178/kf049.jpg" alt="画面 04:50" loading="lazy"><figcaption>画面 04:50</figcaption></figure>
+<figure class="shot"><img src="img/P178/kf050.jpg" alt="画面 04:56" loading="lazy"><figcaption>画面 04:56</figcaption></figure>
+<p><span class="tx">是这样的，假如，一个音频片段是有人说。</span><span class="ts">04:58</span></p>
+<figure class="shot"><img src="img/P178/kf051.jpg" alt="画面 05:00" loading="lazy"><figcaption>画面 05:00</figcaption></figure>
+<p><span class="tx">那只飞快的棕色狐狸。</span><span class="ts">05:02</span></p>
+<p><span class="tx">我们将使用一个新的网络结构。</span><span class="ts">05:03</span></p>
+<figure class="shot"><img src="img/P178/kf052.jpg" alt="画面 05:04" loading="lazy"><figcaption>画面 05:04</figcaption></figure>
+<p><span class="tx">像这样输入 x 和输出 y 数量相等。</span><span class="ts">05:08</span></p>
+<p><span class="tx">我已经画了一个简单的单向的 RNN，但在实践中。</span><span class="ts">05:12</span></p>
+<figure class="shot"><img src="img/P178/kf053.jpg" alt="画面 05:14" loading="lazy"><figcaption>画面 05:14</figcaption></figure>
+<p><span class="tx">这通常是一个双向的 LSTM。</span><span class="ts">05:18</span></p>
+<figure class="shot"><img src="img/P178/kf054.jpg" alt="画面 05:20" loading="lazy"><figcaption>画面 05:20</figcaption></figure>
+<p><span class="tx">或是双向的 GRU，通常是一个更深层的模型。</span><span class="ts">05:21</span></p>
+<figure class="shot"><img src="img/P178/kf055.jpg" alt="画面 05:23" loading="lazy"><figcaption>画面 05:23</figcaption></figure>
+<p><span class="tx">但是请注意，这里的时间步骤数量非常大。</span><span class="ts">05:24</span></p>
+<figure class="shot"><img src="img/P178/kf056.jpg" alt="画面 05:26" loading="lazy"><figcaption>画面 05:26</figcaption></figure>
+<p><span class="tx">并且在语音识别中，通常输入时间步骤的数量。</span><span class="ts">05:31</span></p>
+<p><span class="tx">大大超出输出时间步骤的数量。</span><span class="ts">05:33</span></p>
+<figure class="shot"><img src="img/P178/kf057.jpg" alt="画面 05:35" loading="lazy"><figcaption>画面 05:35</figcaption></figure>
+<p><span class="tx">例如，如果您有10秒的音频。</span><span class="ts">05:36</span></p>
+<figure class="shot"><img src="img/P178/kf058.jpg" alt="画面 05:38" loading="lazy"><figcaption>画面 05:38</figcaption></figure>
+<p><span class="tx">特征是100hz 即每秒100个样本数据。</span><span class="ts">05:40</span></p>
+<figure class="shot"><img src="img/P178/kf059.jpg" alt="画面 05:42" loading="lazy"><figcaption>画面 05:42</figcaption></figure>
+<p><span class="tx">那么10秒的音频将会是1000个输入向量。</span><span class="ts">05:45</span></p>
+<figure class="shot"><img src="img/P178/kf060.jpg" alt="画面 05:47" loading="lazy"><figcaption>画面 05:47</figcaption></figure>
+<p><span class="tx">对，所以它是100赫兹乘以10秒。</span><span class="ts">05:49</span></p>
+<figure class="shot"><img src="img/P178/kf061.jpg" alt="画面 05:51" loading="lazy"><figcaption>画面 05:51</figcaption></figure>
+<p><span class="tx">所以有1000个输入向量。</span><span class="ts">05:52</span></p>
+<p><span class="tx">但是你的输出可能没有1000个字母。</span><span class="ts">05:54</span></p>
+<figure class="shot"><img src="img/P178/kf062.jpg" alt="画面 05:56" loading="lazy"><figcaption>画面 05:56</figcaption></figure>
+<p><span class="tx">可能没有1000个字符。</span><span class="ts">05:57</span></p>
+<p><span class="tx">那你怎么做?。</span><span class="ts">06:00</span></p>
+<p><span class="tx">CTC 损失函数允许 RNN 生成这样的输出序列 ttt。</span><span class="ts">06:02</span></p>
+<figure class="shot"><img src="img/P178/kf063.jpg" alt="画面 06:04" loading="lazy"><figcaption>画面 06:04</figcaption></figure>
+<p><span class="tx">有一个特殊的字符被称为。</span><span class="ts">06:09</span></p>
+<p><span class="tx">空白字符，这里我们要把它写为下划线。</span><span class="ts">06:11</span></p>
+<p><span class="tx">然后是一个空格。</span><span class="ts">06:13</span></p>
+<figure class="shot"><img src="img/P178/kf064.jpg" alt="画面 06:15" loading="lazy"><figcaption>画面 06:15</figcaption></figure>
+<p><span class="tx">我们要这样写，一个空格然后。</span><span class="ts">06:23</span></p>
+<figure class="shot"><img src="img/P178/kf065.jpg" alt="画面 06:25" loading="lazy"><figcaption>画面 06:25</figcaption></figure>
+<p><span class="tx">这被认为是"theg"部分的一个正确的输出。</span><span class="ts">06:33</span></p>
+<figure class="shot"><img src="img/P178/kf066.jpg" alt="画面 06:35" loading="lazy"><figcaption>画面 06:35</figcaption></figure>
+<p><span class="tx">CTC 损失函数的基本原理。</span><span class="ts">06:43</span></p>
+<figure class="shot"><img src="img/P178/kf067.jpg" alt="画面 06:43" loading="lazy"><figcaption>画面 06:43</figcaption></figure>
+<p><span class="tx">是折叠那些没有被空自隔开的重复字符。</span><span class="ts">06:47</span></p>
+<figure class="shot"><img src="img/P178/kf068.jpg" alt="画面 06:49" loading="lazy"><figcaption>画面 06:49</figcaption></figure>
+<p><span class="tx">明确一下。</span><span class="ts">06:52</span></p>
+<p><span class="tx">我使用这个下划线来表示。</span><span class="ts">06:53</span></p>
+<p><span class="tx">一个特殊的空白字符，这与空格不同。</span><span class="ts">06:56</span></p>
+<figure class="shot"><img src="img/P178/kf069.jpg" alt="画面 06:58" loading="lazy"><figcaption>画面 06:58</figcaption></figure>
+<p><span class="tx">这里在"the"和"guick"中间有一个空格。</span><span class="ts">07:02</span></p>
+<figure class="shot"><img src="img/P178/kf070.jpg" alt="画面 07:04" loading="lazy"><figcaption>画面 07:04</figcaption></figure>
+<p><span class="tx">所以我应该输出一个空格。</span><span class="ts">07:06</span></p>
+<p><span class="tx">但是通过折叠。</span><span class="ts">07:07</span></p>
+<figure class="shot"><img src="img/P178/kf071.jpg" alt="画面 07:08" loading="lazy"><figcaption>画面 07:08</figcaption></figure>
+<p><span class="tx">没有被空自隔开的重复字符。</span><span class="ts">07:10</span></p>
+<p><span class="tx">它实际上把序列折叠成 t，h。</span><span class="ts">07:11</span></p>
+<p><span class="tx">e，然后空格。</span><span class="ts">07:19</span></p>
+<p><span class="tx">这使你的网络。</span><span class="ts">07:21</span></p>
+<p><span class="tx">重复同样字符很多次，有1000个输出序列。</span><span class="ts">07:27</span></p>
+<figure class="shot"><img src="img/P178/kf072.jpg" alt="画面 07:29" loading="lazy"><figcaption>画面 07:29</figcaption></figure>
+<p><span class="tx">所以，插入一堆空自字符。</span><span class="ts">07:32</span></p>
+<figure class="shot"><img src="img/P178/kf073.jpg" alt="画面 07:34" loading="lazy"><figcaption>画面 07:34</figcaption></figure>
+<p><span class="tx">最终仍然能输出很多更短的文字串。</span><span class="ts">07:35</span></p>
+<figure class="shot"><img src="img/P178/kf074.jpg" alt="画面 07:37" loading="lazy"><figcaption>画面 07:37</figcaption></figure>
+<p><span class="tx">所以，这里的这个短语飞快的棕色狐狸包括空格。</span><span class="ts">07:39</span></p>
+<figure class="shot"><img src="img/P178/kf075.jpg" alt="画面 07:41" loading="lazy"><figcaption>画面 07:41</figcaption></figure>
+<p><span class="tx">实际上有19个字符如果以某种方式。</span><span class="ts">07:43</span></p>
+<figure class="shot"><img src="img/P178/kf076.jpg" alt="画面 07:45" loading="lazy"><figcaption>画面 07:45</figcaption></figure>
+<p><span class="tx">神经网络必须要输出1000个输出向量。</span><span class="ts">07:47</span></p>
+<p><span class="tx">并允许空自字符和重复字符插入。</span><span class="ts">07:49</span></p>
+<figure class="shot"><img src="img/P178/kf077.jpg" alt="画面 07:51" loading="lazy"><figcaption>画面 07:51</figcaption></figure>
+<p><span class="tx">它就仍然可以。</span><span class="ts">07:53</span></p>
+<figure class="shot"><img src="img/P178/kf078.jpg" alt="画面 07:55" loading="lazy"><figcaption>画面 07:55</figcaption></figure>
+<p><span class="tx">用这1000个 Y 的输出值来表示这19个字符的组成的字串。</span><span class="ts">07:56</span></p>
+<figure class="shot"><img src="img/P178/kf079.jpg" alt="画面 07:58" loading="lazy"><figcaption>画面 07:58</figcaption></figure>
+<p><span class="tx">所以，这篇由 AlexGrace 发表的文章。</span><span class="ts">08:01</span></p>
+<figure class="shot"><img src="img/P178/kf080.jpg" alt="画面 08:03" loading="lazy"><figcaption>画面 08:03</figcaption></figure>
+<p><span class="tx">以及那些我参与其中的。</span><span class="ts">08:04</span></p>
+<figure class="shot"><img src="img/P178/kf081.jpg" alt="画面 08:06" loading="lazy"><figcaption>画面 08:06</figcaption></figure>
+<p><span class="tx">深度语音识别系统。</span><span class="ts">08:09</span></p>
+<p><span class="tx">都使用这个方法建立有效的语音识别系统。</span><span class="ts">08:11</span></p>
+<figure class="shot"><img src="img/P178/kf082.jpg" alt="画面 08:13" loading="lazy"><figcaption>画面 08:13</figcaption></figure>
+<p><span class="tx">所以，我希望这能让你对语音识别模型的工作方式有一个初步的理解。</span><span class="ts">08:15</span></p>
+<p><span class="tx">基于注意力的模型，CTC 模型都是可行的方案。</span><span class="ts">08:20</span></p>
+<p><span class="tx">这展示了两种不同的方法来构建这些系统。</span><span class="ts">08:24</span></p>
+<p><span class="tx">现今，构建这些高效的系统。</span><span class="ts">08:28</span></p>
+<p><span class="tx">其中生成技能语音识别系统是。</span><span class="ts">08:31</span></p>
+<p><span class="tx">需要相当大的努力，需要一个非常大的数据集。</span><span class="ts">08:34</span></p>
+<p><span class="tx">但是，我想在下一个视频中与你分享。</span><span class="ts">08:38</span></p>
+<p><span class="tx">如何搭建一个触发词检测系统。</span><span class="ts">08:41</span></p>
+<p><span class="tx">其中的关键字检测系统实际上可以更容易地搭建。</span><span class="ts">08:44</span></p>
+<p><span class="tx">可以用小的数据集来做。</span><span class="ts">08:48</span></p>
+<p><span class="tx">那么，让我们在下一个视频中讨论它吧。</span><span class="ts">08:51</span></p>
+</main>
+<nav class="pager"><a href="P177.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P179.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 130 个带时间戳的段落、82 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P177.html" title="上一讲">↑</a><a href="P179.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

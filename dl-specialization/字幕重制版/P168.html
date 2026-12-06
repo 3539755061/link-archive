@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 168 讲 2.9 情感分类 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程五 序列模型</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 168 讲 2.9 情感分类</h1>
+<p class="lead"><span>课程五 序列模型</span><span>第二周</span><span>7:37</span><span>分 P 168</span><span>131 段</span><span>78 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P167.html">← 上一讲</a><span class="mid">第 168 / 184 讲</span><a class="next" href="P169.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">情感分类的任务是分析一段文本。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P168/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">告诉人们某个人是不是。</span><span class="ts">00:05</span></p>
+<figure class="shot"><img src="img/P168/kf002.jpg" alt="画面 00:07" loading="lazy"><figcaption>画面 00:07</figcaption></figure>
+<p><span class="tx">喜欢他们正在谈论的东西。</span><span class="ts">00:08</span></p>
+<p><span class="tx">它是自然语言处理最重要的组成部分在很多应用中使用。</span><span class="ts">00:10</span></p>
+<p><span class="tx">情感分类的挑战之一是。</span><span class="ts">00:15</span></p>
+<p><span class="tx">你可能缺乏一个特别大的标签训练集。</span><span class="ts">00:16</span></p>
+<p><span class="tx">依靠一个中等大小的标签训练集。</span><span class="ts">00:21</span></p>
+<p><span class="tx">你也可以构建出一个很好的情感分类器。</span><span class="ts">00:23</span></p>
+<p><span class="tx">让我们看看该怎么做。</span><span class="ts">00:27</span></p>
+<p><span class="tx">有这样一个情感分类问题。</span><span class="ts">00:28</span></p>
+<figure class="shot"><img src="img/P168/kf003.jpg" alt="画面 00:29" loading="lazy"><figcaption>画面 00:29</figcaption></figure>
+<p><span class="tx">输入 X 是一段文本输出 Y。</span><span class="ts">00:32</span></p>
+<figure class="shot"><img src="img/P168/kf004.jpg" alt="画面 00:34" loading="lazy"><figcaption>画面 00:34</figcaption></figure>
+<p><span class="tx">是你想预测出的情感。</span><span class="ts">00:35</span></p>
+<p><span class="tx">比如酒店的。</span><span class="ts">00:39</span></p>
+<p><span class="tx">如果有人说甜点很棒并且在评论中给了四颗星。</span><span class="ts">00:43</span></p>
+<figure class="shot"><img src="img/P168/kf005.jpg" alt="画面 00:45" loading="lazy"><figcaption>画面 00:45</figcaption></figure>
+<p><span class="tx">服务很慢两颗星。</span><span class="ts">00:47</span></p>
+<p><span class="tx">简单吃一顿还行但没特色三颗星。</span><span class="ts">00:50</span></p>
+<p><span class="tx">还有段比较严厉的批评。</span><span class="ts">00:52</span></p>
+<p><span class="tx">完全没品味服务差环境不好。</span><span class="ts">00:54</span></p>
+<figure class="shot"><img src="img/P168/kf006.jpg" alt="画面 00:54" loading="lazy"><figcaption>画面 00:54</figcaption></figure>
+<p><span class="tx">评价只有一颗星。</span><span class="ts">00:55</span></p>
+<p><span class="tx">所以如果你要根据类似这样的标签数据集训练实现从 X 到 Y 映射的系统。</span><span class="ts">00:57</span></p>
+<figure class="shot"><img src="img/P168/kf007.jpg" alt="画面 00:59" loading="lazy"><figcaption>画面 00:59</figcaption></figure>
+<p><span class="tx">然后你可以用它来监控。</span><span class="ts">01:03</span></p>
+<figure class="shot"><img src="img/P168/kf008.jpg" alt="画面 01:05" loading="lazy"><figcaption>画面 01:05</figcaption></figure>
+<p><span class="tx">人们对你开的餐厅的评论。</span><span class="ts">01:06</span></p>
+<p><span class="tx">人们也可能会在社交媒体上发些与你的餐厅有关的信息。</span><span class="ts">01:09</span></p>
+<figure class="shot"><img src="img/P168/kf009.jpg" alt="画面 01:11" loading="lazy"><figcaption>画面 01:11</figcaption></figure>
+<p><span class="tx">Instagram 或其他社交媒体上。</span><span class="ts">01:15</span></p>
+<figure class="shot"><img src="img/P168/kf010.jpg" alt="画面 01:16" loading="lazy"><figcaption>画面 01:16</figcaption></figure>
+<p><span class="tx">如果你有一个情感分析器。</span><span class="ts">01:18</span></p>
+<p><span class="tx">它可以看一段文字然后猜出。</span><span class="ts">01:21</span></p>
+<p><span class="tx">对你酒店的评论帖子的情感是正面还是负面的。</span><span class="ts">01:24</span></p>
+<figure class="shot"><img src="img/P168/kf011.jpg" alt="画面 01:26" loading="lazy"><figcaption>画面 01:26</figcaption></figure>
+<p><span class="tx">然后你可以跟踪餐厅是否有问题。</span><span class="ts">01:28</span></p>
+<figure class="shot"><img src="img/P168/kf012.jpg" alt="画面 01:30" loading="lazy"><figcaption>画面 01:30</figcaption></figure>
+<p><span class="tx">或者你的餐厅随时间变得更好还是更差。</span><span class="ts">01:31</span></p>
+<figure class="shot"><img src="img/P168/kf013.jpg" alt="画面 01:33" loading="lazy"><figcaption>画面 01:33</figcaption></figure>
+<p><span class="tx">其中情感分类的一个挑战是。</span><span class="ts">01:36</span></p>
+<figure class="shot"><img src="img/P168/kf014.jpg" alt="画面 01:38" loading="lazy"><figcaption>画面 01:38</figcaption></figure>
+<p><span class="tx">你的标签数据集可能不是特别大。</span><span class="ts">01:39</span></p>
+<figure class="shot"><img src="img/P168/kf015.jpg" alt="画面 01:41" loading="lazy"><figcaption>画面 01:41</figcaption></figure>
+<p><span class="tx">那么对情感分类任务而言。</span><span class="ts">01:44</span></p>
+<p><span class="tx">训练集的数据可能在。</span><span class="ts">01:46</span></p>
+<figure class="shot"><img src="img/P168/kf016.jpg" alt="画面 01:46" loading="lazy"><figcaption>画面 01:46</figcaption></figure>
+<p><span class="tx">10.000到100.000个词之间这个都很常见。</span><span class="ts">01:48</span></p>
+<figure class="shot"><img src="img/P168/kf017.jpg" alt="画面 01:50" loading="lazy"><figcaption>画面 01:50</figcaption></figure>
+<p><span class="tx">有时候甚至少于10.000个词词嵌入可以。</span><span class="ts">01:53</span></p>
+<figure class="shot"><img src="img/P168/kf018.jpg" alt="画面 01:55" loading="lazy"><figcaption>画面 01:55</figcaption></figure>
+<p><span class="tx">帮你更好地。</span><span class="ts">01:58</span></p>
+<p><span class="tx">了解训练集小的时候的情况。</span><span class="ts">02:00</span></p>
+<figure class="shot"><img src="img/P168/kf019.jpg" alt="画面 02:02" loading="lazy"><figcaption>画面 02:02</figcaption></figure>
+<p><span class="tx">你可以这样做。</span><span class="ts">02:04</span></p>
+<p><span class="tx">在这个视频中我们将会看一些不同的算法。</span><span class="ts">02:05</span></p>
+<figure class="shot"><img src="img/P168/kf020.jpg" alt="画面 02:07" loading="lazy"><figcaption>画面 02:07</figcaption></figure>
+<p><span class="tx">有这样一个情感分类模型。</span><span class="ts">02:09</span></p>
+<figure class="shot"><img src="img/P168/kf021.jpg" alt="画面 02:11" loading="lazy"><figcaption>画面 02:11</figcaption></figure>
+<p><span class="tx">你可以接收一个类似“甜点极好”的句子。</span><span class="ts">02:12</span></p>
+<p><span class="tx">然后在你的词典里面查这些词。</span><span class="ts">02:14</span></p>
+<figure class="shot"><img src="img/P168/kf022.jpg" alt="画面 02:16" loading="lazy"><figcaption>画面 02:16</figcaption></figure>
+<p><span class="tx">我们像往常一样使用1万字的词典。</span><span class="ts">02:17</span></p>
+<p><span class="tx">我们现在构建一个分类器把它映射到四星级的输出 Y 上。</span><span class="ts">02:19</span></p>
+<figure class="shot"><img src="img/P168/kf023.jpg" alt="画面 02:21" loading="lazy"><figcaption>画面 02:21</figcaption></figure>
+<p><span class="tx">给定这四个词同之前一样。</span><span class="ts">02:25</span></p>
+<figure class="shot"><img src="img/P168/kf024.jpg" alt="画面 02:27" loading="lazy"><figcaption>画面 02:27</figcaption></figure>
+<p><span class="tx">我们可以输入这四个词查找 one-hot 向量。</span><span class="ts">02:28</span></p>
+<figure class="shot"><img src="img/P168/kf025.jpg" alt="画面 02:30" loading="lazy"><figcaption>画面 02:30</figcaption></figure>
+<p><span class="tx">可以得出08928它是一个 one-hot 向量与嵌入矩阵 E 的乘积。</span><span class="ts">02:34</span></p>
+<figure class="shot"><img src="img/P168/kf026.jpg" alt="画面 02:36" loading="lazy"><figcaption>画面 02:36</figcaption></figure>
+<p><span class="tx">它可以从更大的文本向量中学习。</span><span class="ts">02:39</span></p>
+<figure class="shot"><img src="img/P168/kf027.jpg" alt="画面 02:41" loading="lazy"><figcaption>画面 02:41</figcaption></figure>
+<p><span class="tx">例如它可以从。</span><span class="ts">02:42</span></p>
+<p><span class="tx">十亿词的向量或干亿词的向量学习。</span><span class="ts">02:44</span></p>
+<p><span class="tx">使用该向量抽取出"the“这个词的嵌入向量。</span><span class="ts">02:46</span></p>
+<figure class="shot"><img src="img/P168/kf028.jpg" alt="画面 02:48" loading="lazy"><figcaption>画面 02:48</figcaption></figure>
+<p><span class="tx">然后对”dessert"执行相同的操作。</span><span class="ts">02:51</span></p>
+<p><span class="tx">然后对"is”和"excellent"执行相同的操作。</span><span class="ts">02:53</span></p>
+<figure class="shot"><img src="img/P168/kf029.jpg" alt="画面 02:55" loading="lazy"><figcaption>画面 02:55</figcaption></figure>
+<p><span class="tx">如果利用非常大的数据集训练。</span><span class="ts">02:58</span></p>
+<figure class="shot"><img src="img/P168/kf030.jpg" alt="画面 03:00" loading="lazy"><figcaption>画面 03:00</figcaption></figure>
+<p><span class="tx">例如几干亿个词。</span><span class="ts">03:03</span></p>
+<p><span class="tx">那么你可以甚至可以从不常见的词。</span><span class="ts">03:05</span></p>
+<p><span class="tx">中获取很多知识然后把它们用到你的问题上。</span><span class="ts">03:07</span></p>
+<figure class="shot"><img src="img/P168/kf031.jpg" alt="画面 03:09" loading="lazy"><figcaption>画面 03:09</figcaption></figure>
+<p><span class="tx">即使那些不在标注了的训练集中的词语也能用。</span><span class="ts">03:11</span></p>
+<figure class="shot"><img src="img/P168/kf032.jpg" alt="画面 03:13" loading="lazy"><figcaption>画面 03:13</figcaption></figure>
+<p><span class="tx">现在我们有一个方法来构建分类器。</span><span class="ts">03:16</span></p>
+<p><span class="tx">1你可以用这些向量。</span><span class="ts">03:18</span></p>
+<figure class="shot"><img src="img/P168/kf033.jpg" alt="画面 03:18" loading="lazy"><figcaption>画面 03:18</figcaption></figure>
+<p><span class="tx">例如说有300维的向量。</span><span class="ts">03:20</span></p>
+<p><span class="tx">然后你可以对它们求和或求平均数。</span><span class="ts">03:23</span></p>
+<p><span class="tx">现在我在这儿放一个更大的求平均数符号你可以用它来求和或求平均数。</span><span class="ts">03:27</span></p>
+<figure class="shot"><img src="img/P168/kf034.jpg" alt="画面 03:29" loading="lazy"><figcaption>画面 03:29</figcaption></figure>
+<p><span class="tx">它会给你一个300维的向量。</span><span class="ts">03:35</span></p>
+<figure class="shot"><img src="img/P168/kf035.jpg" alt="画面 03:37" loading="lazy"><figcaption>画面 03:37</figcaption></figure>
+<p><span class="tx">然后你可以把它传给一个 softmax 分类器由它来输出 Y-hat。</span><span class="ts">03:39</span></p>
+<figure class="shot"><img src="img/P168/kf036.jpg" alt="画面 03:41" loading="lazy"><figcaption>画面 03:41</figcaption></figure>
+<p><span class="tx">然后 softmax 可以输出。</span><span class="ts">03:45</span></p>
+<figure class="shot"><img src="img/P168/kf037.jpg" alt="画面 03:47" loading="lazy"><figcaption>画面 03:47</figcaption></figure>
+<p><span class="tx">一星到五星这五个结果的概率。</span><span class="ts">03:48</span></p>
+<figure class="shot"><img src="img/P168/kf038.jpg" alt="画面 03:50" loading="lazy"><figcaption>画面 03:50</figcaption></figure>
+<p><span class="tx">这会有五个可能的结果来预测 Y 是什么。</span><span class="ts">03:51</span></p>
+<figure class="shot"><img src="img/P168/kf039.jpg" alt="画面 03:53" loading="lazy"><figcaption>画面 03:53</figcaption></figure>
+<p><span class="tx">大家注意这儿我们通过使用求平均的操作。</span><span class="ts">03:58</span></p>
+<figure class="shot"><img src="img/P168/kf040.jpg" alt="画面 04:00" loading="lazy"><figcaption>画面 04:00</figcaption></figure>
+<p><span class="tx">这个特别的算法对短的或长的评论都有效果。</span><span class="ts">04:02</span></p>
+<figure class="shot"><img src="img/P168/kf041.jpg" alt="画面 04:04" loading="lazy"><figcaption>画面 04:04</figcaption></figure>
+<p><span class="tx">即使评论只有100个单词长也有效果。</span><span class="ts">04:05</span></p>
+<figure class="shot"><img src="img/P168/kf042.jpg" alt="画面 04:07" loading="lazy"><figcaption>画面 04:07</figcaption></figure>
+<p><span class="tx">你可以简单地对这一百个单词的所有特征向量求和或求平均。</span><span class="ts">04:09</span></p>
+<figure class="shot"><img src="img/P168/kf043.jpg" alt="画面 04:11" loading="lazy"><figcaption>画面 04:11</figcaption></figure>
+<p><span class="tx">1所以给你一个表示。</span><span class="ts">04:12</span></p>
+<figure class="shot"><img src="img/P168/kf044.jpg" alt="画面 04:14" loading="lazy"><figcaption>画面 04:14</figcaption></figure>
+<p><span class="tx">一个300维的特征表示。</span><span class="ts">04:16</span></p>
+<p><span class="tx">然后你可以把它传到你的情感分类器。</span><span class="ts">04:19</span></p>
+<figure class="shot"><img src="img/P168/kf045.jpg" alt="画面 04:21" loading="lazy"><figcaption>画面 04:21</figcaption></figure>
+<p><span class="tx">平均数的方法会有相当好的效果。</span><span class="ts">04:22</span></p>
+<p><span class="tx">它实际做的是对你的例子中所有单词的意思。</span><span class="ts">04:24</span></p>
+<figure class="shot"><img src="img/P168/kf046.jpg" alt="画面 04:26" loading="lazy"><figcaption>画面 04:26</figcaption></figure>
+<p><span class="tx">1进行平均数或求和。</span><span class="ts">04:27</span></p>
+<figure class="shot"><img src="img/P168/kf047.jpg" alt="画面 04:29" loading="lazy"><figcaption>画面 04:29</figcaption></figure>
+<p><span class="tx">这对这些情况也适用。</span><span class="ts">04:34</span></p>
+<p><span class="tx">这个算法的问题之一是它忽视了单词的顺序。</span><span class="ts">04:36</span></p>
+<figure class="shot"><img src="img/P168/kf048.jpg" alt="画面 04:38" loading="lazy"><figcaption>画面 04:38</figcaption></figure>
+<p><span class="tx">g 特别是以下面这个特别负面的评论为例。</span><span class="ts">04:39</span></p>
+<figure class="shot"><img src="img/P168/kf049.jpg" alt="画面 04:41" loading="lazy"><figcaption>画面 04:41</figcaption></figure>
+<p><span class="tx">品味完全不佳。</span><span class="ts">04:42</span></p>
+<p><span class="tx">服务不好环境不好。</span><span class="ts">04:44</span></p>
+<p><span class="tx">但是好这个词出现很多次。</span><span class="ts">04:45</span></p>
+<p><span class="tx">有很多不。</span><span class="ts">04:47</span></p>
+<p><span class="tx">Completelylackingin 所以如果你使用类似这种忽视词语顺序的算法。</span><span class="ts">04:49</span></p>
+<figure class="shot"><img src="img/P168/kf050.jpg" alt="画面 04:51" loading="lazy"><figcaption>画面 04:51</figcaption></figure>
+<p><span class="tx">仅仅对不同词语的所有向量求和或求平均数。</span><span class="ts">04:53</span></p>
+<figure class="shot"><img src="img/P168/kf051.jpg" alt="画面 04:55" loading="lazy"><figcaption>画面 04:55</figcaption></figure>
+<p><span class="tx">那么最后在你最终的特征向量中会有很多好的表示。</span><span class="ts">04:57</span></p>
+<figure class="shot"><img src="img/P168/kf052.jpg" alt="画面 04:59" loading="lazy"><figcaption>画面 04:59</figcaption></figure>
+<p><span class="tx">1你的分类起可能会。</span><span class="ts">05:02</span></p>
+<figure class="shot"><img src="img/P168/kf053.jpg" alt="画面 05:04" loading="lazy"><figcaption>画面 05:04</figcaption></figure>
+<p><span class="tx">Completelylackin 认为这个评论不错即使这实际上是一个非常严厉的评论。</span><span class="ts">05:05</span></p>
+<figure class="shot"><img src="img/P168/kf054.jpg" alt="画面 05:07" loading="lazy"><figcaption>画面 05:07</figcaption></figure>
+<p><span class="tx">这是个一星级的评论。</span><span class="ts">05:08</span></p>
+<p><span class="tx">现在有一个更复杂的模型。</span><span class="ts">05:09</span></p>
+<figure class="shot"><img src="img/P168/kf055.jpg" alt="画面 05:10" loading="lazy"><figcaption>画面 05:10</figcaption></figure>
+<p><span class="tx">它不仅仅对你所有的词嵌入求和。</span><span class="ts">05:12</span></p>
+<figure class="shot"><img src="img/P168/kf056.jpg" alt="画面 05:14" loading="lazy"><figcaption>画面 05:14</figcaption></figure>
+<p><span class="tx">你可以使用 RNN 进行情感分类。</span><span class="ts">05:15</span></p>
+<figure class="shot"><img src="img/P168/kf057.jpg" alt="画面 05:17" loading="lazy"><figcaption>画面 05:17</figcaption></figure>
+<p><span class="tx">你可以这样做你可以输入那则评论。</span><span class="ts">05:21</span></p>
+<figure class="shot"><img src="img/P168/kf058.jpg" alt="画面 05:22" loading="lazy"><figcaption>画面 05:22</figcaption></figure>
+<p><span class="tx">品味完全不佳。</span><span class="ts">05:24</span></p>
+<p><span class="tx">服务不好环境不好。</span><span class="ts">05:25</span></p>
+<p><span class="tx">然后为它们每一个都找出 one-hot 向量。</span><span class="ts">05:27</span></p>
+<p><span class="tx">所以我想只跳过。</span><span class="ts">05:30</span></p>
+<p><span class="tx">单个 one-hot 向量表示但是利用多个 one-hot 向量。</span><span class="ts">05:32</span></p>
+<figure class="shot"><img src="img/P168/kf059.jpg" alt="画面 05:34" loading="lazy"><figcaption>画面 05:34</figcaption></figure>
+<p><span class="tx">跟通常一样把它与词嵌入矩阵 E 相乘。</span><span class="ts">05:35</span></p>
+<figure class="shot"><img src="img/P168/kf060.jpg" alt="画面 05:37" loading="lazy"><figcaption>画面 05:37</figcaption></figure>
+<p><span class="tx">然后你可以得到多个词嵌入向量接着你可以把它们输入到 RNN。</span><span class="ts">05:39</span></p>
+<figure class="shot"><img src="img/P168/kf061.jpg" alt="画面 05:41" loading="lazy"><figcaption>画面 05:41</figcaption></figure>
+<figure class="shot"><img src="img/P168/kf062.jpg" alt="画面 05:47" loading="lazy"><figcaption>画面 05:47</figcaption></figure>
+<p><span class="tx">接下来 RNN 的任务是在最后一步计算。</span><span class="ts">05:48</span></p>
+<figure class="shot"><img src="img/P168/kf063.jpg" alt="画面 05:50" loading="lazy"><figcaption>画面 05:50</figcaption></figure>
+<p><span class="tx">该表示让你预测出 Y-hat。</span><span class="ts">05:53</span></p>
+<figure class="shot"><img src="img/P168/kf064.jpg" alt="画面 05:55" loading="lazy"><figcaption>画面 05:55</figcaption></figure>
+<p><span class="tx">这是我们上周看过的。</span><span class="ts">05:58</span></p>
+<p><span class="tx">多对一的 RNN 架构的一个例子。</span><span class="ts">06:00</span></p>
+<figure class="shot"><img src="img/P168/kf065.jpg" alt="画面 06:02" loading="lazy"><figcaption>画面 06:02</figcaption></figure>
+<p><span class="tx">有了类似这样的算法后。</span><span class="ts">06:08</span></p>
+<p><span class="tx">可以考虑单词的顺序得到更好的结果并且能意识到。</span><span class="ts">06:09</span></p>
+<figure class="shot"><img src="img/P168/kf066.jpg" alt="画面 06:11" loading="lazy"><figcaption>画面 06:11</figcaption></figure>
+<p><span class="tx">品味完全不佳是一个负面评论。</span><span class="ts">06:15</span></p>
+<p><span class="tx">而且与之前的算法不同知道不好，是一个负面评论。</span><span class="ts">06:17</span></p>
+<figure class="shot"><img src="img/P168/kf067.jpg" alt="画面 06:19" loading="lazy"><figcaption>画面 06:19</figcaption></figure>
+<p><span class="tx">因为之前的算法只是把所有的东西加和成一个大的词向量。</span><span class="ts">06:21</span></p>
+<figure class="shot"><img src="img/P168/kf068.jpg" alt="画面 06:23" loading="lazy"><figcaption>画面 06:23</figcaption></figure>
+<p><span class="tx">并没有意识到不好，的意思与。</span><span class="ts">06:25</span></p>
+<figure class="shot"><img src="img/P168/kf069.jpg" alt="画面 06:27" loading="lazy"><figcaption>画面 06:27</figcaption></figure>
+<p><span class="tx">好差别很大以及、品味不好，等等情况。</span><span class="ts">06:30</span></p>
+<figure class="shot"><img src="img/P168/kf070.jpg" alt="画面 06:32" loading="lazy"><figcaption>画面 06:32</figcaption></figure>
+<p><span class="tx">那么如果你训练这个算法。</span><span class="ts">06:35</span></p>
+<p><span class="tx">最后你会得到一个非常不错的情感分类算法。</span><span class="ts">06:36</span></p>
+<figure class="shot"><img src="img/P168/kf071.jpg" alt="画面 06:38" loading="lazy"><figcaption>画面 06:38</figcaption></figure>
+<p><span class="tx">因为你可以使用一个大得多的数据集训练词嵌入向量十。</span><span class="ts">06:40</span></p>
+<figure class="shot"><img src="img/P168/kf072.jpg" alt="画面 06:42" loading="lazy"><figcaption>画面 06:42</figcaption></figure>
+<p><span class="tx">得到的效果会更好。</span><span class="ts">06:46</span></p>
+<p><span class="tx">这甚至还可以泛化到没有在训练集中出现过的词语。</span><span class="ts">06:47</span></p>
+<figure class="shot"><img src="img/P168/kf073.jpg" alt="画面 06:49" loading="lazy"><figcaption>画面 06:49</figcaption></figure>
+<p><span class="tx">比如如果有其他人说。</span><span class="ts">06:50</span></p>
+<p><span class="tx">完全缺乏好品味。</span><span class="ts">06:52</span></p>
+<figure class="shot"><img src="img/P168/kf074.jpg" alt="画面 06:52" loading="lazy"><figcaption>画面 06:52</figcaption></figure>
+<p><span class="tx">好服务和好环境或类似的评论。</span><span class="ts">06:56</span></p>
+<p><span class="tx">即使缺乏这个词不在你的标签训练集中。</span><span class="ts">06:58</span></p>
+<figure class="shot"><img src="img/P168/kf075.jpg" alt="画面 07:00" loading="lazy"><figcaption>画面 07:00</figcaption></figure>
+<p><span class="tx">如果它在你训练词嵌入向量的十亿词或干亿词语料库中存在。</span><span class="ts">07:03</span></p>
+<figure class="shot"><img src="img/P168/kf076.jpg" alt="画面 07:05" loading="lazy"><figcaption>画面 07:05</figcaption></figure>
+<p><span class="tx">或许你能得到正确的结果甚至可以更好到泛化到那些+宝。</span><span class="ts">07:09</span></p>
+<figure class="shot"><img src="img/P168/kf077.jpg" alt="画面 07:11" loading="lazy"><figcaption>画面 07:11</figcaption></figure>
+<p><span class="tx">在训练词嵌入向量的训练集中存在但是。</span><span class="ts">07:15</span></p>
+<p><span class="tx">在标签训练集中不一定存在的词语上。</span><span class="ts">07:17</span></p>
+<figure class="shot"><img src="img/P168/kf078.jpg" alt="画面 07:19" loading="lazy"><figcaption>画面 07:19</figcaption></figure>
+<p><span class="tx">这个标签训练集可能是你为情感分类问题专门准备的。</span><span class="ts">07:20</span></p>
+<p><span class="tx">这就是今天我要讲的关于情感分类的内容。</span><span class="ts">07:22</span></p>
+<p><span class="tx">我希望本节视频能给你一种感觉。</span><span class="ts">07:26</span></p>
+<p><span class="tx">一旦你从学习了一个词嵌入向量或从网上下载了一个词嵌入向量。</span><span class="ts">07:28</span></p>
+<p><span class="tx">它可以让你相当迅速地构建出非常有效的自然语言处理系统。</span><span class="ts">07:32</span></p>
+</main>
+<nav class="pager"><a href="P167.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P169.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 131 个带时间戳的段落、78 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P167.html" title="上一讲">↑</a><a href="P169.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

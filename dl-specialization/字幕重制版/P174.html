@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 174 讲 3.5 定向搜索中的误差分析 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程五 序列模型</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 174 讲 3.5 定向搜索中的误差分析</h1>
+<p class="lead"><span>课程五 序列模型</span><span>第三周</span><span>9:44</span><span>分 P 174</span><span>123 段</span><span>98 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P173.html">← 上一讲</a><span class="mid">第 174 / 184 讲</span><a class="next" href="P175.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">在这一系列五门课程中的第三门课当中你知道错误分析是如何帮助你。</span><span class="ts">00:01</span></p>
+<figure class="shot"><img src="img/P174/kf001.jpg" alt="画面 00:03" loading="lazy"><figcaption>画面 00:03</figcaption></figure>
+<p><span class="tx">把你的时间集中在完成对你的项目而言最有用的工作上。</span><span class="ts">00:06</span></p>
+<p><span class="tx">现在，定向搜索是一个搜索算法。</span><span class="ts">00:12</span></p>
+<p><span class="tx">也称为启发式搜索算法。</span><span class="ts">00:15</span></p>
+<p><span class="tx">所以它并不总是输出最有可能性的句子。</span><span class="ts">00:17</span></p>
+<p><span class="tx">它只跟踪记录 B 等于3或10或100最高可能性。</span><span class="ts">00:21</span></p>
+<p><span class="tx">所以，如果定向搜索产生了错误怎么办？</span><span class="ts">00:27</span></p>
+<p><span class="tx">在这个视频中，你将了解错误分析如何与定向搜索相结合。</span><span class="ts">00:30</span></p>
+<p><span class="tx">而且如何找出是否是定向搜索算法的问题。</span><span class="ts">00:34</span></p>
+<p><span class="tx">值不值得花时间在上面。</span><span class="ts">00:39</span></p>
+<p><span class="tx">或者这可不可能是你的 RNN 模型导致了问题。</span><span class="ts">00:41</span></p>
+<p><span class="tx">是否值得花时间。</span><span class="ts">00:45</span></p>
+<p><span class="tx">让我们来看看如何使用定向搜索进行错误分析。</span><span class="ts">00:47</span></p>
+<figure class="shot"><img src="img/P174/kf002.jpg" alt="画面 00:49" loading="lazy"><figcaption>画面 00:49</figcaption></figure>
+<p><span class="tx">这包话作为例子。</span><span class="ts">00:51</span></p>
+<figure class="shot"><img src="img/P174/kf003.jpg" alt="画面 00:53" loading="lazy"><figcaption>画面 00:53</figcaption></figure>
+<p><span class="tx">举例来说，在你的机器翻译的开发集。</span><span class="ts">00:57</span></p>
+<figure class="shot"><img src="img/P174/kf004.jpg" alt="画面 00:59" loading="lazy"><figcaption>画面 00:59</figcaption></figure>
+<p><span class="tx">人类提供了如下翻译。</span><span class="ts">01:01</span></p>
+<figure class="shot"><img src="img/P174/kf005.jpg" alt="画面 01:03" loading="lazy"><figcaption>画面 01:03</figcaption></figure>
+<p><span class="tx">简在九月访问了非洲，我将称呼这个翻译为 Y*。</span><span class="ts">01:05</span></p>
+<figure class="shot"><img src="img/P174/kf006.jpg" alt="画面 01:07" loading="lazy"><figcaption>画面 01:07</figcaption></figure>
+<p><span class="tx">所以这是一个人写的质量很高的翻译。</span><span class="ts">01:09</span></p>
+<figure class="shot"><img src="img/P174/kf007.jpg" alt="画面 01:11" loading="lazy"><figcaption>画面 01:11</figcaption></figure>
+<p><span class="tx">比如说，当你在你训练好了的 RNN 模型上运行定向搜索时。</span><span class="ts">01:12</span></p>
+<figure class="shot"><img src="img/P174/kf008.jpg" alt="画面 01:15" loading="lazy"><figcaption>画面 01:15</figcaption></figure>
+<p><span class="tx">它最终给出这样的翻译，也就是说你训练好的翻译模型。</span><span class="ts">01:17</span></p>
+<figure class="shot"><img src="img/P174/kf009.jpg" alt="画面 01:19" loading="lazy"><figcaption>画面 01:19</figcaption></figure>
+<p><span class="tx">我们称之为 y 个，简去年九月访问了非洲。</span><span class="ts">01:21</span></p>
+<figure class="shot"><img src="img/P174/kf010.jpg" alt="画面 01:23" loading="lazy"><figcaption>画面 01:23</figcaption></figure>
+<p><span class="tx">这是对那个法语句子是更糟糕的翻译。</span><span class="ts">01:25</span></p>
+<figure class="shot"><img src="img/P174/kf011.jpg" alt="画面 01:27" loading="lazy"><figcaption>画面 01:27</figcaption></figure>
+<p><span class="tx">它其实改变了本身的含义，因此它不是一个好的翻译。</span><span class="ts">01:29</span></p>
+<figure class="shot"><img src="img/P174/kf012.jpg" alt="画面 01:31" loading="lazy"><figcaption>画面 01:31</figcaption></figure>
+<p><span class="tx">现在，你的模型有两个主要的组成部分。</span><span class="ts">01:33</span></p>
+<figure class="shot"><img src="img/P174/kf013.jpg" alt="画面 01:35" loading="lazy"><figcaption>画面 01:35</figcaption></figure>
+<p><span class="tx">有一个神经网络模型，这个序列到序列的模型。</span><span class="ts">01:36</span></p>
+<figure class="shot"><img src="img/P174/kf014.jpg" alt="画面 01:38" loading="lazy"><figcaption>画面 01:38</figcaption></figure>
+<p><span class="tx">我们就把这个叫做你的 RNN 模型。</span><span class="ts">01:41</span></p>
+<figure class="shot"><img src="img/P174/kf015.jpg" alt="画面 01:43" loading="lazy"><figcaption>画面 01:43</figcaption></figure>
+<p><span class="tx">这实际上是一个编码器加一个解码器。</span><span class="ts">01:44</span></p>
+<p><span class="tx">并且你有你的定向搜索算法。</span><span class="ts">01:46</span></p>
+<figure class="shot"><img src="img/P174/kf016.jpg" alt="画面 01:46" loading="lazy"><figcaption>画面 01:46</figcaption></figure>
+<p><span class="tx">你用集束宽度 B 来运行它。</span><span class="ts">01:50</span></p>
+<figure class="shot"><img src="img/P174/kf017.jpg" alt="画面 01:52" loading="lazy"><figcaption>画面 01:52</figcaption></figure>
+<p><span class="tx">如果你能把这个错误，也就是说这个不是很好的翻译的原因。</span><span class="ts">01:53</span></p>
+<figure class="shot"><img src="img/P174/kf018.jpg" alt="画面 01:55" loading="lazy"><figcaption>画面 01:55</figcaption></figure>
+<p><span class="tx">×归因到这两个组成部分中的一个，这岂不是很好？</span><span class="ts">01:57</span></p>
+<figure class="shot"><img src="img/P174/kf019.jpg" alt="画面 01:59" loading="lazy"><figcaption>画面 01:59</figcaption></figure>
+<p><span class="tx">是 RNN 或者说神经网络，更有责任。</span><span class="ts">02:01</span></p>
+<figure class="shot"><img src="img/P174/kf020.jpg" alt="画面 02:03" loading="lazy"><figcaption>画面 02:03</figcaption></figure>
+<p><span class="tx">还是定向搜索算法，有更多的责任呢？</span><span class="ts">02:05</span></p>
+<figure class="shot"><img src="img/P174/kf021.jpg" alt="画面 02:07" loading="lazy"><figcaption>画面 02:07</figcaption></figure>
+<p><span class="tx">你在这一序列的第三门课中看到的是。</span><span class="ts">02:09</span></p>
+<figure class="shot"><img src="img/P174/kf022.jpg" alt="画面 02:11" loading="lazy"><figcaption>画面 02:11</figcaption></figure>
+<p><span class="tx">总是倾向于收集更多的数据不是件坏事。</span><span class="ts">02:13</span></p>
+<figure class="shot"><img src="img/P174/kf023.jpg" alt="画面 02:15" loading="lazy"><figcaption>画面 02:15</figcaption></figure>
+<p><span class="tx">同样的，?总是倾向于增加集束宽度也。</span><span class="ts">02:18</span></p>
+<figure class="shot"><img src="img/P174/kf024.jpg" alt="画面 02:20" loading="lazy"><figcaption>画面 02:20</figcaption></figure>
+<p><span class="tx">不会有问题，或者说几乎不会有问题。</span><span class="ts">02:22</span></p>
+<p><span class="tx">但获得更多的训练数据本身可能并不能。</span><span class="ts">02:24</span></p>
+<figure class="shot"><img src="img/P174/kf025.jpg" alt="画面 02:26" loading="lazy"><figcaption>画面 02:26</figcaption></figure>
+<p><span class="tx">使你获得你想要的（翻译）表现水平。</span><span class="ts">02:29</span></p>
+<figure class="shot"><img src="img/P174/kf026.jpg" alt="画面 02:31" loading="lazy"><figcaption>画面 02:31</figcaption></figure>
+<p><span class="tx">本例中我们分秒必争。</span><span class="ts">02:32</span></p>
+<p><span class="tx">增加集束宽度本身可能不会使你达成你的目的。</span><span class="ts">02:33</span></p>
+<figure class="shot"><img src="img/P174/kf027.jpg" alt="画面 02:35" loading="lazy"><figcaption>画面 02:35</figcaption></figure>
+<p><span class="tx">但你如何决定改进搜索算法。</span><span class="ts">02:39</span></p>
+<p><span class="tx">是否是对你时间的恰当利用呢？</span><span class="ts">02:41</span></p>
+<figure class="shot"><img src="img/P174/kf028.jpg" alt="画面 02:41" loading="lazy"><figcaption>画面 02:41</figcaption></figure>
+<p><span class="tx">这就是你该如何拆分这个问题，并且。</span><span class="ts">02:45</span></p>
+<p><span class="tx">弄清什么才是对你时间的恰当利用。</span><span class="ts">02:47</span></p>
+<figure class="shot"><img src="img/P174/kf029.jpg" alt="画面 02:49" loading="lazy"><figcaption>画面 02:49</figcaption></figure>
+<p><span class="tx">现在，RNN，也就是神经网络。</span><span class="ts">02:50</span></p>
+<figure class="shot"><img src="img/P174/kf030.jpg" alt="画面 02:52" loading="lazy"><figcaption>画面 02:52</figcaption></figure>
+<p><span class="tx">实际上就是编码器加上解码器。</span><span class="ts">02:53</span></p>
+<figure class="shot"><img src="img/P174/kf031.jpg" alt="画面 02:55" loading="lazy"><figcaption>画面 02:55</figcaption></figure>
+<p><span class="tx">举例而言，对一个句子七一。</span><span class="ts">03:03</span></p>
+<figure class="shot"><img src="img/P174/kf032.jpg" alt="画面 03:05" loading="lazy"><figcaption>画面 03:05</figcaption></figure>
+<figure class="shot"><img src="img/P174/kf033.jpg" alt="画面 03:10" loading="lazy"><figcaption>画面 03:10</figcaption></figure>
+<p><span class="tx">同样，我现在忽略了大小写的区别。</span><span class="ts">03:12</span></p>
+<figure class="shot"><img src="img/P174/kf034.jpg" alt="画面 03:14" loading="lazy"><figcaption>画面 03:14</figcaption></figure>
+<p><span class="tx">所以事实证明，对你现在而言。</span><span class="ts">03:19</span></p>
+<p><span class="tx">最重要的事是用这个模型去计算。</span><span class="ts">03:23</span></p>
+<figure class="shot"><img src="img/P174/kf035.jpg" alt="画面 03:25" loading="lazy"><figcaption>画面 03:25</figcaption></figure>
+<figure class="shot"><img src="img/P174/kf036.jpg" alt="画面 03:31" loading="lazy"><figcaption>画面 03:31</figcaption></figure>
+<p><span class="tx">然后看这两者中哪一个更大。</span><span class="ts">03:37</span></p>
+<p><span class="tx">X 因此，左端可能比右端大。</span><span class="ts">03:40</span></p>
+<figure class="shot"><img src="img/P174/kf037.jpg" alt="画面 03:42" loading="lazy"><figcaption>画面 03:42</figcaption></figure>
+<figure class="shot"><img src="img/P174/kf038.jpg" alt="画面 03:46" loading="lazy"><figcaption>画面 03:46</figcaption></figure>
+<p><span class="tx">实际上小于或等于，对吗？</span><span class="ts">03:48</span></p>
+<p><span class="tx">根据这两种情况中的哪一个是正确的，你可以更。</span><span class="ts">03:49</span></p>
+<figure class="shot"><img src="img/P174/kf039.jpg" alt="画面 03:51" loading="lazy"><figcaption>画面 03:51</figcaption></figure>
+<p><span class="tx">清楚地把这个特殊的错误，这个特别差的翻译。</span><span class="ts">03:54</span></p>
+<figure class="shot"><img src="img/P174/kf040.jpg" alt="画面 03:56" loading="lazy"><figcaption>画面 03:56</figcaption></figure>
+<p><span class="tx">归因于 RNN 或者定向搜索算法中的一个更大的问题。</span><span class="ts">03:59</span></p>
+<figure class="shot"><img src="img/P174/kf041.jpg" alt="画面 04:01" loading="lazy"><figcaption>画面 04:01</figcaption></figure>
+<p><span class="tx">因此，让我们理一理这背后的逻辑。</span><span class="ts">04:04</span></p>
+<figure class="shot"><img src="img/P174/kf042.jpg" alt="画面 04:06" loading="lazy"><figcaption>画面 04:06</figcaption></figure>
+<p><span class="tx">以下是之前幻灯片中的两个句子。</span><span class="ts">04:08</span></p>
+<p><span class="tx">记住,我们要计算 P（y*|x）和。</span><span class="ts">04:10</span></p>
+<figure class="shot"><img src="img/P174/kf043.jpg" alt="画面 04:12" loading="lazy"><figcaption>画面 04:12</figcaption></figure>
+<p><span class="tx">P(y^|x).看其中哪个更大。</span><span class="ts">04:15</span></p>
+<figure class="shot"><img src="img/P174/kf044.jpg" alt="画面 04:17" loading="lazy"><figcaption>画面 04:17</figcaption></figure>
+<p><span class="tx">所以这会有两种情况。</span><span class="ts">04:20</span></p>
+<p><span class="tx">在第一种情况中，P（y*|x）作为 RNN 模型的输出。</span><span class="ts">04:22</span></p>
+<figure class="shot"><img src="img/P174/kf045.jpg" alt="画面 04:24" loading="lazy"><figcaption>画面 04:24</figcaption></figure>
+<figure class="shot"><img src="img/P174/kf046.jpg" alt="画面 04:29" loading="lazy"><figcaption>画面 04:29</figcaption></figure>
+<p><span class="tx">这是什么意思呢。</span><span class="ts">04:32</span></p>
+<p><span class="tx">定向搜索算法选择了 y 个，对吗？</span><span class="ts">04:33</span></p>
+<figure class="shot"><img src="img/P174/kf047.jpg" alt="画面 04:36" loading="lazy"><figcaption>画面 04:36</figcaption></figure>
+<p><span class="tx">你得到 y^因为你有一个在计算 P（ylx)的 RNN。</span><span class="ts">04:38</span></p>
+<figure class="shot"><img src="img/P174/kf048.jpg" alt="画面 04:40" loading="lazy"><figcaption>画面 04:40</figcaption></figure>
+<p><span class="tx">而定向搜索的任务是试图找到一个 y 的值使之给出函数的最大值。</span><span class="ts">04:45</span></p>
+<figure class="shot"><img src="img/P174/kf049.jpg" alt="画面 04:47" loading="lazy"><figcaption>画面 04:47</figcaption></figure>
+<p><span class="tx">但在这个情况下，y*其实比 y^。</span><span class="ts">04:52</span></p>
+<figure class="shot"><img src="img/P174/kf050.jpg" alt="画面 04:54" loading="lazy"><figcaption>画面 04:54</figcaption></figure>
+<p><span class="tx">给出了更高的 P(ylx)值。</span><span class="ts">04:58</span></p>
+<p><span class="tx">所以，这让你得出的结论是定向搜索其实并没有。</span><span class="ts">05:01</span></p>
+<figure class="shot"><img src="img/P174/kf051.jpg" alt="画面 05:03" loading="lazy"><figcaption>画面 05:03</figcaption></figure>
+<p><span class="tx">给你最大化 P（ylx）的那个 y 的值。</span><span class="ts">05:06</span></p>
+<figure class="shot"><img src="img/P174/kf052.jpg" alt="画面 05:08" loading="lazy"><figcaption>画面 05:08</figcaption></figure>
+<p><span class="tx">因为定向搜索的一个任务就是找到使得函数值非常大的 y。</span><span class="ts">05:11</span></p>
+<figure class="shot"><img src="img/P174/kf053.jpg" alt="画面 05:13" loading="lazy"><figcaption>画面 05:13</figcaption></figure>
+<p><span class="tx">但它选择了 y^，而 y*实际上得到了更高的值。</span><span class="ts">05:16</span></p>
+<figure class="shot"><img src="img/P174/kf054.jpg" alt="画面 05:18" loading="lazy"><figcaption>画面 05:18</figcaption></figure>
+<p><span class="tx">所以在这个情况下，你可以总结出定向搜索有问题。</span><span class="ts">05:20</span></p>
+<figure class="shot"><img src="img/P174/kf055.jpg" alt="画面 05:22" loading="lazy"><figcaption>画面 05:22</figcaption></figure>
+<p><span class="tx">那另外一种情况怎么样呢？</span><span class="ts">05:25</span></p>
+<p><span class="tx">在第二种情况中，P（y*｜x）小于或。</span><span class="ts">05:27</span></p>
+<figure class="shot"><img src="img/P174/kf056.jpg" alt="画面 05:27" loading="lazy"><figcaption>画面 05:27</figcaption></figure>
+<p><span class="tx">然后要么这个或者这个一定是对的。</span><span class="ts">05:35</span></p>
+<figure class="shot"><img src="img/P174/kf057.jpg" alt="画面 05:37" loading="lazy"><figcaption>画面 05:37</figcaption></figure>
+<p><span class="tx">所以要么情况1要么情况2会是对的。</span><span class="ts">05:38</span></p>
+<figure class="shot"><img src="img/P174/kf058.jpg" alt="画面 05:40" loading="lazy"><figcaption>画面 05:40</figcaption></figure>
+<p><span class="tx">你在情况2中能得出什么结论呢？</span><span class="ts">05:41</span></p>
+<figure class="shot"><img src="img/P174/kf059.jpg" alt="画面 05:43" loading="lazy"><figcaption>画面 05:43</figcaption></figure>
+<p><span class="tx">在我们的例子中。</span><span class="ts">05:44</span></p>
+<figure class="shot"><img src="img/P174/kf060.jpg" alt="画面 05:47" loading="lazy"><figcaption>画面 05:47</figcaption></figure>
+<p><span class="tx">相比于 y^，y*是一个更好的翻译。</span><span class="ts">05:48</span></p>
+<p><span class="tx">所以说，相比于 y 个，y*是一个不太可能的输出结果。</span><span class="ts">05:58</span></p>
+<figure class="shot"><img src="img/P174/kf061.jpg" alt="画面 06:00" loading="lazy"><figcaption>画面 06:00</figcaption></figure>
+<p><span class="tx">因此，在这种情况下.似乎 RNN 模型是。</span><span class="ts">06:03</span></p>
+<figure class="shot"><img src="img/P174/kf062.jpg" alt="画面 06:05" loading="lazy"><figcaption>画面 06:05</figcaption></figure>
+<p><span class="tx">有问题的，而且也许值得花更多的时间在 RNN 上。</span><span class="ts">06:08</span></p>
+<figure class="shot"><img src="img/P174/kf063.jpg" alt="画面 06:10" loading="lazy"><figcaption>画面 06:10</figcaption></figure>
+<p><span class="tx">这里我掩盖了一些有关。</span><span class="ts">06:14</span></p>
+<figure class="shot"><img src="img/P174/kf064.jpg" alt="画面 06:16" loading="lazy"><figcaption>画面 06:16</figcaption></figure>
+<p><span class="tx">长度归一化的小问题。</span><span class="ts">06:17</span></p>
+<p><span class="tx">这里我掩盖了一些有关。</span><span class="ts">06:19</span></p>
+<p><span class="tx">长度归一化的小问题。</span><span class="ts">06:24</span></p>
+<p><span class="tx">些长度归一化，如果你进行了。</span><span class="ts">06:25</span></p>
+<figure class="shot"><img src="img/P174/kf065.jpg" alt="画面 06:27" loading="lazy"><figcaption>画面 06:27</figcaption></figure>
+<p><span class="tx">相比于评估这些概率，你更应该评估。</span><span class="ts">06:29</span></p>
+<figure class="shot"><img src="img/P174/kf066.jpg" alt="画面 06:31" loading="lazy"><figcaption>画面 06:31</figcaption></figure>
+<p><span class="tx">考虑了长度归一化的优化对象。</span><span class="ts">06:33</span></p>
+<figure class="shot"><img src="img/P174/kf067.jpg" alt="画面 06:35" loading="lazy"><figcaption>画面 06:35</figcaption></figure>
+<p><span class="tx">但是我们先忽略这一复杂问题，在这种情况下，这告诉你的是。</span><span class="ts">06:37</span></p>
+<figure class="shot"><img src="img/P174/kf068.jpg" alt="画面 06:39" loading="lazy"><figcaption>画面 06:39</figcaption></figure>
+<p><span class="tx">虽然 y*是一个更好的翻译。</span><span class="ts">06:42</span></p>
+<figure class="shot"><img src="img/P174/kf069.jpg" alt="画面 06:44" loading="lazy"><figcaption>画面 06:44</figcaption></figure>
+<p><span class="tx">RNN 给了 y*比推测出来的翻译的概率更低的概率。</span><span class="ts">06:47</span></p>
+<figure class="shot"><img src="img/P174/kf070.jpg" alt="画面 06:49" loading="lazy"><figcaption>画面 06:49</figcaption></figure>
+<p><span class="tx">因此，这种情况下，我会说，RNN 模型是有问题的。</span><span class="ts">06:54</span></p>
+<figure class="shot"><img src="img/P174/kf071.jpg" alt="画面 06:56" loading="lazy"><figcaption>画面 06:56</figcaption></figure>
+<p><span class="tx">因止此，错误分析过程如下所示。</span><span class="ts">06:58</span></p>
+<p><span class="tx">你仔细查看开发集并且。</span><span class="ts">07:02</span></p>
+<figure class="shot"><img src="img/P174/kf072.jpg" alt="画面 07:02" loading="lazy"><figcaption>画面 07:02</figcaption></figure>
+<p><span class="tx">找出算法在开发集中所犯的错误。</span><span class="ts">07:04</span></p>
+<figure class="shot"><img src="img/P174/kf073.jpg" alt="画面 07:06" loading="lazy"><figcaption>画面 07:06</figcaption></figure>
+<p><span class="tx">在这个例子中，假设 P（y*|x）是2×10的-10次方。</span><span class="ts">07:09</span></p>
+<figure class="shot"><img src="img/P174/kf074.jpg" alt="画面 07:11" loading="lazy"><figcaption>画面 07:11</figcaption></figure>
+<figure class="shot"><img src="img/P174/kf075.jpg" alt="画面 07:19" loading="lazy"><figcaption>画面 07:19</figcaption></figure>
+<p><span class="tx">使用上一张幻灯片中的逻辑，在这种情况下，我们看到。</span><span class="ts">07:22</span></p>
+<figure class="shot"><img src="img/P174/kf076.jpg" alt="画面 07:24" loading="lazy"><figcaption>画面 07:24</figcaption></figure>
+<p><span class="tx">定向搜索实际上选择了 y^，它的概率比 y*低。</span><span class="ts">07:27</span></p>
+<figure class="shot"><img src="img/P174/kf077.jpg" alt="画面 07:29" loading="lazy"><figcaption>画面 07:29</figcaption></figure>
+<p><span class="tx">所以我会说定向搜索是错误的。</span><span class="ts">07:33</span></p>
+<figure class="shot"><img src="img/P174/kf078.jpg" alt="画面 07:35" loading="lazy"><figcaption>画面 07:35</figcaption></figure>
+<p><span class="tx">所以我缩写它为 B。</span><span class="ts">07:36</span></p>
+<p><span class="tx">然后你看第二个错误或。</span><span class="ts">07:37</span></p>
+<p><span class="tx">算法给出的第二个错误输出，看看这些概率。</span><span class="ts">07:40</span></p>
+<figure class="shot"><img src="img/P174/kf079.jpg" alt="画面 07:42" loading="lazy"><figcaption>画面 07:42</figcaption></figure>
+<p><span class="tx">也许第二个例子，你认为模型是错误的。</span><span class="ts">07:44</span></p>
+<figure class="shot"><img src="img/P174/kf080.jpg" alt="画面 07:46" loading="lazy"><figcaption>画面 07:46</figcaption></figure>
+<p><span class="tx">我将用 R 缩写 RNN 模型。</span><span class="ts">07:48</span></p>
+<figure class="shot"><img src="img/P174/kf081.jpg" alt="画面 07:50" loading="lazy"><figcaption>画面 07:50</figcaption></figure>
+<p><span class="tx">你将会遇到更多的例子。</span><span class="ts">07:51</span></p>
+<p><span class="tx">有时定向搜索是问题所在，有时模型是问题所在。</span><span class="ts">07:53</span></p>
+<figure class="shot"><img src="img/P174/kf082.jpg" alt="画面 07:55" loading="lazy"><figcaption>画面 07:55</figcaption></figure>
+<p><span class="tx">通过这个过程，你可以通过错误分析来找出。</span><span class="ts">07:59</span></p>
+<figure class="shot"><img src="img/P174/kf083.jpg" alt="画面 08:01" loading="lazy"><figcaption>画面 08:01</figcaption></figure>
+<figure class="shot"><img src="img/P174/kf084.jpg" alt="画面 08:07" loading="lazy"><figcaption>画面 08:07</figcaption></figure>
+<p><span class="tx">有这样的错误分析过程，对于你开发集中的每个示例”beam。</span><span class="ts">08:11</span></p>
+<figure class="shot"><img src="img/P174/kf085.jpg" alt="画面 08:13" loading="lazy"><figcaption>画面 08:13</figcaption></figure>
+<figure class="shot"><img src="img/P174/kf086.jpg" alt="画面 08:19" loading="lazy"><figcaption>画面 08:19</figcaption></figure>
+<figure class="shot"><img src="img/P174/kf087.jpg" alt="画面 08:26" loading="lazy"><figcaption>画面 08:26</figcaption></figure>
+<p><span class="tx">目标函数或者生成目标函数的 RNN 模型 re.to”beam。</span><span class="ts">08:29</span></p>
+<figure class="shot"><img src="img/P174/kf088.jpg" alt="画面 08:31" loading="lazy"><figcaption>画面 08:31</figcaption></figure>
+<figure class="shot"><img src="img/P174/kf089.jpg" alt="画面 08:35" loading="lazy"><figcaption>画面 08:35</figcaption></figure>
+<p><span class="tx">通过这一方法，你可以尝试找出这两个组成部分中的哪个。</span><span class="ts">08:38</span></p>
+<figure class="shot"><img src="img/P174/kf090.jpg" alt="画面 08:40" loading="lazy"><figcaption>画面 08:40</figcaption></figure>
+<figure class="shot"><img src="img/P174/kf091.jpg" alt="画面 08:46" loading="lazy"><figcaption>画面 08:46</figcaption></figure>
+<figure class="shot"><img src="img/P174/kf092.jpg" alt="画面 08:49" loading="lazy"><figcaption>画面 08:49</figcaption></figure>
+<figure class="shot"><img src="img/P174/kf093.jpg" alt="画面 08:54" loading="lazy"><figcaption>画面 08:54</figcaption></figure>
+<figure class="shot"><img src="img/P174/kf094.jpg" alt="画面 08:58" loading="lazy"><figcaption>画面 08:58</figcaption></figure>
+<p><span class="tx">或者获取更多的训练数据。</span><span class="ts">09:00</span></p>
+<figure class="shot"><img src="img/P174/kf095.jpg" alt="画面 09:02" loading="lazy"><figcaption>画面 09:02</figcaption></figure>
+<p><span class="tx">个不同的网络结构等等 dlue.to"beam。</span><span class="ts">09:03</span></p>
+<figure class="shot"><img src="img/P174/kf096.jpg" alt="画面 09:05" loading="lazy"><figcaption>画面 09:05</figcaption></figure>
+<figure class="shot"><img src="img/P174/kf097.jpg" alt="画面 09:09" loading="lazy"><figcaption>画面 09:09</figcaption></figure>
+<figure class="shot"><img src="img/P174/kf098.jpg" alt="画面 09:13" loading="lazy"><figcaption>画面 09:13</figcaption></figure>
+<p><span class="tx">这就是用定向搜索进行误差分析的方法。</span><span class="ts">09:14</span></p>
+<p><span class="tx">我发现这个特殊的错误分析过程非常有用，每当你有。</span><span class="ts">09:18</span></p>
+<p><span class="tx">一种近似优化算法，像定向搜索这样。</span><span class="ts">09:23</span></p>
+<p><span class="tx">用来优化某种目标，某种。</span><span class="ts">09:26</span></p>
+<p><span class="tx">由一个学习算法输出的代价函数，例如一个序列到序列的模型。</span><span class="ts">09:30</span></p>
+<p><span class="tx">或者我们在讲座中讨论过的序列到序列的 RNN。</span><span class="ts">09:34</span></p>
+<p><span class="tx">因此，我希望有了这个方法（错误分析），你将能更有效地建立这些类型的模型。</span><span class="ts">09:38</span></p>
+<p><span class="tx">或者对你的应用有帮助。</span><span class="ts">09:42</span></p>
+</main>
+<nav class="pager"><a href="P173.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P175.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 123 个带时间戳的段落、98 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P173.html" title="上一讲">↑</a><a href="P175.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

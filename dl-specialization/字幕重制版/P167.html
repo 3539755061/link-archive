@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 167 讲 2.8 GloVe 词向量 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程五 序列模型</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 167 讲 2.8 GloVe 词向量</h1>
+<p class="lead"><span>课程五 序列模型</span><span>第二周</span><span>11:08</span><span>分 P 167</span><span>156 段</span><span>98 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P166.html">← 上一讲</a><span class="mid">第 167 / 184 讲</span><a class="next" href="P168.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">你已经学到了计算词嵌入的几种算法。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P167/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">另一种在自然语言处理中具有一定势头的算法是 GloVe 算法。</span><span class="ts">00:05</span></p>
+<p><span class="tx">它并不像 Word2Vec 或者 Skip-Gram 算法那样被广泛使用。</span><span class="ts">00:11</span></p>
+<p><span class="tx">但它也有一定拥。</span><span class="ts">00:15</span></p>
+<p><span class="tx">在我看来，是因为它的简洁性。</span><span class="ts">00:17</span></p>
+<p><span class="tx">让我们一起来看看。</span><span class="ts">00:20</span></p>
+<figure class="shot"><img src="img/P167/kf002.jpg" alt="画面 00:23" loading="lazy"><figcaption>画面 00:23</figcaption></figure>
+<p><span class="tx">GloVe 的意思是用于词汇表征的全局矢量。</span><span class="ts">00:26</span></p>
+<figure class="shot"><img src="img/P167/kf003.jpg" alt="画面 00:28" loading="lazy"><figcaption>画面 00:28</figcaption></figure>
+<p><span class="tx">在前面，我们成对抽样词语。</span><span class="ts">00:31</span></p>
+<figure class="shot"><img src="img/P167/kf004.jpg" alt="画面 00:33" loading="lazy"><figcaption>画面 00:33</figcaption></figure>
+<p><span class="tx">即上下文词语和目标词语对的时候。</span><span class="ts">00:34</span></p>
+<p><span class="tx">采用的方法是选取两个在我们的文本中距离相近的词语。</span><span class="ts">00:36</span></p>
+<figure class="shot"><img src="img/P167/kf005.jpg" alt="画面 00:38" loading="lazy"><figcaption>画面 00:38</figcaption></figure>
+<p><span class="tx">而 GloVe 算法所做的是。</span><span class="ts">00:43</span></p>
+<p><span class="tx">让这个过程更加明确。</span><span class="ts">00:44</span></p>
+<figure class="shot"><img src="img/P167/kf006.jpg" alt="画面 00:45" loading="lazy"><figcaption>画面 00:45</figcaption></figure>
+<p><span class="tx">假设×表示次数就是。</span><span class="ts">00:47</span></p>
+<p><span class="tx">i 在的上下文中出现的次数。</span><span class="ts">00:53</span></p>
+<p><span class="tx">因此，这里的 i 和 j 扮演了 c 的角色。</span><span class="ts">01:02</span></p>
+<p><span class="tx">你可以把×i 想象成×_tc。</span><span class="ts">01:10</span></p>
+<figure class="shot"><img src="img/P167/kf007.jpg" alt="画面 01:12" loading="lazy"><figcaption>画面 01:12</figcaption></figure>
+<p><span class="tx">但是，你可以遍历你的训练文本集，并且数出。</span><span class="ts">01:14</span></p>
+<figure class="shot"><img src="img/P167/kf008.jpg" alt="画面 01:16" loading="lazy"><figcaption>画面 01:16</figcaption></figure>
+<p><span class="tx">或者说词语 t 在另一个词语 c 的上下文里出现了多少次。</span><span class="ts">01:18</span></p>
+<figure class="shot"><img src="img/P167/kf009.jpg" alt="画面 01:20" loading="lazy"><figcaption>画面 01:20</figcaption></figure>
+<figure class="shot"><img src="img/P167/kf010.jpg" alt="画面 01:25" loading="lazy"><figcaption>画面 01:25</figcaption></figure>
+<p><span class="tx">这取决于你对上下文词语和目标词语的定义。</span><span class="ts">01:28</span></p>
+<figure class="shot"><img src="img/P167/kf011.jpg" alt="画面 01:30" loading="lazy"><figcaption>画面 01:30</figcaption></figure>
+<p><span class="tx">你也可以说 X_j 就是×ji。</span><span class="ts">01:34</span></p>
+<figure class="shot"><img src="img/P167/kf012.jpg" alt="画面 01:36" loading="lazy"><figcaption>画面 01:36</figcaption></figure>
+<p><span class="tx">实际上，如果你通过它们是否出现在彼此前后10个单词以内。</span><span class="ts">01:38</span></p>
+<figure class="shot"><img src="img/P167/kf013.jpg" alt="画面 01:40" loading="lazy"><figcaption>画面 01:40</figcaption></figure>
+<p><span class="tx">来定义上下文和目标词语的话。</span><span class="ts">01:41</span></p>
+<figure class="shot"><img src="img/P167/kf014.jpg" alt="画面 01:43" loading="lazy"><figcaption>画面 01:43</figcaption></figure>
+<p><span class="tx">这就是一个对称的关系。</span><span class="ts">01:45</span></p>
+<figure class="shot"><img src="img/P167/kf015.jpg" alt="画面 01:47" loading="lazy"><figcaption>画面 01:47</figcaption></figure>
+<p><span class="tx">尽管来说，如果你对上下文词语的选择。</span><span class="ts">01:48</span></p>
+<p><span class="tx">永远是目标词语前面紧邻的那一个。</span><span class="ts">01:51</span></p>
+<figure class="shot"><img src="img/P167/kf016.jpg" alt="画面 01:53" loading="lazy"><figcaption>画面 01:53</figcaption></figure>
+<p><span class="tx">那么×_jj 和×j 就不会这样对称了。</span><span class="ts">01:55</span></p>
+<figure class="shot"><img src="img/P167/kf017.jpg" alt="画面 01:57" loading="lazy"><figcaption>画面 01:57</figcaption></figure>
+<p><span class="tx">但在 GloVe 算法里。</span><span class="ts">02:00</span></p>
+<figure class="shot"><img src="img/P167/kf018.jpg" alt="画面 02:02" loading="lazy"><figcaption>画面 02:02</figcaption></figure>
+<p><span class="tx">我们可以定义上下文和目标词语为。</span><span class="ts">02:03</span></p>
+<p><span class="tx">彼此出现在对方附近。</span><span class="ts">02:06</span></p>
+<figure class="shot"><img src="img/P167/kf019.jpg" alt="画面 02:08" loading="lazy"><figcaption>画面 02:08</figcaption></figure>
+<p><span class="tx">例如彼此前后10个单词的范围内的词。</span><span class="ts">02:10</span></p>
+<figure class="shot"><img src="img/P167/kf020.jpg" alt="画面 02:12" loading="lazy"><figcaption>画面 02:12</figcaption></figure>
+<p><span class="tx">因此，Xj 表示了词语和 j 同时出现。</span><span class="ts">02:14</span></p>
+<figure class="shot"><img src="img/P167/kf021.jpg" alt="画面 02:16" loading="lazy"><figcaption>画面 02:16</figcaption></figure>
+<p><span class="tx">或者说彼此接近的频繁程度。</span><span class="ts">02:23</span></p>
+<p><span class="tx">因此，GloVe 算法所做的实际上是。</span><span class="ts">02:25</span></p>
+<p><span class="tx">如下的优化问题。</span><span class="ts">02:27</span></p>
+<figure class="shot"><img src="img/P167/kf022.jpg" alt="画面 02:28" loading="lazy"><figcaption>画面 02:28</figcaption></figure>
+<p><span class="tx">我们将最小化 theta_i 转置乘以 ej。</span><span class="ts">02:29</span></p>
+<figure class="shot"><img src="img/P167/kf023.jpg" alt="画面 02:31" loading="lazy"><figcaption>画面 02:31</figcaption></figure>
+<p><span class="tx">和×对数之间差的平方。</span><span class="ts">02:37</span></p>
+<figure class="shot"><img src="img/P167/kf024.jpg" alt="画面 02:39" loading="lazy"><figcaption>画面 02:39</figcaption></figure>
+<p><span class="tx">一会儿我将填充这些部分。</span><span class="ts">02:46</span></p>
+<p><span class="tx">记住，把和 j 想象成之前的和 C。</span><span class="ts">02:49</span></p>
+<figure class="shot"><img src="img/P167/kf025.jpg" alt="画面 02:51" loading="lazy"><figcaption>画面 02:51</figcaption></figure>
+<p><span class="tx">因此，这就和之前看到的 theta 转置乘以 e_c 类似。</span><span class="ts">02:55</span></p>
+<figure class="shot"><img src="img/P167/kf026.jpg" alt="画面 02:57" loading="lazy"><figcaption>画面 02:57</figcaption></figure>
+<p><span class="tx">你的目标，就是让这个表达式告诉你这两个词关联有多大。</span><span class="ts">03:01</span></p>
+<figure class="shot"><img src="img/P167/kf027.jpg" alt="画面 03:03" loading="lazy"><figcaption>画面 03:03</figcaption></figure>
+<p><span class="tx">单词 t 和 c 关联有多大。</span><span class="ts">03:06</span></p>
+<p><span class="tx">或者单词和 j 关联有多大，即它们一起出现的频率有多大。</span><span class="ts">03:08</span></p>
+<figure class="shot"><img src="img/P167/kf028.jpg" alt="画面 03:10" loading="lazy"><figcaption>画面 03:10</figcaption></figure>
+<p><span class="tx">而这受到×j 的影响。</span><span class="ts">03:13</span></p>
+<figure class="shot"><img src="img/P167/kf029.jpg" alt="画面 03:15" loading="lazy"><figcaption>画面 03:15</figcaption></figure>
+<p><span class="tx">因此，我们要做的就是。</span><span class="ts">03:18</span></p>
+<p><span class="tx">利用梯度下降法解出参数 theta 和 e，从而最小化。</span><span class="ts">03:21</span></p>
+<figure class="shot"><img src="img/P167/kf030.jpg" alt="画面 03:23" loading="lazy"><figcaption>画面 03:23</figcaption></figure>
+<figure class="shot"><img src="img/P167/kf031.jpg" alt="画面 03:31" loading="lazy"><figcaption>画面 03:31</figcaption></figure>
+<p><span class="tx">因此，你就是要训练这些向量。</span><span class="ts">03:37</span></p>
+<p><span class="tx">使得它们的内积能够很好地预测两个词语同时出现的频率。</span><span class="ts">03:39</span></p>
+<figure class="shot"><img src="img/P167/kf032.jpg" alt="画面 03:41" loading="lazy"><figcaption>画面 03:41</figcaption></figure>
+<p><span class="tx">现在，再说一点额外的细节。</span><span class="ts">03:45</span></p>
+<figure class="shot"><img src="img/P167/kf033.jpg" alt="画面 03:47" loading="lazy"><figcaption>画面 03:47</figcaption></figure>
+<p><span class="tx">假如×j 等于0。</span><span class="ts">03:48</span></p>
+<p><span class="tx">0取对数是没有定义的，或者说是负无穷。</span><span class="ts">03:50</span></p>
+<figure class="shot"><img src="img/P167/kf034.jpg" alt="画面 03:52" loading="lazy"><figcaption>画面 03:52</figcaption></figure>
+<p><span class="tx">因此，我们要做的。</span><span class="ts">03:53</span></p>
+<p><span class="tx">我们对那些×为0的项取合。</span><span class="ts">03:54</span></p>
+<p><span class="tx">因此，我们要做的。</span><span class="ts">04:00</span></p>
+<p><span class="tx">是加上额外的权重项。</span><span class="ts">04:01</span></p>
+<p><span class="tx">因此这将是一个权重项。</span><span class="ts">04:04</span></p>
+<p><span class="tx">当×_等于0时，权重项也为0。</span><span class="ts">04:08</span></p>
+<p><span class="tx">我们将采用0乘以0的对数等于0的约定。</span><span class="ts">04:18</span></p>
+<figure class="shot"><img src="img/P167/kf035.jpg" alt="画面 04:20" loading="lazy"><figcaption>画面 04:20</figcaption></figure>
+<p><span class="tx">因此，这就意味着。</span><span class="ts">04:27</span></p>
+<p><span class="tx">假如×等于0。</span><span class="ts">04:28</span></p>
+<figure class="shot"><img src="img/P167/kf036.jpg" alt="画面 04:29" loading="lazy"><figcaption>画面 04:29</figcaption></figure>
+<p><span class="tx">就不要理会那对×i 再取合。</span><span class="ts">04:30</span></p>
+<p><span class="tx">所以这个0的对数项就变得无关紧要了。</span><span class="ts">04:33</span></p>
+<p><span class="tx">因此这意味着和运算只在。</span><span class="ts">04:36</span></p>
+<figure class="shot"><img src="img/P167/kf037.jpg" alt="画面 04:38" loading="lazy"><figcaption>画面 04:38</figcaption></figure>
+<p><span class="tx">那些至少作为一对上下文-目标同时出现的词语上进行。</span><span class="ts">04:41</span></p>
+<figure class="shot"><img src="img/P167/kf038.jpg" alt="画面 04:43" loading="lazy"><figcaption>画面 04:43</figcaption></figure>
+<p><span class="tx">F（Xii）实现的另一件事是。</span><span class="ts">04:47</span></p>
+<p><span class="tx">有些词在英语中出现十分频繁。</span><span class="ts">04:49</span></p>
+<figure class="shot"><img src="img/P167/kf039.jpg" alt="画面 04:51" loading="lazy"><figcaption>画面 04:51</figcaption></figure>
+<p><span class="tx">“一个”等等例如“这”。</span><span class="ts">04:53</span></p>
+<p><span class="tx">有时我们将这些词称为停用词。</span><span class="ts">04:55</span></p>
+<figure class="shot"><img src="img/P167/kf040.jpg" alt="画面 04:57" loading="lazy"><figcaption>画面 04:57</figcaption></figure>
+<p><span class="tx">但实际上常用词和罕见词之间并没有绝对的界限。</span><span class="ts">04:58</span></p>
+<p><span class="tx">另外也有一些罕见词，例如“榴莲”。</span><span class="ts">05:00</span></p>
+<figure class="shot"><img src="img/P167/kf041.jpg" alt="画面 05:02" loading="lazy"><figcaption>画面 05:02</figcaption></figure>
+<p><span class="tx">你实际上是想把它们考虑进来的。</span><span class="ts">05:03</span></p>
+<p><span class="tx">但不像一些更加常用词那样频繁。</span><span class="ts">05:05</span></p>
+<p><span class="tx">因此，权重因子可以作为一个函数。</span><span class="ts">05:10</span></p>
+<p><span class="tx">即使对“榴莲”这样不太常见的词。</span><span class="ts">05:13</span></p>
+<p><span class="tx">也给出一个有意义的权重。</span><span class="ts">05:17</span></p>
+<p><span class="tx">而对“这”“一个”这样特别常见的词语。</span><span class="ts">05:21</span></p>
+<figure class="shot"><img src="img/P167/kf042.jpg" alt="画面 05:23" loading="lazy"><figcaption>画面 05:23</figcaption></figure>
+<p><span class="tx">给出更大、但也并不过度的权重。</span><span class="ts">05:26</span></p>
+<figure class="shot"><img src="img/P167/kf043.jpg" alt="画面 05:28" loading="lazy"><figcaption>画面 05:28</figcaption></figure>
+<p><span class="tx">因此？有许多启发式方法来选择这个权重函数 F。</span><span class="ts">05:29</span></p>
+<figure class="shot"><img src="img/P167/kf044.jpg" alt="画面 05:31" loading="lazy"><figcaption>画面 05:31</figcaption></figure>
+<p><span class="tx">使得它既不给这些词语过高的权重。</span><span class="ts">05:34</span></p>
+<figure class="shot"><img src="img/P167/kf045.jpg" alt="画面 05:36" loading="lazy"><figcaption>画面 05:36</figcaption></figure>
+<p><span class="tx">也不给罕见词过低的权重。</span><span class="ts">05:38</span></p>
+<p><span class="tx">你可以去读一读上一页幻灯片中。</span><span class="ts">05:41</span></p>
+<p><span class="tx">引 l 用的 GloVe 论文。</span><span class="ts">05:44</span></p>
+<p><span class="tx">如果你想知道启发式选取 F 的细节的话。</span><span class="ts">05:46</span></p>
+<figure class="shot"><img src="img/P167/kf046.jpg" alt="画面 05:48" loading="lazy"><figcaption>画面 05:48</figcaption></figure>
+<p><span class="tx">接下来，关于这个算法最后一个有趣的事情是。</span><span class="ts">05:52</span></p>
+<figure class="shot"><img src="img/P167/kf047.jpg" alt="画面 05:54" loading="lazy"><figcaption>画面 05:54</figcaption></figure>
+<p><span class="tx">-theta 和 e 的作用是完全对称的。</span><span class="ts">05:57</span></p>
+<figure class="shot"><img src="img/P167/kf048.jpg" alt="画面 05:59" loading="lazy"><figcaption>画面 05:59</figcaption></figure>
+<p><span class="tx">一因此。</span><span class="ts">06:02</span></p>
+<p><span class="tx">就是说从数学的角度。</span><span class="ts">06:08</span></p>
+<p><span class="tx">它们的作用是一样的，你可以把它们反过来或者对调它们。</span><span class="ts">06:09</span></p>
+<figure class="shot"><img src="img/P167/kf049.jpg" alt="画面 06:11" loading="lazy"><figcaption>画面 06:11</figcaption></figure>
+<p><span class="tx">实际上得到的将是相同的目标优化函数。</span><span class="ts">06:13</span></p>
+<figure class="shot"><img src="img/P167/kf050.jpg" alt="画面 06:15" loading="lazy"><figcaption>画面 06:15</figcaption></figure>
+<p><span class="tx">因此训练这个算法的一种方式是随机均匀地。</span><span class="ts">06:18</span></p>
+<figure class="shot"><img src="img/P167/kf051.jpg" alt="画面 06:20" loading="lazy"><figcaption>画面 06:20</figcaption></figure>
+<p><span class="tx">初始化 theta 和 e，运用梯度下降法来最小化目标函数。</span><span class="ts">06:22</span></p>
+<figure class="shot"><img src="img/P167/kf052.jpg" alt="画面 06:24" loading="lazy"><figcaption>画面 06:24</figcaption></figure>
+<p><span class="tx">然后当你对每个单词完成这个过程后。</span><span class="ts">06:27</span></p>
+<figure class="shot"><img src="img/P167/kf053.jpg" alt="画面 06:29" loading="lazy"><figcaption>画面 06:29</figcaption></figure>
+<p><span class="tx">取平均值。</span><span class="ts">06:31</span></p>
+<p><span class="tx">通过这个梯度下降法得到的嵌入 e，加上。</span><span class="ts">06:37</span></p>
+<figure class="shot"><img src="img/P167/kf054.jpg" alt="画面 06:39" loading="lazy"><figcaption>画面 06:39</figcaption></figure>
+<p><span class="tx">通过梯度下降法得到的 theta：再除以2。</span><span class="ts">06:42</span></p>
+<figure class="shot"><img src="img/P167/kf055.jpg" alt="画面 06:44" loading="lazy"><figcaption>画面 06:44</figcaption></figure>
+<p><span class="tx">因为在这个式子中，theta 和 e 扮演对称的角色。</span><span class="ts">06:47</span></p>
+<figure class="shot"><img src="img/P167/kf056.jpg" alt="画面 06:49" loading="lazy"><figcaption>画面 06:49</figcaption></figure>
+<p><span class="tx">而不像之前视频中看到的模型那样。</span><span class="ts">06:51</span></p>
+<figure class="shot"><img src="img/P167/kf057.jpg" alt="画面 06:53" loading="lazy"><figcaption>画面 06:53</figcaption></figure>
+<p><span class="tx">theta 和 e 的作用不一样，不能只是这样取平均值。</span><span class="ts">06:55</span></p>
+<figure class="shot"><img src="img/P167/kf058.jpg" alt="画面 06:57" loading="lazy"><figcaption>画面 06:57</figcaption></figure>
+<p><span class="tx">好了，这就是 GloVe 算法。</span><span class="ts">07:00</span></p>
+<figure class="shot"><img src="img/P167/kf059.jpg" alt="画面 07:02" loading="lazy"><figcaption>画面 07:02</figcaption></figure>
+<p><span class="tx">我认为这个算法中一个让人不解的地方在于。</span><span class="ts">07:03</span></p>
+<p><span class="tx">如果你看看这个等式，它看起来太简单了。</span><span class="ts">07:05</span></p>
+<figure class="shot"><img src="img/P167/kf060.jpg" alt="画面 07:07" loading="lazy"><figcaption>画面 07:07</figcaption></figure>
+<p><span class="tx">怎么可能仅仅靠最小化一个。</span><span class="ts">07:08</span></p>
+<p><span class="tx">十平方损失函数就训练出一个有效的词嵌入呢？</span><span class="ts">07:10</span></p>
+<figure class="shot"><img src="img/P167/kf061.jpg" alt="画面 07:12" loading="lazy"><figcaption>画面 07:12</figcaption></figure>
+<p><span class="tx">但实际上，这是可行的。</span><span class="ts">07:13</span></p>
+<figure class="shot"><img src="img/P167/kf062.jpg" alt="画面 07:15" loading="lazy"><figcaption>画面 07:15</figcaption></figure>
+<p><span class="tx">十这个算法的发明者们最终能得到这种算法。</span><span class="ts">07:16</span></p>
+<figure class="shot"><img src="img/P167/kf063.jpg" alt="画面 07:18" loading="lazy"><figcaption>画面 07:18</figcaption></figure>
+<p><span class="tx">是基于一系列更加复杂的算法。</span><span class="ts">07:19</span></p>
+<p><span class="tx">例如神经语言模型。</span><span class="ts">07:20</span></p>
+<figure class="shot"><img src="img/P167/kf064.jpg" alt="画面 07:22" loading="lazy"><figcaption>画面 07:22</figcaption></figure>
+<figure class="shot"><img src="img/P167/kf065.jpg" alt="画面 07:26" loading="lazy"><figcaption>画面 07:26</figcaption></figure>
+<p><span class="tx">再后来才有了这种算法。</span><span class="ts">07:29</span></p>
+<p><span class="tx">十我们确实希望能简化所有之前的模型。</span><span class="ts">07:31</span></p>
+<figure class="shot"><img src="img/P167/kf066.jpg" alt="画面 07:33" loading="lazy"><figcaption>画面 07:33</figcaption></figure>
+<p><span class="tx">在结束对于词嵌入算法的讨论前。</span><span class="ts">07:35</span></p>
+<figure class="shot"><img src="img/P167/kf067.jpg" alt="画面 07:39" loading="lazy"><figcaption>画面 07:39</figcaption></figure>
+<p><span class="tx">我们应该讨论一下它们的某个属性。</span><span class="ts">07:42</span></p>
+<figure class="shot"><img src="img/P167/kf068.jpg" alt="画面 07:44" loading="lazy"><figcaption>画面 07:44</figcaption></figure>
+<p><span class="tx">是什么呢？我们从这个特征化的视角出发。</span><span class="ts">07:48</span></p>
+<figure class="shot"><img src="img/P167/kf069.jpg" alt="画面 07:50" loading="lazy"><figcaption>画面 07:50</figcaption></figure>
+<p><span class="tx">作为我们训练词向量的动机。</span><span class="ts">07:51</span></p>
+<figure class="shot"><img src="img/P167/kf070.jpg" alt="画面 07:53" loading="lazy"><figcaption>画面 07:53</figcaption></figure>
+<p><span class="tx">我们可以说：“或许嵌入向量的第一个元素代表了性别”。</span><span class="ts">07:55</span></p>
+<figure class="shot"><img src="img/P167/kf071.jpg" alt="画面 07:57" loading="lazy"><figcaption>画面 07:57</figcaption></figure>
+<p><span class="tx">“第二个元素代表了皇室属性”。</span><span class="ts">07:59</span></p>
+<figure class="shot"><img src="img/P167/kf072.jpg" alt="画面 08:01" loading="lazy"><figcaption>画面 08:01</figcaption></figure>
+<p><span class="tx">“然后是年龄，是否属于食物，等等”。</span><span class="ts">08:03</span></p>
+<figure class="shot"><img src="img/P167/kf073.jpg" alt="画面 08:05" loading="lazy"><figcaption>画面 08:05</figcaption></figure>
+<p><span class="tx">但是当你用我们已经见过的某个算法例如上一张幻灯片中的 GloVe 算法。</span><span class="ts">08:07</span></p>
+<figure class="shot"><img src="img/P167/kf074.jpg" alt="画面 08:09" loading="lazy"><figcaption>画面 08:09</figcaption></figure>
+<p><span class="tx">来训练一个询嵌入的时候。</span><span class="ts">08:11</span></p>
+<figure class="shot"><img src="img/P167/kf075.jpg" alt="画面 08:13" loading="lazy"><figcaption>画面 08:13</figcaption></figure>
+<p><span class="tx">常出现的情况是，你无法确保。</span><span class="ts">08:16</span></p>
+<p><span class="tx">嵌入向量的单个元素是可以解释的。</span><span class="ts">08:19</span></p>
+<p><span class="tx">为什么呢？我们假设有一个空间。</span><span class="ts">08:23</span></p>
+<figure class="shot"><img src="img/P167/kf076.jpg" alt="画面 08:25" loading="lazy"><figcaption>画面 08:25</figcaption></figure>
+<figure class="shot"><img src="img/P167/kf077.jpg" alt="画面 08:30" loading="lazy"><figcaption>画面 08:30</figcaption></figure>
+<p><span class="tx">你无法确保嵌入向量的坐标。</span><span class="ts">08:33</span></p>
+<figure class="shot"><img src="img/P167/kf078.jpg" alt="画面 08:35" loading="lazy"><figcaption>画面 08:35</figcaption></figure>
+<p><span class="tx">倍刚好和这些“食物”“年龄”皇室属性”坐标对齐。</span><span class="ts">08:38</span></p>
+<figure class="shot"><img src="img/P167/kf079.jpg" alt="画面 08:40" loading="lazy"><figcaption>画面 08:40</figcaption></figure>
+<p><span class="tx">尤其是。</span><span class="ts">08:44</span></p>
+<figure class="shot"><img src="img/P167/kf080.jpg" alt="画面 08:46" loading="lazy"><figcaption>画面 08:46</figcaption></figure>
+<p><span class="tx">学习算法可能把这个选作第一维坐标轴。</span><span class="ts">08:47</span></p>
+<figure class="shot"><img src="img/P167/kf081.jpg" alt="画面 08:49" loading="lazy"><figcaption>画面 08:49</figcaption></figure>
+<p><span class="tx">因此，给定一段文字。</span><span class="ts">08:52</span></p>
+<figure class="shot"><img src="img/P167/kf082.jpg" alt="画面 08:54" loading="lazy"><figcaption>画面 08:54</figcaption></figure>
+<p><span class="tx">或许第一维可能是这个坐标轴，第二维或许是这个。</span><span class="ts">08:55</span></p>
+<figure class="shot"><img src="img/P167/kf083.jpg" alt="画面 08:57" loading="lazy"><figcaption>画面 08:57</figcaption></figure>
+<p><span class="tx">或许他们根本就不正交。</span><span class="ts">08:59</span></p>
+<p><span class="tx">或许还会有第二个不正交的坐标轴。</span><span class="ts">09:01</span></p>
+<figure class="shot"><img src="img/P167/kf084.jpg" alt="画面 09:01" loading="lazy"><figcaption>画面 09:01</figcaption></figure>
+<p><span class="tx">代表着你训练所得询嵌入的第二个元素。</span><span class="ts">09:06</span></p>
+<figure class="shot"><img src="img/P167/kf085.jpg" alt="画面 09:08" loading="lazy"><figcaption>画面 09:08</figcaption></figure>
+<p><span class="tx">如果你对线性代数有一定了解。</span><span class="ts">09:10</span></p>
+<p><span class="tx">理解这个的一种方法就是。</span><span class="ts">09:11</span></p>
+<figure class="shot"><img src="img/P167/kf086.jpg" alt="画面 09:12" loading="lazy"><figcaption>画面 09:12</figcaption></figure>
+<p><span class="tx">如果有一个可逆矩阵 A。</span><span class="ts">09:18</span></p>
+<p><span class="tx">那么这个部分可以轻易地替换为 A 乘以。</span><span class="ts">09:20</span></p>
+<figure class="shot"><img src="img/P167/kf087.jpg" alt="画面 09:22" loading="lazy"><figcaption>画面 09:22</figcaption></figure>
+<p><span class="tx">因为如果我们把这个展开。</span><span class="ts">09:36</span></p>
+<p><span class="tx">这就等于 theta 转置乘以 A 转置乘以 A 逆转置再乘以 ej。</span><span class="ts">09:37</span></p>
+<figure class="shot"><img src="img/P167/kf088.jpg" alt="画面 09:39" loading="lazy"><figcaption>画面 09:39</figcaption></figure>
+<p><span class="tx">因此中间的项消去了。</span><span class="ts">09:44</span></p>
+<figure class="shot"><img src="img/P167/kf089.jpg" alt="画面 09:46" loading="lazy"><figcaption>画面 09:46</figcaption></figure>
+<p><span class="tx">转置乘以 ej，就和之前一样。</span><span class="ts">09:47</span></p>
+<p><span class="tx">如果你不太清楚线性代数，没关系。</span><span class="ts">09:50</span></p>
+<p><span class="tx">这只是一个简短的证明，说明了用这样一种算法。</span><span class="ts">09:52</span></p>
+<figure class="shot"><img src="img/P167/kf090.jpg" alt="画面 09:54" loading="lazy"><figcaption>画面 09:54</figcaption></figure>
+<p><span class="tx">你无法保证用来表示特征的那些坐标。</span><span class="ts">09:57</span></p>
+<figure class="shot"><img src="img/P167/kf091.jpg" alt="画面 09:59" loading="lazy"><figcaption>画面 09:59</figcaption></figure>
+<p><span class="tx">可以轻易地和人类可以容易理解的特征坐标联系起来。</span><span class="ts">10:01</span></p>
+<figure class="shot"><img src="img/P167/kf092.jpg" alt="画面 10:03" loading="lazy"><figcaption>画面 10:03</figcaption></figure>
+<figure class="shot"><img src="img/P167/kf093.jpg" alt="画面 10:09" loading="lazy"><figcaption>画面 10:09</figcaption></figure>
+<p><span class="tx">皇室属性、年龄、食物。</span><span class="ts">10:11</span></p>
+<figure class="shot"><img src="img/P167/kf094.jpg" alt="画面 10:13" loading="lazy"><figcaption>画面 10:13</figcaption></figure>
+<p><span class="tx">是名词还是动词。</span><span class="ts">10:15</span></p>
+<p><span class="tx">等等这些特征的一个组合。</span><span class="ts">10:17</span></p>
+<p><span class="tx">因此要给单个元素、嵌入矩阵的单个行。</span><span class="ts">10:18</span></p>
+<figure class="shot"><img src="img/P167/kf095.jpg" alt="画面 10:24" loading="lazy"><figcaption>画面 10:24</figcaption></figure>
+<p><span class="tx">但尽管有这种线性变换。</span><span class="ts">10:28</span></p>
+<figure class="shot"><img src="img/P167/kf096.jpg" alt="画面 10:30" loading="lazy"><figcaption>画面 10:30</figcaption></figure>
+<p><span class="tx">我们在描述类比的时候用到的。</span><span class="ts">10:31</span></p>
+<p><span class="tx">平行四边形图，仍然是有效的。</span><span class="ts">10:34</span></p>
+<p><span class="tx">因此,尽管有这种特征间可能的任意的线性变换。</span><span class="ts">10:37</span></p>
+<figure class="shot"><img src="img/P167/kf097.jpg" alt="画面 10:39" loading="lazy"><figcaption>画面 10:39</figcaption></figure>
+<p><span class="tx">代表类比的平行四边形图仍然是有效的。</span><span class="ts">10:43</span></p>
+<figure class="shot"><img src="img/P167/kf098.jpg" alt="画面 10:45" loading="lazy"><figcaption>画面 10:45</figcaption></figure>
+<p><span class="tx">好了，这就是训练词嵌入的全部内容了。</span><span class="ts">10:52</span></p>
+<p><span class="tx">你现在已经见识了许多训练词嵌入的算法了。</span><span class="ts">10:55</span></p>
+<p><span class="tx">在这周的编程练习中你将更多地接触它们。</span><span class="ts">10:58</span></p>
+<p><span class="tx">接下来，我想向你们展示。</span><span class="ts">11:02</span></p>
+<p><span class="tx">如何用这些算法进行情绪分类。</span><span class="ts">11:04</span></p>
+<p><span class="tx">我们下一节再见。</span><span class="ts">11:07</span></p>
+</main>
+<nav class="pager"><a href="P166.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P168.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 156 个带时间戳的段落、98 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P166.html" title="上一讲">↑</a><a href="P168.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

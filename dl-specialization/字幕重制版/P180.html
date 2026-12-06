@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 180 讲 3.11 Transformer 网络直觉 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程五 序列模型</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 180 讲 3.11 Transformer 网络直觉</h1>
+<p class="lead"><span>课程五 序列模型</span><span>第三周</span><span>5:29</span><span>分 P 180</span><span>67 段</span><span>50 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P179.html">← 上一讲</a><span class="mid">第 180 / 184 讲</span><a class="next" href="P181.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">深度学习领域中最令人兴奋的成就之一就是 Transformer 网络。</span><span class="ts">00:04</span></p>
+<figure class="shot"><img src="img/P180/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">Transformer 是一种网络架构，它风靡了自然语言处理（即 NLP）领域。</span><span class="ts">00:12</span></p>
+<p><span class="tx">更如今许多最有效的算法。</span><span class="ts">00:17</span></p>
+<p><span class="tx">都是基于 Transformer 架构而发展起来的。</span><span class="ts">00:20</span></p>
+<p><span class="tx">这是一种相对复杂的神经网络架构。</span><span class="ts">00:25</span></p>
+<p><span class="tx">在本视频和之后的三个视频中，我们将逐一详述这一架构。</span><span class="ts">00:30</span></p>
+<p><span class="tx">通过这四个视频的学习。</span><span class="ts">00:35</span></p>
+<p><span class="tx">你可以理解 Transformer 网络的工作原理，并实现零失误。</span><span class="ts">00:39</span></p>
+<p><span class="tx">随着序列任务复杂性的增加。</span><span class="ts">00:44</span></p>
+<figure class="shot"><img src="img/P180/kf002.jpg" alt="画面 00:46" loading="lazy"><figcaption>画面 00:46</figcaption></figure>
+<p><span class="tx">模型的复杂性也会随之增加。</span><span class="ts">00:49</span></p>
+<p><span class="tx">我们就从循环神经网络（RNN）开始讲述。</span><span class="ts">00:52</span></p>
+<p><span class="tx">由于 RNN 存在梯度消失的问题。</span><span class="ts">00:55</span></p>
+<figure class="shot"><img src="img/P180/kf003.jpg" alt="画面 00:57" loading="lazy"><figcaption>画面 00:57</figcaption></figure>
+<p><span class="tx">因此 RNN 很难捕捉到远距离依赖和序列。</span><span class="ts">01:00</span></p>
+<figure class="shot"><img src="img/P180/kf004.jpg" alt="画面 01:02" loading="lazy"><figcaption>画面 01:02</figcaption></figure>
+<p><span class="tx">后我们研究了门控循环单元（GRU）和长短期记忆（LSTM）模型，并把它们视为解决许多这类问题的一种方。</span><span class="ts">01:05</span></p>
+<figure class="shot"><img src="img/P180/kf005.jpg" alt="画面 01:07" loading="lazy"><figcaption>画面 01:07</figcaption></figure>
+<p><span class="tx">在这些模型中，我们使用门来控制信息流。</span><span class="ts">01:11</span></p>
+<figure class="shot"><img src="img/P180/kf006.jpg" alt="画面 01:13" loading="lazy"><figcaption>画面 01:13</figcaption></figure>
+<p><span class="tx">因此，每个单元都需进行相当多的计算。</span><span class="ts">01:18</span></p>
+<figure class="shot"><img src="img/P180/kf007.jpg" alt="画面 01:20" loading="lazy"><figcaption>画面 01:20</figcaption></figure>
+<p><span class="tx">这些版本改进了对信息流的控制。</span><span class="ts">01:23</span></p>
+<figure class="shot"><img src="img/P180/kf008.jpg" alt="画面 01:25" loading="lazy"><figcaption>画面 01:25</figcaption></figure>
+<p><span class="tx">同时也增加了复杂性。</span><span class="ts">01:27</span></p>
+<figure class="shot"><img src="img/P180/kf009.jpg" alt="画面 01:29" loading="lazy"><figcaption>画面 01:29</figcaption></figure>
+<p><span class="tx">因此，当我们从 RNNs 到 GRU，再到 LSTM，模型会变得越来越复杂。</span><span class="ts">01:31</span></p>
+<figure class="shot"><img src="img/P180/kf010.jpg" alt="画面 01:33" loading="lazy"><figcaption>画面 01:33</figcaption></figure>
+<p><span class="tx">所有这些都是序贯模型。</span><span class="ts">01:40</span></p>
+<figure class="shot"><img src="img/P180/kf011.jpg" alt="画面 01:42" loading="lazy"><figcaption>画面 01:42</figcaption></figure>
+<p><span class="tx">因为它们接受输入数据。</span><span class="ts">01:45</span></p>
+<p><span class="tx">这些输入数据或许是一个句子、一个单词或一个标记。</span><span class="ts">01:47</span></p>
+<figure class="shot"><img src="img/P180/kf012.jpg" alt="画面 01:49" loading="lazy"><figcaption>画面 01:49</figcaption></figure>
+<p><span class="tx">这样，每个单元就好比是信息流的一个瓶颈。</span><span class="ts">01:53</span></p>
+<figure class="shot"><img src="img/P180/kf013.jpg" alt="画面 01:55" loading="lazy"><figcaption>画面 01:55</figcaption></figure>
+<p><span class="tx">例如，只有先算出前面所有单元的输出数据。</span><span class="ts">01:59</span></p>
+<figure class="shot"><img src="img/P180/kf014.jpg" alt="画面 02:01" loading="lazy"><figcaption>画面 02:01</figcaption></figure>
+<p><span class="tx">才能得出最后单元的输出数据。</span><span class="ts">02:03</span></p>
+<figure class="shot"><img src="img/P180/kf015.jpg" alt="画面 02:05" loading="lazy"><figcaption>画面 02:05</figcaption></figure>
+<p><span class="tx">在本视频中，你将学习 Transformer 架构的相关知识。</span><span class="ts">02:09</span></p>
+<figure class="shot"><img src="img/P180/kf016.jpg" alt="画面 02:11" loading="lazy"><figcaption>画面 02:11</figcaption></figure>
+<p><span class="tx">这些知识有助于你在整个序列中并行进行更多的类似计算。</span><span class="ts">02:14</span></p>
+<figure class="shot"><img src="img/P180/kf017.jpg" alt="画面 02:16" loading="lazy"><figcaption>画面 02:16</figcaption></figure>
+<p><span class="tx">因此，能在同一时间内对一个完整的句子进行处理。</span><span class="ts">02:19</span></p>
+<figure class="shot"><img src="img/P180/kf018.jpg" alt="画面 02:21" loading="lazy"><figcaption>画面 02:21</figcaption></figure>
+<p><span class="tx">而不是逐词从左到右进行处理。</span><span class="ts">02:23</span></p>
+<figure class="shot"><img src="img/P180/kf019.jpg" alt="画面 02:25" loading="lazy"><figcaption>画面 02:25</figcaption></figure>
+<p><span class="tx">瓦斯瓦尼、诺姆莎士比亚、尼基帕莫。</span><span class="ts">02:27</span></p>
+<figure class="shot"><img src="img/P180/kf020.jpg" alt="画面 02:29" loading="lazy"><figcaption>画面 02:29</figcaption></figure>
+<p><span class="tx">雅各布、莱恩詹姆斯、戈麦斯以及波兰裔卢卡斯凯撒等人。</span><span class="ts">02:32</span></p>
+<figure class="shot"><img src="img/P180/kf021.jpg" alt="画面 02:34" loading="lazy"><figcaption>画面 02:34</figcaption></figure>
+<p><span class="tx">在一篇原创性论文中首次提出了 Transformer 网络的概念。</span><span class="ts">02:37</span></p>
+<figure class="shot"><img src="img/P180/kf022.jpg" alt="画面 02:39" loading="lazy"><figcaption>画面 02:39</figcaption></figure>
+<p><span class="tx">卢卡斯凯撒既是 Transformer 网络的发明者之一。</span><span class="ts">02:40</span></p>
+<figure class="shot"><img src="img/P180/kf023.jpg" alt="画面 02:42" loading="lazy"><figcaption>画面 02:42</figcaption></figure>
+<figure class="shot"><img src="img/P180/kf024.jpg" alt="画面 02:47" loading="lazy"><figcaption>画面 02:47</figcaption></figure>
+<p><span class="tx">在完成深度学习专业课程后。</span><span class="ts">02:51</span></p>
+<figure class="shot"><img src="img/P180/kf025.jpg" alt="画面 02:53" loading="lazy"><figcaption>画面 02:53</figcaption></figure>
+<p><span class="tx">你们可以对此做深入了解。</span><span class="ts">02:54</span></p>
+<p><span class="tx">Transformer 架构的主要创新在于。</span><span class="ts">02:55</span></p>
+<figure class="shot"><img src="img/P180/kf026.jpg" alt="画面 02:56" loading="lazy"><figcaption>画面 02:56</figcaption></figure>
+<p><span class="tx">把基于注意力的表达。</span><span class="ts">03:00</span></p>
+<figure class="shot"><img src="img/P180/kf027.jpg" alt="画面 03:02" loading="lazy"><figcaption>画面 03:02</figcaption></figure>
+<p><span class="tx">处理方式结合起来。与卷积神经网络（CNN）久。</span><span class="ts">03:05</span></p>
+<figure class="shot"><img src="img/P180/kf028.jpg" alt="画面 03:07" loading="lazy"><figcaption>画面 03:07</figcaption></figure>
+<p><span class="tx">由于 RNN 一次只能处理一个输出数据。</span><span class="ts">03:11</span></p>
+<figure class="shot"><img src="img/P180/kf029.jpg" alt="画面 03:13" loading="lazy"><figcaption>画面 03:13</figcaption></figure>
+<p><span class="tx">于是先得出 y（O），再把 y（O）馈送到第二个 RNN 中，得出 y（1）。</span><span class="ts">03:17</span></p>
+<figure class="shot"><img src="img/P180/kf030.jpg" alt="画面 03:19" loading="lazy"><figcaption>画面 03:19</figcaption></figure>
+<p><span class="tx">然后以此类推，得出 y（2）。</span><span class="ts">03:25</span></p>
+<figure class="shot"><img src="img/P180/kf031.jpg" alt="画面 03:27" loading="lazy"><figcaption>画面 03:27</figcaption></figure>
+<p><span class="tx">这是一个按顺序处理标记的方法。</span><span class="ts">03:31</span></p>
+<figure class="shot"><img src="img/P180/kf032.jpg" alt="画面 03:33" loading="lazy"><figcaption>画面 03:33</figcaption></figure>
+<p><span class="tx">可以把这种方法。</span><span class="ts">03:35</span></p>
+<figure class="shot"><img src="img/P180/kf033.jpg" alt="画面 03:37" loading="lazy"><figcaption>画面 03:37</figcaption></figure>
+<p><span class="tx">与一次性接受大量像素的 CNN 方式进行对比。</span><span class="ts">03:39</span></p>
+<figure class="shot"><img src="img/P180/kf034.jpg" alt="画面 03:41" loading="lazy"><figcaption>画面 03:41</figcaption></figure>
+<p><span class="tx">也就是。</span><span class="ts">03:44</span></p>
+<figure class="shot"><img src="img/P180/kf035.jpg" alt="画面 03:46" loading="lazy"><figcaption>画面 03:46</figcaption></figure>
+<p><span class="tx">对许多词进行并行计算处理。</span><span class="ts">03:47</span></p>
+<p><span class="tx">由此可见。</span><span class="ts">03:53</span></p>
+<figure class="shot"><img src="img/P180/kf036.jpg" alt="画面 03:55" loading="lazy"><figcaption>画面 03:55</figcaption></figure>
+<p><span class="tx">注意力网络是一种可以对大量有用词汇进行计算处理的方法。</span><span class="ts">03:59</span></p>
+<figure class="shot"><img src="img/P180/kf037.jpg" alt="画面 04:01" loading="lazy"><figcaption>画面 04:01</figcaption></figure>
+<p><span class="tx">不过，在某种程度上，它类似于这种 CNN 模式的并行处理。</span><span class="ts">04:02</span></p>
+<figure class="shot"><img src="img/P180/kf038.jpg" alt="画面 04:04" loading="lazy"><figcaption>画面 04:04</figcaption></figure>
+<p><span class="tx">为了理解注意力网络。</span><span class="ts">04:08</span></p>
+<figure class="shot"><img src="img/P180/kf039.jpg" alt="画面 04:10" loading="lazy"><figcaption>画面 04:10</figcaption></figure>
+<p><span class="tx">我们要在接下来的视频中介绍两个关键概念。</span><span class="ts">04:12</span></p>
+<figure class="shot"><img src="img/P180/kf040.jpg" alt="画面 04:14" loading="lazy"><figcaption>画面 04:14</figcaption></figure>
+<p><span class="tx">首先是自注意力机制。</span><span class="ts">04:17</span></p>
+<figure class="shot"><img src="img/P180/kf041.jpg" alt="画面 04:19" loading="lazy"><figcaption>画面 04:19</figcaption></figure>
+<p><span class="tx">比方说，一个句子有五个单词。</span><span class="ts">04:20</span></p>
+<figure class="shot"><img src="img/P180/kf042.jpg" alt="画面 04:22" loading="lazy"><figcaption>画面 04:22</figcaption></figure>
+<p><span class="tx">自注意力机制的目的就是最终计算出这五个单词的五个表达。</span><span class="ts">04:24</span></p>
+<figure class="shot"><img src="img/P180/kf043.jpg" alt="画面 04:26" loading="lazy"><figcaption>画面 04:26</figcaption></figure>
+<figure class="shot"><img src="img/P180/kf044.jpg" alt="画面 04:32" loading="lazy"><figcaption>画面 04:32</figcaption></figure>
+<p><span class="tx">这就是基于注意力的。</span><span class="ts">04:35</span></p>
+<figure class="shot"><img src="img/P180/kf045.jpg" alt="画面 04:37" loading="lazy"><figcaption>画面 04:37</figcaption></figure>
+<p><span class="tx">并行计算句子里所有单词表达的方法。</span><span class="ts">04:41</span></p>
+<figure class="shot"><img src="img/P180/kf046.jpg" alt="画面 04:43" loading="lazy"><figcaption>画面 04:43</figcaption></figure>
+<p><span class="tx">其次是多头注意力机制，可以理解为自注意力机制的处理过程的循环。</span><span class="ts">04:44</span></p>
+<figure class="shot"><img src="img/P180/kf047.jpg" alt="画面 04:46" loading="lazy"><figcaption>画面 04:46</figcaption></figure>
+<p><span class="tx">最终得出多个版本的表达。</span><span class="ts">04:51</span></p>
+<figure class="shot"><img src="img/P180/kf048.jpg" alt="画面 04:53" loading="lazy"><figcaption>画面 04:53</figcaption></figure>
+<p><span class="tx">事实证明。</span><span class="ts">04:56</span></p>
+<figure class="shot"><img src="img/P180/kf049.jpg" alt="画面 04:58" loading="lazy"><figcaption>画面 04:58</figcaption></figure>
+<p><span class="tx">这些丰富的表达。</span><span class="ts">04:59</span></p>
+<p><span class="tx">可以有效地应用于机器翻译或其他 NLP 领域中。</span><span class="ts">05:03</span></p>
+<figure class="shot"><img src="img/P180/kf050.jpg" alt="画面 05:05" loading="lazy"><figcaption>画面 05:05</figcaption></figure>
+<p><span class="tx">为此，在下一视频中。</span><span class="ts">05:08</span></p>
+<p><span class="tx">我们要学习自注意力机制，来计算这些丰富的表征。</span><span class="ts">05:12</span></p>
+<p><span class="tx">之后，我们将探讨多头注意力机制。</span><span class="ts">05:15</span></p>
+<p><span class="tx">在最后一个视频中，我们将总结 Transformer 网络的所有知识。</span><span class="ts">05:19</span></p>
+<p><span class="tx">这将帮助你们更好地理解 Transformer 架构的工作原理。</span><span class="ts">05:23</span></p>
+<p><span class="tx">我们下一视频再会。</span><span class="ts">05:28</span></p>
+</main>
+<nav class="pager"><a href="P179.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P181.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 67 个带时间戳的段落、50 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P179.html" title="上一讲">↑</a><a href="P181.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

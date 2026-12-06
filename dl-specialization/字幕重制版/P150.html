@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 150 讲 1.2 数学符号 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程五 序列模型</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 150 讲 1.2 数学符号</h1>
+<p class="lead"><span>课程五 序列模型</span><span>第一周</span><span>9:16</span><span>分 P 150</span><span>123 段</span><span>88 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P149.html">← 上一讲</a><span class="mid">第 150 / 184 讲</span><a class="next" href="P151.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">上一讲说过。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P150/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">序列模型有很广泛的应用。</span><span class="ts">00:02</span></p>
+<p><span class="tx">现在，我们来说一说这些以后建模会用到的符号。</span><span class="ts">00:06</span></p>
+<p><span class="tx">举一个启发性的例子。</span><span class="ts">00:11</span></p>
+<p><span class="tx">比如用下列句子，作为序列模型的输入数据。</span><span class="ts">00:13</span></p>
+<figure class="shot"><img src="img/P150/kf002.jpg" alt="画面 00:15" loading="lazy"><figcaption>画面 00:15</figcaption></figure>
+<p><span class="tx">（哈利波特和赫敏格兰杰发明了一种新的咒语。</span><span class="ts">00:17</span></p>
+<figure class="shot"><img src="img/P150/kf003.jpg" alt="画面 00:19" loading="lazy"><figcaption>画面 00:19</figcaption></figure>
+<p><span class="tx">句子里这些角色来自。</span><span class="ts">00:20</span></p>
+<p><span class="tx">J.K.罗琳写的系列小说《哈利波特。</span><span class="ts">00:22</span></p>
+<figure class="shot"><img src="img/P150/kf004.jpg" alt="画面 00:24" loading="lazy"><figcaption>画面 00:24</figcaption></figure>
+<p><span class="tx">假设你想让序列模型自动识别出。</span><span class="ts">00:26</span></p>
+<figure class="shot"><img src="img/P150/kf005.jpg" alt="画面 00:28" loading="lazy"><figcaption>画面 00:28</figcaption></figure>
+<p><span class="tx">句子中哪些单词是人名。</span><span class="ts">00:30</span></p>
+<figure class="shot"><img src="img/P150/kf006.jpg" alt="画面 00:32" loading="lazy"><figcaption>画面 00:32</figcaption></figure>
+<p><span class="tx">这是个名字识别的例子。</span><span class="ts">00:35</span></p>
+<p><span class="tx">常用在搜索引擎中。</span><span class="ts">00:37</span></p>
+<p><span class="tx">比如，对过去24小时的新闻报道中。</span><span class="ts">00:41</span></p>
+<figure class="shot"><img src="img/P150/kf007.jpg" alt="画面 00:43" loading="lazy"><figcaption>画面 00:43</figcaption></figure>
+<p><span class="tx">提到的人名进行恰当的索引。</span><span class="ts">00:44</span></p>
+<figure class="shot"><img src="img/P150/kf008.jpg" alt="画面 00:46" loading="lazy"><figcaption>画面 00:46</figcaption></figure>
+<p><span class="tx">除此以外，识别系统也能通过名称查找信息。</span><span class="ts">00:50</span></p>
+<figure class="shot"><img src="img/P150/kf009.jpg" alt="画面 00:52" loading="lazy"><figcaption>画面 00:52</figcaption></figure>
+<p><span class="tx">比如人名，企业名称。</span><span class="ts">00:53</span></p>
+<figure class="shot"><img src="img/P150/kf010.jpg" alt="画面 00:55" loading="lazy"><figcaption>画面 00:55</figcaption></figure>
+<p><span class="tx">假设，通过输入变量×，你想让这个模型。</span><span class="ts">00:58</span></p>
+<figure class="shot"><img src="img/P150/kf011.jpg" alt="画面 01:00" loading="lazy"><figcaption>画面 01:00</figcaption></figure>
+<figure class="shot"><img src="img/P150/kf012.jpg" alt="画面 01:04" loading="lazy"><figcaption>画面 01:04</figcaption></figure>
+<p><span class="tx">的输出变量 y 对应每一个。</span><span class="ts">01:05</span></p>
+<figure class="shot"><img src="img/P150/kf013.jpg" alt="画面 01:07" loading="lazy"><figcaption>画面 01:07</figcaption></figure>
+<p><span class="tx">输入的单词，目标输出。</span><span class="ts">01:09</span></p>
+<p><span class="tx">y 的值标出那些输入单词是人名。</span><span class="ts">01:12</span></p>
+<figure class="shot"><img src="img/P150/kf014.jpg" alt="画面 01:14" loading="lazy"><figcaption>画面 01:14</figcaption></figure>
+<p><span class="tx">当然，这种输出方式并非最佳。</span><span class="ts">01:18</span></p>
+<figure class="shot"><img src="img/P150/kf015.jpg" alt="画面 01:20" loading="lazy"><figcaption>画面 01:20</figcaption></figure>
+<p><span class="tx">还有一些更复杂的输出形式不仅。</span><span class="ts">01:21</span></p>
+<figure class="shot"><img src="img/P150/kf016.jpg" alt="画面 01:23" loading="lazy"><figcaption>画面 01:23</figcaption></figure>
+<p><span class="tx">告诉你哪个词是人名。</span><span class="ts">01:24</span></p>
+<figure class="shot"><img src="img/P150/kf017.jpg" alt="画面 01:26" loading="lazy"><figcaption>画面 01:26</figcaption></figure>
+<p><span class="tx">还能够指出人名在句子中的起始位置。</span><span class="ts">01:27</span></p>
+<figure class="shot"><img src="img/P150/kf018.jpg" alt="画面 01:29" loading="lazy"><figcaption>画面 01:29</figcaption></figure>
+<p><span class="tx">比如，HarryPotter 这个名字从这里开始。</span><span class="ts">01:31</span></p>
+<figure class="shot"><img src="img/P150/kf019.jpg" alt="画面 01:33" loading="lazy"><figcaption>画面 01:33</figcaption></figure>
+<p><span class="tx">到这里结束，从这里开始，到这里结束。</span><span class="ts">01:34</span></p>
+<p><span class="tx">不过在这个例子里。</span><span class="ts">01:36</span></p>
+<figure class="shot"><img src="img/P150/kf020.jpg" alt="画面 01:36" loading="lazy"><figcaption>画面 01:36</figcaption></figure>
+<p><span class="tx">我们只关注这种简单输出方式。</span><span class="ts">01:38</span></p>
+<p><span class="tx">那么，作为输入的序列数据只有9个单词。</span><span class="ts">01:42</span></p>
+<figure class="shot"><img src="img/P150/kf021.jpg" alt="画面 01:44" loading="lazy"><figcaption>画面 01:44</figcaption></figure>
+<p><span class="tx">所以，我们最终会有9组特征来代表9个单词。</span><span class="ts">01:45</span></p>
+<figure class="shot"><img src="img/P150/kf022.jpg" alt="画面 01:47" loading="lazy"><figcaption>画面 01:47</figcaption></figure>
+<p><span class="tx">并指出位置和序列。</span><span class="ts">01:52</span></p>
+<p><span class="tx">我用×和上标&lt;1&gt;&lt;2&gt;。</span><span class="ts">01:54</span></p>
+<figure class="shot"><img src="img/P150/kf023.jpg" alt="画面 01:54" loading="lazy"><figcaption>画面 01:54</figcaption></figure>
+<p><span class="tx">&lt;3&gt;...&lt;9&gt;表示句子中单词的位置。</span><span class="ts">02:00</span></p>
+<figure class="shot"><img src="img/P150/kf024.jpg" alt="画面 02:02" loading="lazy"><figcaption>画面 02:02</figcaption></figure>
+<p><span class="tx">我们使用 X^&lt;t&gt;来指示在序列当中的。</span><span class="ts">02:07</span></p>
+<figure class="shot"><img src="img/P150/kf025.jpg" alt="画面 02:09" loading="lazy"><figcaption>画面 02:09</figcaption></figure>
+<p><span class="tx">位置。</span><span class="ts">02:14</span></p>
+<p><span class="tx">其中的 t 表明×^&lt;t&gt;所在的序列为时间序列。</span><span class="ts">02:16</span></p>
+<p><span class="tx">而不论（所代表的）序列是否是时间序列。</span><span class="ts">02:18</span></p>
+<figure class="shot"><img src="img/P150/kf026.jpg" alt="画面 02:20" loading="lazy"><figcaption>画面 02:20</figcaption></figure>
+<p><span class="tx">我将使用索引 t 来指示序列中的位置。</span><span class="ts">02:22</span></p>
+<figure class="shot"><img src="img/P150/kf027.jpg" alt="画面 02:24" loading="lazy"><figcaption>画面 02:24</figcaption></figure>
+<p><span class="tx">输出也一样。</span><span class="ts">02:28</span></p>
+<p><span class="tx">y 表示输出，上标&lt;1&gt;。</span><span class="ts">02:30</span></p>
+<figure class="shot"><img src="img/P150/kf028.jpg" alt="画面 02:30" loading="lazy"><figcaption>画面 02:30</figcaption></figure>
+<p><span class="tx">用 Tx 表示输入数据的长度。</span><span class="ts">02:40</span></p>
+<p><span class="tx">这个例子中共9个词。</span><span class="ts">02:45</span></p>
+<p><span class="tx">所以，Tx 等于9然后我们用 Ty 表示输出序列的长度。</span><span class="ts">02:47</span></p>
+<figure class="shot"><img src="img/P150/kf029.jpg" alt="画面 02:49" loading="lazy"><figcaption>画面 02:49</figcaption></figure>
+<p><span class="tx">这个例子中 Tx 等于 Ty。</span><span class="ts">02:53</span></p>
+<figure class="shot"><img src="img/P150/kf030.jpg" alt="画面 02:55" loading="lazy"><figcaption>画面 02:55</figcaption></figure>
+<p><span class="tx">但是，在上一个视频中，我们看到 Tx 不等于 Ty。</span><span class="ts">02:57</span></p>
+<figure class="shot"><img src="img/P150/kf031.jpg" alt="画面 02:59" loading="lazy"><figcaption>画面 02:59</figcaption></figure>
+<p><span class="tx">也许，你还记得这个符号。</span><span class="ts">03:00</span></p>
+<figure class="shot"><img src="img/P150/kf032.jpg" alt="画面 03:02" loading="lazy"><figcaption>画面 03:02</figcaption></figure>
+<p><span class="tx">x（0），它表示第 i 个训练样本。</span><span class="ts">03:04</span></p>
+<p><span class="tx">所以，为了表示。</span><span class="ts">03:10</span></p>
+<p><span class="tx">第 t 个元素，或者是训练样本，1的序列中的第 t 个元素，我会使用×^（0）&lt;t&gt;这个符号。</span><span class="ts">03:11</span></p>
+<figure class="shot"><img src="img/P150/kf033.jpg" alt="画面 03:13" loading="lazy"><figcaption>画面 03:13</figcaption></figure>
+<p><span class="tx">而如果 T×表示序列的长度。</span><span class="ts">03:18</span></p>
+<figure class="shot"><img src="img/P150/kf034.jpg" alt="画面 03:20" loading="lazy"><figcaption>画面 03:20</figcaption></figure>
+<p><span class="tx">那么，你的训练集中不同的例子的长度可能不同。</span><span class="ts">03:22</span></p>
+<figure class="shot"><img src="img/P150/kf035.jpg" alt="画面 03:24" loading="lazy"><figcaption>画面 03:24</figcaption></figure>
+<p><span class="tx">所以，T×个（）就代表第 i 个训练样例的输入序列长度。</span><span class="ts">03:27</span></p>
+<figure class="shot"><img src="img/P150/kf036.jpg" alt="画面 03:29" loading="lazy"><figcaption>画面 03:29</figcaption></figure>
+<p><span class="tx">类似的，y^（i)&lt;t&gt;代表第 i 个训练样例的输出序列的第 t 个元素。</span><span class="ts">03:34</span></p>
+<figure class="shot"><img src="img/P150/kf037.jpg" alt="画面 03:36" loading="lazy"><figcaption>画面 03:36</figcaption></figure>
+<p><span class="tx">Ty^则是第 i 个训练样例的输出序列的长度。</span><span class="ts">03:41</span></p>
+<figure class="shot"><img src="img/P150/kf038.jpg" alt="画面 03:43" loading="lazy"><figcaption>画面 03:43</figcaption></figure>
+<p><span class="tx">所以，这个例子中。</span><span class="ts">03:50</span></p>
+<p><span class="tx">TX（）等于9，如果你有另外一个练习样本。</span><span class="ts">03:52</span></p>
+<figure class="shot"><img src="img/P150/kf039.jpg" alt="画面 03:54" loading="lazy"><figcaption>画面 03:54</figcaption></figure>
+<p><span class="tx">是由15个单词组成的句子，（T×个（）则为15。</span><span class="ts">03:57</span></p>
+<figure class="shot"><img src="img/P150/kf040.jpg" alt="画面 03:59" loading="lazy"><figcaption>画面 03:59</figcaption></figure>
+<p><span class="tx">现在，我们开始讲自然语言处理（NLP）。</span><span class="ts">04:04</span></p>
+<figure class="shot"><img src="img/P150/kf041.jpg" alt="画面 04:06" loading="lazy"><figcaption>画面 04:06</figcaption></figure>
+<p><span class="tx">这是我们第一次正式接触到 NLP 或者说自然语言处理。</span><span class="ts">04:10</span></p>
+<figure class="shot"><img src="img/P150/kf042.jpg" alt="画面 04:12" loading="lazy"><figcaption>画面 04:12</figcaption></figure>
+<p><span class="tx">我们需要决定小。</span><span class="ts">04:17</span></p>
+<p><span class="tx">在一个序列中如何表示一个单词？</span><span class="ts">04:19</span></p>
+<figure class="shot"><img src="img/P150/kf043.jpg" alt="画面 04:19" loading="lazy"><figcaption>画面 04:19</figcaption></figure>
+<p><span class="tx">比方说，如何表示 Harry 这个词。</span><span class="ts">04:23</span></p>
+<p><span class="tx">X&lt;1&gt;的值应该是什么呢？</span><span class="ts">04:26</span></p>
+<p><span class="tx">我们先讲一讲怎么表示句子中的某个单词。</span><span class="ts">04:31</span></p>
+<figure class="shot"><img src="img/P150/kf044.jpg" alt="画面 04:33" loading="lazy"><figcaption>画面 04:33</figcaption></figure>
+<p><span class="tx">首先我们要。</span><span class="ts">04:36</span></p>
+<figure class="shot"><img src="img/P150/kf045.jpg" alt="画面 04:38" loading="lazy"><figcaption>画面 04:38</figcaption></figure>
+<p><span class="tx">准备好一个词汇表。</span><span class="ts">04:39</span></p>
+<p><span class="tx">有时也称为字典。</span><span class="ts">04:43</span></p>
+<p><span class="tx">其实就是将你要用到的单词放到一起做一个清单。</span><span class="ts">04:47</span></p>
+<figure class="shot"><img src="img/P150/kf046.jpg" alt="画面 04:49" loading="lazy"><figcaption>画面 04:49</figcaption></figure>
+<p><span class="tx">比如，这个词汇表中的。</span><span class="ts">04:51</span></p>
+<figure class="shot"><img src="img/P150/kf047.jpg" alt="画面 04:53" loading="lazy"><figcaption>画面 04:53</figcaption></figure>
+<p><span class="tx">第一个词是 a，就是字典里的第一个单词。</span><span class="ts">04:54</span></p>
+<p><span class="tx">第二个是 Aaron，再下面就是 and。</span><span class="ts">04:56</span></p>
+<figure class="shot"><img src="img/P150/kf048.jpg" alt="画面 04:58" loading="lazy"><figcaption>画面 04:58</figcaption></figure>
+<p><span class="tx">再往下你能看到 Harry 然后是 Potter。</span><span class="ts">05:01</span></p>
+<figure class="shot"><img src="img/P150/kf049.jpg" alt="画面 05:03" loading="lazy"><figcaption>画面 05:03</figcaption></figure>
+<p><span class="tx">最后一个单词是 Zulu。</span><span class="ts">05:09</span></p>
+<figure class="shot"><img src="img/P150/kf050.jpg" alt="画面 05:11" loading="lazy"><figcaption>画面 05:11</figcaption></figure>
+<p><span class="tx">也就是说，a 是单词1。</span><span class="ts">05:17</span></p>
+<p><span class="tx">在我做的词典里，and 这个词的位置索引是367。</span><span class="ts">05:22</span></p>
+<figure class="shot"><img src="img/P150/kf051.jpg" alt="画面 05:24" loading="lazy"><figcaption>画面 05:24</figcaption></figure>
+<figure class="shot"><img src="img/P150/kf052.jpg" alt="画面 05:32" loading="lazy"><figcaption>画面 05:32</figcaption></figure>
+<p><span class="tx">Zulu 这个词排在最后，它的位置索引 l 是10.000。</span><span class="ts">05:38</span></p>
+<figure class="shot"><img src="img/P150/kf053.jpg" alt="画面 05:40" loading="lazy"><figcaption>画面 05:40</figcaption></figure>
+<p><span class="tx">在这个例子里。</span><span class="ts">05:45</span></p>
+<p><span class="tx">我用的是词汇量为10.000的字典。</span><span class="ts">05:47</span></p>
+<figure class="shot"><img src="img/P150/kf054.jpg" alt="画面 05:47" loading="lazy"><figcaption>画面 05:47</figcaption></figure>
+<p><span class="tx">21对于现代的自然语言处理应用而言，这种规模属于非常小的了。</span><span class="ts">05:52</span></p>
+<figure class="shot"><img src="img/P150/kf055.jpg" alt="画面 05:54" loading="lazy"><figcaption>画面 05:54</figcaption></figure>
+<p><span class="tx">对于商业级的应用，一般的这种商业级应用。</span><span class="ts">05:56</span></p>
+<figure class="shot"><img src="img/P150/kf056.jpg" alt="画面 05:58" loading="lazy"><figcaption>画面 05:58</figcaption></figure>
+<p><span class="tx">2u！1常用的字典规模一般为3到5万词汇。10万级词汇的字典也比较常见。</span><span class="ts">06:01</span></p>
+<figure class="shot"><img src="img/P150/kf057.jpg" alt="画面 06:03" loading="lazy"><figcaption>画面 06:03</figcaption></figure>
+<p><span class="tx">有些大型互联网公司会使用。</span><span class="ts">06:08</span></p>
+<p><span class="tx">词汇量达到百万量级甚至更大的字典。</span><span class="ts">06:10</span></p>
+<figure class="shot"><img src="img/P150/kf058.jpg" alt="画面 06:12" loading="lazy"><figcaption>画面 06:12</figcaption></figure>
+<p><span class="tx">不过也有很多商业应用使用字典的。</span><span class="ts">06:15</span></p>
+<figure class="shot"><img src="img/P150/kf059.jpg" alt="画面 06:17" loading="lazy"><figcaption>画面 06:17</figcaption></figure>
+<p><span class="tx">词汇规模大概在3万到5万。</span><span class="ts">06:18</span></p>
+<p><span class="tx">我们使用词汇为1万的字典，因为1万是个比较整的数。</span><span class="ts">06:22</span></p>
+<figure class="shot"><img src="img/P150/kf060.jpg" alt="画面 06:24" loading="lazy"><figcaption>画面 06:24</figcaption></figure>
+<p><span class="tx">所以，如果你打算使用大小为1万的字典，其中一种构建。</span><span class="ts">06:28</span></p>
+<figure class="shot"><img src="img/P150/kf061.jpg" alt="画面 06:30" loading="lazy"><figcaption>画面 06:30</figcaption></figure>
+<p><span class="tx">这个字典的方法就是去你的。</span><span class="ts">06:34</span></p>
+<p><span class="tx">训练集中查找，找到出现频率最高的1万个词。</span><span class="ts">06:36</span></p>
+<figure class="shot"><img src="img/P150/kf062.jpg" alt="画面 06:38" loading="lazy"><figcaption>画面 06:38</figcaption></figure>
+<p><span class="tx">另一种方式是查找一些网上的字典。</span><span class="ts">06:41</span></p>
+<figure class="shot"><img src="img/P150/kf063.jpg" alt="画面 06:43" loading="lazy"><figcaption>画面 06:43</figcaption></figure>
+<p><span class="tx">将其中包含的英语中最常见的1万词作为拟构建的字典。</span><span class="ts">06:44</span></p>
+<figure class="shot"><img src="img/P150/kf064.jpg" alt="画面 06:46" loading="lazy"><figcaption>画面 06:46</figcaption></figure>
+<p><span class="tx">2l 我们可以将这些词汇中的每个都表示成为一位 one-hot 的表示（representation）。</span><span class="ts">06:49</span></p>
+<figure class="shot"><img src="img/P150/kf065.jpg" alt="画面 06:51" loading="lazy"><figcaption>画面 06:51</figcaption></figure>
+<p><span class="tx">就被表示为一个向量：向量的其余位全为0，除了。</span><span class="ts">06:55</span></p>
+<figure class="shot"><img src="img/P150/kf066.jpg" alt="画面 06:57" loading="lazy"><figcaption>画面 06:57</figcaption></figure>
+<p><span class="tx">2在第4075位上有一个1表示。因为，上 Harry 这个单词就在词汇表中的第4075位上。</span><span class="ts">07:03</span></p>
+<figure class="shot"><img src="img/P150/kf067.jpg" alt="画面 07:05" loading="lazy"><figcaption>画面 07:05</figcaption></figure>
+<p><span class="tx">同理对于 x^&lt;2&gt;，也是一个向量。</span><span class="ts">07:13</span></p>
+<figure class="shot"><img src="img/P150/kf068.jpg" alt="画面 07:15" loading="lazy"><figcaption>画面 07:15</figcaption></figure>
+<p><span class="tx">除了在第6830位有个1，其余位均为0。</span><span class="ts">07:19</span></p>
+<figure class="shot"><img src="img/P150/kf069.jpg" alt="画面 07:21" loading="lazy"><figcaption>画面 07:21</figcaption></figure>
+<p><span class="tx">单词在词汇表中在第367位，所以 x^&lt;3&gt;向量。</span><span class="ts">07:25</span></p>
+<figure class="shot"><img src="img/P150/kf070.jpg" alt="画面 07:27" loading="lazy"><figcaption>画面 07:27</figcaption></figure>
+<p><span class="tx">除了在第367位有个1，其余位也均为0。</span><span class="ts">07:31</span></p>
+<figure class="shot"><img src="img/P150/kf071.jpg" alt="画面 07:33" loading="lazy"><figcaption>画面 07:33</figcaption></figure>
+<p><span class="tx">假如你的词汇表中存在1万个词汇。</span><span class="ts">07:38</span></p>
+<figure class="shot"><img src="img/P150/kf072.jpg" alt="画面 07:40" loading="lazy"><figcaption>画面 07:40</figcaption></figure>
+<p><span class="tx">那么每一个词也就表示成为一个维数为1万的向量。</span><span class="ts">07:41</span></p>
+<figure class="shot"><img src="img/P150/kf073.jpg" alt="画面 07:43" loading="lazy"><figcaption>画面 07:43</figcaption></figure>
+<p><span class="tx">21，这里有个有个词我猜在任何一部英文词典中它都是第一个。</span><span class="ts">07:46</span></p>
+<figure class="shot"><img src="img/P150/kf074.jpg" alt="画面 07:48" loading="lazy"><figcaption>画面 07:48</figcaption></figure>
+<p><span class="tx">在句子单词。</span><span class="ts">07:51</span></p>
+<figure class="shot"><img src="img/P150/kf075.jpg" alt="画面 07:53" loading="lazy"><figcaption>画面 07:53</figcaption></figure>
+<p><span class="tx">用向量表示就是向量[1：0；.:0]。</span><span class="ts">07:55</span></p>
+<figure class="shot"><img src="img/P150/kf076.jpg" alt="画面 07:57" loading="lazy"><figcaption>画面 07:57</figcaption></figure>
+<p><span class="tx">也就是说将字典中的第一个元素用1表示了，其余全0。</span><span class="ts">07:58</span></p>
+<figure class="shot"><img src="img/P150/kf077.jpg" alt="画面 08:00" loading="lazy"><figcaption>画面 08:00</figcaption></figure>
+<p><span class="tx">所以，这种表示方法中。</span><span class="ts">08:04</span></p>
+<figure class="shot"><img src="img/P150/kf078.jpg" alt="画面 08:06" loading="lazy"><figcaption>画面 08:06</figcaption></figure>
+<p><span class="tx">位热码）向量句子里的任意一个词 t，设为 x^&lt;t&gt;，都将表示为一个 one-hot。</span><span class="ts">08:08</span></p>
+<figure class="shot"><img src="img/P150/kf079.jpg" alt="画面 08:10" loading="lazy"><figcaption>画面 08:10</figcaption></figure>
+<p><span class="tx">one-hot 的意思指只有一位为1其余位全是0。</span><span class="ts">08:13</span></p>
+<figure class="shot"><img src="img/P150/kf080.jpg" alt="画面 08:15" loading="lazy"><figcaption>画面 08:15</figcaption></figure>
+<p><span class="tx">也就需要9个 one-hot 向量来表示例子中这句话有9个单词。</span><span class="ts">08:17</span></p>
+<figure class="shot"><img src="img/P150/kf081.jpg" alt="画面 08:19" loading="lazy"><figcaption>画面 08:19</figcaption></figure>
+<p><span class="tx">这样做的目的是，根据 x 的表示。</span><span class="ts">08:23</span></p>
+<figure class="shot"><img src="img/P150/kf082.jpg" alt="画面 08:25" loading="lazy"><figcaption>画面 08:25</figcaption></figure>
+<p><span class="tx">使用序列模型的映射，然后目标输出 y。</span><span class="ts">08:26</span></p>
+<figure class="shot"><img src="img/P150/kf083.jpg" alt="画面 08:28" loading="lazy"><figcaption>画面 08:28</figcaption></figure>
+<p><span class="tx">作为监督式学习问题。</span><span class="ts">08:32</span></p>
+<p><span class="tx">用到的数据表中包括 X 和 Y。</span><span class="ts">08:34</span></p>
+<figure class="shot"><img src="img/P150/kf084.jpg" alt="画面 08:34" loading="lazy"><figcaption>画面 08:34</figcaption></figure>
+<p><span class="tx">最后还有注意。</span><span class="ts">08:38</span></p>
+<p><span class="tx">我们在之后的章节中会深入探讨，那就是。</span><span class="ts">08:40</span></p>
+<figure class="shot"><img src="img/P150/kf085.jpg" alt="画面 08:42" loading="lazy"><figcaption>画面 08:42</figcaption></figure>
+<p><span class="tx">当你遇到不在词汇表中的单词怎么办？</span><span class="ts">08:43</span></p>
+<figure class="shot"><img src="img/P150/kf086.jpg" alt="画面 08:45" loading="lazy"><figcaption>画面 08:45</figcaption></figure>
+<p><span class="tx">Z 心 lu 月解决办法是，创建一个新的标记，或者说是一个伪词，称其为 UnknownWord。</span><span class="ts">08:47</span></p>
+<figure class="shot"><img src="img/P150/kf087.jpg" alt="画面 08:49" loading="lazy"><figcaption>画面 08:49</figcaption></figure>
+<p><span class="tx">并使用尖括号加 UNK（&lt;UNK&gt;）来表示这些不在词汇表中的词。</span><span class="ts">08:53</span></p>
+<figure class="shot"><img src="img/P150/kf088.jpg" alt="画面 08:55" loading="lazy"><figcaption>画面 08:55</figcaption></figure>
+<p><span class="tx">在后面的章节中我们会详细讲解。</span><span class="ts">08:59</span></p>
+<p><span class="tx">好，来总结这一讲的内容。</span><span class="ts">09:01</span></p>
+<p><span class="tx">我们构建起了一套符号来描述。</span><span class="ts">09:03</span></p>
+<p><span class="tx">训练集中的序列数据 X 和 Y。</span><span class="ts">09:06</span></p>
+<p><span class="tx">在下一讲中，我们将开始讲述。</span><span class="ts">09:10</span></p>
+<p><span class="tx">循环神经网络用于构建从 X 到 Y 的映射。</span><span class="ts">09:12</span></p>
+</main>
+<nav class="pager"><a href="P149.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P151.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 123 个带时间戳的段落、88 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P149.html" title="上一讲">↑</a><a href="P151.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

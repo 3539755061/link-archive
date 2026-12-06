@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 156 讲 1.9 门控循环单元（GRU） · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程五 序列模型</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 156 讲 1.9 门控循环单元（GRU）</h1>
+<p class="lead"><span>课程五 序列模型</span><span>第一周</span><span>17:07</span><span>分 P 156</span><span>178 段</span><span>165 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P155.html">← 上一讲</a><span class="mid">第 156 / 184 讲</span><a class="next" href="P157.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">我们已经介绍了简单的循环神经网络。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P156/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">在这个视频里，我们将介绍门控循环单元。</span><span class="ts">00:04</span></p>
+<p><span class="tx">它修改了循环神经网络的隐藏层。</span><span class="ts">00:07</span></p>
+<p><span class="tx">从而更好地捕捉长距离的关系，同时有助于减轻梯度消失的问题。</span><span class="ts">00:12</span></p>
+<p><span class="tx">让我们一起来看看。</span><span class="ts">00:17</span></p>
+<p><span class="tx">你们已经见过循环神经网络里计算时刻的激活的公式。</span><span class="ts">00:18</span></p>
+<figure class="shot"><img src="img/P156/kf002.jpg" alt="画面 00:20" loading="lazy"><figcaption>画面 00:20</figcaption></figure>
+<p><span class="tx">这个激活函数用于。</span><span class="ts">00:24</span></p>
+<figure class="shot"><img src="img/P156/kf003.jpg" alt="画面 00:26" loading="lazy"><figcaption>画面 00:26</figcaption></figure>
+<p><span class="tx">参数 Wa 乘上前一时间集的激活。</span><span class="ts">00:27</span></p>
+<figure class="shot"><img src="img/P156/kf004.jpg" alt="画面 00:29" loading="lazy"><figcaption>画面 00:29</figcaption></figure>
+<p><span class="tx">和当前的输入，再加上偏移量 ba。</span><span class="ts">00:31</span></p>
+<figure class="shot"><img src="img/P156/kf005.jpg" alt="画面 00:33" loading="lazy"><figcaption>画面 00:33</figcaption></figure>
+<p><span class="tx">我将会把这个画出来。</span><span class="ts">00:34</span></p>
+<p><span class="tx">我将把循环神经网络画出来。</span><span class="ts">00:37</span></p>
+<figure class="shot"><img src="img/P156/kf006.jpg" alt="画面 00:39" loading="lazy"><figcaption>画面 00:39</figcaption></figure>
+<p><span class="tx">画成一个方框，把前一时间步（t-1）时刻的激活作为输入。</span><span class="ts">00:40</span></p>
+<figure class="shot"><img src="img/P156/kf007.jpg" alt="画面 00:42" loading="lazy"><figcaption>画面 00:42</figcaption></figure>
+<p><span class="tx">还要输入 x&lt;t&gt;，并且将两者合起来。</span><span class="ts">00:50</span></p>
+<figure class="shot"><img src="img/P156/kf008.jpg" alt="画面 00:52" loading="lazy"><figcaption>画面 00:52</figcaption></figure>
+<p><span class="tx">乘上一些权重并加上这种线性计算。</span><span class="ts">00:57</span></p>
+<figure class="shot"><img src="img/P156/kf009.jpg" alt="画面 00:59" loading="lazy"><figcaption>画面 00:59</figcaption></figure>
+<p><span class="tx">如果 g 是 tanh 激活函数。</span><span class="ts">01:02</span></p>
+<figure class="shot"><img src="img/P156/kf010.jpg" alt="画面 01:04" loading="lazy"><figcaption>画面 01:04</figcaption></figure>
+<p><span class="tx">它计算出输出的激活 a。</span><span class="ts">01:08</span></p>
+<p><span class="tx">输出的激活 a&lt;t&gt;也可以传递给。</span><span class="ts">01:13</span></p>
+<figure class="shot"><img src="img/P156/kf011.jpg" alt="画面 01:15" loading="lazy"><figcaption>画面 01:15</figcaption></figure>
+<p><span class="tx">softmax 函数，或者其他可以用于输出 yt 的函数。</span><span class="ts">01:20</span></p>
+<figure class="shot"><img src="img/P156/kf012.jpg" alt="画面 01:22" loading="lazy"><figcaption>画面 01:22</figcaption></figure>
+<p><span class="tx">这是用一张图片来。</span><span class="ts">01:29</span></p>
+<figure class="shot"><img src="img/P156/kf013.jpg" alt="画面 01:31" loading="lazy"><figcaption>画面 01:31</figcaption></figure>
+<p><span class="tx">对 RNN 中的一个隐藏层进行可视化。</span><span class="ts">01:33</span></p>
+<figure class="shot"><img src="img/P156/kf014.jpg" alt="画面 01:35" loading="lazy"><figcaption>画面 01:35</figcaption></figure>
+<p><span class="tx">我想给你看这张图因为我们要用一个相似的图。</span><span class="ts">01:39</span></p>
+<figure class="shot"><img src="img/P156/kf015.jpg" alt="画面 01:41" loading="lazy"><figcaption>画面 01:41</figcaption></figure>
+<p><span class="tx">来以解释 GRU 及门控循环单元。</span><span class="ts">01:42</span></p>
+<figure class="shot"><img src="img/P156/kf016.jpg" alt="画面 01:44" loading="lazy"><figcaption>画面 01:44</figcaption></figure>
+<p><span class="tx">Thecat，wlGRu 的许多想法都是由于这两篇论文的作者 YuYoungChang。</span><span class="ts">01:45</span></p>
+<figure class="shot"><img src="img/P156/kf017.jpg" alt="画面 01:49" loading="lazy"><figcaption>画面 01:49</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf018.jpg" alt="画面 01:54" loading="lazy"><figcaption>画面 01:54</figcaption></figure>
+<p><span class="tx">我有时会提到这个句子。</span><span class="ts">01:58</span></p>
+<p><span class="tx">Thecat，whichalrea 这个你们会在最后六段视频中看到的句子。</span><span class="ts">02:00</span></p>
+<figure class="shot"><img src="img/P156/kf019.jpg" alt="画面 02:02" loading="lazy"><figcaption>画面 02:02</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf020.jpg" alt="画面 02:05" loading="lazy"><figcaption>画面 02:05</figcaption></figure>
+<p><span class="tx">Thecat，which 来确保你明白为什么用单数 was 而不用复数 were。</span><span class="ts">02:08</span></p>
+<figure class="shot"><img src="img/P156/kf021.jpg" alt="画面 02:10" loading="lazy"><figcaption>画面 02:10</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf022.jpg" alt="画面 02:14" loading="lazy"><figcaption>画面 02:14</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf023.jpg" alt="画面 02:21" loading="lazy"><figcaption>画面 02:21</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf024.jpg" alt="画面 02:26" loading="lazy"><figcaption>画面 02:26</figcaption></figure>
+<p><span class="tx">Thecat，whichalre 而记忆单元的功能是提供一些内存来记东西。</span><span class="ts">02:27</span></p>
+<figure class="shot"><img src="img/P156/kf025.jpg" alt="画面 02:29" loading="lazy"><figcaption>画面 02:29</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf026.jpg" alt="画面 02:35" loading="lazy"><figcaption>画面 02:35</figcaption></figure>
+<p><span class="tx">whichalreadyate 所以，即便是到了句子深处。</span><span class="ts">02:36</span></p>
+<p><span class="tx">它仍能有效工作。</span><span class="ts">02:39</span></p>
+<p><span class="tx">whichalready 不管句子的主语是单数还是复数。</span><span class="ts">02:41</span></p>
+<p><span class="tx">whichalr 所以在时间 t，.记忆单元会存有一些对应 t 的值 c。</span><span class="ts">02:44</span></p>
+<figure class="shot"><img src="img/P156/kf027.jpg" alt="画面 02:46" loading="lazy"><figcaption>画面 02:46</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf028.jpg" alt="画面 02:51" loading="lazy"><figcaption>画面 02:51</figcaption></figure>
+<p><span class="tx">whichalread 输出 e 个与时间 t 的 c 值相等的激活值 a。</span><span class="ts">02:54</span></p>
+<figure class="shot"><img src="img/P156/kf029.jpg" alt="画面 02:56" loading="lazy"><figcaption>画面 02:56</figcaption></figure>
+<p><span class="tx">whichalread 现在 e 我使用不同的符号 c 和 a 表示。</span><span class="ts">03:00</span></p>
+<figure class="shot"><img src="img/P156/kf030.jpg" alt="画面 03:02" loading="lazy"><figcaption>画面 03:02</figcaption></figure>
+<p><span class="tx">whichalreadyat 记忆单元的值和输出激活值。</span><span class="ts">03:03</span></p>
+<figure class="shot"><img src="img/P156/kf031.jpg" alt="画面 03:05" loading="lazy"><figcaption>画面 03:05</figcaption></figure>
+<p><span class="tx">whichalready 我使用这个符号因为在随后讨论。</span><span class="ts">03:08</span></p>
+<figure class="shot"><img src="img/P156/kf032.jpg" alt="画面 03:10" loading="lazy"><figcaption>画面 03:10</figcaption></figure>
+<p><span class="tx">它们将是两个不同的值。</span><span class="ts">03:13</span></p>
+<figure class="shot"><img src="img/P156/kf033.jpg" alt="画面 03:14" loading="lazy"><figcaption>画面 03:14</figcaption></figure>
+<p><span class="tx">whichalreadyat 时间的 c 值等于输出激活值 a。</span><span class="ts">03:16</span></p>
+<p><span class="tx">whichalready 这就是控制 GRu 单元计算的公式。</span><span class="ts">03:21</span></p>
+<figure class="shot"><img src="img/P156/kf034.jpg" alt="画面 03:23" loading="lazy"><figcaption>画面 03:23</figcaption></figure>
+<p><span class="tx">whichalread 在每一个时间点 f 我们都要考虑改写。</span><span class="ts">03:28</span></p>
+<figure class="shot"><img src="img/P156/kf035.jpg" alt="画面 03:30" loading="lazy"><figcaption>画面 03:30</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf036.jpg" alt="画面 03:34" loading="lazy"><figcaption>画面 03:34</figcaption></figure>
+<p><span class="tx">whichalre 我们将对 Wc 使用 tanh 激活函数来计算它。</span><span class="ts">03:41</span></p>
+<figure class="shot"><img src="img/P156/kf037.jpg" alt="画面 03:43" loading="lazy"><figcaption>画面 03:43</figcaption></figure>
+<p><span class="tx">这就是确保它是 Wc 的参数我们将加上这个参数矩阵。</span><span class="ts">03:46</span></p>
+<figure class="shot"><img src="img/P156/kf038.jpg" alt="画面 03:48" loading="lazy"><figcaption>画面 03:48</figcaption></figure>
+<p><span class="tx">记忆单元的上一个值。</span><span class="ts">03:53</span></p>
+<figure class="shot"><img src="img/P156/kf039.jpg" alt="画面 03:55" loading="lazy"><figcaption>画面 03:55</figcaption></figure>
+<p><span class="tx">激活值和当前的输入。</span><span class="ts">03:56</span></p>
+<p><span class="tx">W 再加上偏差。</span><span class="ts">04:01</span></p>
+<p><span class="tx">w 关键点是。</span><span class="ts">04:08</span></p>
+<figure class="shot"><img src="img/P156/kf040.jpg" alt="画面 04:18" loading="lazy"><figcaption>画面 04:18</figcaption></figure>
+<p><span class="tx">这是大写的希腊字母伽玛下标 U。</span><span class="ts">04:20</span></p>
+<figure class="shot"><img src="img/P156/kf041.jpg" alt="画面 04:22" loading="lazy"><figcaption>画面 04:22</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf042.jpg" alt="画面 04:27" loading="lazy"><figcaption>画面 04:27</figcaption></figure>
+<p><span class="tx">whichalreadya 这是一个介于 r@和1之间的值一。</span><span class="ts">04:28</span></p>
+<p><span class="tx">whichalready 为了让你对 GRu 有一个直观的认识一。</span><span class="ts">04:31</span></p>
+<p><span class="tx">这个门控值总是0或1。</span><span class="ts">04:40</span></p>
+<p><span class="tx">whichalr 在实践中 e 会使用 as 个 isigmoid 函数来计算它。</span><span class="ts">04:41</span></p>
+<figure class="shot"><img src="img/P156/kf043.jpg" alt="画面 04:43" loading="lazy"><figcaption>画面 04:43</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf044.jpg" alt="画面 04:49" loading="lazy"><figcaption>画面 04:49</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf045.jpg" alt="画面 04:53" loading="lazy"><figcaption>画面 04:53</figcaption></figure>
+<p><span class="tx">whichalreadyate 对于大多数可能的输入值。</span><span class="ts">04:55</span></p>
+<p><span class="tx">或非常接近于1。</span><span class="ts">05:00</span></p>
+<figure class="shot"><img src="img/P156/kf046.jpg" alt="画面 05:04" loading="lazy"><figcaption>画面 05:04</figcaption></figure>
+<p><span class="tx">我选择了 r（gamma）这个字母。</span><span class="ts">05:09</span></p>
+<figure class="shot"><img src="img/P156/kf047.jpg" alt="画面 05:11" loading="lazy"><figcaption>画面 05:11</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf048.jpg" alt="画面 05:15" loading="lazy"><figcaption>画面 05:15</figcaption></figure>
+<p><span class="tx">看起来像这样。</span><span class="ts">05:17</span></p>
+<p><span class="tx">这就是为什么使用 r（gamma）。</span><span class="ts">05:23</span></p>
+<p><span class="tx">w 来表示门控。</span><span class="ts">05:25</span></p>
+<p><span class="tx">还有希腊字母。</span><span class="ts">05:28</span></p>
+<p><span class="tx">whichalreadG 也是门.所以 G 表示「也表示门控。</span><span class="ts">05:30</span></p>
+<figure class="shot"><img src="img/P156/kf049.jpg" alt="画面 05:32" loading="lazy"><figcaption>画面 05:32</figcaption></figure>
+<p><span class="tx">whichalread 接下来，.GRu：的关键部分是这个等式。</span><span class="ts">05:33</span></p>
+<figure class="shot"><img src="img/P156/kf050.jpg" alt="画面 05:35" loading="lazy"><figcaption>画面 05:35</figcaption></figure>
+<p><span class="tx">whichalrea 我们提出一个 M 候选项考虑使用 c~更新。</span><span class="ts">05:41</span></p>
+<figure class="shot"><img src="img/P156/kf051.jpg" alt="画面 05:43" loading="lazy"><figcaption>画面 05:43</figcaption></figure>
+<p><span class="tx">whichalread 然后门控会决定我们是香真的更新它。</span><span class="ts">05:48</span></p>
+<figure class="shot"><img src="img/P156/kf052.jpg" alt="画面 05:50" loading="lazy"><figcaption>画面 05:50</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf053.jpg" alt="画面 05:54" loading="lazy"><figcaption>画面 05:54</figcaption></figure>
+<p><span class="tx">取决于这个词。</span><span class="ts">05:59</span></p>
+<p><span class="tx">whichalreadyat 句子的主语是单数还是复数。</span><span class="ts">06:03</span></p>
+<p><span class="tx">如果它是单数的。</span><span class="ts">06:07</span></p>
+<p><span class="tx">这个值设置为1。</span><span class="ts">06:10</span></p>
+<p><span class="tx">whichalread 如果它是复数也许会将它设置为。</span><span class="ts">06:11</span></p>
+<p><span class="tx">whichalre 然后 GRU 单元将记佳 Ct&gt;的值一直到这里。</span><span class="ts">06:13</span></p>
+<figure class="shot"><img src="img/P156/kf054.jpg" alt="画面 06:15" loading="lazy"><figcaption>画面 06:15</figcaption></figure>
+<p><span class="tx">这始终等于1。</span><span class="ts">06:22</span></p>
+<figure class="shot"><img src="img/P156/kf055.jpg" alt="画面 06:24" loading="lazy"><figcaption>画面 06:24</figcaption></figure>
+<p><span class="tx">whichalreadya 特别是当你看到这个短语，猫。</span><span class="ts">06:36</span></p>
+<p><span class="tx">whichalreau 个新的概念龙其是句子主题是猫的时候。</span><span class="ts">06:40</span></p>
+<figure class="shot"><img src="img/P156/kf056.jpg" alt="画面 06:42" loading="lazy"><figcaption>画面 06:42</figcaption></figure>
+<p><span class="tx">whichalread 就在这时候来更新 cl.然后在计算完后。</span><span class="ts">06:43</span></p>
+<figure class="shot"><img src="img/P156/kf057.jpg" alt="画面 06:45" loading="lazy"><figcaption>画面 06:45</figcaption></figure>
+<p><span class="tx">whichalrea 猫之后的巴拉巴拉已经完整了你就知道。</span><span class="ts">06:47</span></p>
+<figure class="shot"><img src="img/P156/kf058.jpg" alt="画面 06:49" loading="lazy"><figcaption>画面 06:49</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf059.jpg" alt="画面 06:52" loading="lazy"><figcaption>画面 06:52</figcaption></figure>
+<p><span class="tx">whichalre 因此 a 我们将使用的 GRU 的具体方程如下。</span><span class="ts">06:54</span></p>
+<figure class="shot"><img src="img/P156/kf060.jpg" alt="画面 06:56" loading="lazy"><figcaption>画面 06:56</figcaption></figure>
+<p><span class="tx">的实际值将等于控制门。</span><span class="ts">06:59</span></p>
+<figure class="shot"><img src="img/P156/kf061.jpg" alt="画面 07:01" loading="lazy"><figcaption>画面 07:01</figcaption></figure>
+<p><span class="tx">乘候选值加上1。</span><span class="ts">07:06</span></p>
+<figure class="shot"><img src="img/P156/kf062.jpg" alt="画面 07:08" loading="lazy"><figcaption>画面 07:08</figcaption></figure>
+<p><span class="tx">whichalreadyate 也就是如果更新这个值。</span><span class="ts">07:23</span></p>
+<p><span class="tx">这等于1l 意味着。</span><span class="ts">07:25</span></p>
+<p><span class="tx">whichalready 设置 cst 的新值等于此候选值。</span><span class="ts">07:26</span></p>
+<figure class="shot"><img src="img/P156/kf063.jpg" alt="画面 07:28" loading="lazy"><figcaption>画面 07:28</figcaption></figure>
+<p><span class="tx">这就像在这里。</span><span class="ts">07:30</span></p>
+<p><span class="tx">whichalreac 设置门控等于1继续前进，并更新该位。</span><span class="ts">07:32</span></p>
+<figure class="shot"><img src="img/P156/kf064.jpg" alt="画面 07:34" loading="lazy"><figcaption>画面 07:34</figcaption></figure>
+<p><span class="tx">对于中间的所有这些值。</span><span class="ts">07:35</span></p>
+<figure class="shot"><img src="img/P156/kf065.jpg" alt="画面 07:37" loading="lazy"><figcaption>画面 07:37</figcaption></figure>
+<p><span class="tx">只要保持旧值。</span><span class="ts">07:45</span></p>
+<p><span class="tx">那么这将是零。</span><span class="ts">07:50</span></p>
+<p><span class="tx">/whichalreadyat 即使你从左到右读一个句子。</span><span class="ts">07:56</span></p>
+<p><span class="tx">当门控等于0时。</span><span class="ts">07:59</span></p>
+<p><span class="tx">意思就是说不要更新它。</span><span class="ts">08:01</span></p>
+<p><span class="tx">Thecat，whic 不要更新它，只要需要保持原值，不要忘记这个原值是什么。</span><span class="ts">08:02</span></p>
+<figure class="shot"><img src="img/P156/kf066.jpg" alt="画面 08:04" loading="lazy"><figcaption>画面 08:04</figcaption></figure>
+<p><span class="tx">即使你一直计算到这里。</span><span class="ts">08:06</span></p>
+<figure class="shot"><img src="img/P156/kf067.jpg" alt="画面 08:08" loading="lazy"><figcaption>画面 08:08</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf068.jpg" alt="画面 08:11" loading="lazy"><figcaption>画面 08:11</figcaption></figure>
+<p><span class="tx">它始终会记住。</span><span class="ts">08:14</span></p>
+<p><span class="tx">猫是单数。</span><span class="ts">08:16</span></p>
+<figure class="shot"><img src="img/P156/kf069.jpg" alt="画面 08:16" loading="lazy"><figcaption>画面 08:16</figcaption></figure>
+<p><span class="tx">让我画一幅画来表示 GRU 单位。</span><span class="ts">08:17</span></p>
+<p><span class="tx">/whichalread 在线博客文章 s 教科书或教程之类的。</span><span class="ts">08:25</span></p>
+<figure class="shot"><img src="img/P156/kf070.jpg" alt="画面 08:27" loading="lazy"><figcaption>画面 08:27</figcaption></figure>
+<p><span class="tx">用图片来解释 GRU 是相当受欢迎的我们以后也会看到 LSTM 单元 Ce。</span><span class="ts">08:29</span></p>
+<figure class="shot"><img src="img/P156/kf071.jpg" alt="画面 08:31" loading="lazy"><figcaption>画面 08:31</figcaption></figure>
+<p><span class="tx">whichalread 我介人认为公式在图中会更容易理解。</span><span class="ts">08:35</span></p>
+<figure class="shot"><img src="img/P156/kf072.jpg" alt="画面 08:37" loading="lazy"><figcaption>画面 08:37</figcaption></figure>
+<p><span class="tx">/whichalreadyat 所以如果图片没有解释清楚。</span><span class="ts">08:39</span></p>
+<figure class="shot"><img src="img/P156/kf073.jpg" alt="画面 08:43" loading="lazy"><figcaption>画面 08:43</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf074.jpg" alt="画面 08:47" loading="lazy"><figcaption>画面 08:47</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf075.jpg" alt="画面 08:51" loading="lazy"><figcaption>画面 08:51</figcaption></figure>
+<p><span class="tx">whichalre 所 l 以把它作为输入然后把 x&lt;t&gt;也作为输入。</span><span class="ts">08:54</span></p>
+<figure class="shot"><img src="img/P156/kf076.jpg" alt="画面 08:56" loading="lazy"><figcaption>画面 08:56</figcaption></figure>
+<p><span class="tx">/whichalreadyate 然后这两件值结合在一起。</span><span class="ts">08:59</span></p>
+<figure class="shot"><img src="img/P156/kf077.jpg" alt="画面 09:01" loading="lazy"><figcaption>画面 09:01</figcaption></figure>
+<p><span class="tx">whichalread 用元些适当的加权和 tanh 激活函数。</span><span class="ts">09:04</span></p>
+<figure class="shot"><img src="img/P156/kf078.jpg" alt="画面 09:06" loading="lazy"><figcaption>画面 09:06</figcaption></figure>
+<p><span class="tx">whichalre 这会得到用来设置 crt 的候选值的 c~&lt;t&gt;。</span><span class="ts">09:08</span></p>
+<figure class="shot"><img src="img/P156/kf079.jpg" alt="画面 09:10" loading="lazy"><figcaption>画面 09:10</figcaption></figure>
+<p><span class="tx">然后用六组不同的参数通过一个 sigmoid 激活函数。</span><span class="ts">09:14</span></p>
+<figure class="shot"><img src="img/P156/kf080.jpg" alt="画面 09:16" loading="lazy"><figcaption>画面 09:16</figcaption></figure>
+<p><span class="tx">这会得到 ru。</span><span class="ts">09:19</span></p>
+<p><span class="tx">这是更新门控。</span><span class="ts">09:20</span></p>
+<figure class="shot"><img src="img/P156/kf081.jpg" alt="画面 09:21" loading="lazy"><figcaption>画面 09:21</figcaption></figure>
+<p><span class="tx">/whichal 最后所有这些东西通过另一个操作组合在一起7一。</span><span class="ts">09:22</span></p>
+<figure class="shot"><img src="img/P156/kf082.jpg" alt="画面 09:24" loading="lazy"><figcaption>画面 09:24</figcaption></figure>
+<p><span class="tx">我不想再抄六遍公式了。</span><span class="ts">09:28</span></p>
+<p><span class="tx">但这个矩形我用紫色阴影标注的。</span><span class="ts">09:29</span></p>
+<figure class="shot"><img src="img/P156/kf083.jpg" alt="画面 09:30" loading="lazy"><figcaption>画面 09:30</figcaption></figure>
+<p><span class="tx">Thecat，whichalready 代表这个等式我们写在那里的公式。</span><span class="ts">09:32</span></p>
+<figure class="shot"><img src="img/P156/kf084.jpg" alt="画面 09:34" loading="lazy"><figcaption>画面 09:34</figcaption></figure>
+<p><span class="tx">/whichalreadyate 这就是紫色所代表的操作。</span><span class="ts">09:36</span></p>
+<figure class="shot"><img src="img/P156/kf085.jpg" alt="画面 09:38" loading="lazy"><figcaption>画面 09:38</figcaption></figure>
+<p><span class="tx">whichalreadya 它需要输入门控值，候选新值。</span><span class="ts">09:39</span></p>
+<figure class="shot"><img src="img/P156/kf086.jpg" alt="画面 09:41" loading="lazy"><figcaption>画面 09:41</figcaption></figure>
+<p><span class="tx">whichalreac 还是这个门控值和右边的旧值的 c&lt;t。</span><span class="ts">09:42</span></p>
+<figure class="shot"><img src="img/P156/kf087.jpg" alt="画面 09:44" loading="lazy"><figcaption>画面 09:44</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf088.jpg" alt="画面 09:51" loading="lazy"><figcaption>画面 09:51</figcaption></figure>
+<p><span class="tx">whichalready 元起产生 va 个新值用于记忆单元。</span><span class="ts">09:53</span></p>
+<p><span class="tx">所以这是 C&lt;t&gt;等于 a。</span><span class="ts">09:57</span></p>
+<p><span class="tx">whichalrea 你也可以使用 softmax 来处理这个过程。</span><span class="ts">10:00</span></p>
+<figure class="shot"><img src="img/P156/kf089.jpg" alt="画面 10:02" loading="lazy"><figcaption>画面 10:02</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf090.jpg" alt="画面 10:06" loading="lazy"><figcaption>画面 10:06</figcaption></figure>
+<p><span class="tx">Thecatwhichalr 这就是：GRU 单位至少也一个稍微简化的版本。</span><span class="ts">10:10</span></p>
+<figure class="shot"><img src="img/P156/kf091.jpg" alt="画面 10:12" loading="lazy"><figcaption>画面 10:12</figcaption></figure>
+<p><span class="tx">/whichalread 通过使用门控 sT 个非常好的优点是。</span><span class="ts">10:18</span></p>
+<figure class="shot"><img src="img/P156/kf092.jpg" alt="画面 10:20" loading="lazy"><figcaption>画面 10:20</figcaption></figure>
+<p><span class="tx">Thecat，whichalread 当你从左向右扫描句子时候可以决定。</span><span class="ts">10:22</span></p>
+<figure class="shot"><img src="img/P156/kf093.jpg" alt="画面 10:24" loading="lazy"><figcaption>画面 10:24</figcaption></figure>
+<p><span class="tx">/whichalready 何时更新个特定的内存单元，然后。</span><span class="ts">10:27</span></p>
+<figure class="shot"><img src="img/P156/kf094.jpg" alt="画面 10:29" loading="lazy"><figcaption>画面 10:29</figcaption></figure>
+<p><span class="tx">/whichalready 保持不变直到你真正需要它的时候。</span><span class="ts">10:30</span></p>
+<figure class="shot"><img src="img/P156/kf095.jpg" alt="画面 10:32" loading="lazy"><figcaption>画面 10:32</figcaption></figure>
+<p><span class="tx">wh 即使是在句子中更早些时候被设置的值也可从记忆单元取出。</span><span class="ts">10:34</span></p>
+<figure class="shot"><img src="img/P156/kf096.jpg" alt="画面 10:36" loading="lazy"><figcaption>画面 10:36</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf097.jpg" alt="画面 10:40" loading="lazy"><figcaption>画面 10:40</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf098.jpg" alt="画面 10:43" loading="lazy"><figcaption>画面 10:43</figcaption></figure>
+<p><span class="tx">/whichalreadyat 只要这个量是一个大的负值。</span><span class="ts">10:46</span></p>
+<figure class="shot"><img src="img/P156/kf099.jpg" alt="画面 10:48" loading="lazy"><figcaption>画面 10:48</figcaption></figure>
+<p><span class="tx">whichalreac 在这附近的值 a 更新们控值基本上为零。</span><span class="ts">10:49</span></p>
+<figure class="shot"><img src="img/P156/kf100.jpg" alt="画面 10:51" loading="lazy"><figcaption>画面 10:51</figcaption></figure>
+<p><span class="tx">所以当这种情况的时候。</span><span class="ts">10:56</span></p>
+<figure class="shot"><img src="img/P156/kf101.jpg" alt="画面 10:56" loading="lazy"><figcaption>画面 10:56</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf102.jpg" alt="画面 10:59" loading="lazy"><figcaption>画面 10:59</figcaption></figure>
+<p><span class="tx">这非常好的维持了记忆细胞的值。</span><span class="ts">11:04</span></p>
+<figure class="shot"><img src="img/P156/kf103.jpg" alt="画面 11:06" loading="lazy"><figcaption>画面 11:06</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf104.jpg" alt="画面 11:10" loading="lazy"><figcaption>画面 11:10</figcaption></figure>
+<p><span class="tx">whichalreadyate 官不受到梯度消失等问题。</span><span class="ts">11:18</span></p>
+<figure class="shot"><img src="img/P156/kf105.jpg" alt="画面 11:20" loading="lazy"><figcaption>画面 11:20</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf106.jpg" alt="画面 11:23" loading="lazy"><figcaption>画面 11:23</figcaption></figure>
+<p><span class="tx">/whichalreadyate 甚至是经过许多时间步后。</span><span class="ts">11:31</span></p>
+<figure class="shot"><img src="img/P156/kf107.jpg" alt="画面 11:33" loading="lazy"><figcaption>画面 11:33</figcaption></figure>
+<p><span class="tx">Thecatwhichalrea 因此这可以显著的帮助梯度消失的问题。</span><span class="ts">11:35</span></p>
+<figure class="shot"><img src="img/P156/kf108.jpg" alt="画面 11:37" loading="lazy"><figcaption>画面 11:37</figcaption></figure>
+<p><span class="tx">Thecat，whichalre 允许 a 企神经网络去拥有很长范围的依赖性。</span><span class="ts">11:38</span></p>
+<figure class="shot"><img src="img/P156/kf109.jpg" alt="画面 11:40" loading="lazy"><figcaption>画面 11:40</figcaption></figure>
+<p><span class="tx">即使在中间被很多字隔开，也依然有依赖。</span><span class="ts">11:43</span></p>
+<figure class="shot"><img src="img/P156/kf110.jpg" alt="画面 11:45" loading="lazy"><figcaption>画面 11:45</figcaption></figure>
+<p><span class="tx">Thecat，whichalrea 现在我只想谈谈如何实现更多细节部分。</span><span class="ts">11:49</span></p>
+<figure class="shot"><img src="img/P156/kf111.jpg" alt="画面 11:51" loading="lazy"><figcaption>画面 11:51</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf112.jpg" alt="画面 11:57" loading="lazy"><figcaption>画面 11:57</figcaption></figure>
+<p><span class="tx">/which100维或隐藏激活值然后 ckty.可以是一个100维的向量。</span><span class="ts">12:03</span></p>
+<figure class="shot"><img src="img/P156/kf113.jpg" alt="画面 12:05" loading="lazy"><figcaption>画面 12:05</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf114.jpg" alt="画面 12:11" loading="lazy"><figcaption>画面 12:11</figcaption></figure>
+<p><span class="tx">whichalre 也将是相同的尺寸，其他的东西在绘图框。</span><span class="ts">12:12</span></p>
+<figure class="shot"><img src="img/P156/kf115.jpg" alt="画面 12:14" loading="lazy"><figcaption>画面 12:14</figcaption></figure>
+<p><span class="tx">Thecatwhichal 在这种情况下，这些星号实际上是对位元素乘法。</span><span class="ts">12:19</span></p>
+<figure class="shot"><img src="img/P156/kf116.jpg" alt="画面 12:21" loading="lazy"><figcaption>画面 12:21</figcaption></figure>
+<p><span class="tx">所以如果 ru。</span><span class="ts">12:25</span></p>
+<p><span class="tx">如果门控是100维向量。</span><span class="ts">12:27</span></p>
+<figure class="shot"><img src="img/P156/kf117.jpg" alt="画面 12:27" loading="lazy"><figcaption>画面 12:27</figcaption></figure>
+<p><span class="tx">它是100位的值。</span><span class="ts">12:31</span></p>
+<figure class="shot"><img src="img/P156/kf118.jpg" alt="画面 12:33" loading="lazy"><figcaption>画面 12:33</figcaption></figure>
+<p><span class="tx">该值主要为0和1。</span><span class="ts">12:36</span></p>
+<p><span class="tx">它告诉你这个100维记忆单元哪一位是你想要更新的。</span><span class="ts">12:39</span></p>
+<figure class="shot"><img src="img/P156/kf119.jpg" alt="画面 12:41" loading="lazy"><figcaption>画面 12:41</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf120.jpg" alt="画面 12:46" loading="lazy"><figcaption>画面 12:46</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf121.jpg" alt="画面 12:50" loading="lazy"><figcaption>画面 12:50</figcaption></figure>
+<p><span class="tx">whichalre 把官按照完全是 Q 的值来考虑更方便理解。</span><span class="ts">12:52</span></p>
+<figure class="shot"><img src="img/P156/kf122.jpg" alt="画面 12:54" loading="lazy"><figcaption>画面 12:54</figcaption></figure>
+<p><span class="tx">whichalready 几乎完全等于 O 域几乎完全等于。</span><span class="ts">12:56</span></p>
+<figure class="shot"><img src="img/P156/kf123.jpg" alt="画面 12:58" loading="lazy"><figcaption>画面 12:58</figcaption></figure>
+<p><span class="tx">whichalreadyate 这些对位元素乘法的做法。</span><span class="ts">12:59</span></p>
+<figure class="shot"><img src="img/P156/kf124.jpg" alt="画面 13:01" loading="lazy"><figcaption>画面 13:01</figcaption></figure>
+<p><span class="tx">whichalready 只是一位 v 位的的告诉 GRu 单位。</span><span class="ts">13:03</span></p>
+<figure class="shot"><img src="img/P156/kf125.jpg" alt="画面 13:05" loading="lazy"><figcaption>画面 13:05</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf126.jpg" alt="画面 13:09" loading="lazy"><figcaption>画面 13:09</figcaption></figure>
+<p><span class="tx">The&amp;cat/which 在记忆单元中哪一个向量的维度在每步计算时需要更新一。</span><span class="ts">13:11</span></p>
+<figure class="shot"><img src="img/P156/kf127.jpg" alt="画面 13:13" loading="lazy"><figcaption>画面 13:13</figcaption></figure>
+<p><span class="tx">whichal 因此 l 可以选择在更新其他位时保持某些位的常量。</span><span class="ts">13:16</span></p>
+<figure class="shot"><img src="img/P156/kf128.jpg" alt="画面 13:18" loading="lazy"><figcaption>画面 13:18</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf129.jpg" alt="画面 13:22" loading="lazy"><figcaption>画面 13:22</figcaption></figure>
+<p><span class="tx">猫的单数或复数。</span><span class="ts">13:23</span></p>
+<p><span class="tx">whichalr 或许用些其他的位来标识谈论的内容是食物。</span><span class="ts">13:26</span></p>
+<figure class="shot"><img src="img/P156/kf130.jpg" alt="画面 13:28" loading="lazy"><figcaption>画面 13:28</figcaption></figure>
+<p><span class="tx">whichalrea 所以 at 因为你说的是1吃饭”和“食物”。</span><span class="ts">13:30</span></p>
+<figure class="shot"><img src="img/P156/kf131.jpg" alt="画面 13:32" loading="lazy"><figcaption>画面 13:32</figcaption></figure>
+<p><span class="tx">Thelcatwhichalrea 然后你就会想说猫是否是四个字母，对吧。</span><span class="ts">13:33</span></p>
+<figure class="shot"><img src="img/P156/kf132.jpg" alt="画面 13:35" loading="lazy"><figcaption>画面 13:35</figcaption></figure>
+<p><span class="tx">你可以使用不同的位?并在每个时间点只更改位的子集。</span><span class="ts">13:37</span></p>
+<figure class="shot"><img src="img/P156/kf133.jpg" alt="画面 13:39" loading="lazy"><figcaption>画面 13:39</figcaption></figure>
+<p><span class="tx">whichalready 你现在明白了 sGRu 最重要的想法。</span><span class="ts">13:41</span></p>
+<figure class="shot"><img src="img/P156/kf134.jpg" alt="画面 13:43" loading="lazy"><figcaption>画面 13:43</figcaption></figure>
+<p><span class="tx">Thecatwhic 这张幻灯片中展示的实际上是.个稍微简化的 GRU 单元。</span><span class="ts">13:44</span></p>
+<figure class="shot"><img src="img/P156/kf135.jpg" alt="画面 13:46" loading="lazy"><figcaption>画面 13:46</figcaption></figure>
+<p><span class="tx">a 让我描述示下整个 GRU 单位。</span><span class="ts">13:51</span></p>
+<figure class="shot"><img src="img/P156/kf136.jpg" alt="画面 13:53" loading="lazy"><figcaption>画面 13:53</figcaption></figure>
+<p><span class="tx">whichalrea 为了做到这一点让我复制三个主方程式。</span><span class="ts">13:54</span></p>
+<figure class="shot"><img src="img/P156/kf137.jpg" alt="画面 13:56" loading="lazy"><figcaption>画面 13:56</figcaption></figure>
+<p><span class="tx">这个，这个这个到下一张幻灯片。</span><span class="ts">13:59</span></p>
+<figure class="shot"><img src="img/P156/kf138.jpg" alt="画面 14:01" loading="lazy"><figcaption>画面 14:01</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf139.jpg" alt="画面 14:06" loading="lazy"><figcaption>画面 14:06</figcaption></figure>
+<p><span class="tx">Thecat，whichate 对于第个等式用于计算记忆单元的候选新值。</span><span class="ts">14:11</span></p>
+<figure class="shot"><img src="img/P156/kf140.jpg" alt="画面 14:13" loading="lazy"><figcaption>画面 14:13</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf141.jpg" alt="画面 14:20" loading="lazy"><figcaption>画面 14:20</figcaption></figure>
+<p><span class="tx">Thecat，which 所以这是另 v 个控制门 Tr 你可以认为 r 代表相关性。</span><span class="ts">14:23</span></p>
+<figure class="shot"><img src="img/P156/kf142.jpg" alt="画面 14:25" loading="lazy"><figcaption>画面 14:25</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf143.jpg" alt="画面 14:33" loading="lazy"><figcaption>画面 14:33</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf144.jpg" alt="画面 14:37" loading="lazy"><figcaption>画面 14:37</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf145.jpg" alt="画面 14:50" loading="lazy"><figcaption>画面 14:50</figcaption></figure>
+<p><span class="tx">Thecat，whicl 因此你可以想象有多种方法来设计这些类型的神经网络。</span><span class="ts">14:55</span></p>
+<figure class="shot"><img src="img/P156/kf146.jpg" alt="画面 14:57" loading="lazy"><figcaption>画面 14:57</figcaption></figure>
+<p><span class="tx">为什么不用前面的幻灯片中更简单的版本？</span><span class="ts">15:03</span></p>
+<figure class="shot"><img src="img/P156/kf147.jpg" alt="画面 15:05" loading="lazy"><figcaption>画面 15:05</figcaption></figure>
+<p><span class="tx">Thecat，whichatea 因此.许多年来研究人员已经尝试了许多。</span><span class="ts">15:08</span></p>
+<figure class="shot"><img src="img/P156/kf148.jpg" alt="画面 15:10" loading="lazy"><figcaption>画面 15:10</figcaption></figure>
+<p><span class="tx">Thecat，whichateal 许多不同的版本针对如何设计这些单位。</span><span class="ts">15:12</span></p>
+<figure class="shot"><img src="img/P156/kf149.jpg" alt="画面 15:14" loading="lazy"><figcaption>画面 15:14</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf150.jpg" alt="画面 15:18" loading="lazy"><figcaption>画面 15:18</figcaption></figure>
+<p><span class="tx">更多长距离的影响同时解决梯度消失的问题。</span><span class="ts">15:20</span></p>
+<figure class="shot"><img src="img/P156/kf151.jpg" alt="画面 15:22" loading="lazy"><figcaption>画面 15:22</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf152.jpg" alt="画面 15:26" loading="lazy"><figcaption>画面 15:26</figcaption></figure>
+<p><span class="tx">Thecat，v 研究人员对许多不同的问题进行了整合并发现它们是稳健和有用的。</span><span class="ts">15:28</span></p>
+<figure class="shot"><img src="img/P156/kf153.jpg" alt="画面 15:30" loading="lazy"><figcaption>画面 15:30</figcaption></figure>
+<p><span class="tx">Thecat，whichate 如果你希望你能尝试发明这些单位的新版本。</span><span class="ts">15:33</span></p>
+<figure class="shot"><img src="img/P156/kf154.jpg" alt="画面 15:35" loading="lazy"><figcaption>画面 15:35</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf155.jpg" alt="画面 15:39" loading="lazy"><figcaption>画面 15:39</figcaption></figure>
+<p><span class="tx">Thecat，whichate 虽然你可以想象研究人员已经尝试过其他版本。</span><span class="ts">15:41</span></p>
+<figure class="shot"><img src="img/P156/kf156.jpg" alt="画面 15:43" loading="lazy"><figcaption>画面 15:43</figcaption></figure>
+<p><span class="tx">Thecat，whichate 它们都很相似的但和我写在这里的不完全一样。</span><span class="ts">15:45</span></p>
+<figure class="shot"><img src="img/P156/kf157.jpg" alt="画面 15:47" loading="lazy"><figcaption>画面 15:47</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf158.jpg" alt="画面 15:52" loading="lazy"><figcaption>画面 15:52</figcaption></figure>
+<p><span class="tx">这代表了长期和短期记忆我们将在接下来的视频讨论。</span><span class="ts">15:53</span></p>
+<figure class="shot"><img src="img/P156/kf159.jpg" alt="画面 15:55" loading="lazy"><figcaption>画面 15:55</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf160.jpg" alt="画面 16:00" loading="lazy"><figcaption>画面 16:00</figcaption></figure>
+<p><span class="tx">Thecat，whichatealr 是这一系列想法中最常用的两个实例。</span><span class="ts">16:02</span></p>
+<p><span class="tx">Thecat，whicha 我试图定义一个 a 致的符号使这些想法更容易理解。</span><span class="ts">16:08</span></p>
+<figure class="shot"><img src="img/P156/kf161.jpg" alt="画面 16:10" loading="lazy"><figcaption>画面 16:10</figcaption></figure>
+<figure class="shot"><img src="img/P156/kf162.jpg" alt="画面 16:15" loading="lazy"><figcaption>画面 16:15</figcaption></figure>
+<p><span class="tx">Thecat，whick 但我尝试使用，个更一致的方法来表示 GRU 和 LSTMs。</span><span class="ts">16:30</span></p>
+<figure class="shot"><img src="img/P156/kf163.jpg" alt="画面 16:32" loading="lazy"><figcaption>画面 16:32</figcaption></figure>
+<p><span class="tx">Thecat，whichateal 以及使用更致的符号「来表示控制门。</span><span class="ts">16:34</span></p>
+<figure class="shot"><img src="img/P156/kf164.jpg" alt="画面 16:36" loading="lazy"><figcaption>画面 16:36</figcaption></figure>
+<p><span class="tx">Thecat，whichatealrea 希望能让这些想法更容易被理解。</span><span class="ts">16:39</span></p>
+<figure class="shot"><img src="img/P156/kf165.jpg" alt="画面 16:41" loading="lazy"><figcaption>画面 16:41</figcaption></figure>
+<p><span class="tx">希望能让这些想法更容易被理解。</span><span class="ts">16:42</span></p>
+<p><span class="tx">这就是 GRU 门控循环单元。</span><span class="ts">16:43</span></p>
+<p><span class="tx">这是在 RNN 的想法之一。</span><span class="ts">16:44</span></p>
+<p><span class="tx">能够更好地捕获非常长的距离依赖使得 RNN 更有效。</span><span class="ts">16:50</span></p>
+<p><span class="tx">接下来，正如我简要提到的。</span><span class="ts">16:56</span></p>
+<p><span class="tx">另一种最常用的变体。</span><span class="ts">16:58</span></p>
+<p><span class="tx">叫做 LSTM 单元。</span><span class="ts">17:00</span></p>
+<p><span class="tx">长短期记忆单元。</span><span class="ts">17:03</span></p>
+<p><span class="tx">我们就在下一个视频中看看它是怎么工作的吧。</span><span class="ts">17:05</span></p>
+</main>
+<nav class="pager"><a href="P155.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P157.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 178 个带时间戳的段落、165 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P155.html" title="上一讲">↑</a><a href="P157.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

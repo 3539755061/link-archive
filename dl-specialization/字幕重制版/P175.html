@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 175 讲 3.6 Bleu 分数（选修） · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程五 序列模型</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 175 讲 3.6 Bleu 分数（选修）</h1>
+<p class="lead"><span>课程五 序列模型</span><span>第三周</span><span>16:26</span><span>分 P 175</span><span>207 段</span><span>141 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P174.html">← 上一讲</a><span class="mid">第 175 / 184 讲</span><a class="next" href="P176.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">机器翻译众多挑战中的一个是。</span><span class="ts">00:01</span></p>
+<figure class="shot"><img src="img/P175/kf001.jpg" alt="画面 00:03" loading="lazy"><figcaption>画面 00:03</figcaption></figure>
+<p><span class="tx">对于一个法语句子，可能有多个英语翻译。</span><span class="ts">00:04</span></p>
+<p><span class="tx">都是很好的翻译。</span><span class="ts">00:08</span></p>
+<p><span class="tx">那么，如何在有几个质量好的翻译结果的情况下。</span><span class="ts">00:12</span></p>
+<p><span class="tx">评估机器翻译系统。</span><span class="ts">00:16</span></p>
+<p><span class="tx">对于图像识别（只有一个正确答案。</span><span class="ts">00:17</span></p>
+<p><span class="tx">只需要测量准确度就行了。</span><span class="ts">00:21</span></p>
+<p><span class="tx">那么如何在有多个好结果的情况下测量准确度呢？</span><span class="ts">00:23</span></p>
+<p><span class="tx">传统的方法是利用 BLEU 指数。</span><span class="ts">00:27</span></p>
+<p><span class="tx">在这个可选的视频里，我来和大家分享。</span><span class="ts">00:30</span></p>
+<p><span class="tx">BLEU 指数是如何工作的。</span><span class="ts">00:33</span></p>
+<figure class="shot"><img src="img/P175/kf002.jpg" alt="画面 00:35" loading="lazy"><figcaption>画面 00:35</figcaption></figure>
+<figure class="shot"><img src="img/P175/kf003.jpg" alt="画面 00:39" loading="lazy"><figcaption>画面 00:39</figcaption></figure>
+<p><span class="tx">对应有一个人类翻译的结果作为参照。</span><span class="ts">00:41</span></p>
+<figure class="shot"><img src="img/P175/kf004.jpg" alt="画面 00:43" loading="lazy"><figcaption>画面 00:43</figcaption></figure>
+<p><span class="tx">“猫在垫子上”。</span><span class="ts">00:47</span></p>
+<figure class="shot"><img src="img/P175/kf005.jpg" alt="画面 00:49" loading="lazy"><figcaption>画面 00:49</figcaption></figure>
+<p><span class="tx">但是这包法语可以有多种翻译结果。</span><span class="ts">00:50</span></p>
+<p><span class="tx">另一个人。</span><span class="ts">00:52</span></p>
+<p><span class="tx">可能会说“垫子上有只猫”。</span><span class="ts">00:54</span></p>
+<p><span class="tx">而这两个结果都是。</span><span class="ts">00:58</span></p>
+<p><span class="tx">这句法语非常完美的翻译。</span><span class="ts">01:02</span></p>
+<p><span class="tx">在给定一个机器翻译的结果时。</span><span class="ts">01:03</span></p>
+<p><span class="tx">BLEU 算法能够自动计算出一个指数。</span><span class="ts">01:09</span></p>
+<figure class="shot"><img src="img/P175/kf006.jpg" alt="画面 01:11" loading="lazy"><figcaption>画面 01:11</figcaption></figure>
+<p><span class="tx">来描述机器翻译的好坏。</span><span class="ts">01:14</span></p>
+<figure class="shot"><img src="img/P175/kf007.jpg" alt="画面 01:16" loading="lazy"><figcaption>画面 01:16</figcaption></figure>
+<figure class="shot"><img src="img/P175/kf008.jpg" alt="画面 01:20" loading="lazy"><figcaption>画面 01:20</figcaption></figure>
+<p><span class="tx">直觉来讲，只要机器翻译的结果。</span><span class="ts">01:21</span></p>
+<figure class="shot"><img src="img/P175/kf009.jpg" alt="画面 01:23" loading="lazy"><figcaption>画面 01:23</figcaption></figure>
+<p><span class="tx">与任何一个人类翻译的参照结果比较相近的话。</span><span class="ts">01:26</span></p>
+<figure class="shot"><img src="img/P175/kf010.jpg" alt="画面 01:28" loading="lazy"><figcaption>画面 01:28</figcaption></figure>
+<p><span class="tx">那么就会有一个高 BLEU 分数。</span><span class="ts">01:30</span></p>
+<figure class="shot"><img src="img/P175/kf011.jpg" alt="画面 01:32" loading="lazy"><figcaption>画面 01:32</figcaption></figure>
+<figure class="shot"><img src="img/P175/kf012.jpg" alt="画面 01:35" loading="lazy"><figcaption>画面 01:35</figcaption></figure>
+<p><span class="tx">顺便，BLEU 是“双语评估”的。</span><span class="ts">01:38</span></p>
+<figure class="shot"><img src="img/P175/kf013.jpg" alt="画面 01:40" loading="lazy"><figcaption>画面 01:40</figcaption></figure>
+<figure class="shot"><img src="img/P175/kf014.jpg" alt="画面 01:45" loading="lazy"><figcaption>画面 01:45</figcaption></figure>
+<p><span class="tx">替补。</span><span class="ts">01:46</span></p>
+<figure class="shot"><img src="img/P175/kf015.jpg" alt="画面 01:48" loading="lazy"><figcaption>画面 01:48</figcaption></figure>
+<p><span class="tx">替补演员会向资深的演员学习剧中角色。</span><span class="ts">01:50</span></p>
+<figure class="shot"><img src="img/P175/kf016.jpg" alt="画面 01:52" loading="lazy"><figcaption>画面 01:52</figcaption></figure>
+<p><span class="tx">来在必要的时候替补资深演员。</span><span class="ts">01:54</span></p>
+<figure class="shot"><img src="img/P175/kf017.jpg" alt="画面 01:56" loading="lazy"><figcaption>画面 01:56</figcaption></figure>
+<p><span class="tx">而 BLEU 的提出动机是。</span><span class="ts">01:58</span></p>
+<figure class="shot"><img src="img/P175/kf018.jpg" alt="画面 02:00" loading="lazy"><figcaption>画面 02:00</figcaption></figure>
+<p><span class="tx">在任何需要人类来评估机器翻译系统的地方。</span><span class="ts">02:04</span></p>
+<figure class="shot"><img src="img/P175/kf019.jpg" alt="画面 02:06" loading="lazy"><figcaption>画面 02:06</figcaption></figure>
+<p><span class="tx">BLEU 能给出一个。</span><span class="ts">02:09</span></p>
+<figure class="shot"><img src="img/P175/kf020.jpg" alt="画面 02:11" loading="lazy"><figcaption>画面 02:11</figcaption></figure>
+<p><span class="tx">人类评估结果的替补。</span><span class="ts">02:14</span></p>
+<figure class="shot"><img src="img/P175/kf021.jpg" alt="画面 02:22" loading="lazy"><figcaption>画面 02:22</figcaption></figure>
+<figure class="shot"><img src="img/P175/kf022.jpg" alt="画面 02:25" loading="lazy"><figcaption>画面 02:25</figcaption></figure>
+<figure class="shot"><img src="img/P175/kf023.jpg" alt="画面 02:29" loading="lazy"><figcaption>画面 02:29</figcaption></figure>
+<p><span class="tx">这篇文章影响力非常大。</span><span class="ts">02:30</span></p>
+<figure class="shot"><img src="img/P175/kf024.jpg" alt="画面 02:32" loading="lazy"><figcaption>画面 02:32</figcaption></figure>
+<p><span class="tx">而且可读性很强。</span><span class="ts">02:34</span></p>
+<p><span class="tx">我鼓励你们有时间的话都去读一下。</span><span class="ts">02:37</span></p>
+<p><span class="tx">BLEU 指数背后的逻辑是我们需要看。</span><span class="ts">02:42</span></p>
+<figure class="shot"><img src="img/P175/kf025.jpg" alt="画面 02:44" loading="lazy"><figcaption>画面 02:44</figcaption></figure>
+<p><span class="tx">机器翻译生成的文字类型。</span><span class="ts">02:48</span></p>
+<figure class="shot"><img src="img/P175/kf026.jpg" alt="画面 02:50" loading="lazy"><figcaption>画面 02:50</figcaption></figure>
+<p><span class="tx">至少在人类的参考翻译里出现过一次。</span><span class="ts">02:53</span></p>
+<figure class="shot"><img src="img/P175/kf027.jpg" alt="画面 02:55" loading="lazy"><figcaption>画面 02:55</figcaption></figure>
+<p><span class="tx">这里人类的参考翻译会作为。</span><span class="ts">02:58</span></p>
+<figure class="shot"><img src="img/P175/kf028.jpg" alt="画面 03:00" loading="lazy"><figcaption>画面 03:00</figcaption></figure>
+<p><span class="tx">深度集或者测试集的一部分。</span><span class="ts">03:03</span></p>
+<figure class="shot"><img src="img/P175/kf029.jpg" alt="画面 03:05" loading="lazy"><figcaption>画面 03:05</figcaption></figure>
+<p><span class="tx">那么我们来看一些极端的例子。</span><span class="ts">03:07</span></p>
+<p><span class="tx">机器翻译系统。</span><span class="ts">03:08</span></p>
+<p><span class="tx">简称为 MT。</span><span class="ts">03:13</span></p>
+<p><span class="tx">机器翻译的结果，也就是 MT 的输出是。</span><span class="ts">03:16</span></p>
+<figure class="shot"><img src="img/P175/kf030.jpg" alt="画面 03:18" loading="lazy"><figcaption>画面 03:18</figcaption></figure>
+<p><span class="tx">这很明显是很糟糕的翻译结果。</span><span class="ts">03:19</span></p>
+<figure class="shot"><img src="img/P175/kf031.jpg" alt="画面 03:21" loading="lazy"><figcaption>画面 03:21</figcaption></figure>
+<p><span class="tx">机器翻译结果好坏的一个测量方法是。</span><span class="ts">03:24</span></p>
+<figure class="shot"><img src="img/P175/kf032.jpg" alt="画面 03:26" loading="lazy"><figcaption>画面 03:26</figcaption></figure>
+<p><span class="tx">看生成结果的每一个字，看它是香出现在参考翻译里。</span><span class="ts">03:30</span></p>
+<figure class="shot"><img src="img/P175/kf033.jpg" alt="画面 03:32" loading="lazy"><figcaption>画面 03:32</figcaption></figure>
+<p><span class="tx">这种方法叫做机器翻译结果的准确度。</span><span class="ts">03:37</span></p>
+<figure class="shot"><img src="img/P175/kf034.jpg" alt="画面 03:39" loading="lazy"><figcaption>画面 03:39</figcaption></figure>
+<p><span class="tx">这个例子中，机器生成的结果有7个字。</span><span class="ts">03:43</span></p>
+<figure class="shot"><img src="img/P175/kf035.jpg" alt="画面 03:45" loading="lazy"><figcaption>画面 03:45</figcaption></figure>
+<p><span class="tx">而且每个字都出现在了第一个或者第二个参考翻译里，对吧。</span><span class="ts">03:49</span></p>
+<figure class="shot"><img src="img/P175/kf036.jpg" alt="画面 03:51" loading="lazy"><figcaption>画面 03:51</figcaption></figure>
+<p><span class="tx">"the”在两个参考翻译里都有出现。</span><span class="ts">03:56</span></p>
+<figure class="shot"><img src="img/P175/kf037.jpg" alt="画面 03:58" loading="lazy"><figcaption>画面 03:58</figcaption></figure>
+<p><span class="tx">因此每个字看起来都需要被包括在翻译结果里。</span><span class="ts">03:59</span></p>
+<figure class="shot"><img src="img/P175/kf038.jpg" alt="画面 04:01" loading="lazy"><figcaption>画面 04:01</figcaption></figure>
+<p><span class="tx">这包话的翻译精度是7/门。</span><span class="ts">04:02</span></p>
+<figure class="shot"><img src="img/P175/kf039.jpg" alt="画面 04:04" loading="lazy"><figcaption>画面 04:04</figcaption></figure>
+<p><span class="tx">看起来精确度很高。</span><span class="ts">04:05</span></p>
+<p><span class="tx">这就是为什么基本的精确度测量看 MT 翻译结果中的哪些字。</span><span class="ts">04:08</span></p>
+<figure class="shot"><img src="img/P175/kf040.jpg" alt="画面 04:10" loading="lazy"><figcaption>画面 04:10</figcaption></figure>
+<p><span class="tx">出现在了参考翻译里。</span><span class="ts">04:12</span></p>
+<figure class="shot"><img src="img/P175/kf041.jpg" alt="画面 04:14" loading="lazy"><figcaption>画面 04:14</figcaption></figure>
+<p><span class="tx">这不是很有用的测量方法。</span><span class="ts">04:16</span></p>
+<p><span class="tx">因为这种方法在这个例子中告诉我们 MT 结果精度很高。</span><span class="ts">04:18</span></p>
+<figure class="shot"><img src="img/P175/kf042.jpg" alt="画面 04:20" loading="lazy"><figcaption>画面 04:20</figcaption></figure>
+<p><span class="tx">取而代之我们用一种改进的精度测量方法。</span><span class="ts">04:22</span></p>
+<figure class="shot"><img src="img/P175/kf043.jpg" alt="画面 04:24" loading="lazy"><figcaption>画面 04:24</figcaption></figure>
+<p><span class="tx">我们给每个单词的分数。</span><span class="ts">04:27</span></p>
+<figure class="shot"><img src="img/P175/kf044.jpg" alt="画面 04:29" loading="lazy"><figcaption>画面 04:29</figcaption></figure>
+<p><span class="tx">至多是该词出现在参考翻译中的次数。</span><span class="ts">04:33</span></p>
+<figure class="shot"><img src="img/P175/kf045.jpg" alt="画面 04:35" loading="lazy"><figcaption>画面 04:35</figcaption></figure>
+<p><span class="tx">因此在参考1中，出现了两次。</span><span class="ts">04:38</span></p>
+<figure class="shot"><img src="img/P175/kf046.jpg" alt="画面 04:40" loading="lazy"><figcaption>画面 04:40</figcaption></figure>
+<p><span class="tx">在参考2中，出现了一次。</span><span class="ts">04:41</span></p>
+<p><span class="tx">2比1大，所以我们说这个词。</span><span class="ts">04:45</span></p>
+<figure class="shot"><img src="img/P175/kf047.jpg" alt="画面 04:47" loading="lazy"><figcaption>画面 04:47</figcaption></figure>
+<p><span class="tx">最多得两分。</span><span class="ts">04:50</span></p>
+<p><span class="tx">在改进的模型中。</span><span class="ts">04:54</span></p>
+<p><span class="tx">the 这个词的分数是2/7。</span><span class="ts">04:59</span></p>
+<p><span class="tx">因为在总共的7个词中，它最多出现两次。</span><span class="ts">05:04</span></p>
+<figure class="shot"><img src="img/P175/kf048.jpg" alt="画面 05:06" loading="lazy"><figcaption>画面 05:06</figcaption></figure>
+<figure class="shot"><img src="img/P175/kf049.jpg" alt="画面 05:10" loading="lazy"><figcaption>画面 05:10</figcaption></figure>
+<p><span class="tx">这里分母是。</span><span class="ts">05:11</span></p>
+<figure class="shot"><img src="img/P175/kf050.jpg" alt="画面 05:13" loading="lazy"><figcaption>画面 05:13</figcaption></figure>
+<p><span class="tx">总共的7个词。</span><span class="ts">05:17</span></p>
+<p><span class="tx">十八。分子是“the”出现的次数。</span><span class="ts">05:20</span></p>
+<figure class="shot"><img src="img/P175/kf051.jpg" alt="画面 05:22" loading="lazy"><figcaption>画面 05:22</figcaption></figure>
+<p><span class="tx">十八。我们剪辑这个计数，取最大值，也可以在2这里，剪辑这个计数。</span><span class="ts">05:27</span></p>
+<figure class="shot"><img src="img/P175/kf052.jpg" alt="画面 05:29" loading="lazy"><figcaption>画面 05:29</figcaption></figure>
+<p><span class="tx">十八。所以这就给了我们修正的精确度量。</span><span class="ts">05:33</span></p>
+<figure class="shot"><img src="img/P175/kf053.jpg" alt="画面 05:35" loading="lazy"><figcaption>画面 05:35</figcaption></figure>
+<p><span class="tx">十八。目前为止，我们一直孤立地看待词语。</span><span class="ts">05:36</span></p>
+<figure class="shot"><img src="img/P175/kf054.jpg" alt="画面 05:38" loading="lazy"><figcaption>画面 05:38</figcaption></figure>
+<p><span class="tx">十八。在 BLEU 指数里，不仅要看孤立词。</span><span class="ts">05:40</span></p>
+<figure class="shot"><img src="img/P175/kf055.jpg" alt="画面 05:42" loading="lazy"><figcaption>画面 05:42</figcaption></figure>
+<p><span class="tx">十八。也要看成对的词组。</span><span class="ts">05:43</span></p>
+<figure class="shot"><img src="img/P175/kf056.jpg" alt="画面 05:45" loading="lazy"><figcaption>画面 05:45</figcaption></figure>
+<p><span class="tx">我们定义一份双字母组。</span><span class="ts">05:46</span></p>
+<figure class="shot"><img src="img/P175/kf057.jpg" alt="画面 05:48" loading="lazy"><figcaption>画面 05:48</figcaption></figure>
+<p><span class="tx">双字母组仅意味着互邻出现的成对的词。</span><span class="ts">05:51</span></p>
+<figure class="shot"><img src="img/P175/kf058.jpg" alt="画面 05:53" loading="lazy"><figcaption>画面 05:53</figcaption></figure>
+<p><span class="tx">现在，我们来看看我们如何运用双词组定义 BLEU 指数。</span><span class="ts">05:55</span></p>
+<figure class="shot"><img src="img/P175/kf059.jpg" alt="画面 05:57" loading="lazy"><figcaption>画面 05:57</figcaption></figure>
+<p><span class="tx">这会成为最终 BLEU 指数的一部分。</span><span class="ts">06:01</span></p>
+<figure class="shot"><img src="img/P175/kf060.jpg" alt="画面 06:03" loading="lazy"><figcaption>画面 06:03</figcaption></figure>
+<p><span class="tx">我们也会采取一元语法，或者单字，还有双词组，也就是。</span><span class="ts">06:05</span></p>
+<figure class="shot"><img src="img/P175/kf061.jpg" alt="画面 06:07" loading="lazy"><figcaption>画面 06:07</figcaption></figure>
+<p><span class="tx">考虑成对的词，甚至更长序列的词。</span><span class="ts">06:10</span></p>
+<figure class="shot"><img src="img/P175/kf062.jpg" alt="画面 06:12" loading="lazy"><figcaption>画面 06:12</figcaption></figure>
+<p><span class="tx">比如三词组，意味着三个词搭配在一起。</span><span class="ts">06:14</span></p>
+<figure class="shot"><img src="img/P175/kf063.jpg" alt="画面 06:16" loading="lazy"><figcaption>画面 06:16</figcaption></figure>
+<p><span class="tx">我们继续前面的例子。</span><span class="ts">06:18</span></p>
+<figure class="shot"><img src="img/P175/kf064.jpg" alt="画面 06:20" loading="lazy"><figcaption>画面 06:20</figcaption></figure>
+<p><span class="tx">我们有同样的参考1和参考2。</span><span class="ts">06:22</span></p>
+<p><span class="tx">但是现在比如机器翻译。</span><span class="ts">06:25</span></p>
+<figure class="shot"><img src="img/P175/kf065.jpg" alt="画面 06:27" loading="lazy"><figcaption>画面 06:27</figcaption></figure>
+<p><span class="tx">或是 MT 系统有略好的输出。</span><span class="ts">06:28</span></p>
+<p><span class="tx">翻译还是不太好，但也许比上一个要好。</span><span class="ts">06:32</span></p>
+<figure class="shot"><img src="img/P175/kf066.jpg" alt="画面 06:34" loading="lazy"><figcaption>画面 06:34</figcaption></figure>
+<p><span class="tx">“thecat”，但忽略了大小写这里，可能的双词组是。</span><span class="ts">06:37</span></p>
+<figure class="shot"><img src="img/P175/kf067.jpg" alt="画面 06:39" loading="lazy"><figcaption>画面 06:39</figcaption></figure>
+<p><span class="tx">接着“catthe”，又是一个双词组。</span><span class="ts">06:42</span></p>
+<figure class="shot"><img src="img/P175/kf068.jpg" alt="画面 06:44" loading="lazy"><figcaption>画面 06:44</figcaption></figure>
+<p><span class="tx">前面我已经讲过了，这里我们略过紧接着又是。</span><span class="ts">06:46</span></p>
+<figure class="shot"><img src="img/P175/kf069.jpg" alt="画面 06:48" loading="lazy"><figcaption>画面 06:48</figcaption></figure>
+<p><span class="tx">然后“caton”是下一个双词组。</span><span class="ts">06:51</span></p>
+<figure class="shot"><img src="img/P175/kf070.jpg" alt="画面 06:53" loading="lazy"><figcaption>画面 06:53</figcaption></figure>
+<p><span class="tx">所以这些就是机器翻译中输出的双词组。</span><span class="ts">06:56</span></p>
+<figure class="shot"><img src="img/P175/kf071.jpg" alt="画面 06:58" loading="lazy"><figcaption>画面 06:58</figcaption></figure>
+<figure class="shot"><img src="img/P175/kf072.jpg" alt="画面 07:01" loading="lazy"><figcaption>画面 07:01</figcaption></figure>
+<p><span class="tx">我们来加总一下，这些双词组中每个各出现了多少次。</span><span class="ts">07:04</span></p>
+<figure class="shot"><img src="img/P175/kf073.jpg" alt="画面 07:06" loading="lazy"><figcaption>画面 07:06</figcaption></figure>
+<p><span class="tx">“catthe”出现了一次其它的都出现了一次。</span><span class="ts">07:11</span></p>
+<figure class="shot"><img src="img/P175/kf074.jpg" alt="画面 07:13" loading="lazy"><figcaption>画面 07:13</figcaption></figure>
+<p><span class="tx">最后，我们来定义截段的字数，统计一下，然后下标剪辑。</span><span class="ts">07:18</span></p>
+<figure class="shot"><img src="img/P175/kf075.jpg" alt="画面 07:20" loading="lazy"><figcaption>画面 07:20</figcaption></figure>
+<p><span class="tx">为了定义起见，我们取这一列数字。</span><span class="ts">07:26</span></p>
+<figure class="shot"><img src="img/P175/kf076.jpg" alt="画面 07:28" loading="lazy"><figcaption>画面 07:28</figcaption></figure>
+<p><span class="tx">假定算法记分仅到最大数的次数。</span><span class="ts">07:30</span></p>
+<figure class="shot"><img src="img/P175/kf077.jpg" alt="画面 07:32" loading="lazy"><figcaption>画面 07:32</figcaption></figure>
+<p><span class="tx">那双词组要么出现在参考1要么是参考2中。</span><span class="ts">07:35</span></p>
+<figure class="shot"><img src="img/P175/kf078.jpg" alt="画面 07:37" loading="lazy"><figcaption>画面 07:37</figcaption></figure>
+<p><span class="tx">在任一个参考翻译中出现的最大值是一次。</span><span class="ts">07:40</span></p>
+<figure class="shot"><img src="img/P175/kf079.jpg" alt="画面 07:42" loading="lazy"><figcaption>画面 07:42</figcaption></figure>
+<p><span class="tx">所以我将把那个字数记录缩减成1。</span><span class="ts">07:46</span></p>
+<figure class="shot"><img src="img/P175/kf080.jpg" alt="画面 07:48" loading="lazy"><figcaption>画面 07:48</figcaption></figure>
+<p><span class="tx">"Catthe”，在参考1或2中并没有出现。</span><span class="ts">07:49</span></p>
+<figure class="shot"><img src="img/P175/kf081.jpg" alt="画面 07:51" loading="lazy"><figcaption>画面 07:51</figcaption></figure>
+<p><span class="tx">所以我把它剪成0。</span><span class="ts">07:53</span></p>
+<p><span class="tx">"Caton"，对，出现了一次。</span><span class="ts">07:55</span></p>
+<p><span class="tx">我们给它记一次。</span><span class="ts">07:57</span></p>
+<p><span class="tx">出现了一次出现一次，记一分。</span><span class="ts">07:59</span></p>
+<figure class="shot"><img src="img/P175/kf082.jpg" alt="画面 08:01" loading="lazy"><figcaption>画面 08:01</figcaption></figure>
+<p><span class="tx">所以这些就是所谓的剪辑计数。</span><span class="ts">08:03</span></p>
+<p><span class="tx">我们将对所有部分计数然后剪辑，真正将其缩减到。</span><span class="ts">08:04</span></p>
+<figure class="shot"><img src="img/P175/kf083.jpg" alt="画面 08:06" loading="lazy"><figcaption>画面 08:06</figcaption></figure>
+<p><span class="tx">不超过双词组的长度然后出现在至少一个参考翻译中的次数。</span><span class="ts">08:10</span></p>
+<figure class="shot"><img src="img/P175/kf084.jpg" alt="画面 08:12" loading="lazy"><figcaption>画面 08:12</figcaption></figure>
+<figure class="shot"><img src="img/P175/kf085.jpg" alt="画面 08:18" loading="lazy"><figcaption>画面 08:18</figcaption></figure>
+<p><span class="tx">最后。</span><span class="ts">08:20</span></p>
+<p><span class="tx">我们修改后的双字母组精度将是截断计数后的总和。</span><span class="ts">08:21</span></p>
+<figure class="shot"><img src="img/P175/kf086.jpg" alt="画面 08:23" loading="lazy"><figcaption>画面 08:23</figcaption></figure>
+<p><span class="tx">也就是1，2，3，4分别除以双词组的总数。</span><span class="ts">08:27</span></p>
+<figure class="shot"><img src="img/P175/kf087.jpg" alt="画面 08:29" loading="lazy"><figcaption>画面 08:29</figcaption></figure>
+<p><span class="tx">2，3，4，5，6，所以六分之四或。</span><span class="ts">08:33</span></p>
+<figure class="shot"><img src="img/P175/kf088.jpg" alt="画面 08:35" loading="lazy"><figcaption>画面 08:35</figcaption></figure>
+<p><span class="tx">三分之二就是修正后的双词组的精度。</span><span class="ts">08:37</span></p>
+<figure class="shot"><img src="img/P175/kf089.jpg" alt="画面 08:39" loading="lazy"><figcaption>画面 08:39</figcaption></figure>
+<p><span class="tx">我们再具体化一点。</span><span class="ts">08:44</span></p>
+<figure class="shot"><img src="img/P175/kf090.jpg" alt="画面 08:46" loading="lazy"><figcaption>画面 08:46</figcaption></figure>
+<p><span class="tx">用我们在一元语法上开发的内容。</span><span class="ts">08:48</span></p>
+<figure class="shot"><img src="img/P175/kf091.jpg" alt="画面 08:50" loading="lazy"><figcaption>画面 08:50</figcaption></figure>
+<p><span class="tx">我们在一元语法上计算修正后的精度定义为 P，下标1。</span><span class="ts">08:52</span></p>
+<figure class="shot"><img src="img/P175/kf092.jpg" alt="画面 08:54" loading="lazy"><figcaption>画面 08:54</figcaption></figure>
+<p><span class="tx">P 代表精准度。</span><span class="ts">09:01</span></p>
+<p><span class="tx">下标1这里指的是参照的是一元模型。</span><span class="ts">09:02</span></p>
+<figure class="shot"><img src="img/P175/kf093.jpg" alt="画面 09:03" loading="lazy"><figcaption>画面 09:03</figcaption></figure>
+<p><span class="tx">但那个定义为一元模型的总数。</span><span class="ts">09:06</span></p>
+<figure class="shot"><img src="img/P175/kf094.jpg" alt="画面 09:08" loading="lazy"><figcaption>画面 09:08</figcaption></figure>
+<p><span class="tx">所以也就是出现在机器翻译输出中词的总数。</span><span class="ts">09:10</span></p>
+<figure class="shot"><img src="img/P175/kf095.jpg" alt="画面 09:12" loading="lazy"><figcaption>画面 09:12</figcaption></figure>
+<p><span class="tx">这就是一元模型截断计数的 y 人。</span><span class="ts">09:17</span></p>
+<figure class="shot"><img src="img/P175/kf096.jpg" alt="画面 09:19" loading="lazy"><figcaption>画面 09:19</figcaption></figure>
+<figure class="shot"><img src="img/P175/kf097.jpg" alt="画面 09:27" loading="lazy"><figcaption>画面 09:27</figcaption></figure>
+<p><span class="tx">除以机器翻译输出中一元模型的总数。</span><span class="ts">09:30</span></p>
+<figure class="shot"><img src="img/P175/kf098.jpg" alt="画面 09:32" loading="lazy"><figcaption>画面 09:32</figcaption></figure>
+<p><span class="tx">一元词的数量，对吗？</span><span class="ts">09:38</span></p>
+<figure class="shot"><img src="img/P175/kf099.jpg" alt="画面 09:40" loading="lazy"><figcaption>画面 09:40</figcaption></figure>
+<p><span class="tx">这就是我们得到的结果。</span><span class="ts">09:43</span></p>
+<p><span class="tx">七分之二，回到上两张幻灯片。</span><span class="ts">09:48</span></p>
+<p><span class="tx">这里的1指的是一元。</span><span class="ts">09:53</span></p>
+<p><span class="tx">意味着我们在看孤立的单个字。</span><span class="ts">09:55</span></p>
+<p><span class="tx">也可以定义 Pn 为 n 元版本。</span><span class="ts">09:59</span></p>
+<figure class="shot"><img src="img/P175/kf100.jpg" alt="画面 10:07" loading="lazy"><figcaption>画面 10:07</figcaption></figure>
+<p><span class="tx">不是一元，是 n 元。</span><span class="ts">10:08</span></p>
+<figure class="shot"><img src="img/P175/kf101.jpg" alt="画面 10:10" loading="lazy"><figcaption>画面 10:10</figcaption></figure>
+<p><span class="tx">所以这就是 n 元模型的总数。</span><span class="ts">10:11</span></p>
+<p><span class="tx">在机器翻译输出中。</span><span class="ts">10:17</span></p>
+<p><span class="tx">n 元的截断计数除以。</span><span class="ts">10:22</span></p>
+<p><span class="tx">n 元模型数的总数。</span><span class="ts">10:28</span></p>
+<figure class="shot"><img src="img/P175/kf102.jpg" alt="画面 10:38" loading="lazy"><figcaption>画面 10:38</figcaption></figure>
+<p><span class="tx">这些精度，或者说修正后的精度指数。</span><span class="ts">10:41</span></p>
+<figure class="shot"><img src="img/P175/kf103.jpg" alt="画面 10:43" loading="lazy"><figcaption>画面 10:43</figcaption></figure>
+<p><span class="tx">正如我们在之前的幻灯片中做的一样，以一元或二元模型评估个。</span><span class="ts">10:47</span></p>
+<figure class="shot"><img src="img/P175/kf104.jpg" alt="画面 10:49" loading="lazy"><figcaption>画面 10:49</figcaption></figure>
+<p><span class="tx">或者三元模型，也就是三个字。</span><span class="ts">10:53</span></p>
+<figure class="shot"><img src="img/P175/kf105.jpg" alt="画面 10:55" loading="lazy"><figcaption>画面 10:55</figcaption></figure>
+<p><span class="tx">甚至其它 n 元组的更高的值。</span><span class="ts">10:56</span></p>
+<p><span class="tx">这就允许你评估机器翻译的级别。</span><span class="ts">11:00</span></p>
+<figure class="shot"><img src="img/P175/kf106.jpg" alt="画面 11:02" loading="lazy"><figcaption>画面 11:02</figcaption></figure>
+<p><span class="tx">输出是相似的，也可能与参考吻合。</span><span class="ts">11:05</span></p>
+<figure class="shot"><img src="img/P175/kf107.jpg" alt="画面 11:07" loading="lazy"><figcaption>画面 11:07</figcaption></figure>
+<figure class="shot"><img src="img/P175/kf108.jpg" alt="画面 11:11" loading="lazy"><figcaption>画面 11:11</figcaption></figure>
+<p><span class="tx">你可以说服你自己的一件事就是。</span><span class="ts">11:15</span></p>
+<figure class="shot"><img src="img/P175/kf109.jpg" alt="画面 11:17" loading="lazy"><figcaption>画面 11:17</figcaption></figure>
+<p><span class="tx">如果 MT 系统里的输出完全和参考1或参考2的一致-~个。</span><span class="ts">11:20</span></p>
+<figure class="shot"><img src="img/P175/kf110.jpg" alt="画面 11:22" loading="lazy"><figcaption>画面 11:22</figcaption></figure>
+<p><span class="tx">那么所有这些 P1，P2的值等等，都将等于1。</span><span class="ts">11:24</span></p>
+<figure class="shot"><img src="img/P175/kf111.jpg" alt="画面 11:26" loading="lazy"><figcaption>画面 11:26</figcaption></figure>
+<p><span class="tx">为了得到一个修正的精度1。</span><span class="ts">11:30</span></p>
+<figure class="shot"><img src="img/P175/kf112.jpg" alt="画面 11:32" loading="lazy"><figcaption>画面 11:32</figcaption></figure>
+<p><span class="tx">你只需要将其完全等于参考中的一个数值。</span><span class="ts">11:33</span></p>
+<figure class="shot"><img src="img/P175/kf113.jpg" alt="画面 11:35" loading="lazy"><figcaption>画面 11:35</figcaption></figure>
+<p><span class="tx">有时可能得到甚至不完全是。</span><span class="ts">11:37</span></p>
+<figure class="shot"><img src="img/P175/kf114.jpg" alt="画面 11:39" loading="lazy"><figcaption>画面 11:39</figcaption></figure>
+<p><span class="tx">和参考翻译中一样的结果。</span><span class="ts">11:42</span></p>
+<p><span class="tx">但是你可以以一种方式结合它们。</span><span class="ts">11:45</span></p>
+<figure class="shot"><img src="img/P175/kf115.jpg" alt="画面 11:47" loading="lazy"><figcaption>画面 11:47</figcaption></figure>
+<p><span class="tx">仍能产生好的翻译结果。</span><span class="ts">11:49</span></p>
+<figure class="shot"><img src="img/P175/kf116.jpg" alt="画面 11:54" loading="lazy"><figcaption>画面 11:54</figcaption></figure>
+<p><span class="tx">最后。</span><span class="ts">11:58</span></p>
+<figure class="shot"><img src="img/P175/kf117.jpg" alt="画面 12:01" loading="lazy"><figcaption>画面 12:01</figcaption></figure>
+<p><span class="tx">我们把这个合在一起从而形成最终的 BLEU 指数。</span><span class="ts">12:07</span></p>
+<figure class="shot"><img src="img/P175/kf118.jpg" alt="画面 12:09" loading="lazy"><figcaption>画面 12:09</figcaption></figure>
+<p><span class="tx">所以 P 下标 n 仅仅是计算在 n 元模型上的 BLEU 指数。</span><span class="ts">12:12</span></p>
+<figure class="shot"><img src="img/P175/kf119.jpg" alt="画面 12:14" loading="lazy"><figcaption>画面 12:14</figcaption></figure>
+<p><span class="tx">同时也仅仅是计算在 n 元模型上的修正后精度。</span><span class="ts">12:17</span></p>
+<figure class="shot"><img src="img/P175/kf120.jpg" alt="画面 12:19" loading="lazy"><figcaption>画面 12:19</figcaption></figure>
+<p><span class="tx">通过公式计算一个数，你计算出了 P1，P2，P3，P4。</span><span class="ts">12:23</span></p>
+<figure class="shot"><img src="img/P175/kf121.jpg" alt="画面 12:25" loading="lazy"><figcaption>画面 12:25</figcaption></figure>
+<p><span class="tx">然后使用下面的公式结合起来。</span><span class="ts">12:29</span></p>
+<figure class="shot"><img src="img/P175/kf122.jpg" alt="画面 12:31" loading="lazy"><figcaption>画面 12:31</figcaption></figure>
+<p><span class="tx">将会是平均值，Pn，n 从1到4加总然后除以4。</span><span class="ts">12:36</span></p>
+<figure class="shot"><img src="img/P175/kf123.jpg" alt="画面 12:38" loading="lazy"><figcaption>画面 12:38</figcaption></figure>
+<p><span class="tx">基本上是取平均值。</span><span class="ts">12:42</span></p>
+<figure class="shot"><img src="img/P175/kf124.jpg" alt="画面 12:44" loading="lazy"><figcaption>画面 12:44</figcaption></figure>
+<p><span class="tx">根据公式，BLEU 指数被定义为 e 的这些次方，然后求幂。</span><span class="ts">12:46</span></p>
+<figure class="shot"><img src="img/P175/kf125.jpg" alt="画面 12:48" loading="lazy"><figcaption>画面 12:48</figcaption></figure>
+<p><span class="tx">对其线性操作，幂是严格单调增长。</span><span class="ts">12:52</span></p>
+<figure class="shot"><img src="img/P175/kf126.jpg" alt="画面 12:54" loading="lazy"><figcaption>画面 12:54</figcaption></figure>
+<p><span class="tx">然后我们再多用一个因素调整这个值。</span><span class="ts">12:57</span></p>
+<figure class="shot"><img src="img/P175/kf127.jpg" alt="画面 12:59" loading="lazy"><figcaption>画面 12:59</figcaption></figure>
+<figure class="shot"><img src="img/P175/kf128.jpg" alt="画面 13:04" loading="lazy"><figcaption>画面 13:04</figcaption></figure>
+<p><span class="tx">这个因素叫作 BP 惩罚。</span><span class="ts">13:07</span></p>
+<figure class="shot"><img src="img/P175/kf129.jpg" alt="画面 13:09" loading="lazy"><figcaption>画面 13:09</figcaption></figure>
+<p><span class="tx">BP 代表。</span><span class="ts">13:10</span></p>
+<p><span class="tx">细节也许不是很重要。</span><span class="ts">13:24</span></p>
+<p><span class="tx">但就是给出一个直观感受，结果是。</span><span class="ts">13:26</span></p>
+<figure class="shot"><img src="img/P175/kf130.jpg" alt="画面 13:28" loading="lazy"><figcaption>画面 13:28</figcaption></figure>
+<p><span class="tx">如果你输出非常简短的翻译，就很容易得到高精准度。</span><span class="ts">13:31</span></p>
+<figure class="shot"><img src="img/P175/kf131.jpg" alt="画面 13:33" loading="lazy"><figcaption>画面 13:33</figcaption></figure>
+<p><span class="tx">因为可能大部分输出的字都在参考表里。</span><span class="ts">13:34</span></p>
+<figure class="shot"><img src="img/P175/kf132.jpg" alt="画面 13:36" loading="lazy"><figcaption>画面 13:36</figcaption></figure>
+<p><span class="tx">但是我们不希望翻译是非常短的。</span><span class="ts">13:41</span></p>
+<p><span class="tx">因此，BP，或简短惩罚，就是一个调整因素。</span><span class="ts">13:43</span></p>
+<figure class="shot"><img src="img/P175/kf133.jpg" alt="画面 13:45" loading="lazy"><figcaption>画面 13:45</figcaption></figure>
+<p><span class="tx">用来惩罚翻译系统中输出的非常简短的翻译。</span><span class="ts">13:48</span></p>
+<figure class="shot"><img src="img/P175/kf134.jpg" alt="画面 13:50" loading="lazy"><figcaption>画面 13:50</figcaption></figure>
+<p><span class="tx">简短惩罚的公式如下。</span><span class="ts">13:53</span></p>
+<figure class="shot"><img src="img/P175/kf135.jpg" alt="画面 13:55" loading="lazy"><figcaption>画面 13:55</figcaption></figure>
+<p><span class="tx">如果机器翻译系统实际输出。</span><span class="ts">13:56</span></p>
+<figure class="shot"><img src="img/P175/kf136.jpg" alt="画面 13:58" loading="lazy"><figcaption>画面 13:58</figcaption></figure>
+<p><span class="tx">比人类生成的翻译参考输出要长，那么结果就等于1。</span><span class="ts">14:02</span></p>
+<figure class="shot"><img src="img/P175/kf137.jpg" alt="画面 14:04" loading="lazy"><figcaption>画面 14:04</figcaption></figure>
+<p><span class="tx">香则，一些像那样的公式。</span><span class="ts">14:07</span></p>
+<figure class="shot"><img src="img/P175/kf138.jpg" alt="画面 14:09" loading="lazy"><figcaption>画面 14:09</figcaption></figure>
+<p><span class="tx">总的来说惩罚更短的翻译。</span><span class="ts">14:12</span></p>
+<figure class="shot"><img src="img/P175/kf139.jpg" alt="画面 14:14" loading="lazy"><figcaption>画面 14:14</figcaption></figure>
+<figure class="shot"><img src="img/P175/kf140.jpg" alt="画面 14:19" loading="lazy"><figcaption>画面 14:19</figcaption></figure>
+<p><span class="tx">关于细节部分，你们可以在论文中找到。</span><span class="ts">14:20</span></p>
+<figure class="shot"><img src="img/P175/kf141.jpg" alt="画面 14:22" loading="lazy"><figcaption>画面 14:22</figcaption></figure>
+<p><span class="tx">再说一次，在课程的早期部分。</span><span class="ts">14:25</span></p>
+<p><span class="tx">我们可以看到单一实数评价指标的重要性。</span><span class="ts">14:28</span></p>
+<p><span class="tx">它允许你去试两个方法，看看哪一个评分更高。</span><span class="ts">14:33</span></p>
+<p><span class="tx">然后就继续使用那个得分高的方法。</span><span class="ts">14:37</span></p>
+<p><span class="tx">所以 BLEU 指数对机器翻译来说具有革命性意义。</span><span class="ts">14:41</span></p>
+<p><span class="tx">在于它给出了一个非常好，决不是完美，但。</span><span class="ts">14:44</span></p>
+<p><span class="tx">确实很好的单一实数评估方法。</span><span class="ts">14:48</span></p>
+<p><span class="tx">加速了整个机器翻译领域进展。</span><span class="ts">14:52</span></p>
+<p><span class="tx">“BLEU 指数是如何工作的”的直观感受希望这个视频给到了你们关于。</span><span class="ts">14:57</span></p>
+<p><span class="tx">实践中，很少有人会从零开始实行 BLEU 指数。</span><span class="ts">15:01</span></p>
+<p><span class="tx">有些开源应用可以下载。</span><span class="ts">15:05</span></p>
+<p><span class="tx">用来评估自身的系统。</span><span class="ts">15:08</span></p>
+<p><span class="tx">今天，BLEU 指数用于评估生成文本的许多系统。</span><span class="ts">15:10</span></p>
+<p><span class="tx">比如机器翻译系统，以及我之前展示的例子。</span><span class="ts">15:15</span></p>
+<p><span class="tx">图像字幕系统。</span><span class="ts">15:20</span></p>
+<p><span class="tx">用神经网络来生成图像说明。</span><span class="ts">15:24</span></p>
+<p><span class="tx">然后使用 BLEU 指数来看看，到底有多少是和。</span><span class="ts">15:27</span></p>
+<p><span class="tx">人类生成的一个或多个参考翻译里的字幕重叠的。</span><span class="ts">15:32</span></p>
+<p><span class="tx">BLEU 指数确实是有用的单一实数评估方法。</span><span class="ts">15:36</span></p>
+<p><span class="tx">无论何时你的算法需要生成一段文字时都可以使用。</span><span class="ts">15:41</span></p>
+<p><span class="tx">还可以检验是否和人类生成的参考翻译里。</span><span class="ts">15:45</span></p>
+<p><span class="tx">有相似的含义。</span><span class="ts">15:50</span></p>
+<p><span class="tx">这不是用来语音识别的，在语音识别中。</span><span class="ts">15:53</span></p>
+<p><span class="tx">通常有个事实就是。</span><span class="ts">15:56</span></p>
+<p><span class="tx">你用其它方法来看是否得到了语音脚本。</span><span class="ts">15:58</span></p>
+<p><span class="tx">确切地说，逐字逐句都是正确的。</span><span class="ts">16:03</span></p>
+<p><span class="tx">对于图像标注，一个图片有多个描述。</span><span class="ts">16:05</span></p>
+<p><span class="tx">可能和机器翻译来说一样好。</span><span class="ts">16:09</span></p>
+<p><span class="tx">有多重翻译，但效果一样好。</span><span class="ts">16:12</span></p>
+<p><span class="tx">BLEU 指数给出了自动评估的方法。</span><span class="ts">16:15</span></p>
+<p><span class="tx">从而加速你的进程。</span><span class="ts">16:19</span></p>
+<p><span class="tx">我就讲这些，希望你们能对“BLEU 指数是如何工作的”有一些概念。</span><span class="ts">16:22</span></p>
+</main>
+<nav class="pager"><a href="P174.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P176.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 207 个带时间戳的段落、141 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P174.html" title="上一讲">↑</a><a href="P176.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

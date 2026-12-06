@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 176 讲 3.7 注意力模型直觉 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程五 序列模型</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 176 讲 3.7 注意力模型直觉</h1>
+<p class="lead"><span>课程五 序列模型</span><span>第三周</span><span>9:41</span><span>分 P 176</span><span>142 段</span><span>106 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P175.html">← 上一讲</a><span class="mid">第 176 / 184 讲</span><a class="next" href="P177.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">本周大部分时间。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P176/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">大家都在用 Encoder-Decoder 框架解决机器翻译问题。</span><span class="ts">00:02</span></p>
+<p><span class="tx">也就是一个 RNN 读入输入语句，一个 RNN 输出翻译后的语句。</span><span class="ts">00:08</span></p>
+<p><span class="tx">而注意力模型。</span><span class="ts">00:12</span></p>
+<p><span class="tx">是这个模型的一个改进。</span><span class="ts">00:16</span></p>
+<p><span class="tx">注意力模型。</span><span class="ts">00:19</span></p>
+<figure class="shot"><img src="img/P176/kf002.jpg" alt="画面 00:21" loading="lazy"><figcaption>画面 00:21</figcaption></figure>
+<p><span class="tx">是深度学习里最具影响力的思想之。</span><span class="ts">00:22</span></p>
+<p><span class="tx">让我们看看它如何工作的。</span><span class="ts">00:24</span></p>
+<figure class="shot"><img src="img/P176/kf003.jpg" alt="画面 00:26" loading="lazy"><figcaption>画面 00:26</figcaption></figure>
+<p><span class="tx">比如说，我们有一个很长的法语句子。</span><span class="ts">00:27</span></p>
+<figure class="shot"><img src="img/P176/kf004.jpg" alt="画面 00:29" loading="lazy"><figcaption>画面 00:29</figcaption></figure>
+<p><span class="tx">我们想让网络中绿色的编码器做的是。</span><span class="ts">00:30</span></p>
+<figure class="shot"><img src="img/P176/kf005.jpg" alt="画面 00:32" loading="lazy"><figcaption>画面 00:32</figcaption></figure>
+<p><span class="tx">读取并记住整个句子。</span><span class="ts">00:34</span></p>
+<figure class="shot"><img src="img/P176/kf006.jpg" alt="画面 00:36" loading="lazy"><figcaption>画面 00:36</figcaption></figure>
+<p><span class="tx">并存储在激励函数里。</span><span class="ts">00:37</span></p>
+<p><span class="tx">对于紫色的网络。</span><span class="ts">00:41</span></p>
+<p><span class="tx">解码网络将会。</span><span class="ts">00:43</span></p>
+<figure class="shot"><img src="img/P176/kf007.jpg" alt="画面 00:47" loading="lazy"><figcaption>画面 00:47</figcaption></figure>
+<p><span class="tx">"Jane 去年九月去了非洲，很享受那里的文化也结识了很多很棒的人?。</span><span class="ts">00:48</span></p>
+<figure class="shot"><img src="img/P176/kf008.jpg" alt="画面 00:50" loading="lazy"><figcaption>画面 00:50</figcaption></figure>
+<p><span class="tx">“她回来之后激动的说她的旅途有多美妙。</span><span class="ts">00:51</span></p>
+<p><span class="tx">“并且诱惑我也去。</span><span class="ts">00:53</span></p>
+<p><span class="tx">然而，人类翻译的方法。</span><span class="ts">00:54</span></p>
+<figure class="shot"><img src="img/P176/kf009.jpg" alt="画面 00:55" loading="lazy"><figcaption>画面 00:55</figcaption></figure>
+<p><span class="tx">并不是先读整个法语句子。</span><span class="ts">00:57</span></p>
+<p><span class="tx">并且记住整个句子。</span><span class="ts">01:01</span></p>
+<p><span class="tx">然后返回一个整个的句子。</span><span class="ts">01:03</span></p>
+<p><span class="tx">而是先读一部分。</span><span class="ts">01:07</span></p>
+<p><span class="tx">翻译出一部分。</span><span class="ts">01:12</span></p>
+<p><span class="tx">再看第二部分，再翻译一部分。</span><span class="ts">01:15</span></p>
+<figure class="shot"><img src="img/P176/kf010.jpg" alt="画面 01:17" loading="lazy"><figcaption>画面 01:17</figcaption></figure>
+<p><span class="tx">再看，再翻译。</span><span class="ts">01:18</span></p>
+<p><span class="tx">人们会一部分一部分地翻译整个句子。</span><span class="ts">01:21</span></p>
+<p><span class="tx">因为记住整个句子太难了。</span><span class="ts">01:24</span></p>
+<figure class="shot"><img src="img/P176/kf011.jpg" alt="画面 01:26" loading="lazy"><figcaption>画面 01:26</figcaption></figure>
+<p><span class="tx">所以像在这里看到上面的 encoder-decoder 结构。</span><span class="ts">01:30</span></p>
+<figure class="shot"><img src="img/P176/kf012.jpg" alt="画面 01:32" loading="lazy"><figcaption>画面 01:32</figcaption></figure>
+<p><span class="tx">对于短句子来说，这个模型表现的很好。</span><span class="ts">01:35</span></p>
+<figure class="shot"><img src="img/P176/kf013.jpg" alt="画面 01:37" loading="lazy"><figcaption>画面 01:37</figcaption></figure>
+<p><span class="tx">所以我们会得到一个相对较高的 Bleu 分数。</span><span class="ts">01:38</span></p>
+<figure class="shot"><img src="img/P176/kf014.jpg" alt="画面 01:40" loading="lazy"><figcaption>画面 01:40</figcaption></figure>
+<p><span class="tx">但是对于长句子来说。</span><span class="ts">01:41</span></p>
+<figure class="shot"><img src="img/P176/kf015.jpg" alt="画面 01:43" loading="lazy"><figcaption>画面 01:43</figcaption></figure>
+<p><span class="tx">比如说大于30，40个单词的句子。</span><span class="ts">01:44</span></p>
+<p><span class="tx">这个模型的表现就会下降。</span><span class="ts">01:46</span></p>
+<p><span class="tx">Bleu 分数与句子长短的关系可能看起来是这样的。</span><span class="ts">01:48</span></p>
+<figure class="shot"><img src="img/P176/kf016.jpg" alt="画面 01:50" loading="lazy"><figcaption>画面 01:50</figcaption></figure>
+<p><span class="tx">非常短的句子是很难翻译的。</span><span class="ts">01:52</span></p>
+<figure class="shot"><img src="img/P176/kf017.jpg" alt="画面 01:54" loading="lazy"><figcaption>画面 01:54</figcaption></figure>
+<p><span class="tx">很难把所有单词都翻译准确。</span><span class="ts">01:57</span></p>
+<p><span class="tx">长包也不好翻译，是因为。</span><span class="ts">01:59</span></p>
+<p><span class="tx">你的网络很难把一个特别长的句子记忆下来。</span><span class="ts">02:04</span></p>
+<figure class="shot"><img src="img/P176/kf018.jpg" alt="画面 02:06" loading="lazy"><figcaption>画面 02:06</figcaption></figure>
+<p><span class="tx">在这个视频以及下一段视频中。</span><span class="ts">02:08</span></p>
+<p><span class="tx">你将看到注意力模型也许更像一个真正的人可能会采用的翻译方法。</span><span class="ts">02:09</span></p>
+<figure class="shot"><img src="img/P176/kf019.jpg" alt="画面 02:11" loading="lazy"><figcaption>画面 02:11</figcaption></figure>
+<p><span class="tx">注意力模型在某个时间点只看句子的一部份。</span><span class="ts">02:15</span></p>
+<figure class="shot"><img src="img/P176/kf020.jpg" alt="画面 02:17" loading="lazy"><figcaption>画面 02:17</figcaption></figure>
+<p><span class="tx">（使用注意力模型的）机器翻译系统的性能看上去是这样的。</span><span class="ts">02:19</span></p>
+<figure class="shot"><img src="img/P176/kf021.jpg" alt="画面 02:21" loading="lazy"><figcaption>画面 02:21</figcaption></figure>
+<p><span class="tx">因为在一个时间点只针对句子的一部份进行处理。</span><span class="ts">02:23</span></p>
+<figure class="shot"><img src="img/P176/kf022.jpg" alt="画面 02:25" loading="lazy"><figcaption>画面 02:25</figcaption></figure>
+<p><span class="tx">你不会看到这个大下降。</span><span class="ts">02:27</span></p>
+<p><span class="tx">因为这其实是对神经网络记忆能力的度量。</span><span class="ts">02:29</span></p>
+<figure class="shot"><img src="img/P176/kf023.jpg" alt="画面 02:31" loading="lazy"><figcaption>画面 02:31</figcaption></figure>
+<p><span class="tx">而记忆长句子，并不是我们最想要让神经网络来做的事情。</span><span class="ts">02:33</span></p>
+<figure class="shot"><img src="img/P176/kf024.jpg" alt="画面 02:35" loading="lazy"><figcaption>画面 02:35</figcaption></figure>
+<p><span class="tx">这段视频中，我将给你们一些直观的理解，关于。</span><span class="ts">02:39</span></p>
+<figure class="shot"><img src="img/P176/kf025.jpg" alt="画面 02:41" loading="lazy"><figcaption>画面 02:41</figcaption></figure>
+<p><span class="tx">注意力模型是如何工作的。而在之后的视频中我将对模型的细节详细说明。</span><span class="ts">02:44</span></p>
+<figure class="shot"><img src="img/P176/kf026.jpg" alt="画面 02:46" loading="lazy"><figcaption>画面 02:46</figcaption></figure>
+<figure class="shot"><img src="img/P176/kf027.jpg" alt="画面 02:52" loading="lazy"><figcaption>画面 02:52</figcaption></figure>
+<p><span class="tx">YosheBengio.虽然它主要是用于机器翻译。</span><span class="ts">02:54</span></p>
+<figure class="shot"><img src="img/P176/kf028.jpg" alt="画面 02:56" loading="lazy"><figcaption>画面 02:56</figcaption></figure>
+<p><span class="tx">但它如今也在其他应用被使用。</span><span class="ts">03:01</span></p>
+<figure class="shot"><img src="img/P176/kf029.jpg" alt="画面 03:03" loading="lazy"><figcaption>画面 03:03</figcaption></figure>
+<p><span class="tx">这个模型确实非常有影响力。</span><span class="ts">03:04</span></p>
+<figure class="shot"><img src="img/P176/kf030.jpg" alt="画面 03:06" loading="lazy"><figcaption>画面 03:06</figcaption></figure>
+<p><span class="tx">我认为介绍该模型的论文这是深度学习理论中有深远意义的一篇论文。</span><span class="ts">03:07</span></p>
+<figure class="shot"><img src="img/P176/kf031.jpg" alt="画面 03:09" loading="lazy"><figcaption>画面 03:09</figcaption></figure>
+<p><span class="tx">用一个短句的翻译来说明。</span><span class="ts">03:11</span></p>
+<figure class="shot"><img src="img/P176/kf032.jpg" alt="画面 03:13" loading="lazy"><figcaption>画面 03:13</figcaption></figure>
+<p><span class="tx">虽然这些模型更多是为长句子开发的。</span><span class="ts">03:15</span></p>
+<figure class="shot"><img src="img/P176/kf033.jpg" alt="画面 03:17" loading="lazy"><figcaption>画面 03:17</figcaption></figure>
+<p><span class="tx">还是用些简单的例子更容易说明问题。</span><span class="ts">03:19</span></p>
+<figure class="shot"><img src="img/P176/kf034.jpg" alt="画面 03:21" loading="lazy"><figcaption>画面 03:21</figcaption></figure>
+<p><span class="tx">这是我们常见的（法语）包式。</span><span class="ts">03:23</span></p>
+<figure class="shot"><img src="img/P176/kf035.jpg" alt="画面 03:25" loading="lazy"><figcaption>画面 03:25</figcaption></figure>
+<p><span class="tx">visit 比方我们使用 RNN。</span><span class="ts">03:27</span></p>
+<p><span class="tx">比如使用十个双向 RNN。</span><span class="ts">03:31</span></p>
+<figure class="shot"><img src="img/P176/kf036.jpg" alt="画面 03:32" loading="lazy"><figcaption>画面 03:32</figcaption></figure>
+<p><span class="tx">这是为了为每六个输入的字符。</span><span class="ts">03:35</span></p>
+<figure class="shot"><img src="img/P176/kf037.jpg" alt="画面 03:37" loading="lazy"><figcaption>画面 03:37</figcaption></figure>
+<p><span class="tx">计算一些特征，并且你需要理解到。</span><span class="ts">03:38</span></p>
+<figure class="shot"><img src="img/P176/kf038.jpg" alt="画面 03:40" loading="lazy"><figcaption>画面 03:40</figcaption></figure>
+<p><span class="tx">双向 RNN 输出 Y1到 Y3。</span><span class="ts">03:43</span></p>
+<figure class="shot"><img src="img/P176/kf039.jpg" alt="画面 03:45" loading="lazy"><figcaption>画面 03:45</figcaption></figure>
+<p><span class="tx">一直到 Y5.但是我们并不需要逐字翻译。</span><span class="ts">03:47</span></p>
+<figure class="shot"><img src="img/P176/kf040.jpg" alt="画面 03:49" loading="lazy"><figcaption>画面 03:49</figcaption></figure>
+<p><span class="tx">让我去掉上面的 Ye。</span><span class="ts">03:52</span></p>
+<figure class="shot"><img src="img/P176/kf041.jpg" alt="画面 03:54" loading="lazy"><figcaption>画面 03:54</figcaption></figure>
+<p><span class="tx">但是当我们使用双向 RNN 网络时。</span><span class="ts">03:55</span></p>
+<p><span class="tx">visi 我们在做的事情实际上。</span><span class="ts">03:57</span></p>
+<p><span class="tx">是针对句子中五个不同的位置。</span><span class="ts">04:00</span></p>
+<figure class="shot"><img src="img/P176/kf042.jpg" alt="画面 04:02" loading="lazy"><figcaption>画面 04:02</figcaption></figure>
+<p><span class="tx">visite 计算出一组丰富的。</span><span class="ts">04:03</span></p>
+<p><span class="tx">关于句子中每个词以及它们周围词的特征 n。</span><span class="ts">04:07</span></p>
+<figure class="shot"><img src="img/P176/kf043.jpg" alt="画面 04:09" loading="lazy"><figcaption>画面 04:09</figcaption></figure>
+<p><span class="tx">vi 现在，我们将生成英文翻译。</span><span class="ts">04:13</span></p>
+<figure class="shot"><img src="img/P176/kf044.jpg" alt="画面 04:15" loading="lazy"><figcaption>画面 04:15</figcaption></figure>
+<p><span class="tx">我们会用另外一个 RNN 网络去生成英文翻译。</span><span class="ts">04:18</span></p>
+<figure class="shot"><img src="img/P176/kf045.jpg" alt="画面 04:20" loading="lazy"><figcaption>画面 04:20</figcaption></figure>
+<p><span class="tx">这里是我的 RNN 标记，并且这次我会用一个不同的标记（而不是常用的 A）。</span><span class="ts">04:22</span></p>
+<figure class="shot"><img src="img/P176/kf046.jpg" alt="画面 04:24" loading="lazy"><figcaption>画面 04:24</figcaption></figure>
+<p><span class="tx">以免和这里的激活因子混淆。</span><span class="ts">04:30</span></p>
+<figure class="shot"><img src="img/P176/kf047.jpg" alt="画面 04:32" loading="lazy"><figcaption>画面 04:32</figcaption></figure>
+<p><span class="tx">所以我会用另外一个标记。</span><span class="ts">04:33</span></p>
+<p><span class="tx">我要用 S 去标记上面这个 RNN 的隐藏状态 n。</span><span class="ts">04:35</span></p>
+<figure class="shot"><img src="img/P176/kf048.jpg" alt="画面 04:37" loading="lazy"><figcaption>画面 04:37</figcaption></figure>
+<p><span class="tx">所以我会写 S1f 而不是 A1。</span><span class="ts">04:40</span></p>
+<figure class="shot"><img src="img/P176/kf049.jpg" alt="画面 04:42" loading="lazy"><figcaption>画面 04:42</figcaption></figure>
+<p><span class="tx">我们希望在这个模型中第 r 个生成的词是 Jane。</span><span class="ts">04:46</span></p>
+<figure class="shot"><img src="img/P176/kf050.jpg" alt="画面 04:48" loading="lazy"><figcaption>画面 04:48</figcaption></figure>
+<figure class="shot"><img src="img/P176/kf051.jpg" alt="画面 04:53" loading="lazy"><figcaption>画面 04:53</figcaption></figure>
+<p><span class="tx">visite 那么现在问题来了 e。</span><span class="ts">04:55</span></p>
+<figure class="shot"><img src="img/P176/kf052.jpg" alt="画面 04:57" loading="lazy"><figcaption>画面 04:57</figcaption></figure>
+<p><span class="tx">vi 当你想要去生成第 g 个词时。</span><span class="ts">04:58</span></p>
+<p><span class="tx">你应该去看下面这个法语句子中的哪一个部分呢？</span><span class="ts">05:00</span></p>
+<figure class="shot"><img src="img/P176/kf053.jpg" alt="画面 05:02" loading="lazy"><figcaption>画面 05:02</figcaption></figure>
+<p><span class="tx">看起来你应该先关注第一个词。</span><span class="ts">05:06</span></p>
+<p><span class="tx">以及它周围的凡个词吧。</span><span class="ts">05:08</span></p>
+<figure class="shot"><img src="img/P176/kf054.jpg" alt="画面 05:08" loading="lazy"><figcaption>画面 05:08</figcaption></figure>
+<p><span class="tx">但是你不用去关注句子未尾的那些词。</span><span class="ts">05:12</span></p>
+<figure class="shot"><img src="img/P176/kf055.jpg" alt="画面 05:14" loading="lazy"><figcaption>画面 05:14</figcaption></figure>
+<p><span class="tx">注意力模型会计算的。</span><span class="ts">05:16</span></p>
+<figure class="shot"><img src="img/P176/kf056.jpg" alt="画面 05:18" loading="lazy"><figcaption>画面 05:18</figcaption></figure>
+<p><span class="tx">ia 是一系列注意力权重（参数）！我们会 u 用 alpha(11）去标记 eptembre。</span><span class="ts">05:19</span></p>
+<figure class="shot"><img src="img/P176/kf057.jpg" alt="画面 05:21" loading="lazy"><figcaption>画面 05:21</figcaption></figure>
+<p><span class="tx">你生成的第一个词时。</span><span class="ts">05:26</span></p>
+<figure class="shot"><img src="img/P176/kf058.jpg" alt="画面 05:28" loading="lazy"><figcaption>画面 05:28</figcaption></figure>
+<p><span class="tx">你需要多少注意力在这里的第一个信息。</span><span class="ts">05:30</span></p>
+<figure class="shot"><img src="img/P176/kf059.jpg" alt="画面 05:32" loading="lazy"><figcaption>画面 05:32</figcaption></figure>
+<p><span class="tx">然后我们会生成第二个注意力权重（参数）en。</span><span class="ts">05:37</span></p>
+<figure class="shot"><img src="img/P176/kf060.jpg" alt="画面 05:39" loading="lazy"><figcaption>画面 05:39</figcaption></figure>
+<p><span class="tx">Alpha(1.2)，该权重将告诉我们。</span><span class="ts">05:42</span></p>
+<figure class="shot"><img src="img/P176/kf061.jpg" alt="画面 05:44" loading="lazy"><figcaption>画面 05:44</figcaption></figure>
+<p><span class="tx">在第二个词上放多少注意力。</span><span class="ts">05:47</span></p>
+<figure class="shot"><img src="img/P176/kf062.jpg" alt="画面 05:49" loading="lazy"><figcaption>画面 05:49</figcaption></figure>
+<p><span class="tx">以此类推到第三个词 u 等等。</span><span class="ts">05:52</span></p>
+<figure class="shot"><img src="img/P176/kf063.jpg" alt="画面 05:54" loading="lazy"><figcaption>画面 05:54</figcaption></figure>
+<p><span class="tx">然后这些一起会准确告诉我们。</span><span class="ts">05:58</span></p>
+<figure class="shot"><img src="img/P176/kf064.jpg" alt="画面 06:00" loading="lazy"><figcaption>画面 06:00</figcaption></figure>
+<p><span class="tx">我们应该放多少注意力在这个位置所对应的句子上下文语境 Cptembre。</span><span class="ts">06:03</span></p>
+<figure class="shot"><img src="img/P176/kf065.jpg" alt="画面 06:05" loading="lazy"><figcaption>画面 06:05</figcaption></figure>
+<p><span class="tx">这就是这个 RNN 网络的输入。</span><span class="ts">06:09</span></p>
+<figure class="shot"><img src="img/P176/kf066.jpg" alt="画面 06:11" loading="lazy"><figcaption>画面 06:11</figcaption></figure>
+<p><span class="tx">这就是 RNN 网络的一个步骤。</span><span class="ts">06:15</span></p>
+<p><span class="tx">我们会在下一个部分中详细讲解。</span><span class="ts">06:17</span></p>
+<figure class="shot"><img src="img/P176/kf067.jpg" alt="画面 06:19" loading="lazy"><figcaption>画面 06:19</figcaption></figure>
+<p><span class="tx">那么 RNN 网络的第二步。</span><span class="ts">06:20</span></p>
+<figure class="shot"><img src="img/P176/kf068.jpg" alt="画面 06:22" loading="lazy"><figcaption>画面 06:22</figcaption></figure>
+<p><span class="tx">我们将会有一个新的隐藏状态 S2。</span><span class="ts">06:24</span></p>
+<p><span class="tx">以及一系列新的注意力权重（参数。</span><span class="ts">06:26</span></p>
+<figure class="shot"><img src="img/P176/kf069.jpg" alt="画面 06:28" loading="lazy"><figcaption>画面 06:28</figcaption></figure>
+<p><span class="tx">我们将会有 Alpha（2.1)，它会告诉生成第二个词的 n 个权重 ptembre。</span><span class="ts">06:32</span></p>
+<figure class="shot"><img src="img/P176/kf070.jpg" alt="画面 06:34" loading="lazy"><figcaption>画面 06:34</figcaption></figure>
+<p><span class="tx">这个代表的可能是 visite 这个词。</span><span class="ts">06:39</span></p>
+<figure class="shot"><img src="img/P176/kf071.jpg" alt="画面 06:41" loading="lazy"><figcaption>画面 06:41</figcaption></figure>
+<p><span class="tx">并且 alpha（2.1）会告诉我们到底需要放多少注意力在第一个词身上 embre。</span><span class="ts">06:43</span></p>
+<figure class="shot"><img src="img/P176/kf072.jpg" alt="画面 06:45" loading="lazy"><figcaption>画面 06:45</figcaption></figure>
+<p><span class="tx">然后和之前一样，一直到.alpha（2.2）等等 n。</span><span class="ts">06:48</span></p>
+<figure class="shot"><img src="img/P176/kf073.jpg" alt="画面 06:50" loading="lazy"><figcaption>画面 06:50</figcaption></figure>
+<p><span class="tx">我们应该放多少注意力在 visite 这个词上面。</span><span class="ts">06:51</span></p>
+<p><span class="tx">以及应该在 free 上花多少时间。</span><span class="ts">06:53</span></p>
+<figure class="shot"><img src="img/P176/kf074.jpg" alt="画面 06:55" loading="lazy"><figcaption>画面 06:55</figcaption></figure>
+<figure class="shot"><img src="img/P176/kf075.jpg" alt="画面 06:58" loading="lazy"><figcaption>画面 06:58</figcaption></figure>
+<p><span class="tx">然后我们的注意力权重会对上下文有一个大致了解。</span><span class="ts">07:02</span></p>
+<figure class="shot"><img src="img/P176/kf076.jpg" alt="画面 07:04" loading="lazy"><figcaption>画面 07:04</figcaption></figure>
+<p><span class="tx">第二步它也会是个输入用于帮助生成第二个词。</span><span class="ts">07:06</span></p>
+<figure class="shot"><img src="img/P176/kf077.jpg" alt="画面 07:08" loading="lazy"><figcaption>画面 07:08</figcaption></figure>
+<p><span class="tx">然后紧接着它带我们进入第三步，S3。</span><span class="ts">07:10</span></p>
+<figure class="shot"><img src="img/P176/kf078.jpg" alt="画面 07:12" loading="lazy"><figcaption>画面 07:12</figcaption></figure>
+<p><span class="tx">这里我们有新的输入词以及新的。</span><span class="ts">07:15</span></p>
+<figure class="shot"><img src="img/P176/kf079.jpg" alt="画面 07:17" loading="lazy"><figcaption>画面 07:17</figcaption></figure>
+<p><span class="tx">vis 基于 alpha3的上下文环境。</span><span class="ts">07:20</span></p>
+<figure class="shot"><img src="img/P176/kf080.jpg" alt="画面 07:22" loading="lazy"><figcaption>画面 07:22</figcaption></figure>
+<p><span class="tx">然后它进一步会告诉我们应该放。</span><span class="ts">07:25</span></p>
+<figure class="shot"><img src="img/P176/kf081.jpg" alt="画面 07:27" loading="lazy"><figcaption>画面 07:27</figcaption></figure>
+<p><span class="tx">多少关注在新的法语输入词上面。</span><span class="ts">07:28</span></p>
+<figure class="shot"><img src="img/P176/kf082.jpg" alt="画面 07:30" loading="lazy"><figcaption>画面 07:30</figcaption></figure>
+<p><span class="tx">我可能还没有明确讲太多。</span><span class="ts">07:33</span></p>
+<figure class="shot"><img src="img/P176/kf083.jpg" alt="画面 07:35" loading="lazy"><figcaption>画面 07:35</figcaption></figure>
+<p><span class="tx">但是下一个视频中我会更详细地讲解。</span><span class="ts">07:36</span></p>
+<figure class="shot"><img src="img/P176/kf084.jpg" alt="画面 07:38" loading="lazy"><figcaption>画面 07:38</figcaption></figure>
+<p><span class="tx">什么是上下文环境以及针对第三个词。</span><span class="ts">07:39</span></p>
+<figure class="shot"><img src="img/P176/kf085.jpg" alt="画面 07:41" loading="lazy"><figcaption>画面 07:41</figcaption></figure>
+<p><span class="tx">应该有一个什么样的上下文环境。</span><span class="ts">07:44</span></p>
+<figure class="shot"><img src="img/P176/kf086.jpg" alt="画面 07:46" loading="lazy"><figcaption>画面 07:46</figcaption></figure>
+<p><span class="tx">可能我们需要看原句中的这一音部分吧。</span><span class="ts">07:47</span></p>
+<figure class="shot"><img src="img/P176/kf087.jpg" alt="画面 07:49" loading="lazy"><figcaption>画面 07:49</figcaption></figure>
+<p><span class="tx">生成这个上下文环境 C 的公式。</span><span class="ts">07:51</span></p>
+<figure class="shot"><img src="img/P176/kf088.jpg" alt="画面 07:53" loading="lazy"><figcaption>画面 07:53</figcaption></figure>
+<p><span class="tx">以及你计算注意力权重的方法会在下一个视频中讲解。</span><span class="ts">07:56</span></p>
+<figure class="shot"><img src="img/P176/kf089.jpg" alt="画面 07:58" loading="lazy"><figcaption>画面 07:58</figcaption></figure>
+<p><span class="tx">并且在下 re 个视频中 Af 你会看到 alpha3,tn。</span><span class="ts">08:02</span></p>
+<figure class="shot"><img src="img/P176/kf090.jpg" alt="画面 08:04" loading="lazy"><figcaption>画面 08:04</figcaption></figure>
+<p><span class="tx">这是你在生成第三个词时出现的。</span><span class="ts">08:05</span></p>
+<figure class="shot"><img src="img/P176/kf091.jpg" alt="画面 08:07" loading="lazy"><figcaption>画面 08:07</figcaption></figure>
+<p><span class="tx">我猜这可能是 African！就是想猜一下正确的输出。</span><span class="ts">08:08</span></p>
+<figure class="shot"><img src="img/P176/kf092.jpg" alt="画面 08:10" loading="lazy"><figcaption>画面 08:10</figcaption></figure>
+<p><span class="tx">visitRNN 的这一步当中。</span><span class="ts">08:12</span></p>
+<figure class="shot"><img src="img/P176/kf093.jpg" alt="画面 08:14" loading="lazy"><figcaption>画面 08:14</figcaption></figure>
+<p><span class="tx">在时间 t 时需要对法语词所付出的注意力。</span><span class="ts">08:17</span></p>
+<figure class="shot"><img src="img/P176/kf094.jpg" alt="画面 08:19" loading="lazy"><figcaption>画面 08:19</figcaption></figure>
+<p><span class="tx">取决于这个双向 RNN 在时间 t 的激活值。</span><span class="ts">08:22</span></p>
+<figure class="shot"><img src="img/P176/kf095.jpg" alt="画面 08:24" loading="lazy"><figcaption>画面 08:24</figcaption></figure>
+<p><span class="tx">我猜这也可能基于第四个激活值。</span><span class="ts">08:28</span></p>
+<figure class="shot"><img src="img/P176/kf096.jpg" alt="画面 08:30" loading="lazy"><figcaption>画面 08:30</figcaption></figure>
+<p><span class="tx">以及在时间 t 的反向激活值，还有前一步的状态。</span><span class="ts">08:33</span></p>
+<figure class="shot"><img src="img/P176/kf097.jpg" alt="画面 08:35" loading="lazy"><figcaption>画面 08:35</figcaption></figure>
+<p><span class="tx">以及 S2，这些会共同影响。</span><span class="ts">08:38</span></p>
+<p><span class="tx">法语句子中不同词语的注意力值。</span><span class="ts">08:40</span></p>
+<figure class="shot"><img src="img/P176/kf098.jpg" alt="画面 08:42" loading="lazy"><figcaption>画面 08:42</figcaption></figure>
+<p><span class="tx">但是我们在下一个视频中都会详细讲解。</span><span class="ts">08:48</span></p>
+<p><span class="tx">这里最重要的知识点就是。</span><span class="ts">08:50</span></p>
+<figure class="shot"><img src="img/P176/kf099.jpg" alt="画面 08:52" loading="lazy"><figcaption>画面 08:52</figcaption></figure>
+<p><span class="tx">RNN 每次会向前生成一个词通过这种架构。</span><span class="ts">08:53</span></p>
+<figure class="shot"><img src="img/P176/kf100.jpg" alt="画面 08:55" loading="lazy"><figcaption>画面 08:55</figcaption></figure>
+<p><span class="tx">直到生成句子末尾·并且每一步。</span><span class="ts">08:59</span></p>
+<figure class="shot"><img src="img/P176/kf101.jpg" alt="画面 09:01" loading="lazy"><figcaption>画面 09:01</figcaption></figure>
+<p><span class="tx">都会包含这些注意力权重。</span><span class="ts">09:05</span></p>
+<figure class="shot"><img src="img/P176/kf102.jpg" alt="画面 09:07" loading="lazy"><figcaption>画面 09:07</figcaption></figure>
+<p><span class="tx">在你生成第 t 个英文词包时。</span><span class="ts">09:10</span></p>
+<p><span class="tx">你应该在第 t 个法语词上放多少注意力。</span><span class="ts">09:12</span></p>
+<figure class="shot"><img src="img/P176/kf103.jpg" alt="画面 09:14" loading="lazy"><figcaption>画面 09:14</figcaption></figure>
+<p><span class="tx">这使得我们在我们翻译句子时。</span><span class="ts">09:17</span></p>
+<figure class="shot"><img src="img/P176/kf104.jpg" alt="画面 09:19" loading="lazy"><figcaption>画面 09:19</figcaption></figure>
+<p><span class="tx">我们的模型在每一步都可以品。</span><span class="ts">09:21</span></p>
+<figure class="shot"><img src="img/P176/kf105.jpg" alt="画面 09:23" loading="lazy"><figcaption>画面 09:23</figcaption></figure>
+<p><span class="tx">只关注局部一小部分的法语词。</span><span class="ts">09:25</span></p>
+<figure class="shot"><img src="img/P176/kf106.jpg" alt="画面 09:27" loading="lazy"><figcaption>画面 09:27</figcaption></figure>
+<p><span class="tx">我希望这个视频可以传达一些。</span><span class="ts">09:29</span></p>
+<p><span class="tx">关于注意力权重的想法，我们现在有了一个。</span><span class="ts">09:32</span></p>
+<p><span class="tx">关于这个算法如何运行的大概的感觉。</span><span class="ts">09:35</span></p>
+<p><span class="tx">让我们进入下一个视频去看注意力模型具体是如何运行的。</span><span class="ts">09:37</span></p>
+</main>
+<nav class="pager"><a href="P175.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P177.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 142 个带时间戳的段落、106 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P175.html" title="上一讲">↑</a><a href="P177.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 149 讲 1.1 为什么选择序列模型 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程五 序列模型</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 149 讲 1.1 为什么选择序列模型</h1>
+<p class="lead"><span>课程五 序列模型</span><span>第一周</span><span>3:00</span><span>分 P 149</span><span>50 段</span><span>29 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P148.html">← 上一讲</a><span class="mid">第 149 / 184 讲</span><a class="next" href="P150.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">欢迎参加深度学习的第五门课程。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P149/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">在本课程中，您将学习序列模型。</span><span class="ts">00:03</span></p>
+<p><span class="tx">深度学习中最令人兴奋的领域之一。</span><span class="ts">00:06</span></p>
+<p><span class="tx">递归神经网络（RNN）等序列模型已颠覆了许多领域，如语言辨别。</span><span class="ts">00:08</span></p>
+<p><span class="tx">自然语言处理等。</span><span class="ts">00:14</span></p>
+<p><span class="tx">在本课程中，您将学习如何自己构建這些模型。</span><span class="ts">00:16</span></p>
+<p><span class="tx">让我们先來看看几个序列模型成功应用的例子。</span><span class="ts">00:19</span></p>
+<p><span class="tx">在语音辨别中，你获得。</span><span class="ts">00:23</span></p>
+<p><span class="tx">音讯片段×作為输入项，并将其映射至一段文本 Y。</span><span class="ts">00:26</span></p>
+<figure class="shot"><img src="img/P149/kf002.jpg" alt="画面 00:28" loading="lazy"><figcaption>画面 00:28</figcaption></figure>
+<p><span class="tx">在此，输入与输出皆为序列资料。</span><span class="ts">00:32</span></p>
+<figure class="shot"><img src="img/P149/kf003.jpg" alt="画面 00:34" loading="lazy"><figcaption>画面 00:34</figcaption></figure>
+<p><span class="tx">因×为一段随时间推移的音讯。</span><span class="ts">00:35</span></p>
+<figure class="shot"><img src="img/P149/kf004.jpg" alt="画面 00:37" loading="lazy"><figcaption>画面 00:37</figcaption></figure>
+<p><span class="tx">而输出 Y 为一组文字的序列。</span><span class="ts">00:39</span></p>
+<p><span class="tx">由此，你将会学到递归神经网络及其他序列模型变体。</span><span class="ts">00:42</span></p>
+<figure class="shot"><img src="img/P149/kf005.jpg" alt="画面 00:44" loading="lazy"><figcaption>画面 00:44</figcaption></figure>
+<p><span class="tx">能有效处理语言辨别。</span><span class="ts">00:46</span></p>
+<figure class="shot"><img src="img/P149/kf006.jpg" alt="画面 00:48" loading="lazy"><figcaption>画面 00:48</figcaption></figure>
+<p><span class="tx">音乐生成是序列资料问题的另一个例子。</span><span class="ts">00:49</span></p>
+<figure class="shot"><img src="img/P149/kf007.jpg" alt="画面 00:52" loading="lazy"><figcaption>画面 00:52</figcaption></figure>
+<p><span class="tx">在这种情况下，只有输出 Y 为序列。</span><span class="ts">00:54</span></p>
+<figure class="shot"><img src="img/P149/kf008.jpg" alt="画面 00:56" loading="lazy"><figcaption>画面 00:56</figcaption></figure>
+<p><span class="tx">输入可以是空集合。</span><span class="ts">00:58</span></p>
+<p><span class="tx">亦或是一个整数。</span><span class="ts">01:01</span></p>
+<p><span class="tx">以代表你想要产生的音乐类型。</span><span class="ts">01:03</span></p>
+<p><span class="tx">或是你想要的音乐片段的最初几个音符。</span><span class="ts">01:05</span></p>
+<figure class="shot"><img src="img/P149/kf009.jpg" alt="画面 01:07" loading="lazy"><figcaption>画面 01:07</figcaption></figure>
+<p><span class="tx">但此处的 X 可以为一空集合，也可为一个整数，而输出 Y 则是一个序列。</span><span class="ts">01:08</span></p>
+<figure class="shot"><img src="img/P149/kf010.jpg" alt="画面 01:10" loading="lazy"><figcaption>画面 01:10</figcaption></figure>
+<p><span class="tx">在情绪分类中，输入×是一个序列。</span><span class="ts">01:16</span></p>
+<figure class="shot"><img src="img/P149/kf011.jpg" alt="画面 01:18" loading="lazy"><figcaption>画面 01:18</figcaption></figure>
+<p><span class="tx">输入的短语，如下。</span><span class="ts">01:20</span></p>
+<p><span class="tx">“这部电影没什么可被喜欢的”。你认为这则评论会有多少颗星？</span><span class="ts">01:21</span></p>
+<figure class="shot"><img src="img/P149/kf012.jpg" alt="画面 01:23" loading="lazy"><figcaption>画面 01:23</figcaption></figure>
+<p><span class="tx">序列模型对于 DNA 序列分析也非常的有用。</span><span class="ts">01:27</span></p>
+<figure class="shot"><img src="img/P149/kf013.jpg" alt="画面 01:29" loading="lazy"><figcaption>画面 01:29</figcaption></figure>
+<p><span class="tx">你的 DNA 是通过四个字母 A，C，G，以及 T 來表示的。</span><span class="ts">01:32</span></p>
+<figure class="shot"><img src="img/P149/kf014.jpg" alt="画面 01:34" loading="lazy"><figcaption>画面 01:34</figcaption></figure>
+<p><span class="tx">所以给定一 DNA 序列，你可标定。</span><span class="ts">01:36</span></p>
+<figure class="shot"><img src="img/P149/kf015.jpg" alt="画面 01:38" loading="lazy"><figcaption>画面 01:38</figcaption></figure>
+<p><span class="tx">蛋白质对应在这 DNA 序列的何处。</span><span class="ts">01:40</span></p>
+<figure class="shot"><img src="img/P149/kf016.jpg" alt="画面 01:42" loading="lazy"><figcaption>画面 01:42</figcaption></figure>
+<p><span class="tx">在机器翻译中，你會会给定一个输入的句子。</span><span class="ts">01:44</span></p>
+<figure class="shot"><img src="img/P149/kf017.jpg" alt="画面 01:47" loading="lazy"><figcaption>画面 01:47</figcaption></figure>
+<p><span class="tx">而你需输出其不同语言的翻译。</span><span class="ts">01:49</span></p>
+<figure class="shot"><img src="img/P149/kf018.jpg" alt="画面 01:51" loading="lazy"><figcaption>画面 01:51</figcaption></figure>
+<p><span class="tx">在影片活动识别中，您可能会得到。</span><span class="ts">01:54</span></p>
+<p><span class="tx">一序列影片的画面，并被要求辨别出其中的活动。</span><span class="ts">01:57</span></p>
+<figure class="shot"><img src="img/P149/kf019.jpg" alt="画面 01:59" loading="lazy"><figcaption>画面 01:59</figcaption></figure>
+<p><span class="tx">在名称实体识别中，您可能會获得。</span><span class="ts">02:02</span></p>
+<figure class="shot"><img src="img/P149/kf020.jpg" alt="画面 02:04" loading="lazy"><figcaption>画面 02:04</figcaption></figure>
+<p><span class="tx">一个句子并被要求识别出其中的人物。</span><span class="ts">02:05</span></p>
+<figure class="shot"><img src="img/P149/kf021.jpg" alt="画面 02:07" loading="lazy"><figcaption>画面 02:07</figcaption></figure>
+<p><span class="tx">所有这些问题都可以藉由标记过的资料×与 Y 为训练集。</span><span class="ts">02:09</span></p>
+<figure class="shot"><img src="img/P149/kf022.jpg" alt="画面 02:11" loading="lazy"><figcaption>画面 02:11</figcaption></figure>
+<p><span class="tx">以监督式学习來解决。</span><span class="ts">02:17</span></p>
+<p><span class="tx">但是，从这个例子清单中可以看出。</span><span class="ts">02:19</span></p>
+<figure class="shot"><img src="img/P149/kf023.jpg" alt="画面 02:19" loading="lazy"><figcaption>画面 02:19</figcaption></figure>
+<p><span class="tx">有很多不同类型的序列问题。</span><span class="ts">02:20</span></p>
+<figure class="shot"><img src="img/P149/kf024.jpg" alt="画面 02:22" loading="lazy"><figcaption>画面 02:22</figcaption></figure>
+<p><span class="tx">在某些情况下，输入×和输出 Y 皆为序列。</span><span class="ts">02:23</span></p>
+<figure class="shot"><img src="img/P149/kf025.jpg" alt="画面 02:25" loading="lazy"><figcaption>画面 02:25</figcaption></figure>
+<p><span class="tx">在此情况下。</span><span class="ts">02:27</span></p>
+<p><span class="tx">有时 X 和 Y 可以有不同的长度。</span><span class="ts">02:29</span></p>
+<figure class="shot"><img src="img/P149/kf026.jpg" alt="画面 02:29" loading="lazy"><figcaption>画面 02:29</figcaption></figure>
+<p><span class="tx">或在此例（情绪分类）禾和此例（名称实体识别）中,。</span><span class="ts">02:31</span></p>
+<figure class="shot"><img src="img/P149/kf027.jpg" alt="画面 02:33" loading="lazy"><figcaption>画面 02:33</figcaption></figure>
+<p><span class="tx">X 和 Y 具有相同的长度。</span><span class="ts">02:35</span></p>
+<p><span class="tx">而在其中的一些例子中，只有 X，或相反的只有 Y 是一个序列。</span><span class="ts">02:36</span></p>
+<figure class="shot"><img src="img/P149/kf028.jpg" alt="画面 02:38" loading="lazy"><figcaption>画面 02:38</figcaption></figure>
+<p><span class="tx">因此，在本课程中，您将了解序列模型适用。</span><span class="ts">02:41</span></p>
+<figure class="shot"><img src="img/P149/kf029.jpg" alt="画面 02:43" loading="lazy"><figcaption>画面 02:43</figcaption></figure>
+<p><span class="tx">于这些不同的设置情况。</span><span class="ts">02:45</span></p>
+<p><span class="tx">所以我希望這些令人兴奋的问题们能带给你一些。</span><span class="ts">02:47</span></p>
+<p><span class="tx">关于序列模型可能可以帮助你处理的问题的概念。</span><span class="ts">02:50</span></p>
+<p><span class="tx">基于此，让我们进到下一个影片在那那里我们将定义。</span><span class="ts">02:54</span></p>
+<p><span class="tx">这些序列问题的标记法。</span><span class="ts">02:57</span></p>
+</main>
+<nav class="pager"><a href="P148.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P150.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 50 个带时间戳的段落、29 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P148.html" title="上一讲">↑</a><a href="P150.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

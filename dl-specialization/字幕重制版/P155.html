@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 155 讲 1.7 对新序列的采样 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程五 序列模型</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 155 讲 1.7 对新序列的采样</h1>
+<p class="lead"><span>课程五 序列模型</span><span>第一周</span><span>8:39</span><span>分 P 155</span><span>122 段</span><span>93 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P154.html">← 上一讲</a><span class="mid">第 155 / 184 讲</span><a class="next" href="P156.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">在我们训练了一个序列模型以后。</span><span class="ts">00:02</span></p>
+<figure class="shot"><img src="img/P155/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">在我们训练了一个序列模型以后，我们可以通过采样新的序列。</span><span class="ts">00:03</span></p>
+<p><span class="tx">非正式地了解它学到了什么。</span><span class="ts">00:07</span></p>
+<p><span class="tx">让我们看看应该怎么做。</span><span class="ts">00:10</span></p>
+<p><span class="tx">记住，一个序列模型模拟。</span><span class="ts">00:13</span></p>
+<figure class="shot"><img src="img/P155/kf002.jpg" alt="画面 00:15" loading="lazy"><figcaption>画面 00:15</figcaption></figure>
+<p><span class="tx">在任何序列模型中的词出现的机会如下，我们现在想。</span><span class="ts">00:18</span></p>
+<figure class="shot"><img src="img/P155/kf003.jpg" alt="画面 00:20" loading="lazy"><figcaption>画面 00:20</figcaption></figure>
+<p><span class="tx">在这个分布中采样，以生成新词序列。</span><span class="ts">00:23</span></p>
+<figure class="shot"><img src="img/P155/kf004.jpg" alt="画面 00:25" loading="lazy"><figcaption>画面 00:25</figcaption></figure>
+<p><span class="tx">以上结构训练了这个网络。</span><span class="ts">00:29</span></p>
+<figure class="shot"><img src="img/P155/kf005.jpg" alt="画面 00:31" loading="lazy"><figcaption>画面 00:31</figcaption></figure>
+<p><span class="tx">但是采样方法略有不同。</span><span class="ts">00:36</span></p>
+<figure class="shot"><img src="img/P155/kf006.jpg" alt="画面 00:38" loading="lazy"><figcaption>画面 00:38</figcaption></figure>
+<p><span class="tx">首先你希望为模型生成的第一个字采样。</span><span class="ts">00:41</span></p>
+<figure class="shot"><img src="img/P155/kf007.jpg" alt="画面 00:43" loading="lazy"><figcaption>画面 00:43</figcaption></figure>
+<figure class="shot"><img src="img/P155/kf008.jpg" alt="画面 00:48" loading="lazy"><figcaption>画面 00:48</figcaption></figure>
+<p><span class="tx">现在你的第一个时间标记。</span><span class="ts">00:51</span></p>
+<p><span class="tx">有一些可能输出的最大概率。</span><span class="ts">00:54</span></p>
+<p><span class="tx">然后根据 softmax 的分布随机采样。</span><span class="ts">00:59</span></p>
+<figure class="shot"><img src="img/P155/kf009.jpg" alt="画面 01:01" loading="lazy"><figcaption>画面 01:01</figcaption></figure>
+<p><span class="tx">Softmax 分布会告诉你第一个词指向 a 的概率是多少。</span><span class="ts">01:06</span></p>
+<figure class="shot"><img src="img/P155/kf010.jpg" alt="画面 01:08" loading="lazy"><figcaption>画面 01:08</figcaption></figure>
+<p><span class="tx">指向 Aaron 的概率是多少。</span><span class="ts">01:10</span></p>
+<figure class="shot"><img src="img/P155/kf011.jpg" alt="画面 01:12" loading="lazy"><figcaption>画面 01:12</figcaption></figure>
+<p><span class="tx">指向 Zulu 的概率是多少。</span><span class="ts">01:14</span></p>
+<figure class="shot"><img src="img/P155/kf012.jpg" alt="画面 01:16" loading="lazy"><figcaption>画面 01:16</figcaption></figure>
+<p><span class="tx">×“第一个单词是未知单词标记的概率是多少。</span><span class="ts">01:17</span></p>
+<figure class="shot"><img src="img/P155/kf013.jpg" alt="画面 01:19" loading="lazy"><figcaption>画面 01:19</figcaption></figure>
+<p><span class="tx">也许这是一个句子结束标记的概率。</span><span class="ts">01:21</span></p>
+<figure class="shot"><img src="img/P155/kf014.jpg" alt="画面 01:23" loading="lazy"><figcaption>画面 01:23</figcaption></figure>
+<p><span class="tx">×然后你用这个向量使其比如运行 numpy 指令。</span><span class="ts">01:24</span></p>
+<figure class="shot"><img src="img/P155/kf015.jpg" alt="画面 01:26" loading="lazy"><figcaption>画面 01:26</figcaption></figure>
+<figure class="shot"><img src="img/P155/kf016.jpg" alt="画面 01:32" loading="lazy"><figcaption>画面 01:32</figcaption></figure>
+<p><span class="tx">通过这个向量概率定义的分布，然后你就可以为这些首先出现的词采样了。</span><span class="ts">01:36</span></p>
+<figure class="shot"><img src="img/P155/kf017.jpg" alt="画面 01:38" loading="lazy"><figcaption>画面 01:38</figcaption></figure>
+<p><span class="tx">然后你继续，前进到第二步时间点。</span><span class="ts">01:41</span></p>
+<figure class="shot"><img src="img/P155/kf018.jpg" alt="画面 01:43" loading="lazy"><figcaption>画面 01:43</figcaption></figure>
+<p><span class="tx">记住第二步时间需要输入是这个 y1。</span><span class="ts">01:46</span></p>
+<figure class="shot"><img src="img/P155/kf019.jpg" alt="画面 01:48" loading="lazy"><figcaption>画面 01:48</figcaption></figure>
+<p><span class="tx">现在你要做的是用刚刚采样过的 y1。</span><span class="ts">01:54</span></p>
+<figure class="shot"><img src="img/P155/kf020.jpg" alt="画面 01:56" loading="lazy"><figcaption>画面 01:56</figcaption></figure>
+<p><span class="tx">在这里传递它到下一步时间点。</span><span class="ts">01:59</span></p>
+<figure class="shot"><img src="img/P155/kf021.jpg" alt="画面 02:01" loading="lazy"><figcaption>画面 02:01</figcaption></figure>
+<p><span class="tx">不管什么方式，管用就行。</span><span class="ts">02:03</span></p>
+<p><span class="tx">你只是选择第一步，把这个输入传递到第二个位置。</span><span class="ts">02:04</span></p>
+<figure class="shot"><img src="img/P155/kf022.jpg" alt="画面 02:06" loading="lazy"><figcaption>画面 02:06</figcaption></figure>
+<figure class="shot"><img src="img/P155/kf023.jpg" alt="画面 02:11" loading="lazy"><figcaption>画面 02:11</figcaption></figure>
+<p><span class="tx">×“例如，假设在你对第一个单词进行取样后。</span><span class="ts">02:15</span></p>
+<p><span class="tx">第一个词恰好是 z，这个词作为第一个词很常见。</span><span class="ts">02:17</span></p>
+<figure class="shot"><img src="img/P155/kf024.jpg" alt="画面 02:19" loading="lazy"><figcaption>画面 02:19</figcaption></figure>
+<p><span class="tx">然后你传递 v 作为 x2。</span><span class="ts">02:22</span></p>
+<figure class="shot"><img src="img/P155/kf025.jpg" alt="画面 02:24" loading="lazy"><figcaption>画面 02:24</figcaption></figure>
+<p><span class="tx">x2现在等于 y^1。</span><span class="ts">02:27</span></p>
+<p><span class="tx">现在你正在试图找出。</span><span class="ts">02:33</span></p>
+<p><span class="tx">当第一个词是 d 时，第二词的几率。</span><span class="ts">02:38</span></p>
+<figure class="shot"><img src="img/P155/kf026.jpg" alt="画面 02:40" loading="lazy"><figcaption>画面 02:40</figcaption></figure>
+<p><span class="tx">它将会是 y^2。</span><span class="ts">02:41</span></p>
+<p><span class="tx">然后你用同样的采样方法为 y^2采样。</span><span class="ts">02:43</span></p>
+<figure class="shot"><img src="img/P155/kf027.jpg" alt="画面 02:45" loading="lazy"><figcaption>画面 02:45</figcaption></figure>
+<p><span class="tx">然后在下一个时间标记。</span><span class="ts">02:49</span></p>
+<figure class="shot"><img src="img/P155/kf028.jpg" alt="画面 02:51" loading="lazy"><figcaption>画面 02:51</figcaption></figure>
+<p><span class="tx">你把你有的选择当成硬编码。</span><span class="ts">02:52</span></p>
+<p><span class="tx">然后传给下一个时间步骤。</span><span class="ts">02:56</span></p>
+<figure class="shot"><img src="img/P155/kf029.jpg" alt="画面 02:58" loading="lazy"><figcaption>画面 02:58</figcaption></figure>
+<p><span class="tx">×‘然后你为第三个词取样，不管你选了什么。</span><span class="ts">03:01</span></p>
+<figure class="shot"><img src="img/P155/kf030.jpg" alt="画面 03:03" loading="lazy"><figcaption>画面 03:03</figcaption></figure>
+<p><span class="tx">你一直继续直到最后一个时间标记。</span><span class="ts">03:06</span></p>
+<figure class="shot"><img src="img/P155/kf031.jpg" alt="画面 03:08" loading="lazy"><figcaption>画面 03:08</figcaption></figure>
+<p><span class="tx">那你怎么知道序列结束了呢。</span><span class="ts">03:09</span></p>
+<figure class="shot"><img src="img/P155/kf032.jpg" alt="画面 03:11" loading="lazy"><figcaption>画面 03:11</figcaption></figure>
+<p><span class="tx">你可以做的是如果标记的结尾是词汇的一部分。</span><span class="ts">03:12</span></p>
+<figure class="shot"><img src="img/P155/kf033.jpg" alt="画面 03:14" loading="lazy"><figcaption>画面 03:14</figcaption></figure>
+<p><span class="tx">直采样直到你取得 EOS 标记一。</span><span class="ts">03:17</span></p>
+<figure class="shot"><img src="img/P155/kf034.jpg" alt="画面 03:19" loading="lazy"><figcaption>画面 03:19</figcaption></figure>
+<p><span class="tx">这会告诉你句子结束了，你可以停止了。</span><span class="ts">03:22</span></p>
+<figure class="shot"><img src="img/P155/kf035.jpg" alt="画面 03:24" loading="lazy"><figcaption>画面 03:24</figcaption></figure>
+<p><span class="tx">或者，如果你的词汇里没有 EOS 标记。</span><span class="ts">03:26</span></p>
+<figure class="shot"><img src="img/P155/kf036.jpg" alt="画面 03:28" loading="lazy"><figcaption>画面 03:28</figcaption></figure>
+<p><span class="tx">你也可以只是去采20词或100词的样。</span><span class="ts">03:29</span></p>
+<figure class="shot"><img src="img/P155/kf037.jpg" alt="画面 03:31" loading="lazy"><figcaption>画面 03:31</figcaption></figure>
+<p><span class="tx">×“然后一直继续直到你达到时间步骤的上限。</span><span class="ts">03:34</span></p>
+<figure class="shot"><img src="img/P155/kf038.jpg" alt="画面 03:36" loading="lazy"><figcaption>画面 03:36</figcaption></figure>
+<p><span class="tx">×这个特定的过程有时会产生一个未知词标记。八一。</span><span class="ts">03:38</span></p>
+<figure class="shot"><img src="img/P155/kf039.jpg" alt="画面 03:40" loading="lazy"><figcaption>画面 03:40</figcaption></figure>
+<p><span class="tx">如果要确保算法从不生成此标记。</span><span class="ts">03:44</span></p>
+<figure class="shot"><img src="img/P155/kf040.jpg" alt="画面 03:46" loading="lazy"><figcaption>画面 03:46</figcaption></figure>
+<p><span class="tx">你可以做的一件事就是拒绝所有。</span><span class="ts">03:48</span></p>
+<figure class="shot"><img src="img/P155/kf041.jpg" alt="画面 03:50" loading="lazy"><figcaption>画面 03:50</figcaption></figure>
+<p><span class="tx">×“未知词标记样本，只从利余词汇重新取样。</span><span class="ts">03:52</span></p>
+<figure class="shot"><img src="img/P155/kf042.jpg" alt="画面 03:54" loading="lazy"><figcaption>画面 03:54</figcaption></figure>
+<p><span class="tx">直到没有未知词为止。</span><span class="ts">03:56</span></p>
+<figure class="shot"><img src="img/P155/kf043.jpg" alt="画面 03:58" loading="lazy"><figcaption>画面 03:58</figcaption></figure>
+<p><span class="tx">或者你可以将其放入输出项中如果你不介意。</span><span class="ts">04:00</span></p>
+<figure class="shot"><img src="img/P155/kf044.jpg" alt="画面 04:02" loading="lazy"><figcaption>画面 04:02</figcaption></figure>
+<p><span class="tx">有个未知词输出。</span><span class="ts">04:03</span></p>
+<p><span class="tx">这是如何从你的 RNN 语言模型里。</span><span class="ts">04:05</span></p>
+<figure class="shot"><img src="img/P155/kf045.jpg" alt="画面 04:07" loading="lazy"><figcaption>画面 04:07</figcaption></figure>
+<p><span class="tx">生成一个随机选择的句子。</span><span class="ts">04:09</span></p>
+<p><span class="tx">×到目前为止，我们已经建立了一个字级 RNN。</span><span class="ts">04:12</span></p>
+<figure class="shot"><img src="img/P155/kf046.jpg" alt="画面 04:14" loading="lazy"><figcaption>画面 04:14</figcaption></figure>
+<p><span class="tx">词汇来自英语。</span><span class="ts">04:16</span></p>
+<p><span class="tx">根据你的应用。</span><span class="ts">04:20</span></p>
+<figure class="shot"><img src="img/P155/kf047.jpg" alt="画面 04:20" loading="lazy"><figcaption>画面 04:20</figcaption></figure>
+<p><span class="tx">你也可以建立一个字符级别 RNN。</span><span class="ts">04:22</span></p>
+<figure class="shot"><img src="img/P155/kf048.jpg" alt="画面 04:24" loading="lazy"><figcaption>画面 04:24</figcaption></figure>
+<p><span class="tx">在这种情况下.你的词汇将只是字母。</span><span class="ts">04:27</span></p>
+<figure class="shot"><img src="img/P155/kf049.jpg" alt="画面 04:29" loading="lazy"><figcaption>画面 04:29</figcaption></figure>
+<p><span class="tx">到 z，也许还有空格。</span><span class="ts">04:31</span></p>
+<figure class="shot"><img src="img/P155/kf050.jpg" alt="画面 04:33" loading="lazy"><figcaption>画面 04:33</figcaption></figure>
+<p><span class="tx">标点符号，如果你需要的话，数字0到9。</span><span class="ts">04:36</span></p>
+<p><span class="tx">如果你想区分大写和小写。</span><span class="ts">04:41</span></p>
+<figure class="shot"><img src="img/P155/kf051.jpg" alt="画面 04:43" loading="lazy"><figcaption>画面 04:43</figcaption></figure>
+<p><span class="tx">也可以包括大写字母以及。</span><span class="ts">04:45</span></p>
+<figure class="shot"><img src="img/P155/kf052.jpg" alt="画面 04:47" loading="lazy"><figcaption>画面 04:47</figcaption></figure>
+<p><span class="tx">你可以看看你的训练集和。</span><span class="ts">04:48</span></p>
+<p><span class="tx">里面的字符，并使用它来定义词汇表。</span><span class="ts">04:53</span></p>
+<figure class="shot"><img src="img/P155/kf053.jpg" alt="画面 04:55" loading="lazy"><figcaption>画面 04:55</figcaption></figure>
+<p><span class="tx">如果你建立字符级语言模型而不是词汇级的。</span><span class="ts">04:58</span></p>
+<figure class="shot"><img src="img/P155/kf054.jpg" alt="画面 05:00" loading="lazy"><figcaption>画面 05:00</figcaption></figure>
+<p><span class="tx">语言模型，那么你的序列 y1，y2.y3。</span><span class="ts">05:03</span></p>
+<figure class="shot"><img src="img/P155/kf055.jpg" alt="画面 05:05" loading="lazy"><figcaption>画面 05:05</figcaption></figure>
+<p><span class="tx">将是你的训练数据中的单个字符。</span><span class="ts">05:07</span></p>
+<figure class="shot"><img src="img/P155/kf056.jpg" alt="画面 05:09" loading="lazy"><figcaption>画面 05:09</figcaption></figure>
+<p><span class="tx">而不是训练数据中的个别单词。</span><span class="ts">05:13</span></p>
+<figure class="shot"><img src="img/P155/kf057.jpg" alt="画面 05:15" loading="lazy"><figcaption>画面 05:15</figcaption></figure>
+<p><span class="tx">像我们之前的例子一样，句子“猫平均每天睡15小时”。</span><span class="ts">05:16</span></p>
+<figure class="shot"><img src="img/P155/kf058.jpg" alt="画面 05:18" loading="lazy"><figcaption>画面 05:18</figcaption></figure>
+<p><span class="tx">在这个例子中，c 会是 y1，a 会是 y2。</span><span class="ts">05:23</span></p>
+<figure class="shot"><img src="img/P155/kf059.jpg" alt="画面 05:25" loading="lazy"><figcaption>画面 05:25</figcaption></figure>
+<p><span class="tx">t 会是 y3，空格会是 y4等等。</span><span class="ts">05:28</span></p>
+<p><span class="tx">使用字符级语言模型有一些利弊。</span><span class="ts">05:34</span></p>
+<figure class="shot"><img src="img/P155/kf060.jpg" alt="画面 05:36" loading="lazy"><figcaption>画面 05:36</figcaption></figure>
+<p><span class="tx">你不必担心未知的单词标记！</span><span class="ts">05:38</span></p>
+<figure class="shot"><img src="img/P155/kf061.jpg" alt="画面 05:40" loading="lazy"><figcaption>画面 05:40</figcaption></figure>
+<p><span class="tx">特别地，字符级语言模型。</span><span class="ts">05:41</span></p>
+<figure class="shot"><img src="img/P155/kf062.jpg" alt="画面 05:43" loading="lazy"><figcaption>画面 05:43</figcaption></figure>
+<p><span class="tx">能够分配一个像 mau 一样的非零概率的序列。</span><span class="ts">05:45</span></p>
+<figure class="shot"><img src="img/P155/kf063.jpg" alt="画面 05:47" loading="lazy"><figcaption>画面 05:47</figcaption></figure>
+<p><span class="tx">而如果 mau 不在你的词汇水平语言模型中。</span><span class="ts">05:49</span></p>
+<figure class="shot"><img src="img/P155/kf064.jpg" alt="画面 05:51" loading="lazy"><figcaption>画面 05:51</figcaption></figure>
+<p><span class="tx">您只需将它标为未知的单词标记。</span><span class="ts">05:54</span></p>
+<figure class="shot"><img src="img/P155/kf065.jpg" alt="画面 05:56" loading="lazy"><figcaption>画面 05:56</figcaption></figure>
+<p><span class="tx">但字符级语言模型的主要缺点。</span><span class="ts">05:57</span></p>
+<figure class="shot"><img src="img/P155/kf066.jpg" alt="画面 05:59" loading="lazy"><figcaption>画面 05:59</figcaption></figure>
+<p><span class="tx">是你最终会有更长的序列。</span><span class="ts">06:02</span></p>
+<figure class="shot"><img src="img/P155/kf067.jpg" alt="画面 06:04" loading="lazy"><figcaption>画面 06:04</figcaption></figure>
+<p><span class="tx">很多英语句子有10到20字。</span><span class="ts">06:05</span></p>
+<figure class="shot"><img src="img/P155/kf068.jpg" alt="画面 06:07" loading="lazy"><figcaption>画面 06:07</figcaption></figure>
+<p><span class="tx">但可能有非常多的字符。</span><span class="ts">06:09</span></p>
+<p><span class="tx">因此字符语言模型在捕捉句子前面部分。</span><span class="ts">06:12</span></p>
+<figure class="shot"><img src="img/P155/kf069.jpg" alt="画面 06:14" loading="lazy"><figcaption>画面 06:14</figcaption></figure>
+<p><span class="tx">如何影响后面部分之间的长期依赖关系方面。</span><span class="ts">06:17</span></p>
+<figure class="shot"><img src="img/P155/kf070.jpg" alt="画面 06:19" loading="lazy"><figcaption>画面 06:19</figcaption></figure>
+<p><span class="tx">不如词级语言模型好。</span><span class="ts">06:20</span></p>
+<figure class="shot"><img src="img/P155/kf071.jpg" alt="画面 06:22" loading="lazy"><figcaption>画面 06:22</figcaption></figure>
+<p><span class="tx">字符级模型在计算训练上也更加复杂。</span><span class="ts">06:24</span></p>
+<figure class="shot"><img src="img/P155/kf072.jpg" alt="画面 06:26" loading="lazy"><figcaption>画面 06:26</figcaption></figure>
+<p><span class="tx">所以我在自然语言处理中看到的趋势是。</span><span class="ts">06:29</span></p>
+<figure class="shot"><img src="img/P155/kf073.jpg" alt="画面 06:31" loading="lazy"><figcaption>画面 06:31</figcaption></figure>
+<p><span class="tx">大多数情况下，还在使用词级语言模型。</span><span class="ts">06:33</span></p>
+<figure class="shot"><img src="img/P155/kf074.jpg" alt="画面 06:35" loading="lazy"><figcaption>画面 06:35</figcaption></figure>
+<p><span class="tx">但是随着计算机速度的加快，人们的应用越来越多。</span><span class="ts">06:37</span></p>
+<figure class="shot"><img src="img/P155/kf075.jpg" alt="画面 06:39" loading="lazy"><figcaption>画面 06:39</figcaption></figure>
+<p><span class="tx">至少在某些特殊情况下，是字符语言模型。</span><span class="ts">06:42</span></p>
+<figure class="shot"><img src="img/P155/kf076.jpg" alt="画面 06:44" loading="lazy"><figcaption>画面 06:44</figcaption></figure>
+<p><span class="tx">但它们往往需要大量的硬件和更复杂的计算训练。</span><span class="ts">06:48</span></p>
+<figure class="shot"><img src="img/P155/kf077.jpg" alt="画面 06:50" loading="lazy"><figcaption>画面 06:50</figcaption></figure>
+<p><span class="tx">因此今天还没有被广泛使用。</span><span class="ts">06:51</span></p>
+<figure class="shot"><img src="img/P155/kf078.jpg" alt="画面 06:53" loading="lazy"><figcaption>画面 06:53</figcaption></figure>
+<p><span class="tx">除非你可能需要特殊处理。</span><span class="ts">06:54</span></p>
+<figure class="shot"><img src="img/P155/kf079.jpg" alt="画面 06:56" loading="lazy"><figcaption>画面 06:56</figcaption></figure>
+<p><span class="tx">很多未知单词或其他词汇词的程序。</span><span class="ts">06:58</span></p>
+<figure class="shot"><img src="img/P155/kf080.jpg" alt="画面 07:00" loading="lazy"><figcaption>画面 07:00</figcaption></figure>
+<p><span class="tx">或者，它们也被用于更专业的应用程序中。</span><span class="ts">07:01</span></p>
+<p><span class="tx">这些程序需要更专业的词汇。</span><span class="ts">07:03</span></p>
+<figure class="shot"><img src="img/P155/kf081.jpg" alt="画面 07:05" loading="lazy"><figcaption>画面 07:05</figcaption></figure>
+<p><span class="tx">因此，有了这些方法。</span><span class="ts">07:07</span></p>
+<p><span class="tx">个 RNN 来观察英文文本你现在能做的就是建立。</span><span class="ts">07:09</span></p>
+<figure class="shot"><img src="img/P155/kf082.jpg" alt="画面 07:11" loading="lazy"><figcaption>画面 07:11</figcaption></figure>
+<p><span class="tx">构建单词级别和字符级别的语言模型。</span><span class="ts">07:14</span></p>
+<figure class="shot"><img src="img/P155/kf083.jpg" alt="画面 07:16" loading="lazy"><figcaption>画面 07:16</figcaption></figure>
+<p><span class="tx">并在你培训的语言模型中采样。</span><span class="ts">07:19</span></p>
+<figure class="shot"><img src="img/P155/kf084.jpg" alt="画面 07:21" loading="lazy"><figcaption>画面 07:21</figcaption></figure>
+<p><span class="tx">下面是一个语言模型中的文本示例。</span><span class="ts">07:24</span></p>
+<figure class="shot"><img src="img/P155/kf085.jpg" alt="画面 07:26" loading="lazy"><figcaption>画面 07:26</figcaption></figure>
+<p><span class="tx">这是一个有文化级别的语言模型。</span><span class="ts">07:28</span></p>
+<figure class="shot"><img src="img/P155/kf086.jpg" alt="画面 07:30" loading="lazy"><figcaption>画面 07:30</figcaption></figure>
+<p><span class="tx">你可以在本章练习中实现这样的东西。</span><span class="ts">07:31</span></p>
+<figure class="shot"><img src="img/P155/kf087.jpg" alt="画面 07:33" loading="lazy"><figcaption>画面 07:33</figcaption></figure>
+<p><span class="tx">如果这个模型是在新闻文章上受训的。</span><span class="ts">07:35</span></p>
+<p><span class="tx">它会生成左边的文本。</span><span class="ts">07:37</span></p>
+<figure class="shot"><img src="img/P155/kf088.jpg" alt="画面 07:37" loading="lazy"><figcaption>画面 07:37</figcaption></figure>
+<p><span class="tx">这看起来有点像新闻文本，不是语法层面上来讲。</span><span class="ts">07:40</span></p>
+<figure class="shot"><img src="img/P155/kf089.jpg" alt="画面 07:42" loading="lazy"><figcaption>画面 07:42</figcaption></figure>
+<p><span class="tx">但也许听起来有点像新闻里的东西。</span><span class="ts">07:45</span></p>
+<figure class="shot"><img src="img/P155/kf090.jpg" alt="画面 07:47" loading="lazy"><figcaption>画面 07:47</figcaption></figure>
+<p><span class="tx">比如这包。</span><span class="ts">07:49</span></p>
+<p><span class="tx">如果在莎士比亚的文本上训练。</span><span class="ts">07:51</span></p>
+<p><span class="tx">然后它会写出像莎士比亚写出的东西。</span><span class="ts">07:53</span></p>
+<figure class="shot"><img src="img/P155/kf091.jpg" alt="画面 07:55" loading="lazy"><figcaption>画面 07:55</figcaption></figure>
+<p><span class="tx">像是这句“终有一死的月亮陷入爱河的月食”。</span><span class="ts">07:56</span></p>
+<p><span class="tx">“你是这褶痕的另一个主体。</span><span class="ts">07:58</span></p>
+<figure class="shot"><img src="img/P155/kf092.jpg" alt="画面 08:00" loading="lazy"><figcaption>画面 08:00</figcaption></figure>
+<p><span class="tx">“当贝瑟成为我的爱人，我望向撒贝尔”。</span><span class="ts">08:01</span></p>
+<p><span class="tx">“我的眼睛为谁的诡计起伏。</span><span class="ts">08:03</span></p>
+<figure class="shot"><img src="img/P155/kf093.jpg" alt="画面 08:03" loading="lazy"><figcaption>画面 08:03</figcaption></figure>
+<p><span class="tx">这是基本的 RNN，如何用它建立一个语言模型。</span><span class="ts">08:07</span></p>
+<p><span class="tx">以及你所训练的语言模型中的样本。</span><span class="ts">08:12</span></p>
+<p><span class="tx">在接下来的几个视频中，我想进一步讨论一些训练 RNN 的挑战。</span><span class="ts">08:16</span></p>
+<p><span class="tx">以及如何应对这些挑战，尤其是。</span><span class="ts">08:21</span></p>
+<p><span class="tx">通过建立更强大的 RNN 模型使梯度消失。</span><span class="ts">08:25</span></p>
+<p><span class="tx">所以在接下来的视频中让我们来谈谈梯度消失的问题。</span><span class="ts">08:29</span></p>
+<p><span class="tx">我们将继续谈论 GRU，门复发单元以及 LSTM 模型。</span><span class="ts">08:33</span></p>
+</main>
+<nav class="pager"><a href="P154.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P156.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 122 个带时间戳的段落、93 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P154.html" title="上一讲">↑</a><a href="P156.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

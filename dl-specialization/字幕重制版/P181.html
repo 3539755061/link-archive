@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 181 讲 3.12 自注意力机制 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程五 序列模型</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 181 讲 3.12 自注意力机制</h1>
+<p class="lead"><span>课程五 序列模型</span><span>第三周</span><span>11:44</span><span>分 P 181</span><span>151 段</span><span>93 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P180.html">← 上一讲</a><span class="mid">第 181 / 184 讲</span><a class="next" href="P182.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">我们来探讨一下。</span><span class="ts">00:03</span></p>
+<p><span class="tx">Transformer 架构的自注意力机制。</span><span class="ts">00:06</span></p>
+<p><span class="tx">倘若你弄清楚了。</span><span class="ts">00:10</span></p>
+<p><span class="tx">本视频所讲述的主要观点。</span><span class="ts">00:12</span></p>
+<p><span class="tx">你就可以理解 Transformer 网络工作原理的核心思想。</span><span class="ts">00:16</span></p>
+<p><span class="tx">让我们开始吧。</span><span class="ts">00:18</span></p>
+<p><span class="tx">1'Afriqu 你看到了注意力。</span><span class="ts">00:20</span></p>
+<p><span class="tx">与 RNNsr（循环神经网络）一起工作的情况.re。</span><span class="ts">00:22</span></p>
+<figure class="shot"><img src="img/P181/kf001.jpg" alt="画面 00:22" loading="lazy"><figcaption>画面 00:22</figcaption></figure>
+<p><span class="tx">为了将注意力与卷积神经网络结合起来 nbre。</span><span class="ts">00:25</span></p>
+<figure class="shot"><img src="img/P181/kf002.jpg" alt="画面 00:27" loading="lazy"><figcaption>画面 00:27</figcaption></figure>
+<p><span class="tx">在这里 n。</span><span class="ts">00:31</span></p>
+<figure class="shot"><img src="img/P181/kf003.jpg" alt="画面 00:31" loading="lazy"><figcaption>画面 00:31</figcaption></figure>
+<p><span class="tx">visit 需要为输入句子的每一个单词创建基于注意力的表达。</span><span class="ts">00:34</span></p>
+<figure class="shot"><img src="img/P181/kf004.jpg" alt="画面 00:36" loading="lazy"><figcaption>画面 00:36</figcaption></figure>
+<p><span class="tx">1A 俄们来使用一个运行示例 eptembre。</span><span class="ts">00:37</span></p>
+<figure class="shot"><img src="img/P181/kf005.jpg" alt="画面 00:39" loading="lazy"><figcaption>画面 00:39</figcaption></figure>
+<p><span class="tx">计算出类似这样的一个基于注意力的表达.bre。</span><span class="ts">00:46</span></p>
+<figure class="shot"><img src="img/P181/kf006.jpg" alt="画面 00:48" loading="lazy"><figcaption>画面 00:48</figcaption></figure>
+<p><span class="tx">1Af 由于这个句子有五个单词：eptembre。</span><span class="ts">00:52</span></p>
+<figure class="shot"><img src="img/P181/kf007.jpg" alt="画面 00:54" loading="lazy"><figcaption>画面 00:54</figcaption></figure>
+<p><span class="tx">因此我们最终有五个这样的表达 tembre。</span><span class="ts">00:56</span></p>
+<p><span class="tx">1Afriqu 在计算过程中。</span><span class="ts">00:59</span></p>
+<p><span class="tx">1A 来表示这五个单词的表达：eptembre。</span><span class="ts">01:03</span></p>
+<p><span class="tx">我们在后面的幻灯片中会解释这些符号的含义。</span><span class="ts">01:13</span></p>
+<p><span class="tx">1Af 因此 e 现在不用担忧它们：eptembre。</span><span class="ts">01:15</span></p>
+<figure class="shot"><img src="img/P181/kf008.jpg" alt="画面 01:17" loading="lazy"><figcaption>画面 01:17</figcaption></figure>
+<p><span class="tx">1Af 这里我举出的运行示例是指 ptembre。</span><span class="ts">01:18</span></p>
+<figure class="shot"><img src="img/P181/kf009.jpg" alt="画面 01:20" loading="lazy"><figcaption>画面 01:20</figcaption></figure>
+<figure class="shot"><img src="img/P181/kf010.jpg" alt="画面 01:23" loading="lazy"><figcaption>画面 01:23</figcaption></figure>
+<figure class="shot"><img src="img/P181/kf011.jpg" alt="画面 01:27" loading="lazy"><figcaption>画面 01:27</figcaption></figure>
+<p><span class="tx">我将逐步介绍 Transformer 网络的自注意力机制。</span><span class="ts">01:28</span></p>
+<figure class="shot"><img src="img/P181/kf012.jpg" alt="画面 01:30" loading="lazy"><figcaption>画面 01:30</figcaption></figure>
+<p><span class="tx">visit 如何助力你们计算出 lAfrique 这个单词的 A&lt;3&gt;表达。</span><span class="ts">01:32</span></p>
+<figure class="shot"><img src="img/P181/kf013.jpg" alt="画面 01:34" loading="lazy"><figcaption>画面 01:34</figcaption></figure>
+<p><span class="tx">1然后 gu 你就能对句子中其他单词 embre。</span><span class="ts">01:37</span></p>
+<p><span class="tx">1'Afriq 热行相同的操作。</span><span class="ts">01:38</span></p>
+<figure class="shot"><img src="img/P181/kf014.jpg" alt="画面 01:39" loading="lazy"><figcaption>画面 01:39</figcaption></figure>
+<p><span class="tx">由于过去你学过了词嵌入的相关知识 mbre。</span><span class="ts">01:40</span></p>
+<figure class="shot"><img src="img/P181/kf015.jpg" alt="画面 01:42" loading="lazy"><figcaption>画面 01:42</figcaption></figure>
+<figure class="shot"><img src="img/P181/kf016.jpg" alt="画面 01:46" loading="lazy"><figcaption>画面 01:46</figcaption></figure>
+<p><span class="tx">1'Afriq 不过，根据语境。</span><span class="ts">01:49</span></p>
+<p><span class="tx">1作为个历史名胜或假目胜地，tembre。</span><span class="ts">01:56</span></p>
+<figure class="shot"><img src="img/P181/kf017.jpg" alt="画面 01:58" loading="lazy"><figcaption>画面 01:58</figcaption></figure>
+<p><span class="tx">1还是作为世界第二大洲来考虑呢?embre。</span><span class="ts">02:01</span></p>
+<figure class="shot"><img src="img/P181/kf018.jpg" alt="画面 02:03" loading="lazy"><figcaption>画面 02:03</figcaption></figure>
+<figure class="shot"><img src="img/P181/kf019.jpg" alt="画面 02:07" loading="lazy"><figcaption>画面 02:07</figcaption></figure>
+<p><span class="tx">1你可以选择不同方式来表示它 ptembre。</span><span class="ts">02:08</span></p>
+<figure class="shot"><img src="img/P181/kf020.jpg" alt="画面 02:10" loading="lazy"><figcaption>画面 02:10</figcaption></figure>
+<p><span class="tx">1这就是 As3&gt;表达所要做的工作 tembre。</span><span class="ts">02:11</span></p>
+<figure class="shot"><img src="img/P181/kf021.jpg" alt="画面 02:13" loading="lazy"><figcaption>画面 02:13</figcaption></figure>
+<figure class="shot"><img src="img/P181/kf022.jpg" alt="画面 02:16" loading="lazy"><figcaption>画面 02:16</figcaption></figure>
+<p><span class="tx">1Afriq 我们在这个句子中。</span><span class="ts">02:19</span></p>
+<p><span class="tx">1Afrio 是如何讨论非洲的。</span><span class="ts">02:21</span></p>
+<p><span class="tx">然后，f 再决定最适合 lAfrique 的表达 onbre。</span><span class="ts">02:23</span></p>
+<figure class="shot"><img src="img/P181/kf023.jpg" alt="画面 02:25" loading="lazy"><figcaption>画面 02:25</figcaption></figure>
+<p><span class="tx">实际上 n。</span><span class="ts">02:27</span></p>
+<figure class="shot"><img src="img/P181/kf024.jpg" alt="画面 02:29" loading="lazy"><figcaption>画面 02:29</figcaption></figure>
+<p><span class="tx">1'Afriqu 计算表达的过程。</span><span class="ts">02:30</span></p>
+<p><span class="tx">与你过去看到的应用于循环神经网络的注意力机制。</span><span class="ts">02:32</span></p>
+<p><span class="tx">1'Afriqu 没有什么两样。</span><span class="ts">02:34</span></p>
+<figure class="shot"><img src="img/P181/kf025.jpg" alt="画面 02:36" loading="lazy"><figcaption>画面 02:36</figcaption></figure>
+<p><span class="tx">1这个句子中所有五个单词的表达：embre。</span><span class="ts">02:40</span></p>
+<p><span class="tx">当我们要在循环神经网络基础上构建注意力时 re。</span><span class="ts">02:43</span></p>
+<figure class="shot"><img src="img/P181/kf026.jpg" alt="画面 02:45" loading="lazy"><figcaption>画面 02:45</figcaption></figure>
+<p><span class="tx">这是我们所使用的方程式，如图左边所示。re。</span><span class="ts">02:46</span></p>
+<figure class="shot"><img src="img/P181/kf027.jpg" alt="画面 02:48" loading="lazy"><figcaption>画面 02:48</figcaption></figure>
+<p><span class="tx">1Af 由于具备了自注意力机制 eptembre。</span><span class="ts">02:49</span></p>
+<p><span class="tx">1Afrique 注意力方程式。</span><span class="ts">02:51</span></p>
+<figure class="shot"><img src="img/P181/kf028.jpg" alt="画面 02:51" loading="lazy"><figcaption>画面 02:51</figcaption></figure>
+<p><span class="tx">1A 就变成了图有边所示那样：eptembre。</span><span class="ts">02:54</span></p>
+<figure class="shot"><img src="img/P181/kf029.jpg" alt="画面 02:55" loading="lazy"><figcaption>画面 02:55</figcaption></figure>
+<p><span class="tx">你可以看出这些方程式存在一些相似之处.bre。</span><span class="ts">02:56</span></p>
+<figure class="shot"><img src="img/P181/kf030.jpg" alt="画面 02:58" loading="lazy"><figcaption>画面 02:58</figcaption></figure>
+<p><span class="tx">这里的内项也涉及一个 Softmax 函数 mbre。</span><span class="ts">02:59</span></p>
+<figure class="shot"><img src="img/P181/kf031.jpg" alt="画面 03:01" loading="lazy"><figcaption>画面 03:01</figcaption></figure>
+<p><span class="tx">1Af 就像左边的这个项一样 septembre。</span><span class="ts">03:04</span></p>
+<figure class="shot"><img src="img/P181/kf032.jpg" alt="画面 03:06" loading="lazy"><figcaption>画面 03:06</figcaption></figure>
+<p><span class="tx">这个指数项。</span><span class="ts">03:07</span></p>
+<p><span class="tx">1Afr 可视为类似于注意力值.septembre。</span><span class="ts">03:08</span></p>
+<figure class="shot"><img src="img/P181/kf033.jpg" alt="画面 03:10" loading="lazy"><figcaption>画面 03:10</figcaption></figure>
+<p><span class="tx">1关于这些术语如何工作的情况，tembre。</span><span class="ts">03:15</span></p>
+<p><span class="tx">1我们将在下一张幻灯片中讲述：tembre。</span><span class="ts">03:17</span></p>
+<figure class="shot"><img src="img/P181/kf034.jpg" alt="画面 03:17" loading="lazy"><figcaption>画面 03:17</figcaption></figure>
+<p><span class="tx">因此 fr 现在不需要担心这些细节问题.mbre。</span><span class="ts">03:20</span></p>
+<figure class="shot"><img src="img/P181/kf035.jpg" alt="画面 03:22" loading="lazy"><figcaption>画面 03:22</figcaption></figure>
+<p><span class="tx">就每个单词而言，以 lAfrique 为例 mbre。</span><span class="ts">03:25</span></p>
+<figure class="shot"><img src="img/P181/kf036.jpg" alt="画面 03:25" loading="lazy"><figcaption>画面 03:25</figcaption></figure>
+<figure class="shot"><img src="img/P181/kf037.jpg" alt="画面 03:30" loading="lazy"><figcaption>画面 03:30</figcaption></figure>
+<p><span class="tx">这些向量。</span><span class="ts">03:37</span></p>
+<figure class="shot"><img src="img/P181/kf038.jpg" alt="画面 03:39" loading="lazy"><figcaption>画面 03:39</figcaption></figure>
+<p><span class="tx">是计算每个单词的注意力值的关键输入数据：re。</span><span class="ts">03:40</span></p>
+<figure class="shot"><img src="img/P181/kf039.jpg" alt="画面 03:42" loading="lazy"><figcaption>画面 03:42</figcaption></figure>
+<p><span class="tx">1Afriq 现在，我们要逐步。</span><span class="ts">03:45</span></p>
+<figure class="shot"><img src="img/P181/kf040.jpg" alt="画面 03:47" loading="lazy"><figcaption>画面 03:47</figcaption></figure>
+<p><span class="tx">1Afriq 飞在这张幻灯片中。</span><span class="ts">03:53</span></p>
+<p><span class="tx">1Afriqu 我们要逐步讲述。</span><span class="ts">03:55</span></p>
+<figure class="shot"><img src="img/P181/kf041.jpg" alt="画面 03:57" loading="lazy"><figcaption>画面 03:57</figcaption></figure>
+<p><span class="tx">visit 从单词 lAfrigue 到自注意力表达 A&lt;3&gt;的计算过程。</span><span class="ts">03:58</span></p>
+<figure class="shot"><img src="img/P181/kf042.jpg" alt="画面 04:00" loading="lazy"><figcaption>画面 04:00</figcaption></figure>
+<p><span class="tx">我把上一张幻灯片中 Softmax 函数方程式 re。</span><span class="ts">04:03</span></p>
+<p><span class="tx">1A 打印在这张幻灯片的右上方 eptembre。</span><span class="ts">04:05</span></p>
+<figure class="shot"><img src="img/P181/kf043.jpg" alt="画面 04:07" loading="lazy"><figcaption>画面 04:07</figcaption></figure>
+<figure class="shot"><img src="img/P181/kf044.jpg" alt="画面 04:12" loading="lazy"><figcaption>画面 04:12</figcaption></figure>
+<figure class="shot"><img src="img/P181/kf045.jpg" alt="画面 04:16" loading="lazy"><figcaption>画面 04:16</figcaption></figure>
+<figure class="shot"><img src="img/P181/kf046.jpg" alt="画面 04:21" loading="lazy"><figcaption>画面 04:21</figcaption></figure>
+<p><span class="tx">visite 那么 q3&gt;的计算方式就是一个我们学过的矩阵 e。</span><span class="ts">04:25</span></p>
+<figure class="shot"><img src="img/P181/kf047.jpg" alt="画面 04:27" loading="lazy"><figcaption>画面 04:27</figcaption></figure>
+<figure class="shot"><img src="img/P181/kf048.jpg" alt="画面 04:35" loading="lazy"><figcaption>画面 04:35</figcaption></figure>
+<figure class="shot"><img src="img/P181/kf049.jpg" alt="画面 04:41" loading="lazy"><figcaption>画面 04:41</figcaption></figure>
+<figure class="shot"><img src="img/P181/kf050.jpg" alt="画面 04:44" loading="lazy"><figcaption>画面 04:44</figcaption></figure>
+<p><span class="tx">1A 都是这个学习算法的参数.eptembre。</span><span class="ts">05:02</span></p>
+<p><span class="tx">1'Afriqu 通过这些参数。</span><span class="ts">05:05</span></p>
+<figure class="shot"><img src="img/P181/kf051.jpg" alt="画面 05:07" loading="lazy"><figcaption>画面 05:07</figcaption></figure>
+<figure class="shot"><img src="img/P181/kf052.jpg" alt="画面 05:10" loading="lazy"><figcaption>画面 05:10</figcaption></figure>
+<p><span class="tx">那么 en。</span><span class="ts">05:11</span></p>
+<p><span class="tx">的作用是什么？</span><span class="ts">05:13</span></p>
+<p><span class="tx">这里使用。</span><span class="ts">05:15</span></p>
+<figure class="shot"><img src="img/P181/kf053.jpg" alt="画面 05:17" loading="lazy"><figcaption>画面 05:17</figcaption></figure>
+<p><span class="tx">1六个类似音乐会和数据库之物，tembre。</span><span class="ts">05:18</span></p>
+<figure class="shot"><img src="img/P181/kf054.jpg" alt="画面 05:22" loading="lazy"><figcaption>画面 05:22</figcaption></figure>
+<p><span class="tx">1倘若你熟悉这些数据库的类型，tembre。</span><span class="ts">05:23</span></p>
+<figure class="shot"><img src="img/P181/kf055.jpg" alt="画面 05:25" loading="lazy"><figcaption>画面 05:25</figcaption></figure>
+<p><span class="tx">1'Afr 这个类比对你就有意义.septembre。</span><span class="ts">05:26</span></p>
+<p><span class="tx">1'Afriqu 但如果不熟悉。</span><span class="ts">05:27</span></p>
+<figure class="shot"><img src="img/P181/kf056.jpg" alt="画面 05:28" loading="lazy"><figcaption>画面 05:28</figcaption></figure>
+<p><span class="tx">1Afriqu 我们要大致了解。</span><span class="ts">05:32</span></p>
+<p><span class="tx">的作用。</span><span class="ts">05:37</span></p>
+<figure class="shot"><img src="img/P181/kf057.jpg" alt="画面 05:42" loading="lazy"><figcaption>画面 05:42</figcaption></figure>
+<p><span class="tx">q&lt;3&gt;表示 u 个疑问，即那里发生了什么?ore。</span><span class="ts">05:46</span></p>
+<figure class="shot"><img src="img/P181/kf058.jpg" alt="画面 05:48" loading="lazy"><figcaption>画面 05:48</figcaption></figure>
+<figure class="shot"><img src="img/P181/kf059.jpg" alt="画面 05:55" loading="lazy"><figcaption>画面 05:55</figcaption></figure>
+<p><span class="tx">1你也许想知道在计算 A&lt;3≥时 tembre。</span><span class="ts">05:56</span></p>
+<p><span class="tx">1Afriq 那里发生了什么。</span><span class="ts">05:58</span></p>
+<figure class="shot"><img src="img/P181/kf060.jpg" alt="画面 06:00" loading="lazy"><figcaption>画面 06:00</figcaption></figure>
+<p><span class="tx">接下来 n。</span><span class="ts">06:02</span></p>
+<p><span class="tx">然后.f 计算 q&lt;3&gt;和 k&lt;2&gt;之间的内积 nbre。</span><span class="ts">06:20</span></p>
+<figure class="shot"><img src="img/P181/kf061.jpg" alt="画面 06:22" loading="lazy"><figcaption>画面 06:22</figcaption></figure>
+<p><span class="tx">1它将告诉我们问题的答案是 visitembre。</span><span class="ts">06:23</span></p>
+<figure class="shot"><img src="img/P181/kf062.jpg" alt="画面 06:25" loading="lazy"><figcaption>画面 06:25</figcaption></figure>
+<figure class="shot"><img src="img/P181/kf063.jpg" alt="画面 06:29" loading="lazy"><figcaption>画面 06:29</figcaption></figure>
+<p><span class="tx">以此类推。</span><span class="ts">06:32</span></p>
+<p><span class="tx">l 可以算出这句话中其他词的答案.embre。</span><span class="ts">06:34</span></p>
+<figure class="shot"><img src="img/P181/kf064.jpg" alt="画面 06:36" loading="lazy"><figcaption>画面 06:36</figcaption></figure>
+<p><span class="tx">1A 在于获得所需要的最多信息 ptembre。</span><span class="ts">06:40</span></p>
+<p><span class="tx">算出这里有关 A&lt;3&gt;的最有用的表达.mbre。</span><span class="ts">06:45</span></p>
+<figure class="shot"><img src="img/P181/kf065.jpg" alt="画面 06:47" loading="lazy"><figcaption>画面 06:47</figcaption></figure>
+<p><span class="tx">1Af 同样 e 为了建立直观感觉 eptembre。</span><span class="ts">06:50</span></p>
+<figure class="shot"><img src="img/P181/kf066.jpg" alt="画面 06:52" loading="lazy"><figcaption>画面 06:52</figcaption></figure>
+<figure class="shot"><img src="img/P181/kf067.jpg" alt="画面 07:04" loading="lazy"><figcaption>画面 07:04</figcaption></figure>
+<p><span class="tx">这意味着。</span><span class="ts">07:11</span></p>
+<p><span class="tx">1Afriq 与非洲发生的事情。</span><span class="ts">07:16</span></p>
+<p><span class="tx">1'Afrio 是最有关联的背景。</span><span class="ts">07:18</span></p>
+<p><span class="tx">1A 换言之 e 就是访问的目的地.ptembre。</span><span class="ts">07:19</span></p>
+<figure class="shot"><img src="img/P181/kf068.jpg" alt="画面 07:21" loading="lazy"><figcaption>画面 07:21</figcaption></figure>
+<p><span class="tx">我们要做的。</span><span class="ts">07:23</span></p>
+<figure class="shot"><img src="img/P181/kf069.jpg" alt="画面 07:25" loading="lazy"><figcaption>画面 07:25</figcaption></figure>
+<p><span class="tx">1Af 就是获取这一行中的五个值，tembre。</span><span class="ts">07:26</span></p>
+<p><span class="tx">1A 本幻灯片右上方这个函数.eptembre。</span><span class="ts">07:37</span></p>
+<figure class="shot"><img src="img/P181/kf070.jpg" alt="画面 07:39" loading="lazy"><figcaption>画面 07:39</figcaption></figure>
+<figure class="shot"><img src="img/P181/kf071.jpg" alt="画面 07:42" loading="lazy"><figcaption>画面 07:42</figcaption></figure>
+<p><span class="tx">visq&lt;3&gt;乘以 k&lt;2&gt;所对应的单词 visite，可能具有最大的值。</span><span class="ts">07:43</span></p>
+<figure class="shot"><img src="img/P181/kf072.jpg" alt="画面 07:45" loading="lazy"><figcaption>画面 07:45</figcaption></figure>
+<p><span class="tx">因此，我要把 qK3&gt;乘以 k&lt;2&gt;的部分涂成蓝色。</span><span class="ts">07:47</span></p>
+<figure class="shot"><img src="img/P181/kf073.jpg" alt="画面 07:53" loading="lazy"><figcaption>画面 07:53</figcaption></figure>
+<p><span class="tx">1Afr 也就是第一个单词的值.septembre。</span><span class="ts">07:55</span></p>
+<p><span class="tx">1Af 然后再乘以第二个单词的值 ptembre。</span><span class="ts">07:57</span></p>
+<figure class="shot"><img src="img/P181/kf074.jpg" alt="画面 07:57" loading="lazy"><figcaption>画面 07:57</figcaption></figure>
+<p><span class="tx">以此类推：这些值要对应上面的值 mbre 木。</span><span class="ts">08:01</span></p>
+<figure class="shot"><img src="img/P181/kf075.jpg" alt="画面 08:03" loading="lazy"><figcaption>画面 08:03</figcaption></figure>
+<figure class="shot"><img src="img/P181/kf076.jpg" alt="画面 08:11" loading="lazy"><figcaption>画面 08:11</figcaption></figure>
+<p><span class="tx">1A 把所有值相加即可得出 A&lt;3&gt;tembre。</span><span class="ts">08:17</span></p>
+<p><span class="tx">1Afr 也就是与上面这些值相等 eptembre。</span><span class="ts">08:21</span></p>
+<figure class="shot"><img src="img/P181/kf077.jpg" alt="画面 08:23" loading="lazy"><figcaption>画面 08:23</figcaption></figure>
+<figure class="shot"><img src="img/P181/kf078.jpg" alt="画面 08:26" loading="lazy"><figcaption>画面 08:26</figcaption></figure>
+<p><span class="tx">1Afrio 有时为了方便起见。</span><span class="ts">08:34</span></p>
+<p><span class="tx">1Afri 这种表达的主要优点是 septembre。</span><span class="ts">08:42</span></p>
+<figure class="shot"><img src="img/P181/kf079.jpg" alt="画面 08:44" loading="lazy"><figcaption>画面 08:44</figcaption></figure>
+<p><span class="tx">lAfrigue 这个词不是某种固定的词嵌入.bre。</span><span class="ts">08:46</span></p>
+<figure class="shot"><img src="img/P181/kf080.jpg" alt="画面 08:48" loading="lazy"><figcaption>画面 08:48</figcaption></figure>
+<p><span class="tx">1Afr 相反：它让自注意力机制 eptembre。</span><span class="ts">08:51</span></p>
+<figure class="shot"><img src="img/P181/kf081.jpg" alt="画面 08:53" loading="lazy"><figcaption>画面 08:53</figcaption></figure>
+<p><span class="tx">意识到 lAfrique 是访问的目的地 embre。</span><span class="ts">08:55</span></p>
+<figure class="shot"><img src="img/P181/kf082.jpg" alt="画面 08:57" loading="lazy"><figcaption>画面 08:57</figcaption></figure>
+<p><span class="tx">从而计算出。</span><span class="ts">08:59</span></p>
+<figure class="shot"><img src="img/P181/kf083.jpg" alt="画面 09:01" loading="lazy"><figcaption>画面 09:01</figcaption></figure>
+<p><span class="tx">1这个单词更丰富、更有用的表达 embre。</span><span class="ts">09:02</span></p>
+<p><span class="tx">1'Afriqu 作为运行示例。</span><span class="ts">09:08</span></p>
+<figure class="shot"><img src="img/P181/kf084.jpg" alt="画面 09:12" loading="lazy"><figcaption>画面 09:12</figcaption></figure>
+<p><span class="tx">对这句话中所有五个单词进行同样的处理 re。</span><span class="ts">09:13</span></p>
+<figure class="shot"><img src="img/P181/kf085.jpg" alt="画面 09:17" loading="lazy"><figcaption>画面 09:17</figcaption></figure>
+<figure class="shot"><img src="img/P181/kf086.jpg" alt="画面 09:20" loading="lazy"><figcaption>画面 09:20</figcaption></figure>
+<p><span class="tx">1倘若把所有五个计算放在一起 tembre。</span><span class="ts">09:23</span></p>
+<figure class="shot"><img src="img/P181/kf087.jpg" alt="画面 09:25" loading="lazy"><figcaption>画面 09:25</figcaption></figure>
+<p><span class="tx">1A 侧得出如图所示的表达式 eptembre。</span><span class="ts">09:28</span></p>
+<figure class="shot"><img src="img/P181/kf088.jpg" alt="画面 09:30" loading="lazy"><figcaption>画面 09:30</figcaption></figure>
+<p><span class="tx">1Afriq 在这个表达式中。</span><span class="ts">09:33</span></p>
+<p><span class="tx">1Afriq 用注意力。</span><span class="ts">09:34</span></p>
+<p><span class="tx">1表示刚才讨论的所有单词的计算 embre。</span><span class="ts">09:36</span></p>
+<p><span class="tx">其中 en。</span><span class="ts">09:37</span></p>
+<figure class="shot"><img src="img/P181/kf089.jpg" alt="画面 09:42" loading="lazy"><figcaption>画面 09:42</figcaption></figure>
+<p><span class="tx">如图所示。</span><span class="ts">09:43</span></p>
+<p><span class="tx">而这个。</span><span class="ts">09:47</span></p>
+<figure class="shot"><img src="img/P181/kf090.jpg" alt="画面 09:50" loading="lazy"><figcaption>画面 09:50</figcaption></figure>
+<figure class="shot"><img src="img/P181/kf091.jpg" alt="画面 09:54" loading="lazy"><figcaption>画面 09:54</figcaption></figure>
+<figure class="shot"><img src="img/P181/kf092.jpg" alt="画面 09:57" loading="lazy"><figcaption>画面 09:57</figcaption></figure>
+<p><span class="tx">1Afriqu 只是点积的缩放。</span><span class="ts">09:58</span></p>
+<p><span class="tx">1Afrigu 因此它不会爆炸。</span><span class="ts">09:59</span></p>
+<p><span class="tx">1Afrio 对此，你不用担心。</span><span class="ts">10:01</span></p>
+<p><span class="tx">1Afriqu 这种类型的注意力。</span><span class="ts">10:03</span></p>
+<p><span class="tx">这是 n。</span><span class="ts">10:10</span></p>
+<p><span class="tx">1'Afriqu 所讲述的肉容。</span><span class="ts">10:14</span></p>
+<figure class="shot"><img src="img/P181/kf093.jpg" alt="画面 10:16" loading="lazy"><figcaption>画面 10:16</figcaption></figure>
+<p><span class="tx">自注意力机制。</span><span class="ts">10:20</span></p>
+<p><span class="tx">概括地说。</span><span class="ts">10:22</span></p>
+<p><span class="tx">这五个单词。</span><span class="ts">10:25</span></p>
+<p><span class="tx">最终分别有一个 query、一个 key 和一个 value。</span><span class="ts">10:28</span></p>
+<p><span class="tx">Query 可以让你问一个关于这个词的问题。</span><span class="ts">10:30</span></p>
+<p><span class="tx">比如在非洲正在发生什么。</span><span class="ts">10:34</span></p>
+<p><span class="tx">Key 可以察看所有其他单词。</span><span class="ts">10:36</span></p>
+<p><span class="tx">它有助于你。</span><span class="ts">10:42</span></p>
+<p><span class="tx">得出与问题最有关联的答案。</span><span class="ts">10:44</span></p>
+<p><span class="tx">在这种情况下，visite 指。</span><span class="ts">10:47</span></p>
+<p><span class="tx">在非洲发生了什么事情，即有人正在访问非洲。</span><span class="ts">10:49</span></p>
+<p><span class="tx">最后，value 允许在 A&lt;3&gt;的表达中。</span><span class="ts">10:52</span></p>
+<p><span class="tx">即非洲的表达中。</span><span class="ts">10:57</span></p>
+<p><span class="tx">插入关于 visite 的表达。</span><span class="ts">11:01</span></p>
+<p><span class="tx">这样做。</span><span class="ts">11:04</span></p>
+<p><span class="tx">可以得出非洲这个词的表征。</span><span class="ts">11:06</span></p>
+<p><span class="tx">即这是非洲。</span><span class="ts">11:07</span></p>
+<p><span class="tx">有人正在访问非洲。</span><span class="ts">11:10</span></p>
+<p><span class="tx">倘若可以得出。</span><span class="ts">11:12</span></p>
+<p><span class="tx">这些单词的相同词嵌入。</span><span class="ts">11:14</span></p>
+<p><span class="tx">而不用基于每一个词的左右内容。</span><span class="ts">11:17</span></p>
+<p><span class="tx">进行调整。</span><span class="ts">11:19</span></p>
+<p><span class="tx">则这个词嵌入。</span><span class="ts">11:20</span></p>
+<p><span class="tx">就是该词最微妙。</span><span class="ts">11:22</span></p>
+<p><span class="tx">最丰富的表达。</span><span class="ts">11:24</span></p>
+<p><span class="tx">所有一切都必须结合语境进行考虑。</span><span class="ts">11:26</span></p>
+<p><span class="tx">现在，你已了解了自注意力机制。</span><span class="ts">11:29</span></p>
+<p><span class="tx">要是把一个循环。</span><span class="ts">11:34</span></p>
+<p><span class="tx">放置在整个事情之上。</span><span class="ts">11:35</span></p>
+<p><span class="tx">这就是多头注意力机制。</span><span class="ts">11:37</span></p>
+<p><span class="tx">让我们在下一视频中深入讲述该内容细节吧。</span><span class="ts">11:40</span></p>
+</main>
+<nav class="pager"><a href="P180.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P182.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 151 个带时间戳的段落、93 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P180.html" title="上一讲">↑</a><a href="P182.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

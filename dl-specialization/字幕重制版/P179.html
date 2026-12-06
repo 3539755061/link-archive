@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 179 讲 3.10 触发词检测 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程五 序列模型</span><span class="sep">›</span><span>第三周</span></p>
+<h1>第 179 讲 3.10 触发词检测</h1>
+<p class="lead"><span>课程五 序列模型</span><span>第三周</span><span>5:03</span><span>分 P 179</span><span>90 段</span><span>35 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P178.html">← 上一讲</a><span class="mid">第 179 / 184 讲</span><a class="next" href="P180.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">现在你学到了很多关于深度学习和序列模型的知识。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P179/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">以至于我们可以很容易的只用一张幻灯片来。</span><span class="ts">00:05</span></p>
+<p><span class="tx">当语音识别在。</span><span class="ts">00:12</span></p>
+<p><span class="tx">越来越多的设备上运行时。</span><span class="ts">00:14</span></p>
+<p><span class="tx">你可以用你的声音唤醒你的设备。</span><span class="ts">00:16</span></p>
+<p><span class="tx">这有时候被叫做激活词汇检测系统。</span><span class="ts">00:17</span></p>
+<p><span class="tx">让我们来看一下如何打造一个激活词汇检测系统。</span><span class="ts">00:21</span></p>
+<figure class="shot"><img src="img/P179/kf002.jpg" alt="画面 00:23" loading="lazy"><figcaption>画面 00:23</figcaption></figure>
+<p><span class="tx">激活词汇检测的例子包括。</span><span class="ts">00:24</span></p>
+<figure class="shot"><img src="img/P179/kf003.jpg" alt="画面 00:26" loading="lazy"><figcaption>画面 00:26</figcaption></figure>
+<p><span class="tx">亚马逊的可以用"Alexa“这个词唤醒的 echo。</span><span class="ts">00:27</span></p>
+<figure class="shot"><img src="img/P179/kf004.jpg" alt="画面 00:29" loading="lazy"><figcaption>画面 00:29</figcaption></figure>
+<p><span class="tx">以及可以用“小度你好”唤醒的。</span><span class="ts">00:30</span></p>
+<figure class="shot"><img src="img/P179/kf005.jpg" alt="画面 00:32" loading="lazy"><figcaption>画面 00:32</figcaption></figure>
+<p><span class="tx">可以用"HeySiri"唤醒的苹果的 Siri 智能语音助手。</span><span class="ts">00:36</span></p>
+<figure class="shot"><img src="img/P179/kf006.jpg" alt="画面 00:40" loading="lazy"><figcaption>画面 00:40</figcaption></figure>
+<p><span class="tx">那么，触发词检测系统。</span><span class="ts">00:41</span></p>
+<p><span class="tx">如果你的客厅有一个亚马逊的 Echo。</span><span class="ts">00:43</span></p>
+<figure class="shot"><img src="img/P179/kf007.jpg" alt="画面 00:45" loading="lazy"><figcaption>画面 00:45</figcaption></figure>
+<p><span class="tx">那么你就可以在进客厅时说。</span><span class="ts">00:47</span></p>
+<figure class="shot"><img src="img/P179/kf008.jpg" alt="画面 00:49" loading="lazy"><figcaption>画面 00:49</figcaption></figure>
+<p><span class="tx">这个词激活。</span><span class="ts">00:52</span></p>
+<p><span class="tx">然后回答你的语音问题。</span><span class="ts">00:54</span></p>
+<p><span class="tx">所以，如果你能够打造一个激活词汇检测系统。</span><span class="ts">00:56</span></p>
+<figure class="shot"><img src="img/P179/kf009.jpg" alt="画面 00:58" loading="lazy"><figcaption>画面 00:58</figcaption></figure>
+<p><span class="tx">那么有可能你就可以通过激活你的电脑来让它做你想做的事情。</span><span class="ts">01:00</span></p>
+<figure class="shot"><img src="img/P179/kf010.jpg" alt="画面 01:02" loading="lazy"><figcaption>画面 01:02</figcaption></figure>
+<p><span class="tx">我的一个朋友在做一个可以开关台灯的。</span><span class="ts">01:05</span></p>
+<figure class="shot"><img src="img/P179/kf011.jpg" alt="画面 01:07" loading="lazy"><figcaption>画面 01:07</figcaption></figure>
+<p><span class="tx">激活词汇检测。</span><span class="ts">01:11</span></p>
+<p><span class="tx">这是一个很有意思的项目。</span><span class="ts">01:12</span></p>
+<figure class="shot"><img src="img/P179/kf012.jpg" alt="画面 01:13" loading="lazy"><figcaption>画面 01:13</figcaption></figure>
+<p><span class="tx">但是今天我想给你展示的是具体如何去构建一个激活词汇检测系统。</span><span class="ts">01:14</span></p>
+<figure class="shot"><img src="img/P179/kf013.jpg" alt="画面 01:16" loading="lazy"><figcaption>画面 01:16</figcaption></figure>
+<p><span class="tx">激活词汇检测系统到现在都还在不断被升级改造。</span><span class="ts">01:18</span></p>
+<figure class="shot"><img src="img/P179/kf014.jpg" alt="画面 01:21" loading="lazy"><figcaption>画面 01:21</figcaption></figure>
+<p><span class="tx">所以实际上还并没有一个单一的。</span><span class="ts">01:22</span></p>
+<p><span class="tx">普遍默认的最优算法。</span><span class="ts">01:24</span></p>
+<figure class="shot"><img src="img/P179/kf015.jpg" alt="画面 01:24" loading="lazy"><figcaption>画面 01:24</figcaption></figure>
+<p><span class="tx">我在这里只会讲其中的一个算法作为例子。</span><span class="ts">01:27</span></p>
+<figure class="shot"><img src="img/P179/kf016.jpg" alt="画面 01:29" loading="lazy"><figcaption>画面 01:29</figcaption></figure>
+<p><span class="tx">目前为止你看到过像这样的 RNN。</span><span class="ts">01:31</span></p>
+<figure class="shot"><img src="img/P179/kf017.jpg" alt="画面 01:33" loading="lazy"><figcaption>画面 01:33</figcaption></figure>
+<p><span class="tx">我们做的事情是。</span><span class="ts">01:34</span></p>
+<p><span class="tx">提取一个音频剪辑。</span><span class="ts">01:35</span></p>
+<p><span class="tx">也许是计算频谱图特征。</span><span class="ts">01:36</span></p>
+<figure class="shot"><img src="img/P179/kf018.jpg" alt="画面 01:37" loading="lazy"><figcaption>画面 01:37</figcaption></figure>
+<p><span class="tx">并且它能够生成音频特征×1×2x3。</span><span class="ts">01:39</span></p>
+<p><span class="tx">你可以通过一个 RNN 达成。</span><span class="ts">01:43</span></p>
+<p><span class="tx">现在需要做的事情就是。</span><span class="ts">01:46</span></p>
+<p><span class="tx">定义目标标签 Y。</span><span class="ts">01:48</span></p>
+<figure class="shot"><img src="img/P179/kf019.jpg" alt="画面 01:54" loading="lazy"><figcaption>画面 01:54</figcaption></figure>
+<p><span class="tx">有人刚刚说出触发词。</span><span class="ts">01:56</span></p>
+<figure class="shot"><img src="img/P179/kf020.jpg" alt="画面 01:58" loading="lazy"><figcaption>画面 01:58</figcaption></figure>
+<p><span class="tx">比如 Alexa 或者小度你好。</span><span class="ts">02:00</span></p>
+<p><span class="tx">然后，在训练集里。</span><span class="ts">02:04</span></p>
+<p><span class="tx">你可以把在那之前的所有目标标签设置为0。</span><span class="ts">02:05</span></p>
+<figure class="shot"><img src="img/P179/kf021.jpg" alt="画面 02:07" loading="lazy"><figcaption>画面 02:07</figcaption></figure>
+<p><span class="tx">紧接那之后的。</span><span class="ts">02:10</span></p>
+<p><span class="tx">目标标签设置为1。</span><span class="ts">02:11</span></p>
+<figure class="shot"><img src="img/P179/kf022.jpg" alt="画面 02:12" loading="lazy"><figcaption>画面 02:12</figcaption></figure>
+<p><span class="tx">触发词又被说了。</span><span class="ts">02:18</span></p>
+<p><span class="tx">你可以再次设置目标标签为1。</span><span class="ts">02:23</span></p>
+<p><span class="tx">这种 rnn 类型的标记方式是有用的。</span><span class="ts">02:29</span></p>
+<figure class="shot"><img src="img/P179/kf023.jpg" alt="画面 02:31" loading="lazy"><figcaption>画面 02:31</figcaption></figure>
+<p><span class="tx">但其实不能很好的起作用。</span><span class="ts">02:35</span></p>
+<figure class="shot"><img src="img/P179/kf024.jpg" alt="画面 02:37" loading="lazy"><figcaption>画面 02:37</figcaption></figure>
+<p><span class="tx">一个缺陷就是。</span><span class="ts">02:38</span></p>
+<p><span class="tx">它会使训练集不平衡。</span><span class="ts">02:41</span></p>
+<p><span class="tx">0会比1多很多。</span><span class="ts">02:44</span></p>
+<p><span class="tx">所以你可以做的一件事是。</span><span class="ts">02:46</span></p>
+<p><span class="tx">使用一点技巧。</span><span class="ts">02:48</span></p>
+<p><span class="tx">些可以使他们训练时容易。</span><span class="ts">02:50</span></p>
+<figure class="shot"><img src="img/P179/kf025.jpg" alt="画面 02:52" loading="lazy"><figcaption>画面 02:52</figcaption></figure>
+<p><span class="tx">相比于只设置一个单一输出的时间点。</span><span class="ts">02:53</span></p>
+<figure class="shot"><img src="img/P179/kf026.jpg" alt="画面 02:55" loading="lazy"><figcaption>画面 02:55</figcaption></figure>
+<p><span class="tx">你事实上可以设置几次输出为1。</span><span class="ts">02:57</span></p>
+<figure class="shot"><img src="img/P179/kf027.jpg" alt="画面 02:59" loading="lazy"><figcaption>画面 02:59</figcaption></figure>
+<p><span class="tx">或者在在转化为0之前的一个固定时间段。</span><span class="ts">03:01</span></p>
+<p><span class="tx">这样设置。</span><span class="ts">03:03</span></p>
+<figure class="shot"><img src="img/P179/kf028.jpg" alt="画面 03:03" loading="lazy"><figcaption>画面 03:03</figcaption></figure>
+<p><span class="tx">所以这样会使1和0的比率稍微平衡一点。</span><span class="ts">03:05</span></p>
+<figure class="shot"><img src="img/P179/kf029.jpg" alt="画面 03:07" loading="lazy"><figcaption>画面 03:07</figcaption></figure>
+<p><span class="tx">这是一个小技巧。</span><span class="ts">03:15</span></p>
+<p><span class="tx">但是如果这是在音频片段中。</span><span class="ts">03:17</span></p>
+<figure class="shot"><img src="img/P179/kf030.jpg" alt="画面 03:17" loading="lazy"><figcaption>画面 03:17</figcaption></figure>
+<p><span class="tx">触发词被说了那么紧接着。</span><span class="ts">03:23</span></p>
+<p><span class="tx">你可以将目标标签设为1。</span><span class="ts">03:25</span></p>
+<p><span class="tx">如果触发词又被提到。</span><span class="ts">03:27</span></p>
+<figure class="shot"><img src="img/P179/kf031.jpg" alt="画面 03:27" loading="lazy"><figcaption>画面 03:27</figcaption></figure>
+<p><span class="tx">紧接那之后。</span><span class="ts">03:29</span></p>
+<p><span class="tx">你想让 rnn 输出1。</span><span class="ts">03:30</span></p>
+<p><span class="tx">你在编程练习中可以。</span><span class="ts">03:36</span></p>
+<p><span class="tx">更多的运用到这些知识。</span><span class="ts">03:39</span></p>
+<p><span class="tx">但是我觉得你应该为自己感到骄傲。</span><span class="ts">03:41</span></p>
+<figure class="shot"><img src="img/P179/kf032.jpg" alt="画面 03:43" loading="lazy"><figcaption>画面 03:43</figcaption></figure>
+<p><span class="tx">我们已经学习了很多关于深度学习的知识。</span><span class="ts">03:45</span></p>
+<p><span class="tx">现在用一张幻灯片上一张图片。</span><span class="ts">03:46</span></p>
+<p><span class="tx">就可以解释这么复杂的触发词系统。</span><span class="ts">03:48</span></p>
+<figure class="shot"><img src="img/P179/kf033.jpg" alt="画面 03:50" loading="lazy"><figcaption>画面 03:50</figcaption></figure>
+<p><span class="tx">基于此我希望你能使触发词系统生效。</span><span class="ts">03:54</span></p>
+<figure class="shot"><img src="img/P179/kf034.jpg" alt="画面 03:56" loading="lazy"><figcaption>画面 03:56</figcaption></figure>
+<p><span class="tx">这样一来就能检测触发词。</span><span class="ts">03:58</span></p>
+<figure class="shot"><img src="img/P179/kf035.jpg" alt="画面 04:00" loading="lazy"><figcaption>画面 04:00</figcaption></figure>
+<p><span class="tx">你在做练习时会看到更多相关内容。</span><span class="ts">04:01</span></p>
+<p><span class="tx">这就是触发词检测系统的相关知识。</span><span class="ts">04:05</span></p>
+<p><span class="tx">我希望你可以对自己学到的。</span><span class="ts">04:07</span></p>
+<p><span class="tx">所有关于深度学习的知识而感到骄傲。</span><span class="ts">04:10</span></p>
+<p><span class="tx">你现在可以仅用一张幻灯片在几分钟内描述触发词。</span><span class="ts">04:12</span></p>
+<p><span class="tx">然后但愿你可以实现它，让它工作。</span><span class="ts">04:16</span></p>
+<p><span class="tx">甚至用它在你家里做一些很有意思的事。</span><span class="ts">04:20</span></p>
+<p><span class="tx">来打开或者关闭一些东西。</span><span class="ts">04:22</span></p>
+<p><span class="tx">你还可以在你的电脑上实现一些事情。</span><span class="ts">04:23</span></p>
+<p><span class="tx">当你或者其他人说出了触发词时。</span><span class="ts">04:25</span></p>
+<p><span class="tx">这是这个课程的最后的技术性话题的视频。</span><span class="ts">04:29</span></p>
+<p><span class="tx">最后，我们来总结一下序列模型。</span><span class="ts">04:32</span></p>
+<p><span class="tx">你学了关于 RNN 的序列模型。</span><span class="ts">04:36</span></p>
+<p><span class="tx">在第二周。</span><span class="ts">04:40</span></p>
+<p><span class="tx">你学了词汇嵌入。</span><span class="ts">04:42</span></p>
+<p><span class="tx">以及他们如何表示词汇。</span><span class="ts">04:45</span></p>
+<p><span class="tx">然后这周。</span><span class="ts">04:47</span></p>
+<p><span class="tx">你学习到了注意力模型。</span><span class="ts">04:49</span></p>
+<p><span class="tx">以及如何使用它来处理音频。</span><span class="ts">04:52</span></p>
+<p><span class="tx">希望你能在练习中享受执行这些想法的乐趣。</span><span class="ts">04:55</span></p>
+</main>
+<nav class="pager"><a href="P178.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P180.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 90 个带时间戳的段落、35 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P178.html" title="上一讲">↑</a><a href="P180.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

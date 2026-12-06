@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 153 讲 1.5 不同类型的循环神经网络 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程五 序列模型</span><span class="sep">›</span><span>第一周</span></p>
+<h1>第 153 讲 1.5 不同类型的循环神经网络</h1>
+<p class="lead"><span>课程五 序列模型</span><span>第一周</span><span>9:34</span><span>分 P 153</span><span>150 段</span><span>72 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P152.html">← 上一讲</a><span class="mid">第 153 / 184 讲</span><a class="next" href="P154.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">到目前為止，您看到了一個 RNN 的架構，其中輸入的數目。</span><span class="ts">00:00</span></p>
+<figure class="shot"><img src="img/P153/kf001.jpg" alt="画面 00:01" loading="lazy"><figcaption>画面 00:01</figcaption></figure>
+<p><span class="tx">Tx 等於输出的數目 Ty。</span><span class="ts">00:05</span></p>
+<p><span class="tx">實際上對於其他的應用。</span><span class="ts">00:09</span></p>
+<p><span class="tx">Tx 和 Ty 不一定總是相同。</span><span class="ts">00:11</span></p>
+<p><span class="tx">在這段影片中。</span><span class="ts">00:14</span></p>
+<p><span class="tx">您将會見到更多種類的 RNN 架構。</span><span class="ts">00:15</span></p>
+<p><span class="tx">您或許記得這張投影片在追個禮拜的第一段影片。</span><span class="ts">00:19</span></p>
+<figure class="shot"><img src="img/P153/kf002.jpg" alt="画面 00:21" loading="lazy"><figcaption>画面 00:21</figcaption></figure>
+<p><span class="tx">輸入×跟輸出 y 可以是許多不一樣的類别。</span><span class="ts">00:23</span></p>
+<figure class="shot"><img src="img/P153/kf003.jpg" alt="画面 00:25" loading="lazy"><figcaption>画面 00:25</figcaption></figure>
+<p><span class="tx">而且 Tx 跟 Ty 不一定相等。</span><span class="ts">00:30</span></p>
+<figure class="shot"><img src="img/P153/kf004.jpg" alt="画面 00:32" loading="lazy"><figcaption>画面 00:32</figcaption></figure>
+<p><span class="tx">特别是，追個例子。</span><span class="ts">00:35</span></p>
+<p><span class="tx">Tx 可以長度為1甚至是空集合。</span><span class="ts">00:37</span></p>
+<figure class="shot"><img src="img/P153/kf005.jpg" alt="画面 00:37" loading="lazy"><figcaption>画面 00:37</figcaption></figure>
+<p><span class="tx">而在電影喜愛程度分類中。</span><span class="ts">00:41</span></p>
+<figure class="shot"><img src="img/P153/kf006.jpg" alt="画面 00:43" loading="lazy"><figcaption>画面 00:43</figcaption></figure>
+<p><span class="tx">輸出 y 會只是一個1到5的整数。</span><span class="ts">00:45</span></p>
+<figure class="shot"><img src="img/P153/kf007.jpg" alt="画面 00:47" loading="lazy"><figcaption>画面 00:47</figcaption></figure>
+<p><span class="tx">但輸入是一個序列。</span><span class="ts">00:48</span></p>
+<p><span class="tx">在名實體識别中。</span><span class="ts">00:50</span></p>
+<p><span class="tx">我們一直使用的例子。</span><span class="ts">00:53</span></p>
+<p><span class="tx">翰入長度跟翰出長度一樣。</span><span class="ts">00:54</span></p>
+<p><span class="tx">但也是有一些問题的輸入長度跟輸出長度。</span><span class="ts">00:58</span></p>
+<figure class="shot"><img src="img/P153/kf008.jpg" alt="画面 01:00" loading="lazy"><figcaption>画面 01:00</figcaption></figure>
+<p><span class="tx">不同，他們都是序列但長度不等。</span><span class="ts">01:01</span></p>
+<figure class="shot"><img src="img/P153/kf009.jpg" alt="画面 01:03" loading="lazy"><figcaption>画面 01:03</figcaption></figure>
+<p><span class="tx">像是機器翻，在法語句子跟。</span><span class="ts">01:05</span></p>
+<figure class="shot"><img src="img/P153/kf010.jpg" alt="画面 01:07" loading="lazy"><figcaption>画面 01:07</figcaption></figure>
+<p><span class="tx">英文句子可能會有不同数目的單字说同樣的内容。</span><span class="ts">01:09</span></p>
+<figure class="shot"><img src="img/P153/kf011.jpg" alt="画面 01:11" loading="lazy"><figcaption>画面 01:11</figcaption></figure>
+<p><span class="tx">實際上我們可以修改。</span><span class="ts">01:15</span></p>
+<p><span class="tx">基本 RNN 架構來解決所有些問題。</span><span class="ts">01:17</span></p>
+<figure class="shot"><img src="img/P153/kf012.jpg" alt="画面 01:19" loading="lazy"><figcaption>画面 01:19</figcaption></figure>
+<p><span class="tx">这段影片的表達方式受到博客博主 AndrejKarpathy 的放發。</span><span class="ts">01:21</span></p>
+<figure class="shot"><img src="img/P153/kf013.jpg" alt="画面 01:23" loading="lazy"><figcaption>画面 01:23</figcaption></figure>
+<p><span class="tx">標題是：递归神经网络的不合理效果。</span><span class="ts">01:26</span></p>
+<figure class="shot"><img src="img/P153/kf014.jpg" alt="画面 01:28" loading="lazy"><figcaption>画面 01:28</figcaption></figure>
+<p><span class="tx">些例子。我們來看。</span><span class="ts">01:31</span></p>
+<p><span class="tx">您目前見到的例子都是 TX 等於 Ty。</span><span class="ts">01:33</span></p>
+<figure class="shot"><img src="img/P153/kf015.jpg" alt="画面 01:35" loading="lazy"><figcaption>画面 01:35</figcaption></figure>
+<p><span class="tx">我們有的輸入序列 x&lt;1&gt;。</span><span class="ts">01:37</span></p>
+<p><span class="tx">我們使用递归神经网络樣做。</span><span class="ts">01:44</span></p>
+<p><span class="tx">当我們用翰入 x&lt;1&gt;來計算 y-hat&lt;1&gt;。</span><span class="ts">01:49</span></p>
+<figure class="shot"><img src="img/P153/kf016.jpg" alt="画面 01:51" loading="lazy"><figcaption>画面 01:51</figcaption></figure>
+<figure class="shot"><img src="img/P153/kf017.jpg" alt="画面 01:58" loading="lazy"><figcaption>画面 01:58</figcaption></figure>
+<p><span class="tx">在早先的图裡。</span><span class="ts">02:04</span></p>
+<p><span class="tx">我画了一堆圆來代表神經元，但我。</span><span class="ts">02:08</span></p>
+<figure class="shot"><img src="img/P153/kf018.jpg" alt="画面 02:10" loading="lazy"><figcaption>画面 02:10</figcaption></figure>
+<p><span class="tx">在大部分的影片中會省略這些圆圈。</span><span class="ts">02:12</span></p>
+<figure class="shot"><img src="img/P153/kf019.jpg" alt="画面 02:14" loading="lazy"><figcaption>画面 02:14</figcaption></figure>
+<p><span class="tx">只是為了要使符號更簡單一些。</span><span class="ts">02:15</span></p>
+<figure class="shot"><img src="img/P153/kf020.jpg" alt="画面 02:17" loading="lazy"><figcaption>画面 02:17</figcaption></figure>
+<p><span class="tx">所以您或許會這個為多對多架構。</span><span class="ts">02:18</span></p>
+<figure class="shot"><img src="img/P153/kf021.jpg" alt="画面 02:20" loading="lazy"><figcaption>画面 02:20</figcaption></figure>
+<p><span class="tx">因為輸入序列有許多的輸入。</span><span class="ts">02:24</span></p>
+<figure class="shot"><img src="img/P153/kf022.jpg" alt="画面 02:26" loading="lazy"><figcaption>画面 02:26</figcaption></figure>
+<p><span class="tx">為序列，而輸出序列也有許多的输出。</span><span class="ts">02:28</span></p>
+<figure class="shot"><img src="img/P153/kf023.jpg" alt="画面 02:30" loading="lazy"><figcaption>画面 02:30</figcaption></figure>
+<p><span class="tx">我們來看一個不同的例子。</span><span class="ts">02:32</span></p>
+<figure class="shot"><img src="img/P153/kf024.jpg" alt="画面 02:34" loading="lazy"><figcaption>画面 02:34</figcaption></figure>
+<p><span class="tx">假設，您想要來解決情鳍分级問題。</span><span class="ts">02:35</span></p>
+<figure class="shot"><img src="img/P153/kf025.jpg" alt="画面 02:37" loading="lazy"><figcaption>画面 02:37</figcaption></figure>
+<p><span class="tx">追裡的×是一段文字。</span><span class="ts">02:39</span></p>
+<figure class="shot"><img src="img/P153/kf026.jpg" alt="画面 02:41" loading="lazy"><figcaption>画面 02:41</figcaption></figure>
+<p><span class="tx">可能是電影评。</span><span class="ts">02:43</span></p>
+<p><span class="tx">所以×是一個序列。</span><span class="ts">02:47</span></p>
+<figure class="shot"><img src="img/P153/kf027.jpg" alt="画面 02:49" loading="lazy"><figcaption>画面 02:49</figcaption></figure>
+<p><span class="tx">而 y 或許是一個数字1到5。</span><span class="ts">02:50</span></p>
+<p><span class="tx">或者0或1。</span><span class="ts">02:52</span></p>
+<p><span class="tx">也就是正面评或是負面评。</span><span class="ts">02:54</span></p>
+<p><span class="tx">或者可能是一個数字1到5。</span><span class="ts">02:56</span></p>
+<p><span class="tx">您覺得這是一個一颗星。</span><span class="ts">02:59</span></p>
+<p><span class="tx">兩星，三颗，四或者五颗星。</span><span class="ts">03:01</span></p>
+<p><span class="tx">這種情况下，我們可以简化神经网络架構如下。</span><span class="ts">03:03</span></p>
+<figure class="shot"><img src="img/P153/kf028.jpg" alt="画面 03:05" loading="lazy"><figcaption>画面 03:05</figcaption></figure>
+<figure class="shot"><img src="img/P153/kf029.jpg" alt="画面 03:10" loading="lazy"><figcaption>画面 03:10</figcaption></figure>
+<p><span class="tx">一次輸入一個單字。</span><span class="ts">03:13</span></p>
+<figure class="shot"><img src="img/P153/kf030.jpg" alt="画面 03:24" loading="lazy"><figcaption>画面 03:24</figcaption></figure>
+<p><span class="tx">而舆其在每一個單獨的步骤都有輸出。</span><span class="ts">03:27</span></p>
+<figure class="shot"><img src="img/P153/kf031.jpg" alt="画面 03:29" loading="lazy"><figcaption>画面 03:29</figcaption></figure>
+<p><span class="tx">我們可以镶 RNN 讀完整句并输入後再。</span><span class="ts">03:31</span></p>
+<figure class="shot"><img src="img/P153/kf032.jpg" alt="画面 03:33" loading="lazy"><figcaption>画面 03:33</figcaption></figure>
+<p><span class="tx">在最後一個時間步骤輸出 y。</span><span class="ts">03:36</span></p>
+<figure class="shot"><img src="img/P153/kf033.jpg" alt="画面 03:38" loading="lazy"><figcaption>画面 03:38</figcaption></figure>
+<p><span class="tx">所以這個神经网络會是多對一架構。</span><span class="ts">03:41</span></p>
+<figure class="shot"><img src="img/P153/kf034.jpg" alt="画面 03:43" loading="lazy"><figcaption>画面 03:43</figcaption></figure>
+<p><span class="tx">因為有許多輸入。</span><span class="ts">03:48</span></p>
+<p><span class="tx">它輸入許多單字但只输出一個數字~一·八。</span><span class="ts">03:49</span></p>
+<figure class="shot"><img src="img/P153/kf035.jpg" alt="画面 03:50" loading="lazy"><figcaption>画面 03:50</figcaption></figure>
+<p><span class="tx">為了完整描述起見。</span><span class="ts">03:54</span></p>
+<p><span class="tx">也有一種一對一架構一。</span><span class="ts">03:57</span></p>
+<p><span class="tx">這種或許比较無趣。</span><span class="ts">04:02</span></p>
+<p><span class="tx">追就像標的神经网络。</span><span class="ts">04:08</span></p>
+<p><span class="tx">些输出我們有一些輸入×然後一！</span><span class="ts">04:10</span></p>
+<figure class="shot"><img src="img/P153/kf036.jpg" alt="画面 04:12" loading="lazy"><figcaption>画面 04:12</figcaption></figure>
+<p><span class="tx">所以這種神经网络我們。</span><span class="ts">04:13</span></p>
+<p><span class="tx">在這系列中前雨個课程谈过。</span><span class="ts">04:15</span></p>
+<figure class="shot"><img src="img/P153/kf037.jpg" alt="画面 04:17" loading="lazy"><figcaption>画面 04:17</figcaption></figure>
+<p><span class="tx">除了多對。</span><span class="ts">04:19</span></p>
+<p><span class="tx">您也可以有一對多架構。</span><span class="ts">04:21</span></p>
+<p><span class="tx">一個一對多神經網路架構的例子是音樂產生器。</span><span class="ts">04:25</span></p>
+<figure class="shot"><img src="img/P153/kf038.jpg" alt="画面 04:27" loading="lazy"><figcaption>画面 04:27</figcaption></figure>
+<p><span class="tx">實際上，您将自己建置一個這種网络。</span><span class="ts">04:34</span></p>
+<figure class="shot"><img src="img/P153/kf039.jpg" alt="画面 04:36" loading="lazy"><figcaption>画面 04:36</figcaption></figure>
+<p><span class="tx">在遍個课程程式习裡，您将會有一個神经网络。</span><span class="ts">04:38</span></p>
+<figure class="shot"><img src="img/P153/kf040.jpg" alt="画面 04:40" loading="lazy"><figcaption>画面 04:40</figcaption></figure>
+<p><span class="tx">输出一些音符相對於一段音樂。</span><span class="ts">04:42</span></p>
+<figure class="shot"><img src="img/P153/kf041.jpg" alt="画面 04:44" loading="lazy"><figcaption>画面 04:44</figcaption></figure>
+<p><span class="tx">而输入×可能只是一個數字。</span><span class="ts">04:49</span></p>
+<p><span class="tx">告诉它您想要什磨類型的音樂，或者是您想要音樂的第一個音符。</span><span class="ts">04:52</span></p>
+<figure class="shot"><img src="img/P153/kf042.jpg" alt="画面 04:54" loading="lazy"><figcaption>画面 04:54</figcaption></figure>
+<p><span class="tx">如果您不想輸入東西。</span><span class="ts">04:57</span></p>
+<p><span class="tx">x 可以是空（null）输入，也可以是零向量。</span><span class="ts">04:59</span></p>
+<figure class="shot"><img src="img/P153/kf043.jpg" alt="画面 05:01" loading="lazy"><figcaption>画面 05:01</figcaption></figure>
+<p><span class="tx">您的輸入 x 就是這種神经网络架構。</span><span class="ts">05:03</span></p>
+<figure class="shot"><img src="img/P153/kf044.jpg" alt="画面 05:05" loading="lazy"><figcaption>画面 05:05</figcaption></figure>
+<p><span class="tx">然後您会得到 RNN 输出。</span><span class="ts">05:08</span></p>
+<figure class="shot"><img src="img/P153/kf045.jpg" alt="画面 05:10" loading="lazy"><figcaption>画面 05:10</figcaption></figure>
+<p><span class="tx">第一個值，然後。</span><span class="ts">05:11</span></p>
+<p><span class="tx">在没有更多的輸入輸出。</span><span class="ts">05:14</span></p>
+<p><span class="tx">第二個值，然後續下去。</span><span class="ts">05:18</span></p>
+<p><span class="tx">第三個值，等等。</span><span class="ts">05:21</span></p>
+<p><span class="tx">直到您合成了追段音樂的最後一個音符。</span><span class="ts">05:25</span></p>
+<figure class="shot"><img src="img/P153/kf046.jpg" alt="画面 05:27" loading="lazy"><figcaption>画面 05:27</figcaption></figure>
+<p><span class="tx">二要的話，您也可以加上這個 a&lt;0&gt;。</span><span class="ts">05:30</span></p>
+<figure class="shot"><img src="img/P153/kf047.jpg" alt="画面 05:32" loading="lazy"><figcaption>画面 05:32</figcaption></figure>
+<p><span class="tx">一個您在上一段影片看到的技術细節是。</span><span class="ts">05:35</span></p>
+<figure class="shot"><img src="img/P153/kf048.jpg" alt="画面 05:37" loading="lazy"><figcaption>画面 05:37</figcaption></figure>
+<p><span class="tx">当您產生序列时。</span><span class="ts">05:39</span></p>
+<p><span class="tx">通常您會拿第一個合成輸出银入下一層。</span><span class="ts">05:41</span></p>
+<figure class="shot"><img src="img/P153/kf049.jpg" alt="画面 05:43" loading="lazy"><figcaption>画面 05:43</figcaption></figure>
+<p><span class="tx">所以網路架構實際上會像樣。</span><span class="ts">05:46</span></p>
+<figure class="shot"><img src="img/P153/kf050.jpg" alt="画面 05:48" loading="lazy"><figcaption>画面 05:48</figcaption></figure>
+<p><span class="tx">所以我們谈了多對多。</span><span class="ts">05:51</span></p>
+<p><span class="tx">一多對一，一對多跟一封一。</span><span class="ts">05:53</span></p>
+<p><span class="tx">實際上還有一種有趣的例子在。</span><span class="ts">05:56</span></p>
+<p><span class="tx">多對多情况下，值得描述一下。</span><span class="ts">06:00</span></p>
+<figure class="shot"><img src="img/P153/kf051.jpg" alt="画面 06:02" loading="lazy"><figcaption>画面 06:02</figcaption></figure>
+<p><span class="tx">也就是輸入跟輸出的長度不同。</span><span class="ts">06:04</span></p>
+<p><span class="tx">所以在多對多的例子上。</span><span class="ts">06:08</span></p>
+<p><span class="tx">您刚看过，輸入的長度跟輸出的長度是一樣的。</span><span class="ts">06:10</span></p>
+<figure class="shot"><img src="img/P153/kf052.jpg" alt="画面 06:12" loading="lazy"><figcaption>画面 06:12</figcaption></figure>
+<p><span class="tx">對於像是機器翻的應用。</span><span class="ts">06:15</span></p>
+<figure class="shot"><img src="img/P153/kf053.jpg" alt="画面 06:17" loading="lazy"><figcaption>画面 06:17</figcaption></figure>
+<p><span class="tx">翰入句子的單字數目。</span><span class="ts">06:18</span></p>
+<p><span class="tx">像是法語句子。</span><span class="ts">06:21</span></p>
+<p><span class="tx">一跟翰出句子的單字数目。</span><span class="ts">06:22</span></p>
+<p><span class="tx">像是翻成為英文。</span><span class="ts">06:24</span></p>
+<p><span class="tx">二這些句子的長度可能不同。</span><span class="ts">06:27</span></p>
+<p><span class="tx">这里是另一種神经网络架構在阅讀個句子。</span><span class="ts">06:29</span></p>
+<figure class="shot"><img src="img/P153/kf054.jpg" alt="画面 06:31" loading="lazy"><figcaption>画面 06:31</figcaption></figure>
+<p><span class="tx">在那儿您可能先有一個神经网络。</span><span class="ts">06:34</span></p>
+<figure class="shot"><img src="img/P153/kf055.jpg" alt="画面 06:36" loading="lazy"><figcaption>画面 06:36</figcaption></figure>
+<p><span class="tx">那么第一步，讀过整固輸入。</span><span class="ts">06:37</span></p>
+<p><span class="tx">假設要将法语包翻澤成為英文句。</span><span class="ts">06:39</span></p>
+<figure class="shot"><img src="img/P153/kf056.jpg" alt="画面 06:41" loading="lazy"><figcaption>画面 06:41</figcaption></figure>
+<p><span class="tx">二做完後，您。</span><span class="ts">06:42</span></p>
+<figure class="shot"><img src="img/P153/kf057.jpg" alt="画面 06:44" loading="lazy"><figcaption>画面 06:44</figcaption></figure>
+<p><span class="tx">一镶这個神經網路輸出翻。</span><span class="ts">06:45</span></p>
+<p><span class="tx">所以使用這種架構。</span><span class="ts">06:55</span></p>
+<p><span class="tx">Tx 跟 Ty 可以不同長度。</span><span class="ts">06:57</span></p>
+<p><span class="tx">二同樣的，您要的话也可以加入 a&lt;0&gt;。</span><span class="ts">07:00</span></p>
+<figure class="shot"><img src="img/P153/kf058.jpg" alt="画面 07:02" loading="lazy"><figcaption>画面 07:02</figcaption></figure>
+<p><span class="tx">所以這個递归神经网络有兩個不同的部份。</span><span class="ts">07:03</span></p>
+<figure class="shot"><img src="img/P153/kf059.jpg" alt="画面 07:05" loading="lazy"><figcaption>画面 07:05</figcaption></figure>
+<p><span class="tx">有一個编碼器，它是輸入。</span><span class="ts">07:08</span></p>
+<figure class="shot"><img src="img/P153/kf060.jpg" alt="画面 07:10" loading="lazy"><figcaption>画面 07:10</figcaption></figure>
+<p><span class="tx">像是法語句，然後。</span><span class="ts">07:11</span></p>
+<p><span class="tx">有一個解碼器。</span><span class="ts">07:14</span></p>
+<p><span class="tx">讀完整個句子後。</span><span class="ts">07:15</span></p>
+<p><span class="tx">二翰出翻到另一種语言。</span><span class="ts">07:18</span></p>
+<p><span class="tx">所以这是一個多對多架構的例子。</span><span class="ts">07:22</span></p>
+<figure class="shot"><img src="img/P153/kf061.jpg" alt="画面 07:24" loading="lazy"><figcaption>画面 07:24</figcaption></figure>
+<p><span class="tx">在這周結束前。</span><span class="ts">07:27</span></p>
+<p><span class="tx">一您會對於所有這些。</span><span class="ts">07:28</span></p>
+<p><span class="tx">建立這些架構的元件有所理解。</span><span class="ts">07:32</span></p>
+<p><span class="tx">然後，技術上。</span><span class="ts">07:36</span></p>
+<p><span class="tx">有另外一種架構，我们只在第四调谈到。</span><span class="ts">07:38</span></p>
+<figure class="shot"><img src="img/P153/kf062.jpg" alt="画面 07:40" loading="lazy"><figcaption>画面 07:40</figcaption></figure>
+<p><span class="tx">一也就是以注意力為基架構。</span><span class="ts">07:42</span></p>
+<p><span class="tx">这或許没辦法用我們書过的這些圖形來代表。</span><span class="ts">07:43</span></p>
+<figure class="shot"><img src="img/P153/kf063.jpg" alt="画面 07:45" loading="lazy"><figcaption>画面 07:45</figcaption></figure>
+<p><span class="tx">總结一下廣泛的 RNN 架構。</span><span class="ts">07:51</span></p>
+<figure class="shot"><img src="img/P153/kf064.jpg" alt="画面 07:53" loading="lazy"><figcaption>画面 07:53</figcaption></figure>
+<p><span class="tx">有一對一，然一對一。</span><span class="ts">07:56</span></p>
+<p><span class="tx">只是一個。</span><span class="ts">08:01</span></p>
+<p><span class="tx">標原始的神經網路。</span><span class="ts">08:02</span></p>
+<p><span class="tx">我們不需要 RNN 來虚理追種。</span><span class="ts">08:05</span></p>
+<p><span class="tx">還有一對多。</span><span class="ts">08:07</span></p>
+<figure class="shot"><img src="img/P153/kf065.jpg" alt="画面 08:07" loading="lazy"><figcaption>画面 08:07</figcaption></figure>
+<p><span class="tx">所以這種像是一段音樂產生，或者一段序列產生的例子。</span><span class="ts">08:11</span></p>
+<figure class="shot"><img src="img/P153/kf066.jpg" alt="画面 08:13" loading="lazy"><figcaption>画面 08:13</figcaption></figure>
+<p><span class="tx">然後有多對一。</span><span class="ts">08:16</span></p>
+<p><span class="tx">这會是情分级的例子。</span><span class="ts">08:18</span></p>
+<figure class="shot"><img src="img/P153/kf067.jpg" alt="画面 08:18" loading="lazy"><figcaption>画面 08:18</figcaption></figure>
+<p><span class="tx">您或許要讀完整個輸入的影句子。</span><span class="ts">08:21</span></p>
+<figure class="shot"><img src="img/P153/kf068.jpg" alt="画面 08:23" loading="lazy"><figcaption>画面 08:23</figcaption></figure>
+<p><span class="tx">然後，誉試找出他是否喜歡這個電影。</span><span class="ts">08:25</span></p>
+<figure class="shot"><img src="img/P153/kf069.jpg" alt="画面 08:27" loading="lazy"><figcaption>画面 08:27</figcaption></figure>
+<p><span class="tx">還有多對多，像在名實體辨識中我們用过的例子。</span><span class="ts">08:29</span></p>
+<figure class="shot"><img src="img/P153/kf070.jpg" alt="画面 08:31" loading="lazy"><figcaption>画面 08:31</figcaption></figure>
+<p><span class="tx">這種的 Tx 等於 Ty。</span><span class="ts">08:33</span></p>
+<figure class="shot"><img src="img/P153/kf071.jpg" alt="画面 08:35" loading="lazy"><figcaption>画面 08:35</figcaption></figure>
+<p><span class="tx">最後還有一種多對多版本七。</span><span class="ts">08:38</span></p>
+<p><span class="tx">像是機器翻的應用。</span><span class="ts">08:43</span></p>
+<p><span class="tx">Tx 跟 Ty 不一定相同。</span><span class="ts">08:46</span></p>
+<p><span class="tx">xT 現在您知道了大部分的建精基石七。</span><span class="ts">08:49</span></p>
+<p><span class="tx">x&lt;Tx 大概是所有這些神經網路的基石。</span><span class="ts">08:52</span></p>
+<p><span class="tx">除了一些序列產生的细節。</span><span class="ts">08:55</span></p>
+<figure class="shot"><img src="img/P153/kf072.jpg" alt="画面 08:57" loading="lazy"><figcaption>画面 08:57</figcaption></figure>
+<p><span class="tx">我們在下一段影片會谈到。</span><span class="ts">08:59</span></p>
+<p><span class="tx">七1我希望您看完這段影片後，使用些 RNN 的基本建構基石。</span><span class="ts">09:02</span></p>
+<p><span class="tx">七小1目前已經有相當大箱圍的模型可以在一起。</span><span class="ts">09:07</span></p>
+<p><span class="tx">七1但就像我提到的，有一些序列產生的細節。</span><span class="ts">09:12</span></p>
+<p><span class="tx">七1在这周的主要练习中，您也将自己实现它。</span><span class="ts">09:16</span></p>
+<p><span class="tx">七小1您會建置一個語言模型。</span><span class="ts">09:18</span></p>
+<p><span class="tx">七1希望會產生一些有趣的序列，或者一段有趣文字。</span><span class="ts">09:22</span></p>
+<p><span class="tx">七1我在下一段影片中。</span><span class="ts">09:26</span></p>
+<p><span class="tx">七1我们會進入序列產生的更深層。</span><span class="ts">09:29</span></p>
+<p><span class="tx">镶我們在下一段影片看這些細節。</span><span class="ts">09:32</span></p>
+</main>
+<nav class="pager"><a href="P152.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P154.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 150 个带时间戳的段落、72 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P152.html" title="上一讲">↑</a><a href="P154.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

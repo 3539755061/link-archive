@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 166 讲 2.7 负采样 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程五 序列模型</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 166 讲 2.7 负采样</h1>
+<p class="lead"><span>课程五 序列模型</span><span>第二周</span><span>11:53</span><span>分 P 166</span><span>166 段</span><span>125 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P165.html">← 上一讲</a><span class="mid">第 166 / 184 讲</span><a class="next" href="P167.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">上个视频中。</span><span class="ts">00:01</span></p>
+<p><span class="tx">你看到了如何利用 Skip-Gram 模型构建一个监督学习任务。</span><span class="ts">00:02</span></p>
+<figure class="shot"><img src="img/P166/kf001.jpg" alt="画面 00:04" loading="lazy"><figcaption>画面 00:04</figcaption></figure>
+<p><span class="tx">使得我们建立人上下文到目标词语的映射。</span><span class="ts">00:07</span></p>
+<p><span class="tx">并基于此训练出一个有用的词嵌入。</span><span class="ts">00:09</span></p>
+<figure class="shot"><img src="img/P166/kf002.jpg" alt="画面 00:11" loading="lazy"><figcaption>画面 00:11</figcaption></figure>
+<p><span class="tx">但是这种方法的弊端在于 Softmax 函数训练起来比较慢。</span><span class="ts">00:13</span></p>
+<p><span class="tx">在这个视频中，你将看到一种改进的学习方法，叫做“负采样法”。</span><span class="ts">00:17</span></p>
+<p><span class="tx">它使你达到和刚才看到的 Skip-Gram 模型类似的结果。</span><span class="ts">00:22</span></p>
+<p><span class="tx">但采用一种更加有效的学习算法。</span><span class="ts">00:26</span></p>
+<p><span class="tx">让我们看看如何做到这一点。</span><span class="ts">00:29</span></p>
+<figure class="shot"><img src="img/P166/kf003.jpg" alt="画面 00:34" loading="lazy"><figcaption>画面 00:34</figcaption></figure>
+<p><span class="tx">在这个算法中，我们要做的就是。</span><span class="ts">00:38</span></p>
+<figure class="shot"><img src="img/P166/kf004.jpg" alt="画面 00:40" loading="lazy"><figcaption>画面 00:40</figcaption></figure>
+<p><span class="tx">建立一个新的监督学习问题。</span><span class="ts">00:41</span></p>
+<p><span class="tx">这个问题就是，给定一对词语，例如“橙子“和”果汁”。</span><span class="ts">00:44</span></p>
+<figure class="shot"><img src="img/P166/kf005.jpg" alt="画面 00:46" loading="lazy"><figcaption>画面 00:46</figcaption></figure>
+<p><span class="tx">我们要预测这是否是一对上下文和目标词语。</span><span class="ts">00:52</span></p>
+<figure class="shot"><img src="img/P166/kf006.jpg" alt="画面 00:54" loading="lazy"><figcaption>画面 00:54</figcaption></figure>
+<p><span class="tx">“橙子果汁”是一个正样本在这个例子中。</span><span class="ts">00:56</span></p>
+<figure class="shot"><img src="img/P166/kf007.jpg" alt="画面 00:58" loading="lazy"><figcaption>画面 00:58</figcaption></figure>
+<p><span class="tx">那么“橙子”和“国王”呢？</span><span class="ts">01:01</span></p>
+<figure class="shot"><img src="img/P166/kf008.jpg" alt="画面 01:03" loading="lazy"><figcaption>画面 01:03</figcaption></figure>
+<p><span class="tx">对，这是一个负样本，因此我们在目标这一栏写上0。</span><span class="ts">01:05</span></p>
+<figure class="shot"><img src="img/P166/kf009.jpg" alt="画面 01:07" loading="lazy"><figcaption>画面 01:07</figcaption></figure>
+<p><span class="tx">那么我们要做的就是采样一个上下文。</span><span class="ts">01:10</span></p>
+<figure class="shot"><img src="img/P166/kf010.jpg" alt="画面 01:12" loading="lazy"><figcaption>画面 01:12</figcaption></figure>
+<p><span class="tx">以及一个目标词语。</span><span class="ts">01:14</span></p>
+<p><span class="tx">在这个例子中，我们采样的是“橙子”和“果汁”。</span><span class="ts">01:15</span></p>
+<figure class="shot"><img src="img/P166/kf011.jpg" alt="画面 01:17" loading="lazy"><figcaption>画面 01:17</figcaption></figure>
+<p><span class="tx">并且我们给这对词语标记为1把单词放在中间。</span><span class="ts">01:18</span></p>
+<figure class="shot"><img src="img/P166/kf012.jpg" alt="画面 01:20" loading="lazy"><figcaption>画面 01:20</figcaption></figure>
+<p><span class="tx">那么，用和我们之前视频中一样的方法。</span><span class="ts">01:24</span></p>
+<figure class="shot"><img src="img/P166/kf013.jpg" alt="画面 01:26" loading="lazy"><figcaption>画面 01:26</figcaption></figure>
+<p><span class="tx">生成一个正样本之后。</span><span class="ts">01:28</span></p>
+<figure class="shot"><img src="img/P166/kf014.jpg" alt="画面 01:30" loading="lazy"><figcaption>画面 01:30</figcaption></figure>
+<p><span class="tx">即采样一个上下文词语，然后在附近的一个窗口，例如前后10个词语。</span><span class="ts">01:32</span></p>
+<figure class="shot"><img src="img/P166/kf015.jpg" alt="画面 01:34" loading="lazy"><figcaption>画面 01:34</figcaption></figure>
+<p><span class="tx">选取一个目标词语。</span><span class="ts">01:36</span></p>
+<p><span class="tx">那么这就是你生成这个表格第一行的方法。</span><span class="ts">01:37</span></p>
+<figure class="shot"><img src="img/P166/kf016.jpg" alt="画面 01:39" loading="lazy"><figcaption>画面 01:39</figcaption></figure>
+<p><span class="tx">接下来，要生成一个负样本你首先选取和之前一样的上下文词语。</span><span class="ts">01:42</span></p>
+<figure class="shot"><img src="img/P166/kf017.jpg" alt="画面 01:44" loading="lazy"><figcaption>画面 01:44</figcaption></figure>
+<p><span class="tx">然后从字典中随机抽取一个词语。</span><span class="ts">01:46</span></p>
+<figure class="shot"><img src="img/P166/kf018.jpg" alt="画面 01:48" loading="lazy"><figcaption>画面 01:48</figcaption></figure>
+<p><span class="tx">在这个例子中，我随机选取了“国王”这个词语并且将这对词语标记为0。</span><span class="ts">01:49</span></p>
+<figure class="shot"><img src="img/P166/kf019.jpg" alt="画面 01:51" loading="lazy"><figcaption>画面 01:51</figcaption></figure>
+<p><span class="tx">然后，我们仍然选取“橙子”并且从字典中再随机抽取一个词语。</span><span class="ts">01:55</span></p>
+<figure class="shot"><img src="img/P166/kf020.jpg" alt="画面 01:57" loading="lazy"><figcaption>画面 01:57</figcaption></figure>
+<p><span class="tx">我们假设了如果我们确实是随机抽取了一个词语。</span><span class="ts">01:59</span></p>
+<figure class="shot"><img src="img/P166/kf021.jpg" alt="画面 02:01" loading="lazy"><figcaption>画面 02:01</figcaption></figure>
+<figure class="shot"><img src="img/P166/kf022.jpg" alt="画面 02:04" loading="lazy"><figcaption>画面 02:04</figcaption></figure>
+<p><span class="tx">让我们再选取一些其他的，首先“橙子”，或许因为偶然。</span><span class="ts">02:08</span></p>
+<figure class="shot"><img src="img/P166/kf023.jpg" alt="画面 02:10" loading="lazy"><figcaption>画面 02:10</figcaption></figure>
+<p><span class="tx">你选到了“这”这个词，记为0。</span><span class="ts">02:12</span></p>
+<figure class="shot"><img src="img/P166/kf024.jpg" alt="画面 02:14" loading="lazy"><figcaption>画面 02:14</figcaption></figure>
+<p><span class="tx">"橙子”。或许再次偶然地，我们选到了“的”再来,。</span><span class="ts">02:15</span></p>
+<figure class="shot"><img src="img/P166/kf025.jpg" alt="画面 02:17" loading="lazy"><figcaption>画面 02:17</figcaption></figure>
+<p><span class="tx">我们标记为0。</span><span class="ts">02:19</span></p>
+<p><span class="tx">注意到，尽管“的”被标记为0。</span><span class="ts">02:21</span></p>
+<figure class="shot"><img src="img/P166/kf026.jpg" alt="画面 02:21" loading="lazy"><figcaption>画面 02:21</figcaption></figure>
+<p><span class="tx">但“的”实际上也会出现在“橙子”的后面。</span><span class="ts">02:26</span></p>
+<figure class="shot"><img src="img/P166/kf027.jpg" alt="画面 02:28" loading="lazy"><figcaption>画面 02:28</figcaption></figure>
+<p><span class="tx">总结下来，我们生成这个数据集的方法是我们选择一个上下文词语。</span><span class="ts">02:31</span></p>
+<figure class="shot"><img src="img/P166/kf028.jpg" alt="画面 02:33" loading="lazy"><figcaption>画面 02:33</figcaption></figure>
+<p><span class="tx">然后选取一个目标词语这就是这个表格的第一行。</span><span class="ts">02:38</span></p>
+<figure class="shot"><img src="img/P166/kf029.jpg" alt="画面 02:40" loading="lazy"><figcaption>画面 02:40</figcaption></figure>
+<p><span class="tx">这就给我们一个正样本。</span><span class="ts">02:43</span></p>
+<figure class="shot"><img src="img/P166/kf030.jpg" alt="画面 02:45" loading="lazy"><figcaption>画面 02:45</figcaption></figure>
+<p><span class="tx">那么上下文、目标，然后标记为1。</span><span class="ts">02:46</span></p>
+<p><span class="tx">然后我们要做的是对于某个次数，k。</span><span class="ts">02:51</span></p>
+<figure class="shot"><img src="img/P166/kf031.jpg" alt="画面 02:53" loading="lazy"><figcaption>画面 02:53</figcaption></figure>
+<p><span class="tx">我们选取同样的上下文词语，然后人字典中随机抽取词语。</span><span class="ts">02:56</span></p>
+<figure class="shot"><img src="img/P166/kf032.jpg" alt="画面 02:58" loading="lazy"><figcaption>画面 02:58</figcaption></figure>
+<p><span class="tx">“国王”只要是从字典中随机抽取的就行。</span><span class="ts">03:00</span></p>
+<figure class="shot"><img src="img/P166/kf033.jpg" alt="画面 03:02" loading="lazy"><figcaption>画面 03:02</figcaption></figure>
+<p><span class="tx">把这些全部标记为0，这样就得到了我们的负样本。</span><span class="ts">03:05</span></p>
+<figure class="shot"><img src="img/P166/kf034.jpg" alt="画面 03:07" loading="lazy"><figcaption>画面 03:07</figcaption></figure>
+<p><span class="tx">即使我们从字典中随机抽取的某个词。</span><span class="ts">03:11</span></p>
+<figure class="shot"><img src="img/P166/kf035.jpg" alt="画面 03:13" loading="lazy"><figcaption>画面 03:13</figcaption></figure>
+<p><span class="tx">恰好出现在上下文词语附近的一个窗口。</span><span class="ts">03:16</span></p>
+<figure class="shot"><img src="img/P166/kf036.jpg" alt="画面 03:18" loading="lazy"><figcaption>画面 03:18</figcaption></figure>
+<p><span class="tx">前后十个词语内，例如紧接着上下文词语“橙汁”+也是没关系的。</span><span class="ts">03:19</span></p>
+<figure class="shot"><img src="img/P166/kf037.jpg" alt="画面 03:21" loading="lazy"><figcaption>画面 03:21</figcaption></figure>
+<p><span class="tx">接下来，我们要设计一个监督学习问题。</span><span class="ts">03:24</span></p>
+<figure class="shot"><img src="img/P166/kf038.jpg" alt="画面 03:26" loading="lazy"><figcaption>画面 03:26</figcaption></figure>
+<p><span class="tx">在这个问题中，这个学习算法输入为×，输入这对词语。</span><span class="ts">03:28</span></p>
+<figure class="shot"><img src="img/P166/kf039.jpg" alt="画面 03:30" loading="lazy"><figcaption>画面 03:30</figcaption></figure>
+<p><span class="tx">然后它通过预测这个标记，来预测输出 y。</span><span class="ts">03:33</span></p>
+<figure class="shot"><img src="img/P166/kf040.jpg" alt="画面 03:35" loading="lazy"><figcaption>画面 03:35</figcaption></figure>
+<p><span class="tx">那么这个问题就是，给定一对词语，例如“橙子”和“果汁”。</span><span class="ts">03:39</span></p>
+<figure class="shot"><img src="img/P166/kf041.jpg" alt="画面 03:41" loading="lazy"><figcaption>画面 03:41</figcaption></figure>
+<p><span class="tx">你认为它们出现在一起吗？</span><span class="ts">03:43</span></p>
+<p><span class="tx">我是通过采样两个彼此接近的词语你认为要得到这对词语。</span><span class="ts">03:45</span></p>
+<figure class="shot"><img src="img/P166/kf042.jpg" alt="画面 03:47" loading="lazy"><figcaption>画面 03:47</figcaption></figure>
+<p><span class="tx">还是通过从文本中选取一个词。</span><span class="ts">03:50</span></p>
+<figure class="shot"><img src="img/P166/kf043.jpg" alt="画面 03:52" loading="lazy"><figcaption>画面 03:52</figcaption></figure>
+<p><span class="tx">然后从字典中随机再选取一个词？</span><span class="ts">03:53</span></p>
+<p><span class="tx">实际上就是要努力区分这两种。</span><span class="ts">03:56</span></p>
+<figure class="shot"><img src="img/P166/kf044.jpg" alt="画面 03:58" loading="lazy"><figcaption>画面 03:58</figcaption></figure>
+<p><span class="tx">生成一对词语的分布。</span><span class="ts">04:01</span></p>
+<p><span class="tx">这就是你生成训练集的方法。</span><span class="ts">04:04</span></p>
+<figure class="shot"><img src="img/P166/kf045.jpg" alt="画面 04:06" loading="lazy"><figcaption>画面 04:06</figcaption></figure>
+<p><span class="tx">至于如何选取 k，Mikolov 等人。</span><span class="ts">04:08</span></p>
+<figure class="shot"><img src="img/P166/kf046.jpg" alt="画面 04:10" loading="lazy"><figcaption>画面 04:10</figcaption></figure>
+<p><span class="tx">建议对于小的数据集，或许 k 介于5到20。</span><span class="ts">04:11</span></p>
+<figure class="shot"><img src="img/P166/kf047.jpg" alt="画面 04:13" loading="lazy"><figcaption>画面 04:13</figcaption></figure>
+<p><span class="tx">如果你有一个很大的数据集，那么选取较小的 k。</span><span class="ts">04:17</span></p>
+<figure class="shot"><img src="img/P166/kf048.jpg" alt="画面 04:19" loading="lazy"><figcaption>画面 04:19</figcaption></figure>
+<p><span class="tx">也就是，对于大的数据集，k 介于2到5K 二。</span><span class="ts">04:21</span></p>
+<figure class="shot"><img src="img/P166/kf049.jpg" alt="画面 04:23" loading="lazy"><figcaption>画面 04:23</figcaption></figure>
+<p><span class="tx">二&gt;对于小的数据集选取更大的 k 值。</span><span class="ts">04:27</span></p>
+<figure class="shot"><img src="img/P166/kf050.jpg" alt="画面 04:29" loading="lazy"><figcaption>画面 04:29</figcaption></figure>
+<p><span class="tx">好了，在这个例子中，我们选取 k=4。</span><span class="ts">04:34</span></p>
+<figure class="shot"><img src="img/P166/kf051.jpg" alt="画面 04:36" loading="lazy"><figcaption>画面 04:36</figcaption></figure>
+<p><span class="tx">接下来我们要描述这个监督学习算法。</span><span class="ts">04:39</span></p>
+<figure class="shot"><img src="img/P166/kf052.jpg" alt="画面 04:41" loading="lazy"><figcaption>画面 04:41</figcaption></figure>
+<p><span class="tx">从 x 映射到 y。</span><span class="ts">04:43</span></p>
+<p><span class="tx">这是我们从之前视频中学习的 Softmax 模型。</span><span class="ts">04:45</span></p>
+<figure class="shot"><img src="img/P166/kf053.jpg" alt="画面 04:47" loading="lazy"><figcaption>画面 04:47</figcaption></figure>
+<p><span class="tx">这是我们从前一张幻灯片中得到的训练集。</span><span class="ts">04:50</span></p>
+<figure class="shot"><img src="img/P166/kf054.jpg" alt="画面 04:52" loading="lazy"><figcaption>画面 04:52</figcaption></figure>
+<p><span class="tx">再强调一下，这将会是新的输入 x。</span><span class="ts">04:55</span></p>
+<p><span class="tx">这将是你想要预测的 y 值。</span><span class="ts">04:57</span></p>
+<figure class="shot"><img src="img/P166/kf055.jpg" alt="画面 04:57" loading="lazy"><figcaption>画面 04:57</figcaption></figure>
+<p><span class="tx">那么要定义这个模型，我将用 c 来表示。</span><span class="ts">05:00</span></p>
+<figure class="shot"><img src="img/P166/kf056.jpg" alt="画面 05:02" loading="lazy"><figcaption>画面 05:02</figcaption></figure>
+<p><span class="tx">上下文词语，用 t 来表示可能的目标词语。</span><span class="ts">05:05</span></p>
+<figure class="shot"><img src="img/P166/kf057.jpg" alt="画面 05:07" loading="lazy"><figcaption>画面 05:07</figcaption></figure>
+<p><span class="tx">用 y 来表示0或1，这就是一对上下文-目标词语。</span><span class="ts">05:10</span></p>
+<figure class="shot"><img src="img/P166/kf058.jpg" alt="画面 05:12" loading="lazy"><figcaption>画面 05:12</figcaption></figure>
+<p><span class="tx">接下来我们要做的是定义一个逻辑回归模型。</span><span class="ts">05:15</span></p>
+<figure class="shot"><img src="img/P166/kf059.jpg" alt="画面 05:17" loading="lazy"><figcaption>画面 05:17</figcaption></figure>
+<p><span class="tx">例如，在给定 c、t 的条件下，y=1的概率。</span><span class="ts">05:19</span></p>
+<figure class="shot"><img src="img/P166/kf060.jpg" alt="画面 05:21" loading="lazy"><figcaption>画面 05:21</figcaption></figure>
+<p><span class="tx">我们要把这个建模为一个逻辑回归模型。</span><span class="ts">05:25</span></p>
+<figure class="shot"><img src="img/P166/kf061.jpg" alt="画面 05:27" loading="lazy"><figcaption>画面 05:27</figcaption></figure>
+<p><span class="tx">但具体我们采用的公式是 Sigmoid 函数，应用在。</span><span class="ts">05:30</span></p>
+<figure class="shot"><img src="img/P166/kf062.jpg" alt="画面 05:32" loading="lazy"><figcaption>画面 05:32</figcaption></figure>
+<figure class="shot"><img src="img/P166/kf063.jpg" alt="画面 05:37" loading="lazy"><figcaption>画面 05:37</figcaption></figure>
+<p><span class="tx">这些参数和以前差不多。</span><span class="ts">05:39</span></p>
+<p><span class="tx">对每一个可能的目标词语，你有一个参数向量，heta。</span><span class="ts">05:42</span></p>
+<figure class="shot"><img src="img/P166/kf064.jpg" alt="画面 05:44" loading="lazy"><figcaption>画面 05:44</figcaption></figure>
+<p><span class="tx">以及对于每一个上下文词语，另一个参数向量。</span><span class="ts">05:48</span></p>
+<figure class="shot"><img src="img/P166/kf065.jpg" alt="画面 05:50" loading="lazy"><figcaption>画面 05:50</figcaption></figure>
+<p><span class="tx">实际上也就是词嵌入向量。</span><span class="ts">05:53</span></p>
+<p><span class="tx">我们将用这个公式来估计。</span><span class="ts">05:55</span></p>
+<figure class="shot"><img src="img/P166/kf066.jpg" alt="画面 05:57" loading="lazy"><figcaption>画面 05:57</figcaption></figure>
+<p><span class="tx">y=1的概率。</span><span class="ts">06:00</span></p>
+<p><span class="tx">假设你有 k 个样本，那么你可以看成是有。</span><span class="ts">06:01</span></p>
+<figure class="shot"><img src="img/P166/kf067.jpg" alt="画面 06:03" loading="lazy"><figcaption>画面 06:03</figcaption></figure>
+<p><span class="tx">一个 k1的负样本-正样本比率。</span><span class="ts">06:08</span></p>
+<figure class="shot"><img src="img/P166/kf068.jpg" alt="画面 06:10" loading="lazy"><figcaption>画面 06:10</figcaption></figure>
+<p><span class="tx">对每一个正样本，你有。</span><span class="ts">06:13</span></p>
+<p><span class="tx">k 个负样本来训练这个类似逻辑回归的模型。</span><span class="ts">06:17</span></p>
+<figure class="shot"><img src="img/P166/kf069.jpg" alt="画面 06:19" loading="lazy"><figcaption>画面 06:19</figcaption></figure>
+<p><span class="tx">那么把这个转换成一个神经网络，如果输入词语是“橙子”。</span><span class="ts">06:22</span></p>
+<figure class="shot"><img src="img/P166/kf070.jpg" alt="画面 06:24" loading="lazy"><figcaption>画面 06:24</figcaption></figure>
+<figure class="shot"><img src="img/P166/kf071.jpg" alt="画面 06:31" loading="lazy"><figcaption>画面 06:31</figcaption></figure>
+<p><span class="tx">也就是第6257个词语，你要做的是。</span><span class="ts">06:32</span></p>
+<figure class="shot"><img src="img/P166/kf072.jpg" alt="画面 06:34" loading="lazy"><figcaption>画面 06:34</figcaption></figure>
+<p><span class="tx">输入这个 one-hot 向量。</span><span class="ts">06:35</span></p>
+<figure class="shot"><img src="img/P166/kf073.jpg" alt="画面 06:37" loading="lazy"><figcaption>画面 06:37</figcaption></figure>
+<p><span class="tx">传递给 e，利用向量乘法，得到嵌入向量，e6275。</span><span class="ts">06:40</span></p>
+<figure class="shot"><img src="img/P166/kf074.jpg" alt="画面 06:42" loading="lazy"><figcaption>画面 06:42</figcaption></figure>
+<p><span class="tx">那么你实际上得到了10.000个可能的。</span><span class="ts">06:45</span></p>
+<figure class="shot"><img src="img/P166/kf075.jpg" alt="画面 06:47" loading="lazy"><figcaption>画面 06:47</figcaption></figure>
+<p><span class="tx">逻辑回归分类问题。</span><span class="ts">06:50</span></p>
+<figure class="shot"><img src="img/P166/kf076.jpg" alt="画面 06:52" loading="lazy"><figcaption>画面 06:52</figcaption></figure>
+<p><span class="tx">其中一个就是对应于。</span><span class="ts">06:54</span></p>
+<p><span class="tx">“果汁”的分类器目标词语是否是。</span><span class="ts">07:00</span></p>
+<figure class="shot"><img src="img/P166/kf077.jpg" alt="画面 07:02" loading="lazy"><figcaption>画面 07:02</figcaption></figure>
+<p><span class="tx">接下来还会有其他的词语，例如。</span><span class="ts">07:05</span></p>
+<p><span class="tx">你要预测这个词语是不是“国王?可能在这里某个地方，亻。</span><span class="ts">07:07</span></p>
+<figure class="shot"><img src="img/P166/kf078.jpg" alt="画面 07:09" loading="lazy"><figcaption>画面 07:09</figcaption></figure>
+<p><span class="tx">这些都是你字典中的词语。</span><span class="ts">07:12</span></p>
+<figure class="shot"><img src="img/P166/kf079.jpg" alt="画面 07:14" loading="lazy"><figcaption>画面 07:14</figcaption></figure>
+<p><span class="tx">那么，想象这是有10.000个二进制逻辑回归分类器。</span><span class="ts">07:16</span></p>
+<figure class="shot"><img src="img/P166/kf080.jpg" alt="画面 07:18" loading="lazy"><figcaption>画面 07:18</figcaption></figure>
+<p><span class="tx">但是，并非要在每次送代中训练全部10.000个分类器。</span><span class="ts">07:21</span></p>
+<figure class="shot"><img src="img/P166/kf081.jpg" alt="画面 07:23" loading="lazy"><figcaption>画面 07:23</figcaption></figure>
+<p><span class="tx">我们只训练其中的5个。</span><span class="ts">07:25</span></p>
+<figure class="shot"><img src="img/P166/kf082.jpg" alt="画面 07:27" loading="lazy"><figcaption>画面 07:27</figcaption></figure>
+<p><span class="tx">也就是对应于实际的目标词语的那个。</span><span class="ts">07:28</span></p>
+<figure class="shot"><img src="img/P166/kf083.jpg" alt="画面 07:30" loading="lazy"><figcaption>画面 07:30</figcaption></figure>
+<p><span class="tx">以及对应于其他4个随机抽取的负样本的分类器。</span><span class="ts">07:33</span></p>
+<figure class="shot"><img src="img/P166/kf084.jpg" alt="画面 07:35" loading="lazy"><figcaption>画面 07:35</figcaption></figure>
+<p><span class="tx">七 s 这就是 k 等于4时的情形。</span><span class="ts">07:37</span></p>
+<figure class="shot"><img src="img/P166/kf085.jpg" alt="画面 07:39" loading="lazy"><figcaption>画面 07:39</figcaption></figure>
+<p><span class="tx">七 s 那么，不同于训练一个非常难于训练的。</span><span class="ts">07:40</span></p>
+<figure class="shot"><img src="img/P166/kf086.jpg" alt="画面 07:42" loading="lazy"><figcaption>画面 07:42</figcaption></figure>
+<p><span class="tx">巨大的具有10.000个可能结果的 Softmax 模型，我们将它转换为。</span><span class="ts">07:45</span></p>
+<figure class="shot"><img src="img/P166/kf087.jpg" alt="画面 07:47" loading="lazy"><figcaption>画面 07:47</figcaption></figure>
+<p><span class="tx">七 s10.000个二元分类问题。</span><span class="ts">07:51</span></p>
+<figure class="shot"><img src="img/P166/kf088.jpg" alt="画面 07:53" loading="lazy"><figcaption>画面 07:53</figcaption></figure>
+<p><span class="tx">它们每一个计算起来都特别容易。</span><span class="ts">07:56</span></p>
+<p><span class="tx">并且在每次迭代中，我们只训练其中的5个，或者更一般地说。</span><span class="ts">07:59</span></p>
+<figure class="shot"><img src="img/P166/kf089.jpg" alt="画面 08:01" loading="lazy"><figcaption>画面 08:01</figcaption></figure>
+<p><span class="tx">其中的 k+1个，k 个负样本，1个正样本。</span><span class="ts">08:04</span></p>
+<figure class="shot"><img src="img/P166/kf090.jpg" alt="画面 08:06" loading="lazy"><figcaption>画面 08:06</figcaption></figure>
+<p><span class="tx">这就是为什么这个算法的计算成本显著更低。</span><span class="ts">08:09</span></p>
+<figure class="shot"><img src="img/P166/kf091.jpg" alt="画面 08:11" loading="lazy"><figcaption>画面 08:11</figcaption></figure>
+<p><span class="tx">因为你在训练 k+1个逻辑回归模型。</span><span class="ts">08:13</span></p>
+<figure class="shot"><img src="img/P166/kf092.jpg" alt="画面 08:15" loading="lazy"><figcaption>画面 08:15</figcaption></figure>
+<p><span class="tx">或者说 k+1个二元分类问题。</span><span class="ts">08:16</span></p>
+<p><span class="tx">它们在每次选代中计算起来都相对容易。</span><span class="ts">08:19</span></p>
+<figure class="shot"><img src="img/P166/kf093.jpg" alt="画面 08:21" loading="lazy"><figcaption>画面 08:21</figcaption></figure>
+<p><span class="tx">而不是训练一个具有10.000个可能结果的 Softmax 分类器。</span><span class="ts">08:23</span></p>
+<figure class="shot"><img src="img/P166/kf094.jpg" alt="画面 08:25" loading="lazy"><figcaption>画面 08:25</figcaption></figure>
+<p><span class="tx">在这周的编程练习中，你将有机会。</span><span class="ts">08:27</span></p>
+<figure class="shot"><img src="img/P166/kf095.jpg" alt="画面 08:29" loading="lazy"><figcaption>画面 08:29</figcaption></figure>
+<p><span class="tx">来熟悉这种算法。</span><span class="ts">08:31</span></p>
+<p><span class="tx">这种技巧叫做负采样法，国因为你做的正是。</span><span class="ts">08:33</span></p>
+<figure class="shot"><img src="img/P166/kf096.jpg" alt="画面 08:35" loading="lazy"><figcaption>画面 08:35</figcaption></figure>
+<p><span class="tx">“橙子”然后“果汁”得到一个正样本。</span><span class="ts">08:38</span></p>
+<figure class="shot"><img src="img/P166/kf097.jpg" alt="画面 08:40" loading="lazy"><figcaption>画面 08:40</figcaption></figure>
+<p><span class="tx">些负样本然后你会故意地生成。</span><span class="ts">08:41</span></p>
+<figure class="shot"><img src="img/P166/kf098.jpg" alt="画面 08:43" loading="lazy"><figcaption>画面 08:43</figcaption></figure>
+<p><span class="tx">这就是为什么它叫做“负采样法”。</span><span class="ts">08:46</span></p>
+<figure class="shot"><img src="img/P166/kf099.jpg" alt="画面 08:48" loading="lazy"><figcaption>画面 08:48</figcaption></figure>
+<p><span class="tx">你将用这些负样本来训练4个二元分类器。</span><span class="ts">08:50</span></p>
+<figure class="shot"><img src="img/P166/kf100.jpg" alt="画面 08:52" loading="lazy"><figcaption>画面 08:52</figcaption></figure>
+<p><span class="tx">在每次迭代中，你选择4个不同的。</span><span class="ts">08:55</span></p>
+<figure class="shot"><img src="img/P166/kf101.jpg" alt="画面 08:57" loading="lazy"><figcaption>画面 08:57</figcaption></figure>
+<p><span class="tx">随机负样本，并用它们来训练你的算法。</span><span class="ts">08:59</span></p>
+<figure class="shot"><img src="img/P166/kf102.jpg" alt="画面 09:01" loading="lazy"><figcaption>画面 09:01</figcaption></figure>
+<p><span class="tx">对于这个算法很重要的一个细节就是现在，在我们总结之前，又。</span><span class="ts">09:03</span></p>
+<figure class="shot"><img src="img/P166/kf103.jpg" alt="画面 09:05" loading="lazy"><figcaption>画面 09:05</figcaption></figure>
+<p><span class="tx">你如何选取这些负样本？</span><span class="ts">09:07</span></p>
+<p><span class="tx">在选取上下文词语“橙子”后。</span><span class="ts">09:10</span></p>
+<figure class="shot"><img src="img/P166/kf104.jpg" alt="画面 09:11" loading="lazy"><figcaption>画面 09:11</figcaption></figure>
+<p><span class="tx">你要如何抽取这些词语来生成负样本呢？</span><span class="ts">09:13</span></p>
+<figure class="shot"><img src="img/P166/kf105.jpg" alt="画面 09:15" loading="lazy"><figcaption>画面 09:15</figcaption></figure>
+<p><span class="tx">一个可能的做法是，抽取中间的词语。</span><span class="ts">09:19</span></p>
+<figure class="shot"><img src="img/P166/kf106.jpg" alt="画面 09:21" loading="lazy"><figcaption>画面 09:21</figcaption></figure>
+<p><span class="tx">作为候选目标词语。</span><span class="ts">09:24</span></p>
+<figure class="shot"><img src="img/P166/kf107.jpg" alt="画面 09:26" loading="lazy"><figcaption>画面 09:26</figcaption></figure>
+<p><span class="tx">你可以根据你的文本中词语的经验频率分布。</span><span class="ts">09:27</span></p>
+<figure class="shot"><img src="img/P166/kf108.jpg" alt="画面 09:29" loading="lazy"><figcaption>画面 09:29</figcaption></figure>
+<p><span class="tx">来抽样。</span><span class="ts">09:31</span></p>
+<p><span class="tx">也就是根据词语出现的频率来抽样。</span><span class="ts">09:33</span></p>
+<figure class="shot"><img src="img/P166/kf109.jpg" alt="画面 09:35" loading="lazy"><figcaption>画面 09:35</figcaption></figure>
+<p><span class="tx">这么做的问题在于，你会得到很多例如。</span><span class="ts">09:37</span></p>
+<figure class="shot"><img src="img/P166/kf110.jpg" alt="画面 09:39" loading="lazy"><figcaption>画面 09:39</figcaption></figure>
+<p><span class="tx">“和”之类的词语。</span><span class="ts">09:41</span></p>
+<figure class="shot"><img src="img/P166/kf111.jpg" alt="画面 09:43" loading="lazy"><figcaption>画面 09:43</figcaption></figure>
+<p><span class="tx">另一个极端就是，你根据字典词汇量的倒数。</span><span class="ts">09:45</span></p>
+<figure class="shot"><img src="img/P166/kf112.jpg" alt="画面 09:47" loading="lazy"><figcaption>画面 09:47</figcaption></figure>
+<p><span class="tx">均匀地抽取负样本，但是这么做。</span><span class="ts">09:49</span></p>
+<figure class="shot"><img src="img/P166/kf113.jpg" alt="画面 09:51" loading="lazy"><figcaption>画面 09:51</figcaption></figure>
+<p><span class="tx">也很不能够代表英语中单词的分布。</span><span class="ts">09:52</span></p>
+<figure class="shot"><img src="img/P166/kf114.jpg" alt="画面 09:54" loading="lazy"><figcaption>画面 09:54</figcaption></figure>
+<p><span class="tx">因此，作者 Mikolov 等人表示，根据经验，他们认为最好的方法是。</span><span class="ts">09:57</span></p>
+<figure class="shot"><img src="img/P166/kf115.jpg" alt="画面 09:59" loading="lazy"><figcaption>画面 09:59</figcaption></figure>
+<p><span class="tx">采用这种启发式的值，也就是介于。</span><span class="ts">10:02</span></p>
+<figure class="shot"><img src="img/P166/kf116.jpg" alt="画面 10:04" loading="lazy"><figcaption>画面 10:04</figcaption></figure>
+<p><span class="tx">从经验频率分布中采样，即。</span><span class="ts">10:07</span></p>
+<figure class="shot"><img src="img/P166/kf117.jpg" alt="画面 10:09" loading="lazy"><figcaption>画面 10:09</figcaption></figure>
+<p><span class="tx">从头观察到的英语文本中的分布，到均匀分布采样。</span><span class="ts">10:12</span></p>
+<figure class="shot"><img src="img/P166/kf118.jpg" alt="画面 10:14" loading="lazy"><figcaption>画面 10:14</figcaption></figure>
+<p><span class="tx">他们所做的，就是依照。</span><span class="ts">10:16</span></p>
+<figure class="shot"><img src="img/P166/kf119.jpg" alt="画面 10:18" loading="lazy"><figcaption>画面 10:18</figcaption></figure>
+<p><span class="tx">词频的3/4次幂来抽样。</span><span class="ts">10:21</span></p>
+<p><span class="tx">那么例如 f（wi）表示某个观察到的英语中的词频。</span><span class="ts">10:25</span></p>
+<figure class="shot"><img src="img/P166/kf120.jpg" alt="画面 10:27" loading="lazy"><figcaption>画面 10:27</figcaption></figure>
+<p><span class="tx">或者说你训练集中的词频，那么取它的3/4次幂。</span><span class="ts">10:31</span></p>
+<figure class="shot"><img src="img/P166/kf121.jpg" alt="画面 10:33" loading="lazy"><figcaption>画面 10:33</figcaption></figure>
+<p><span class="tx">这样它就介于取均匀分布。</span><span class="ts">10:37</span></p>
+<figure class="shot"><img src="img/P166/kf122.jpg" alt="画面 10:39" loading="lazy"><figcaption>画面 10:39</figcaption></figure>
+<p><span class="tx">和取经验分布的。</span><span class="ts">10:42</span></p>
+<figure class="shot"><img src="img/P166/kf123.jpg" alt="画面 10:44" loading="lazy"><figcaption>画面 10:44</figcaption></figure>
+<p><span class="tx">两个极端之间。</span><span class="ts">10:46</span></p>
+<p><span class="tx">我不确定这是否在理论上站得住脚，但是。</span><span class="ts">10:49</span></p>
+<figure class="shot"><img src="img/P166/kf124.jpg" alt="画面 10:51" loading="lazy"><figcaption>画面 10:51</figcaption></figure>
+<p><span class="tx">许多研究者现在正在用这种启发式方法，并且似乎效果非常不错。</span><span class="ts">10:53</span></p>
+<figure class="shot"><img src="img/P166/kf125.jpg" alt="画面 10:55" loading="lazy"><figcaption>画面 10:55</figcaption></figure>
+<p><span class="tx">那么，总结一下，你学到了如何用 Softmax 分类器来训练词向量。</span><span class="ts">10:57</span></p>
+<p><span class="tx">但这样计算上成本很高。</span><span class="ts">11:02</span></p>
+<p><span class="tx">在这个视频中，你学到了如何把它变为一系列。</span><span class="ts">11:04</span></p>
+<p><span class="tx">二元分类问题，并且非常高效地训练词向量。</span><span class="ts">11:07</span></p>
+<p><span class="tx">如果你运行这种算法，你会得到非常好的词向量。</span><span class="ts">11:12</span></p>
+<p><span class="tx">当然，就像深度学习中的其他领域一样。</span><span class="ts">11:16</span></p>
+<p><span class="tx">有开源的实现。</span><span class="ts">11:19</span></p>
+<p><span class="tx">也有预训练过的词向量，这些都是其他人训练过。</span><span class="ts">11:21</span></p>
+<p><span class="tx">并且通过许可证的方式分享到网上的。</span><span class="ts">11:25</span></p>
+<p><span class="tx">因此如果你想快速上手一个自然语言处理问题。</span><span class="ts">11:28</span></p>
+<p><span class="tx">合理的做法是下载其他人的词向量，并以此作为出发点。</span><span class="ts">11:33</span></p>
+<p><span class="tx">这样我们就讲完了 Skip-Gram 模型。</span><span class="ts">11:38</span></p>
+<p><span class="tx">在下一个视频中，我将与你们分享另外一种。</span><span class="ts">11:42</span></p>
+<p><span class="tx">可能比你现在看到的更加简单的词嵌入算法。</span><span class="ts">11:45</span></p>
+<p><span class="tx">在下个视频中，我们将学习 GloVe 算法。</span><span class="ts">11:50</span></p>
+</main>
+<nav class="pager"><a href="P165.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P167.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 166 个带时间戳的段落、125 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P165.html" title="上一讲">↑</a><a href="P167.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<script>(function(){try{var t=localStorage.getItem('mlTheme');
+if(t&&t!=='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>第 165 讲 2.6 词转换成向量形式 · 字幕重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<nav class="themes" aria-label="阅读风格"><button type="button" data-t="paper" class='on'>纸感</button><button type="button" data-t="night">夜间</button><button type="button" data-t="note">讲义</button><button type="button" data-t="term">终端</button><button type="button" data-t="news">双栏</button></nav>
+<header class="top">
+<p class="crumb"><a href="index.html">字幕重制版目录</a><span class="sep">›</span><span>课程五 序列模型</span><span class="sep">›</span><span>第二周</span></p>
+<h1>第 165 讲 2.6 词转换成向量形式</h1>
+<p class="lead"><span>课程五 序列模型</span><span>第二周</span><span>12:48</span><span>分 P 165</span><span>168 段</span><span>129 图</span></p>
+</header>
+<nav class="topnav"><a class="prev" href="P164.html">← 上一讲</a><span class="mid">第 165 / 184 讲</span><a class="next" href="P166.html">下一讲 →</a></nav>
+<main>
+<p><span class="tx">在上一个视频当中，你知道了如何学会神经语言模型。</span><span class="ts">00:01</span></p>
+<p><span class="tx">来得到更好的词嵌入。</span><span class="ts">00:05</span></p>
+<p><span class="tx">在这个视频当中，你会看到 word2vec 算法是一种。</span><span class="ts">00:08</span></p>
+<p><span class="tx">学习这种类型的词嵌入时，更简单并且在计算上更高效的方式。</span><span class="ts">00:12</span></p>
+<p><span class="tx">让我们看一下。</span><span class="ts">00:16</span></p>
+<figure class="shot"><img src="img/P165/kf001.jpg" alt="画面 00:19" loading="lazy"><figcaption>画面 00:19</figcaption></figure>
+<p><span class="tx">假如在训练集中给了你这样一个句子。</span><span class="ts">00:21</span></p>
+<figure class="shot"><img src="img/P165/kf002.jpg" alt="画面 00:23" loading="lazy"><figcaption>画面 00:23</figcaption></figure>
+<p><span class="tx">在这个 skip-gram 模型中，我们要做的就是找出一些语境词到目标词的配对。</span><span class="ts">00:28</span></p>
+<figure class="shot"><img src="img/P165/kf003.jpg" alt="画面 00:30" loading="lazy"><figcaption>画面 00:30</figcaption></figure>
+<p><span class="tx">从而建立监督式学习的问题。</span><span class="ts">00:34</span></p>
+<figure class="shot"><img src="img/P165/kf004.jpg" alt="画面 00:36" loading="lazy"><figcaption>画面 00:36</figcaption></figure>
+<p><span class="tx">与其让上下文总对应最后四个单词。</span><span class="ts">00:40</span></p>
+<figure class="shot"><img src="img/P165/kf005.jpg" alt="画面 00:42" loading="lazy"><figcaption>画面 00:42</figcaption></figure>
+<p><span class="tx">或者在目标词之前的紧接着出现的最后的结尾词，我不如这么做。</span><span class="ts">00:45</span></p>
+<figure class="shot"><img src="img/P165/kf006.jpg" alt="画面 00:47" loading="lazy"><figcaption>画面 00:47</figcaption></figure>
+<p><span class="tx">随机选一个单词作为语境词。</span><span class="ts">00:49</span></p>
+<figure class="shot"><img src="img/P165/kf007.jpg" alt="画面 00:51" loading="lazy"><figcaption>画面 00:51</figcaption></figure>
+<p><span class="tx">在这里假设我们选了 orange 这个词。</span><span class="ts">00:52</span></p>
+<p><span class="tx">然后我们要做的就是在某个窗口中随意的挑出另外一个单词。</span><span class="ts">00:55</span></p>
+<figure class="shot"><img src="img/P165/kf008.jpg" alt="画面 00:57" loading="lazy"><figcaption>画面 00:57</figcaption></figure>
+<p><span class="tx">例如加上减去语境词前后五位。</span><span class="ts">01:00</span></p>
+<p><span class="tx">或者加上减去语境词前后十位的单词，然后我们选择它们作为目标词。</span><span class="ts">01:01</span></p>
+<figure class="shot"><img src="img/P165/kf009.jpg" alt="画面 01:03" loading="lazy"><figcaption>画面 01:03</figcaption></figure>
+<p><span class="tx">比如你可能正好选了 juice 作为目标词。</span><span class="ts">01:06</span></p>
+<figure class="shot"><img src="img/P165/kf010.jpg" alt="画面 01:08" loading="lazy"><figcaption>画面 01:08</figcaption></figure>
+<p><span class="tx">这是 orange 的后一个词。</span><span class="ts">01:11</span></p>
+<p><span class="tx">或者你也可能选了在 orange 前面两位的词。</span><span class="ts">01:13</span></p>
+<figure class="shot"><img src="img/P165/kf011.jpg" alt="画面 01:13" loading="lazy"><figcaption>画面 01:13</figcaption></figure>
+<p><span class="tx">这样你就有了新的一组词，目标词此时为 glass。</span><span class="ts">01:15</span></p>
+<figure class="shot"><img src="img/P165/kf012.jpg" alt="画面 01:17" loading="lazy"><figcaption>画面 01:17</figcaption></figure>
+<figure class="shot"><img src="img/P165/kf013.jpg" alt="画面 01:24" loading="lazy"><figcaption>画面 01:24</figcaption></figure>
+<p><span class="tx">你还可能选择了 my 作为目标词。</span><span class="ts">01:25</span></p>
+<figure class="shot"><img src="img/P165/kf014.jpg" alt="画面 01:27" loading="lazy"><figcaption>画面 01:27</figcaption></figure>
+<p><span class="tx">这样我们将建立起一个监督式学习的问题，并且给出上下文单词。</span><span class="ts">01:30</span></p>
+<figure class="shot"><img src="img/P165/kf015.jpg" alt="画面 01:32" loading="lazy"><figcaption>画面 01:32</figcaption></figure>
+<p><span class="tx">你需要去预测在一个随机窗口里的词会是什么。</span><span class="ts">01:36</span></p>
+<figure class="shot"><img src="img/P165/kf016.jpg" alt="画面 01:38" loading="lazy"><figcaption>画面 01:38</figcaption></figure>
+<p><span class="tx">比如上下文单词正负5的窗口，或者正负10个窗口。</span><span class="ts">01:41</span></p>
+<figure class="shot"><img src="img/P165/kf017.jpg" alt="画面 01:43" loading="lazy"><figcaption>画面 01:43</figcaption></figure>
+<p><span class="tx">但很显然，这并不是一个很简单的学习问题。</span><span class="ts">01:47</span></p>
+<figure class="shot"><img src="img/P165/kf018.jpg" alt="画面 01:49" loading="lazy"><figcaption>画面 01:49</figcaption></figure>
+<p><span class="tx">在 orange 前后10个单词的范围之内，可能存在很多不同的单词。</span><span class="ts">01:52</span></p>
+<figure class="shot"><img src="img/P165/kf019.jpg" alt="画面 01:54" loading="lazy"><figcaption>画面 01:54</figcaption></figure>
+<p><span class="tx">但是建立这个监督式学习问题的目的。</span><span class="ts">01:57</span></p>
+<figure class="shot"><img src="img/P165/kf020.jpg" alt="画面 01:59" loading="lazy"><figcaption>画面 01:59</figcaption></figure>
+<p><span class="tx">并不是为了让监督式学习问题本身有良好的表现。</span><span class="ts">02:01</span></p>
+<figure class="shot"><img src="img/P165/kf021.jpg" alt="画面 02:03" loading="lazy"><figcaption>画面 02:03</figcaption></figure>
+<p><span class="tx">而是，我们想用这个学习问题来更好的学习词嵌入。</span><span class="ts">02:04</span></p>
+<figure class="shot"><img src="img/P165/kf022.jpg" alt="画面 02:06" loading="lazy"><figcaption>画面 02:06</figcaption></figure>
+<p><span class="tx">下面是这个模型的细节。</span><span class="ts">02:10</span></p>
+<p><span class="tx">例如我们继续使用我们的10000词汇量的词汇表。</span><span class="ts">02:12</span></p>
+<figure class="shot"><img src="img/P165/kf023.jpg" alt="画面 02:14" loading="lazy"><figcaption>画面 02:14</figcaption></figure>
+<p><span class="tx">其实有些人用来训练模型的词汇表有超过100万个单词。</span><span class="ts">02:17</span></p>
+<figure class="shot"><img src="img/P165/kf024.jpg" alt="画面 02:19" loading="lazy"><figcaption>画面 02:19</figcaption></figure>
+<p><span class="tx">但我们要解决的基本的监督式学习问题是。</span><span class="ts">02:22</span></p>
+<figure class="shot"><img src="img/P165/kf025.jpg" alt="画面 02:24" loading="lazy"><figcaption>画面 02:24</figcaption></figure>
+<p><span class="tx">我们想去学习语境词 c 的映射，比如，单词 orange 对应着的一些。</span><span class="ts">02:26</span></p>
+<figure class="shot"><img src="img/P165/kf026.jpg" alt="画面 02:28" loading="lazy"><figcaption>画面 02:28</figcaption></figure>
+<p><span class="tx">目标单词，我们暂且叫它 t，t 有可能是单词 juice 或者。</span><span class="ts">02:34</span></p>
+<figure class="shot"><img src="img/P165/kf027.jpg" alt="画面 02:36" loading="lazy"><figcaption>画面 02:36</figcaption></figure>
+<p><span class="tx">glass，或者是 my，就像我们之前的幻灯中展示过的例子。</span><span class="ts">02:39</span></p>
+<figure class="shot"><img src="img/P165/kf028.jpg" alt="画面 02:41" loading="lazy"><figcaption>画面 02:41</figcaption></figure>
+<p><span class="tx">在我们10000词的词汇表中，orange 对应着单词6257。</span><span class="ts">02:44</span></p>
+<figure class="shot"><img src="img/P165/kf029.jpg" alt="画面 02:46" loading="lazy"><figcaption>画面 02:46</figcaption></figure>
+<figure class="shot"><img src="img/P165/kf030.jpg" alt="画面 02:51" loading="lazy"><figcaption>画面 02:51</figcaption></figure>
+<p><span class="tx">这就是我们需要学习的，从输入 x，到一个不确定的 y 的映射。</span><span class="ts">02:55</span></p>
+<figure class="shot"><img src="img/P165/kf031.jpg" alt="画面 02:57" loading="lazy"><figcaption>画面 02:57</figcaption></figure>
+<p><span class="tx">因此为了表示输入的单词，比如 orange，你可以对它使用 one-hot 编码。</span><span class="ts">03:01</span></p>
+<figure class="shot"><img src="img/P165/kf032.jpg" alt="画面 03:03" loading="lazy"><figcaption>画面 03:03</figcaption></figure>
+<p><span class="tx">我们把它表示成一个带有从 c 下标的字母○。</span><span class="ts">03:05</span></p>
+<figure class="shot"><img src="img/P165/kf033.jpg" alt="画面 03:07" loading="lazy"><figcaption>画面 03:07</figcaption></figure>
+<p><span class="tx">这样，这个语境词就对应了一个 one-hot 向量。</span><span class="ts">03:09</span></p>
+<figure class="shot"><img src="img/P165/kf034.jpg" alt="画面 03:11" loading="lazy"><figcaption>画面 03:11</figcaption></figure>
+<p><span class="tx">然后就像上一个视频中看到的。</span><span class="ts">03:12</span></p>
+<figure class="shot"><img src="img/P165/kf035.jpg" alt="画面 03:14" loading="lazy"><figcaption>画面 03:14</figcaption></figure>
+<p><span class="tx">你可以用带 c 下标的 O，乘以嵌入词矩阵 E。</span><span class="ts">03:16</span></p>
+<figure class="shot"><img src="img/P165/kf036.jpg" alt="画面 03:18" loading="lazy"><figcaption>画面 03:18</figcaption></figure>
+<p><span class="tx">这就你就得到了这个作为输入的语境词的嵌入向量。</span><span class="ts">03:21</span></p>
+<figure class="shot"><img src="img/P165/kf037.jpg" alt="画面 03:23" loading="lazy"><figcaption>画面 03:23</figcaption></figure>
+<p><span class="tx">所以这里的 EC，等于大写字母 E 乘以那个 one-hot 向量。</span><span class="ts">03:26</span></p>
+<figure class="shot"><img src="img/P165/kf038.jpg" alt="画面 03:28" loading="lazy"><figcaption>画面 03:28</figcaption></figure>
+<p><span class="tx">然后，在这个新组成的网络中，我们把这个向量 Ec。</span><span class="ts">03:30</span></p>
+<figure class="shot"><img src="img/P165/kf039.jpg" alt="画面 03:32" loading="lazy"><figcaption>画面 03:32</figcaption></figure>
+<p><span class="tx">传递给 softmax 单元。</span><span class="ts">03:35</span></p>
+<p><span class="tx">我把 softmax 单位画成神经网络中一个节点。</span><span class="ts">03:37</span></p>
+<figure class="shot"><img src="img/P165/kf040.jpg" alt="画面 03:39" loading="lazy"><figcaption>画面 03:39</figcaption></figure>
+<p><span class="tx">这不是字母 o，而是一个 softmax 单元。</span><span class="ts">03:41</span></p>
+<figure class="shot"><img src="img/P165/kf041.jpg" alt="画面 03:43" loading="lazy"><figcaption>画面 03:43</figcaption></figure>
+<p><span class="tx">softmax 的作用，就是输出 y^。</span><span class="ts">03:44</span></p>
+<figure class="shot"><img src="img/P165/kf042.jpg" alt="画面 03:46" loading="lazy"><figcaption>画面 03:46</figcaption></figure>
+<p><span class="tx">我们来详细的写出这个模型。</span><span class="ts">03:50</span></p>
+<figure class="shot"><img src="img/P165/kf043.jpg" alt="画面 03:52" loading="lazy"><figcaption>画面 03:52</figcaption></figure>
+<p><span class="tx">这就是这个模型，softmax 模型。</span><span class="ts">03:53</span></p>
+<p><span class="tx">估计出不同目标词汇的概率。</span><span class="ts">03:58</span></p>
+<p><span class="tx">当输入的语境词是 e 的 theta（t）的转置。</span><span class="ts">04:03</span></p>
+<figure class="shot"><img src="img/P165/kf044.jpg" alt="画面 04:05" loading="lazy"><figcaption>画面 04:05</figcaption></figure>
+<p><span class="tx">乘以 ec 次方。</span><span class="ts">04:08</span></p>
+<p><span class="tx">除以所有词的概率的和。</span><span class="ts">04:11</span></p>
+<p><span class="tx">即从 j=1到10000，所有单词的 e 的 theta（i）转置再乘以 ec 次方的和。</span><span class="ts">04:15</span></p>
+<figure class="shot"><img src="img/P165/kf045.jpg" alt="画面 04:17" loading="lazy"><figcaption>画面 04:17</figcaption></figure>
+<p><span class="tx">这里的 et 是一个关于 t 的参数。</span><span class="ts">04:20</span></p>
+<figure class="shot"><img src="img/P165/kf046.jpg" alt="画面 04:22" loading="lazy"><figcaption>画面 04:22</figcaption></figure>
+<p><span class="tx">我会写 t 但这个单词 t。</span><span class="ts">04:26</span></p>
+<p><span class="tx">是有可能成为目标标签的。</span><span class="ts">04:32</span></p>
+<figure class="shot"><img src="img/P165/kf047.jpg" alt="画面 04:39" loading="lazy"><figcaption>画面 04:39</figcaption></figure>
+<p><span class="tx">这在个 softmax 里，我并没有包含偏置项。</span><span class="ts">04:40</span></p>
+<figure class="shot"><img src="img/P165/kf048.jpg" alt="画面 04:42" loading="lazy"><figcaption>画面 04:42</figcaption></figure>
+<p><span class="tx">但是如果我们想的话，也可以把它们包括在内。</span><span class="ts">04:44</span></p>
+<figure class="shot"><img src="img/P165/kf049.jpg" alt="画面 04:48" loading="lazy"><figcaption>画面 04:48</figcaption></figure>
+<p><span class="tx">最后，softmax 的损失函数就是常见的了。</span><span class="ts">04:50</span></p>
+<figure class="shot"><img src="img/P165/kf050.jpg" alt="画面 04:52" loading="lazy"><figcaption>画面 04:52</figcaption></figure>
+<p><span class="tx">所以我们用 y 来表示目标词汇。</span><span class="ts">04:58</span></p>
+<figure class="shot"><img src="img/P165/kf051.jpg" alt="画面 05:00" loading="lazy"><figcaption>画面 05:00</figcaption></figure>
+<p><span class="tx">并且我们用 one-hot 编码，来表示这里的 y^和 y。</span><span class="ts">05:02</span></p>
+<figure class="shot"><img src="img/P165/kf052.jpg" alt="画面 05:04" loading="lazy"><figcaption>画面 05:04</figcaption></figure>
+<p><span class="tx">这样，损失就能写成负的对数似然函数。</span><span class="ts">05:06</span></p>
+<figure class="shot"><img src="img/P165/kf053.jpg" alt="画面 05:08" loading="lazy"><figcaption>画面 05:08</figcaption></figure>
+<p><span class="tx">这是一个常见的 softmax 的损失函数。</span><span class="ts">05:21</span></p>
+<p><span class="tx">我们将目标词 y 表示为一个 one-hot 矢量。</span><span class="ts">05:25</span></p>
+<figure class="shot"><img src="img/P165/kf054.jpg" alt="画面 05:27" loading="lazy"><figcaption>画面 05:27</figcaption></figure>
+<p><span class="tx">这就是 one-hot 矢量，只有一个值是1，其余的都是0。</span><span class="ts">05:30</span></p>
+<figure class="shot"><img src="img/P165/kf055.jpg" alt="画面 05:32" loading="lazy"><figcaption>画面 05:32</figcaption></figure>
+<p><span class="tx">那么第4834个值就是1并且如果目标词是 juice。</span><span class="ts">05:35</span></p>
+<figure class="shot"><img src="img/P165/kf056.jpg" alt="画面 05:37" loading="lazy"><figcaption>画面 05:37</figcaption></figure>
+<p><span class="tx">其余的都是 O。</span><span class="ts">05:43</span></p>
+<p><span class="tx">同样，y^是一个从 softmax 输出的，10000维度的矢量。</span><span class="ts">05:45</span></p>
+<figure class="shot"><img src="img/P165/kf057.jpg" alt="画面 05:47" loading="lazy"><figcaption>画面 05:47</figcaption></figure>
+<p><span class="tx">1每一个值都对应着10000可能的目标词的概率。</span><span class="ts">05:51</span></p>
+<figure class="shot"><img src="img/P165/kf058.jpg" alt="画面 05:53" loading="lazy"><figcaption>画面 05:53</figcaption></figure>
+<p><span class="tx">总结一下，这是一个很小的模型。</span><span class="ts">05:56</span></p>
+<figure class="shot"><img src="img/P165/kf059.jpg" alt="画面 05:58" loading="lazy"><figcaption>画面 05:58</figcaption></figure>
+<p><span class="tx">很小的神经网络，仅仅用来查找嵌入，再加上一个 softmax 单元。</span><span class="ts">06:01</span></p>
+<figure class="shot"><img src="img/P165/kf060.jpg" alt="画面 06:03" loading="lazy"><figcaption>画面 06:03</figcaption></figure>
+<p><span class="tx">矩阵 E 有很多参数，·而且 E 里有着。</span><span class="ts">06:07</span></p>
+<figure class="shot"><img src="img/P165/kf061.jpg" alt="画面 06:09" loading="lazy"><figcaption>画面 06:09</figcaption></figure>
+<p><span class="tx">（下标 c）的参数对应着所有的嵌入矢量 E 人。</span><span class="ts">06:12</span></p>
+<figure class="shot"><img src="img/P165/kf062.jpg" alt="画面 06:14" loading="lazy"><figcaption>画面 06:14</figcaption></figure>
+<p><span class="tx">softmax 单元也有参数。</span><span class="ts">06:17</span></p>
+<figure class="shot"><img src="img/P165/kf063.jpg" alt="画面 06:19" loading="lazy"><figcaption>画面 06:19</figcaption></figure>
+<p><span class="tx">就是这个0t，但是如果你根据所有这些参数八。</span><span class="ts">06:22</span></p>
+<figure class="shot"><img src="img/P165/kf064.jpg" alt="画面 06:24" loading="lazy"><figcaption>画面 06:24</figcaption></figure>
+<p><span class="tx">系列相当好的嵌入矢量优化这个损失函数的话，你会得到。</span><span class="ts">06:28</span></p>
+<figure class="shot"><img src="img/P165/kf065.jpg" alt="画面 06:30" loading="lazy"><figcaption>画面 06:30</figcaption></figure>
+<p><span class="tx">这就是所谓的 skip-gram 模型因为输入一个单词。</span><span class="ts">06:34</span></p>
+<figure class="shot"><img src="img/P165/kf066.jpg" alt="画面 06:36" loading="lazy"><figcaption>画面 06:36</figcaption></figure>
+<p><span class="tx">它会试图从左边或者从右边跳过一些单词。</span><span class="ts">06:39</span></p>
+<figure class="shot"><img src="img/P165/kf067.jpg" alt="画面 06:41" loading="lazy"><figcaption>画面 06:41</figcaption></figure>
+<p><span class="tx">去预测另一些单词。</span><span class="ts">06:44</span></p>
+<p><span class="tx">预测出现在语境词前后的词，会是什么。</span><span class="ts">06:46</span></p>
+<figure class="shot"><img src="img/P165/kf068.jpg" alt="画面 06:48" loading="lazy"><figcaption>画面 06:48</figcaption></figure>
+<p><span class="tx">现在，使用这个算法还有几个问题需要解决。</span><span class="ts">06:51</span></p>
+<figure class="shot"><img src="img/P165/kf069.jpg" alt="画面 06:53" loading="lazy"><figcaption>画面 06:53</figcaption></figure>
+<p><span class="tx">最主要的问题是计算速度。</span><span class="ts">06:55</span></p>
+<figure class="shot"><img src="img/P165/kf070.jpg" alt="画面 06:57" loading="lazy"><figcaption>画面 06:57</figcaption></figure>
+<p><span class="tx">特别是对于 softmax 模型，我们每次都要计算这个概率。</span><span class="ts">06:59</span></p>
+<figure class="shot"><img src="img/P165/kf071.jpg" alt="画面 07:01" loading="lazy"><figcaption>画面 07:01</figcaption></figure>
+<p><span class="tx">这就需要在你的词汇表中对所有1万个单词进行求和。</span><span class="ts">07:04</span></p>
+<figure class="shot"><img src="img/P165/kf072.jpg" alt="画面 07:06" loading="lazy"><figcaption>画面 07:06</figcaption></figure>
+<p><span class="tx">也许一万个词汇并不是很糟糕。</span><span class="ts">07:10</span></p>
+<p><span class="tx">但如果使用的是大小为10万或100万的词汇表。</span><span class="ts">07:12</span></p>
+<figure class="shot"><img src="img/P165/kf073.jpg" alt="画面 07:14" loading="lazy"><figcaption>画面 07:14</figcaption></figure>
+<p><span class="tx">每次都要对这个分母求和，就会变得很慢。</span><span class="ts">07:17</span></p>
+<figure class="shot"><img src="img/P165/kf074.jpg" alt="画面 07:19" loading="lazy"><figcaption>画面 07:19</figcaption></figure>
+<p><span class="tx">事实上，一万词汇实际上已经是相当缓慢了。</span><span class="ts">07:21</span></p>
+<figure class="shot"><img src="img/P165/kf075.jpg" alt="画面 07:23" loading="lazy"><figcaption>画面 07:23</figcaption></figure>
+<p><span class="tx">所以，这将更难扩展到更大的词汇表。</span><span class="ts">07:25</span></p>
+<figure class="shot"><img src="img/P165/kf076.jpg" alt="画面 07:27" loading="lazy"><figcaption>画面 07:27</figcaption></figure>
+<p><span class="tx">因此，有几个解决方案，其中一个你将会在课程中看到。</span><span class="ts">07:28</span></p>
+<figure class="shot"><img src="img/P165/kf077.jpg" alt="画面 07:30" loading="lazy"><figcaption>画面 07:30</figcaption></figure>
+<p><span class="tx">就是使用分层的 softmax 分类器。</span><span class="ts">07:33</span></p>
+<figure class="shot"><img src="img/P165/kf078.jpg" alt="画面 07:35" loading="lazy"><figcaption>画面 07:35</figcaption></figure>
+<p><span class="tx">它的意思是。</span><span class="ts">07:37</span></p>
+<p><span class="tx">并不是在一次计算中把它分成一万个类。</span><span class="ts">07:39</span></p>
+<p><span class="tx">想象你如果有一个分类器。</span><span class="ts">07:45</span></p>
+<p><span class="tx">它会告诉你目标单词是否在词汇表的前5000个单词里。</span><span class="ts">07:47</span></p>
+<figure class="shot"><img src="img/P165/kf079.jpg" alt="画面 07:49" loading="lazy"><figcaption>画面 07:49</figcaption></figure>
+<p><span class="tx">或者是在后5000个单词里。</span><span class="ts">07:52</span></p>
+<figure class="shot"><img src="img/P165/kf080.jpg" alt="画面 07:54" loading="lazy"><figcaption>画面 07:54</figcaption></figure>
+<p><span class="tx">假设这个二分法分类器告诉你，它在前5000个单词里。</span><span class="ts">07:55</span></p>
+<figure class="shot"><img src="img/P165/kf081.jpg" alt="画面 07:57" loading="lazy"><figcaption>画面 07:57</figcaption></figure>
+<p><span class="tx">第二个分类器告诉你，它在词汇表的前2500个词汇里。</span><span class="ts">07:59</span></p>
+<figure class="shot"><img src="img/P165/kf082.jpg" alt="画面 08:01" loading="lazy"><figcaption>画面 08:01</figcaption></figure>
+<p><span class="tx">或者在后2500个词汇里，诸如此类。</span><span class="ts">08:04</span></p>
+<figure class="shot"><img src="img/P165/kf083.jpg" alt="画面 08:06" loading="lazy"><figcaption>画面 08:06</figcaption></figure>
+<p><span class="tx">直到最后，你终于分清楚它究竟是什么单词。</span><span class="ts">08:08</span></p>
+<figure class="shot"><img src="img/P165/kf084.jpg" alt="画面 08:10" loading="lazy"><figcaption>画面 08:10</figcaption></figure>
+<p><span class="tx">就像这棵树上的叶子，因此这么一个像树一样的分类器。</span><span class="ts">08:13</span></p>
+<figure class="shot"><img src="img/P165/kf085.jpg" alt="画面 08:15" loading="lazy"><figcaption>画面 08:15</figcaption></figure>
+<p><span class="tx">这个树上的每一个内部节点，都可以用一个二元分类器来表示，比如逻辑分类器。</span><span class="ts">08:19</span></p>
+<figure class="shot"><img src="img/P165/kf086.jpg" alt="画面 08:21" loading="lazy"><figcaption>画面 08:21</figcaption></figure>
+<p><span class="tx">这样你就没必要对所有10000个单词求和。</span><span class="ts">08:26</span></p>
+<figure class="shot"><img src="img/P165/kf087.jpg" alt="画面 08:28" loading="lazy"><figcaption>画面 08:28</figcaption></figure>
+<p><span class="tx">仅仅为了一个分类。</span><span class="ts">08:29</span></p>
+<figure class="shot"><img src="img/P165/kf088.jpg" alt="画面 08:31" loading="lazy"><figcaption>画面 08:31</figcaption></figure>
+<p><span class="tx">事实上，使用像这样的一个分类树的计算代价。</span><span class="ts">08:33</span></p>
+<figure class="shot"><img src="img/P165/kf089.jpg" alt="画面 08:35" loading="lazy"><figcaption>画面 08:35</figcaption></figure>
+<p><span class="tx">是根据词汇表大小，按对数函数形式增长的，而不是按线性增长的。</span><span class="ts">08:36</span></p>
+<figure class="shot"><img src="img/P165/kf090.jpg" alt="画面 08:38" loading="lazy"><figcaption>画面 08:38</figcaption></figure>
+<p><span class="tx">这就是分层 softmax 分类器。</span><span class="ts">08:41</span></p>
+<figure class="shot"><img src="img/P165/kf091.jpg" alt="画面 08:43" loading="lazy"><figcaption>画面 08:43</figcaption></figure>
+<p><span class="tx">我想提到的是，在实际应用中，分层 softmax 分类器并不会。</span><span class="ts">08:44</span></p>
+<figure class="shot"><img src="img/P165/kf092.jpg" alt="画面 08:46" loading="lazy"><figcaption>画面 08:46</figcaption></figure>
+<p><span class="tx">使用一个完美平衡的树，或者说完美对称的树。</span><span class="ts">08:49</span></p>
+<figure class="shot"><img src="img/P165/kf093.jpg" alt="画面 08:51" loading="lazy"><figcaption>画面 08:51</figcaption></figure>
+<p><span class="tx">每个分支的左右两侧有着同样数目的单词。</span><span class="ts">08:55</span></p>
+<figure class="shot"><img src="img/P165/kf094.jpg" alt="画面 08:57" loading="lazy"><figcaption>画面 08:57</figcaption></figure>
+<p><span class="tx">事实上，分层 softmax 分类器可以被设计成。</span><span class="ts">08:59</span></p>
+<figure class="shot"><img src="img/P165/kf095.jpg" alt="画面 09:01" loading="lazy"><figcaption>画面 09:01</figcaption></figure>
+<p><span class="tx">常见的词汇都在顶端。</span><span class="ts">09:04</span></p>
+<figure class="shot"><img src="img/P165/kf096.jpg" alt="画面 09:06" loading="lazy"><figcaption>画面 09:06</figcaption></figure>
+<p><span class="tx">而像 durian（榴莲）这样不怎么常见的词汇，就被隐藏的很深。</span><span class="ts">09:07</span></p>
+<figure class="shot"><img src="img/P165/kf097.jpg" alt="画面 09:09" loading="lazy"><figcaption>画面 09:09</figcaption></figure>
+<p><span class="tx">因为你经常看到常见的单词。</span><span class="ts">09:13</span></p>
+<figure class="shot"><img src="img/P165/kf098.jpg" alt="画面 09:15" loading="lazy"><figcaption>画面 09:15</figcaption></figure>
+<p><span class="tx">所以你或许只需要几次遍历，就能找到常见的词汇，比如 the 和 of。</span><span class="ts">09:16</span></p>
+<figure class="shot"><img src="img/P165/kf099.jpg" alt="画面 09:18" loading="lazy"><figcaption>画面 09:18</figcaption></figure>
+<p><span class="tx">但是你很少会看到像 durian（榴莲）这样罕见的词汇。</span><span class="ts">09:20</span></p>
+<figure class="shot"><img src="img/P165/kf100.jpg" alt="画面 09:22" loading="lazy"><figcaption>画面 09:22</figcaption></figure>
+<p><span class="tx">它就会把它埋在树的深处，因为你没有必要经常去到那么深。</span><span class="ts">09:23</span></p>
+<figure class="shot"><img src="img/P165/kf101.jpg" alt="画面 09:25" loading="lazy"><figcaption>画面 09:25</figcaption></figure>
+<p><span class="tx">因此有许多启发式的方法。</span><span class="ts">09:27</span></p>
+<p><span class="tx">来建立这棵树，这棵你用来建造分层 softmax 分类器的树。</span><span class="ts">09:29</span></p>
+<figure class="shot"><img src="img/P165/kf102.jpg" alt="画面 09:31" loading="lazy"><figcaption>画面 09:31</figcaption></figure>
+<figure class="shot"><img src="img/P165/kf103.jpg" alt="画面 09:36" loading="lazy"><figcaption>画面 09:36</figcaption></figure>
+<p><span class="tx">这是你会在文献中看到的一个观点。</span><span class="ts">09:37</span></p>
+<p><span class="tx">用来加快 softmax 分类。</span><span class="ts">09:39</span></p>
+<figure class="shot"><img src="img/P165/kf104.jpg" alt="画面 09:39" loading="lazy"><figcaption>画面 09:39</figcaption></figure>
+<figure class="shot"><img src="img/P165/kf105.jpg" alt="画面 09:43" loading="lazy"><figcaption>画面 09:43</figcaption></figure>
+<p><span class="tx">但是我不会花太多的时间。</span><span class="ts">09:45</span></p>
+<figure class="shot"><img src="img/P165/kf106.jpg" alt="画面 09:47" loading="lazy"><figcaption>画面 09:47</figcaption></figure>
+<p><span class="tx">你可以从第一张幻灯片中提到的。</span><span class="ts">09:49</span></p>
+<figure class="shot"><img src="img/P165/kf107.jpg" alt="画面 09:51" loading="lazy"><figcaption>画面 09:51</figcaption></figure>
+<p><span class="tx">Tomas 的文章中。</span><span class="ts">09:54</span></p>
+<p><span class="tx">获得更多的细节。</span><span class="ts">10:00</span></p>
+<figure class="shot"><img src="img/P165/kf108.jpg" alt="画面 10:02" loading="lazy"><figcaption>画面 10:02</figcaption></figure>
+<p><span class="tx">我不再花费太多的时间在这上面。</span><span class="ts">10:04</span></p>
+<p><span class="tx">因为，在下一个视频当中，我们会讲到她的另外一个不一样的方法。</span><span class="ts">10:06</span></p>
+<figure class="shot"><img src="img/P165/kf109.jpg" alt="画面 10:08" loading="lazy"><figcaption>画面 10:08</figcaption></figure>
+<p><span class="tx">叫做花蜜取样，我觉得这个方法更简单。</span><span class="ts">10:10</span></p>
+<figure class="shot"><img src="img/P165/kf110.jpg" alt="画面 10:12" loading="lazy"><figcaption>画面 10:12</figcaption></figure>
+<p><span class="tx">而且对于加速 softmax 分类器的分类确实很有效。</span><span class="ts">10:14</span></p>
+<figure class="shot"><img src="img/P165/kf111.jpg" alt="画面 10:16" loading="lazy"><figcaption>画面 10:16</figcaption></figure>
+<p><span class="tx">在解决分母中对整个上限求和的问题时，也很有效。</span><span class="ts">10:18</span></p>
+<figure class="shot"><img src="img/P165/kf112.jpg" alt="画面 10:20" loading="lazy"><figcaption>画面 10:20</figcaption></figure>
+<p><span class="tx">你会在下一个视频中看到更多关于这方面的描述。</span><span class="ts">10:24</span></p>
+<p><span class="tx">但在继续之前。</span><span class="ts">10:26</span></p>
+<p><span class="tx">有一个我需要你去理解东西是，如何对语境词 C 进行样本取样。</span><span class="ts">10:28</span></p>
+<figure class="shot"><img src="img/P165/kf113.jpg" alt="画面 10:30" loading="lazy"><figcaption>画面 10:30</figcaption></figure>
+<p><span class="tx">一旦你对语境词 C 进行了取样，那目标词 t。</span><span class="ts">10:33</span></p>
+<figure class="shot"><img src="img/P165/kf114.jpg" alt="画面 10:35" loading="lazy"><figcaption>画面 10:35</figcaption></figure>
+<p><span class="tx">就能在语境词 C 前后十个词之内，进行取样。</span><span class="ts">10:37</span></p>
+<figure class="shot"><img src="img/P165/kf115.jpg" alt="画面 10:39" loading="lazy"><figcaption>画面 10:39</figcaption></figure>
+<p><span class="tx">但你要如何去选择这个语境词 C 呢。</span><span class="ts">10:41</span></p>
+<p><span class="tx">你可以做的一件事，就是随机均匀的取样。</span><span class="ts">10:43</span></p>
+<figure class="shot"><img src="img/P165/kf116.jpg" alt="画面 10:45" loading="lazy"><figcaption>画面 10:45</figcaption></figure>
+<p><span class="tx">从你的训练语料库中取样。</span><span class="ts">10:47</span></p>
+<p><span class="tx">当我们这样做的时候，你会发现诸如 the，of，a。</span><span class="ts">10:48</span></p>
+<figure class="shot"><img src="img/P165/kf117.jpg" alt="画面 10:50" loading="lazy"><figcaption>画面 10:50</figcaption></figure>
+<p><span class="tx">and 这样的单词，等等，会出现的十分频繁。</span><span class="ts">10:53</span></p>
+<figure class="shot"><img src="img/P165/kf118.jpg" alt="画面 10:55" loading="lazy"><figcaption>画面 10:55</figcaption></figure>
+<p><span class="tx">如果你这样做了，你会发现在你的语境词到目标词的映射对中。</span><span class="ts">10:58</span></p>
+<figure class="shot"><img src="img/P165/kf119.jpg" alt="画面 11:00" loading="lazy"><figcaption>画面 11:00</figcaption></figure>
+<p><span class="tx">你会非常频繁地看到这些词，但其它的词。</span><span class="ts">11:03</span></p>
+<figure class="shot"><img src="img/P165/kf120.jpg" alt="画面 11:05" loading="lazy"><figcaption>画面 11:05</figcaption></figure>
+<p><span class="tx">比如 orange，apple，以及 durian 就不会出现的这么频繁。</span><span class="ts">11:07</span></p>
+<figure class="shot"><img src="img/P165/kf121.jpg" alt="画面 11:09" loading="lazy"><figcaption>画面 11:09</figcaption></figure>
+<p><span class="tx">或许你并不想让你的训练区。</span><span class="ts">11:13</span></p>
+<figure class="shot"><img src="img/P165/kf122.jpg" alt="画面 11:15" loading="lazy"><figcaption>画面 11:15</figcaption></figure>
+<p><span class="tx">被这些频繁出现的词汇支配，因为这样你要花很多的精力。</span><span class="ts">11:17</span></p>
+<figure class="shot"><img src="img/P165/kf123.jpg" alt="画面 11:19" loading="lazy"><figcaption>画面 11:19</figcaption></figure>
+<p><span class="tx">来更新这些经常出现单词的 ec 值。</span><span class="ts">11:23</span></p>
+<p><span class="tx">但是你需要确保花时间更新其它词的嵌入。</span><span class="ts">11:25</span></p>
+<figure class="shot"><img src="img/P165/kf124.jpg" alt="画面 11:27" loading="lazy"><figcaption>画面 11:27</figcaption></figure>
+<p><span class="tx">即使是那些很少出现的词汇，比如 durian（榴莲。</span><span class="ts">11:29</span></p>
+<figure class="shot"><img src="img/P165/kf125.jpg" alt="画面 11:31" loading="lazy"><figcaption>画面 11:31</figcaption></figure>
+<p><span class="tx">~因此在实际应用中，文字的分布 P（c）。</span><span class="ts">11:33</span></p>
+<figure class="shot"><img src="img/P165/kf126.jpg" alt="画面 11:35" loading="lazy"><figcaption>画面 11:35</figcaption></figure>
+<p><span class="tx">并不全是从训练集中随机均匀采样的。</span><span class="ts">11:38</span></p>
+<figure class="shot"><img src="img/P165/kf127.jpg" alt="画面 11:40" loading="lazy"><figcaption>画面 11:40</figcaption></figure>
+<p><span class="tx">相反：有不同的启发式可以供你使用。</span><span class="ts">11:42</span></p>
+<figure class="shot"><img src="img/P165/kf128.jpg" alt="画面 11:44" loading="lazy"><figcaption>画面 11:44</figcaption></figure>
+<p><span class="tx">来平衡常见词汇和罕见词汇。</span><span class="ts">11:47</span></p>
+<figure class="shot"><img src="img/P165/kf129.jpg" alt="画面 11:49" loading="lazy"><figcaption>画面 11:49</figcaption></figure>
+<p><span class="tx">如果你读了我之前引用过的那篇论文，你就会发现。</span><span class="ts">11:55</span></p>
+<p><span class="tx">这些文献上其实有两个 Word2Vec 的版本，skip-gram 模型是其中之一。</span><span class="ts">12:00</span></p>
+<p><span class="tx">另一个叫做 CBoW，一种连续向后的模型。</span><span class="ts">12:05</span></p>
+<p><span class="tx">这个模型会从中间词汇附近，选取上下文。</span><span class="ts">12:08</span></p>
+<p><span class="tx">并且用这些上下文词汇去预测中间词汇。</span><span class="ts">12:11</span></p>
+<p><span class="tx">这个算法也能起作用，它也有优缺点。</span><span class="ts">12:14</span></p>
+<p><span class="tx">但是最主要的问题是，这个 skip-gram 模型目前呈现出来的算法。</span><span class="ts">12:18</span></p>
+<p><span class="tx">就是计算 softmax 的步骤非常昂贵，因为它需要。</span><span class="ts">12:22</span></p>
+<p><span class="tx">把整个词汇库整合到 softmax 的分母中去。</span><span class="ts">12:27</span></p>
+<p><span class="tx">在下一个视频中，我会给你展示能够改变训练目标的算法。</span><span class="ts">12:33</span></p>
+<p><span class="tx">能够让它运行的更加有效，因此让你能将这个算法应用到。</span><span class="ts">12:38</span></p>
+<p><span class="tx">更大的训练集中，也因此学会更好地词嵌入。</span><span class="ts">12:42</span></p>
+<p><span class="tx">让我们继续下一个视频。</span><span class="ts">12:47</span></p>
+</main>
+<nav class="pager"><a href="P164.html">← 上一讲</a><a class="mid" href="index.html">总目录</a><a href="P166.html">下一讲 →</a></nav>
+<footer>
+<p>本页为 B 站 BV1xjAhz9Egd 的字幕 OCR 重制版，共 168 个带时间戳的段落、129 张关键帧插图。</p>
+<p>讲稿著作权归原课程作者；本页仅作学习存档。</p>
+</footer>
+</div>
+<div class="floatnav"><a href="#top" title="回到顶部" id="ftop">⌃</a><a href="P164.html" title="上一讲">↑</a><a href="P166.html" title="下一讲">↓</a></div>
+<script>
+(function () {
+  var pg = document.getElementById('pg');
+  function up() {
+    var h = document.documentElement;
+    var s = h.scrollTop || document.body.scrollTop;
+    var m = h.scrollHeight - h.clientHeight;
+    if (pg) pg.style.width = (m > 0 ? (s / m * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', up, { passive: true });
+  up();
+  var ft = document.getElementById('ftop');
+  if (ft) ft.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.querySelector('nav.topnav a.prev');
+    var b = document.querySelector('nav.topnav a.next');
+    if (e.key === 'ArrowLeft' && a) location.href = a.href;
+    if (e.key === 'ArrowRight' && b) location.href = b.href;
+  });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('nav.themes');
+  if (!bar) return;
+  function mark(t) {
+    var bs = bar.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute('data-t') === t) ? 'on' : '';
+  }
+  function pick(e) {
+    var el = e.target;
+    while (el && el !== bar && !(el.getAttribute && el.getAttribute('data-t'))) el = el.parentNode;
+    if (!el || el === bar) return;
+    var t = el.getAttribute('data-t');
+    if (t === 'paper') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('mlTheme', t); } catch (err) {}
+    mark(t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', (t === 'night' || t === 'term') ? '#14161a' : '#f6f4ef');
+  }
+  bar.addEventListener('click', pick);
+  mark(document.documentElement.getAttribute('data-theme') || 'paper');
+})();
+</script>
+</body>
+</html>
