@@ -1,6 +1,6 @@
 # 链接归档 · 16 条条目（15 条 + 追加 1 条）的原文、归纳与译文
 
-2026-11-13 抓取归档。**原文照抄 + 中文归纳 + 可信度核验 + 外文翻译 + 分类**。2026-11-22 起在同一仓库内追加三套课程页面（见下方入口表）。
+2026-11-13 抓取归档。**原文照抄 + 中文归纳 + 可信度核验 + 外文翻译 + 分类**。2026-11-22 起在同一仓库内追加课程与笔记页面（见下方入口表）。
 
 ## 入口
 
@@ -12,6 +12,7 @@
 | 吴恩达《机器学习专项课程》音轨转写版 | 105 讲，按课程、周、讲编排，每段带时间戳 | [ml-specialization/lectures/index.html](https://3539755061.github.io/link-archive/ml-specialization/lectures/index.html) |
 | 吴恩达《机器学习专项课程》字幕重制版 | 105 讲全，画面硬字幕 OCR + 关键帧截图 | [ml-specialization/字幕重制版/index.html](https://3539755061.github.io/link-archive/ml-specialization/%E5%AD%97%E5%B9%95%E9%87%8D%E5%88%B6%E7%89%88/index.html) |
 | 吴恩达《深度学习专项课程》字幕重制版 | 184 讲全（第一至第五门），画面硬字幕 OCR + 关键帧截图 | [dl-specialization/字幕重制版/index.html](https://3539755061.github.io/link-archive/dl-specialization/%E5%AD%97%E5%B9%95%E9%87%8D%E5%88%B6%E7%89%88/index.html) |
+| 吴恩达 2014 机器学习课程中文笔记 | 十周 113 节，黄海广整理，公式与配图本地化 | [ml2014-notes/index.html](https://3539755061.github.io/link-archive/ml2014-notes/index.html) |
 | 课程字幕合集 | 25 门课、2423 讲，中英双语字幕 | [course-subtitles/index.html](https://3539755061.github.io/link-archive/course-subtitles/index.html) |
 
 线上访问：<https://3539755061.github.io/link-archive/>
@@ -50,6 +51,13 @@
 - 五种阅读风格：纸感、夜间、讲义、终端、双栏，选择记在浏览器本地。
 - 每页顶部有翻页条与阅读进度，手机上吸顶常驻；时间戳排在正文右栏作旁注。
 - 课程一、课程二与课程三（P105 访谈）均已出稿，逐讲画面核对后定稿。
+
+## 吴恩达 2014 机器学习课程中文笔记（离线归档）
+
+[ml2014-notes/](https://3539755061.github.io/link-archive/ml2014-notes/index.html) 收录 [www.ai-start.com/ml2014](http://www.ai-start.com/ml2014/) 的《斯坦福大学 2014 机器学习教程中文笔记》全十周页面：113 个小节、323 张配图，公式以 MathJax SVG 内嵌，离线可直接显示。抓取归档于 2026-12-07，图片与页面全部本地化，去掉了 Google 字体外链，周与周之间有翻页导航。
+
+- 内容对应 2014 年单门课程（十一周、1.1–19.1），与上面 2022 年机器学习专项课程的两套稿件不是同一课程，互不替代。
+- 入口页按周折叠列出全部小节，可直达具体小节；单页为原站排版，未改写文本。
 
 ## 课程字幕合集
 
